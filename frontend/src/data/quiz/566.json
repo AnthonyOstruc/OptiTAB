@@ -1,0 +1,442 @@
+{
+ "notion": 566,
+ "titre": "Nombres premiers et petit théorème de Fermat",
+ "parties": [
+  "Nombres premiers",
+  "Décomposition en facteurs premiers",
+  "Petit théorème de Fermat",
+  "Chiffrement RSA"
+ ],
+ "quiz": [
+  {
+   "titre": "Nombres premiers et décomposition",
+   "intro": "Reconnaître un premier, décomposer, compter les diviseurs.",
+   "duree": 7,
+   "parties": [
+    "Nombres premiers",
+    "Décomposition en facteurs premiers"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un premier",
+     "partie": "Nombres premiers",
+     "enonce": "Lequel de ces entiers est un nombre premier ?",
+     "choix": [
+      "$97$",
+      "$91$",
+      "$87$",
+      "$1$"
+     ],
+     "bonne": 0,
+     "explication": "$\\sqrt{97} \\approx 9{,}8$ : aucun des premiers $2$, $3$, $5$, $7$ ne divise $97$. En revanche $91 = 7 \\times 13$, $87 = 3 \\times 29$, et $1$ n'est pas premier (un seul diviseur positif).\n\n::: resultat\n$97$ est premier.\n:::\n\n::: attention Erreur fréquente\nCroire que $91$ est premier parce qu'il n'est divisible ni par $2$, ni par $3$, ni par $5$ : il faut tester **tous** les premiers jusqu'à $\\sqrt{91}$, dont $7$.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Jusqu'où tester",
+     "partie": "Nombres premiers",
+     "enonce": "Pour savoir si $323$ est premier, il suffit de tester les nombres premiers inférieurs ou égaux à $17$.",
+     "reponse": true,
+     "explication": "$\\sqrt{323} \\approx 17{,}97$ : un entier composé a un diviseur premier inférieur ou égal à sa racine carrée. Ici, $17$ divise $323 = 17 \\times 19$.\n\n::: resultat\nVrai : $323$ n'est pas premier.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Nombre de diviseurs",
+     "partie": "Décomposition en facteurs premiers",
+     "enonce": "Combien l'entier $252$ a-t-il de diviseurs positifs ?",
+     "nature": "nombre",
+     "reponses": [
+      "18"
+     ],
+     "placeholder": "un entier",
+     "explication": "On décompose par divisions successives : $252 = 2^2 \\times 3^2 \\times 7$. Un diviseur s'écrit $2^a \\times 3^b \\times 7^c$ avec $0 \\leqslant a \\leqslant 2$, $0 \\leqslant b \\leqslant 2$, $0 \\leqslant c \\leqslant 1$.\n\n$$(2 + 1)(2 + 1)(1 + 1) = 18$$\n\n::: resultat\n$252$ a $18$ diviseurs positifs.\n:::\n\n::: attention Erreur fréquente\nAdditionner les exposants ($2 + 2 + 1 = 5$) : on **multiplie** les $(\\alpha_i + 1)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/566/a3_corrige.png",
+      "w": 329,
+      "h": 177
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Décompositions",
+     "partie": "Décomposition en facteurs premiers",
+     "enonce": "Associer chaque entier à sa décomposition en facteurs premiers.",
+     "gauche": [
+      "$180$",
+      "$196$",
+      "$231$",
+      "$250$"
+     ],
+     "droite": [
+      "$2^2 \\times 3^2 \\times 5$",
+      "$2^2 \\times 7^2$",
+      "$3 \\times 7 \\times 11$",
+      "$2 \\times 5^3$"
+     ],
+     "explication": "On divise successivement par les plus petits premiers possibles :\n\n- $180 = 2 \\times 90 = 2^2 \\times 45 = 2^2 \\times 3^2 \\times 5$ ;\n- $196 = 4 \\times 49 = 2^2 \\times 7^2$ ;\n- $231 = 3 \\times 77 = 3 \\times 7 \\times 11$ ;\n- $250 = 2 \\times 125 = 2 \\times 5^3$.\n\n::: resultat\n$2^2 \\times 3^2 \\times 5$ ; $2^2 \\times 7^2$ ; $3 \\times 7 \\times 11$ ; $2 \\times 5^3$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à un facteur non premier, comme $180 = 4 \\times 45$.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Premiers et décomposition",
+     "partie": "Décomposition en facteurs premiers",
+     "enonce": "Cocher les affirmations **vraies** ($n$ est un entier).",
+     "choix": [
+      "Si $7$ divise $3n$, alors $7$ divise $n$.",
+      "Pour $n \\geqslant 3$, $n^2 - 1$ n'est jamais premier.",
+      "$\\mathrm{PGCD}(252, 180) = 2^2 \\times 3^2 \\times 5 \\times 7$.",
+      "$441 = 3^2 \\times 7^2$ est le carré d'un entier.",
+      "Il existe un plus grand nombre premier."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- $7$ est premier et ne divise pas $3$ (théorème de Gauss).\n- $n^2 - 1 = (n - 1)(n + 1)$, avec $n - 1 \\geqslant 2$ et $n + 1 \\geqslant 2$.\n- Faux : le PGCD prend les facteurs **communs** avec les plus petits exposants : $2^2 \\times 3^2 = 36$.\n- Tous les exposants sont pairs : $441 = 21^2$.\n- Faux : il existe une infinité de nombres premiers.\n\n::: resultat\nVraies : Gauss avec $7$, $n^2 - 1$ composé, et $441 = 21^2$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Petit théorème de Fermat",
+   "intro": "Restes de grandes puissances, hypothèses du théorème et test de Fermat.",
+   "duree": 8,
+   "parties": [
+    "Petit théorème de Fermat"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Appliquer Fermat",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "D'après le petit théorème de Fermat, $3^{10}$ est congru modulo $11$ à :",
+     "choix": [
+      "$1$",
+      "$3$",
+      "$10$",
+      "$0$"
+     ],
+     "bonne": 0,
+     "explication": "$11$ est premier et ne divise pas $3$ : $3^{11 - 1} \\equiv 1 \\pmod{11}$.\n\n::: resultat\n$3^{10} \\equiv 1 \\pmod{11}$.\n:::\n\n::: attention Erreur fréquente\nConfondre avec $a^p \\equiv a$ : c'est $3^{11} \\equiv 3$, pas $3^{10}$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Hypothèse de Fermat",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Pour tout entier $a$, $a^{12} \\equiv 1 \\pmod{13}$.",
+     "reponse": false,
+     "explication": "Il faut que $13$ ne divise pas $a$. Pour $a = 13$ : $13^{12} \\equiv 0 \\pmod{13}$.\n\n::: resultat\nFaux. En revanche, $a^{13} \\equiv a \\pmod{13}$ est vrai pour **tout** entier $a$.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Grande puissance",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Quel est le reste de la division euclidienne de $3^{2026}$ par $11$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un entier",
+     "explication": "$11$ est premier et ne divise pas $3$ : $3^{10} \\equiv 1 \\pmod{11}$. Comme $2026 = 10 \\times 202 + 6$ :\n\n$$3^{2026} = \\left(3^{10}\\right)^{202} \\times 3^6 \\equiv 3^6 = 729 \\pmod{11}$$\n\net $729 = 11 \\times 66 + 3$.\n\n::: resultat\nLe reste est $3$ (on pouvait aussi utiliser la période $5$ : $3^5 = 243 \\equiv 1$).\n:::\n\n::: attention Erreur fréquente\nRéduire l'exposant modulo $11$ au lieu de modulo $10 = p - 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/566/b3_corrige.png",
+      "w": 437,
+      "h": 106
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Méthode avec Fermat",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Remettre dans l'ordre le calcul du reste de $3^{100}$ dans la division par $17$.",
+     "etapes": [
+      "$17$ est premier et ne divise pas $3$",
+      "Donc $3^{16} \\equiv 1 \\pmod{17}$ (Fermat)",
+      "$100 = 16 \\times 6 + 4$",
+      "$3^{100} = \\left(3^{16}\\right)^6 \\times 3^4$",
+      "$3^{100} \\equiv 3^4 = 81 \\equiv 13 \\pmod{17}$"
+     ],
+     "explication": "Vérifier les hypothèses, appliquer Fermat, diviser l'exposant par $p - 1$, conclure.\n\n::: resultat\nLe reste de $3^{100}$ modulo $17$ est $13$ ($81 = 4 \\times 17 + 13$).\n:::\n\n::: attention Erreur fréquente\nDiviser l'exposant par $17$ au lieu de $16$.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Test de Fermat",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$2^{340} \\equiv 1 \\pmod{341}$ prouve que $341$ est premier.",
+      "En Python, `pow(2, 14, 15)` renvoie `4`, ce qui prouve que $15$ n'est pas premier.",
+      "Pour tout entier $n$, $n^7 - n$ est divisible par $7$.",
+      "Si $p$ est premier, $a^p \\equiv a \\pmod{p}$ pour tout entier $a$.",
+      "La période des restes de $2^k$ modulo $7$ est $6$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      3
+     ],
+     "explication": "- Faux : la réciproque de Fermat est fausse ; $341 = 11 \\times 31$.\n- Si $15$ était premier, on aurait $2^{14} \\equiv 1 \\pmod{15}$ ; or on obtient $4$ (contraposée de Fermat).\n- Fermat avec $p = 7$ : $n^7 \\equiv n \\pmod{7}$.\n- C'est la seconde forme du théorème.\n- Faux : $2^3 = 8 \\equiv 1 \\pmod{7}$, la période est $3$, un diviseur de $6$.\n\n::: resultat\nVraies : le test sur $15$, $7 \\mid n^7 - n$, et $a^p \\equiv a$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Le chiffrement RSA",
+   "intro": "Clés publique et secrète, chiffrer et déchiffrer, pourquoi le système marche.",
+   "duree": 8,
+   "parties": [
+    "Chiffrement RSA"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les clés",
+     "partie": "Chiffrement RSA",
+     "enonce": "Dans le chiffrement RSA, la clé **publique**, connue de tous, est :",
+     "choix": [
+      "le couple $(n\\,;e)$",
+      "le couple $(p\\,;q)$",
+      "l'entier $d$",
+      "le couple $(n\\,;d)$"
+     ],
+     "bonne": 0,
+     "explication": "$n = pq$ et $e$ sont publiés : tout le monde peut chiffrer. $p$, $q$ et $d$ restent secrets : seul le destinataire peut déchiffrer.\n\n::: resultat\nLa clé publique est $(n\\,;e)$.\n:::\n\n::: attention Erreur fréquente\nPublier $d$ : c'est la clé **secrète** de déchiffrement.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Fabriquer n",
+     "partie": "Chiffrement RSA",
+     "enonce": "Avec $p = 5$ et $q = 11$, on a $n = 55$ et $(p - 1)(q - 1) = 40$.",
+     "reponse": true,
+     "explication": "$n = 5 \\times 11 = 55$ et $(5 - 1)(11 - 1) = 4 \\times 10 = 40$.\n\n::: resultat\nVrai.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Clé secrète",
+     "partie": "Chiffrement RSA",
+     "enonce": "Avec $n = 55$ et $e = 3$, la clé secrète $d$ est l'inverse de $3$ modulo $40$, avec $0 < d < 40$. Donner $d$.",
+     "nature": "nombre",
+     "reponses": [
+      "27"
+     ],
+     "placeholder": "un entier",
+     "explication": "On cherche $d$ tel que $3d \\equiv 1 \\pmod{40}$. Bézout : $40 = 3 \\times 13 + 1$, donc $1 = 40 - 3 \\times 13$, soit $3 \\times (-13) \\equiv 1 \\pmod{40}$, et $-13 \\equiv 27$.\n\n::: resultat\n$d = 27$ ($3 \\times 27 = 81 = 2 \\times 40 + 1$).\n:::\n\n::: attention Erreur fréquente\nDonner $-13$ ou $13$ : on veut un inverse positif, ici $-13 + 40 = 27$.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Calculs avec pow",
+     "partie": "Chiffrement RSA",
+     "enonce": "En Python, `pow(a, k, n)` renvoie le reste de $a^k$ modulo $n$. Associer chaque appel à sa valeur.",
+     "gauche": [
+      "`pow(2, 3, 55)`",
+      "`pow(8, 27, 55)`",
+      "`pow(3, 4, 5)`",
+      "`pow(7, 3, 55)`"
+     ],
+     "droite": [
+      "`8`",
+      "`2`",
+      "`1`",
+      "`13`"
+     ],
+     "explication": "- $2^3 = 8$ : chiffrement du message $m = 2$.\n- Déchiffrement de $c = 8$ avec $d = 27$ : on retrouve $m = 2$.\n- Fermat : $5$ est premier et ne divise pas $3$, donc $3^4 \\equiv 1 \\pmod{5}$.\n- $7^3 = 343 = 6 \\times 55 + 13$.\n\n::: resultat\n`8` ; `2` ; `1` ; `13`.\n:::\n\n::: attention Erreur fréquente\nPenser que le déchiffrement donne un autre nombre : c'est tout l'intérêt de RSA, $c^d \\equiv m \\pmod{n}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/566/c4_corrige.png",
+      "w": 423,
+      "h": 130
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Pourquoi RSA marche",
+     "partie": "Chiffrement RSA",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$e$ doit être premier avec $(p - 1)(q - 1)$ pour que $d$ existe.",
+      "Connaissant $n = pq$, il est facile de retrouver $p$ et $q$ quand ils ont des centaines de chiffres.",
+      "Le déchiffrement redonne $m$ car $m^{ed} \\equiv m \\pmod{n}$.",
+      "Avec $n = 55$ et $e = 3$, le message $m = 2$ est chiffré en $c = 8$.",
+      "Avec $n = 55$, on peut choisir $e = 4$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- $d$ est un inverse de $e$ modulo $(p - 1)(q - 1)$ : il existe si et seulement si leur PGCD vaut $1$.\n- Faux : factoriser un très grand $n$ est hors de portée ; c'est ce qui rend RSA sûr.\n- Petit théorème de Fermat modulo $p$ et modulo $q$, puis corollaire de Gauss.\n- $2^3 = 8 < 55$.\n- Faux : $\\mathrm{PGCD}(4, 40) = 4 \\neq 1$.\n\n::: resultat\nVraies : la condition sur $e$, $m^{ed} \\equiv m$, et le chiffrement $c = 8$.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : 2730 divise n¹³ − n",
+   "intro": "Une épreuve type bac en 8 questions : décomposition, petit théorème de Fermat, corollaire du théorème de Gauss et chiffre des unités.",
+   "duree": 25,
+   "parties": [
+    "Nombres premiers",
+    "Décomposition en facteurs premiers",
+    "Petit théorème de Fermat"
+   ],
+   "contexte": "On veut démontrer que, pour tout entier $n$, l'entier\n\n$$n^{13} - n$$\n\nest divisible par $2730$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Décomposer 2730",
+     "partie": "Décomposition en facteurs premiers",
+     "enonce": "La décomposition de $2730$ en facteurs premiers est :",
+     "choix": [
+      "$2 \\times 3 \\times 5 \\times 7 \\times 13$",
+      "$2 \\times 3^2 \\times 5 \\times 7 \\times 13$",
+      "$2 \\times 5 \\times 7 \\times 39$",
+      "$2 \\times 3 \\times 5 \\times 91$"
+     ],
+     "bonne": 0,
+     "explication": "$2730 = 2 \\times 1365 = 2 \\times 3 \\times 455 = 2 \\times 3 \\times 5 \\times 91 = 2 \\times 3 \\times 5 \\times 7 \\times 13$.\n\n::: resultat\n$2730 = 2 \\times 3 \\times 5 \\times 7 \\times 13$ : cinq nombres premiers distincts.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $91$ ou à $39$, qui ne sont pas premiers ($91 = 7 \\times 13$, $39 = 3 \\times 13$).\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le cas p = 13",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Pour tout entier $n$, $13$ divise $n^{13} - n$.",
+     "reponse": true,
+     "explication": "$13$ est premier : le petit théorème de Fermat donne $n^{13} \\equiv n \\pmod{13}$ pour **tout** entier $n$.\n\n::: resultat\nVrai.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un exemple",
+     "partie": "Décomposition en facteurs premiers",
+     "enonce": "Donner le quotient de $2^{13} - 2$ par $2730$.",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un entier",
+     "explication": "$2^{13} = 8\\,192$, donc $2^{13} - 2 = 8\\,190 = 3 \\times 2\\,730$.\n\n::: resultat\nLe quotient est $3$ : sur cet exemple, $2730$ divise bien $n^{13} - n$.\n:::\n\n::: attention Erreur fréquente\nSe tromper sur $2^{13}$ : $2^{10} = 1\\,024$, donc $2^{13} = 1\\,024 \\times 8 = 8\\,192$.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Le cas p = 7",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Remettre dans l'ordre la démonstration : $7$ divise $n^{13} - n$ pour tout entier $n$.",
+     "etapes": [
+      "$7$ est premier : $n^7 \\equiv n \\pmod{7}$ pour tout entier $n$ (Fermat)",
+      "On écrit $n^{13} = n^7 \\times n^6$",
+      "Donc $n^{13} \\equiv n \\times n^6 = n^7 \\pmod{7}$",
+      "Comme $n^7 \\equiv n$, on obtient $n^{13} \\equiv n \\pmod{7}$"
+     ],
+     "explication": "On utilise deux fois $n^7 \\equiv n \\pmod{7}$, sans avoir à distinguer le cas où $7$ divise $n$.\n\n::: resultat\n$7$ divise $n^{13} - n$ pour tout entier $n$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $n^6 \\equiv 1$ sans préciser que $7$ ne divise pas $n$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Les autres facteurs",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Si $5$ ne divise pas $n$, alors $n^{13} = n \\times \\left(n^4\\right)^3 \\equiv n \\pmod{5}$.",
+      "Le même raisonnement montre que $11$ divise $n^{13} - n$ pour tout $n$.",
+      "$2$, $3$, $5$, $7$ et $13$ sont premiers entre eux deux à deux.",
+      "Comme $2$, $3$, $5$, $7$ et $13$ divisent $n^{13} - n$, leur produit $2730$ le divise aussi.",
+      "$n^{13} - n$ est divisible par $11$ pour tout entier $n$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- Fermat : $n^4 \\equiv 1 \\pmod{5}$ ; et si $5 \\mid n$, les deux membres sont nuls modulo $5$.\n- Faux : il faudrait que $11 - 1 = 10$ divise $12$, ce qui n'est pas le cas.\n- Ce sont des nombres premiers distincts.\n- Corollaire du théorème de Gauss, appliqué de proche en proche.\n- Faux : pour $n = 2$, $8\\,190 = 11 \\times 744 + 6$.\n\n::: resultat\nVraies : le cas $p = 5$, les premiers deux à deux premiers entre eux, et la conclusion $2730 \\mid n^{13} - n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/566/x5_corrige.png",
+      "w": 405,
+      "h": 135
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Chiffre des unités",
+     "partie": "Petit théorème de Fermat",
+     "enonce": "Quel est le chiffre des unités de $7^{13}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "7"
+     ],
+     "placeholder": "un chiffre",
+     "explication": "$2$ et $5$ divisent $n^{13} - n$ (ce sont des facteurs de $2730$), donc $10$ aussi : $n^{13} \\equiv n \\pmod{10}$.\n\n::: resultat\n$7^{13}$ se termine par $7$, comme $7$.\n:::\n\n::: attention Erreur fréquente\nCalculer les puissances de $7$ une à une et se tromper de période : la période des unités de $7^k$ est $4$, et $13 = 4 \\times 3 + 1$ confirme le $7$.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Interpréter",
+     "partie": "Nombres premiers",
+     "enonce": "Pour tout entier naturel $n$, les entiers $n^{13}$ et $n$ ont le même chiffre des unités, car :",
+     "choix": [
+      "$10$ divise $n^{13} - n$",
+      "$13$ divise $n^{13} - n$",
+      "$n^{13}$ est un multiple de $n$",
+      "$10$ est premier"
+     ],
+     "bonne": 0,
+     "explication": "Deux entiers naturels ont le même chiffre des unités si et seulement si leur différence est divisible par $10$. Ici $10 = 2 \\times 5$ divise $2730$, donc $n^{13} - n$.\n\n::: resultat\n$10$ divise $n^{13} - n$.\n:::\n\n::: attention Erreur fréquente\nInvoquer $13 \\mid n^{13} - n$ : c'est vrai, mais cela ne dit rien du chiffre des unités.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Diviseurs de 2730",
+     "partie": "Décomposition en facteurs premiers",
+     "enonce": "Combien l'entier $2730$ a-t-il de diviseurs positifs ?",
+     "nature": "nombre",
+     "reponses": [
+      "32"
+     ],
+     "placeholder": "un entier",
+     "explication": "$2730 = 2^1 \\times 3^1 \\times 5^1 \\times 7^1 \\times 13^1$ : chaque exposant vaut $1$.\n\n$$(1 + 1)^5 = 32$$\n\n::: resultat\n$2730$ a $32$ diviseurs positifs, et chacun divise $n^{13} - n$ pour tout $n$.\n:::\n\n::: attention Erreur fréquente\nCompter seulement les $5$ facteurs premiers : les diviseurs sont tous les produits de certains d'entre eux.\n:::"
+    }
+   ]
+  }
+ ]
+}

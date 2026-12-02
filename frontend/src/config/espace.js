@@ -60,9 +60,42 @@ export function appliquerExemple(progression) {
     ...progression,
     chapitres,
     a_revoir,
+    assiduite: assiduiteExemple(),
     derniere_activite: recent
       ? { notion_id: recent.id, notion: recent.titre, exercice_id: null, quand: new Date(maintenant - 3600000 * 5).toISOString() }
       : null
+  }
+}
+
+// Objectif du jour d'exemple : 4 jours de série, 12 XP aujourd'hui, niveau 6
+export function assiduiteExemple() {
+  const aujourdhui = new Date()
+  const lundi = new Date(aujourdhui)
+  lundi.setDate(aujourdhui.getDate() - ((aujourdhui.getDay() + 6) % 7))
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  const semaine = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(lundi)
+    d.setDate(lundi.getDate() + i)
+    const ecart = Math.round((d - aujourdhui) / 86400000)
+    const passe = iso(d) < iso(aujourdhui)
+    return { jour: iso(d), xp: passe ? (ecart === -5 ? 6 : 24) : iso(d) === iso(aujourdhui) ? 12 : 0, atteint: passe && ecart !== -5, aujourd_hui: iso(d) === iso(aujourdhui), futur: iso(d) > iso(aujourdhui) }
+  })
+  return {
+    objectif: 20,
+    xp_jour: 12,
+    objectif_atteint: false,
+    serie: 4,
+    meilleure_serie: 9,
+    joker_disponible: true,
+    semaine,
+    jours_atteints_semaine: semaine.filter((j) => j.atteint).length,
+    xp_semaine: semaine.reduce((t, j) => t + j.xp, 0),
+    niveau: { numero: 6, nom: 'Confirmé', xp: 410, xp_debut: 360, xp_suivant: 490, xp_restants: 80, progression: 38 },
+    badges: [
+      { cle: 'chapitre:1', type: 'chapitre', titre: 'Chapitre maîtrisé', detail: 'Fonction exponentielle' },
+      { cle: 'serie:7', type: 'serie', titre: 'Série de 7 jours', detail: 'Objectif du jour atteint 7 jours de suite' }
+    ],
+    chapitres_maitrises: 1
   }
 }
 

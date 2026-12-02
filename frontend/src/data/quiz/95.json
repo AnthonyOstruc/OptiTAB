@@ -1,0 +1,455 @@
+{
+ "notion": 95,
+ "titre": "Combinatoire et dénombrement",
+ "parties": [
+  "Principes de dénombrement",
+  "k-uplets et parties d'un ensemble",
+  "Arrangements et permutations",
+  "Combinaisons et triangle de Pascal",
+  "Choisir le bon modèle"
+ ],
+ "quiz": [
+  {
+   "titre": "Principes, listes et arrangements",
+   "intro": "Additionner ou multiplier, compter des k-uplets, des parties, des arrangements et des anagrammes.",
+   "duree": 6,
+   "parties": [
+    "Principes de dénombrement",
+    "k-uplets et parties d'un ensemble",
+    "Arrangements et permutations"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Principe multiplicatif",
+     "partie": "Principes de dénombrement",
+     "enonce": "Un restaurant propose $4$ entrées, $5$ plats et $3$ desserts. Combien de menus « entrée, plat, dessert » peut-on composer ?",
+     "nature": "nombre",
+     "reponses": [
+      "60"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Un menu est une suite de trois choix indépendants : on **multiplie** les nombres de possibilités.\n\n$$4 \\times 5 \\times 3 = 60$$\n\n::: resultat\nOn peut composer $60$ menus.\n:::\n\n::: attention Erreur fréquente\nAdditionner ($4 + 5 + 3 = 12$) : on additionne pour un choix **ou** un autre, on multiplie pour un choix **et** un autre.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "k-uplets",
+     "partie": "k-uplets et parties d'un ensemble",
+     "enonce": "Combien de « mots » de $3$ lettres (sens ou non) peut-on écrire avec les $26$ lettres de l'alphabet, les répétitions étant permises ?",
+     "choix": [
+      "$26^{3} = 17\\,576$",
+      "$26 \\times 25 \\times 24 = 15\\,600$",
+      "$\\binom{26}{3} = 2\\,600$",
+      "$3 \\times 26 = 78$"
+     ],
+     "bonne": 0,
+     "explication": "L'ordre compte (« ABC » $\\neq$ « CBA ») et les répétitions sont permises : on compte des $3$-uplets d'un ensemble à $26$ éléments, soit $n^{k}$.\n\n::: resultat\n$26^{3} = 17\\,576$ mots.\n:::\n\n::: attention Erreur fréquente\nPrendre $26 \\times 25 \\times 24$ : ce calcul interdit les répétitions (« AAB » ne serait pas compté).\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Nombre de parties",
+     "partie": "k-uplets et parties d'un ensemble",
+     "enonce": "Un ensemble à $6$ éléments possède $64$ parties (la partie vide et l'ensemble lui-même comprises).",
+     "reponse": true,
+     "explication": "Pour chacun des $6$ éléments, on décide s'il appartient ou non à la partie : $2$ choix à chaque fois, d'où $2^{6}$ parties.\n\n::: resultat\nVrai : $2^{6} = 64$.\n:::\n\n::: attention Erreur fréquente\nRépondre $6^{2} = 36$ ou $12$ : c'est $2$ (oui ou non) puissance le nombre d'éléments.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Arrangements",
+     "partie": "Arrangements et permutations",
+     "enonce": "Un club de $12$ membres élit un président, un secrétaire et un trésorier (trois personnes différentes). Combien de bureaux sont possibles ?",
+     "nature": "nombre",
+     "reponses": [
+      "1320"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Les postes sont distincts (l'ordre compte) et une personne n'a qu'un poste (pas de répétition) : $3$-uplets d'éléments distincts.\n\n$$12 \\times 11 \\times 10 = \\frac{12!}{9!}$$\n\n::: resultat\n$1\\,320$ bureaux possibles.\n:::\n\n::: attention Erreur fréquente\nCompter $\\binom{12}{3} = 220$ : ce nombre ignore **qui** occupe quel poste.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/95/a4_corrige.png",
+      "w": 340,
+      "h": 98
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Factorielles et anagrammes",
+     "partie": "Arrangements et permutations",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Le mot « NOMBRE » a $6! = 720$ anagrammes.",
+      "$0! = 0$.",
+      "Pour tout entier $n \\ge 0$, $(n + 1)! = (n + 1) \\times n!$.",
+      "$\\dfrac{5!}{3!} = 20$.",
+      "Le mot « ELLE » a $4! = 24$ anagrammes."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- « NOMBRE » a $6$ lettres **distinctes** : ses anagrammes sont les permutations, $6! = 720$.\n- Par convention, $0! = 1$.\n- $(n + 1)! = 1 \\times 2 \\times \\cdots \\times n \\times (n + 1)$.\n- $\\dfrac{5!}{3!} = 5 \\times 4 = 20$.\n- « ELLE » contient deux E et deux L identiques : $\\dfrac{4!}{2! \\times 2!} = 6$ anagrammes seulement.\n\n::: resultat\nVraies : « NOMBRE » a $720$ anagrammes, $(n + 1)! = (n + 1) \\times n!$, et $\\frac{5!}{3!} = 20$.\n:::\n\n::: attention Erreur fréquente\nAppliquer $n!$ à un mot dont des lettres se répètent : échanger deux lettres identiques ne crée pas un nouveau mot.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Combinaisons et triangle de Pascal",
+   "intro": "Calculer « k parmi n », symétrie, chemins sur un quadrillage et relation de Pascal.",
+   "duree": 7,
+   "parties": [
+    "Combinaisons et triangle de Pascal"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calculer un coefficient binomial",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "$\\dbinom{8}{2}$ est égal à :",
+     "choix": [
+      "$28$",
+      "$56$",
+      "$16$",
+      "$64$"
+     ],
+     "bonne": 0,
+     "explication": "$$\\binom{8}{2} = \\frac{8 \\times 7}{2} = \\frac{56}{2}$$\n\n::: resultat\n$\\dbinom{8}{2} = 28$ (le nombre de paires dans un ensemble de $8$ éléments).\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $2! = 2$ ($56$ compte les couples **ordonnés**).\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Symétrie",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "$\\dbinom{12}{9} = \\dbinom{12}{3}$.",
+     "reponse": true,
+     "explication": "Symétrie : $\\binom{n}{k} = \\binom{n}{n - k}$. Choisir les $9$ éléments que l'on prend revient à choisir les $3$ que l'on laisse.\n\n::: resultat\nVrai : les deux valent $220$.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Coefficients binomiaux",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "Associer chaque coefficient binomial à sa valeur.",
+     "gauche": [
+      "$\\dbinom{5}{2}$",
+      "$\\dbinom{6}{3}$",
+      "$\\dbinom{9}{1}$",
+      "$\\dbinom{10}{0}$"
+     ],
+     "droite": [
+      "$10$",
+      "$20$",
+      "$9$",
+      "$1$"
+     ],
+     "explication": "- $\\binom{5}{2} = \\frac{5 \\times 4}{2} = 10$ ;\n- $\\binom{6}{3} = \\frac{6 \\times 5 \\times 4}{6} = 20$ (ou $10 + 10$ par la relation de Pascal) ;\n- $\\binom{9}{1} = 9$ : choisir un élément parmi $9$ ;\n- $\\binom{10}{0} = 1$ : une seule partie vide.\n\n::: resultat\n$10$ ; $20$ ; $9$ ; $1$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\binom{10}{0} = 0$ : il y a exactement **une** façon de ne rien choisir.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/95/b3_corrige.png",
+      "w": 386,
+      "h": 253
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Chemins sur un quadrillage",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "On va de $O$ à $A$ sur le quadrillage (figure) par des pas d'une unité vers la droite (D) ou vers le haut (H). Combien y a-t-il de chemins ?",
+     "figure": {
+      "src": "/quiz/95/b4_enonce.png",
+      "w": 324,
+      "h": 169
+     },
+     "nature": "nombre",
+     "reponses": [
+      "15"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Un chemin est un mot de $6$ lettres : $4$ lettres D et $2$ lettres H. Il est déterminé par les **positions** des $2$ lettres H parmi les $6$.\n\n$$\\binom{6}{2} = \\frac{6 \\times 5}{2} = 15$$\n\n::: resultat\nIl y a $15$ chemins de $O$ à $A$.\n:::\n\n::: attention Erreur fréquente\nCompter $4 \\times 2 = 8$ ou $6! = 720$ : les lettres D sont identiques entre elles, seules les places des H comptent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/95/b4_corrige.png",
+      "w": 378,
+      "h": 200
+     }
+    },
+    {
+     "id": "b5",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Relation de Pascal",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "Remettre dans l'ordre la démonstration de la relation de Pascal $\\dbinom{n}{k} = \\dbinom{n - 1}{k - 1} + \\dbinom{n - 1}{k}$.",
+     "etapes": [
+      "On fixe un élément $a$ d'un ensemble $E$ à $n$ éléments.",
+      "Les parties de $E$ à $k$ éléments se répartissent en deux familles disjointes : celles qui contiennent $a$ et celles qui ne le contiennent pas.",
+      "Il y en a respectivement $\\binom{n - 1}{k - 1}$ (on choisit les $k - 1$ autres éléments) et $\\binom{n - 1}{k}$.",
+      "Par le principe additif, $\\binom{n}{k} = \\binom{n - 1}{k - 1} + \\binom{n - 1}{k}$."
+     ],
+     "explication": "Démonstration par **double comptage** : on trie les parties selon qu'elles contiennent ou non un élément fixé, puis on additionne (familles disjointes).\n\n::: resultat\nÉlément fixé → deux familles disjointes → les compter → principe additif.\n:::\n\n::: attention Erreur fréquente\nAdditionner sans vérifier que les deux familles sont **disjointes** : sinon des parties seraient comptées deux fois.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Choisir le bon modèle",
+   "intro": "Ordre ou non, répétitions ou non : urnes, comités, équipes et vrai-faux du bac.",
+   "duree": 7,
+   "parties": [
+    "Choisir le bon modèle"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Reconnaître le modèle",
+     "partie": "Choisir le bon modèle",
+     "enonce": "Associer chaque situation au nombre qui la dénombre.",
+     "gauche": [
+      "un code de 3 chiffres (répétitions permises)",
+      "un podium (or, argent, bronze) parmi 7 coureurs",
+      "le rangement de 6 livres sur une étagère",
+      "une équipe de 4 joueurs parmi 9"
+     ],
+     "droite": [
+      "$10^{3}$",
+      "$7 \\times 6 \\times 5$",
+      "$6!$",
+      "$\\dbinom{9}{4}$"
+     ],
+     "explication": "Deux questions : l'ordre compte-t-il ? les répétitions sont-elles possibles ?\n\n- Code : ordre, répétitions : $3$-uplets, $10^{3} = 1\\,000$.\n- Podium : ordre, sans répétition : arrangements, $210$.\n- Rangement : tous les éléments dans un ordre : permutations, $6! = 720$.\n- Équipe : sans ordre : combinaisons, $\\binom{9}{4} = 126$.\n\n::: resultat\nCode $\\to 10^{3}$ ; podium $\\to 7 \\times 6 \\times 5$ ; rangement $\\to 6!$ ; équipe $\\to \\binom{9}{4}$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $\\binom{n}{k}$ pour un podium : dans un podium, la place de chacun compte.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Tirage simultané",
+     "partie": "Choisir le bon modèle",
+     "enonce": "Une urne contient $6$ boules rouges et $4$ vertes. On tire simultanément $3$ boules. Quelle est la probabilité d'obtenir **exactement $2$ rouges** ?",
+     "nature": "nombre",
+     "reponses": [
+      "1/2"
+     ],
+     "placeholder": "une fraction",
+     "explication": "Tirage simultané : combinaisons, équiprobables.\n\n- Total : $\\binom{10}{3} = 120$.\n- Favorables : $2$ rouges parmi $6$ **et** $1$ verte parmi $4$ : $\\binom{6}{2} \\times \\binom{4}{1} = 15 \\times 4 = 60$.\n\n$$P = \\frac{60}{120}$$\n\n::: resultat\n$P = \\dfrac{1}{2}$\n:::\n\n::: attention Erreur fréquente\nOublier de choisir la troisième boule (la verte) : « exactement $2$ rouges » impose aussi $1$ verte.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Contrainte « au moins »",
+     "partie": "Choisir le bon modèle",
+     "enonce": "On forme un comité de $4$ personnes parmi $6$ hommes et $5$ femmes. Combien de comités comprennent **au moins une femme** ?",
+     "choix": [
+      "$315$",
+      "$330$",
+      "$600$",
+      "$15$"
+     ],
+     "bonne": 0,
+     "explication": "On passe au **complémentaire** : tous les comités, moins ceux sans femme.\n\n$$\\binom{11}{4} - \\binom{6}{4} = 330 - 15$$\n\n::: resultat\n$315$ comités comprennent au moins une femme.\n:::\n\n::: attention Erreur fréquente\nCompter « une femme parmi $5$, puis $3$ personnes parmi les $10$ autres » ($5 \\times 120 = 600$) : un comité avec plusieurs femmes est alors compté plusieurs fois.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Équipes non distinguées",
+     "partie": "Choisir le bon modèle",
+     "enonce": "De combien de façons peut-on répartir $8$ personnes en deux équipes de $4$, les deux équipes n'étant **pas distinguées** ?",
+     "nature": "nombre",
+     "reponses": [
+      "35"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Choisir la première équipe donne $\\binom{8}{4} = 70$ choix, et la seconde est alors formée des $4$ autres.\n\nMais les équipes ne sont pas distinguées : choisir $\\{A, B, C, D\\}$ ou choisir $\\{E, F, G, H\\}$ donne la **même** répartition. Chaque répartition est comptée deux fois.\n\n::: resultat\n$\\dfrac{70}{2} = 35$ répartitions.\n:::\n\n::: attention Erreur fréquente\nRépondre $70$ : ce nombre compte les répartitions en une équipe « rouge » et une équipe « bleue », qui sont distinguées.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vrai ou faux du bac",
+     "partie": "Choisir le bon modèle",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Le mot « RADAR » a $30$ anagrammes.",
+      "Il y a $9^{3}$ codes de $3$ chiffres tous distincts.",
+      "$\\displaystyle\\sum_{k=0}^{6} \\binom{6}{k} = 64$.",
+      "Le nombre de mains de $4$ cartes parmi $32$ est $32 \\times 31 \\times 30 \\times 29$.",
+      "Tirer successivement et sans remise $2$ boules parmi $5$ donne $20$ tirages."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- « RADAR » : $5$ lettres dont deux R et deux A : $\\dfrac{5!}{2! \\times 2!} = 30$.\n- Codes à chiffres distincts : $10 \\times 9 \\times 8 = 720$, et non $9^{3} = 729$.\n- Somme d'une ligne du triangle : $2^{6} = 64$.\n- Une main n'est pas ordonnée : $\\binom{32}{4} = 35\\,960$ ; le produit compte les tirages ordonnés.\n- Successifs sans remise : $5 \\times 4 = 20$.\n\n::: resultat\nVraies : « RADAR » a $30$ anagrammes, la somme vaut $64$, et il y a $20$ tirages successifs sans remise.\n:::\n\n::: attention Erreur fréquente\nMélanger les modèles : une main, un comité, un tirage simultané se comptent **sans ordre**.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le bureau d'une association",
+   "intro": "Une épreuve type bac en 8 questions : arrangements, combinaisons, complémentaire, probabilité, permutations et relation de Pascal.",
+   "duree": 25,
+   "parties": [
+    "Principes de dénombrement",
+    "Arrangements et permutations",
+    "Combinaisons et triangle de Pascal",
+    "Choisir le bon modèle"
+   ],
+   "contexte": "Une association compte $15$ membres : $9$ femmes et $6$ hommes.\n\n- Elle élit un **bureau** : un président, un trésorier et un secrétaire, trois personnes différentes.\n- Elle forme aussi des **comités** de $4$ membres, sans fonction particulière.",
+   "contexte_figure": {
+    "src": "/quiz/95/ex_contexte.png",
+    "w": 427,
+    "h": 67
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Nombre de bureaux",
+     "partie": "Arrangements et permutations",
+     "enonce": "Combien de bureaux différents peut-on élire ?",
+     "nature": "nombre",
+     "reponses": [
+      "2730"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Trois postes distincts, trois personnes différentes : $3$-uplets d'éléments distincts parmi $15$.\n\n$$15 \\times 14 \\times 13 = 2\\,730$$\n\n::: resultat\n$2\\,730$ bureaux possibles.\n:::\n\n::: attention Erreur fréquente\nCompter $\\binom{15}{3} = 455$ : ce nombre oublie que les postes sont différents.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/95/x1_corrige.png",
+      "w": 340,
+      "h": 98
+     }
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Nombre de comités",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "Le nombre de comités de $4$ membres est :",
+     "choix": [
+      "$\\dbinom{15}{4} = 1\\,365$",
+      "$15^{4} = 50\\,625$",
+      "$15 \\times 14 \\times 13 \\times 12 = 32\\,760$",
+      "$15 \\times 4 = 60$"
+     ],
+     "bonne": 0,
+     "explication": "Un comité est une **partie** à $4$ éléments : pas d'ordre, pas de répétition.\n\n$$\\binom{15}{4} = \\frac{15 \\times 14 \\times 13 \\times 12}{4!} = \\frac{32\\,760}{24} = 1\\,365$$\n\n::: resultat\n$1\\,365$ comités.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $4!$ : $32\\,760$ compte les listes **ordonnées** de $4$ membres.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Exactement 2 femmes",
+     "partie": "Choisir le bon modèle",
+     "enonce": "Combien de comités comprennent **exactement $2$ femmes** ?",
+     "nature": "nombre",
+     "reponses": [
+      "540"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On choisit $2$ femmes parmi $9$ **et** $2$ hommes parmi $6$ (les deux autres membres) : on multiplie.\n\n$$\\binom{9}{2} \\times \\binom{6}{2} = 36 \\times 15 = 540$$\n\n::: resultat\n$540$ comités ont exactement $2$ femmes.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $\\binom{9}{2} = 36$ : il faut aussi compléter le comité avec $2$ hommes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/95/x3_corrige.png",
+      "w": 306,
+      "h": 138
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Au moins une femme",
+     "partie": "Choisir le bon modèle",
+     "enonce": "Remettre dans l'ordre le calcul du nombre de comités comprenant **au moins une femme**.",
+     "etapes": [
+      "Nombre total de comités : $\\binom{15}{4} = 1\\,365$.",
+      "Comités sans aucune femme (que des hommes) : $\\binom{6}{4} = 15$.",
+      "Comités avec au moins une femme : $1\\,365 - 15 = 1\\,350$.",
+      "Probabilité qu'un comité tiré au hasard contienne au moins une femme : $\\dfrac{1\\,350}{1\\,365} = \\dfrac{90}{91}$."
+     ],
+     "explication": "« Au moins une » : on passe au **complémentaire** « aucune », plus simple à compter, puis on le retire du total.\n\n::: resultat\n$1\\,350$ comités, soit une probabilité de $\\dfrac{90}{91}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner « exactement $1$ », « exactement $2$ »… sans en oublier : c'est possible, mais beaucoup plus long et risqué.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Symétrie",
+     "partie": "Combinaisons et triangle de Pascal",
+     "enonce": "Il y a autant de comités de $4$ membres que de groupes de $11$ membres.",
+     "reponse": true,
+     "explication": "$\\binom{15}{4} = \\binom{15}{11}$ : choisir les $4$ membres du comité revient à choisir les $11$ qui n'en font pas partie.\n\n::: resultat\nVrai : il y en a $1\\,365$ dans les deux cas.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Probabilité",
+     "partie": "Choisir le bon modèle",
+     "enonce": "On tire au hasard un comité de $4$ membres (tous équiprobables). Quelle est la probabilité qu'il comprenne exactement $2$ femmes ? (fraction irréductible)",
+     "nature": "nombre",
+     "reponses": [
+      "36/91"
+     ],
+     "placeholder": "une fraction",
+     "explication": "Même modèle (combinaisons) au numérateur et au dénominateur :\n\n$$P = \\frac{540}{1\\,365} = \\frac{36}{91}$$\n\n(on simplifie par $15$).\n\n::: resultat\n$P = \\dfrac{36}{91} \\approx 0{,}396$\n:::\n\n::: attention Erreur fréquente\nDiviser par le nombre de **bureaux** ($2\\,730$) : numérateur et dénominateur doivent compter le même type d'objet.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Photo de groupe",
+     "partie": "Arrangements et permutations",
+     "enonce": "Les $15$ membres posent en ligne pour une photo, les $9$ femmes à gauche et les $6$ hommes à droite. Le nombre de photos différentes est :",
+     "choix": [
+      "$9! \\times 6!$",
+      "$15!$",
+      "$9 \\times 6$",
+      "$\\dbinom{15}{9}$"
+     ],
+     "bonne": 0,
+     "explication": "On range les $9$ femmes dans les $9$ places de gauche ($9!$ façons) **et** les $6$ hommes dans les $6$ places de droite ($6!$ façons).\n\n::: resultat\n$9! \\times 6! = 362\\,880 \\times 720 = 261\\,273\\,600$ photos.\n:::\n\n::: attention Erreur fréquente\nRépondre $15!$ : ce nombre autorise toutes les positions, sans la contrainte « femmes à gauche ».\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Synthèse",
+     "partie": "Principes de dénombrement",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "L'ensemble des $15$ membres possède $2^{15} = 32\\,768$ parties.",
+      "$\\dbinom{15}{4} = \\dbinom{14}{3} + \\dbinom{14}{4}$.",
+      "Il y a $9 \\times 14 \\times 13 = 1\\,638$ bureaux dont le président est une femme.",
+      "Il y a $15^{4}$ comités de $4$ membres."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- Nombre de parties d'un ensemble à $15$ éléments : $2^{15}$.\n- Relation de Pascal : $\\binom{14}{3} + \\binom{14}{4} = 364 + 1\\,001 = 1\\,365$.\n- Président : $9$ choix (une femme), puis trésorier : $14$, secrétaire : $13$.\n- Un comité n'est pas ordonné et sans répétition : $\\binom{15}{4}$, pas $15^{4}$.\n\n::: resultat\nVraies : $2^{15}$ parties, la relation de Pascal, et $1\\,638$ bureaux présidés par une femme.\n:::\n\n::: attention Erreur fréquente\nUtiliser $n^{k}$ dès qu'on choisit $k$ éléments : il suppose l'ordre **et** les répétitions.\n:::"
+    }
+   ]
+  }
+ ]
+}

@@ -54,6 +54,7 @@
       </ProfDevoirs>
 
       <div class="pv-grid">
+        <ObjectifJour v-if="progression?.assiduite" :assiduite="progression.assiduite" suivi :prenom="eleve?.first_name || ''" />
         <section class="es-card pv-card" aria-labelledby="pv-rev">
           <h2 id="pv-rev" class="pv-title">Points à revoir</h2>
           <ul v-if="aRevoir.length" class="pv-list">
@@ -84,7 +85,7 @@
           <p v-else class="pv-muted">Pas encore d’exercice fait.</p>
         </section>
 
-        <QuizNotes v-if="avecQuiz" class="pv-wide" :chapitres="chapitres" parent />
+        <QuizNotes v-if="avecQuiz" class="pv-wide" :chapitres="chapitres" parent :lien-bulletin="`/professeur/eleve/${$route.params.childId}/bulletin`" />
       </div>
 
       <ProfEnvoi :eleve-id="eleveId" :prenom="eleve.first_name" />
@@ -102,6 +103,7 @@ import ProfDevoirs from '@/components/espace/ProfDevoirs.vue'
 import ProfEnvoi from '@/components/espace/ProfEnvoi.vue'
 import ProfExercice from '@/components/espace/ProfExercice.vue'
 import QuizNotes from '@/components/espace/QuizNotes.vue'
+import ObjectifJour from '@/components/espace/ObjectifJour.vue'
 import { getChildOverview, getChildProgression } from '@/api/progression'
 import { useChoixExercices } from '@/composables/useChoixExercices'
 import { depuis, initiales, pourcent } from '@/utils/espaceFormat'

@@ -10,12 +10,20 @@ publiés, exercices faits, acquis et à revoir, date de la dernière activité.
 Ajoute la liste des derniers exercices « à revoir » et le dernier chapitre
 travaillé, pour proposer « Reprendre où tu t'es arrêté ».
 
-Quiz de chapitre : chaque chapitre porte sa dernière et sa meilleure note
-(sur 20) ; `quiz_recents` liste les derniers quiz passés.
+Quiz de chapitre : chaque chapitre a 3 quiz de 5 questions (numéros 1, 2, 3) et
+un exercice complet (numéro 4) ; consigne du 2026-12-02. Pour chaque chapitre, `quiz` donne la note de chaque
+quiz (`par_quiz` : dernière, meilleure, passages) et, pour le chapitre, la
+moyenne des dernières notes des quiz passés (`derniere`) et des meilleures
+(`meilleure`) ; `quiz_recents` liste les derniers quiz passés.
 POST /api/users/me/quiz-resultats/  -> enregistre la note d'un quiz complet.
+XP (barème dans users/xp.py) : 2 par bonne réponse de PLUS que la meilleure note
+du quiz (donc toutes au premier passage), +5 au premier sans-faute ; refaire un
+quiz sans progresser ne rapporte rien. `assiduite` : objectif du jour, série,
+semaine, niveau et badges (élève, parents, professeur).
 """
 from decimal import Decimal, ROUND_HALF_UP
 
+from django.db import transaction
 from django.db.models import Count, Max, Q
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -25,14 +33,46 @@ from core.services import ResponseService
 from curriculum.models import Exercice, Notion
 from suivis.models import ResultatQuizChapitre, SuiviExercice
 from users.acces_suivi import peut_suivre
-from users.models import CustomUser
+from users.models import CustomUser, UserNotification
+from users.xp import (
+    EPREUVE_MAITRISE, EPREUVE_NUMERO, QUIZ_XP_PAR_BONNE, QUIZ_XP_SANS_FAUTE, ajouter_xp, bilan_assiduite,
+)
 
 A_REVOIR_MAX = 8
 QUIZ_RECENTS_MAX = 6
+# Taille d'un quiz de chapitre (consigne du 2026-12-02, frontend/cours/format_v1/QUIZ.md) :
+# quiz 1 à 3 = 5 questions, épreuve de synthèse (n° 4) = 6 à 10 questions. Les quiz sont
+# corrigés dans le navigateur : le serveur refuse au-delà, pour qu'un envoi trafiqué ne
+# rapporte jamais plus d'XP qu'un passage honnête.
+QUIZ_QUESTIONS_MAX = {1: 5, 2: 5, 3: 5, 4: 10}
+QUIZ_NUMEROS = tuple(QUIZ_QUESTIONS_MAX)
 
 
 def _iso(value):
     return value.isoformat() if value else None
+
+
+def _moyenne(valeurs):
+    return float((Decimal(str(sum(valeurs))) / Decimal(len(valeurs))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
+
+
+def _bilan_quiz_chapitre(quizs):
+    """Résumé d'un chapitre à partir de ses quiz passés ({numéro: {...}})."""
+    numeros = sorted(quizs)
+    a_revoir = []
+    for num in numeros:
+        for nom in quizs[num]['a_revoir']:
+            if nom not in a_revoir:
+                a_revoir.append(nom)
+    return {
+        'derniere': _moyenne([quizs[num]['derniere'] for num in numeros]),
+        'meilleure': _moyenne([quizs[num]['meilleure'] for num in numeros]),
+        'essais': sum(quizs[num]['essais'] for num in numeros),
+        'quand': max(quizs[num]['quand'] for num in numeros),
+        'a_revoir': a_revoir,
+        'faits': numeros,
+        'par_quiz': {str(num): quizs[num] for num in numeros},
+    }
 
 
 def build_progression(user):
@@ -73,18 +113,20 @@ def build_progression(user):
         )
     }
 
-    # Quiz de chapitre : dernière note, meilleure note, nombre de passages
-    quiz = {}
+    # Quiz de chapitre : pour chaque quiz (1, 2, 3), dernière note, meilleure note,
+    # passages ; pour le chapitre, moyennes des quiz passés.
+    par_notion = {}
     resultats = (
         ResultatQuizChapitre.objects.filter(user=user, notion_id__in=notion_ids)
         .order_by('-date_creation')
-        .values('notion_id', 'note', 'date_creation', 'parties')
+        .values('notion_id', 'numero', 'note', 'date_creation', 'parties')
     )
     for r in resultats:
-        q = quiz.get(r['notion_id'])
+        quizs = par_notion.setdefault(r['notion_id'], {})
+        q = quizs.get(r['numero'])
         note = float(r['note'])
         if q is None:
-            quiz[r['notion_id']] = {
+            quizs[r['numero']] = {
                 'derniere': note,
                 'meilleure': note,
                 'essais': 1,
@@ -94,10 +136,11 @@ def build_progression(user):
         else:
             q['meilleure'] = max(q['meilleure'], note)
             q['essais'] += 1
+    quiz = {nid: _bilan_quiz_chapitre(quizs) for nid, quizs in par_notion.items()}
     titres = {n['id']: n['titre'] for n in notions}
     quiz_recents = [
-        {'notion_id': r['notion_id'], 'notion': titres.get(r['notion_id']), 'note': float(r['note']),
-         'quand': _iso(r['date_creation'])}
+        {'notion_id': r['notion_id'], 'notion': titres.get(r['notion_id']), 'numero': r['numero'],
+         'note': float(r['note']), 'quand': _iso(r['date_creation'])}
         for r in resultats[:QUIZ_RECENTS_MAX]
     ]
 
@@ -146,12 +189,19 @@ def build_progression(user):
             'quand': _iso(derniere.date_modification),
         }
 
+    # Objectif du jour, série, semaine, niveau, badges : jamais bloquant pour la page
+    try:
+        assiduite = bilan_assiduite(user)
+    except Exception:
+        assiduite = None
+
     return {
         'niveau': getattr(niveau, 'nom', None),
         'chapitres': chapitres,
         'a_revoir': a_revoir,
         'derniere_activite': derniere_activite,
         'quiz_recents': quiz_recents,
+        'assiduite': assiduite,
     }
 
 
@@ -196,12 +246,18 @@ class MyQuizResultView(APIView):
             notion_id = int(data.get('notion'))
             bonnes = int(data.get('bonnes'))
             total = int(data.get('total'))
+            numero = 1 if data.get('quiz') in (None, '') else int(data.get('quiz'))
         except (TypeError, ValueError):
             return ResponseService.error(message="Résultat incomplet", status_code=status.HTTP_400_BAD_REQUEST)
-        if not (0 < total <= 100 and 0 <= bonnes <= total):
+        if numero not in QUIZ_NUMEROS or not (0 < total <= QUIZ_QUESTIONS_MAX[numero] and 0 <= bonnes <= total):
             return ResponseService.error(message="Résultat invalide", status_code=status.HTTP_400_BAD_REQUEST)
-        if not Notion.objects.filter(id=notion_id, est_actif=True).exists():
+        chapitre = Notion.objects.filter(id=notion_id, est_actif=True).values('theme__contexte__niveau_id').first()
+        if chapitre is None:
             return ResponseService.error(message="Chapitre introuvable", status_code=status.HTTP_404_NOT_FOUND)
+        # XP seulement pour un chapitre de la classe de l'élève (ceux de son tableau de bord
+        # et de son bulletin) : la note d'un autre chapitre est gardée, sans XP.
+        classe = getattr(request.user, 'niveau_pays_id', None)
+        xp_permis = not classe or chapitre['theme__contexte__niveau_id'] == classe
         parties = []
         for p in (data.get('parties') or [])[:20]:
             if isinstance(p, dict):
@@ -212,10 +268,54 @@ class MyQuizResultView(APIView):
                     'etat': str(p.get('etat', ''))[:12],
                 })
         note = (Decimal(20 * bonnes) / Decimal(total)).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
-        resultat = ResultatQuizChapitre.objects.create(
-            user=request.user, notion_id=notion_id, bonnes=bonnes, total=total, note=note, parties=parties,
-        )
+        with transaction.atomic():
+            # Verrou sur l'élève : deux envois simultanés ne peuvent pas donner deux fois les XP.
+            eleve = CustomUser.objects.select_for_update().only('id', 'xp').get(pk=request.user.pk)
+            precedents = list(
+                ResultatQuizChapitre.objects.filter(user=eleve, notion_id=notion_id, numero=numero).values_list('bonnes', 'total')
+            )
+            premier = not precedents
+            # Meilleur résultat d'avant au format actuel, ramené au nombre de questions
+            # d'aujourd'hui. Un passage à l'ancien quiz de 16 questions (pilote de novembre)
+            # ne compte pas : il n'empêche pas de gagner les XP du nouveau quiz.
+            actuels = [(b, t) for b, t in precedents if 0 < t <= QUIZ_QUESTIONS_MAX[numero]]
+            meilleur = max((round(b * total / t) for b, t in actuels), default=0)
+            sans_faute_avant = any(b == t for b, t in actuels)
+            maitrise_avant = numero == EPREUVE_NUMERO and ResultatQuizChapitre.objects.filter(
+                user=eleve, notion_id=notion_id, numero=numero, note__gte=EPREUVE_MAITRISE,
+            ).exists()
+            resultat = ResultatQuizChapitre.objects.create(
+                user=eleve, notion_id=notion_id, numero=numero, bonnes=bonnes, total=total, note=note, parties=parties,
+            )
+            donnees = {'notion': notion_id, 'quiz': numero}
+            par_bonne = QUIZ_XP_PAR_BONNE if xp_permis else 0
+            gains = [ajouter_xp(eleve, 'quiz', par_bonne * max(0, bonnes - meilleur), donnees=donnees)]
+            if xp_permis and bonnes == total and not sans_faute_avant:
+                gains.append(ajouter_xp(
+                    eleve, 'quiz', QUIZ_XP_SANS_FAUTE, cle=f'quiz:{notion_id}:{numero}:sans_faute', donnees=donnees,
+                ))
+            badge = None
+            if numero == EPREUVE_NUMERO and note >= EPREUVE_MAITRISE and not maitrise_avant:
+                titre = Notion.objects.filter(id=notion_id).values_list('titre', flat=True).first() or ''
+                badge = {'type': 'chapitre', 'titre': 'Chapitre maîtrisé', 'detail': titre}
+                try:
+                    UserNotification.objects.create(
+                        user=eleve, type='achievement', title='Chapitre maîtrisé',
+                        message=titre, data={'reason': 'chapitre_maitrise', 'notion': notion_id},
+                    )
+                except Exception:
+                    pass
+        dernier = gains[-1]
+        xp = sum(g['xp_gagnes'] for g in gains)
         return ResponseService.success(
             message="Note enregistrée",
-            data={'id': resultat.id, 'note': float(note), 'quand': _iso(resultat.date_creation)},
+            data={
+                'id': resultat.id, 'quiz': numero, 'note': float(note), 'quand': _iso(resultat.date_creation),
+                'premier': premier, 'progres': not premier and xp > 0,
+                'xp_gagnes': xp,
+                'bonus_objectif': sum(g['bonus_objectif'] for g in gains),
+                'objectif_atteint': any(g['objectif_atteint'] for g in gains),
+                'xp': dernier['xp'], 'level': dernier['niveau']['numero'], 'niveau_nom': dernier['niveau']['nom'],
+                'xp_to_next': dernier['niveau']['xp_restants'], 'badge': badge,
+            },
         )

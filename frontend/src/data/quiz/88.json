@@ -1,0 +1,453 @@
+{
+ "notion": 88,
+ "titre": "Primitives",
+ "parties": [
+  "Primitives d'une fonction",
+  "Primitives usuelles",
+  "Formes composées",
+  "Primitive d'un produit",
+  "Lecture graphique et applications"
+ ],
+ "quiz": [
+  {
+   "titre": "Primitives et primitives usuelles",
+   "intro": "Vérifier une primitive, fixer la constante, utiliser le tableau et la linéarité.",
+   "duree": 6,
+   "parties": [
+    "Primitives d'une fonction",
+    "Primitives usuelles"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Vérifier une primitive",
+     "partie": "Primitives d'une fonction",
+     "enonce": "$F(x) = x^{3} + 2x - 7$ définit une primitive de $f(x) = 3x^{2} + 2$ sur $\\mathbb{R}$.",
+     "reponse": true,
+     "explication": "On **dérive** $F$ : $F'(x) = 3x^{2} + 2 + 0 = f(x)$ pour tout réel $x$.\n\nLa constante $-7$ disparaît en dérivant : elle ne change rien.\n\n::: resultat\nVrai : $F' = f$ sur $\\mathbb{R}$, donc $F$ est une primitive de $f$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une primitive ne peut pas contenir de constante : $x^{3} + 2x + C$ convient pour **tout** réel $C$.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Primitive de xⁿ",
+     "partie": "Primitives usuelles",
+     "enonce": "Une primitive de $f(x) = x^{4}$ sur $\\mathbb{R}$ est :",
+     "choix": [
+      "$\\dfrac{x^{5}}{5}$",
+      "$4x^{3}$",
+      "$x^{5}$",
+      "$5x^{5}$"
+     ],
+     "bonne": 0,
+     "explication": "Une primitive de $x^{n}$ est $\\dfrac{x^{n+1}}{n + 1}$ : on **augmente** l'exposant de $1$ et on divise par le nouvel exposant.\n\nContrôle : $\\left(\\dfrac{x^{5}}{5}\\right)' = \\dfrac{5x^{4}}{5} = x^{4}$.\n\n::: resultat\n$F(x) = \\dfrac{x^{5}}{5}$\n:::\n\n::: attention Erreur fréquente\nRépondre $4x^{3}$ : c'est la **dérivée** de $x^{4}$, pas une primitive.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Tableau des primitives",
+     "partie": "Primitives usuelles",
+     "enonce": "Associer chaque fonction (sur $]0\\,;+\\infty[$) à une de ses primitives.",
+     "gauche": [
+      "$\\dfrac{1}{x^{2}}$",
+      "$\\dfrac{1}{\\sqrt{x}}$",
+      "$\\sin x$",
+      "$\\dfrac{1}{x}$"
+     ],
+     "droite": [
+      "$-\\dfrac{1}{x}$",
+      "$2\\sqrt{x}$",
+      "$-\\cos x$",
+      "$\\ln x$"
+     ],
+     "explication": "On lit le tableau des dérivées « à l'envers », puis on contrôle en dérivant.\n\n- $\\left(-\\dfrac{1}{x}\\right)' = \\dfrac{1}{x^{2}}$ ;\n- $\\left(2\\sqrt{x}\\right)' = 2 \\times \\dfrac{1}{2\\sqrt{x}} = \\dfrac{1}{\\sqrt{x}}$ ;\n- $(-\\cos x)' = \\sin x$ ;\n- $(\\ln x)' = \\dfrac{1}{x}$.\n\n::: resultat\n$\\dfrac{1}{x^{2}} \\to -\\dfrac{1}{x}$ ; $\\dfrac{1}{\\sqrt{x}} \\to 2\\sqrt{x}$ ; $\\sin x \\to -\\cos x$ ; $\\dfrac{1}{x} \\to \\ln x$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe « $-$ » : une primitive de $\\sin x$ est $-\\cos x$, car $(\\cos x)' = -\\sin x$.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Primitive avec une condition",
+     "partie": "Primitives d'une fonction",
+     "enonce": "$F$ est la primitive de $f(x) = 2x - 3$ sur $\\mathbb{R}$ telle que $F(2) = 5$. Calculer $F(0)$.",
+     "nature": "nombre",
+     "reponses": [
+      "7"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. Une primitive de $f$ : $x^{2} - 3x$. Les primitives sont $F(x) = x^{2} - 3x + C$.\n2. Condition : $F(2) = 4 - 6 + C = 5$, donc $C = 7$.\n3. $F(x) = x^{2} - 3x + 7$, d'où $F(0) = 7$.\n\n::: resultat\n$F(0) = 7$\n:::\n\n::: attention Erreur fréquente\nOublier la constante $C$ : sans elle, on ne peut pas satisfaire la condition $F(2) = 5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/88/a4_corrige.png",
+      "w": 334,
+      "h": 282
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Linéarité",
+     "partie": "Primitives d'une fonction",
+     "enonce": "Cocher les fonctions qui sont des primitives de $f(x) = 6x^{2} - 4x + 1$ sur $\\mathbb{R}$.",
+     "choix": [
+      "$2x^{3} - 2x^{2} + x$",
+      "$2x^{3} - 2x^{2} + x + 10$",
+      "$12x - 4$",
+      "$6x^{3} - 4x^{2} + x$",
+      "$2x^{3} - 2x^{2} + x - \\pi$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "Par linéarité, une primitive est $6 \\times \\dfrac{x^{3}}{3} - 4 \\times \\dfrac{x^{2}}{2} + x = 2x^{3} - 2x^{2} + x$ ; les autres s'en déduisent en ajoutant une constante ($10$, $-\\pi$…).\n\n- $12x - 4$ est la **dérivée** de $f$.\n- $\\left(6x^{3} - 4x^{2} + x\\right)' = 18x^{2} - 8x + 1 \\neq f(x)$ : on a oublié de diviser.\n\n::: resultat\nPrimitives : $2x^{3} - 2x^{2} + x$, et cette même fonction $+ 10$ ou $- \\pi$.\n:::\n\n::: attention Erreur fréquente\nGarder les coefficients sans diviser par le nouvel exposant : la primitive de $6x^{2}$ est $2x^{3}$, pas $6x^{3}$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Formes composées",
+   "intro": "Reconnaître u'uⁿ, u'/u, u'/u², u'/√u, u'eᵘ et ajuster la constante.",
+   "duree": 7,
+   "parties": [
+    "Formes composées"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Primitive d'une exponentielle",
+     "partie": "Formes composées",
+     "enonce": "Une primitive de $f(x) = e^{3x}$ sur $\\mathbb{R}$ est :",
+     "choix": [
+      "$\\dfrac{1}{3}e^{3x}$",
+      "$3e^{3x}$",
+      "$e^{3x}$",
+      "$\\dfrac{1}{3}e^{x}$"
+     ],
+     "bonne": 0,
+     "explication": "Une primitive de $e^{ax + b}$ est $\\dfrac{1}{a}e^{ax + b}$, ici avec $a = 3$.\n\nContrôle : $\\left(\\dfrac{1}{3}e^{3x}\\right)' = \\dfrac{1}{3} \\times 3e^{3x} = e^{3x}$.\n\n::: resultat\n$F(x) = \\dfrac{1}{3}e^{3x}$\n:::\n\n::: attention Erreur fréquente\nMultiplier par $3$ au lieu de diviser : $3e^{3x}$ est la **dérivée** de $e^{3x}$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Forme u'/u",
+     "partie": "Formes composées",
+     "enonce": "Une primitive de $x \\mapsto \\dfrac{x}{x^{2} + 4}$ sur $\\mathbb{R}$ est $x \\mapsto \\ln\\left(x^{2} + 4\\right)$.",
+     "reponse": false,
+     "explication": "Avec $u(x) = x^{2} + 4 \\gt 0$ : $u'(x) = 2x$. Le numérateur $x$ vaut $\\dfrac{1}{2}u'(x)$, donc\n\n$$\\frac{x}{x^{2} + 4} = \\frac{1}{2} \\times \\frac{u'(x)}{u(x)}$$\n\nContrôle : $\\left(\\ln\\left(x^{2} + 4\\right)\\right)' = \\dfrac{2x}{x^{2} + 4}$, le double de la fonction donnée.\n\n::: resultat\nFaux : une primitive est $x \\mapsto \\dfrac{1}{2}\\ln\\left(x^{2} + 4\\right)$.\n:::\n\n::: attention Erreur fréquente\nOublier d'ajuster la constante : on écrit $f = k \\times \\dfrac{u'}{u}$ **avant** d'appliquer le tableau.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Reconnaître la forme",
+     "partie": "Formes composées",
+     "enonce": "Associer chaque fonction à une de ses primitives.",
+     "gauche": [
+      "$3x^{2}\\left(x^{3} - 1\\right)^{4}$",
+      "$\\cos x\\,e^{\\sin x}$",
+      "$\\dfrac{2x}{\\left(x^{2} + 3\\right)^{2}}$",
+      "$\\dfrac{1}{\\sqrt{2x + 1}}$ sur $\\left]-\\frac{1}{2}\\,;+\\infty\\right[$"
+     ],
+     "droite": [
+      "$\\dfrac{\\left(x^{3} - 1\\right)^{5}}{5}$",
+      "$e^{\\sin x}$",
+      "$-\\dfrac{1}{x^{2} + 3}$",
+      "$\\sqrt{2x + 1}$"
+     ],
+     "explication": "On repère $u$ et $u'$ dans chaque expression.\n\n- $u = x^{3} - 1$, $u' = 3x^{2}$ : forme $u'u^{4}$, primitive $\\dfrac{u^{5}}{5}$.\n- $u = \\sin x$, $u' = \\cos x$ : forme $u'e^{u}$, primitive $e^{u}$.\n- $u = x^{2} + 3$, $u' = 2x$ : forme $\\dfrac{u'}{u^{2}}$, primitive $-\\dfrac{1}{u}$.\n- $u = 2x + 1$, $u' = 2$ : $\\dfrac{1}{\\sqrt{u}} = \\dfrac{1}{2} \\times \\dfrac{u'}{\\sqrt{u}}$, primitive $\\dfrac{1}{2} \\times 2\\sqrt{u} = \\sqrt{u}$.\n\n::: resultat\n$\\dfrac{\\left(x^{3} - 1\\right)^{5}}{5}$ ; $e^{\\sin x}$ ; $-\\dfrac{1}{x^{2} + 3}$ ; $\\sqrt{2x + 1}$.\n:::\n\n::: attention Erreur fréquente\nPour $\\dfrac{u'}{u^{2}}$, répondre $\\ln\\left(u^{2}\\right)$ : la bonne primitive est $-\\dfrac{1}{u}$.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Primitive de cos(ax)",
+     "partie": "Formes composées",
+     "enonce": "$F$ est la primitive de $f(x) = \\cos(2x)$ sur $\\mathbb{R}$ telle que $F(0) = 1$. Calculer $F\\left(\\dfrac{\\pi}{4}\\right)$.",
+     "nature": "nombre",
+     "reponses": [
+      "3/2"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "Une primitive de $\\cos(ax + b)$ est $\\dfrac{1}{a}\\sin(ax + b)$ : $F(x) = \\dfrac{1}{2}\\sin(2x) + C$.\n\nCondition : $F(0) = 0 + C = 1$, donc $C = 1$.\n\n$$F\\left(\\frac{\\pi}{4}\\right) = \\frac{1}{2}\\sin\\frac{\\pi}{2} + 1 = \\frac{1}{2} + 1$$\n\n::: resultat\n$F\\left(\\dfrac{\\pi}{4}\\right) = \\dfrac{3}{2}$\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $\\frac{1}{2}$ (on trouve alors $2$) : la dérivée de $\\sin(2x)$ est $2\\cos(2x)$.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Primitive et intervalle",
+     "partie": "Formes composées",
+     "enonce": "Dans quels cas $F$ est-elle une primitive de $f$ sur l'intervalle indiqué ? Cocher les cas **justes**.",
+     "choix": [
+      "$f(x) = \\dfrac{1}{x - 2}$, $F(x) = \\ln(x - 2)$ sur $]2\\,;+\\infty[$",
+      "$f(x) = \\dfrac{1}{x}$, $F(x) = \\ln x$ sur $]-\\infty\\,;0[$",
+      "$f(x) = \\dfrac{x}{\\sqrt{x^{2} + 1}}$, $F(x) = \\sqrt{x^{2} + 1}$ sur $\\mathbb{R}$",
+      "$f(x) = e^{x^{2}}$, $F(x) = \\dfrac{e^{x^{2}}}{2x}$ sur $]0\\,;+\\infty[$",
+      "$f(x) = (2x + 1)^{2}$, $F(x) = \\dfrac{(2x + 1)^{3}}{6}$ sur $\\mathbb{R}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "On dérive chaque $F$ (et on vérifie qu'elle existe sur l'intervalle).\n\n- $\\ln(x - 2)$ : forme $\\ln u$ avec $u = x - 2 \\gt 0$ sur $]2\\,;+\\infty[$, dérivée $\\dfrac{1}{x - 2}$.\n- $\\ln x$ n'existe pas pour $x \\lt 0$ : sur $]-\\infty\\,;0[$, une primitive de $\\dfrac{1}{x}$ est $\\ln(-x)$.\n- $\\left(\\sqrt{x^{2} + 1}\\right)' = \\dfrac{2x}{2\\sqrt{x^{2} + 1}} = \\dfrac{x}{\\sqrt{x^{2} + 1}}$.\n- $\\dfrac{e^{x^{2}}}{2x}$ a pour dérivée $e^{x^{2}} - \\dfrac{e^{x^{2}}}{2x^{2}}$, pas $e^{x^{2}}$ : on ne peut ajuster qu'un facteur **constant**.\n- $\\left(\\dfrac{(2x + 1)^{3}}{6}\\right)' = \\dfrac{3 \\times 2(2x + 1)^{2}}{6} = (2x + 1)^{2}$.\n\n::: resultat\nJustes : $\\ln(x - 2)$ sur $]2\\,;+\\infty[$, $\\sqrt{x^{2} + 1}$ et $\\dfrac{(2x + 1)^{3}}{6}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par un facteur qui dépend de $x$ (ici $2x$) : la méthode d'ajustement ne marche qu'avec une constante.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Produits, lecture graphique et applications",
+   "intro": "Intégration par parties, identification, signe de f et variations de F, vitesse et position.",
+   "duree": 7,
+   "parties": [
+    "Primitive d'un produit",
+    "Lecture graphique et applications"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Position et vitesse",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Un mobile a pour vitesse $v(t) = 2t + 3$ (en m/s). Sa position $x(t)$ (en m) est une primitive de $v$, avec $x(0) = 0$. Alors $x(t)$ est égal à :",
+     "choix": [
+      "$t^{2} + 3t$",
+      "$2$",
+      "$t^{2} + 3t + 5$",
+      "$2t^{2} + 3t$"
+     ],
+     "bonne": 0,
+     "explication": "Les primitives de $v$ sont $x(t) = t^{2} + 3t + C$. La condition $x(0) = 0$ donne $C = 0$.\n\n::: resultat\n$x(t) = t^{2} + 3t$\n:::\n\n::: attention Erreur fréquente\nRépondre $2$ : c'est la **dérivée** de la vitesse, c'est-à-dire l'accélération.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Signe de f, variations de F",
+     "partie": "Lecture graphique et applications",
+     "enonce": "La figure représente une fonction $f$. Sur quel intervalle toute primitive $F$ de $f$ est-elle **décroissante** ?",
+     "figure": {
+      "src": "/quiz/88/c2_enonce.png",
+      "w": 334,
+      "h": 274
+     },
+     "choix": [
+      "$[0\\,;2]$",
+      "$]-\\infty\\,;1]$",
+      "$[2\\,;+\\infty[$",
+      "$\\mathbb{R}$"
+     ],
+     "bonne": 0,
+     "explication": "$F' = f$ : $F$ est décroissante là où $f$ est **négative**, c'est-à-dire là où la courbe de $f$ est **sous** l'axe des abscisses.\n\nSur la figure, $f(x) \\le 0$ entre $0$ et $2$ (en fait $f(x) = x^{2} - 2x = x(x - 2)$).\n\n::: resultat\n$F$ est décroissante sur $[0\\,;2]$, croissante sur $]-\\infty\\,;0]$ et sur $[2\\,;+\\infty[$.\n:::\n\n::: attention Erreur fréquente\nLire où $f$ **décroît** ($]-\\infty\\,;1]$) : les variations de $F$ dépendent du **signe** de $f$, pas de ses variations.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/88/c2_corrige.png",
+      "w": 334,
+      "h": 272
+     }
+    },
+    {
+     "id": "c3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Intégration par parties",
+     "partie": "Primitive d'un produit",
+     "enonce": "Remettre dans l'ordre le calcul d'une primitive de $f(x) = x\\cos x$ sur $\\mathbb{R}$ par intégration par parties.",
+     "etapes": [
+      "On pose $u(x) = x$ et $v'(x) = \\cos x$.",
+      "Alors $u'(x) = 1$ et $v(x) = \\sin x$.",
+      "Une primitive de $u'v = \\sin x$ est $G(x) = -\\cos x$.",
+      "$F = uv - G$ : $F(x) = x\\sin x + \\cos x$."
+     ],
+     "explication": "On choisit pour $u$ le facteur que la dérivation simplifie ($x$) et pour $v'$ celui dont on connaît une primitive ($\\cos x$), puis $F = uv - G$ avec $G$ primitive de $u'v$.\n\nContrôle : $F'(x) = \\sin x + x\\cos x - \\sin x = x\\cos x$.\n\n::: resultat\nUne primitive de $x\\cos x$ est $x\\sin x + \\cos x$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $F = uv + G$ : avec $G(x) = -\\cos x$, on obtiendrait $x\\sin x - \\cos x$, dont la dérivée n'est pas $x\\cos x$.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Identification",
+     "partie": "Primitive d'un produit",
+     "enonce": "On cherche une primitive de $f(x) = (2x + 1)e^{x}$ de la forme $F(x) = (ax + b)e^{x}$. Donner la valeur de $b$.",
+     "nature": "nombre",
+     "reponses": [
+      "-1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On dérive la forme cherchée : $F'(x) = ae^{x} + (ax + b)e^{x} = (ax + a + b)e^{x}$.\n\nOn identifie avec $(2x + 1)e^{x}$ : $a = 2$ et $a + b = 1$, donc $b = -1$.\n\nContrôle : $\\big((2x - 1)e^{x}\\big)' = 2e^{x} + (2x - 1)e^{x} = (2x + 1)e^{x}$.\n\n::: resultat\n$b = -1$ : $F(x) = (2x - 1)e^{x}$.\n:::\n\n::: attention Erreur fréquente\nIdentifier directement $b = 1$ en oubliant le terme $ae^{x}$ qui vient de la dérivée du produit.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vrai ou faux du bac",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Toute fonction continue sur un intervalle admet une infinité de primitives sur cet intervalle.",
+      "Deux primitives d'une même fonction sur un intervalle sont égales.",
+      "Si $f$ est positive sur $I$, toute primitive de $f$ est croissante sur $I$.",
+      "Les solutions de l'équation différentielle $y' = 3x^{2}$ sont les fonctions $x \\mapsto x^{3} + C$, $C \\in \\mathbb{R}$.",
+      "Une primitive de $f \\times g$ est $F \\times G$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- Une fonction continue a des primitives, qui diffèrent d'une **constante** : il y en a une infinité.\n- Deux primitives diffèrent d'une constante ; elles ne sont égales que si elles coïncident en un point.\n- $F' = f \\ge 0$ : $F$ est croissante.\n- Les solutions de $y' = f$ sont exactement les primitives de $f$.\n- Contre-exemple : $f = g = 1$, $F = G = x$ ; $F \\times G = x^{2}$ a pour dérivée $2x \\neq 1$.\n\n::: resultat\nVraies : une infinité de primitives ; $f \\ge 0 \\Rightarrow F$ croissante ; $y' = 3x^{2} \\iff y = x^{3} + C$.\n:::\n\n::: attention Erreur fréquente\nInventer une règle du produit pour les primitives : il n'y en a pas, on passe par une forme composée, l'identification ou l'intégration par parties.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : coût marginal et coût total",
+   "intro": "Une épreuve type bac en 8 questions : primitive vérifiant une condition, variations, convexité et bénéfice.",
+   "duree": 25,
+   "parties": [
+    "Primitives d'une fonction",
+    "Primitives usuelles",
+    "Lecture graphique et applications"
+   ],
+   "contexte": "Une entreprise fabrique $q$ centaines d'objets par jour, avec $q \\in [0\\,;6]$. Son **coût marginal**, en milliers d'euros, est\n\n$$C_m(q) = 3q^{2} - 12q + 15.$$\n\nLe **coût total** $C(q)$, en milliers d'euros, est la primitive de $C_m$ sur $[0\\,;6]$ qui vérifie $C(0) = 10$ : c'est le coût fixe, payé même sans rien produire.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Valeur du coût marginal",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Calculer $C_m(2)$.",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$C_m(2) = 3 \\times 4 - 12 \\times 2 + 15 = 12 - 24 + 15$.\n\n::: resultat\n$C_m(2) = 3$ : à $200$ objets par jour, une centaine de plus coûte environ $3\\,000$ €.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Primitives du coût marginal",
+     "partie": "Primitives usuelles",
+     "enonce": "Les primitives de $C_m$ sur $[0\\,;6]$ sont les fonctions :",
+     "choix": [
+      "$q \\mapsto q^{3} - 6q^{2} + 15q + K$, $K \\in \\mathbb{R}$",
+      "$q \\mapsto 6q - 12 + K$, $K \\in \\mathbb{R}$",
+      "$q \\mapsto 3q^{3} - 12q^{2} + 15q + K$, $K \\in \\mathbb{R}$",
+      "$q \\mapsto q^{3} - 6q^{2} + 15q$ seulement"
+     ],
+     "bonne": 0,
+     "explication": "Par linéarité : $3 \\times \\dfrac{q^{3}}{3} - 12 \\times \\dfrac{q^{2}}{2} + 15q = q^{3} - 6q^{2} + 15q$, puis on ajoute une constante quelconque.\n\n::: resultat\nLes primitives de $C_m$ sont $q \\mapsto q^{3} - 6q^{2} + 15q + K$, avec $K$ réel.\n:::\n\n::: attention Erreur fréquente\nOublier la constante $K$ : il y a une **infinité** de primitives, c'est la condition $C(0) = 10$ qui en choisit une.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Fixer la constante",
+     "partie": "Primitives d'une fonction",
+     "enonce": "Remettre dans l'ordre la détermination du coût total $C$.",
+     "etapes": [
+      "$C$ est une primitive de $C_m$ : $C(q) = q^{3} - 6q^{2} + 15q + K$.",
+      "La condition $C(0) = 10$ s'écrit $0 - 0 + 0 + K = 10$, donc $K = 10$.",
+      "$C(q) = q^{3} - 6q^{2} + 15q + 10$.",
+      "Contrôle : $C'(q) = 3q^{2} - 12q + 15 = C_m(q)$"
+     ],
+     "explication": "Méthode : écrire **toutes** les primitives, traduire la condition pour trouver la constante, conclure, puis vérifier en dérivant.\n\n::: resultat\n$C(q) = q^{3} - 6q^{2} + 15q + 10$\n:::\n\n::: attention Erreur fréquente\nÉcrire $C(q) = q^{3} - 6q^{2} + 15q$ : on obtient $C(0) = 0$, alors que le coût fixe vaut $10$.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Coût total",
+     "partie": "Primitives d'une fonction",
+     "enonce": "Calculer $C(3)$, le coût total de $300$ objets (en milliers d'euros).",
+     "nature": "nombre",
+     "reponses": [
+      "28"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$C(3) = 27 - 6 \\times 9 + 15 \\times 3 + 10 = 27 - 54 + 45 + 10$.\n\n::: resultat\n$C(3) = 28$ : $300$ objets coûtent $28\\,000$ €.\n:::\n\n::: attention Erreur fréquente\nOublier le coût fixe (on trouve $18$) ou calculer $C_m(3) = 6$ au lieu de $C(3)$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Variations du coût total",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Le coût total $C$ est croissant sur $[0\\,;6]$.",
+     "reponse": true,
+     "explication": "$C' = C_m$. Le discriminant de $3q^{2} - 12q + 15$ vaut $144 - 180 = -36 \\lt 0$ : $C_m$ ne s'annule pas et garde le signe de $3$, donc $C_m(q) \\gt 0$.\n\n::: resultat\nVrai : $C_m \\gt 0$, donc $C$ est croissant sur $[0\\,;6]$ (produire plus coûte toujours plus).\n:::\n\n::: attention Erreur fréquente\nÉtudier les variations de $C_m$ au lieu de son **signe** : c'est le signe de $C' = C_m$ qui donne le sens de variation de $C$.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Coût marginal minimal",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Pour quelle production le coût marginal est-il **minimal** ?",
+     "choix": [
+      "$q = 2$",
+      "$q = 0$",
+      "$q = 3$",
+      "$q = 6$"
+     ],
+     "bonne": 0,
+     "explication": "$C_m$ est un polynôme du second degré de coefficient $3 \\gt 0$ : son minimum est atteint en $q = -\\dfrac{-12}{2 \\times 3} = 2$ (ou : $C_m'(q) = 6q - 12$ s'annule en $2$).\n\n::: resultat\nLe coût marginal est minimal pour $q = 2$, soit $200$ objets par jour ; il vaut alors $C_m(2) = 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/88/x6_corrige.png",
+      "w": 340,
+      "h": 266
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Bénéfice",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Chaque centaine d'objets est vendue $25$ milliers d'euros. Le bénéfice est $B(q) = 25q - C(q)$. Calculer $B(5)$.",
+     "nature": "nombre",
+     "reponses": [
+      "65"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$C(5) = 125 - 150 + 75 + 10 = 60$, donc\n\n$$B(5) = 25 \\times 5 - 60 = 125 - 60$$\n\n::: resultat\n$B(5) = 65$ : $500$ objets par jour rapportent $65\\,000$ € de bénéfice.\n:::\n\n::: attention Erreur fréquente\nRetrancher $C_m(5)$ au lieu de $C(5)$ : le bénéfice compare la recette au coût **total**.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Convexité du coût total",
+     "partie": "Lecture graphique et applications",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$C$ est convexe sur $[2\\,;6]$.",
+      "La courbe de $C$ a un point d'inflexion d'abscisse $2$.",
+      "$C(6) = 100$.",
+      "$C(q) = C_m(q) + 10$ pour tout $q$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$C'' = C_m'$, avec $C_m'(q) = 6q - 12$ : négatif sur $[0\\,;2]$, positif sur $[2\\,;6]$.\n\n- $C$ est convexe sur $[2\\,;6]$ ($C'' \\ge 0$) et concave sur $[0\\,;2]$.\n- $C''$ change de signe en $2$ : point d'inflexion, de coordonnées $(2\\,;24)$.\n- $C(6) = 216 - 216 + 90 + 10 = 100$.\n- $C$ est une **primitive** de $C_m$, pas $C_m + 10$.\n\n::: resultat\nVraies : $C$ convexe sur $[2\\,;6]$, inflexion d'abscisse $2$, $C(6) = 100$.\n:::\n\n::: attention Erreur fréquente\nConfondre la fonction et sa primitive : on ajoute la constante à la **primitive** de $C_m$, pas à $C_m$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/88/x8_corrige.png",
+      "w": 349,
+      "h": 266
+     }
+    }
+   ]
+  }
+ ]
+}

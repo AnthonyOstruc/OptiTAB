@@ -106,7 +106,9 @@
 
         <p v-if="bravo" class="cx-bravo" role="status">
           <CheckCircleIcon aria-hidden="true" />
-          Bien joué&nbsp;! {{ suivantId ? 'On passe au suivant ?' : 'Tu as fait le tour de cette sélection.' }}
+          <span class="cx-bravo__txt">Bien joué&nbsp;! {{ suivantId ? 'On passe au suivant ?' : 'Tu as fait le tour de cette sélection.' }}</span>
+          <span v-if="gainXp.xp" class="cx-bravo__xp">+{{ gainXp.xp }} XP</span>
+          <span v-if="gainXp.objectif" class="cx-bravo__objectif">Objectif du jour atteint</span>
         </p>
         <p v-if="erreurStatut" class="cx-erreur" role="alert">
           Ton choix n’a pas pu être enregistré. Vérifie ta connexion puis réessaie.
@@ -181,6 +183,8 @@ const filtreType = ref('all')
 const filtreDifficulte = ref('all')
 const courantId = ref(null)
 const bravo = ref(false)
+// XP du dernier « J'ai compris » (barème du serveur : backend/users/xp.py)
+const gainXp = ref({ xp: 0, objectif: false })
 const erreurStatut = ref(false)
 
 // ---------- Libellés ----------
@@ -304,12 +308,21 @@ async function enregistrerStatut({ exerciceId, status }) {
         est_correct: status === 'acquired',
         points_obtenus: status === 'acquired' ? 1 : 0
       }
+      let reponse
       if (existant?.id) {
-        await updateStatus(existant.id, champs)
+        reponse = await updateStatus(existant.id, champs)
         statusMap.value = { ...statusMap.value, [exerciceId]: { status, id: existant.id } }
       } else {
-        const response = await createStatus({ ...champs, temps_seconde: 0 })
-        statusMap.value = { ...statusMap.value, [exerciceId]: { status, id: response?.data?.id || response?.id } }
+        reponse = await createStatus({ ...champs, temps_seconde: 0 })
+        statusMap.value = { ...statusMap.value, [exerciceId]: { status, id: reponse?.data?.id || reponse?.id } }
+      }
+      const d = reponse?.data || {}
+      const total = Number(d.xp_gagne || 0) + Number(d.bonus_objectif || 0)
+      gainXp.value = { xp: total, objectif: Boolean(d.objectif_atteint) }
+      if (total && d.xp !== undefined) {
+        userStore.xp = Number(d.xp)
+        if (d.level !== undefined) userStore.level = Number(d.level)
+        if (d.xp_to_next !== undefined) userStore.xp_to_next = Number(d.xp_to_next)
       }
     } else {
       if (existant?.id) await deleteStatus(existant.id)
@@ -787,6 +800,31 @@ watch(() => props.actif, (affiche) => {
 .cx-bravo svg {
   width: 20px;
   height: 20px;
+  flex-shrink: 0;
+}
+
+.cx-bravo {
+  flex-wrap: wrap;
+}
+
+.cx-bravo__txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.cx-bravo__xp,
+.cx-bravo__objectif {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cx-bravo__objectif {
+  background: var(--es-orange-50);
+  color: var(--es-orange-700);
 }
 
 .cx-erreur {

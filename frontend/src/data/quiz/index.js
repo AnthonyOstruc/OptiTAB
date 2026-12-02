@@ -3,6 +3,10 @@
 // Les figures sont dans public/quiz/<id>/. Chargés seulement à l'ouverture.
 const fichiers = import.meta.glob('./*.json')
 
+// Quiz d'un chapitre : 3 quiz de 5 questions + l'épreuve de synthèse (numéros 1 à 4,
+// consignes du 2026-12-02). Écrit une seule fois ici pour les cartes et le bulletin.
+export const QUIZ_PAR_CHAPITRE = 4
+
 export function aUnQuiz(notionId) {
   return `./${notionId}.json` in fichiers
 }

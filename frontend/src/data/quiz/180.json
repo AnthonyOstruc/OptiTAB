@@ -1,0 +1,475 @@
+{
+ "notion": 180,
+ "titre": "Manipulation des vecteurs, des droites et des plans de l'espace",
+ "parties": [
+  "Vecteurs de l'espace",
+  "Droites, plans et vecteurs coplanaires",
+  "Bases et repères",
+  "Positions relatives et théorème du toit",
+  "Sections et méthodes du bac"
+ ],
+ "quiz": [
+  {
+   "titre": "Vecteurs et coplanarité",
+   "intro": "Relation de Chasles, combinaisons linéaires, vecteurs coplanaires ou non.",
+   "duree": 6,
+   "parties": [
+    "Vecteurs de l'espace",
+    "Droites, plans et vecteurs coplanaires"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Relation de Chasles",
+     "partie": "Vecteurs de l'espace",
+     "enonce": "Dans le cube $ABCDEFGH$ (figure), $\\overrightarrow{EF} + \\overrightarrow{FG} + \\overrightarrow{GC}$ est égal à :",
+     "figure": {
+      "src": "/quiz/180/a1_enonce.png",
+      "w": 296,
+      "h": 284
+     },
+     "choix": [
+      "$\\overrightarrow{EC}$",
+      "$\\overrightarrow{EG}$",
+      "$\\overrightarrow{CE}$",
+      "$\\overrightarrow{AC}$"
+     ],
+     "bonne": 0,
+     "explication": "Relation de Chasles : on enchaîne les vecteurs bout à bout, de $E$ à $F$, puis à $G$, puis à $C$.\n\n$$\\overrightarrow{EF} + \\overrightarrow{FG} + \\overrightarrow{GC} = \\overrightarrow{EC}$$\n\n::: resultat\nLa somme est $\\overrightarrow{EC}$ : elle va du point de départ $E$ au point d'arrivée $C$, en suivant une grande diagonale du cube.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\overrightarrow{CE}$ : le vecteur somme part du **premier** point et arrive au **dernier**. S'arrêter à $\\overrightarrow{EG}$ oublie le dernier vecteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/180/a1_corrige.png",
+      "w": 296,
+      "h": 284
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Vecteurs égaux",
+     "partie": "Vecteurs de l'espace",
+     "enonce": "Dans le cube $ABCDEFGH$, $\\overrightarrow{EH} = \\overrightarrow{BC}$.",
+     "reponse": true,
+     "explication": "$[EH]$ et $[BC]$ sont deux arêtes parallèles, de même longueur et de même sens (toutes deux égales à $\\overrightarrow{AD}$) : $EHCB$ est un parallélogramme.\n\n::: resultat\nVrai : $\\overrightarrow{EH} = \\overrightarrow{BC} = \\overrightarrow{AD}$.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Combinaison linéaire",
+     "partie": "Droites, plans et vecteurs coplanaires",
+     "enonce": "$\\vec{u}\\,(1\\,;2\\,;0)$, $\\vec{v}\\,(0\\,;1\\,;1)$ et $\\vec{w}\\,(2\\,;5\\,;1)$. On cherche $a$ et $b$ tels que $\\vec{w} = a\\vec{u} + b\\vec{v}$. Donner $b$.",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On écrit les trois coordonnées :\n\n$$\n\\begin{cases}\na = 2 \\\\\n2a + b = 5 \\\\\nb = 1\n\\end{cases}\n$$\n\nLa première et la troisième donnent $a = 2$ et $b = 1$ ; la deuxième est vérifiée ($4 + 1 = 5$).\n\n::: resultat\n$b = 1$ : $\\vec{w} = 2\\vec{u} + \\vec{v}$, donc $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont coplanaires.\n:::\n\n::: attention Erreur fréquente\nNe pas vérifier la troisième équation : c'est elle qui décide de la coplanarité.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Vecteurs non coplanaires",
+     "partie": "Droites, plans et vecteurs coplanaires",
+     "enonce": "$\\vec{u}\\,(1\\,;0\\,;2)$, $\\vec{v}\\,(0\\,;1\\,;1)$ et $\\vec{w}\\,(1\\,;2\\,;5)$. Remettre dans l'ordre la démonstration : ces vecteurs ne sont pas coplanaires.",
+     "etapes": [
+      "On cherche deux réels $a$ et $b$ tels que $\\vec{w} = a\\vec{u} + b\\vec{v}$.",
+      "Abscisses : $a = 1$ ; ordonnées : $b = 2$.",
+      "Cotes : $2a + b = 4$, alors que la cote de $\\vec{w}$ vaut $5$.",
+      "La troisième équation est fausse : $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ ne sont pas coplanaires."
+     ],
+     "explication": "Méthode : $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires ; on résout avec deux coordonnées, puis on **teste la troisième**.\n\n::: resultat\nPas de couple $(a\\,;b)$ : $(\\vec{u}, \\vec{v}, \\vec{w})$ est même une base de l'espace.\n:::\n\n::: attention Erreur fréquente\nConclure dès que l'on trouve $a$ et $b$ avec deux équations, sans tester la troisième.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Plans et coplanarité",
+     "partie": "Droites, plans et vecteurs coplanaires",
+     "enonce": "Cocher les affirmations **vraies** ($ABCDEFGH$ est un cube).",
+     "choix": [
+      "Trois points non alignés définissent un unique plan.",
+      "Si $\\vec{w} = 3\\vec{u} - 2\\vec{v}$, alors $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ sont coplanaires.",
+      "Deux vecteurs colinéaires suffisent à diriger un plan.",
+      "$\\overrightarrow{EF}$, $\\overrightarrow{EH}$ et $\\overrightarrow{EG}$ sont coplanaires.",
+      "$\\overrightarrow{EF}$, $\\overrightarrow{EH}$ et $\\overrightarrow{EA}$ sont coplanaires."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- Trois points non alignés : le plan $(ABC)$, dirigé par $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.\n- $\\vec{w}$ est une combinaison linéaire de $\\vec{u}$ et $\\vec{v}$.\n- Un plan est dirigé par deux vecteurs **non** colinéaires.\n- $\\overrightarrow{EG} = \\overrightarrow{EF} + \\overrightarrow{EH}$ : les trois sont dans le plan $(EFG)$.\n- $A$ n'est pas dans le plan $(EFG)$ : $\\overrightarrow{EF}$, $\\overrightarrow{EH}$, $\\overrightarrow{EA}$ forment une base.\n\n::: resultat\nVraies : trois points non alignés, la combinaison linéaire, et $\\overrightarrow{EF}$, $\\overrightarrow{EH}$, $\\overrightarrow{EG}$ coplanaires.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Coordonnées et positions relatives",
+   "intro": "Milieu, points alignés, calculs en coordonnées, droites et plans de l'espace.",
+   "duree": 7,
+   "parties": [
+    "Bases et repères",
+    "Positions relatives et théorème du toit"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Milieu",
+     "partie": "Bases et repères",
+     "enonce": "$A(1\\,;4\\,;-2)$ et $B(3\\,;0\\,;4)$. Donner la cote $z$ du milieu de $[AB]$.",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "La cote du milieu est la moyenne des cotes : $\\dfrac{-2 + 4}{2}$.\n\n::: resultat\nLe milieu est $(2\\,;2\\,;1)$ : sa cote vaut $1$.\n:::\n\n::: attention Erreur fréquente\nCalculer la différence au lieu de la moyenne ($4 - (-2) = 6$ est une coordonnée de $\\overrightarrow{AB}$).\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Points alignés",
+     "partie": "Bases et repères",
+     "enonce": "$A(1\\,;0\\,;2)$, $B(2\\,;1\\,;1)$ et $C(4\\,;3\\,;-1)$. Ces trois points sont :",
+     "choix": [
+      "alignés",
+      "non alignés",
+      "confondus",
+      "on ne peut pas savoir"
+     ],
+     "bonne": 0,
+     "explication": "$\\overrightarrow{AB}\\,(1\\,;1\\,;-1)$ et $\\overrightarrow{AC}\\,(3\\,;3\\,;-3) = 3\\,\\overrightarrow{AB}$ : les vecteurs sont colinéaires.\n\n::: resultat\n$A$, $B$, $C$ sont alignés.\n:::\n\n::: attention Erreur fréquente\nNe comparer que deux coordonnées : la proportionnalité doit valoir pour les **trois**.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Calculs en coordonnées",
+     "partie": "Bases et repères",
+     "enonce": "$P(1\\,;2\\,;3)$ et $Q(2\\,;0\\,;5)$. Associer chaque objet à ses coordonnées.",
+     "gauche": [
+      "$\\overrightarrow{PQ}$",
+      "le milieu de $[PQ]$",
+      "$2\\,\\overrightarrow{PQ}$",
+      "$\\overrightarrow{QP}$"
+     ],
+     "droite": [
+      "$(1\\,;-2\\,;2)$",
+      "$(1{,}5\\,;1\\,;4)$",
+      "$(2\\,;-4\\,;4)$",
+      "$(-1\\,;2\\,;-2)$"
+     ],
+     "explication": "- $\\overrightarrow{PQ}\\,(2 - 1\\,;0 - 2\\,;5 - 3) = (1\\,;-2\\,;2)$ ;\n- milieu : $\\left(\\frac{1 + 2}{2}\\,;\\frac{2 + 0}{2}\\,;\\frac{3 + 5}{2}\\right) = (1{,}5\\,;1\\,;4)$ ;\n- $2\\,\\overrightarrow{PQ}$ : on double chaque coordonnée ;\n- $\\overrightarrow{QP} = -\\overrightarrow{PQ}$.\n\n::: resultat\n$(1\\,;-2\\,;2)$ ; $(1{,}5\\,;1\\,;4)$ ; $(2\\,;-4\\,;4)$ ; $(-1\\,;2\\,;-2)$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\overrightarrow{PQ}$ par « départ moins arrivée » : c'est **arrivée moins départ**.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Deux droites de l'espace",
+     "partie": "Positions relatives et théorème du toit",
+     "enonce": "Dans le cube $ABCDEFGH$ (figure), les droites $(EF)$ et $(CG)$ sont :",
+     "figure": {
+      "src": "/quiz/180/b4_enonce.png",
+      "w": 296,
+      "h": 284
+     },
+     "choix": [
+      "non coplanaires",
+      "parallèles",
+      "sécantes",
+      "confondues"
+     ],
+     "bonne": 0,
+     "explication": "- Pas parallèles : $\\overrightarrow{EF} = \\overrightarrow{AB}$ et $\\overrightarrow{CG} = \\overrightarrow{AE}$ ne sont pas colinéaires.\n- Pas sécantes : $(EF)$ est l'arête avant du dessus, $(CG)$ l'arête verticale arrière droite ; elles n'ont aucun point commun.\n\n::: resultat\n$(EF)$ et $(CG)$ sont non coplanaires.\n:::\n\n::: attention Erreur fréquente\nSe fier à la figure : en perspective, deux droites peuvent **sembler** se couper sans avoir de point commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/180/b4_corrige.png",
+      "w": 296,
+      "h": 284
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Positions relatives",
+     "partie": "Positions relatives et théorème du toit",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Deux droites de l'espace qui ne sont pas parallèles sont sécantes.",
+      "Deux plans distincts qui ont un point commun sont sécants suivant une droite.",
+      "Si deux plans sécants contiennent deux droites parallèles, leur droite d'intersection est parallèle à ces droites.",
+      "Si $d$ est dirigée par $\\vec{w}$ et $\\mathcal{P}$ par $\\vec{u}$, $\\vec{v}$, avec $\\vec{u}$, $\\vec{v}$, $\\vec{w}$ non coplanaires, alors $d$ et $\\mathcal{P}$ sont sécants.",
+      "Deux droites parallèles à un même plan sont parallèles entre elles."
+     ],
+     "bonnes": [
+      1,
+      2,
+      3
+     ],
+     "explication": "- Faux : elles peuvent être non coplanaires.\n- Vrai : deux plans parallèles distincts n'ont aucun point commun.\n- Vrai : c'est le théorème du toit.\n- Vrai : $\\vec{w}$ n'est pas dans la direction du plan.\n- Faux : dans un cube, $(AB)$ et $(AD)$ sont parallèles au plan $(EFG)$ mais sécantes en $A$.\n\n::: resultat\nVraies : deux plans distincts sécants, le théorème du toit, et la droite sécante au plan.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Sections et méthodes du bac",
+   "intro": "Section d'un cube, point d'un plan, théorème du toit et vrai-faux.",
+   "duree": 7,
+   "parties": [
+    "Positions relatives et théorème du toit",
+    "Sections et méthodes du bac"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Faces parallèles",
+     "partie": "Sections et méthodes du bac",
+     "enonce": "Dans la section d'un cube par un plan, deux côtés situés sur deux faces parallèles sont parallèles.",
+     "reponse": true,
+     "explication": "Un plan qui coupe deux plans parallèles les coupe suivant deux droites parallèles.\n\n::: resultat\nVrai : c'est la règle qui permet de construire une section.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Section d'un cube",
+     "partie": "Sections et méthodes du bac",
+     "enonce": "$I$ et $J$ sont les milieux de $[AB]$ et de $[AD]$ (figure). La section du cube par le plan $(IJE)$ est :",
+     "figure": {
+      "src": "/quiz/180/c2_enonce.png",
+      "w": 324,
+      "h": 297
+     },
+     "choix": [
+      "un triangle",
+      "un rectangle",
+      "un trapèze",
+      "un hexagone"
+     ],
+     "bonne": 0,
+     "explication": "Les trois points sont sur trois faces qui se rejoignent en $A$ : $[EI]$ sur la face $ABFE$, $[IJ]$ sur la face $ABCD$, $[JE]$ sur la face $ADHE$. Le plan coupe le « coin » du cube en $A$.\n\n::: resultat\nLa section est le triangle $IJE$ ($[IJ]$ et $[JE]$, sur des faces cachées, sont en pointillés).\n:::\n\n::: attention Erreur fréquente\nChercher un quatrième sommet : le plan ne coupe aucune autre face du cube.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/180/c2_corrige.png",
+      "w": 324,
+      "h": 297
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Point d'un plan",
+     "partie": "Sections et méthodes du bac",
+     "enonce": "$A(0\\,;0\\,;0)$, $B(1\\,;2\\,;0)$ et $C(0\\,;1\\,;1)$. Pour quelle valeur de $z$ le point $D(2\\,;5\\,;z)$ appartient-il au plan $(ABC)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On cherche $\\overrightarrow{AD} = a\\overrightarrow{AB} + b\\overrightarrow{AC}$ :\n\n$$\n\\begin{cases}\na = 2 \\\\\n2a + b = 5 \\\\\nb = z\n\\end{cases}\n$$\n\nLes deux premières donnent $a = 2$ et $b = 1$ ; la troisième impose alors $z = 1$.\n\n::: resultat\n$D(2\\,;5\\,;1) \\in (ABC)$ : $z = 1$.\n:::\n\n::: attention Erreur fréquente\nPrendre $z = a = 2$ : la cote de $\\overrightarrow{AD}$ vaut $0 \\times a + 1 \\times b = b$.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Théorème du toit",
+     "partie": "Positions relatives et théorème du toit",
+     "enonce": "Remettre dans l'ordre la démonstration du théorème du toit.",
+     "etapes": [
+      "$\\mathcal{P}_1$ et $\\mathcal{P}_2$ sont sécants suivant $\\Delta$, et contiennent deux droites parallèles $d_1 \\subset \\mathcal{P}_1$ et $d_2 \\subset \\mathcal{P}_2$.",
+      "Soit $\\vec{u}$ un vecteur directeur commun à $d_1$ et $d_2$, $A$ un point de $\\Delta$ et $\\delta$ la droite passant par $A$ dirigée par $\\vec{u}$.",
+      "$A$ est dans les deux plans et $\\vec{u}$ dirige $d_1 \\subset \\mathcal{P}_1$ et $d_2 \\subset \\mathcal{P}_2$ : $\\delta$ est incluse dans $\\mathcal{P}_1$ et dans $\\mathcal{P}_2$.",
+      "Donc $\\delta \\subset \\mathcal{P}_1 \\cap \\mathcal{P}_2 = \\Delta$ : $\\Delta$ est dirigée par $\\vec{u}$, parallèle à $d_1$ et à $d_2$."
+     ],
+     "explication": "Hypothèses, construction d'une droite $\\delta$ par un point de l'intersection, inclusion dans les deux plans, conclusion.\n\n::: resultat\nHypothèses → droite $\\delta$ → incluse dans les deux plans → $\\delta = \\Delta$.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vrai ou faux du bac",
+     "partie": "Sections et méthodes du bac",
+     "enonce": "Cocher les affirmations **vraies** ($ABCDEFGH$ est un cube).",
+     "choix": [
+      "La section d'un cube par un plan peut être un hexagone.",
+      "La section d'un cube par un plan peut être un cercle.",
+      "$(EG)$ est parallèle à $(AC)$.",
+      "Si $\\overrightarrow{AD} = 2\\overrightarrow{AB} + \\overrightarrow{AC}$, alors $A$, $B$, $C$, $D$ sont coplanaires.",
+      "Deux droites coplanaires sont toujours sécantes."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- Un plan peut couper les six faces : section hexagonale (par exemple le plan médiateur d'une grande diagonale).\n- Les faces sont planes : une section a des côtés **droits**, jamais un cercle.\n- $\\overrightarrow{EG} = \\overrightarrow{AC}$.\n- $\\overrightarrow{AD}$ est une combinaison linéaire de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$.\n- Elles peuvent être parallèles.\n\n::: resultat\nVraies : l'hexagone, $(EG) \\parallel (AC)$, et les quatre points coplanaires.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une section du cube",
+   "intro": "Une épreuve type bac en 8 questions : coordonnées, vecteurs colinéaires, points coplanaires, droite parallèle à un plan et section d'un cube.",
+   "duree": 25,
+   "parties": [
+    "Bases et repères",
+    "Droites, plans et vecteurs coplanaires",
+    "Positions relatives et théorème du toit",
+    "Sections et méthodes du bac"
+   ],
+   "contexte": "$ABCDEFGH$ est un cube d'arête $1$. On se place dans le repère $\\left(A\\,;\\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE}\\right)$.\n\n$I$ est le milieu de $[EF]$ et $J$ le milieu de $[FG]$ (figure). On étudie le plan $(ACJ)$ et sa section avec le cube.",
+   "contexte_figure": {
+    "src": "/quiz/180/ex_contexte.png",
+    "w": 298,
+    "h": 298
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Coordonnées d'un milieu",
+     "partie": "Bases et repères",
+     "enonce": "Les coordonnées de $J$ sont :",
+     "choix": [
+      "$(1\\,;0{,}5\\,;1)$",
+      "$(0{,}5\\,;1\\,;1)$",
+      "$(1\\,;1\\,;0{,}5)$",
+      "$(0{,}5\\,;0\\,;1)$"
+     ],
+     "bonne": 0,
+     "explication": "$F(1\\,;0\\,;1)$ et $G(1\\,;1\\,;1)$ : $J$, milieu de $[FG]$, a pour coordonnées les moyennes $\\left(\\frac{1 + 1}{2}\\,;\\frac{0 + 1}{2}\\,;\\frac{1 + 1}{2}\\right)$.\n\n::: resultat\n$J(1\\,;0{,}5\\,;1)$ (et de même $I(0{,}5\\,;0\\,;1)$).\n:::\n\n::: attention Erreur fréquente\nSe tromper de coordonnées pour $F$ ou $G$ : on part de $A$, on avance de $\\overrightarrow{AB}$ (abscisse), $\\overrightarrow{AD}$ (ordonnée), $\\overrightarrow{AE}$ (cote).\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Vecteurs colinéaires",
+     "partie": "Bases et repères",
+     "enonce": "Donner le réel $k$ tel que $\\overrightarrow{IJ} = k\\,\\overrightarrow{AC}$.",
+     "nature": "nombre",
+     "reponses": [
+      "1/2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$\\overrightarrow{IJ}\\,(1 - 0{,}5\\,;0{,}5 - 0\\,;1 - 1) = (0{,}5\\,;0{,}5\\,;0)$ et $\\overrightarrow{AC}\\,(1\\,;1\\,;0)$.\n\n::: resultat\n$\\overrightarrow{IJ} = \\dfrac{1}{2}\\,\\overrightarrow{AC}$ : $k = 0{,}5$.\n:::\n\n::: attention Erreur fréquente\nRépondre $2$ : c'est $\\overrightarrow{AC} = 2\\,\\overrightarrow{IJ}$, l'égalité dans l'autre sens.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Droites parallèles",
+     "partie": "Positions relatives et théorème du toit",
+     "enonce": "Les droites $(IJ)$ et $(AC)$ sont parallèles.",
+     "reponse": true,
+     "explication": "$\\overrightarrow{IJ} = \\dfrac{1}{2}\\,\\overrightarrow{AC}$ : les vecteurs directeurs sont colinéaires.\n\n::: resultat\nVrai : $(IJ) \\parallel (AC)$ (et elles sont distinctes, $I$ n'étant pas sur la face du dessous).\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Points coplanaires",
+     "partie": "Droites, plans et vecteurs coplanaires",
+     "enonce": "Les points $A$, $C$, $J$ et $I$ sont :",
+     "choix": [
+      "coplanaires",
+      "non coplanaires",
+      "alignés",
+      "on ne peut pas savoir"
+     ],
+     "bonne": 0,
+     "explication": "Deux droites parallèles distinctes définissent un plan : $(IJ)$ et $(AC)$ sont dans un même plan, qui contient donc $A$, $C$, $I$ et $J$.\n\n::: resultat\n$A$, $C$, $J$, $I$ sont coplanaires : $I$ appartient au plan $(ACJ)$.\n:::\n\n::: attention Erreur fréquente\nRépondre « non coplanaires » parce que les points sont sur des faces différentes : seule la position des droites compte.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Décomposition dans le plan",
+     "partie": "Droites, plans et vecteurs coplanaires",
+     "enonce": "Autre méthode : remettre dans l'ordre le calcul qui exprime $\\overrightarrow{AI}$ en fonction de $\\overrightarrow{AC}$ et $\\overrightarrow{AJ}$.",
+     "etapes": [
+      "$\\overrightarrow{AI}\\,(0{,}5\\,;0\\,;1)$, $\\overrightarrow{AC}\\,(1\\,;1\\,;0)$, $\\overrightarrow{AJ}\\,(1\\,;0{,}5\\,;1)$ ; on cherche $\\overrightarrow{AI} = a\\,\\overrightarrow{AC} + b\\,\\overrightarrow{AJ}$.",
+      "Cotes : $0 \\times a + 1 \\times b = 1$, donc $b = 1$.",
+      "Abscisses : $a + b = 0{,}5$, donc $a = -0{,}5$.",
+      "Ordonnées : $a + 0{,}5\\,b = -0{,}5 + 0{,}5 = 0$ : l'équation est vérifiée.",
+      "Donc $\\overrightarrow{AI} = -0{,}5\\,\\overrightarrow{AC} + \\overrightarrow{AJ}$ : $I \\in (ACJ)$."
+     ],
+     "explication": "Méthode : on commence par l'équation la plus simple (la cote donne $b$ directement), on en déduit $a$, puis on **vérifie** la dernière équation.\n\n::: resultat\n$\\overrightarrow{AI} = -0{,}5\\,\\overrightarrow{AC} + \\overrightarrow{AJ}$.\n:::\n\n::: attention Erreur fréquente\nOublier de vérifier l'équation restante : c'est elle qui prouve que $I$ est bien dans le plan.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Droite et plan",
+     "partie": "Positions relatives et théorème du toit",
+     "enonce": "La droite $(EG)$ est :",
+     "choix": [
+      "strictement parallèle au plan $(ACJ)$",
+      "incluse dans le plan $(ACJ)$",
+      "sécante au plan $(ACJ)$ en $I$",
+      "sécante au plan $(ACJ)$ en $J$"
+     ],
+     "bonne": 0,
+     "explication": "- $\\overrightarrow{EG} = \\overrightarrow{AC}$ : $(EG)$ est parallèle à $(AC)$, droite du plan $(ACJ)$, donc parallèle au plan.\n- Le plan $(ACJ)$ coupe la face du dessus suivant $[IJ]$ ; $E$ n'est pas sur $(IJ)$, donc $E \\notin (ACJ)$.\n\n::: resultat\n$(EG)$ est strictement parallèle au plan $(ACJ)$.\n:::\n\n::: attention Erreur fréquente\nRépondre « incluse » sans vérifier qu'un point de la droite est dans le plan : parallèle ne veut pas dire contenue.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/180/x6_corrige.png",
+      "w": 298,
+      "h": 298
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Section du cube",
+     "partie": "Sections et méthodes du bac",
+     "enonce": "La section du cube par le plan $(ACJ)$ est :",
+     "choix": [
+      "le trapèze $ACJI$",
+      "le triangle $ACJ$",
+      "le parallélogramme $ACJI$",
+      "un pentagone"
+     ],
+     "bonne": 0,
+     "explication": "Le plan coupe quatre faces : $[AC]$ sur la face du dessous, $[CJ]$ sur la face de droite, $[JI]$ sur la face du dessus, $[IA]$ sur la face avant. Les faces du dessus et du dessous sont parallèles, donc $(IJ) \\parallel (AC)$, avec $IJ = \\frac{1}{2}\\,AC$.\n\n::: resultat\nLa section est le trapèze $ACJI$ ($[AC]$, sur la face cachée du dessous, est en pointillés).\n:::\n\n::: attention Erreur fréquente\nRépondre « parallélogramme » : $IJ$ ne vaut que la moitié de $AC$, les côtés $[AI]$ et $[CJ]$ ne sont pas parallèles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/180/x7_corrige.png",
+      "w": 298,
+      "h": 298
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Synthèse",
+     "partie": "Sections et méthodes du bac",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$\\overrightarrow{IJ} = \\dfrac{1}{2}\\,\\overrightarrow{AC}$.",
+      "Le plan $(ACJ)$ contient le point $E$.",
+      "Le plan $(ACJ)$ coupe la face $BCGF$ suivant le segment $[CJ]$.",
+      "Les droites $(AI)$ et $(CJ)$ sont sécantes, en un point de la droite $(BF)$.",
+      "La droite $(EG)$ est sécante au plan $(ACJ)$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- Vu en question 2.\n- Faux : le plan coupe la face du dessus suivant $[IJ]$ et $E$ n'est pas sur $(IJ)$.\n- $C$ et $J$ sont dans le plan et sur la face $BCGF$.\n- $(AI)$ et $(CJ)$ sont deux côtés non parallèles du trapèze : elles se coupent. $(AI)$ est dans le plan $(ABF)$, $(CJ)$ dans le plan $(BCG)$ ; ces deux plans se coupent suivant $(BF)$, donc le point commun est sur $(BF)$ (c'est le point $(1\\,;0\\,;2)$).\n- Faux : elle est strictement parallèle au plan (question 6).\n\n::: resultat\nVraies : $\\overrightarrow{IJ} = \\frac{1}{2}\\,\\overrightarrow{AC}$, le segment $[CJ]$, et $(AI)$, $(CJ)$ sécantes sur $(BF)$.\n:::\n\n::: attention Erreur fréquente\nCroire que deux côtés d'une section se coupent forcément à l'intérieur du cube : ici le point commun est au-dessus de $F$.\n:::"
+    }
+   ]
+  }
+ ]
+}

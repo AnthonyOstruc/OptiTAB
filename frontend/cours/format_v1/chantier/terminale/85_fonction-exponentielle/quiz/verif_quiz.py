@@ -32,7 +32,8 @@ def charger(chemin, nom):
 
 QUIZ = charger(ICI / "quiz.py", "quiz85").QUIZ
 FIG = charger(ICI / "figures" / "figures.py", "fig85").FIGURES
-Q = {q["id"]: q for q in QUIZ["questions"]}
+QUESTIONS = [q for bloc in QUIZ["quiz"] for q in bloc["questions"]]   # 3 quiz de 5 questions (02/12)
+Q = {q["id"]: q for q in QUESTIONS}
 
 bilan = {"ok": 0, "ko": 0}
 
@@ -186,13 +187,6 @@ fp = sp.diff((x - 1) * sp.exp(x), x)
 ok(egal(fp, x * sp.exp(x)), f"f'(x) = {sp.factor(fp)}")
 saisies(q, x * sp.exp(x))
 
-# ---------------------------------------------------------------- q09
-print("q09 — e^(2x-1) = e^(x+3)")
-q = Q["q09"]
-S = sp.solveset(sp.Eq(sp.exp(2 * x - 1), sp.exp(x + 3)), x, R)
-ok(S == sp.FiniteSet(4), f"S = {S}")
-saisies(q, sp.Integer(4), tol=0)
-
 # ---------------------------------------------------------------- q10
 print("q10 — e^(3x-2) < e^(x+4)")
 q = Q["q10"]
@@ -230,20 +224,6 @@ ok(sp.minimum(sp.exp(x ** 2), x, R) == 1, "e^(x²) : minimum 1 (en 0)")
 ok(sp.minimum(x * sp.exp(x), x, R) == -1 / E, "x e^x : minimum -1/e < 0, nulle en 0")
 ok(all(sp.minimum(g, x, R) >= 0 for g in fonctions[:3]), "les trois autres sont positives")
 
-# ---------------------------------------------------------------- q13
-print("q13 — u_n = e^(-0,5n)")
-q = Q["q13"]
-u = sp.exp(-sp.Rational(1, 2) * n)
-raison = sp.simplify(u.subs(n, n + 1) / u)
-ok(raison == sp.exp(-sp.Rational(1, 2)), f"u(n+1)/u(n) = {raison} (constante)")
-ok(sp.simplify(u.subs(n, 1) - u.subs(n, 0) - (u.subs(n, 2) - u.subs(n, 1))) != 0, "différences non constantes : pas arithmétique")
-choix = ["geo", "ari", "geo", "ari"]
-raisons = [sp.exp(-sp.Rational(1, 2)), -sp.Rational(1, 2), -sp.Rational(1, 2), sp.exp(-sp.Rational(1, 2))]
-cle_qcm(q, [c == "geo" and r == raison for c, r in zip(choix, raisons)])
-ok(round(float(raison), 2) == 0.61, f"raison ≈ {float(raison):.4f} → 0,61")
-pts = points("q13_corrige")
-ok(len(pts) == 9 and all(abs(b - float(u.subs(n, int(a)))) < 1e-4 for a, b in pts), "figure q13 : 9 points u_0 … u_8 exacts")
-
 # ---------------------------------------------------------------- q14
 print("q14 — maximum de x e^(-x)")
 q = Q["q14"]
@@ -279,15 +259,50 @@ ok(egal(sp.exp(x) * (sp.exp(x) - 3), g), "factorisation e^x(e^x - 3)")
 ok(sp.limit(g, x, sp.oo) == sp.oo, "limite +oo")
 ok(q["bonne"] == 0 and q["choix"][0] == r"$+\infty$", "clé : +oo")
 
-# ---------------------------------------------------------------- parties du cours
-print("parties du cours")
-ok(all(qq.get("partie") in QUIZ["parties"] for qq in QUIZ["questions"]), "chaque question a une partie du cours connue")
-ok(all(any(qq.get("partie") == p for qq in QUIZ["questions"]) for p in QUIZ["parties"]), "chaque partie du cours a au moins une question")
+# ---------------------------------------------------------------- structure 3 x 5 (02/12)
+print("structure : 3 quiz de 5 questions")
+ok(len(QUIZ["quiz"]) == 4 and all(len(b["questions"]) == 5 for b in QUIZ["quiz"][:3]), "3 quiz de 5 questions + épreuve de synthèse")
+ok(QUIZ["quiz"][3].get("exercice") is True and 6 <= len(QUIZ["quiz"][3]["questions"]) <= 10 and QUIZ["quiz"][3].get("contexte"), "épreuve : 6 à 10 questions et un contexte")
+ok({p for b in QUIZ["quiz"][:3] for p in b["parties"]} == set(QUIZ["parties"]), "les 3 quiz couvrent toutes les parties du cours")
+for nb, b in enumerate(QUIZ["quiz"], 1):
+    ok(all(qq["partie"] in b["parties"] for qq in b["questions"]), f"quiz {nb} : parties des questions dans celles du quiz")
+    ok(all(any(qq["partie"] == p for qq in b["questions"]) for p in b["parties"]), f"quiz {nb} : chaque partie a une question")
+ok({qq["type"] for qq in QUESTIONS} == {"qcm", "multi", "vf", "saisie", "associer", "ordre"}, "les 6 types sont présents")
+
+# ---------------------------------------------------------------- q16 (ajoutée le 02/12)
+print("q16 — la tension ne dépasse jamais 5 V")
+uu16 = 5 * (1 - sp.exp(-sp.Rational(1, 2) * t))
+ok(sp.limit(uu16, t, sp.oo) == 5, "limite 5")
+ok(all(float(uu16.subs(t, v)) < 5 for v in (0, 1, 5, 10, 30, 60)), "u(t) < 5 pour les valeurs testées")
+ok(sp.solveset(sp.Eq(sp.exp(-sp.Rational(1, 2) * t), 0), t, sp.S.Reals) == sp.S.EmptySet, "e^(-0,5t) ne s'annule jamais : u(t) < 5 toujours")
+ok(Q["q16"]["reponse"] is False, "clé : Faux")
 
 # ---------------------------------------------------------------- figures q01 / q10
 print("figures q01 et q10")
 ok("{exp(x)}" in FIG["q01_corrige"] and "(axis cs:-3.3,-2)" in FIG["q01_corrige"], "q01 : courbe de exp et droite y = -2")
 ok("(3.14,0.2) -- (3,0.2) -- (3,-0.2) -- (3.14,-0.2)" in FIG["q10_corrige"], "q10 : crochet ouvert en 3 (tourné vers l'extérieur)")
+
+# ---------------------------------------------------------------- épreuve de synthèse (quiz 4) — ajoutée le 02/12
+print("épreuve — f(x) = (2 - x) e^x")
+fe = (2 - x) * sp.exp(x)
+ok(fe.subs(x, 0) == 2, "f(0) = 2")
+saisies(Q["x1"], 2)
+d = sp.diff(fe, x)
+ok(sp.simplify(d - (1 - x) * sp.exp(x)) == 0, "f'(x) = (1 - x) e^x")
+cle_qcm(Q["x2"], [sp.simplify(d - c) == 0 for c in ((1 - x) * sp.exp(x), -sp.exp(x), (2 - x) * sp.exp(x), (3 - x) * sp.exp(x))])
+ok(all(float(d.subs(x, v)) > 0 for v in (-3, -1, 0, 0.9)) and all(float(d.subs(x, v)) < 0 for v in (1.1, 2, 4)), "f' > 0 avant 1, < 0 après")
+ok(Q["x3"]["reponse"] is True, "clé x3 : Vrai")
+ok(fe.subs(x, 1) == sp.E, "maximum f(1) = e")
+saisies(Q["x4"], sp.E)
+ok(sp.limit(fe, x, -sp.oo) == 0 and sp.limit(fe, x, sp.oo) == -sp.oo, "limites 0 en -oo et -oo en +oo")
+cle_qcm(Q["x5"], [True, False, False, False])
+cle_qcm(Q["x6"], [True, False, False, False])
+ok(sp.solveset(sp.Eq(fe, 0), x, R) == sp.FiniteSet(2), "f(x) = 0 : S = {2}")
+saisies(Q["x7"], 2)
+tang = fe.subs(x, 0) + d.subs(x, 0) * x
+ok(sp.simplify(tang - (x + 2)) == 0, "tangente en 0 : y = x + 2")
+cle_qcm(Q["x8"], [True, True, False, False])
+ok("(2-x)*exp(x)" in FIG["x4_corrige"] and r"\pnt[otGreenDark]{1}{2.71828}" in FIG["x4_corrige"], "figure x4 : courbe de f et maximum (1 ; e)")
 
 print(f"\nBilan : {bilan['ok']} contrôle(s) juste(s), {bilan['ko']} erreur(s).")
 raise SystemExit(1 if bilan["ko"] else 0)

@@ -1,0 +1,445 @@
+{
+ "notion": 104,
+ "titre": "Graphes et matrices",
+ "parties": [
+  "Matrices et opérations",
+  "Inverse et systèmes linéaires",
+  "Puissances et suites de matrices",
+  "Transformations du plan",
+  "Graphes",
+  "Matrice d'adjacence et chemins"
+ ],
+ "quiz": [
+  {
+   "titre": "Produit, inverse et systèmes",
+   "intro": "Tailles compatibles, coefficients d'un produit, déterminant, inverse et systèmes linéaires.",
+   "duree": 7,
+   "parties": [
+    "Matrices et opérations",
+    "Inverse et systèmes linéaires"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Taille d'un produit",
+     "partie": "Matrices et opérations",
+     "enonce": "$A$ est une matrice de taille $3 \\times 2$ et $B$ une matrice de taille $2 \\times 4$. Le produit $AB$ :",
+     "choix": [
+      "existe et est de taille $3 \\times 4$",
+      "existe et est de taille $2 \\times 2$",
+      "existe et est de taille $4 \\times 3$",
+      "n'existe pas"
+     ],
+     "bonne": 0,
+     "explication": "$AB$ existe car le nombre de **colonnes** de $A$ ($2$) est égal au nombre de **lignes** de $B$ ($2$). Il a autant de lignes que $A$ et autant de colonnes que $B$.\n\n::: resultat\n$AB$ est de taille $3 \\times 4$.\n:::\n\n::: attention Erreur fréquente\nGarder les tailles « intérieures » ($2 \\times 2$) : ce sont celles qui doivent être égales, elles disparaissent du résultat.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Commutativité",
+     "partie": "Matrices et opérations",
+     "enonce": "Pour toutes matrices carrées $A$ et $B$ d'ordre $2$, $AB = BA$.",
+     "reponse": false,
+     "explication": "Le produit de matrices n'est pas commutatif. Par exemple, avec $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ et $B = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$ : $AB = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ mais $BA = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$.\n\n::: resultat\nFaux : en général, $AB \\neq BA$.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un coefficient du produit",
+     "partie": "Matrices et opérations",
+     "enonce": "$A = \\begin{pmatrix} 2 & -1 \\\\ 3 & 4 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 5 \\\\ 2 & -3 \\end{pmatrix}$. Donner le coefficient $(AB)_{21}$ (ligne $2$, colonne $1$).",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On multiplie la **ligne $2$ de $A$** par la **colonne $1$ de $B$**, terme à terme, puis on additionne :\n\n$$(AB)_{21} = 3 \\times 1 + 4 \\times 2 = 11$$\n\n::: resultat\n$(AB)_{21} = 11$.\n:::\n\n::: attention Erreur fréquente\nPrendre la colonne $2$ de $A$ et la ligne $1$ de $B$ : on obtient $(BA)$, un autre nombre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/104/a3_corrige.png",
+      "w": 312,
+      "h": 138
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Déterminants",
+     "partie": "Inverse et systèmes linéaires",
+     "enonce": "Associer chaque matrice à son déterminant $ad - bc$.",
+     "gauche": [
+      "$\\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 4 & 6 \\\\ 2 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & -2 \\\\ 3 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 5 \\\\ 1 & -1 \\end{pmatrix}$"
+     ],
+     "droite": [
+      "$1$",
+      "$0$",
+      "$10$",
+      "$-7$"
+     ],
+     "explication": "$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc$ :\n\n- $3 \\times 2 - 1 \\times 5 = 1$ ;\n- $4 \\times 3 - 6 \\times 2 = 0$ : cette matrice n'est pas inversible ;\n- $1 \\times 4 - (-2) \\times 3 = 10$ ;\n- $2 \\times (-1) - 5 \\times 1 = -7$.\n\n::: resultat\n$1$ ; $0$ ; $10$ ; $-7$.\n:::\n\n::: attention Erreur fréquente\nCalculer $ab - cd$ ou $ad + bc$ : c'est le produit de la diagonale **moins** celui de l'autre diagonale.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inverse et système",
+     "partie": "Inverse et systèmes linéaires",
+     "enonce": "On pose $A = \\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$. Cocher les affirmations **vraies**.",
+     "choix": [
+      "$A$ est inversible et $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$.",
+      "$\\begin{pmatrix} 4 & 6 \\\\ 2 & 3 \\end{pmatrix}$ est inversible.",
+      "Le système $\\begin{cases} 3x + y = 4 \\\\ 5x + 2y = 7 \\end{cases}$ a pour unique solution $x = 1$, $y = 1$.",
+      "Si $A$ et $B$ sont inversibles, $(AB)^{-1} = A^{-1}B^{-1}$.",
+      "Si $A$ est inversible, $AX = Y \\iff X = A^{-1}Y$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- $\\det(A) = 1$ : $A^{-1} = \\dfrac{1}{1}\\begin{pmatrix} 2 & -1 \\\\ -5 & 3 \\end{pmatrix}$.\n- Faux : son déterminant est nul.\n- Le système s'écrit $AX = Y$ avec $Y = \\begin{pmatrix} 4 \\\\ 7 \\end{pmatrix}$, et $A^{-1}Y = \\begin{pmatrix} 8 - 7 \\\\ -20 + 21 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$.\n- Faux : $(AB)^{-1} = B^{-1}A^{-1}$, l'ordre s'inverse.\n- On multiplie à gauche par $A^{-1}$.\n\n::: resultat\nVraies : l'inverse de $A$, la solution $(1\\,;1)$, et $X = A^{-1}Y$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Puissances, suites et transformations",
+   "intro": "Puissances de matrices, suites de matrices colonnes, symétries et rotations.",
+   "duree": 8,
+   "parties": [
+    "Puissances et suites de matrices",
+    "Transformations du plan"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Puissance d'une diagonale",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "Avec $D = \\begin{pmatrix} 2 & 0 \\\\ 0 & -1 \\end{pmatrix}$, la matrice $D^5$ est :",
+     "choix": [
+      "$\\begin{pmatrix} 32 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 10 & 0 \\\\ 0 & -5 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 32 & 0 \\\\ 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 0 \\\\ 0 & -1 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "Pour une matrice **diagonale**, on élève chaque coefficient diagonal à la puissance : $2^5 = 32$ et $(-1)^5 = -1$.\n\n::: resultat\n$D^5 = \\begin{pmatrix} 32 & 0 \\\\ 0 & -1 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $5$ au lieu d'élever à la puissance $5$, ou oublier que $(-1)^5 = -1$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Symétrie",
+     "partie": "Transformations du plan",
+     "enonce": "La matrice $\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ est celle de la symétrie d'axe $(Oy)$.",
+     "reponse": true,
+     "explication": "$\\begin{pmatrix} -1 & 0 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} -x \\\\ y \\end{pmatrix}$ : l'abscisse change de signe, l'ordonnée est conservée.\n\n::: resultat\nVrai : c'est la symétrie d'axe $(Oy)$.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Puissances par récurrence",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "$A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$. On admet que $A^n = \\begin{pmatrix} 1 & a_n \\\\ 0 & 1 \\end{pmatrix}$ pour tout $n$. Donner le coefficient $a_{10}$ de $A^{10}$.",
+     "nature": "nombre",
+     "reponses": [
+      "20"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$A^2 = \\begin{pmatrix} 1 & 4 \\\\ 0 & 1 \\end{pmatrix}$, $A^3 = \\begin{pmatrix} 1 & 6 \\\\ 0 & 1 \\end{pmatrix}$ : on conjecture $a_n = 2n$, puis on le démontre par récurrence avec $A^{n+1} = A^nA$ :\n\n$$\\begin{pmatrix} 1 & 2n \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2n + 2 \\\\ 0 & 1 \\end{pmatrix}$$\n\n::: resultat\n$a_{10} = 20$.\n:::\n\n::: attention Erreur fréquente\nÉlever chaque coefficient à la puissance $10$ ($2^{10} = 1\\,024$) : c'est faux pour une matrice non diagonale.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Suite U(n+1) = AU(n) + C",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "$A = \\begin{pmatrix} 0{,}5 & 0 \\\\ 0 & 0{,}2 \\end{pmatrix}$, $C = \\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}$ et $U_{n+1} = AU_n + C$. Remettre la méthode dans l'ordre.",
+     "etapes": [
+      "On cherche une matrice colonne $L$ telle que $L = AL + C$.",
+      "$(I_2 - A)L = C$ donne $0{,}5\\,\\ell_1 = 2$ et $0{,}8\\,\\ell_2 = 4$, soit $L = \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$.",
+      "$V_n = U_n - L$ vérifie $V_{n+1} = AV_n$, donc $V_n = A^nV_0$.",
+      "$U_n = A^n(U_0 - L) + L$."
+     ],
+     "explication": "Point fixe $L$, suite auxiliaire $V_n = U_n - L$ (géométrique matricielle), puis retour à $U_n$.\n\n::: resultat\n$U_n = A^n(U_0 - L) + L$ avec $L = \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$ ; comme $0{,}5^n$ et $0{,}2^n$ tendent vers $0$, $U_n$ tend vers $L$.\n:::\n\n::: attention Erreur fréquente\nRésoudre $L = AL$ au lieu de $L = AL + C$, ou oublier le $+\\,L$ à la fin.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Rotations",
+     "partie": "Transformations du plan",
+     "enonce": "$R = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ est la matrice de la rotation de centre $O$ et d'angle $\\dfrac{\\pi}{2}$. Cocher les affirmations **vraies**.",
+     "choix": [
+      "L'image de $M(3\\,;-1)$ est $M'(1\\,;3)$.",
+      "La matrice de l'homothétie de centre $O$ et de rapport $2$ est $\\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$.",
+      "Appliquer la matrice $A$, puis la matrice $B$, revient à appliquer $AB$.",
+      "$R^2 = -I_2$ : c'est la symétrie de centre $O$.",
+      "$R^4 = I_2$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "- $R\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 0 \\times 3 - 1 \\times (-1) \\\\ 1 \\times 3 + 0 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}$.\n- Faux : l'homothétie de rapport $2$ a pour matrice $2I_2 = \\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix}$.\n- Faux : $X'' = B(AX) = (BA)X$.\n- Deux quarts de tour font un demi-tour : $R^2 = \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$.\n- Quatre quarts de tour : $R^4 = (R^2)^2 = I_2$.\n\n::: resultat\nVraies : l'image $M'(1\\,;3)$, $R^2 = -I_2$ et $R^4 = I_2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/104/b5_corrige.png",
+      "w": 226,
+      "h": 191
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Graphes et chemins",
+   "intro": "Degrés, graphe complet, matrice d'adjacence et nombre de chemins.",
+   "duree": 8,
+   "parties": [
+    "Graphes",
+    "Matrice d'adjacence et chemins"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Graphe complet",
+     "partie": "Graphes",
+     "enonce": "Le graphe complet à $6$ sommets possède :",
+     "choix": [
+      "$15$ arêtes",
+      "$30$ arêtes",
+      "$36$ arêtes",
+      "$6$ arêtes"
+     ],
+     "bonne": 0,
+     "explication": "Chaque sommet est de degré $5$ ; la somme des degrés, $6 \\times 5 = 30$, est le double du nombre d'arêtes.\n\n::: resultat\n$\\dfrac{6 \\times 5}{2} = 15$ arêtes.\n:::\n\n::: attention Erreur fréquente\nRépondre $30$ : chaque arête est comptée deux fois dans la somme des degrés.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Somme des degrés",
+     "partie": "Graphes",
+     "enonce": "Il existe un graphe à $4$ sommets dont les degrés sont $3$, $3$, $2$ et $1$.",
+     "reponse": false,
+     "explication": "La somme des degrés est toujours paire (double du nombre d'arêtes), or $3 + 3 + 2 + 1 = 9$ est impair.\n\n::: resultat\nFaux : un tel graphe n'existe pas.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compter des chemins",
+     "partie": "Matrice d'adjacence et chemins",
+     "enonce": "Dans le graphe orienté $K$ ci-dessous, combien de chemins de longueur $2$ vont de $A$ à $D$ ?",
+     "figure": {
+      "src": "/quiz/104/c3_enonce.png",
+      "w": 236,
+      "h": 199
+     },
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "placeholder": "un entier",
+     "explication": "Un chemin de longueur $2$ de $A$ à $D$ passe par un sommet intermédiaire $k$ avec des arcs $A \\to k$ et $k \\to D$. De $A$ partent les arcs vers $B$ et $C$, et les deux mènent à $D$.\n\n::: resultat\n$2$ chemins : $A \\to B \\to D$ et $A \\to C \\to D$ (c'est le coefficient ligne $A$, colonne $D$ de $M^2$).\n:::\n\n::: attention Erreur fréquente\nCompter les arcs dans le mauvais sens : $D \\to A$ ne permet pas d'aller de $A$ à $D$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/104/c3_corrige.png",
+      "w": 286,
+      "h": 223
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lignes de M²",
+     "partie": "Matrice d'adjacence et chemins",
+     "enonce": "$M = \\begin{pmatrix} 0 & 1 & 1 & 0 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \\\\ 1 & 0 & 0 & 0 \\end{pmatrix}$ est la matrice d'adjacence du graphe $K$ (ordre $A$, $B$, $C$, $D$). Associer chaque ligne de $M^2$ à sa valeur.",
+     "gauche": [
+      "ligne $A$ de $M^2$",
+      "ligne $B$ de $M^2$",
+      "ligne $C$ de $M^2$",
+      "ligne $D$ de $M^2$"
+     ],
+     "droite": [
+      "$\\begin{pmatrix} 0 & 0 & 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 0 & 0 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 & 1 & 0 \\end{pmatrix}$"
+     ],
+     "explication": "La ligne $i$ de $M^2$ est la somme des lignes de $M$ des sommets atteints depuis $i$ :\n\n- $A \\to B, C$ : ligne $B$ + ligne $C$ $= (0\\ 0\\ 1\\ 2)$ ;\n- $B \\to C, D$ : ligne $C$ + ligne $D$ $= (1\\ 0\\ 0\\ 1)$ ;\n- $C \\to D$ : ligne $D$ $= (1\\ 0\\ 0\\ 0)$ ;\n- $D \\to A$ : ligne $A$ $= (0\\ 1\\ 1\\ 0)$.\n\n::: resultat\n$(0\\ 0\\ 1\\ 2)$ ; $(1\\ 0\\ 0\\ 1)$ ; $(1\\ 0\\ 0\\ 0)$ ; $(0\\ 1\\ 1\\ 0)$.\n:::\n\n::: attention Erreur fréquente\nAdditionner des **colonnes** de $M$ : ligne $=$ départ, colonne $=$ arrivée.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Graphes et matrices",
+     "partie": "Graphes",
+     "enonce": "Cocher les affirmations **vraies** ($K$ et $M$ sont ceux des questions précédentes).",
+     "choix": [
+      "La matrice d'adjacence d'un graphe non orienté est symétrique.",
+      "Il existe exactement $2$ chemins de longueur $3$ de $A$ vers $A$ dans $K$.",
+      "Le coefficient de $M^2$ ligne $C$, colonne $A$ vaut $0$.",
+      "Un graphe non orienté à $7$ arêtes a une somme des degrés égale à $7$.",
+      "Dans $K$, on peut aller de tout sommet à tout autre par un chemin."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "- Une arête entre $i$ et $j$ donne $m_{ij} = m_{ji} = 1$.\n- $A \\to B \\to D \\to A$ et $A \\to C \\to D \\to A$ : $(M^3)_{AA} = 2$.\n- Faux : $C \\to D \\to A$ est un chemin de longueur $2$, le coefficient vaut $1$.\n- Faux : la somme des degrés vaut $2 \\times 7 = 14$.\n- $A \\to B \\to C \\to D \\to A$ passe par tous les sommets et revient : $K$ est fortement connexe.\n\n::: resultat\nVraies : la symétrie, les $2$ chemins de longueur $3$, et la forte connexité.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une suite étudiée avec des matrices",
+   "intro": "Une épreuve type bac en 8 questions : écriture matricielle d'une suite, inverse, matrice diagonale, puissances par récurrence et terme général.",
+   "duree": 25,
+   "parties": [
+    "Matrices et opérations",
+    "Inverse et systèmes linéaires",
+    "Puissances et suites de matrices"
+   ],
+   "contexte": "La suite $(u_n)$ est définie par $u_0 = 1$, $u_1 = 3$ et, pour tout entier naturel $n$ :\n\n$$u_{n+2} = 3u_{n+1} - 2u_n$$\n\nOn pose $U_n = \\begin{pmatrix} u_{n+1} \\\\ u_n \\end{pmatrix}$ et $P = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Écriture matricielle",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "La matrice $A$ telle que $U_{n+1} = AU_n$ pour tout $n$ est :",
+     "choix": [
+      "$\\begin{pmatrix} 3 & -2 \\\\ 1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 \\\\ -2 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 1 \\\\ -2 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 2 \\\\ 1 & 0 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "$U_{n+1} = \\begin{pmatrix} u_{n+2} \\\\ u_{n+1} \\end{pmatrix} = \\begin{pmatrix} 3u_{n+1} - 2u_n \\\\ u_{n+1} \\end{pmatrix} = \\begin{pmatrix} 3 & -2 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} u_{n+1} \\\\ u_n \\end{pmatrix}$\n\n::: resultat\n$A = \\begin{pmatrix} 3 & -2 \\\\ 1 & 0 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire la transposée : la **première ligne** donne la **première coordonnée** $u_{n+2}$.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Un terme",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "Donner $u_2$.",
+     "nature": "nombre",
+     "reponses": [
+      "7"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$u_2 = 3u_1 - 2u_0 = 3 \\times 3 - 2 \\times 1$.\n\n::: resultat\n$u_2 = 7$.\n:::\n\n::: attention Erreur fréquente\nÉchanger les rôles : $3u_0 - 2u_1 = -3$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Inverse de P",
+     "partie": "Inverse et systèmes linéaires",
+     "enonce": "$P$ est inversible et $P^{-1} = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.",
+     "reponse": true,
+     "explication": "$\\det(P) = 2 \\times 1 - 1 \\times 1 = 1 \\neq 0$, et $P^{-1} = \\dfrac{1}{1}\\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}$.\n\nContrôle : $\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$.\n\n::: resultat\nVrai.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Matrice diagonale",
+     "partie": "Matrices et opérations",
+     "enonce": "La matrice $D = P^{-1}AP$ est diagonale. Donner son coefficient $d_{11}$ (ligne $1$, colonne $1$).",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$AP = \\begin{pmatrix} 3 & -2 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 4 & 1 \\\\ 2 & 1 \\end{pmatrix}$, puis\n\n$$P^{-1}(AP) = \\begin{pmatrix} 1 & -1 \\\\ -1 & 2 \\end{pmatrix}\\begin{pmatrix} 4 & 1 \\\\ 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$$\n\n::: resultat\n$D = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$ : $d_{11} = 2$.\n:::\n\n::: attention Erreur fréquente\nCalculer $P^{-1}PA$ ou $APP^{-1}$ (qui valent $A$) : l'ordre des facteurs compte.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Puissances de A",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "Remettre dans l'ordre le calcul de $U_n$.",
+     "etapes": [
+      "De $D = P^{-1}AP$, on tire $A = PDP^{-1}$",
+      "$A^2 = PDP^{-1} \\times PDP^{-1}$ et $P^{-1}P = I_2$, donc $A^2 = PD^2P^{-1}$",
+      "Par récurrence, $A^n = PD^nP^{-1}$ avec $D^n = \\begin{pmatrix} 2^n & 0 \\\\ 0 & 1 \\end{pmatrix}$",
+      "Donc $U_n = A^nU_0 = PD^nP^{-1}U_0$"
+     ],
+     "explication": "On multiplie $D = P^{-1}AP$ à gauche par $P$ et à droite par $P^{-1}$. Les produits $P^{-1}P$ se simplifient : les puissances de $A$ se ramènent à celles de $D$, faciles car $D$ est diagonale.\n\n::: resultat\n$U_n = PD^nP^{-1}U_0$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $A^n = P^nD^nP^{-n}$ : seuls les $P^{-1}P$ intérieurs se simplifient.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Calcul de P⁻¹U₀",
+     "partie": "Inverse et systèmes linéaires",
+     "enonce": "La matrice colonne $P^{-1}U_0$ est :",
+     "choix": [
+      "$\\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 4 \\\\ -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -2 \\\\ 1 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "$U_0 = \\begin{pmatrix} u_1 \\\\ u_0 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$, donc\n\n$$P^{-1}U_0 = \\begin{pmatrix} 1 \\times 3 - 1 \\times 1 \\\\ -1 \\times 3 + 2 \\times 1 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$$\n\n::: resultat\n$P^{-1}U_0 = \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $U_0 = \\begin{pmatrix} 1 \\\\ 3 \\end{pmatrix}$ : par définition, la première coordonnée de $U_0$ est $u_1$.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Terme général",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "On obtient $u_n = a \\times 2^n + b$ pour tout $n$. Donner $a$.",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$D^nP^{-1}U_0 = \\begin{pmatrix} 2^n \\times 2 \\\\ 1 \\times (-1) \\end{pmatrix} = \\begin{pmatrix} 2^{n+1} \\\\ -1 \\end{pmatrix}$, puis\n\n$$U_n = P\\begin{pmatrix} 2^{n+1} \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 2^{n+2} - 1 \\\\ 2^{n+1} - 1 \\end{pmatrix}$$\n\nLa seconde coordonnée de $U_n$ est $u_n = 2^{n+1} - 1 = 2 \\times 2^n - 1$.\n\n::: resultat\n$a = 2$ (et $b = -1$) : $u_n = 2^{n+1} - 1$. Contrôle : $u_0 = 1$, $u_1 = 3$, $u_2 = 7$.\n:::\n\n::: attention Erreur fréquente\nLire $u_n$ sur la première coordonnée de $U_n$, qui est $u_{n+1}$.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan",
+     "partie": "Puissances et suites de matrices",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$u_{10} = 2\\,047$.",
+      "La suite $(u_n)$ tend vers $+\\infty$.",
+      "$A^n$ s'obtient en élevant chaque coefficient de $A$ à la puissance $n$.",
+      "$u_n$ est pair pour tout $n \\geqslant 1$.",
+      "$U_n = A^nU_0$ pour tout entier naturel $n$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "- $u_{10} = 2^{11} - 1 = 2\\,048 - 1$.\n- $2^{n+1}$ tend vers $+\\infty$.\n- Faux : seulement pour une matrice diagonale (ici, c'est vrai pour $D$, pas pour $A$).\n- Faux : $2^{n+1} - 1$ est impair.\n- Récurrence immédiate à partir de $U_{n+1} = AU_n$.\n\n::: resultat\nVraies : $u_{10} = 2\\,047$, la limite $+\\infty$, et $U_n = A^nU_0$.\n:::"
+    }
+   ]
+  }
+ ]
+}

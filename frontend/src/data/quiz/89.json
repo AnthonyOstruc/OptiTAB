@@ -1,0 +1,467 @@
+{
+ "notion": 89,
+ "titre": "Calcul intégral",
+ "parties": [
+  "Intégrale, aire et primitive",
+  "Propriétés et encadrements",
+  "Aires et valeur moyenne",
+  "Intégration par parties",
+  "Méthode des rectangles",
+  "Fonction définie par une intégrale"
+ ],
+ "quiz": [
+  {
+   "titre": "Aire, primitive et propriétés",
+   "intro": "Lire une intégrale comme une aire, la calculer avec une primitive, utiliser Chasles et encadrer.",
+   "duree": 6,
+   "parties": [
+    "Intégrale, aire et primitive",
+    "Propriétés et encadrements"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Intégrale et aire",
+     "partie": "Intégrale, aire et primitive",
+     "enonce": "La figure représente une fonction $f$ positive sur $[0\\,;4]$. Calculer $\\displaystyle\\int_0^4 f(x)\\,\\mathrm{d}x$ en lisant le graphique.",
+     "figure": {
+      "src": "/quiz/89/a1_enonce.png",
+      "w": 324,
+      "h": 223
+     },
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$f$ est positive : l'intégrale est l'**aire** du domaine sous la courbe, en unités d'aire. On le découpe en figures simples.\n\n- Sur $[0\\,;2]$ : un rectangle de côtés $2$ et $2$, d'aire $4$.\n- Sur $[2\\,;4]$ : un triangle de base $2$ et de hauteur $2$, d'aire $\\dfrac{2 \\times 2}{2} = 2$.\n\n::: resultat\n$\\displaystyle\\int_0^4 f(x)\\,\\mathrm{d}x = 4 + 2 = 6$ u.a.\n:::\n\n::: attention Erreur fréquente\nCompter le triangle comme un rectangle (on trouve $8$) : l'aire d'un triangle est la moitié de base × hauteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/a1_corrige.png",
+      "w": 324,
+      "h": 220
+     }
+    },
+    {
+     "id": "a2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calcul avec une primitive",
+     "partie": "Intégrale, aire et primitive",
+     "enonce": "$\\displaystyle\\int_0^2 \\left(3x^{2} - 1\\right)\\mathrm{d}x$ est égal à :",
+     "choix": [
+      "$6$",
+      "$10$",
+      "$12$",
+      "$8$"
+     ],
+     "bonne": 0,
+     "explication": "Une primitive de $3x^{2} - 1$ est $F(x) = x^{3} - x$.\n\n$$\\int_0^2 \\left(3x^{2} - 1\\right)\\mathrm{d}x = \\big[x^{3} - x\\big]_0^2 = (8 - 2) - 0$$\n\n::: resultat\nL'intégrale vaut $6$.\n:::\n\n::: attention Erreur fréquente\nCalculer avec la **dérivée** $6x$ (on trouve $12$) au lieu d'une primitive.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Calculer avec une primitive",
+     "partie": "Intégrale, aire et primitive",
+     "enonce": "Associer chaque intégrale à sa valeur.",
+     "gauche": [
+      "$\\displaystyle\\int_1^4 \\frac{1}{\\sqrt{x}}\\,\\mathrm{d}x$",
+      "$\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\cos x\\,\\mathrm{d}x$",
+      "$\\displaystyle\\int_0^1 e^{2x}\\,\\mathrm{d}x$",
+      "$\\displaystyle\\int_0^1 x^{3}\\,\\mathrm{d}x$"
+     ],
+     "droite": [
+      "$2$",
+      "$1$",
+      "$\\dfrac{e^{2} - 1}{2}$",
+      "$\\dfrac{1}{4}$"
+     ],
+     "explication": "On choisit une primitive $F$, puis on calcule $F(b) - F(a)$.\n\n- $\\big[2\\sqrt{x}\\big]_1^4 = 4 - 2 = 2$ ;\n- $\\big[\\sin x\\big]_0^{\\frac{\\pi}{2}} = 1 - 0 = 1$ ;\n- $\\left[\\dfrac{1}{2}e^{2x}\\right]_0^1 = \\dfrac{e^{2}}{2} - \\dfrac{1}{2} = \\dfrac{e^{2} - 1}{2}$ ;\n- $\\left[\\dfrac{x^{4}}{4}\\right]_0^1 = \\dfrac{1}{4}$.\n\n::: resultat\n$2$ ; $1$ ; $\\dfrac{e^{2} - 1}{2}$ ; $\\dfrac{1}{4}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $F(a) - F(b)$ : c'est toujours **borne du haut moins borne du bas**. Et ne pas oublier le $\\frac{1}{2}$ de la primitive de $e^{2x}$.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Relation de Chasles",
+     "partie": "Propriétés et encadrements",
+     "enonce": "Si $\\displaystyle\\int_0^3 f(x)\\,\\mathrm{d}x = 5$ et $\\displaystyle\\int_1^3 f(x)\\,\\mathrm{d}x = 2$, alors $\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x = 3$.",
+     "reponse": true,
+     "explication": "Relation de Chasles : $\\displaystyle\\int_0^3 f = \\int_0^1 f + \\int_1^3 f$, donc $5 = \\displaystyle\\int_0^1 f + 2$.\n\n::: resultat\nVrai : $\\displaystyle\\int_0^1 f(x)\\,\\mathrm{d}x = 5 - 2 = 3$.\n:::\n\n::: attention Erreur fréquente\nAdditionner au lieu de soustraire ($7$) : l'intervalle $[0\\,;3]$ est découpé en $[0\\,;1]$ et $[1\\,;3]$.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Encadrer une intégrale",
+     "partie": "Propriétés et encadrements",
+     "enonce": "On pose $I = \\displaystyle\\int_0^1 e^{x^{2}}\\,\\mathrm{d}x$ (on ne connaît pas de primitive simple). Cocher les affirmations **vraies**.",
+     "choix": [
+      "$I \\ge 1$",
+      "$I \\le e$",
+      "$I \\ge \\dfrac{4}{3}$",
+      "$I \\le 1$",
+      "$I = e - 1$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "Sur $[0\\,;1]$, $0 \\le x^{2} \\le 1$, donc $1 \\le e^{x^{2}} \\le e$ ; de plus $e^{u} \\ge 1 + u$, donc $e^{x^{2}} \\ge 1 + x^{2}$. Les bornes sont dans l'ordre croissant : on intègre.\n\n- $\\displaystyle\\int_0^1 1\\,\\mathrm{d}x = 1 \\le I \\le \\int_0^1 e\\,\\mathrm{d}x = e$.\n- $I \\ge \\displaystyle\\int_0^1 \\left(1 + x^{2}\\right)\\mathrm{d}x = 1 + \\frac{1}{3} = \\frac{4}{3}$.\n- $I \\le 1$ contredit $I \\ge \\frac{4}{3}$ ; $e - 1$ serait l'intégrale de $e^{x}$, pas de $e^{x^{2}}$ (en fait $I \\approx 1{,}46$).\n\n::: resultat\nVraies : $I \\ge 1$, $I \\le e$ et $I \\ge \\dfrac{4}{3}$.\n:::\n\n::: attention Erreur fréquente\nIntégrer $e^{x^{2}}$ comme $e^{x}$ : sans forme $u'e^{u}$, on ne peut qu'**encadrer**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/a5_corrige.png",
+      "w": 324,
+      "h": 258
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Aires, valeur moyenne et parties",
+   "intro": "Aire algébrique, aire entre deux courbes, valeur moyenne et intégration par parties.",
+   "duree": 7,
+   "parties": [
+    "Aires et valeur moyenne",
+    "Intégration par parties"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Aire algébrique",
+     "partie": "Aires et valeur moyenne",
+     "enonce": "$\\displaystyle\\int_{-2}^{2} x^{3}\\,\\mathrm{d}x$ est égal à :",
+     "choix": [
+      "$0$",
+      "$8$",
+      "$4$",
+      "$16$"
+     ],
+     "bonne": 0,
+     "explication": "$$\\int_{-2}^{2} x^{3}\\,\\mathrm{d}x = \\left[\\frac{x^{4}}{4}\\right]_{-2}^{2} = 4 - 4$$\n\nL'intégrale est une aire **algébrique** : la partie sous l'axe ($x \\lt 0$) compte négativement et compense exactement la partie au-dessus.\n\n::: resultat\nL'intégrale vaut $0$, alors que l'aire coloriée vaut $4 + 4 = 8$ u.a.\n:::\n\n::: attention Erreur fréquente\nConfondre intégrale et aire : pour une aire, on intègre $-f$ sur la partie où $f \\le 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/b1_corrige.png",
+      "w": 326,
+      "h": 258
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Valeur moyenne",
+     "partie": "Aires et valeur moyenne",
+     "enonce": "Calculer la valeur moyenne de $f(x) = 3x^{2}$ sur $[0\\,;2]$.",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$$\\mu = \\frac{1}{2 - 0}\\int_0^2 3x^{2}\\,\\mathrm{d}x = \\frac{1}{2}\\big[x^{3}\\big]_0^2 = \\frac{8}{2}$$\n\n::: resultat\n$\\mu = 4$ : le rectangle de base $[0\\,;2]$ et de hauteur $4$ a la même aire ($8$) que le domaine sous la courbe.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\dfrac{f(0) + f(2)}{2} = 6$ ou $f(1) = 3$ : la valeur moyenne se calcule avec une **intégrale**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/b2_corrige.png",
+      "w": 324,
+      "h": 262
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Aire entre deux courbes",
+     "partie": "Aires et valeur moyenne",
+     "enonce": "Quelle est l'aire du domaine compris entre la droite $y = 2x$ et la parabole $y = x^{2}$, pour $x \\in [0\\,;2]$ ?",
+     "figure": {
+      "src": "/quiz/89/b3_enonce.png",
+      "w": 315,
+      "h": 260
+     },
+     "choix": [
+      "$\\dfrac{4}{3}$ u.a.",
+      "$-\\dfrac{4}{3}$ u.a.",
+      "$\\dfrac{8}{3}$ u.a.",
+      "$4$ u.a."
+     ],
+     "bonne": 0,
+     "explication": "Sur $[0\\,;2]$, $2x - x^{2} = x(2 - x) \\ge 0$ : la droite est **au-dessus** de la parabole.\n\n$$\n\\begin{aligned}\n\\mathcal{A} &= \\int_0^2 \\left(2x - x^{2}\\right)\\mathrm{d}x \\\\\n&= \\left[x^{2} - \\frac{x^{3}}{3}\\right]_0^2 = 4 - \\frac{8}{3}\n\\end{aligned}\n$$\n\n::: resultat\n$\\mathcal{A} = \\dfrac{4}{3}$ u.a.\n:::\n\n::: attention Erreur fréquente\nIntégrer « bas moins haut » ($x^{2} - 2x$) : on trouve $-\\frac{4}{3}$, et une aire n'est jamais négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/b3_corrige.png",
+      "w": 315,
+      "h": 264
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Intégration par parties",
+     "partie": "Intégration par parties",
+     "enonce": "Remettre dans l'ordre le calcul de $\\displaystyle\\int_0^{\\pi} x\\sin x\\,\\mathrm{d}x$ par parties.",
+     "etapes": [
+      "On pose $u(x) = x$ et $v'(x) = \\sin x$, donc $u'(x) = 1$ et $v(x) = -\\cos x$.",
+      "$\\displaystyle\\int_0^{\\pi} x\\sin x\\,\\mathrm{d}x = \\big[-x\\cos x\\big]_0^{\\pi} - \\int_0^{\\pi} (-\\cos x)\\,\\mathrm{d}x$",
+      "$\\big[-x\\cos x\\big]_0^{\\pi} = -\\pi\\cos\\pi - 0 = \\pi$",
+      "$\\displaystyle\\int_0^{\\pi} \\cos x\\,\\mathrm{d}x = \\big[\\sin x\\big]_0^{\\pi} = 0$, donc l'intégrale vaut $\\pi$."
+     ],
+     "explication": "Formule : $\\displaystyle\\int_a^b uv' = \\big[uv\\big]_a^b - \\int_a^b u'v$. On dérive $x$ (il disparaît) et on primitive $\\sin x$.\n\n::: resultat\n$\\displaystyle\\int_0^{\\pi} x\\sin x\\,\\mathrm{d}x = \\pi$\n:::\n\n::: attention Erreur fréquente\nSe tromper de signe : $v(x) = -\\cos x$, et la formule contient déjà un « $-$ » devant la seconde intégrale.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Par parties avec ln",
+     "partie": "Intégration par parties",
+     "enonce": "Calculer la valeur exacte de $\\displaystyle\\int_1^e x\\ln x\\,\\mathrm{d}x$.",
+     "nature": "nombre",
+     "reponses": [
+      "(e^2+1)/4"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "On dérive $\\ln x$ : $u(x) = \\ln x$, $u'(x) = \\dfrac{1}{x}$ ; $v'(x) = x$, $v(x) = \\dfrac{x^{2}}{2}$.\n\n$$\n\\begin{aligned}\n\\int_1^e x\\ln x\\,\\mathrm{d}x &= \\left[\\frac{x^{2}}{2}\\ln x\\right]_1^e - \\int_1^e \\frac{x}{2}\\,\\mathrm{d}x \\\\\n&= \\frac{e^{2}}{2} - \\left[\\frac{x^{2}}{4}\\right]_1^e \\\\\n&= \\frac{e^{2}}{2} - \\frac{e^{2} - 1}{4}\n\\end{aligned}\n$$\n\n::: resultat\n$\\displaystyle\\int_1^e x\\ln x\\,\\mathrm{d}x = \\dfrac{e^{2} + 1}{4}$\n:::\n\n::: attention Erreur fréquente\nChoisir $u(x) = x$ : il faudrait alors une primitive de $\\ln x$, ce qui complique tout. On dérive le $\\ln$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Rectangles et fonctions intégrales",
+   "intro": "Approcher une intégrale par des rectangles, étudier une fonction définie par une intégrale.",
+   "duree": 7,
+   "parties": [
+    "Méthode des rectangles",
+    "Fonction définie par une intégrale"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dérivée d'une fonction intégrale",
+     "partie": "Fonction définie par une intégrale",
+     "enonce": "Pour $x \\ge 0$, on pose $F(x) = \\displaystyle\\int_2^x \\sqrt{1 + t^{3}}\\,\\mathrm{d}t$. Alors $F'(x) = \\sqrt{1 + x^{3}}$.",
+     "reponse": true,
+     "explication": "$t \\mapsto \\sqrt{1 + t^{3}}$ est continue sur $[0\\,;+\\infty[$ : $F$ est sa primitive qui s'annule en $2$. On remplace simplement $t$ par $x$, **sans** chercher de primitive.\n\n::: resultat\nVrai : $F'(x) = \\sqrt{1 + x^{3}}$ (et $F(2) = 0$).\n:::\n\n::: attention Erreur fréquente\nVouloir calculer une primitive de $\\sqrt{1 + t^{3}}$ : elle n'est pas nécessaire, et d'ailleurs elle ne s'exprime pas simplement.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Rectangles à gauche",
+     "partie": "Méthode des rectangles",
+     "enonce": "On approche $\\displaystyle\\int_0^1 x^{2}\\,\\mathrm{d}x$ avec $4$ rectangles « à gauche » (figure). Leur aire totale vaut :",
+     "figure": {
+      "src": "/quiz/89/c2_enonce.png",
+      "w": 308,
+      "h": 265
+     },
+     "choix": [
+      "$0{,}218\\,75$",
+      "$0{,}468\\,75$",
+      "$\\dfrac{1}{3}$",
+      "$0{,}25$"
+     ],
+     "bonne": 0,
+     "explication": "Largeur $h = \\dfrac{1 - 0}{4} = 0{,}25$ ; hauteurs à gauche : $f(0)$, $f(0{,}25)$, $f(0{,}5)$, $f(0{,}75)$.\n\n$$0{,}25 \\times (0 + 0{,}0625 + 0{,}25 + 0{,}5625) = 0{,}25 \\times 0{,}875$$\n\n::: resultat\nAire des rectangles : $0{,}218\\,75$, valeur approchée **par défaut** de $\\dfrac{1}{3}$ (la fonction est croissante).\n:::\n\n::: attention Erreur fréquente\nPrendre les hauteurs à droite ($0{,}468\\,75$, approximation par excès) ou oublier de multiplier par la largeur $h$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/c2_corrige.png",
+      "w": 308,
+      "h": 268
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Variations d'une fonction intégrale",
+     "partie": "Fonction définie par une intégrale",
+     "enonce": "Pour $x \\ge 0$, on pose $F(x) = \\displaystyle\\int_0^x (t - 1)\\,e^{t}\\,\\mathrm{d}t$. Sur $[0\\,;+\\infty[$, $F$ admet un minimum en :",
+     "choix": [
+      "$x = 1$",
+      "$x = 0$",
+      "$x = 2$",
+      "$F$ n'a pas de minimum"
+     ],
+     "bonne": 0,
+     "explication": "$F'(x) = (x - 1)e^{x}$, du signe de $x - 1$ : $F$ décroît sur $[0\\,;1]$ puis croît sur $[1\\,;+\\infty[$.\n\nValeur du minimum (par parties, $(t - 2)e^{t}$ est une primitive) : $F(1) = \\big[(t - 2)e^{t}\\big]_0^1 = -e + 2$.\n\n::: resultat\n$F$ admet un minimum en $x = 1$, égal à $2 - e \\approx -0{,}72$.\n:::\n\n::: attention Erreur fréquente\nRépondre $x = 0$ parce que $F(0) = 0$ : $F$ continue à décroître après $0$, car $(t - 1)e^{t} \\lt 0$ sur $[0\\,;1[$.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Encadrement par les rectangles",
+     "partie": "Méthode des rectangles",
+     "enonce": "On encadre $\\displaystyle\\int_1^2 \\frac{1}{x}\\,\\mathrm{d}x$ avec $2$ rectangles de largeur $0{,}5$. Cocher les affirmations **vraies**.",
+     "choix": [
+      "La somme des rectangles à gauche vaut $\\dfrac{5}{6}$.",
+      "Comme $x \\mapsto \\frac{1}{x}$ est décroissante, la somme à gauche est une valeur approchée **par excès**.",
+      "$\\dfrac{7}{12} \\le \\ln 2 \\le \\dfrac{5}{6}$.",
+      "La somme des rectangles à droite est une valeur approchée par excès."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- À gauche : $0{,}5 \\times \\left(f(1) + f(1{,}5)\\right) = 0{,}5 \\times \\left(1 + \\frac{2}{3}\\right) = \\frac{5}{6}$.\n- À droite : $0{,}5 \\times \\left(\\frac{2}{3} + \\frac{1}{2}\\right) = \\frac{7}{12}$.\n- $f$ décroissante : la hauteur à gauche est la plus grande sur chaque intervalle, donc somme à gauche **par excès**, somme à droite **par défaut**.\n- $\\displaystyle\\int_1^2 \\frac{1}{x}\\,\\mathrm{d}x = \\ln 2 \\approx 0{,}693$, bien entre $\\frac{7}{12} \\approx 0{,}583$ et $\\frac{5}{6} \\approx 0{,}833$.\n\n::: resultat\nVraies : somme à gauche $\\frac{5}{6}$, par excès ; $\\frac{7}{12} \\le \\ln 2 \\le \\frac{5}{6}$.\n:::\n\n::: attention Erreur fréquente\nRetenir « à gauche = par défaut » sans regarder le sens de variation : c'est vrai pour une fonction **croissante** seulement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/c4_corrige.png",
+      "w": 329,
+      "h": 278
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Limite d'une fonction intégrale",
+     "partie": "Fonction définie par une intégrale",
+     "enonce": "Pour $x \\ge 0$, $G(x) = \\displaystyle\\int_0^x t\\,e^{-t^{2}}\\,\\mathrm{d}t$. Déterminer $\\lim\\limits_{x \\to +\\infty} G(x)$.",
+     "nature": "nombre",
+     "reponses": [
+      "1/2"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "Forme $u'e^{u}$ avec $u(t) = -t^{2}$, $u'(t) = -2t$ : $t\\,e^{-t^{2}} = -\\dfrac{1}{2} \\times (-2t)e^{-t^{2}}$, de primitive $-\\dfrac{1}{2}e^{-t^{2}}$.\n\n$$G(x) = \\left[-\\frac{1}{2}e^{-t^{2}}\\right]_0^x = \\frac{1}{2} - \\frac{1}{2}e^{-x^{2}}$$\n\nQuand $x \\to +\\infty$, $e^{-x^{2}} \\to 0$.\n\n::: resultat\n$\\lim\\limits_{x \\to +\\infty} G(x) = \\dfrac{1}{2}$\n:::\n\n::: attention Erreur fréquente\nPenser qu'une intégrale « jusqu'à l'infini » est infinie : la fonction intégrée tend très vite vers $0$, l'aire reste finie.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une suite d'intégrales",
+   "intro": "Une épreuve type bac en 8 questions : calcul, positivité, intégration par parties, monotonie, encadrement et limite.",
+   "duree": 25,
+   "parties": [
+    "Intégrale, aire et primitive",
+    "Propriétés et encadrements",
+    "Intégration par parties"
+   ],
+   "contexte": "Pour tout entier naturel $n$, on pose\n\n$$I_n = \\int_0^1 x^{n}\\,e^{-x}\\,\\mathrm{d}x.$$\n\nOn calcule les premiers termes, on établit une relation entre $I_{n+1}$ et $I_n$, puis on étudie le sens de variation et la limite de la suite $(I_n)$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Premier terme",
+     "partie": "Intégrale, aire et primitive",
+     "enonce": "Calculer la valeur exacte de $I_0 = \\displaystyle\\int_0^1 e^{-x}\\,\\mathrm{d}x$.",
+     "nature": "nombre",
+     "reponses": [
+      "1-1/e"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "Une primitive de $e^{-x}$ est $-e^{-x}$ (forme $e^{ax}$ avec $a = -1$).\n\n$$I_0 = \\big[-e^{-x}\\big]_0^1 = -e^{-1} - \\left(-e^{0}\\right)$$\n\n::: resultat\n$I_0 = 1 - \\dfrac{1}{e} \\approx 0{,}632$\n:::\n\n::: attention Erreur fréquente\nPrendre $e^{-x}$ comme primitive de $e^{-x}$ : on obtient $\\frac{1}{e} - 1 \\lt 0$, impossible pour l'intégrale d'une fonction positive.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Positivité",
+     "partie": "Propriétés et encadrements",
+     "enonce": "Pour tout entier naturel $n$, $I_n \\ge 0$.",
+     "reponse": true,
+     "explication": "Pour $x \\in [0\\,;1]$, $x^{n} \\ge 0$ et $e^{-x} \\gt 0$ : la fonction intégrée est positive, et les bornes $0 \\le 1$ sont dans l'ordre croissant.\n\n::: resultat\nVrai : par positivité de l'intégrale, $I_n \\ge 0$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Relation de récurrence",
+     "partie": "Intégration par parties",
+     "enonce": "Remettre dans l'ordre la démonstration de $I_{n+1} = (n + 1)\\,I_n - \\dfrac{1}{e}$.",
+     "etapes": [
+      "On pose $u(x) = x^{n+1}$ et $v'(x) = e^{-x}$, donc $u'(x) = (n + 1)x^{n}$ et $v(x) = -e^{-x}$.",
+      "$I_{n+1} = \\big[-x^{n+1}e^{-x}\\big]_0^1 + (n + 1)\\displaystyle\\int_0^1 x^{n}e^{-x}\\,\\mathrm{d}x$",
+      "$\\big[-x^{n+1}e^{-x}\\big]_0^1 = -e^{-1} - 0 = -\\dfrac{1}{e}$",
+      "Donc $I_{n+1} = (n + 1)\\,I_n - \\dfrac{1}{e}$."
+     ],
+     "explication": "Intégration par parties : on dérive la puissance $x^{n+1}$ (son degré baisse) et on primitive $e^{-x}$. Le « $-$ » de la formule et celui de $v(x) = -e^{-x}$ donnent un « $+$ ».\n\n::: resultat\n$I_{n+1} = (n + 1)\\,I_n - \\dfrac{1}{e}$ pour tout entier naturel $n$.\n:::\n\n::: attention Erreur fréquente\nOublier l'un des deux signes « $-$ » : on obtiendrait $-(n + 1)I_n$, ce qui rendrait $I_{n+1}$ négatif.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calcul de I₁",
+     "partie": "Intégration par parties",
+     "enonce": "En déduire la valeur exacte de $I_1$.",
+     "nature": "nombre",
+     "reponses": [
+      "1-2/e"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "Avec $n = 0$ : $I_1 = 1 \\times I_0 - \\dfrac{1}{e} = 1 - \\dfrac{1}{e} - \\dfrac{1}{e}$.\n\n::: resultat\n$I_1 = 1 - \\dfrac{2}{e} \\approx 0{,}264$\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Sens de variation",
+     "partie": "Propriétés et encadrements",
+     "enonce": "La suite $(I_n)$ est décroissante.",
+     "reponse": true,
+     "explication": "Pour $x \\in [0\\,;1]$, $x^{n+1} = x \\times x^{n} \\le x^{n}$, donc $x^{n+1}e^{-x} \\le x^{n}e^{-x}$.\n\nPar croissance de l'intégrale (bornes $0 \\le 1$) : $I_{n+1} \\le I_n$.\n\n::: resultat\nVrai : $(I_n)$ est décroissante.\n:::\n\n::: attention Erreur fréquente\nCroire que $x^{n+1} \\ge x^{n}$ : c'est vrai pour $x \\ge 1$, mais faux sur $[0\\,;1]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/89/x5_corrige.png",
+      "w": 332,
+      "h": 264
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Encadrement",
+     "partie": "Propriétés et encadrements",
+     "enonce": "Pour $x \\in [0\\,;1]$, on a $\\dfrac{1}{e} \\le e^{-x} \\le 1$. On en déduit que, pour tout entier naturel $n$ :",
+     "choix": [
+      "$\\dfrac{1}{e(n + 1)} \\le I_n \\le \\dfrac{1}{n + 1}$",
+      "$\\dfrac{1}{n + 1} \\le I_n \\le \\dfrac{e}{n + 1}$",
+      "$I_n = \\dfrac{1}{n + 1}$",
+      "$\\dfrac{1}{e} \\le I_n \\le 1$"
+     ],
+     "bonne": 0,
+     "explication": "On multiplie par $x^{n} \\ge 0$ : $\\dfrac{x^{n}}{e} \\le x^{n}e^{-x} \\le x^{n}$, puis on intègre sur $[0\\,;1]$, avec $\\displaystyle\\int_0^1 x^{n}\\,\\mathrm{d}x = \\frac{1}{n + 1}$.\n\n::: resultat\n$\\dfrac{1}{e(n + 1)} \\le I_n \\le \\dfrac{1}{n + 1}$ pour tout entier naturel $n$.\n:::\n\n::: attention Erreur fréquente\nIntégrer l'encadrement de $e^{-x}$ sans le multiplier par $x^{n}$ : on obtient $\\frac{1}{e} \\le \\ldots \\le 1$, qui ne concerne pas $I_n$ (dès $n = 1$, $I_1 \\approx 0{,}26 \\lt \\frac{1}{e}$).\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Limite",
+     "partie": "Propriétés et encadrements",
+     "enonce": "Déterminer $\\lim\\limits_{n \\to +\\infty} I_n$.",
+     "nature": "nombre",
+     "reponses": [
+      "0"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$\\dfrac{1}{e(n + 1)}$ et $\\dfrac{1}{n + 1}$ tendent vers $0$ : par le théorème des gendarmes, $I_n$ aussi.\n\n::: resultat\n$\\lim\\limits_{n \\to +\\infty} I_n = 0$\n:::\n\n::: attention Erreur fréquente\nConclure seulement « décroissante et minorée par $0$ » : cela prouve la convergence, mais pas que la limite vaut $0$ ; il faut l'encadrement.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Synthèse",
+     "partie": "Intégration par parties",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$I_2 = 2 - \\dfrac{5}{e}$.",
+      "$I_n \\gt 0$ pour tout entier naturel $n$.",
+      "$\\lim\\limits_{n \\to +\\infty} (n + 1)\\,I_n = \\dfrac{1}{e}$.",
+      "La suite $(I_n)$ est croissante.",
+      "$I_1 = \\dfrac{1}{2}$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- $I_2 = 2I_1 - \\dfrac{1}{e} = 2 - \\dfrac{4}{e} - \\dfrac{1}{e} = 2 - \\dfrac{5}{e}$.\n- $I_n \\ge \\dfrac{1}{e(n + 1)} \\gt 0$.\n- La relation donne $(n + 1)I_n = I_{n+1} + \\dfrac{1}{e}$ ; comme $I_{n+1} \\to 0$, la limite vaut $\\dfrac{1}{e}$.\n- $(I_n)$ est décroissante, et $I_1 = 1 - \\frac{2}{e} \\approx 0{,}26$.\n\n::: resultat\nVraies : $I_2 = 2 - \\frac{5}{e}$, $I_n \\gt 0$ et $(n + 1)I_n \\to \\frac{1}{e}$.\n:::\n\n::: attention Erreur fréquente\nPenser que $(n + 1)I_n$ tend vers $0$ parce que $I_n \\to 0$ : c'est une forme « $\\infty \\times 0$ », la relation de récurrence permet de conclure.\n:::"
+    }
+   ]
+  }
+ ]
+}

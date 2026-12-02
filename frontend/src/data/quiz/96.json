@@ -1,0 +1,422 @@
+{
+ "notion": 96,
+ "titre": "Sommes de variables aléatoires",
+ "parties": [
+  "Somme de deux variables aléatoires",
+  "Espérance et variance d'une somme",
+  "Loi binomiale",
+  "Échantillons",
+  "Méthodes du bac"
+ ],
+ "quiz": [
+  {
+   "titre": "Espérance et variance d'une somme",
+   "intro": "Loi de la somme de deux dés, linéarité de l'espérance, variance d'une somme et pièges.",
+   "duree": 6,
+   "parties": [
+    "Somme de deux variables aléatoires",
+    "Espérance et variance d'une somme"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Loi de la somme de deux dés",
+     "partie": "Somme de deux variables aléatoires",
+     "enonce": "On lance deux dés équilibrés et on note $S$ la somme des deux résultats. $P(S = 4)$ est égal à :",
+     "choix": [
+      "$\\dfrac{1}{12}$",
+      "$\\dfrac{1}{36}$",
+      "$\\dfrac{4}{36}$",
+      "$\\dfrac{1}{6}$"
+     ],
+     "bonne": 0,
+     "explication": "Les $36$ couples (dé 1 ; dé 2) sont équiprobables. Ceux de somme $4$ : $(1\\,;3)$, $(2\\,;2)$, $(3\\,;1)$.\n\n$$P(S = 4) = \\frac{3}{36} = \\frac{1}{12}$$\n\n::: resultat\n$P(S = 4) = \\dfrac{1}{12}$\n:::\n\n::: attention Erreur fréquente\nOublier que $(1\\,;3)$ et $(3\\,;1)$ sont deux issues différentes (les dés se distinguent).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/96/a1_corrige.png",
+      "w": 260,
+      "h": 274
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Linéarité de l'espérance",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "$E(X) = 2$ et $E(Y) = -3$. Calculer $E(2X + Y + 1)$.",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Linéarité (vraie sans condition) : $E(2X + Y + 1) = 2E(X) + E(Y) + 1$.\n\n$$2 \\times 2 + (-3) + 1 = 2$$\n\n::: resultat\n$E(2X + Y + 1) = 2$\n:::\n\n::: attention Erreur fréquente\nOublier la constante $+1$ : elle s'ajoute à l'espérance (elle ne disparaît que dans la variance).\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Variance de aX + b",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "Pour toute variable aléatoire $X$, $V(3X - 2) = 3V(X) - 2$.",
+     "reponse": false,
+     "explication": "$V(aX + b) = a^{2}V(X)$ : le coefficient sort **au carré** et la constante disparaît (décaler toutes les valeurs ne change pas leur dispersion).\n\n::: resultat\nFaux : $V(3X - 2) = 9V(X)$.\n:::\n\n::: attention Erreur fréquente\nTraiter la variance comme l'espérance : $E(3X - 2) = 3E(X) - 2$, mais $V(3X - 2) = 9V(X)$.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Variance d'une différence",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "$X$ et $Y$ sont indépendantes, $V(X) = 3$ et $V(Y) = 2$. Calculer $V(X - 2Y)$.",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Par indépendance, les variances s'ajoutent, avec les coefficients **au carré** :\n\n$$V(X - 2Y) = V(X) + (-2)^{2}V(Y) = 3 + 4 \\times 2$$\n\n::: resultat\n$V(X - 2Y) = 11$\n:::\n\n::: attention Erreur fréquente\nSoustraire les variances ($3 - 4 = -1$) : une variance n'est jamais négative, et $(-2)^{2} = 4$.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Règles et pièges",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "Cocher les affirmations **vraies** ($X$ et $Y$ variables aléatoires).",
+     "choix": [
+      "$E(X + Y) = E(X) + E(Y)$, même si $X$ et $Y$ ne sont pas indépendantes.",
+      "Si $X$ et $Y$ sont indépendantes, $\\sigma(X + Y) = \\sigma(X) + \\sigma(Y)$.",
+      "Si $X$ et $Y$ sont indépendantes, $V(X - Y) = V(X) + V(Y)$.",
+      "Si $Y = -X$, alors $V(X + Y) = 2V(X)$.",
+      "$V(-X) = V(X)$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- La linéarité de l'espérance est **toujours** vraie.\n- Ce sont les **variances** qui s'ajoutent : $\\sigma(X + Y) = \\sqrt{V(X) + V(Y)}$.\n- $V(X - Y) = V(X) + (-1)^{2}V(Y)$ par indépendance.\n- Si $Y = -X$, $X + Y = 0$ : variance nulle (et $X$, $Y$ ne sont pas indépendantes).\n- $V(-X) = (-1)^{2}V(X) = V(X)$.\n\n::: resultat\nVraies : la linéarité de l'espérance, $V(X - Y) = V(X) + V(Y)$ (indépendance), et $V(-X) = V(X)$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les écarts types : on additionne les variances, puis on prend la racine.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Loi binomiale et échantillons",
+   "intro": "Espérance et variance de la loi binomiale, moyenne d'un échantillon et sa concentration.",
+   "duree": 7,
+   "parties": [
+    "Loi binomiale",
+    "Échantillons"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Espérance de la loi binomiale",
+     "partie": "Loi binomiale",
+     "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(50\\,;0{,}2)$. $E(X)$ est égal à :",
+     "choix": [
+      "$10$",
+      "$0{,}2$",
+      "$50$",
+      "$8$"
+     ],
+     "bonne": 0,
+     "explication": "$E(X) = np = 50 \\times 0{,}2$.\n\n::: resultat\n$E(X) = 10$ : en moyenne, $10$ succès sur $50$ épreuves.\n:::\n\n::: attention Erreur fréquente\nRépondre $8$ : c'est la variance $np(1 - p)$, pas l'espérance.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Variance de la loi binomiale",
+     "partie": "Loi binomiale",
+     "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(50\\,;0{,}2)$. Calculer $V(X)$.",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$V(X) = np(1 - p) = 50 \\times 0{,}2 \\times 0{,}8$.\n\n::: resultat\n$V(X) = 8$, donc $\\sigma(X) = \\sqrt{8} = 2\\sqrt{2} \\approx 2{,}83$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $1 - p$ (on retrouve $np = 10$, l'espérance).\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Démonstration",
+     "partie": "Loi binomiale",
+     "enonce": "Remettre dans l'ordre la démonstration de $E(X) = np$ et $V(X) = np(1 - p)$ pour $X \\sim \\mathcal{B}(n\\,;p)$.",
+     "etapes": [
+      "On écrit $X = X_1 + X_2 + \\cdots + X_n$, où $X_i$ vaut $1$ si la $i$-ème épreuve est un succès et $0$ sinon.",
+      "Chaque $X_i$ suit la loi de Bernoulli de paramètre $p$ : $E(X_i) = p$ et $V(X_i) = p(1 - p)$.",
+      "Par linéarité, $E(X) = np$ ; les épreuves étant indépendantes, les variances s'ajoutent : $V(X) = np(1 - p)$.",
+      "Donc $\\sigma(X) = \\sqrt{np(1 - p)}$."
+     ],
+     "explication": "Méthode : **décomposer** la variable en somme de variables de Bernoulli, calculer pour une épreuve, puis additionner (espérances toujours, variances grâce à l'indépendance).\n\n::: resultat\nDécomposition → une épreuve → somme → écart type.\n:::\n\n::: attention Erreur fréquente\nAdditionner les variances sans invoquer l'**indépendance** des épreuves : c'est elle qui le permet.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Écart type d'une moyenne",
+     "partie": "Échantillons",
+     "enonce": "$X$ a pour écart type $\\sigma(X) = 6$. Quel est l'écart type de la moyenne $M_{36}$ d'un échantillon de taille $36$ de la loi de $X$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$\\sigma(M_n) = \\dfrac{\\sigma(X)}{\\sqrt{n}} = \\dfrac{6}{\\sqrt{36}} = \\dfrac{6}{6}$.\n\n::: resultat\n$\\sigma(M_{36}) = 1$\n:::\n\n::: attention Erreur fréquente\nDiviser par $n = 36$ au lieu de $\\sqrt{n} = 6$ : c'est la **variance** qui est divisée par $n$.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Somme et moyenne d'un échantillon",
+     "partie": "Échantillons",
+     "enonce": "$(X_1, \\ldots, X_n)$ est un échantillon de la loi de $X$, $S_n$ sa somme et $M_n$ sa moyenne. Cocher les affirmations **vraies**.",
+     "choix": [
+      "$E(M_n) = E(X)$.",
+      "$V(M_n) = \\dfrac{V(X)}{n}$.",
+      "Multiplier $n$ par $4$ divise $\\sigma(M_n)$ par $4$.",
+      "Si $\\sigma(X) = 10$, il faut $n \\ge 400$ pour que $\\sigma(M_n) \\le 0{,}5$.",
+      "$\\sigma(S_n) = n\\,\\sigma(X)$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- $E(M_n) = \\frac{1}{n} \\times nE(X) = E(X)$.\n- $V(M_n) = \\frac{1}{n^{2}} \\times nV(X) = \\frac{V(X)}{n}$.\n- $\\sigma(M_n) = \\frac{\\sigma(X)}{\\sqrt{n}}$ : $n$ multiplié par $4$ divise l'écart type par $\\sqrt{4} = 2$.\n- $\\frac{10}{\\sqrt{n}} \\le 0{,}5 \\iff \\sqrt{n} \\ge 20 \\iff n \\ge 400$.\n- $\\sigma(S_n) = \\sqrt{n}\\,\\sigma(X)$, pas $n\\,\\sigma(X)$.\n\n::: resultat\nVraies : $E(M_n) = E(X)$, $V(M_n) = \\frac{V(X)}{n}$ et $n \\ge 400$.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée : c'est par $\\sqrt{n}$ que l'écart type est divisé.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Méthodes du bac",
+   "intro": "Gain d'un jeu, décomposition en variables de Bernoulli et transformation affine.",
+   "duree": 7,
+   "parties": [
+    "Méthodes du bac"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Espérance d'un gain",
+     "partie": "Méthodes du bac",
+     "enonce": "Un jeu fait gagner $4$ euros avec la probabilité $\\dfrac{1}{5}$ et perdre $1$ euro sinon. Calculer l'espérance du gain $G$.",
+     "nature": "nombre",
+     "reponses": [
+      "0"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$$E(G) = 4 \\times \\frac{1}{5} + (-1) \\times \\frac{4}{5} = \\frac{4}{5} - \\frac{4}{5}$$\n\n::: resultat\n$E(G) = 0$ : le jeu est équitable.\n:::\n\n::: attention Erreur fréquente\nOublier la perte : $-1$ euro avec la probabilité $\\frac{4}{5}$ compte dans l'espérance.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Écart type d'un gain",
+     "partie": "Méthodes du bac",
+     "enonce": "Pour le même jeu ($4$ euros avec la probabilité $\\frac{1}{5}$, $-1$ euro sinon), l'écart type $\\sigma(G)$ vaut :",
+     "choix": [
+      "$2$",
+      "$4$",
+      "$0$",
+      "$\\dfrac{16}{5}$"
+     ],
+     "bonne": 0,
+     "explication": "$E(G) = 0$, donc\n\n$$V(G) = \\frac{1}{5}(4 - 0)^{2} + \\frac{4}{5}(-1 - 0)^{2} = \\frac{16}{5} + \\frac{4}{5} = 4$$\n\n::: resultat\n$V(G) = 4$ et $\\sigma(G) = 2$ euros.\n:::\n\n::: attention Erreur fréquente\nDonner la variance ($4$) au lieu de l'écart type : on prend la racine carrée.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Loi binomiale : les quatre valeurs",
+     "partie": "Méthodes du bac",
+     "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(100\\,;0{,}5)$ et $F = \\dfrac{X}{100}$. Associer chaque quantité à sa valeur.",
+     "gauche": [
+      "$E(X)$",
+      "$V(X)$",
+      "$\\sigma(X)$",
+      "$E(F)$"
+     ],
+     "droite": [
+      "$50$",
+      "$25$",
+      "$5$",
+      "$0{,}5$"
+     ],
+     "explication": "- $E(X) = np = 100 \\times 0{,}5 = 50$ ;\n- $V(X) = np(1 - p) = 100 \\times 0{,}5 \\times 0{,}5 = 25$ ;\n- $\\sigma(X) = \\sqrt{25} = 5$ ;\n- $E(F) = \\dfrac{E(X)}{100} = 0{,}5 = p$.\n\n::: resultat\n$50$ ; $25$ ; $5$ ; $0{,}5$.\n:::\n\n::: attention Erreur fréquente\nConfondre $V(X)$ et $\\sigma(X)$ : l'écart type est la racine de la variance.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Décomposer en Bernoulli",
+     "partie": "Méthodes du bac",
+     "enonce": "On lance $12$ fois un dé équilibré ; $N$ est le nombre de $6$ obtenus. Calculer $V(N)$ (valeur exacte).",
+     "nature": "nombre",
+     "reponses": [
+      "5/3"
+     ],
+     "placeholder": "une fraction",
+     "explication": "$N = X_1 + \\cdots + X_{12}$, où $X_i = 1$ si le $i$-ème lancer donne $6$ : chaque $X_i$ suit la loi de Bernoulli de paramètre $\\frac{1}{6}$, et les lancers sont indépendants.\n\n$$V(N) = 12 \\times \\frac{1}{6} \\times \\frac{5}{6} = \\frac{60}{36}$$\n\n::: resultat\n$V(N) = \\dfrac{5}{3}$ (et $E(N) = 2$).\n:::\n\n::: attention Erreur fréquente\nRépondre $2$, l'espérance : la variance contient en plus le facteur $\\frac{5}{6}$.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Gain affine",
+     "partie": "Méthodes du bac",
+     "enonce": "Si $V(N) = 2$ et $G = 3N - 10$, alors $\\sigma(G) = 3\\sqrt{2}$.",
+     "reponse": true,
+     "explication": "$\\sigma(aX + b) = |a|\\,\\sigma(X)$ : la constante $-10$ décale la moyenne sans changer la dispersion.\n\n$$\\sigma(G) = 3 \\times \\sqrt{2}$$\n\n::: resultat\nVrai : $\\sigma(G) = 3\\sqrt{2} \\approx 4{,}24$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\sigma(G) = 3\\sqrt{2} - 10$ : la constante n'agit pas sur l'écart type.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une compagnie d'assurance",
+   "intro": "Une épreuve type bac en 8 questions : espérance, variance, transformation affine, moyenne et somme d'un échantillon, taille d'échantillon.",
+   "duree": 25,
+   "parties": [
+    "Espérance et variance d'une somme",
+    "Échantillons",
+    "Méthodes du bac"
+   ],
+   "contexte": "Une compagnie assure des téléphones. Pour un contrat, le coût $C$ d'un sinistre sur une année vaut $1\\,000$ euros avec la probabilité $0{,}1$ et $0$ euro sinon.\n\nChaque client paie une prime de $120$ euros ; le gain de la compagnie sur un contrat est $G = 120 - C$. La compagnie gère $900$ contrats indépendants, de gains $G_1, \\ldots, G_{900}$ ; on note $T$ le gain total et $M = \\dfrac{T}{900}$ le gain moyen par contrat.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Espérance du coût",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "Calculer $E(C)$, en euros.",
+     "nature": "nombre",
+     "reponses": [
+      "100"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$E(C) = 1\\,000 \\times 0{,}1 + 0 \\times 0{,}9$.\n\n::: resultat\n$E(C) = 100$ euros : en moyenne, un contrat coûte $100$ euros par an.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Variance du coût",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "La variance $V(C)$ est égale à :",
+     "choix": [
+      "$90\\,000$",
+      "$100$",
+      "$9\\,000$",
+      "$900$"
+     ],
+     "bonne": 0,
+     "explication": "$$\n\\begin{aligned}\nV(C) &= 0{,}1 \\times (1\\,000 - 100)^{2} + 0{,}9 \\times (0 - 100)^{2} \\\\\n&= 81\\,000 + 9\\,000 = 90\\,000\n\\end{aligned}\n$$\n\n(C'est aussi $1\\,000^{2} \\times 0{,}1 \\times 0{,}9$, car $C = 1\\,000 \\times B$ avec $B$ de Bernoulli.)\n\n::: resultat\n$V(C) = 90\\,000$, donc $\\sigma(C) = 300$ euros.\n:::\n\n::: attention Erreur fréquente\nOublier de mettre l'écart à la moyenne **au carré**.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Transformation affine",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "Le gain $G = 120 - C$ d'un contrat a pour écart type $300$ euros.",
+     "reponse": true,
+     "explication": "$G = -C + 120$ : $\\sigma(aX + b) = |a|\\,\\sigma(X)$ avec $a = -1$, donc $\\sigma(G) = \\sigma(C)$.\n\n::: resultat\nVrai : $\\sigma(G) = 300$ euros (la prime décale le gain sans changer sa dispersion).\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\sigma(G) = 120 - 300$ : la constante n'agit pas sur l'écart type, et un écart type n'est jamais négatif.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Gain moyen d'un contrat",
+     "partie": "Espérance et variance d'une somme",
+     "enonce": "Calculer $E(G)$, en euros.",
+     "nature": "nombre",
+     "reponses": [
+      "20"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Linéarité : $E(G) = 120 - E(C) = 120 - 100$.\n\n::: resultat\n$E(G) = 20$ euros par contrat.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Gain moyen sur 900 contrats",
+     "partie": "Échantillons",
+     "enonce": "Remettre dans l'ordre le calcul de l'écart type du gain moyen $M$ sur les $900$ contrats.",
+     "etapes": [
+      "$M = \\dfrac{G_1 + \\cdots + G_{900}}{900}$, avec des $G_i$ indépendants de même loi que $G$.",
+      "Par linéarité, $E(M) = E(G) = 20$ ; par indépendance, $V(M) = \\dfrac{V(G)}{900}$.",
+      "$V(M) = \\dfrac{90\\,000}{900} = 100$.",
+      "$\\sigma(M) = \\sqrt{100} = 10$ euros."
+     ],
+     "explication": "$M$ est la moyenne d'un échantillon de taille $900$ : $E(M) = E(G)$ et $\\sigma(M) = \\dfrac{\\sigma(G)}{\\sqrt{900}} = \\dfrac{300}{30}$.\n\n::: resultat\n$E(M) = 20$ euros et $\\sigma(M) = 10$ euros : le gain moyen par contrat est beaucoup moins dispersé que le gain d'un seul contrat.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Écart type du gain total",
+     "partie": "Échantillons",
+     "enonce": "Calculer l'écart type du gain total $T$, en euros.",
+     "nature": "nombre",
+     "reponses": [
+      "9000"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Les contrats sont indépendants : $V(T) = 900 \\times V(G) = 900 \\times 90\\,000$, donc\n\n$$\\sigma(T) = \\sqrt{900} \\times \\sigma(G) = 30 \\times 300$$\n\n::: resultat\n$\\sigma(T) = 9\\,000$ euros (pour une espérance $E(T) = 900 \\times 20 = 18\\,000$ euros).\n:::\n\n::: attention Erreur fréquente\nMultiplier l'écart type par $900$ ($270\\,000$) : ce sont les **variances** qui s'additionnent.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Taille de l'échantillon",
+     "partie": "Échantillons",
+     "enonce": "Combien de contrats faut-il au minimum pour que l'écart type du gain moyen par contrat soit au plus de $5$ euros ?",
+     "choix": [
+      "$3\\,600$",
+      "$1\\,800$",
+      "$60$",
+      "$900$"
+     ],
+     "bonne": 0,
+     "explication": "$$\n\\begin{aligned}\n\\frac{300}{\\sqrt{n}} \\le 5 &\\iff \\sqrt{n} \\ge 60 \\\\\n&\\iff n \\ge 3\\,600\n\\end{aligned}\n$$\n\n::: resultat\nIl faut au moins $3\\,600$ contrats : pour diviser l'écart type par $2$, il faut $4$ fois plus de contrats.\n:::\n\n::: attention Erreur fréquente\nDoubler le nombre de contrats ($1\\,800$) : l'écart type ne diminue qu'avec $\\sqrt{n}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/96/x7_corrige.png",
+      "w": 368,
+      "h": 259
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Mutualisation des risques",
+     "partie": "Méthodes du bac",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$E(T) = 18\\,000$ euros.",
+      "Sur un seul contrat, la compagnie peut perdre $880$ euros.",
+      "$\\sigma(T) = 900\\,\\sigma(G)$.",
+      "Plus le nombre de contrats est grand, plus le gain moyen par contrat est concentré autour de $20$ euros."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- $E(T) = 900 \\times E(G) = 18\\,000$.\n- Si un sinistre a lieu : $G = 120 - 1\\,000 = -880$.\n- $\\sigma(T) = \\sqrt{900}\\,\\sigma(G) = 30\\,\\sigma(G)$.\n- $\\sigma(M_n) = \\frac{300}{\\sqrt{n}}$ diminue quand $n$ augmente : c'est la **mutualisation des risques**.\n\n::: resultat\nVraies : $E(T) = 18\\,000$, la perte possible de $880$ euros, et la concentration du gain moyen.\n:::\n\n::: attention Erreur fréquente\nCroire que l'assurance gagne à coup sûr sur chaque contrat : c'est seulement **en moyenne**, sur beaucoup de contrats, que le gain devient presque certain.\n:::"
+    }
+   ]
+  }
+ ]
+}

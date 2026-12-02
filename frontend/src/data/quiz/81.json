@@ -1,0 +1,495 @@
+{
+ "notion": 81,
+ "titre": "Suites : récurrence, limites et convergence",
+ "parties": [
+  "Raisonnement par récurrence",
+  "Limite d'une suite",
+  "Opérations sur les limites",
+  "Comparaison et encadrement",
+  "Suites géométriques",
+  "Suites monotones et suites $u_{n+1} = f(u_n)$",
+  "Suite auxiliaire"
+ ],
+ "quiz": [
+  {
+   "titre": "Récurrence, limites et formes indéterminées",
+   "intro": "Rédiger une récurrence, lire une limite sur un graphique et lever une forme indéterminée.",
+   "duree": 6,
+   "parties": [
+    "Raisonnement par récurrence",
+    "Limite d'une suite",
+    "Opérations sur les limites"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "q02",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Lecture graphique",
+     "partie": "Limite d'une suite",
+     "enonce": "Voici les premiers termes de quatre suites. Laquelle semble **converger vers $2$** ?",
+     "choix_figures": [
+      {
+       "src": "/quiz/81/q02_a.png",
+       "w": 243,
+       "h": 212
+      },
+      {
+       "src": "/quiz/81/q02_b.png",
+       "w": 243,
+       "h": 212
+      },
+      {
+       "src": "/quiz/81/q02_c.png",
+       "w": 243,
+       "h": 212
+      },
+      {
+       "src": "/quiz/81/q02_d.png",
+       "w": 243,
+       "h": 212
+      }
+     ],
+     "bonne": 0,
+     "explication": "Une suite converge vers $2$ si ses termes **se rapprochent de $2$ autant qu'on veut** et y restent à partir d'un certain rang.\n\n- La suite qui monte vers $2$ sans le dépasser : ses termes s'accumulent contre la droite $y = 2$.\n- Celle dont les termes **alternent** entre $1{,}2$ et $2{,}8$ n'a pas de limite, même si $2$ est « au milieu ».\n- Celle qui monte sans cesse tend vers $+\\infty$ ; la dernière se rapproche de $3$, pas de $2$.\n\n::: resultat\nC'est la suite croissante dont les termes s'accumulent juste sous $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q02_corrige.png",
+      "w": 342,
+      "h": 244
+     }
+    },
+    {
+     "id": "q03",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Quotient de polynômes",
+     "partie": "Opérations sur les limites",
+     "enonce": "Pour tout entier $n \\ge 1$, $u_n = \\dfrac{2n^{2} - 1}{5n^{2} + n}$. Donner la limite de $(u_n)$.",
+     "nature": "nombre",
+     "reponses": [
+      "2/5"
+     ],
+     "placeholder": "par exemple 0,25 ou 1/4",
+     "explication": "Forme $\\dfrac{\\infty}{\\infty}$ : on **factorise par $n^{2}$**, le terme de plus haut degré, en haut et en bas.\n\n$$\n\\begin{aligned}\nu_n &= \\frac{n^{2}\\left(2 - \\frac{1}{n^{2}}\\right)}{n^{2}\\left(5 + \\frac{1}{n}\\right)} \\\\\n&= \\frac{2 - \\frac{1}{n^{2}}}{5 + \\frac{1}{n}}\n\\end{aligned}\n$$\n\nLe numérateur tend vers $2$ et le dénominateur vers $5$.\n\n::: resultat\n$\\lim\\limits_{n \\to +\\infty} u_n = \\dfrac{2}{5} = 0{,}4$\n:::\n\n::: attention Erreur fréquente\nConclure « $\\dfrac{+\\infty}{+\\infty} = 1$ » : c'est une forme indéterminée, la limite dépend des coefficients.\n:::"
+    },
+    {
+     "id": "q05",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Formes indéterminées",
+     "partie": "Opérations sur les limites",
+     "enonce": "Cocher les **formes indéterminées**.",
+     "choix": [
+      "$(+\\infty) - (+\\infty)$",
+      "$(+\\infty) + (+\\infty)$",
+      "$0 \\times (+\\infty)$",
+      "$\\dfrac{+\\infty}{+\\infty}$",
+      "$\\dfrac{2}{+\\infty}$",
+      "$\\dfrac{0}{0}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3,
+      5
+     ],
+     "explication": "Il y a **quatre** formes indéterminées : $\\infty - \\infty$, $0 \\times \\infty$, $\\dfrac{\\infty}{\\infty}$ et $\\dfrac{0}{0}$.\n\n- $(+\\infty) + (+\\infty) = +\\infty$ : aucune hésitation, les deux termes poussent dans le même sens.\n- $\\dfrac{2}{+\\infty}$ : un nombre fixe divisé par un nombre de plus en plus grand tend vers $0$.\n\n::: resultat\nFormes indéterminées : $(+\\infty) - (+\\infty)$, $0 \\times (+\\infty)$, $\\dfrac{+\\infty}{+\\infty}$ et $\\dfrac{0}{0}$.\n:::\n\nDevant une forme indéterminée, on **transforme l'écriture** (factorisation, quantité conjuguée, simplification) avant de conclure."
+    },
+    {
+     "id": "q09",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Rédiger une récurrence",
+     "partie": "Raisonnement par récurrence",
+     "enonce": "Remettre dans l'ordre la démonstration de : pour tout entier naturel $n$, $2^{n} \\ge n + 1$.",
+     "etapes": [
+      "On note $P(n)$ : « $2^{n} \\ge n + 1$ ».",
+      "Initialisation : $2^{0} = 1$ et $0 + 1 = 1$, donc $P(0)$ est vraie.",
+      "Hérédité : on suppose $2^{k} \\ge k + 1$ pour un entier naturel $k$ fixé.",
+      "Alors $2^{k+1} = 2 \\times 2^{k} \\ge 2k + 2 \\ge k + 2$ : $P(k + 1)$ est vraie.",
+      "Conclusion : $P(n)$ est vraie pour tout entier naturel $n$."
+     ],
+     "explication": "Une récurrence se rédige toujours dans le même ordre : **propriété**, **initialisation**, **hérédité**, **conclusion**.\n\nDans l'hérédité, on part de l'hypothèse $2^{k} \\ge k + 1$, on multiplie par $2 \\gt 0$ (l'ordre est conservé), puis on utilise $2k + 2 \\ge k + 2$, vrai car $k \\ge 0$.\n\n::: resultat\nPropriété → initialisation → hypothèse de récurrence → calcul de l'hérédité → conclusion.\n:::\n\n::: attention Erreur fréquente\nSupposer « $P(n)$ vraie pour tout $n$ » dans l'hérédité : on suppose $P(k)$ pour **un** entier $k$ fixé.\n:::"
+    },
+    {
+     "id": "q06",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Quantité conjuguée",
+     "partie": "Opérations sur les limites",
+     "enonce": "Pour tout entier naturel $n$, $u_n = \\sqrt{n + 1} - \\sqrt{n}$. Donner la limite de $(u_n)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Forme $\\infty - \\infty$ avec des racines : on multiplie et on divise par la **quantité conjuguée** $\\sqrt{n + 1} + \\sqrt{n}$.\n\n$$\n\\begin{aligned}\nu_n &= \\frac{\\left(\\sqrt{n + 1} - \\sqrt{n}\\right)\\left(\\sqrt{n + 1} + \\sqrt{n}\\right)}{\\sqrt{n + 1} + \\sqrt{n}} \\\\\n&= \\frac{(n + 1) - n}{\\sqrt{n + 1} + \\sqrt{n}} \\\\\n&= \\frac{1}{\\sqrt{n + 1} + \\sqrt{n}}\n\\end{aligned}\n$$\n\nLe dénominateur tend vers $+\\infty$, donc le quotient tend vers $0$.\n\n::: resultat\n$\\lim\\limits_{n \\to +\\infty} \\left(\\sqrt{n + 1} - \\sqrt{n}\\right) = 0$\n:::\n\n::: attention Erreur fréquente\nÉcrire « $\\infty - \\infty = 0$ » : le résultat est juste ici, mais le raisonnement est faux (avec $\\sqrt{4n} - \\sqrt{n}$, la limite est $+\\infty$).\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Comparaison et suites géométriques",
+   "intro": "Théorèmes de comparaison et des gendarmes, limite de $q^{n}$ et algorithme de seuil.",
+   "duree": 6,
+   "parties": [
+    "Comparaison et encadrement",
+    "Suites géométriques"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "q04",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Limite de qⁿ",
+     "partie": "Suites géométriques",
+     "enonce": "Quelle est la limite de la suite $\\left(0{,}9^{n}\\right)$ ?",
+     "choix": [
+      "$0$",
+      "$+\\infty$",
+      "$1$",
+      "Elle n'a pas de limite."
+     ],
+     "bonne": 0,
+     "explication": "Pour une suite $(q^{n})$, tout dépend de la raison $q$. Ici $q = 0{,}9$ et $-1 \\lt 0{,}9 \\lt 1$.\n\nChaque terme vaut $90\\,\\%$ du précédent : $1$ ; $0{,}9$ ; $0{,}81$ ; $0{,}729$… et les termes se rapprochent de $0$.\n\n::: resultat\n$\\lim\\limits_{n \\to +\\infty} 0{,}9^{n} = 0$\n:::\n\n::: attention Erreur fréquente\nCroire que la limite est $1$ parce que $0{,}9$ est proche de $1$ : seule la position de $q$ par rapport à $-1$ et $1$ compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q04_corrige.png",
+      "w": 360,
+      "h": 242
+     }
+    },
+    {
+     "id": "q07",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Théorème des gendarmes",
+     "partie": "Comparaison et encadrement",
+     "enonce": "Pour tout entier $n \\ge 1$, $-\\dfrac{1}{n} \\le \\dfrac{\\cos n}{n} \\le \\dfrac{1}{n}$. Que peut-on en déduire ?",
+     "choix": [
+      "$\\lim\\limits_{n \\to +\\infty} \\dfrac{\\cos n}{n} = 0$",
+      "$\\lim\\limits_{n \\to +\\infty} \\dfrac{\\cos n}{n} = 1$",
+      "La suite $\\left(\\dfrac{\\cos n}{n}\\right)$ n'a pas de limite, car $\\cos n$ oscille.",
+      "On ne peut rien conclure : il faudrait connaître $\\cos n$."
+     ],
+     "bonne": 0,
+     "explication": "**Théorème des gendarmes** : les deux suites qui encadrent ont **la même** limite.\n\n$\\lim\\limits_{n \\to +\\infty} -\\dfrac{1}{n} = 0$ et $\\lim\\limits_{n \\to +\\infty} \\dfrac{1}{n} = 0$.\n\n::: resultat\nPar le théorème des gendarmes, $\\lim\\limits_{n \\to +\\infty} \\dfrac{\\cos n}{n} = 0$.\n:::\n\n::: attention Erreur fréquente\nPenser que $\\cos n$, qui oscille, empêche toute limite : divisé par $n$, il est « écrasé » vers $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q07_corrige.png",
+      "w": 373,
+      "h": 251
+     }
+    },
+    {
+     "id": "q08",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Théorème de comparaison",
+     "partie": "Comparaison et encadrement",
+     "enonce": "Si, pour tout entier naturel $n$, $u_n \\ge n^{2}$, alors $\\lim\\limits_{n \\to +\\infty} u_n = +\\infty$.",
+     "reponse": true,
+     "explication": "**Théorème de comparaison** : si $u_n \\ge v_n$ à partir d'un certain rang et si $\\lim\\limits_{n \\to +\\infty} v_n = +\\infty$, alors $\\lim\\limits_{n \\to +\\infty} u_n = +\\infty$.\n\nIci $v_n = n^{2}$ et $\\lim\\limits_{n \\to +\\infty} n^{2} = +\\infty$ : $u_n$, toujours au-dessus, est « poussée » vers $+\\infty$.\n\n::: resultat\nVrai, par le théorème de comparaison.\n:::\n\n::: attention Erreur fréquente\nLe sens de l'inégalité compte : $u_n \\le n^{2}$ ne permet **pas** de conclure.\n:::"
+    },
+    {
+     "id": "q11",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Suites géométriques",
+     "partie": "Suites géométriques",
+     "enonce": "Associer chaque raison $q$ au nuage de points de la suite $(q^{n})$.",
+     "gauche": [
+      "$q = 1{,}2$",
+      "$q = 0{,}7$",
+      "$q = -0{,}7$",
+      "$q = -1{,}2$"
+     ],
+     "droite_figures": [
+      {
+       "src": "/quiz/81/q11_a.png",
+       "w": 250,
+       "h": 213
+      },
+      {
+       "src": "/quiz/81/q11_b.png",
+       "w": 250,
+       "h": 213
+      },
+      {
+       "src": "/quiz/81/q11_c.png",
+       "w": 250,
+       "h": 213
+      },
+      {
+       "src": "/quiz/81/q11_d.png",
+       "w": 250,
+       "h": 213
+      }
+     ],
+     "explication": "On regarde **le signe** de $q$ puis sa **position** par rapport à $1$ :\n\n- $q = 1{,}2 \\gt 1$ : les termes grandissent, $q^{n} \\to +\\infty$.\n- $q = 0{,}7$ : termes positifs qui diminuent vers $0$.\n- $q = -0{,}7$ : termes de **signes alternés** qui se rapprochent de $0$.\n- $q = -1{,}2 \\le -1$ : termes alternés de plus en plus grands, **pas de limite**.\n\n::: resultat\n$q \\gt 1$ : $+\\infty$ ; $-1 \\lt q \\lt 1$ : limite $0$ ; $q \\le -1$ : pas de limite. Une raison négative fait alterner le signe.\n:::"
+    },
+    {
+     "id": "q15",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Algorithme de seuil",
+     "partie": "Suites géométriques",
+     "enonce": "On considère la fonction Python ci-dessous. Quelle valeur renvoie `seuil()` ?\n\n```python\ndef seuil():\n    n = 0\n    p = 1\n    while p >= 0.1:\n        p = 0.9 * p\n        n = n + 1\n    return n\n```",
+     "nature": "nombre",
+     "reponses": [
+      "22"
+     ],
+     "placeholder": "un entier",
+     "explication": "La variable `p` contient $0{,}9^{n}$. La boucle s'arrête au **premier** rang $n$ tel que $0{,}9^{n} \\lt 0{,}1$.\n\n$0{,}9^{21} \\approx 0{,}109 \\ge 0{,}1$ et $0{,}9^{22} \\approx 0{,}098 \\lt 0{,}1$.\n\n::: resultat\n`seuil()` renvoie $22$.\n:::\n\n::: attention Erreur fréquente\nRépondre $21$ : à ce rang, $0{,}9^{21} \\approx 0{,}109$ est encore supérieur ou égal à $0{,}1$, donc la boucle tourne encore une fois.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Convergence monotone et suite auxiliaire",
+   "intro": "Suites monotones, suites $u_{n+1} = f(u_n)$ et suites $u_{n+1} = a\\,u_n + b$.",
+   "duree": 6,
+   "parties": [
+    "Suites monotones et suites $u_{n+1} = f(u_n)$",
+    "Suite auxiliaire"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "q17",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Convergence monotone",
+     "partie": "Suites monotones et suites $u_{n+1} = f(u_n)$",
+     "enonce": "Une suite décroissante et minorée par $0$ converge vers $0$.",
+     "reponse": false,
+     "explication": "Le **théorème de convergence monotone** assure qu'une suite décroissante et minorée **converge**, mais pas vers le minorant.\n\nContre-exemple : $u_n = 1 + \\dfrac{1}{n + 1}$ est décroissante, minorée par $0$ (et même par $1$), et converge vers $1$.\n\n::: resultat\nFaux : elle converge vers un réel $\\ell \\ge 0$, pas forcément vers $0$.\n:::\n\n::: attention Erreur fréquente\nPrendre le minorant pour la limite : $0$ n'est qu'une borne, la limite peut être plus grande.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q17_corrige.png",
+      "w": 354,
+      "h": 244
+     }
+    },
+    {
+     "id": "q10",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Valeur d'équilibre",
+     "partie": "Suite auxiliaire",
+     "enonce": "La suite $(u_n)$ est définie par $u_0 = 5$ et $u_{n+1} = 0{,}5\\,u_n + 3$. On admet que $u_n = 6 - 0{,}5^{n}$. Donner la limite de $(u_n)$.",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On utilise la limite de $0{,}5^{n}$ : comme $-1 \\lt 0{,}5 \\lt 1$, $\\lim\\limits_{n \\to +\\infty} 0{,}5^{n} = 0$.\n\n$$\\lim\\limits_{n \\to +\\infty} \\left(6 - 0{,}5^{n}\\right) = 6 - 0 = 6$$\n\nOn retrouve la **valeur d'équilibre** : $\\ell = 0{,}5\\,\\ell + 3 \\iff 0{,}5\\,\\ell = 3 \\iff \\ell = 6$.\n\n::: resultat\n$\\lim\\limits_{n \\to +\\infty} u_n = 6$\n:::\n\n::: attention Erreur fréquente\nRépondre $5$ (le premier terme) ou $3$ (le nombre ajouté) : la limite est la valeur d'équilibre $\\ell$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q10_corrige.png",
+      "w": 342,
+      "h": 250
+     }
+    },
+    {
+     "id": "q12",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Convergence monotone",
+     "partie": "Suites monotones et suites $u_{n+1} = f(u_n)$",
+     "enonce": "La suite $(u_n)$ est croissante et majorée par $5$. Que peut-on affirmer ?",
+     "choix": [
+      "$(u_n)$ converge vers un réel $\\ell$ avec $\\ell \\le 5$.",
+      "$(u_n)$ converge vers $5$.",
+      "$(u_n)$ tend vers $+\\infty$.",
+      "On ne peut rien dire de sa limite."
+     ],
+     "bonne": 0,
+     "explication": "**Théorème de convergence monotone** : toute suite croissante et majorée converge.\n\nSa limite $\\ell$ reste sous le majorant : $\\ell \\le 5$. Mais rien n'oblige $\\ell$ à valoir $5$ : $u_n = 1 - \\dfrac{1}{n + 1}$ est croissante, majorée par $5$, et converge vers $1$.\n\n::: resultat\n$(u_n)$ converge vers un réel $\\ell \\le 5$.\n:::\n\n::: attention Erreur fréquente\nPrendre le majorant pour la limite : un majorant n'est qu'une borne, pas forcément la plus petite.\n:::"
+    },
+    {
+     "id": "q13",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Limite d'une suite $u_{n+1} = f(u_n)$",
+     "partie": "Suites monotones et suites $u_{n+1} = f(u_n)$",
+     "enonce": "$(u_n)$ est définie par $u_0 = 0$ et $u_{n+1} = \\sqrt{u_n + 6}$. On admet qu'elle converge vers un réel $\\ell \\ge 0$ (figure). Donner $\\ell$.",
+     "figure": {
+      "src": "/quiz/81/q13_enonce.png",
+      "w": 344,
+      "h": 289
+     },
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "La fonction $f : x \\mapsto \\sqrt{x + 6}$ est continue : la limite vérifie $f(\\ell) = \\ell$.\n\n$$\n\\begin{aligned}\n\\sqrt{\\ell + 6} = \\ell &\\Rightarrow \\ell + 6 = \\ell^{2} \\\\\n&\\iff \\ell^{2} - \\ell - 6 = 0 \\\\\n&\\iff (\\ell - 3)(\\ell + 2) = 0\n\\end{aligned}\n$$\n\nLes solutions sont $3$ et $-2$ ; on garde celle qui est compatible avec $\\ell \\ge 0$.\n\n::: resultat\n$\\ell = 3$\n:::\n\n::: attention Erreur fréquente\nGarder $-2$ : une racine carrée est positive, donc la limite ne peut pas être négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q13_corrige.png",
+      "w": 344,
+      "h": 289
+     }
+    },
+    {
+     "id": "q16",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Suite arithmético-géométrique",
+     "partie": "Suite auxiliaire",
+     "enonce": "$u_0 = 0$ et $u_{n+1} = 0{,}8\\,u_n + 2$. On pose $v_n = u_n - 10$ : $(v_n)$ est géométrique de raison $0{,}8$. Pour tout entier naturel $n$, $u_n$ est égal à :",
+     "choix": [
+      "$10 - 10 \\times 0{,}8^{n}$",
+      "$10 \\times 0{,}8^{n}$",
+      "$2 \\times 0{,}8^{n}$",
+      "$10 + 10 \\times 0{,}8^{n}$"
+     ],
+     "bonne": 0,
+     "explication": "On écrit $v_n$ grâce à son premier terme, puis on revient à $u_n = v_n + 10$.\n\n- $v_0 = u_0 - 10 = -10$ ;\n- $v_n = v_0 \\times 0{,}8^{n} = -10 \\times 0{,}8^{n}$ ;\n- $u_n = v_n + 10 = 10 - 10 \\times 0{,}8^{n}$.\n\nContrôle : $n = 0$ donne $u_0 = 10 - 10 = 0$, et $n = 1$ donne $u_1 = 10 - 8 = 2 = 0{,}8 \\times 0 + 2$.\n\n::: resultat\n$u_n = 10 - 10 \\times 0{,}8^{n}$, et $\\lim\\limits_{n \\to +\\infty} u_n = 10$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $u_n = u_0 \\times 0{,}8^{n}$ : $(u_n)$ n'est **pas** géométrique, c'est $(v_n)$ qui l'est.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/q16_corrige.png",
+      "w": 354,
+      "h": 248
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les abonnés d'une plateforme",
+   "intro": "Une épreuve type bac en 8 questions : suite arithmético-géométrique, suite auxiliaire, limite et seuil.",
+   "duree": 25,
+   "parties": [
+    "Suite auxiliaire",
+    "Suites géométriques",
+    "Suites monotones et suites $u_{n+1} = f(u_n)$"
+   ],
+   "contexte": "Une plateforme compte $1\\,200$ abonnés en janvier 2026. Chaque mois, $85\\,\\%$ des abonnés restent et $450$ nouveaux abonnés s'inscrivent.\n\nOn note $u_n$ le nombre d'abonnés $n$ mois après janvier 2026 : $u_0 = 1\\,200$ et, pour tout entier naturel $n$,\n\n$$u_{n+1} = 0{,}85\\,u_n + 450.$$",
+   "contexte_figure": {
+    "src": "/quiz/81/ex_contexte.png",
+    "w": 444,
+    "h": 106
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Premier terme",
+     "partie": "Suite auxiliaire",
+     "enonce": "Calculer $u_1$, le nombre d'abonnés en février 2026.",
+     "nature": "nombre",
+     "reponses": [
+      "1470"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On applique la relation avec $n = 0$ : on garde $85\\,\\%$ des abonnés, puis on ajoute les nouveaux.\n\n$$u_1 = 0{,}85 \\times 1\\,200 + 450 = 1\\,020 + 450$$\n\n::: resultat\n$u_1 = 1\\,470$ abonnés.\n:::\n\n::: attention Erreur fréquente\nAjouter $450$ avant de multiplier par $0{,}85$ : l'ordre de l'énoncé compte.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Nature de la suite",
+     "partie": "Suites géométriques",
+     "enonce": "La suite $(u_n)$ est géométrique de raison $0{,}85$.",
+     "reponse": false,
+     "explication": "Une suite géométrique vérifie $u_{n+1} = q\\,u_n$. Ici on ajoute $450$ à chaque étape : $u_1 = 1\\,470$ alors que $0{,}85 \\times 1\\,200 = 1\\,020$.\n\n::: resultat\nFaux : $(u_n)$ est arithmético-géométrique, elle n'est pas géométrique.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Valeur d'équilibre",
+     "partie": "Suite auxiliaire",
+     "enonce": "Déterminer le réel $\\ell$ tel que $\\ell = 0{,}85\\,\\ell + 450$.",
+     "nature": "nombre",
+     "reponses": [
+      "3000"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$$\n\\begin{aligned}\n\\ell = 0{,}85\\,\\ell + 450 &\\iff 0{,}15\\,\\ell = 450 \\\\\n&\\iff \\ell = \\frac{450}{0{,}15}\n\\end{aligned}\n$$\n\n::: resultat\n$\\ell = 3\\,000$\n:::\n\n::: attention Erreur fréquente\nDiviser par $0{,}85$ au lieu de $1 - 0{,}85 = 0{,}15$.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Suite auxiliaire",
+     "partie": "Suite auxiliaire",
+     "enonce": "On pose $v_n = u_n - 3\\,000$. Remettre dans l'ordre le calcul qui montre que $(v_n)$ est géométrique.",
+     "etapes": [
+      "$v_{n+1} = u_{n+1} - 3\\,000$",
+      "$v_{n+1} = 0{,}85\\,u_n + 450 - 3\\,000$",
+      "$v_{n+1} = 0{,}85\\,u_n - 2\\,550$",
+      "$v_{n+1} = 0{,}85\\,(u_n - 3\\,000) = 0{,}85\\,v_n$"
+     ],
+     "explication": "On part de la définition de $v_{n+1}$, on remplace $u_{n+1}$ par sa relation, puis on **factorise par $0{,}85$** : $0{,}85 \\times 3\\,000 = 2\\,550$.\n\n::: resultat\n$v_{n+1} = 0{,}85\\,v_n$ : $(v_n)$ est géométrique de raison $0{,}85$, de premier terme $v_0 = 1\\,200 - 3\\,000 = -1\\,800$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Expression de uₙ",
+     "partie": "Suite auxiliaire",
+     "enonce": "Pour tout entier naturel $n$, $u_n$ est égal à :",
+     "choix": [
+      "$3\\,000 - 1\\,800 \\times 0{,}85^{n}$",
+      "$1\\,200 \\times 0{,}85^{n}$",
+      "$3\\,000 + 1\\,800 \\times 0{,}85^{n}$",
+      "$3\\,000 - 1\\,200 \\times 0{,}85^{n}$"
+     ],
+     "bonne": 0,
+     "explication": "$v_n = v_0 \\times 0{,}85^{n} = -1\\,800 \\times 0{,}85^{n}$, puis $u_n = v_n + 3\\,000$.\n\nContrôle : $u_0 = 3\\,000 - 1\\,800 = 1\\,200$ et $u_1 = 3\\,000 - 1\\,530 = 1\\,470$.\n\n::: resultat\n$u_n = 3\\,000 - 1\\,800 \\times 0{,}85^{n}$\n:::\n\n::: attention Erreur fréquente\nPrendre $u_0 = 1\\,200$ comme premier terme de $(v_n)$ : c'est $v_0 = u_0 - 3\\,000 = -1\\,800$.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Limite",
+     "partie": "Suites géométriques",
+     "enonce": "Déterminer la limite de la suite $(u_n)$.",
+     "nature": "nombre",
+     "reponses": [
+      "3000"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Comme $-1 \\lt 0{,}85 \\lt 1$, $\\lim\\limits_{n \\to +\\infty} 0{,}85^{n} = 0$, donc $\\lim\\limits_{n \\to +\\infty} 1\\,800 \\times 0{,}85^{n} = 0$.\n\n::: resultat\n$\\lim\\limits_{n \\to +\\infty} u_n = 3\\,000$ : à long terme, la plateforme se rapproche de $3\\,000$ abonnés.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Seuil",
+     "partie": "Suites géométriques",
+     "enonce": "À partir de quel rang $n$ le nombre d'abonnés dépasse-t-il $2\\,900$ ? (On admet que $0{,}85^{17} \\approx 0{,}063$ et $0{,}85^{18} \\approx 0{,}054$.)",
+     "nature": "nombre",
+     "reponses": [
+      "18"
+     ],
+     "placeholder": "un entier",
+     "explication": "$$\n\\begin{aligned}\nu_n \\gt 2\\,900 &\\iff 3\\,000 - 1\\,800 \\times 0{,}85^{n} \\gt 2\\,900 \\\\\n&\\iff 1\\,800 \\times 0{,}85^{n} \\lt 100 \\\\\n&\\iff 0{,}85^{n} \\lt \\frac{1}{18} \\approx 0{,}0556\n\\end{aligned}\n$$\n\n$0{,}85^{17} \\approx 0{,}063$ est encore trop grand ; $0{,}85^{18} \\approx 0{,}054$ convient.\n\n::: resultat\nÀ partir de $n = 18$, soit en juillet 2027.\n:::\n\n::: attention Erreur fréquente\nGarder le sens de l'inégalité en isolant $0{,}85^{n}$ : diviser par $-1\\,800$ (négatif) **change le sens**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/81/x7_corrige.png",
+      "w": 380,
+      "h": 272
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comportement",
+     "partie": "Suites monotones et suites $u_{n+1} = f(u_n)$",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "La suite $(u_n)$ est croissante.",
+      "La suite $(u_n)$ est majorée par $3\\,000$.",
+      "Le nombre d'abonnés finira par dépasser $3\\,000$.",
+      "La suite $(u_n)$ converge vers $1\\,200$."
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "$u_n = 3\\,000 - 1\\,800 \\times 0{,}85^{n}$ : la quantité retirée, $1\\,800 \\times 0{,}85^{n}$, est positive et diminue.\n\n- Croissante : on retire de moins en moins à $3\\,000$.\n- Majorée par $3\\,000$ : on retire toujours une quantité strictement positive, donc $u_n \\lt 3\\,000$, et $3\\,000$ n'est jamais dépassé.\n- La limite est $3\\,000$, pas $1\\,200$ (le premier terme).\n\n::: resultat\nVraies : $(u_n)$ est croissante et majorée par $3\\,000$.\n:::"
+    }
+   ]
+  }
+ ]
+}

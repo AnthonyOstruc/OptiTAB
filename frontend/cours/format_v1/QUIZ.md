@@ -1,5 +1,23 @@
 # Quiz d'un chapitre (onglet « Quiz ») — format et méthode
 
+> **FORMAT EN VIGUEUR (consignes du propriétaire du 2026-12-02)** : chaque chapitre a
+> **3 quiz de 5 questions** (« comme 3 exercices ») qui, à eux trois, couvrent TOUTES les parties
+> du cours (quiz 1 = début du cours, quiz 2 = milieu, quiz 3 = fin ; dans chaque quiz,
+> Découverte → Entraînement → Approfondissement), puis un **4e quiz « Épreuve de synthèse »** :
+> un vrai exercice type examen (une situation, `contexte` + `contexte_figure` facultative,
+> 6 à 10 questions enchaînées, jusqu'à 30 min), pas des questions de cours. Chaque quiz est noté
+> sur 20 ; le PREMIER passage complet de chaque quiz rapporte des XP (2 par bonne réponse, +5 sans
+> faute ; serveur : `users/views/progression_views.py`, champ `numero` 1 à 4 de
+> `ResultatQuizChapitre`, migration suivis 0007). Bulletin : page `/bulletin`.
+>
+> Source : `quiz/quiz.py` → `_CHAPITRE = {notion, titre, parties}`, `_LISTE = [questions]`,
+> `QUIZ = {**_CHAPITRE, "quiz": [{titre, intro, duree, parties, questions: [5]} ×3, EXERCICE]}` ;
+> l'épreuve est dans `quiz/exercice.py` (`EXERCICE = {exercice: True, titre: "Épreuve de synthèse : …",
+> intro, duree, parties, contexte, contexte_figure, questions: [6 à 10]}`). Vérifications :
+> `quiz/verif_quiz.py` avec `outils/quiz_verif_commun.py` (`Verif(__file__)`, `V.structure()`,
+> `V.saisies`, `V.cle`, `V.vf`). Modèles : Terminale 81, 82, 83, 85. Le reste de ce document
+> (types de questions, correcteur, règles de qualité) reste valable.
+
 Demande du propriétaire (2026-11-03) : en plus des exercices, des quiz de
 plusieurs types, « simples, propres, impeccables, automatiques », avec des
 schémas, pour donner envie d'apprendre. Pilote : Terminale 85 « Fonction

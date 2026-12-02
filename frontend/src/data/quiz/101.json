@@ -1,0 +1,465 @@
+{
+ "notion": 101,
+ "titre": "Les structures conditionnelles et la logique en Python",
+ "parties": [
+  "Booléens et comparaisons",
+  "Opérateurs logiques",
+  "La structure if … else",
+  "Plusieurs cas : elif et conditions imbriquées",
+  "Fonctions et conditions",
+  "Tester un programme"
+ ],
+ "quiz": [
+  {
+   "titre": "Booléens et opérateurs logiques",
+   "intro": "Comparaisons, décimaux, and, or, not et lois de De Morgan.",
+   "duree": 7,
+   "parties": [
+    "Booléens et comparaisons",
+    "Opérateurs logiques"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Comparaisons",
+     "partie": "Booléens et comparaisons",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nx = 12\nprint(x % 5 == 2, x >= 12)\n```",
+     "choix": [
+      "`True True`",
+      "`True False`",
+      "`False True`",
+      "`2 True`"
+     ],
+     "bonne": 0,
+     "explication": "- $12 = 2 \\times 5 + 2$ : le reste `x % 5` vaut $2$, donc `x % 5 == 2` vaut `True`.\n- `12 >= 12` vaut `True` : « supérieur **ou égal** ».\n\n::: resultat\nLe programme affiche `True True`.\n:::\n\n::: attention Erreur fréquente\nLire `>=` comme « strictement supérieur » : $12 \\geqslant 12$ est vrai.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Nombres décimaux",
+     "partie": "Booléens et comparaisons",
+     "enonce": "L'instruction `print(0.1 * 3 == 0.3)` affiche `True`.",
+     "reponse": false,
+     "explication": "Les décimaux sont stockés en binaire de façon approchée : `0.1 * 3` vaut `0.30000000000000004`, qui n'est pas égal à `0.3`.\n\n::: resultat\nFaux : le programme affiche `False`. On compare deux décimaux à une tolérance près : `abs(a - b) < 1e-9`.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Traduire une condition",
+     "partie": "Opérateurs logiques",
+     "enonce": "Associer chaque condition Python à l'ensemble des réels $x$ qui la vérifient.",
+     "gauche": [
+      "`not (x > 3)`",
+      "`x >= 2 and x < 5`",
+      "`x < 2 or x >= 5`",
+      "`not (x < 2 or x > 5)`"
+     ],
+     "droite": [
+      "$x \\leqslant 3$",
+      "$2 \\leqslant x < 5$",
+      "$x \\notin [2\\,;5[$",
+      "$2 \\leqslant x \\leqslant 5$"
+     ],
+     "explication": "- `not (x > 3)` : le contraire de $x > 3$ est $x \\leqslant 3$.\n- `and` : les deux conditions à la fois, $x \\in [2\\,;5[$.\n- `or` : l'une ou l'autre, c'est le complémentaire de $[2\\,;5[$.\n- De Morgan : `not (x < 2 or x > 5)` équivaut à `x >= 2 and x <= 5`.\n\n::: resultat\n$x \\leqslant 3$ ; $2 \\leqslant x < 5$ ; $x \\notin [2\\,;5[$ ; $2 \\leqslant x \\leqslant 5$.\n:::\n\n::: attention Erreur fréquente\nÉcrire que le contraire de $x > 3$ est $x < 3$ : on oublie le cas $x = 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/101/a3_corrige.png",
+      "w": 429,
+      "h": 212
+     }
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compter avec and et not",
+     "partie": "Opérateurs logiques",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nc = 0\nfor n in range(1, 49):\n    if n % 4 == 0 and not n % 6 == 0:\n        c = c + 1\nprint(c)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On compte les entiers de $1$ à $48$ multiples de $4$ **mais pas** de $6$.\n\n- Multiples de $4$ : $4$, $8$, …, $48$, soit $12$ nombres.\n- Parmi eux, multiples de $6$ (donc de $12$) : $12$, $24$, $36$, $48$, soit $4$ nombres.\n\n$$12 - 4 = 8$$\n\n::: resultat\nLe programme affiche $8$.\n:::\n\n::: attention Erreur fréquente\nOublier que `range(1, 49)` s'arrête à $48$, ou compter les multiples de $24$ au lieu de ceux de $12$.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Négations et pièges",
+     "partie": "Opérateurs logiques",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "`not (a > 0 and b > 0)` équivaut à `a <= 0 or b <= 0`.",
+      "`not (a > 0 or b > 0)` équivaut à `a <= 0 or b <= 0`.",
+      "Avec `x = 3`, le bloc de `if x == 1 or 2:` est exécuté.",
+      "Avec `x = 0`, la condition `x != 0 and 10 / x > 1` provoque une division par zéro.",
+      "La négation de `10 <= t <= 20` est `t < 10 or t > 20`."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- Loi de De Morgan : `not (A and B)` équivaut à `not A or not B`.\n- Faux : `not (A or B)` équivaut à `not A and not B`, avec **and**.\n- Vrai : `x == 1 or 2` se lit `(x == 1) or 2`, et `2` seul compte comme vrai. Il faut écrire `x == 1 or x == 2`.\n- Faux : `x != 0` est faux, Python n'évalue pas la suite (évaluation paresseuse).\n- Vrai : on sort de l'intervalle par la gauche **ou** par la droite.\n\n::: resultat\nVraies : la première loi de De Morgan, le piège du `or`, et la négation de l'encadrement.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "if, elif et conditions imbriquées",
+   "intro": "Un seul bloc exécuté, l'ordre des tests, les conditions imbriquées.",
+   "duree": 7,
+   "parties": [
+    "La structure if … else",
+    "Plusieurs cas : elif et conditions imbriquées"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "if … else",
+     "partie": "La structure if … else",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nnote = 9.5\nif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Rattrapage\")\nprint(\"Fin\")\n```",
+     "choix": [
+      "`Rattrapage` puis `Fin`",
+      "`Admis` puis `Fin`",
+      "`Rattrapage` seulement",
+      "`Fin` seulement"
+     ],
+     "bonne": 0,
+     "explication": "`9.5 >= 10` est faux : seul le bloc `else` est exécuté. La ligne `print(\"Fin\")` n'est pas indentée : elle est exécutée dans tous les cas.\n\n::: resultat\nLe programme affiche `Rattrapage`, puis `Fin`.\n:::\n\n::: attention Erreur fréquente\nCroire que `print(\"Fin\")` appartient au bloc `else` : c'est l'indentation qui délimite les blocs.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "if sans else",
+     "partie": "La structure if … else",
+     "enonce": "Dans un `if` sans `else`, si la condition est fausse, le programme s'arrête.",
+     "reponse": false,
+     "explication": "Le bloc `else` est facultatif : si la condition est fausse, le bloc du `if` est simplement sauté et le programme continue avec les instructions suivantes.\n\n::: resultat\nFaux : le programme continue.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Ordre des tests",
+     "partie": "Plusieurs cas : elif et conditions imbriquées",
+     "enonce": "On classe un vent selon sa vitesse `v` (en km/h). Remettre les tests dans l'ordre pour que le programme donne toujours la bonne catégorie.",
+     "etapes": [
+      "`if v >= 118:` ouragan",
+      "`elif v >= 89:` tempête",
+      "`elif v >= 62:` coup de vent",
+      "`elif v >= 39:` vent fort",
+      "`else:` vent modéré"
+     ],
+     "explication": "Les tests sont examinés **dans l'ordre** et le premier vrai l'emporte. Avec des seuils « supérieur ou égal », on teste du plus grand seuil au plus petit ; le `else` traite tout le reste.\n\n::: resultat\n$118$, puis $89$, puis $62$, puis $39$, puis `else`.\n:::\n\n::: attention Erreur fréquente\nCommencer par `v >= 39` : un vent de $130$ km/h serait classé « vent fort », car ce premier test serait déjà vrai.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Conditions imbriquées",
+     "partie": "Plusieurs cas : elif et conditions imbriquées",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nx = 7\ny = -2\nif x > 0:\n    if y > 0:\n        q = 1\n    else:\n        q = 4\nelse:\n    if y > 0:\n        q = 2\n    else:\n        q = 3\nprint(q)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "placeholder": "un nombre",
+     "explication": "`7 > 0` est vrai : on entre dans le premier bloc. Le test imbriqué `-2 > 0` est faux : on exécute son `else`, `q = 4`.\n\n::: resultat\nLe programme affiche $4$ (le point $(7\\,;-2)$ est dans le quatrième quadrant).\n:::\n\n::: attention Erreur fréquente\nAssocier le `else` imbriqué au mauvais `if` : c'est l'indentation qui indique à quel `if` il se rattache.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/101/b4_corrige.png",
+      "w": 428,
+      "h": 223
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un ordre de tests erroné",
+     "partie": "Plusieurs cas : elif et conditions imbriquées",
+     "enonce": "Une boutique veut : $5$ € jusqu'à $1$ kg, $8$ € au-delà de $1$ kg et $15$ € au-delà de $5$ kg. Elle écrit :\n\n```python\ndef frais(p):\n    if p > 1:\n        return 8\n    elif p > 5:\n        return 15\n    else:\n        return 5\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "`frais(1)` renvoie `8`.",
+      "`frais(3)` renvoie `8`.",
+      "`frais(10)` renvoie `15`.",
+      "L'instruction `return 15` n'est jamais exécutée.",
+      "En testant `p > 5` avant `p > 1`, `frais(10)` renverrait `15`."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "- Faux : `1 > 1` est faux, `1 > 5` aussi : `frais(1)` renvoie `5`.\n- Vrai : `3 > 1`.\n- Faux : `10 > 1` est vrai dès le premier test, `frais(10)` renvoie `8`.\n- Vrai : si `p > 5`, alors `p > 1`, et le premier test l'emporte toujours.\n- Vrai : avec le seuil le plus grand en premier, le programme est correct.\n\n::: resultat\nVraies : `frais(3)` vaut `8`, `return 15` est inatteignable, et il faut tester `p > 5` d'abord.\n:::\n\n::: attention Erreur fréquente\nÉcrire les tests dans l'ordre de l'énoncé sans vérifier qu'un test plus large ne « capture » pas les suivants.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Fonctions et tests",
+   "intro": "return et booléens, valeurs frontières, tester tous les cas.",
+   "duree": 7,
+   "parties": [
+    "Fonctions et conditions",
+    "Tester un programme"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Fonction booléenne",
+     "partie": "Fonctions et conditions",
+     "enonce": "On considère la fonction :\n\n```python\ndef est_multiple(a, b):\n    return a % b == 0\n```\n\nQue renvoie `est_multiple(21, 7)` ?",
+     "choix": [
+      "`True`",
+      "`False`",
+      "`0`",
+      "`3`"
+     ],
+     "bonne": 0,
+     "explication": "$21 = 3 \\times 7$ : le reste `21 % 7` vaut $0$, donc `21 % 7 == 0` vaut `True`. La fonction renvoie directement ce booléen.\n\n::: resultat\n`est_multiple(21, 7)` renvoie `True`.\n:::\n\n::: attention Erreur fréquente\nRépondre `0` (le reste) ou `3` (le quotient) : la fonction renvoie le résultat de la **comparaison**.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Valeurs frontières",
+     "partie": "Tester un programme",
+     "enonce": "Pour tester un programme qui contient `if age >= 18:`, il suffit de l'essayer avec `age = 30`.",
+     "reponse": false,
+     "explication": "Il faut une valeur dans **chaque cas** (par exemple $30$ et $10$) et surtout les **valeurs frontières** $17$ et $18$ : c'est là que se cachent les confusions entre `>` et `>=`.\n\n::: resultat\nFaux : on teste chaque cas et chaque frontière.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "return termine la fonction",
+     "partie": "Fonctions et conditions",
+     "enonce": "On considère la fonction :\n\n```python\ndef f(n):\n    if n % 2 == 0:\n        return n // 2\n    return 3 * n + 1\n```\n\nQue vaut `f(f(f(7)))` ?",
+     "nature": "nombre",
+     "reponses": [
+      "34"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Si `n` est pair, le premier `return` termine la fonction ; sinon on arrive au second `return`.\n\n- `f(7)` : $7$ est impair, on renvoie $3 \\times 7 + 1 = 22$ ;\n- `f(22)` : $22$ est pair, on renvoie $22 // 2 = 11$ ;\n- `f(11)` : $11$ est impair, on renvoie $34$.\n\n::: resultat\n`f(f(f(7)))` vaut $34$.\n:::\n\n::: attention Erreur fréquente\nCroire que les deux `return` s'exécutent : `return` **termine** la fonction.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/101/c3_corrige.png",
+      "w": 363,
+      "h": 88
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Tester les frontières",
+     "partie": "Tester un programme",
+     "enonce": "Un musée applique la fonction suivante.\n\n```python\ndef prix(age):\n    if age < 6:\n        return 0\n    elif age < 14:\n        return 7\n    elif age < 60:\n        return 11\n    else:\n        return 8\n```\n\nAssocier chaque appel à ce qu'il renvoie.",
+     "gauche": [
+      "`prix(5)`",
+      "`prix(6)`",
+      "`prix(14)`",
+      "`prix(60)`"
+     ],
+     "droite": [
+      "`0`",
+      "`7`",
+      "`11`",
+      "`8`"
+     ],
+     "explication": "Les tests sont « strictement inférieur » : à chaque frontière, on passe dans le tarif suivant.\n\n- $5 < 6$ : gratuit ;\n- $6 < 6$ est faux, $6 < 14$ est vrai : $7$ € ;\n- $14 < 14$ est faux, $14 < 60$ est vrai : $11$ € ;\n- $60 < 60$ est faux : `else`, $8$ €.\n\n::: resultat\n`0` ; `7` ; `11` ; `8`.\n:::\n\n::: attention Erreur fréquente\nPenser que $6$ ans est encore gratuit : `6 < 6` est faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/101/c4_corrige.png",
+      "w": 451,
+      "h": 134
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Nature d'un triangle",
+     "partie": "Fonctions et conditions",
+     "enonce": "On considère la fonction :\n\n```python\ndef nature(a, b, c):\n    if a == b and b == c:\n        return \"équilatéral\"\n    elif a == b or b == c or a == c:\n        return \"isocèle\"\n    else:\n        return \"quelconque\"\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "`nature(3, 3, 3)` renvoie `'équilatéral'`.",
+      "`nature(3, 4, 3)` renvoie `'isocèle'`.",
+      "Si l'on échangeait les deux tests, un triangle équilatéral serait déclaré isocèle.",
+      "`nature(0.1 + 0.2, 0.3, 1)` renvoie `'isocèle'`.",
+      "Pour tester la fonction, un seul appel suffit."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- Vrai : les trois côtés sont égaux.\n- Vrai : `a == c`.\n- Vrai : pour $(3, 3, 3)$, le test « isocèle » serait vrai en premier et l'emporterait.\n- Faux : `0.1 + 0.2 == 0.3` vaut `False` ; la fonction renvoie `'quelconque'`. Il faudrait comparer à une tolérance près.\n- Faux : il faut au moins un appel par cas (trois cas), et des cas comme $(3, 4, 4)$ ou $(4, 3, 4)$ pour chaque égalité.\n\n::: resultat\nVraies : l'équilatéral, l'isocèle, et l'importance de l'ordre des tests.\n:::\n\n::: attention Erreur fréquente\nComparer des longueurs décimales avec `==`.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le tarif d'un parking",
+   "intro": "Une épreuve type bac en 8 questions : lire une fonction à conditions, calculer des cas, suivre le chemin d'exécution et tester les frontières.",
+   "duree": 25,
+   "parties": [
+    "Booléens et comparaisons",
+    "Opérateurs logiques",
+    "La structure if … else",
+    "Fonctions et conditions",
+    "Tester un programme"
+   ],
+   "contexte": "Un parking est gratuit pour les abonnés, et pour tous pendant les $30$ premières minutes. Sinon, il coûte $2$ € par heure **commencée**, sans dépasser $15$ €. La fonction suivante calcule le prix, pour une durée `minutes` (nombre entier) :\n\n```python\ndef prix(minutes, abonne):\n    if abonne:\n        return 0\n    if minutes <= 30:\n        return 0\n    heures = (minutes + 59) // 60\n    p = 2 * heures\n    if p > 15:\n        p = 15\n    return p\n```",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un premier cas",
+     "partie": "Fonctions et conditions",
+     "enonce": "Que renvoie `prix(45, False)` ?",
+     "choix": [
+      "`2`",
+      "`0`",
+      "`1.5`",
+      "`4`"
+     ],
+     "bonne": 0,
+     "explication": "`abonne` est faux, `45 <= 30` est faux : on calcule `heures = 104 // 60 = 1`, puis `p = 2`, qui ne dépasse pas $15$.\n\n::: resultat\n`prix(45, False)` renvoie `2` : une heure commencée.\n:::\n\n::: attention Erreur fréquente\nCompter $0{,}75$ heure : on paie chaque heure **commencée** en entier.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une frontière",
+     "partie": "Booléens et comparaisons",
+     "enonce": "`prix(30, False)` renvoie `0`.",
+     "reponse": true,
+     "explication": "`30 <= 30` est vrai : « inférieur **ou égal** ». La fonction renvoie `0`.\n\n::: resultat\nVrai : les $30$ premières minutes sont gratuites, $30$ comprises.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Heure commencée",
+     "partie": "Fonctions et conditions",
+     "enonce": "Que renvoie `prix(61, False)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "placeholder": "un nombre",
+     "explication": "`heures = (61 + 59) // 60 = 120 // 60 = 2` : la deuxième heure est commencée. Donc `p = 4`.\n\n::: resultat\n`prix(61, False)` renvoie $4$.\n:::\n\n::: attention Erreur fréquente\nCalculer `61 // 60 = 1` : ce quotient compte les heures **complètes**, pas les heures commencées.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Plusieurs appels",
+     "partie": "Tester un programme",
+     "enonce": "Associer chaque appel à ce qu'il renvoie.",
+     "gauche": [
+      "`prix(120, False)`",
+      "`prix(121, False)`",
+      "`prix(600, False)`",
+      "`prix(600, True)`"
+     ],
+     "droite": [
+      "`4`",
+      "`6`",
+      "`15`",
+      "`0`"
+     ],
+     "explication": "- $120$ min : `179 // 60 = 2` heures, $4$ € ;\n- $121$ min : `180 // 60 = 3` heures, $6$ € ;\n- $600$ min : $10$ heures, $20$ €, ramenés au plafond de $15$ € ;\n- abonné : le premier `return 0` termine la fonction.\n\n::: resultat\n`4` ; `6` ; `15` ; `0`.\n:::\n\n::: attention Erreur fréquente\nOublier le plafond (répondre $20$) ou le cas de l'abonné, testé en premier.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Lire une instruction",
+     "partie": "Fonctions et conditions",
+     "enonce": "Pour une durée `minutes` (entier positif), la valeur `(minutes + 59) // 60` est :",
+     "choix": [
+      "le nombre d'heures commencées",
+      "le nombre d'heures complètes",
+      "le nombre de minutes de la dernière heure",
+      "la durée en heures, arrondie à l'entier le plus proche"
+     ],
+     "bonne": 0,
+     "explication": "Ajouter $59$ avant le quotient entier par $60$ arrondit à l'heure **supérieure** dès qu'une heure est entamée : $60$ min donne $1$, $61$ min donne $2$, $90$ min donne $2$.\n\n::: resultat\nC'est le nombre d'heures commencées.\n:::\n\n::: attention Erreur fréquente\nConfondre avec un arrondi au plus proche : $61$ min donnerait alors $1$ heure.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Chemin d'exécution",
+     "partie": "La structure if … else",
+     "enonce": "Remettre dans l'ordre l'exécution de l'appel `prix(500, False)`.",
+     "etapes": [
+      "`abonne` vaut `False` : on ne renvoie pas $0$.",
+      "`500 <= 30` est faux : on continue.",
+      "`heures = 559 // 60 = 9`, puis `p = 18`.",
+      "`18 > 15` est vrai : `p` devient $15$, et la fonction renvoie $15$."
+     ],
+     "explication": "On suit les instructions de haut en bas ; chaque `if` sans `else` est soit exécuté, soit sauté.\n\n::: resultat\n`prix(500, False)` renvoie $15$ : le plafond s'applique.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à `p = 18` : le dernier `if` modifie encore `p` avant le `return`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/101/x6_corrige.png",
+      "w": 386,
+      "h": 368
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Logique et cas limites",
+     "partie": "Opérateurs logiques",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Les deux premiers tests peuvent être remplacés par `if abonne or minutes <= 30: return 0`.",
+      "Remplacer `minutes <= 30` par `minutes < 30` change le prix pour $30$ minutes.",
+      "Le prix maximal renvoyé est $20$ €.",
+      "`prix(90, False)` et `prix(91, False)` sont différents.",
+      "$30$, $31$, $120$ et $121$ sont de bonnes valeurs à tester."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "- Vrai : dans les deux cas on renvoie $0$ ; `or` réunit les deux conditions.\n- Vrai : avec `<`, $30$ minutes ne serait plus gratuit ($1$ heure commencée, $2$ €).\n- Faux : le dernier `if` plafonne le prix à $15$ €.\n- Faux : $149 // 60 = 2$ et $150 // 60 = 2$ : $4$ € dans les deux cas. Le prix change entre $120$ et $121$.\n- Vrai : ce sont les frontières où le prix change.\n\n::: resultat\nVraies : la condition avec `or`, l'effet de `<` à $30$ minutes, et les valeurs frontières.\n:::\n\n::: attention Erreur fréquente\nTester des valeurs « au hasard » ($90$, $91$) au lieu des frontières, où se cachent les erreurs.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Atteindre le plafond",
+     "partie": "Tester un programme",
+     "enonce": "À partir de combien de minutes (nombre entier) un non-abonné paie-t-il le plafond de $15$ € ?",
+     "nature": "nombre",
+     "reponses": [
+      "421"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Le plafond s'applique dès que $2 \\times \\text{heures} > 15$, c'est-à-dire dès $8$ heures commencées ($16$ €). Le quotient entier `(minutes + 59) // 60` vaut au moins $8$ exactement quand :\n\n$$\\text{minutes} + 59 \\geqslant 8 \\times 60 = 480 \\iff \\text{minutes} \\geqslant 421$$\n\nVérification : `prix(420, False)` renvoie $14$ ($7$ heures) et `prix(421, False)` renvoie $15$.\n\n::: resultat\nDès $421$ minutes ($7$ h $01$).\n:::\n\n::: attention Erreur fréquente\nRépondre $420$ : à $420$ minutes, seules $7$ heures sont commencées, le prix est $14$ €.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/101/x8_corrige.png",
+      "w": 430,
+      "h": 295
+     }
+    }
+   ]
+  }
+ ]
+}

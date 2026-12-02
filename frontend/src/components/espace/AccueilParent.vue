@@ -50,7 +50,18 @@
       <div class="ap-grid">
         <section class="ap-block" :aria-label="`Semaine de ${enfant.first_name}`">
           <h3 class="ap-block__title">Cette semaine</h3>
-          <div class="ap-week">
+          <!-- Objectif du jour atteint, jour par jour (barème : backend/users/xp.py) -->
+          <div v-if="details[enfant.id]?.assiduite" class="ap-objectif">
+            <p class="ap-objectif__texte">
+              <strong>{{ details[enfant.id].assiduite.jours_atteints_semaine }}</strong>
+              {{ details[enfant.id].assiduite.jours_atteints_semaine > 1 ? 'jours' : 'jour' }} sur 7 avec l’objectif du jour atteint
+              <span v-if="details[enfant.id].assiduite.serie > 1" class="ap-objectif__serie">
+                <FireIcon aria-hidden="true" />{{ details[enfant.id].assiduite.serie }} jours de suite
+              </span>
+            </p>
+            <SemaineObjectif :semaine="details[enfant.id].assiduite.semaine" />
+          </div>
+          <div v-else class="ap-week">
             <ProgressRing :value="enfant.metrics.weekly_done" :max="OBJECTIF_SEMAINE" :size="84" :epaisseur="8">
               <strong class="ap-ring__num">{{ enfant.metrics.weekly_done }}</strong>
               <span class="ap-ring__of">sur {{ OBJECTIF_SEMAINE }}</span>
@@ -210,6 +221,7 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref } from 'vue'
 import {
+  FireIcon,
   AcademicCapIcon,
   CheckBadgeIcon,
   ChevronRightIcon,
@@ -224,6 +236,7 @@ import {
 } from '@heroicons/vue/24/outline'
 import ProgressRing from './ProgressRing.vue'
 import WeekBars from './WeekBars.vue'
+import SemaineObjectif from './SemaineObjectif.vue'
 import OffrirAbonnement from './OffrirAbonnement.vue'
 import Modal from '@/components/common/Modal.vue'
 import { getChildOverview, getChildProgression, getMyProgression } from '@/api/progression'
@@ -267,6 +280,16 @@ function synthese(enfant) {
   }
   if (inactif !== null && inactif >= 7) {
     return { ton: 'warn', icone: ExclamationTriangleIcon, texte: `Aucune activité depuis ${pluriel(inactif, 'jour')}. Un petit rappel peut aider ${prenomEnfant} à reprendre.` }
+  }
+  const a = details[enfant.id]?.assiduite
+  if (a) {
+    const j = a.jours_atteints_semaine
+    if (j >= 5) return { ton: 'ok', icone: CheckBadgeIcon, texte: `Objectif du jour atteint ${pluriel(j, 'jour')} cette semaine. Bravo à ${prenomEnfant} pour sa régularité !` }
+    return {
+      ton: 'info',
+      icone: LightBulbIcon,
+      texte: `${prenomEnfant} a atteint l’objectif du jour ${pluriel(j, 'jour')} cette semaine (${pluriel(m.weekly_done || 0, 'exercice')}). Le plus efficace : un peu chaque jour.`
+    }
   }
   if (m.weekly_done >= OBJECTIF_SEMAINE) {
     return { ton: 'ok', icone: CheckBadgeIcon, texte: `Objectif de la semaine atteint : ${pluriel(m.weekly_done, 'exercice')} en ${pluriel(joursActifs(enfant), 'jour')}. Bravo !` }
@@ -406,7 +429,8 @@ async function charger() {
     details[enfant.id] = {
       trend: ovData?.weekly_trend || [],
       chapitres: progData?.chapitres || [],
-      aRevoir: progData?.a_revoir || []
+      aRevoir: progData?.a_revoir || [],
+      assiduite: progData?.assiduite || null
     }
   }))
 }
@@ -418,6 +442,42 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.ap-objectif {
+  display: grid;
+  gap: 12px;
+}
+
+.ap-objectif__texte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  font-size: 13px;
+  color: var(--es-ink-soft);
+}
+
+.ap-objectif__texte strong {
+  font-size: 20px;
+  color: var(--es-ink);
+}
+
+.ap-objectif__serie {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--es-orange-50);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--es-orange-700);
+}
+
+.ap-objectif__serie svg {
+  width: 14px;
+  height: 14px;
+}
+
 .ap-child {
   margin-bottom: 20px;
   padding: 24px;

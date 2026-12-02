@@ -16,10 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 def _compute_exercice_xp(points_obtenus: int, est_correct: bool, temps_seconde: int) -> int:
-    """
-    Les exercices guidés ne donnent AUCUN XP.
-    Seuls les quiz donnent des XP.
-    """
+    """Ancienne règle (plus utilisée) : les XP des exercices sont dans users/xp.py."""
     return 0
 
 
@@ -121,23 +118,64 @@ def get_next_quiz_attempt_number(user, quiz_id: int) -> int:
 
 
 
-class SuiviExerciceViewSet(viewsets.ModelViewSet):
+class _XPExercice:
+    """« J'ai compris » : XP du barème (users/xp.py), une seule fois par exercice et
+    plafonnés par jour (l'exercice est auto-évalué). La réponse indique les XP gagnés
+    et si l'objectif du jour vient d'être atteint. Un échec du calcul d'XP ne bloque
+    jamais l'enregistrement du statut."""
+
+    def _xp(self, suivi, ancien_correct=None, ancien_jour=None):
+        from users.xp import xp_exercice
+        try:
+            self._gain = xp_exercice(self.request.user, suivi, ancien_correct, ancien_jour)
+        except Exception:
+            logger.exception("XP d'exercice non enregistrés")
+            self._gain = None
+
+    def perform_create(self, serializer):
+        suivi = serializer.save(user=self.request.user)
+        self._xp(suivi)
+        return suivi
+
+    def perform_update(self, serializer):
+        ancien = serializer.instance
+        ancien_correct = ancien.est_correct
+        ancien_jour = timezone.localdate(ancien.date_modification) if ancien.date_modification else None
+        suivi = serializer.save(user=self.request.user)
+        self._xp(suivi, ancien_correct, ancien_jour)
+        return suivi
+
+    def _avec_xp(self, data):
+        gain = getattr(self, '_gain', None) or {}
+        data = dict(data)
+        data.update({
+            'xp_gagne': gain.get('xp_gagnes', 0),
+            'bonus_objectif': gain.get('bonus_objectif', 0),
+            'objectif_atteint': gain.get('objectif_atteint', False),
+        })
+        if gain:
+            data.update({'xp': gain['xp'], 'level': gain['niveau']['numero'], 'xp_to_next': gain['niveau']['xp_restants']})
+        return data
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        suivi = self.perform_create(serializer)
+        return Response(self._avec_xp(SuiviExerciceSerializer(suivi).data), status=status.HTTP_201_CREATED)
+
+    def update(self, request, *args, **kwargs):
+        reponse = super().update(request, *args, **kwargs)
+        reponse.data = self._avec_xp(reponse.data)
+        return reponse
+
+
+class SuiviExerciceViewSet(_XPExercice, viewsets.ModelViewSet):
     queryset = SuiviExercice.objects.all()
     serializer_class = SuiviExerciceSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
-
-    def perform_create(self, serializer):
-        # Créer le suivi (les exercices guidés ne donnent pas d'XP)
-        suivi = serializer.save(user=self.request.user)
-        return suivi
-
-    def perform_update(self, serializer):
-        # Mettre à jour le suivi (les exercices guidés ne donnent pas d'XP)
-        suivi = serializer.save(user=self.request.user)
-        return suivi
 
     @action(detail=False, methods=['get'], url_path='stats')
     def stats(self, request):
@@ -372,13 +410,18 @@ class SuiviQuizViewSet(viewsets.ModelViewSet):
             
             logger.debug(f"Création tentative quiz {quiz_id} pour user {self.request.user.id}, tentative #{tentative_numero}")
             
-            # Calculer les XP pour cette tentative
+            # Calculer les XP pour cette tentative. Le score vient du navigateur : il est
+            # ramené au nombre réel de questions du quiz (sinon un envoi trafiqué pouvait
+            # rapporter des millions d'XP).
             quiz_obj = serializer.validated_data.get('quiz')
+            questions = quiz_obj.questions_data if isinstance(quiz_obj.questions_data, list) else []
+            total_borne = min(max(0, int(serializer.validated_data.get('total_points') or 0)), len(questions))
+            score_borne = min(max(0, int(serializer.validated_data.get('score') or 0)), total_borne)
             xp_gain = _compute_quiz_xp(
                 user=self.request.user,
                 quiz=quiz_obj,
-                score=serializer.validated_data.get('score', 0),
-                total_points=serializer.validated_data.get('total_points', 0),
+                score=score_borne,
+                total_points=total_borne,
                 temps_total_seconde=serializer.validated_data.get('temps_total_seconde', 0),
                 tentative_numero=tentative_numero,
             )
@@ -395,16 +438,14 @@ class SuiviQuizViewSet(viewsets.ModelViewSet):
             logger.debug(f"Suivi sauvegardé: {suivi.id}")
 
             try:
-                # Mettre à jour les XP et le niveau de l'utilisateur
-                user = self.request.user
-                user.xp = (user.xp or 0) + max(0, xp_gain)
-                
-                # Le niveau est calculé dynamiquement dans le serializer, pas stocké en BDD
-                user.save(update_fields=["xp"])
+                # XP inscrits au journal (users/xp.py) : une seule fois par quiz, et comptés
+                # dans l'objectif du jour comme ceux des quiz de chapitre.
+                from users.xp import ajouter_xp
 
-                # Streak supprimé: ne rien faire ici
-                
-                print(f"🆙 Utilisateur mis à jour: XP={user.xp}")
+                ajouter_xp(
+                    self.request.user, 'quiz', xp_gain,
+                    cle=f'ancien_quiz:{quiz_id}', donnees={'ancien_quiz': quiz_id},
+                )
 
                 # Notification XP gérée par le frontend (notificationStore)
             except Exception as e:
@@ -679,10 +720,10 @@ class SuiviQuizViewSet(viewsets.ModelViewSet):
 
 
 # Alias pour les "statuts" - renvoie les suivis d'exercices
-class StatusViewSet(viewsets.ModelViewSet):
+class StatusViewSet(_XPExercice, viewsets.ModelViewSet):
     """
     Alias pour les statuts - utilise les suivis d'exercices
-    Compatible avec l'ancienne API frontend
+    Compatible avec l'ancienne API frontend (« J'ai compris » / « À revoir »)
     """
     queryset = SuiviExercice.objects.all()
     serializer_class = SuiviExerciceSerializer
@@ -690,27 +731,6 @@ class StatusViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         return super().get_queryset().filter(user=self.request.user)
-
-    def perform_create(self, serializer):
-        # Créer le suivi via l'alias "status" (les exercices guidés ne donnent pas d'XP)
-        suivi = serializer.save(user=self.request.user)
-        return suivi
-
-    def perform_update(self, serializer):
-        # Mettre à jour le suivi via l'alias "status" (les exercices guidés ne donnent pas d'XP)
-        suivi = serializer.save(user=self.request.user)
-        return suivi
-
-    def create(self, request, *args, **kwargs):
-        """Retourne le suivi. Les exercices guidés ne donnent pas d'XP."""
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        suivi = self.perform_create(serializer)
-
-        response_data = SuiviExerciceSerializer(suivi).data
-        # Les exercices guidés ne donnent jamais d'XP
-        response_data.update({ 'xp_gagne': 0 })
-        return Response(response_data, status=status.HTTP_201_CREATED)
 
 
 class QuizSubmissionViewSet(viewsets.ModelViewSet):

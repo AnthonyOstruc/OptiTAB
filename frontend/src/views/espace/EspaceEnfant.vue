@@ -35,7 +35,9 @@
       <OffrirAbonnement v-if="enfant.has_access === false" :enfant="enfant" class="ee-offrir" />
 
       <div class="ee-grid">
-        <section class="es-card ee-card ee-week" aria-labelledby="ee-week">
+        <!-- Objectif du jour atteint, jour par jour (barème : backend/users/xp.py) -->
+        <ObjectifJour v-if="progression?.assiduite" :assiduite="progression.assiduite" suivi :prenom="enfant?.first_name || ''" class="ee-week" />
+        <section v-else class="es-card ee-card ee-week" aria-labelledby="ee-week">
           <h2 id="ee-week" class="ee-title">Cette semaine</h2>
           <div class="ee-week__body">
             <ProgressRing :value="metrics.weekly_done || 0" :max="OBJECTIF_SEMAINE" :size="96" :epaisseur="9">
@@ -93,7 +95,7 @@
           <p v-else class="ee-muted">Rien à revoir : tous les exercices faits sont compris.</p>
         </section>
 
-        <QuizNotes :chapitres="chapitres" parent />
+        <QuizNotes :chapitres="chapitres" parent :lien-bulletin="`/child/${$route.params.childId}/bulletin`" />
 
         <section class="es-card ee-card" aria-labelledby="ee-act">
           <h2 id="ee-act" class="ee-title">Activité récente</h2>
@@ -162,6 +164,7 @@ import EspaceLayout from '@/components/espace/EspaceLayout.vue'
 import ProgressRing from '@/components/espace/ProgressRing.vue'
 import WeekBars from '@/components/espace/WeekBars.vue'
 import QuizNotes from '@/components/espace/QuizNotes.vue'
+import ObjectifJour from '@/components/espace/ObjectifJour.vue'
 import OffrirAbonnement from '@/components/espace/OffrirAbonnement.vue'
 import Modal from '@/components/common/Modal.vue'
 import { getChildOverview, getChildProgression } from '@/api/progression'

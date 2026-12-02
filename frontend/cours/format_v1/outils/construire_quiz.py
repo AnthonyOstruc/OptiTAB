@@ -5,6 +5,9 @@
 
 Lit <dossier_notion>/quiz/quiz.py (QUIZ = {...}, voir format_v1/QUIZ.md),
 contrôle tout, puis écrit :
+  (format du 2026-12-02 : 3 quiz de 5 questions qui couvrent ensemble toutes les parties du cours,
+   puis un 4e « exercice complet » type examen : exercice=True, contexte (énoncé commun), contexte_figure
+   facultative, 6 à 10 questions enchaînées, jusqu'à 30 min)
   - frontend/src/data/quiz/<notion>.json            (contenu du quiz)
   - frontend/public/quiz/<notion>/<figure>.png       (figures, depuis quiz/figures/images/)
 Les figures se compilent avant avec : python figures_livre.py <dossier_notion>/quiz
@@ -30,6 +33,11 @@ QUIZMATH = FRONT / "src" / "utils" / "quizMath.js"
 
 TYPES = {"qcm", "multi", "vf", "saisie", "associer", "ordre"}
 NIVEAUX = {"Découverte", "Entraînement", "Approfondissement"}
+RANG = {"Découverte": 0, "Entraînement": 1, "Approfondissement": 2}
+NB_QUIZ = 3            # quiz de cours
+NB_QUESTIONS = 5
+EXERCICE_QUESTIONS = (6, 10)
+EXERCICE_DUREE_MAX = 30
 
 
 def taille_png(chemin):
@@ -57,15 +65,55 @@ def controler(quiz, images):
             err.append(f"{ou} : figure « {nom} » introuvable dans quiz/figures/images/")
         figures.add(nom)
 
-    for cle in ("notion", "titre", "parties", "questions"):
+    for cle in ("notion", "titre", "parties", "quiz"):
         if cle not in quiz:
             err.append(f"clé « {cle} » manquante")
+    if "questions" in quiz:
+        err.append("ancien format (une seule liste de questions) : écrire QUIZ['quiz'] = 3 quiz de 5 questions")
+    blocs = quiz.get("quiz") or []
+    if len(blocs) != NB_QUIZ + 1:
+        err.append(f"{len(blocs)} quiz au lieu de {NB_QUIZ} quiz de cours + 1 exercice complet")
+    couvertes = set()
+    toutes = []
+    for b, bloc in enumerate(blocs, 1):
+        exo = b == NB_QUIZ + 1
+        for cle in ("titre", "intro", "parties", "questions") + (("contexte",) if exo else ()):
+            if not bloc.get(cle):
+                err.append(f"quiz {b} : « {cle} » manquant")
+        qs = bloc.get("questions") or []
+        if exo:
+            if bloc.get("exercice") is not True:
+                err.append(f"quiz {b} : « exercice »: True attendu (exercice complet)")
+            if not (EXERCICE_QUESTIONS[0] <= len(qs) <= EXERCICE_QUESTIONS[1]):
+                err.append(f"quiz {b} (exercice) : {len(qs)} questions (attendu {EXERCICE_QUESTIONS[0]} à {EXERCICE_QUESTIONS[1]})")
+            if not (0 < int(bloc.get("duree") or 0) <= EXERCICE_DUREE_MAX):
+                err.append(f"quiz {b} (exercice) : durée entre 1 et {EXERCICE_DUREE_MAX} min")
+            fig(bloc.get("contexte_figure"), f"quiz {b} (contexte)")
+        else:
+            if bloc.get("exercice"):
+                err.append(f"quiz {b} : seul le dernier quiz est l'exercice complet")
+            if len(qs) != NB_QUESTIONS:
+                err.append(f"quiz {b} : {len(qs)} questions au lieu de {NB_QUESTIONS}")
+        for p in bloc.get("parties") or []:
+            if p not in (quiz.get("parties") or []):
+                err.append(f"quiz {b} : partie « {p} » absente des parties du chapitre")
+            if not any(q.get("partie") == p for q in qs):
+                err.append(f"quiz {b} : partie « {p} » sans question")
+            if not exo:
+                couvertes.add(p)
+        rangs = [RANG.get(q.get("niveau"), -1) for q in qs]
+        if rangs != sorted(rangs):
+            err.append(f"quiz {b} : niveaux à mettre dans l'ordre Découverte → Entraînement → Approfondissement")
+        for q in qs:
+            toutes.append((b, bloc, q))
     for p in quiz.get("parties") or []:
-        if not any(q.get("partie") == p for q in quiz.get("questions", [])):
-            err.append(f"partie « {p} » : aucune question")
+        if p not in couvertes:
+            err.append(f"partie du cours « {p} » : couverte par aucun des 3 quiz de cours")
+    if {q.get("type") for _, _, q in toutes} != TYPES:
+        err.append(f"types présents dans le chapitre : {sorted({q.get('type') for _, _, q in toutes})} (les 6 sont attendus)")
     ids = set()
-    for i, q in enumerate(quiz.get("questions", []), 1):
-        ou = f"question {i} ({q.get('id', '?')})"
+    for i, (b, bloc, q) in enumerate(toutes, 1):
+        ou = f"quiz {b}, question {q.get('id', '?')}"
         if q.get("id") in ids or not q.get("id"):
             err.append(f"{ou} : id manquant ou en double")
         ids.add(q.get("id"))
@@ -73,8 +121,8 @@ def controler(quiz, images):
         if t not in TYPES:
             err.append(f"{ou} : type « {t} » inconnu")
             continue
-        if q.get("partie") not in (quiz.get("parties") or []):
-            err.append(f"{ou} : « partie » doit être l'une des « parties » du cours ({q.get('partie')!r})")
+        if q.get("partie") not in (bloc.get("parties") or []):
+            err.append(f"{ou} : « partie » doit être l'une des « parties » de ce quiz ({q.get('partie')!r})")
         if q.get("niveau") not in NIVEAUX:
             err.append(f"{ou} : niveau « {q.get('niveau')} » (attendu : {', '.join(sorted(NIVEAUX))})")
         for cle in ("enonce", "explication"):
@@ -117,7 +165,7 @@ def controler(quiz, images):
 def controler_saisies(quiz):
     """Passe les exemples au correcteur du site (node + quizMath.js)."""
     cas = []
-    for q in quiz["questions"]:
+    for q in [q for bloc in quiz["quiz"] for q in bloc["questions"]]:
         if q.get("type") != "saisie":
             continue
         regle = {k: q.get(k) for k in ("reponses", "nature", "variable", "tolerance", "intervalle") if q.get(k) is not None}
@@ -172,9 +220,7 @@ def main():
     def resoudre(nom):
         return tailles.get(nom) if nom else None
 
-    sortie = {k: v for k, v in quiz.items() if k != "questions"}
-    sortie["questions"] = []
-    for q in quiz["questions"]:
+    def nettoyer(q):
         q = {k: v for k, v in q.items() if k not in ("acceptees", "refusees")}
         for cle in ("figure", "figure_corrige"):
             if q.get(cle):
@@ -182,12 +228,22 @@ def main():
         for cle in ("choix_figures", "droite_figures"):
             if q.get(cle):
                 q[cle] = [resoudre(n) for n in q[cle]]
-        sortie["questions"].append(q)
+        return q
+
+    sortie = {k: v for k, v in quiz.items() if k != "quiz"}
+    sortie["quiz"] = []
+    for b, bloc in enumerate(quiz["quiz"], 1):
+        sb = {**{k: v for k, v in bloc.items() if k != "questions"}, "numero": b,
+              "questions": [nettoyer(q) for q in bloc["questions"]]}
+        if sb.get("contexte_figure"):
+            sb["contexte_figure"] = resoudre(sb["contexte_figure"])
+        sortie["quiz"].append(sb)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / f"{notion}.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
-    nb = len(quiz["questions"])
-    types = sorted({q["type"] for q in quiz["questions"]})
-    print(f"✓ quiz {notion} : {nb} questions ({', '.join(types)}), {len(figures)} figures → src/data/quiz/{notion}.json")
+    toutes = [q for bloc in quiz["quiz"] for q in bloc["questions"]]
+    types = sorted({q["type"] for q in toutes})
+    print(f"✓ quiz {notion} : {len(quiz['quiz']) - 1} quiz + 1 épreuve de synthèse, {len(toutes)} questions ({', '.join(types)}), "
+          f"{len(figures)} figures → src/data/quiz/{notion}.json")
 
 
 if __name__ == "__main__":

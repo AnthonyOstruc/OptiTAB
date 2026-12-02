@@ -103,81 +103,43 @@ class MeGamificationView(APIView):
 
 
 class UpdateUserXPView(APIView):
-    """Met à jour les XP de l'utilisateur connecté"""
+    """XP d'un mini-jeu (ex. Math Run). Le montant est fixé par le serveur (users/xp.py,
+    JEUX) et plafonné par jour : le site ne choisit plus le nombre d'XP (faille fermée
+    le 2026-12-02 : n'importe quel élève pouvait s'ajouter des XP sans limite)."""
     permission_classes = [IsAuthenticated]
-    
+
     def post(self, request):
+        from users.xp import JEUX, ajouter_xp
+
+        reason = str(request.data.get('reason') or '')
+        if reason not in JEUX:
+            return ResponseService.error(message="Gain d'XP non reconnu", status_code=status.HTTP_400_BAD_REQUEST)
         try:
-            xp_delta = request.data.get('xp_delta')
-            reason = request.data.get('reason', 'unknown')
-            
-            if xp_delta is None or not isinstance(xp_delta, (int, float)):
-                return ResponseService.error(
-                    message="xp_delta doit être un nombre valide",
-                    status_code=status.HTTP_400_BAD_REQUEST
-                )
-            
-            user = request.user
-            old_xp = user.xp or 0
-            new_xp = old_xp + int(xp_delta)
-            
-            # Mettre à jour les XP de l'utilisateur
-            user.xp = new_xp
-            user.save(update_fields=['xp'])
-            
-            # Calculer le nouveau niveau
-            from suivis.views import calculate_user_level
-            level, next_level_xp, xp_to_next = calculate_user_level(new_xp)
-            
-            # Log debug (silencieux en prod)
-            logger.debug(f"XP gagnés: {xp_delta} pour {user.email} ({reason})")
-            
-            data = {
-                'old_xp': old_xp,
-                'new_xp': new_xp,
-                'xp_gained': xp_delta,
-                'level': level,
-                'xp_to_next': xp_to_next,
-                'reason': reason
-            }
-            
-            # Créer une notification XP si gain
-            try:
-                gained = int(xp_delta)
-            except Exception:
-                gained = 0
-
-            if gained != 0:
-                try:
-                    UserNotification.objects.create(
-                        user=user,
-                        type='xp_gained' if gained > 0 else 'achievement',
-                        title='🎉 XP Gagnés !' if gained > 0 else 'Mise à jour XP',
-                        message=(f"+{gained} XP" if gained > 0 else f"{gained} XP"),
-                        data={'reason': reason, 'xp_delta': gained}
-                    )
-                except Exception:
-                    pass
-
-            # Adapter le message selon si c'est un gain ou une perte d'XP
-            message = f"XP mis à jour avec succès ({'+' if xp_delta >= 0 else ''}{xp_delta})"
-            
-            return ResponseService.success(
-                message=message,
-                data=data
-            )
-            
-        except Exception as e:
-            return ResponseService.error(
-                message=f"Erreur lors de la mise à jour des XP: {str(e)}",
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
-            )
+            gain = ajouter_xp(request.user, 'jeu', JEUX[reason], plafond='jeux', donnees={'jeu': reason})
+        except Exception:
+            logger.exception("XP de jeu non enregistrés pour %s", getattr(request.user, 'id', '?'))
+            return ResponseService.error(message="XP non enregistrés", status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        gagnes = gain['xp_gagnes'] + gain['bonus_objectif']
+        return ResponseService.success(
+            message=f"+{gagnes} XP" if gagnes else "Plafond du jour atteint pour les jeux",
+            data={
+                'old_xp': gain['xp'] - gagnes,
+                'new_xp': gain['xp'],
+                'xp_gained': gagnes,
+                'level': gain['niveau']['numero'],
+                'xp_to_next': gain['niveau']['xp_restants'],
+                'objectif_atteint': gain['objectif_atteint'],
+                'reason': reason,
+            },
+        )
 
 
 class DailyLoginStreakView(APIView):
-    """Award +1 XP once per day on login and maintain a daily streak.
+    """Jours de connexion consécutifs (une fois par jour).
 
-    Returns current streak and XP/level info. Idempotent per day.
+    Depuis le 2026-12-02, se connecter ne rapporte plus d'XP : la série affichée à
+    l'élève est celle de l'objectif du jour (users/xp.py). On garde seulement le
+    compteur de connexions, et la même réponse pour ne rien casser côté site.
     """
     permission_classes = [IsAuthenticated]
 
@@ -197,28 +159,9 @@ class DailyLoginStreakView(APIView):
                     else:
                         new_streak = 1
 
-                    # Cap streak reward at 5 XP/day from day 5+
-                    xp_awarded = min(new_streak, 5)
-
                     user.login_streak_count = new_streak
                     user.login_streak_last_date = today
-                    user.xp = (user.xp or 0) + xp_awarded
-
-                    user.save(update_fields=[
-                        'login_streak_count', 'login_streak_last_date', 'xp'
-                    ])
-
-                    # Persist a notification
-                    try:
-                        UserNotification.objects.create(
-                            user=user,
-                            type='xp_gained',
-                            title='🎉 Connexion quotidienne',
-                            message=f'+{xp_awarded} XP',
-                            data={'reason': 'daily_login', 'xp_delta': xp_awarded, 'streak': new_streak}
-                        )
-                    except Exception:
-                        pass
+                    user.save(update_fields=['login_streak_count', 'login_streak_last_date'])
 
             # Compute level/xp_to_next from new XP
             from suivis.views import calculate_user_level
@@ -226,8 +169,8 @@ class DailyLoginStreakView(APIView):
 
             return ResponseService.success(
                 message=(
-                    'Déjà récompensé aujourd\'hui' if already_rewarded
-                    else 'Récompense quotidienne attribuée'
+                    'Connexion déjà comptée aujourd\'hui' if already_rewarded
+                    else 'Connexion du jour comptée'
                 ),
                 data={
                     'already_rewarded': already_rewarded,

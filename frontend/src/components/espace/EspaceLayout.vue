@@ -166,6 +166,7 @@ import {
   ChevronUpDownIcon,
   ClockIcon,
   CreditCardIcon,
+  DocumentChartBarIcon,
   GlobeAltIcon,
   HomeIcon,
   MagnifyingGlassIcon,
@@ -182,6 +183,7 @@ import {
   CalculatorIcon as CalculatorSolid,
   ClockIcon as ClockSolid,
   CreditCardIcon as CreditCardSolid,
+  DocumentChartBarIcon as DocumentChartBarSolid,
   HomeIcon as HomeSolid,
   QuestionMarkCircleIcon as QuestionSolid,
   Squares2X2Icon as Squares2X2Solid,
@@ -236,6 +238,7 @@ const whatsappUrl = computed(() => {
 const ACCUEIL = { label: 'Accueil', to: ESPACE_ROUTES.accueil, icon: HomeIcon, iconOn: HomeSolid, exact: true }
 const CHAPITRES = { label: 'Mes chapitres', short: 'Chapitres', to: ESPACE_ROUTES.chapitres, icon: BookOpenIcon, iconOn: BookOpenSolid, prefix: ESPACE_ROUTES.chapitre }
 const QUIZ = { label: 'Quiz', to: '/quiz', icon: QuestionMarkCircleIcon, iconOn: QuestionSolid, prefix: '/quiz' }
+const BULLETIN = { label: 'Mon bulletin', short: 'Bulletin', to: '/bulletin', icon: DocumentChartBarIcon, iconOn: DocumentChartBarSolid }
 const CALCUL = { label: 'Outil de calcul', short: 'Calcul', to: '/calculator', icon: CalculatorIcon, iconOn: CalculatorSolid }
 const PROF = { label: 'Cours particuliers', short: 'Prof', to: '/cours-particuliers', icon: AcademicCapIcon, iconOn: AcademicCapSolid }
 // Abonné : « Abonnement » mène à la gestion (suivi, factures, arrêt) ;
@@ -276,17 +279,18 @@ const eleveSuivi = computed(() => {
   return {
     liste: { ...ELEVES.value, prefix: undefined },
     accueil: { label: 'Tableau de bord', short: 'Suivi', to: base, icon: HomeIcon, iconOn: HomeSolid, exact: true },
-    chapitres: { label: 'Chapitres', to: `${base}/chapitres`, icon: BookOpenIcon, iconOn: BookOpenSolid, exact: true }
+    chapitres: { label: 'Chapitres', to: `${base}/chapitres`, icon: BookOpenIcon, iconOn: BookOpenSolid, exact: true },
+    bulletin: { label: 'Bulletin', to: `${base}/bulletin`, icon: DocumentChartBarIcon, iconOn: DocumentChartBarSolid, exact: true }
   }
 })
 const itemsProf = computed(() => (eleveSuivi.value
-  ? [eleveSuivi.value.liste, eleveSuivi.value.accueil, eleveSuivi.value.chapitres]
+  ? [eleveSuivi.value.liste, eleveSuivi.value.accueil, eleveSuivi.value.chapitres, eleveSuivi.value.bulletin]
   : [ELEVES.value]))
 
 const mainItems = computed(() => {
   if (isProf.value) return itemsProf.value
   if (isParent.value) return [ACCUEIL, PROF]
-  return [ACCUEIL, CHAPITRES, ...(avecQuiz.value ? [QUIZ] : []), HISTORIQUE, ...(avecCalcul.value ? [CALCUL] : [])]
+  return [ACCUEIL, CHAPITRES, BULLETIN, ...(avecQuiz.value ? [QUIZ] : []), HISTORIQUE, ...(avecCalcul.value ? [CALCUL] : [])]
 })
 const ABONNEMENT = computed(() => ({ ...ABONNEMENT_BASE, to: subscriptionStore.hasAccess ? '/subscription' : '/billing' }))
 const accountItems = computed(() => {
@@ -311,7 +315,7 @@ const tabItems = computed(() => {
   }
   if (isProf.value) return [...itemsProf.value, COMPTE]
   if (isParent.value) return [ACCUEIL, PROF, ABONNEMENT.value, COMPTE]
-  return [ACCUEIL, CHAPITRES, ...(avecQuiz.value ? [QUIZ] : []), HISTORIQUE, PROF]
+  return [ACCUEIL, CHAPITRES, BULLETIN, ...(avecQuiz.value ? [QUIZ] : []), HISTORIQUE, PROF]
 })
 
 const isActive = (item) => {

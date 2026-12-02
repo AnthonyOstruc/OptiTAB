@@ -1,0 +1,413 @@
+{
+ "notion": 98,
+ "titre": "Concentration, loi des grands nombres",
+ "parties": [
+  "Inégalité de Bienaymé-Tchebychev",
+  "Échantillon et variable moyenne",
+  "Inégalité de concentration",
+  "Loi des grands nombres",
+  "Taille d'échantillon et méthodes du bac"
+ ],
+ "quiz": [
+  {
+   "titre": "Bienaymé-Tchebychev et moyenne",
+   "intro": "Majorer un écart, minorer un encadrement, variance d'une moyenne d'échantillon.",
+   "duree": 6,
+   "parties": [
+    "Inégalité de Bienaymé-Tchebychev",
+    "Échantillon et variable moyenne"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Appliquer l'inégalité",
+     "partie": "Inégalité de Bienaymé-Tchebychev",
+     "enonce": "$X$ a pour espérance $\\mu$ et pour variance $4$. Donner le majorant de $P\\big(|X - \\mu| \\ge 5\\big)$ fourni par l'inégalité de Bienaymé-Tchebychev.",
+     "nature": "nombre",
+     "reponses": [
+      "0.16"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$$P\\big(|X - \\mu| \\ge \\delta\\big) \\le \\frac{V}{\\delta^{2}} = \\frac{4}{5^{2}} = \\frac{4}{25}$$\n\n::: resultat\n$P\\big(|X - \\mu| \\ge 5\\big) \\le 0{,}16$\n:::\n\n::: attention Erreur fréquente\nDiviser par $\\delta$ au lieu de $\\delta^{2}$ ($\\frac{4}{5} = 0{,}8$) : l'écart est **au carré** au dénominateur.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Écarts en écarts types",
+     "partie": "Inégalité de Bienaymé-Tchebychev",
+     "enonce": "Pour toute variable aléatoire $X$ d'espérance $\\mu$ et d'écart type $\\sigma \\gt 0$ : $P\\big(|X - \\mu| \\ge 3\\sigma\\big) \\le \\dfrac{1}{9}$.",
+     "reponse": true,
+     "explication": "Avec $\\delta = 3\\sigma$ : $\\dfrac{V}{\\delta^{2}} = \\dfrac{\\sigma^{2}}{9\\sigma^{2}} = \\dfrac{1}{9}$.\n\n::: resultat\nVrai : un écart d'au moins $3$ écarts types a une probabilité d'au plus $\\frac{1}{9} \\approx 0{,}11$, quelle que soit la loi.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Minorer la probabilité d'un encadrement",
+     "partie": "Inégalité de Bienaymé-Tchebychev",
+     "enonce": "$X$ a pour espérance $30$ et pour écart type $2$. L'inégalité de Bienaymé-Tchebychev donne $P(24 \\lt X \\lt 36) \\ge$ :",
+     "choix": [
+      "$\\dfrac{8}{9}$",
+      "$\\dfrac{1}{9}$",
+      "$\\dfrac{2}{3}$",
+      "$0{,}95$"
+     ],
+     "bonne": 0,
+     "explication": "$24 \\lt X \\lt 36 \\iff |X - 30| \\lt 6$. Avec $V = 2^{2} = 4$ et l'événement contraire :\n\n$$P\\big(|X - 30| \\lt 6\\big) \\ge 1 - \\frac{4}{6^{2}} = 1 - \\frac{1}{9}$$\n\n::: resultat\n$P(24 \\lt X \\lt 36) \\ge \\dfrac{8}{9}$\n:::\n\n::: attention Erreur fréquente\nUtiliser l'écart type $2$ au lieu de la variance $4$ (on trouverait $1 - \\frac{2}{36}$, ou $\\frac{2}{3}$ avec $\\frac{2}{6}$).\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Variance de la moyenne",
+     "partie": "Échantillon et variable moyenne",
+     "enonce": "Une loi a pour variance $12$. Calculer la variance de la moyenne $M_{48}$ d'un échantillon de taille $48$ de cette loi.",
+     "nature": "nombre",
+     "reponses": [
+      "0.25"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$V(M_n) = \\dfrac{V}{n} = \\dfrac{12}{48}$.\n\n::: resultat\n$V(M_{48}) = 0{,}25$, soit $\\sigma(M_{48}) = 0{,}5$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $n^{2}$ : c'est la variance de la **somme** qui vaut $nV$, et celle de la moyenne $\\frac{V}{n}$.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Propriétés",
+     "partie": "Échantillon et variable moyenne",
+     "enonce": "Cocher les affirmations **vraies** ($M_n$ moyenne d'un échantillon de taille $n$ d'une loi d'espérance $\\mu$ et d'écart type $\\sigma$).",
+     "choix": [
+      "$E(M_n) = \\mu$.",
+      "$\\sigma(M_n) = \\dfrac{\\sigma}{n}$.",
+      "Pour une fréquence $F_n$ de succès de paramètre $p$ : $V(F_n) = \\dfrac{p(1 - p)}{n}$.",
+      "L'inégalité de Bienaymé-Tchebychev donne la valeur exacte de $P\\big(|X - \\mu| \\ge \\delta\\big)$.",
+      "L'inégalité de Bienaymé-Tchebychev s'applique à toute loi qui a une variance."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- $E(M_n) = \\mu$ par linéarité.\n- $\\sigma(M_n) = \\dfrac{\\sigma}{\\sqrt{n}}$ (la variance est divisée par $n$).\n- $F_n$ est la moyenne de variables de Bernoulli de variance $p(1 - p)$.\n- L'inégalité ne fournit qu'un **majorant**, souvent grossier.\n- Elle n'utilise que l'espérance et la variance : c'est sa force.\n\n::: resultat\nVraies : $E(M_n) = \\mu$, $V(F_n) = \\frac{p(1 - p)}{n}$, et l'inégalité vaut pour toute loi qui a une variance.\n:::\n\n::: attention Erreur fréquente\nOublier la racine : c'est par $\\sqrt{n}$ que l'écart type est divisé.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Concentration et loi des grands nombres",
+   "intro": "Inégalité de concentration, démonstration et interprétation de la loi des grands nombres.",
+   "duree": 7,
+   "parties": [
+    "Inégalité de concentration",
+    "Loi des grands nombres"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Inégalité de concentration",
+     "partie": "Inégalité de concentration",
+     "enonce": "On lance $100$ fois une pièce équilibrée ; $F$ est la fréquence de « pile ». L'inégalité de concentration donne $P\\big(|F - 0{,}5| \\ge 0{,}1\\big) \\le$ :",
+     "choix": [
+      "$0{,}25$",
+      "$0{,}025$",
+      "$2{,}5$",
+      "$0{,}0025$"
+     ],
+     "bonne": 0,
+     "explication": "$\\mu = 0{,}5$ et $V = 0{,}5 \\times 0{,}5 = 0{,}25$ ; avec $n = 100$ et $\\delta = 0{,}1$ :\n\n$$\\frac{V}{n\\delta^{2}} = \\frac{0{,}25}{100 \\times 0{,}01} = 0{,}25$$\n\n::: resultat\n$P\\big(|F - 0{,}5| \\ge 0{,}1\\big) \\le 0{,}25$ (la valeur exacte est environ $0{,}057$).\n:::\n\n::: attention Erreur fréquente\nOublier le carré de $\\delta$ ($0{,}025$) : $0{,}1^{2} = 0{,}01$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Ce que dit la loi des grands nombres",
+     "partie": "Loi des grands nombres",
+     "enonce": "D'après la loi des grands nombres, si l'on lance une pièce équilibrée assez longtemps, la fréquence de « pile » finit par être égale à $0{,}5$.",
+     "reponse": false,
+     "explication": "La loi des grands nombres dit que la **probabilité** d'un écart d'au moins $\\delta$ (fixé) tend vers $0$ quand $n$ augmente. La fréquence se rapproche de $0{,}5$, mais n'a aucune raison d'être exactement égale (par exemple, pour $n$ impair, c'est impossible).\n\n::: resultat\nFaux : la fréquence se **stabilise** autour de $0{,}5$, sans lui devenir égale.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Démonstration de la loi des grands nombres",
+     "partie": "Loi des grands nombres",
+     "enonce": "Remettre dans l'ordre la démonstration de la loi des grands nombres.",
+     "etapes": [
+      "$M_n$ a pour espérance $\\mu$ et pour variance $\\dfrac{V}{n}$.",
+      "Bienaymé-Tchebychev appliquée à $M_n$ : $P\\big(|M_n - \\mu| \\ge \\delta\\big) \\le \\dfrac{V}{n\\delta^{2}}$.",
+      "Donc $0 \\le P\\big(|M_n - \\mu| \\ge \\delta\\big) \\le \\dfrac{V}{n\\delta^{2}}$, et $\\dfrac{V}{n\\delta^{2}}$ tend vers $0$.",
+      "Par le théorème des gendarmes, $\\lim\\limits_{n \\to +\\infty} P\\big(|M_n - \\mu| \\ge \\delta\\big) = 0$."
+     ],
+     "explication": "On calcule l'espérance et la variance de la moyenne, on applique Bienaymé-Tchebychev (inégalité de concentration), puis on encadre et on passe à la limite.\n\n::: resultat\nMoyenne → concentration → encadrement → gendarmes.\n:::\n\n::: attention Erreur fréquente\nAppliquer l'inégalité avec la variance $V$ de $X$ au lieu de celle de $M_n$, $\\frac{V}{n}$ : sans le $n$, rien ne tend vers $0$.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Taille avec la concentration",
+     "partie": "Inégalité de concentration",
+     "enonce": "Une loi a pour variance $4$. Quelle taille $n$ suffit pour que l'inégalité de concentration garantisse $P\\big(|M_n - \\mu| \\ge 0{,}5\\big) \\le 0{,}1$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "160"
+     ],
+     "placeholder": "un entier",
+     "explication": "$$\n\\begin{aligned}\n\\frac{4}{n \\times 0{,}5^{2}} \\le 0{,}1 &\\iff \\frac{16}{n} \\le 0{,}1 \\\\\n&\\iff n \\ge 160\n\\end{aligned}\n$$\n\n::: resultat\nUne taille de $160$ suffit.\n:::\n\n::: attention Erreur fréquente\nOublier le carré : $0{,}5^{2} = 0{,}25$, et $\\frac{4}{0{,}25} = 16$.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Interpréter",
+     "partie": "Loi des grands nombres",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Après $5$ « face » de suite avec une pièce équilibrée, « pile » est plus probable au lancer suivant.",
+      "Pour tout $\\delta \\gt 0$, $P\\big(|F_n - p| \\ge \\delta\\big)$ tend vers $0$ quand $n$ tend vers $+\\infty$.",
+      "On peut estimer une probabilité inconnue par la fréquence observée sur un grand nombre d'essais.",
+      "Pour $100$ lancers d'une pièce équilibrée, $P\\big(|F - 0{,}5| \\ge 0{,}1\\big) \\le 0{,}25$.",
+      "La largeur de la bande garantie par l'inégalité de concentration ne dépend pas de $n$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      3
+     ],
+     "explication": "- Les lancers sont **indépendants** : la probabilité reste $0{,}5$, il n'y a pas de « compensation ».\n- C'est l'énoncé de la loi des grands nombres pour une fréquence.\n- C'est ce qui justifie l'estimation d'une probabilité par une fréquence.\n- $\\frac{0{,}25}{100 \\times 0{,}01} = 0{,}25$.\n- Pour un risque fixé, la demi-largeur vaut $\\sqrt{\\frac{V}{n\\alpha}}$ : elle diminue quand $n$ augmente.\n\n::: resultat\nVraies : la limite nulle, l'estimation par une fréquence, et le majorant $0{,}25$.\n:::\n\n::: attention Erreur fréquente\nCroire que le hasard « se rattrape » : c'est la **moyenne** qui se stabilise, pas les résultats individuels.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/98/b5_corrige.png",
+      "w": 377,
+      "h": 271
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Tailles d'échantillon",
+   "intro": "Choisir la formule, taille d'un sondage ou d'une moyenne, événement d'un seul côté.",
+   "duree": 7,
+   "parties": [
+    "Taille d'échantillon et méthodes du bac"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Choisir la bonne formule",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "Associer chaque situation à la formule à utiliser ($V$ variance, $\\delta$ précision, $\\alpha$ risque, $n$ taille).",
+     "gauche": [
+      "majorer un écart pour une seule variable",
+      "majorer un écart pour une moyenne",
+      "taille suffisante pour une moyenne",
+      "taille suffisante pour une fréquence (p inconnu)"
+     ],
+     "droite": [
+      "$\\dfrac{V}{\\delta^{2}}$",
+      "$\\dfrac{V}{n\\delta^{2}}$",
+      "$n \\ge \\dfrac{V}{\\alpha\\delta^{2}}$",
+      "$n \\ge \\dfrac{1}{4\\alpha\\delta^{2}}$"
+     ],
+     "explication": "- Une variable : Bienaymé-Tchebychev, $\\frac{V}{\\delta^{2}}$.\n- Une moyenne : concentration, la variance est divisée par $n$.\n- Taille pour une moyenne : on résout $\\frac{V}{n\\delta^{2}} \\le \\alpha$.\n- Fréquence de paramètre inconnu : $V = p(1 - p) \\le \\frac{1}{4}$.\n\n::: resultat\n$\\frac{V}{\\delta^{2}}$ ; $\\frac{V}{n\\delta^{2}}$ ; $n \\ge \\frac{V}{\\alpha\\delta^{2}}$ ; $n \\ge \\frac{1}{4\\alpha\\delta^{2}}$.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Taille d'un sondage",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "On veut estimer une proportion inconnue à $0{,}05$ près avec un risque d'au plus $0{,}1$. Quelle taille d'échantillon suffit, d'après l'inégalité de concentration ?",
+     "nature": "nombre",
+     "reponses": [
+      "1000"
+     ],
+     "placeholder": "un entier",
+     "explication": "$$n \\ge \\frac{1}{4\\alpha\\delta^{2}} = \\frac{1}{4 \\times 0{,}1 \\times 0{,}05^{2}} = \\frac{1}{0{,}001}$$\n\n::: resultat\nUn échantillon de $1\\,000$ personnes suffit.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $4$ ($250$) : il vient de $p(1 - p) \\le \\frac{1}{4}$.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Événement d'un seul côté",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "$X$ a pour espérance $50$ et pour variance $16$. Quel majorant de $P(X \\le 42)$ l'inégalité de Bienaymé-Tchebychev permet-elle d'écrire ?",
+     "choix": [
+      "$0{,}25$",
+      "$0{,}125$",
+      "$0{,}5$",
+      "$2$"
+     ],
+     "bonne": 0,
+     "explication": "$X \\le 42$ implique $X - 50 \\le -8$, donc $|X - 50| \\ge 8$ : l'événement est inclus dans $\\{|X - 50| \\ge 8\\}$.\n\n$$P(X \\le 42) \\le P\\big(|X - 50| \\ge 8\\big) \\le \\frac{16}{64}$$\n\n::: resultat\n$P(X \\le 42) \\le 0{,}25$\n:::\n\n::: attention Erreur fréquente\nDiviser par $2$ « parce qu'on ne prend qu'un côté » ($0{,}125$) : rien ne garantit que la loi est symétrique.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Taille pour une moyenne",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "Une loi a pour variance $9$. Quelle taille $n$ suffit pour que $P\\big(|M_n - \\mu| \\ge 0{,}2\\big) \\le 0{,}05$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "4500"
+     ],
+     "placeholder": "un entier",
+     "explication": "$$n \\ge \\frac{V}{\\alpha\\delta^{2}} = \\frac{9}{0{,}05 \\times 0{,}04} = \\frac{9}{0{,}002}$$\n\n::: resultat\nUne taille de $4\\,500$ suffit.\n:::\n\n::: attention Erreur fréquente\nPrendre l'écart type $3$ au lieu de la variance $9$ (on trouverait $1\\,500$).\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Précision et taille",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "Pour un risque fixé, diviser la précision $\\delta$ par $2$ multiplie par $4$ la taille d'échantillon suffisante.",
+     "reponse": true,
+     "explication": "La taille suffisante est proportionnelle à $\\dfrac{1}{\\delta^{2}}$ : remplacer $\\delta$ par $\\frac{\\delta}{2}$ multiplie $\\frac{1}{\\delta^{2}}$ par $4$.\n\n::: resultat\nVrai : deux fois plus précis demande quatre fois plus de données.\n:::\n\n::: attention Erreur fréquente\nCroire que la taille double : le carré de $\\delta$ multiplie l'effet par $4$.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la masse des paquets de café",
+   "intro": "Une épreuve type bac en 8 questions : Bienaymé-Tchebychev, intervalle non centré, moyenne d'un échantillon et taille suffisante.",
+   "duree": 25,
+   "parties": [
+    "Inégalité de Bienaymé-Tchebychev",
+    "Échantillon et variable moyenne",
+    "Inégalité de concentration",
+    "Taille d'échantillon et méthodes du bac"
+   ],
+   "contexte": "Une machine remplit des paquets de café. La masse $X$ d'un paquet, en grammes, a pour espérance $\\mu = 250$ et pour écart type $\\sigma = 4$.\n\nPour contrôler la machine, on pèse $n$ paquets pris au hasard ; leurs masses forment un échantillon de la loi de $X$, de moyenne $M_n$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Variance",
+     "partie": "Inégalité de Bienaymé-Tchebychev",
+     "enonce": "Donner la variance $V(X)$.",
+     "nature": "nombre",
+     "reponses": [
+      "16"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$V(X) = \\sigma^{2} = 4^{2}$.\n\n::: resultat\n$V(X) = 16$\n:::\n\n::: attention Erreur fréquente\nUtiliser l'écart type dans les inégalités : elles s'écrivent avec la **variance**.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Majorer un écart",
+     "partie": "Inégalité de Bienaymé-Tchebychev",
+     "enonce": "L'inégalité de Bienaymé-Tchebychev donne $P\\big(|X - 250| \\ge 10\\big) \\le$ :",
+     "choix": [
+      "$0{,}16$",
+      "$0{,}4$",
+      "$0{,}016$",
+      "$0{,}84$"
+     ],
+     "bonne": 0,
+     "explication": "$$P\\big(|X - 250| \\ge 10\\big) \\le \\frac{16}{10^{2}} = 0{,}16$$\n\n::: resultat\nAu plus $16\\,\\%$ des paquets s'écartent de $10$ g ou plus de la masse visée.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\frac{\\sigma}{\\delta} = 0{,}4$ : la formule est $\\frac{V}{\\delta^{2}}$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Minorer un encadrement",
+     "partie": "Inégalité de Bienaymé-Tchebychev",
+     "enonce": "$P(240 \\lt X \\lt 260) \\ge 0{,}84$.",
+     "reponse": true,
+     "explication": "$240 \\lt X \\lt 260 \\iff |X - 250| \\lt 10$, l'événement contraire de la question précédente :\n\n$$P\\big(|X - 250| \\lt 10\\big) \\ge 1 - 0{,}16$$\n\n::: resultat\nVrai : au moins $84\\,\\%$ des paquets pèsent entre $240$ g et $260$ g.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Paquets trop légers",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "Un paquet de moins de $238$ g est refusé. L'inégalité de Bienaymé-Tchebychev permet d'écrire $P(X \\le 238) \\le$ :",
+     "choix": [
+      "$\\dfrac{1}{9}$",
+      "$\\dfrac{1}{18}$",
+      "$\\dfrac{4}{3}$",
+      "$\\dfrac{1}{3}$"
+     ],
+     "bonne": 0,
+     "explication": "$X \\le 238$ implique $|X - 250| \\ge 12$ : l'événement est inclus dans $\\{|X - 250| \\ge 12\\}$.\n\n$$P(X \\le 238) \\le \\frac{16}{12^{2}} = \\frac{16}{144}$$\n\n::: resultat\n$P(X \\le 238) \\le \\dfrac{1}{9} \\approx 0{,}11$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $2$ pour « un seul côté » ($\\frac{1}{18}$) : la loi n'est pas supposée symétrique.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Écart type de la moyenne",
+     "partie": "Échantillon et variable moyenne",
+     "enonce": "On pèse $64$ paquets. Calculer l'écart type de la masse moyenne $M_{64}$, en grammes.",
+     "nature": "nombre",
+     "reponses": [
+      "0.5"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$\\sigma(M_n) = \\dfrac{\\sigma}{\\sqrt{n}} = \\dfrac{4}{\\sqrt{64}} = \\dfrac{4}{8}$.\n\n::: resultat\n$\\sigma(M_{64}) = 0{,}5$ g : la moyenne de $64$ paquets est $8$ fois moins dispersée qu'un paquet seul.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}25$ : c'est la variance $\\frac{16}{64}$, l'écart type en est la racine.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Taille suffisante",
+     "partie": "Taille d'échantillon et méthodes du bac",
+     "enonce": "Quelle taille $n$ suffit pour que $P\\big(|M_n - 250| \\ge 1\\big) \\le 0{,}05$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "320"
+     ],
+     "placeholder": "un entier",
+     "explication": "Il suffit que $\\dfrac{16}{n \\times 1^{2}} \\le 0{,}05$, c'est-à-dire $n \\ge \\dfrac{16}{0{,}05} = 320$.\n\n::: resultat\nUn échantillon de $320$ paquets suffit.\n:::\n\n::: attention Erreur fréquente\nPrendre l'écart type $4$ au lieu de la variance $16$ (on trouverait $80$).\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Rédiger",
+     "partie": "Inégalité de concentration",
+     "enonce": "Remettre dans l'ordre la justification de la taille $n = 320$.",
+     "etapes": [
+      "D'après l'inégalité de concentration, $P\\big(|M_n - 250| \\ge 1\\big) \\le \\dfrac{16}{n \\times 1^{2}}$.",
+      "Il suffit donc que $\\dfrac{16}{n} \\le 0{,}05$.",
+      "C'est-à-dire $n \\ge \\dfrac{16}{0{,}05} = 320$.",
+      "Un échantillon de $320$ paquets suffit ; une taille plus petite peut convenir, mais l'inégalité ne le garantit pas."
+     ],
+     "explication": "Rédaction type : on écrit l'inégalité de concentration, on impose que le majorant soit au plus égal au risque, on résout, puis on conclut par « suffit » (condition suffisante).\n\n::: resultat\nInégalité → condition sur le majorant → résolution → conclusion.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Interpréter",
+     "partie": "Inégalité de concentration",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Avec $320$ paquets, la masse moyenne est comprise entre $249$ g et $251$ g avec une probabilité d'au moins $0{,}95$.",
+      "Avec $320$ paquets, chaque paquet pèse entre $249$ g et $251$ g.",
+      "Pour une précision de $0{,}5$ g avec le même risque, il faut $4$ fois plus de paquets.",
+      "La loi des grands nombres garantit qu'avec beaucoup de paquets, la moyenne vaut exactement $250$ g."
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "explication": "- C'est l'événement contraire de $|M_{320} - 250| \\ge 1$.\n- La garantie porte sur la **moyenne**, pas sur chaque paquet (un paquet seul a un écart type de $4$ g).\n- $n \\ge \\frac{16}{0{,}05 \\times 0{,}25} = 1\\,280 = 4 \\times 320$.\n- La moyenne se rapproche de $250$ avec une probabilité proche de $1$, sans être exactement égale.\n\n::: resultat\nVraies : l'encadrement de la moyenne avec une probabilité d'au moins $0{,}95$, et le facteur $4$ pour une précision deux fois plus fine.\n:::\n\n::: attention Erreur fréquente\nTransférer à chaque paquet une propriété de la **moyenne** : c'est la moyenne qui se concentre.\n:::"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,472 @@
+{
+ "notion": 99,
+ "titre": "Notion de liste",
+ "parties": [
+  "Créer et lire une liste",
+  "Générer une liste",
+  "Ajouter, supprimer, parcourir",
+  "Listes et suites",
+  "Listes et probabilités",
+  "Listes et dénombrement"
+ ],
+ "quiz": [
+  {
+   "titre": "Indices et listes en compréhension",
+   "intro": "Lire un élément, générer une liste par ajouts ou en compréhension.",
+   "duree": 6,
+   "parties": [
+    "Créer et lire une liste",
+    "Générer une liste"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Indices",
+     "partie": "Créer et lire une liste",
+     "enonce": "On exécute `L = [4, 7, 1, 9]`. Que vaut `L[2]` ?",
+     "choix": [
+      "`1`",
+      "`7`",
+      "`9`",
+      "une erreur"
+     ],
+     "bonne": 0,
+     "explication": "Les indices commencent à $0$ : `L[0]` vaut `4`, `L[1]` vaut `7`, `L[2]` vaut `1`.\n\n::: resultat\n`L[2]` vaut `1` : c'est le **troisième** élément.\n:::\n\n::: attention Erreur fréquente\nRépondre `7` en comptant à partir de $1$ : l'élément d'indice $2$ est le troisième.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/a1_corrige.png",
+      "w": 332,
+      "h": 110
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Indice hors de la liste",
+     "partie": "Créer et lire une liste",
+     "enonce": "Avec `L = [4, 7, 1, 9]`, l'instruction `print(L[4])` affiche `9`.",
+     "reponse": false,
+     "explication": "La liste a $4$ éléments : ses indices vont de $0$ à $3$. `L[4]` provoque l'erreur `IndexError` (indice hors de la liste).\n\n::: resultat\nFaux : le dernier élément est `L[3]`, ou `L[-1]`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `L[len(L)]` pour le dernier élément : c'est `L[len(L) - 1]`.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Ajouts successifs",
+     "partie": "Générer une liste",
+     "enonce": "On exécute le programme suivant.\n\n```python\nu = [1]\nfor k in range(4):\n    u.append(3 * u[-1] - 1)\n```\n\nQue vaut `u[-1]` à la fin ?",
+     "nature": "nombre",
+     "reponses": [
+      "41"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Chaque tour ajoute $3 \\times$ (dernier terme) $- 1$ :\n\n$$1 \\to 2 \\to 5 \\to 14 \\to 41$$\n\nLa boucle fait $4$ tours : `u` vaut `[1, 2, 5, 14, 41]`.\n\n::: resultat\n`u[-1]` vaut $41$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $14$ (un tour de moins) : `range(4)` donne $4$ tours, donc $4$ ajouts.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Listes en compréhension",
+     "partie": "Générer une liste",
+     "enonce": "Associer chaque liste en compréhension à sa valeur.",
+     "gauche": [
+      "`[n**2 for n in range(5)]`",
+      "`[2*n + 1 for n in range(5)]`",
+      "`[n for n in range(1, 11) if n % 3 == 0]`",
+      "`[n for n in range(10) if n % 2 == 0 and n % 3 == 0]`"
+     ],
+     "droite": [
+      "`[0, 1, 4, 9, 16]`",
+      "`[1, 3, 5, 7, 9]`",
+      "`[3, 6, 9]`",
+      "`[0, 6]`"
+     ],
+     "explication": "- `range(5)` donne $0$, $1$, $2$, $3$, $4$ : carrés $0$, $1$, $4$, $9$, $16$ ; impairs $1$, $3$, $5$, $7$, $9$.\n- `range(1, 11)` va de $1$ à $10$ : les multiples de $3$ sont $3$, $6$, $9$.\n- `and` : multiples de $2$ **et** de $3$, donc de $6$, entre $0$ et $9$ : $0$ et $6$.\n\n::: resultat\nCarrés → `[0, 1, 4, 9, 16]` ; impairs → `[1, 3, 5, 7, 9]` ; multiples de $3$ → `[3, 6, 9]` ; multiples de $6$ → `[0, 6]`.\n:::\n\n::: attention Erreur fréquente\nOublier que `range(1, 11)` s'arrête à $10$, ou que `range(10)` commence à $0$ (et $0$ est un multiple de $6$).\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur les listes",
+     "partie": "Générer une liste",
+     "enonce": "Cocher les affirmations **vraies** (`E = range(1, 21)`).",
+     "choix": [
+      "`[x for x in E if x % 2 == 0 or x % 5 == 0]` contient $12$ éléments.",
+      "`u = u.append(3)` ajoute $3$ à la fin de la liste `u`.",
+      "`L[-1]` est le dernier élément de `L`.",
+      "`len([k for k in range(3, 10)])` vaut $7$.",
+      "`range(5)` contient le nombre $5$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- `or` donne la réunion : $10$ multiples de $2$, $4$ multiples de $5$, dont $2$ communs (les multiples de $10$) : $10 + 4 - 2 = 12$.\n- Faux : `append` modifie la liste et ne renvoie rien ; `u = u.append(3)` remplace la liste par `None`.\n- Vrai : l'indice $-1$ désigne le dernier élément.\n- Vrai : de $3$ à $9$, il y a $7$ entiers.\n- Faux : `range(5)` va de $0$ à $4$.\n\n::: resultat\nVraies : la réunion à $12$ éléments, `L[-1]`, et la longueur $7$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Modifier, parcourir, chercher un seuil",
+   "intro": "remove et pop, parcours par les indices, tableau d'exécution et seuil.",
+   "duree": 8,
+   "parties": [
+    "Ajouter, supprimer, parcourir",
+    "Listes et suites"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Supprimer une valeur",
+     "partie": "Ajouter, supprimer, parcourir",
+     "enonce": "On exécute le programme suivant.\n\n```python\nL = [5, 2, 8, 2]\nL.remove(2)\nprint(L)\n```\n\nQu'affiche-t-il ?",
+     "choix": [
+      "`[5, 8, 2]`",
+      "`[5, 2, 2]`",
+      "`[5, 8]`",
+      "`[5, 2, 8]`"
+     ],
+     "bonne": 0,
+     "explication": "`remove(2)` supprime la **première** valeur égale à $2$, celle d'indice $1$ ; le second $2$ reste.\n\n::: resultat\nLe programme affiche `[5, 8, 2]`.\n:::\n\n::: attention Erreur fréquente\nConfondre avec `L.pop(2)`, qui retire l'élément d'**indice** $2$ (la valeur $8$) et donne `[5, 2, 2]`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/b1_corrige.png",
+      "w": 346,
+      "h": 167
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Valeur ou indice",
+     "partie": "Ajouter, supprimer, parcourir",
+     "enonce": "Avec `L = [3, 6, 9]`, l'instruction `L.pop(1)` retire la valeur $1$ de la liste.",
+     "reponse": false,
+     "explication": "`pop(1)` retire l'élément d'**indice** $1$, c'est-à-dire la valeur $6$ : `L` devient `[3, 9]`. (La valeur $1$ n'est même pas dans la liste.)\n\n::: resultat\nFaux : `pop` travaille sur un indice, `remove` sur une valeur.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Parcours par les indices",
+     "partie": "Ajouter, supprimer, parcourir",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nL = [4, 1, 7, 3, 5]\ns = 0\nfor i in range(len(L)):\n    if L[i] > 3:\n        s = s + i\nprint(s)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On parcourt les **indices** $0$ à $4$ ; on ajoute l'indice `i` quand la valeur `L[i]` dépasse $3$ :\n\n- `L[0] = 4`, `L[2] = 7` et `L[4] = 5` dépassent $3$ ;\n- `L[1] = 1` et `L[3] = 3` ne dépassent pas $3$.\n\n$$s = 0 + 2 + 4$$\n\n::: resultat\nLe programme affiche $6$.\n:::\n\n::: attention Erreur fréquente\nAjouter les valeurs ($4 + 7 + 5 = 16$) au lieu des indices : on ajoute `i`, pas `L[i]`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/b3_corrige.png",
+      "w": 367,
+      "h": 110
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Tableau d'exécution",
+     "partie": "Listes et suites",
+     "enonce": "On exécute le programme suivant. Remettre dans l'ordre les états de la liste.\n\n```python\nu = [2]\nwhile u[-1] < 50:\n    u.append(u[-1]**2 - 1)\nprint(len(u) - 1)\n```",
+     "etapes": [
+      "Au départ, `u = [2]` ; $2 < 50$ : on entre dans la boucle.",
+      "`u = [2, 3]` ; $3 < 50$ : on continue.",
+      "`u = [2, 3, 8]` ; $8 < 50$ : on continue.",
+      "`u = [2, 3, 8, 63]` ; $63 < 50$ est faux : la boucle s'arrête.",
+      "Le programme affiche `3`."
+     ],
+     "explication": "Méthode du bac : un **tableau d'exécution**, une ligne par tour, avec la liste à la fin du tour. On ajoute $2^2 - 1 = 3$, puis $3^2 - 1 = 8$, puis $8^2 - 1 = 63$.\n\n::: resultat\nLa boucle s'arrête dès que le dernier terme atteint $50$ ; `len(u) - 1` vaut $3$, le rang de $63$.\n:::\n\n::: attention Erreur fréquente\nAfficher `len(u)`, soit $4$ : le rang du dernier terme est `len(u) - 1`, car le premier terme a le rang $0$.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Seuil",
+     "partie": "Listes et suites",
+     "enonce": "La suite $(u_n)$ est définie par $u_0 = 1$ et $u_{n+1} = 3u_n + 2$. On exécute :\n\n```python\nu = [1]\nwhile u[-1] <= 100:\n    u.append(3 * u[-1] + 2)\nprint(len(u) - 1)\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "À la sortie de la boucle, `u[-1]` est le premier terme strictement supérieur à $100$.",
+      "Le programme affiche `4`.",
+      "À la fin, la liste `u` contient $4$ éléments.",
+      "`u[-2]` est inférieur ou égal à $100$.",
+      "Remplacer `<=` par `<` change l'affichage."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "Les termes sont $1$, $5$, $17$, $53$, $161$ : `u = [1, 5, 17, 53, 161]`.\n\n- La boucle continue tant que le dernier terme est $\\le 100$ : elle s'arrête au premier terme $> 100$, $u_4 = 161$.\n- `len(u) - 1` vaut $5 - 1 = 4$.\n- Faux : la liste a $5$ éléments, $u_0$ à $u_4$.\n- Vrai : $u_3 = 53 \\le 100$.\n- Faux : aucun terme n'est égal à $100$, les deux tests donnent la même sortie.\n\n::: resultat\nVraies : `u[-1]` premier terme $> 100$, l'affichage `4`, et `u[-2]` $\\le 100$.\n:::\n\n::: attention Erreur fréquente\nConfondre le nombre d'éléments ($5$) et le rang du dernier terme ($4$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/b5_corrige.png",
+      "w": 388,
+      "h": 292
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Simulation et dénombrement",
+   "intro": "Effectifs et fréquences, couples et parties à deux éléments.",
+   "duree": 7,
+   "parties": [
+    "Listes et probabilités",
+    "Listes et dénombrement"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Fréquence",
+     "partie": "Listes et probabilités",
+     "enonce": "La liste `R` contient les résultats de $1\\,000$ lancers simulés d'un dé. Quelle instruction donne la **fréquence** du $6$ ?",
+     "choix": [
+      "`R.count(6) / 1000`",
+      "`R.count(6)`",
+      "`R[6] / 1000`",
+      "`len(R) / 6`"
+     ],
+     "bonne": 0,
+     "explication": "`R.count(6)` est l'**effectif** du $6$ ; la fréquence est l'effectif divisé par le nombre de lancers.\n\n::: resultat\n`R.count(6) / 1000` (ou `R.count(6) / len(R)`).\n:::\n\n::: attention Erreur fréquente\nÉcrire `R[6]` : c'est le résultat du $7^{\\text{e}}$ lancer, pas un nombre de $6$.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Couples",
+     "partie": "Listes et dénombrement",
+     "enonce": "`E` est une liste de $4$ éléments distincts et `C = [[x, y] for x in E for y in E]`. Alors `len(C)` vaut $16$.",
+     "reponse": true,
+     "explication": "Deux `for` imbriqués : pour chacune des $4$ valeurs de `x`, `y` prend les $4$ valeurs. On obtient tous les couples, au nombre de $4^2$.\n\n::: resultat\nVrai : $4 \\times 4 = 16$ couples.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Parties à deux éléments",
+     "partie": "Listes et dénombrement",
+     "enonce": "On exécute le programme suivant (le tableau aide à compter).\n\n```python\nE = [1, 2, 3, 4, 5, 6]\nP = [[x, y] for x in E for y in E if x < y]\n```\n\nCombien d'éléments contient `P` ?",
+     "figure": {
+      "src": "/quiz/99/c3_enonce.png",
+      "w": 426,
+      "h": 221
+     },
+     "nature": "nombre",
+     "reponses": [
+      "15"
+     ],
+     "placeholder": "un nombre",
+     "explication": "La condition `x < y` garde les couples au-dessus de la diagonale : chaque partie $\\{x, y\\}$ n'est écrite qu'une fois.\n\n$$5 + 4 + 3 + 2 + 1 = 15 = \\binom{6}{2}$$\n\n::: resultat\n`P` contient $15$ éléments.\n:::\n\n::: attention Erreur fréquente\nRépondre $30$ : c'est le nombre de couples **distincts** (`x != y`), où $[1, 2]$ et $[2, 1]$ sont comptés tous les deux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/c3_corrige.png",
+      "w": 426,
+      "h": 269
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire une simulation",
+     "partie": "Listes et probabilités",
+     "enonce": "La liste `R` contient des valeurs simulées d'une variable aléatoire $X$. Associer chaque instruction à ce qu'elle donne.",
+     "gauche": [
+      "`len(R)`",
+      "`R.count(2)`",
+      "`R.count(2) / len(R)`",
+      "`sum(R) / len(R)`"
+     ],
+     "droite": [
+      "le nombre de simulations",
+      "l'effectif de la valeur $2$",
+      "la fréquence de la valeur $2$",
+      "la moyenne des valeurs simulées"
+     ],
+     "explication": "- `len` compte les éléments : le nombre de simulations.\n- `count(2)` compte les éléments égaux à $2$ : un effectif.\n- Effectif divisé par le nombre de simulations : une fréquence.\n- Somme divisée par le nombre de valeurs : la moyenne, proche de $E(X)$ pour un grand échantillon.\n\n::: resultat\nNombre de simulations ; effectif ; fréquence ; moyenne.\n:::\n\n::: attention Erreur fréquente\nConfondre effectif (`count`) et fréquence (`count` divisé par `len`).\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Simulation et dénombrement",
+     "partie": "Listes et probabilités",
+     "enonce": "Le programme suivant simule $10\\,000$ fois une variable $X$ qui suit la loi $\\mathcal{B}(4\\,;0{,}5)$.\n\n```python\nfrom random import random, seed\n\nseed(2026)\nR = []\nfor i in range(10000):\n    x = 0\n    for k in range(4):\n        if random() < 0.5:\n            x = x + 1\n    R.append(x)\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "`R.count(2) / 10000` est proche de $P(X = 2) = 0{,}375$.",
+      "Relancer le programme donne une autre liste `R`, à cause du hasard.",
+      "Pour une liste `E` de $n$ éléments distincts, `[[x, y] for x in E for y in E if x != y]` contient $n(n - 1)$ couples.",
+      "La moyenne `sum(R) / 10000` est exactement égale à l'espérance $E(X) = 2$.",
+      "`len([x for x in R if x >= 3]) / 10000` est la fréquence de l'événement $X \\ge 3$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- $P(X = 2) = \\binom{4}{2} \\times 0{,}5^4 = \\frac{6}{16} = 0{,}375$ : la fréquence observée en est proche (loi des grands nombres).\n- Faux : `seed(2026)` fixe la graine, le programme redonne **la même** liste.\n- Vrai : $n$ choix pour `x`, puis $n - 1$ pour `y`.\n- Faux : la moyenne observée est **proche** de $2$, pas exactement égale.\n- Vrai : on garde les simulations où $X \\ge 3$ et on divise leur nombre par $10\\,000$.\n\n::: resultat\nVraies : la fréquence proche de $0{,}375$, les $n(n - 1)$ couples distincts, et la fréquence de $X \\ge 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/c5_corrige.png",
+      "w": 426,
+      "h": 278
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les abonnés d'une plateforme",
+   "intro": "Une épreuve type bac en 8 questions : suite et liste, tableau d'exécution, seuil, liste en compréhension et parcours d'une liste.",
+   "duree": 25,
+   "parties": [
+    "Créer et lire une liste",
+    "Générer une liste",
+    "Ajouter, supprimer, parcourir",
+    "Listes et suites"
+   ],
+   "contexte": "Une plateforme compte $5\\,000$ abonnés au départ. Chaque mois, $10\\,\\%$ des abonnés se désabonnent et $800$ nouveaux abonnés s'inscrivent.\n\nOn note $u_n$ le nombre d'abonnés au bout de $n$ mois : $u_0 = 5\\,000$ et $u_{n+1} = 0{,}9\\,u_n + 800$. On considère le programme :\n\n```python\nu = [5000]\nwhile u[-1] <= 7000:\n    u.append(0.9 * u[-1] + 800)\nprint(len(u) - 1)\n```",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Premiers tours de boucle",
+     "partie": "Créer et lire une liste",
+     "enonce": "Après les deux premiers tours de boucle, la liste `u` vaut :",
+     "choix": [
+      "`[5000, 5300.0, 5570.0]`",
+      "`[5300.0, 5570.0]`",
+      "`[5000, 5300.0]`",
+      "`[5000, 5800, 6600]`"
+     ],
+     "bonne": 0,
+     "explication": "$u_1 = 0{,}9 \\times 5\\,000 + 800 = 5\\,300$ et $u_2 = 0{,}9 \\times 5\\,300 + 800 = 5\\,570$. Python écrit `5300.0` : un calcul avec `0.9` donne un nombre décimal.\n\n::: resultat\n`u = [5000, 5300.0, 5570.0]` : les termes $u_0$, $u_1$, $u_2$.\n:::\n\n::: attention Erreur fréquente\nOublier $u_0$, déjà dans la liste au départ ; ou oublier le coefficient $0{,}9$ (on obtiendrait $5\\,800$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/x1_corrige.png",
+      "w": 311,
+      "h": 111
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Lire un terme",
+     "partie": "Créer et lire une liste",
+     "enonce": "Que vaut `u[3]` ?",
+     "nature": "nombre",
+     "reponses": [
+      "5813"
+     ],
+     "placeholder": "un nombre",
+     "explication": "L'indice est le rang : `u[3]` est $u_3 = 0{,}9 \\times 5\\,570 + 800 = 5\\,013 + 800$.\n\n::: resultat\n`u[3]` vaut $5\\,813$.\n:::\n\n::: attention Erreur fréquente\nRépondre $5\\,570$, qui est `u[2]` : le premier terme a l'indice $0$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Sortie de la boucle",
+     "partie": "Listes et suites",
+     "enonce": "Quand le programme s'arrête, `u[-2]` est inférieur ou égal à $7\\,000$.",
+     "reponse": true,
+     "explication": "La boucle a fait un tour de plus pour ajouter `u[-1]` : au début de ce tour, le dernier terme était `u[-2]`, et le test `u[-1] <= 7000` était vrai.\n\n::: resultat\nVrai : `u[-2]` $\\le 7\\,000 <$ `u[-1]`.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Forme explicite",
+     "partie": "Listes et suites",
+     "enonce": "Remettre dans l'ordre la démonstration de la formule explicite de $u_n$.",
+     "etapes": [
+      "On pose $v_n = u_n - 8\\,000$.",
+      "$v_{n+1} = 0{,}9\\,u_n + 800 - 8\\,000 = 0{,}9\\,(u_n - 8\\,000) = 0{,}9\\,v_n$.",
+      "$(v_n)$ est géométrique de raison $0{,}9$, de premier terme $v_0 = -3\\,000$.",
+      "Donc $u_n = 8\\,000 - 3\\,000 \\times 0{,}9^n$."
+     ],
+     "explication": "Méthode : la suite auxiliaire $v_n = u_n - \\ell$, où $\\ell = 8\\,000$ est la solution de $\\ell = 0{,}9\\,\\ell + 800$, est géométrique.\n\n::: resultat\n$u_n = 8\\,000 - 3\\,000 \\times 0{,}9^n$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $v_0 = 3\\,000$ : $v_0 = u_0 - 8\\,000 = 5\\,000 - 8\\,000 = -3\\,000$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Seuil",
+     "partie": "Listes et suites",
+     "enonce": "Quel nombre le programme affiche-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On cherche le premier rang $n$ tel que $u_n > 7\\,000$, c'est-à-dire $8\\,000 - 3\\,000 \\times 0{,}9^n > 7\\,000$ :\n\n$$\n\\begin{aligned}\nu_n \\gt 7\\,000 &\\iff 0{,}9^n \\lt \\tfrac{1}{3} \\\\\n&\\iff n \\ln(0{,}9) \\lt \\ln\\left(\\tfrac{1}{3}\\right) \\\\\n&\\iff n \\gt \\frac{\\ln(1/3)}{\\ln(0{,}9)} \\approx 10{,}43\n\\end{aligned}\n$$\n\n(le sens change à la dernière étape car $\\ln(0{,}9) < 0$). Le tableau d'exécution le confirme : $u_{10} \\approx 6\\,953{,}96$ et $u_{11} \\approx 7\\,058{,}57$.\n\n::: resultat\nLe programme affiche $11$ : il faut $11$ mois pour dépasser $7\\,000$ abonnés.\n:::\n\n::: attention Erreur fréquente\nAfficher `len(u)` ($12$) au lieu de `len(u) - 1`, ou arrondir $10{,}43$ à $10$ : le rang est le premier entier **supérieur**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/99/x5_corrige.png",
+      "w": 428,
+      "h": 280
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Liste en compréhension",
+     "partie": "Générer une liste",
+     "enonce": "Quelle liste en compréhension contient les mêmes termes que `u` à la fin du programme (aux arrondis de calcul près) ?",
+     "choix": [
+      "`[8000 - 3000 * 0.9**n for n in range(12)]`",
+      "`[8000 - 3000 * 0.9**n for n in range(11)]`",
+      "`[8000 - 3000 * 0.9**n for n in range(1, 12)]`",
+      "`[8000 - 3000 * 0.9 * n for n in range(12)]`"
+     ],
+     "bonne": 0,
+     "explication": "À la fin, `u` contient les $12$ termes $u_0$ à $u_{11}$ : il faut $n$ de $0$ à $11$, soit `range(12)`, et la puissance `0.9**n`.\n\n::: resultat\n`[8000 - 3000 * 0.9**n for n in range(12)]`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `range(11)` (il manque $u_{11}$) ou `range(1, 12)` (il manque $u_0$).\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Liste des différences",
+     "partie": "Ajouter, supprimer, parcourir",
+     "enonce": "À la fin, on exécute :\n\n```python\nd = [u[i+1] - u[i] for i in range(len(u) - 1)]\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "`d` contient $11$ éléments.",
+      "Tous les éléments de `d` sont positifs : la suite semble croissante.",
+      "`d[0]` vaut $5\\,300$.",
+      "Chaque élément de `d` vaut $0{,}9$ fois le précédent.",
+      "`max(d)` est le dernier élément de `d`."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- `u` a $12$ éléments, donc $11$ différences.\n- $u_{n+1} - u_n = 300 \\times 0{,}9^n > 0$.\n- Faux : `d[0]` $= u_1 - u_0 = 300$ ($5\\,300$ est `u[1]`).\n- Vrai : $u_{n+2} - u_{n+1} = 0{,}9\\,(u_{n+1} - u_n)$.\n- Faux : les différences diminuent, le plus grand élément est `d[0]`.\n\n::: resultat\nVraies : $11$ éléments, tous positifs, et chacun vaut $0{,}9$ fois le précédent.\n:::\n\n::: attention Erreur fréquente\nConfondre une différence $u_{n+1} - u_n$ et un terme $u_{n+1}$.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Filtrer une liste",
+     "partie": "Ajouter, supprimer, parcourir",
+     "enonce": "Combien d'éléments contient la liste `[x for x in u if x > 6000]` ?",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$u_3 = 5\\,813 \\le 6\\,000$ et $u_4 \\approx 6\\,031{,}7 > 6\\,000$. La suite est croissante : les termes supérieurs à $6\\,000$ sont $u_4$, $u_5$, …, $u_{11}$.\n\n$$11 - 4 + 1 = 8$$\n\n::: resultat\nLa liste filtrée contient $8$ éléments.\n:::\n\n::: attention Erreur fréquente\nCompter $11 - 4 = 7$ : de $u_4$ à $u_{11}$ inclus, il y a $8$ termes.\n:::"
+    }
+   ]
+  }
+ ]
+}

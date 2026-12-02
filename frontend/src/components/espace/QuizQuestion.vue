@@ -1,30 +1,47 @@
 <template>
-  <article ref="racine" class="qq es-card" :class="{ 'is-ok': valide && juste, 'is-ko': valide && !juste }">
+  <article
+    ref="racine"
+    class="qq es-card"
+    :class="{ 'is-ok': valide && juste, 'is-ko': valide && !juste && !passee, 'is-passee': valide && passee }"
+    tabindex="-1"
+    :aria-label="`Question ${numero} sur ${total}`"
+    @click.capture="filtrerClic"
+  >
     <header class="qq-head">
-      <span class="qq-num">Question {{ numero }}<small> / {{ total }}</small></span>
+      <span class="qq-num">Question {{ numero }}<small> sur {{ total }}</small></span>
       <span class="qq-tags">
-        <span v-if="q.theme" class="qq-theme">{{ q.theme }}</span>
-        <span :class="['es-pill', niveauClasse]">{{ q.niveau }}</span>
+        <span v-if="q.theme" class="qq-theme" v-html="inline(q.theme)"></span>
+        <span v-if="q.niveau" :class="['es-pill', niveauClasse]">{{ q.niveau }}</span>
       </span>
     </header>
 
     <div class="qq-enonce" v-html="doc(q.enonce, 'statement')"></div>
     <QuizFigure v-if="q.figure" :f="q.figure" class="qq-fig" />
 
-    <p class="qq-consigne">{{ consigne }}</p>
+    <p class="qq-consigne">
+      <component :is="iconeConsigne" aria-hidden="true" />
+      <span>{{ consigne }}</span>
+    </p>
 
     <!-- QCM (une réponse) et choix multiples -->
-    <div v-if="q.type === 'qcm' || q.type === 'multi'" :class="['qq-choix', { 'qq-choix--figures': aFigures }]">
+    <div
+      v-if="q.type === 'qcm' || q.type === 'multi'"
+      :class="['qq-choix', { 'qq-choix--figures': aFigures }]"
+      :role="q.type === 'qcm' ? 'radiogroup' : 'group'"
+      :aria-label="consigne"
+    >
       <button
         v-for="(k, pos) in ordreChoix"
         :key="k"
         type="button"
+        :data-k="k"
         :class="['qq-option', etatOption(k)]"
-        :aria-pressed="estChoisi(k)"
+        :role="q.type === 'qcm' ? 'radio' : 'checkbox'"
+        :aria-checked="estChoisi(k)"
         :disabled="valide"
         @click="choisir(k)"
       >
-        <span class="qq-option__mark" aria-hidden="true">
+        <span :class="['qq-option__mark', { 'qq-option__mark--case': q.type === 'multi' }]" aria-hidden="true">
           <template v-if="q.type === 'multi'">
             <XMarkIcon v-if="valide && estChoisi(k) && !estBonne(k)" />
             <CheckIcon v-else-if="estChoisi(k) || (valide && estBonne(k))" />
@@ -33,20 +50,21 @@
         </span>
         <QuizFigure v-if="aFigures" :f="q.choix_figures[k]" class="qq-option__fig" />
         <span v-else class="qq-option__txt" v-html="inline(q.choix[k])"></span>
-        <span v-if="valide && q.type === 'multi' && (estChoisi(k) || estBonne(k))" class="qq-option__note">
-          {{ !estBonne(k) ? 'fausse' : estChoisi(k) ? 'juste' : passee ? 'vraie' : 'oubliée' }}
+        <span v-if="valide && (estChoisi(k) || estBonne(k))" class="qq-option__note">
+          {{ noteOption(k) }}
         </span>
       </button>
     </div>
 
     <!-- Vrai / faux -->
-    <div v-else-if="q.type === 'vf'" class="qq-vf">
+    <div v-else-if="q.type === 'vf'" class="qq-vf" role="radiogroup" aria-label="Vrai ou faux">
       <button
         v-for="v in [true, false]"
         :key="String(v)"
         type="button"
+        role="radio"
         :class="['qq-option', 'qq-option--vf', etatVF(v)]"
-        :aria-pressed="reponseVF === v"
+        :aria-checked="reponseVF === v"
         :disabled="valide"
         @click="reponseVF = v"
       >
@@ -66,7 +84,7 @@
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
-          :placeholder="q.placeholder || 'Ta réponse'"
+          :placeholder="q.placeholder || (q.nature === 'expression' ? `Ex. : 2${variable} + 1` : 'Ta réponse')"
           :disabled="valide"
           aria-label="Ta réponse"
           @keydown.enter.prevent="valider"
@@ -74,9 +92,18 @@
         <span v-if="q.unite" class="qq-unite">{{ q.unite }}</span>
       </div>
       <div v-if="!valide" class="qq-touches" aria-label="Symboles">
-        <button v-for="t in TOUCHES" :key="t.l" type="button" class="qq-touche" @mousedown.prevent @click="inserer(t.v)" v-html="t.l"></button>
+        <button
+          v-for="t in touches"
+          :key="t.l"
+          type="button"
+          class="qq-touche"
+          :aria-label="t.a || t.l"
+          @mousedown.prevent
+          @click="inserer(t.v)"
+          v-html="t.l"
+        ></button>
       </div>
-      <p v-if="saisie.trim() && lecture.erreur" class="qq-apercu qq-apercu--erreur">{{ lecture.erreur }}</p>
+      <p v-if="!valide && saisie.trim() && lecture.erreur" class="qq-apercu qq-apercu--erreur">{{ lecture.erreur }}</p>
       <p v-else-if="saisie.trim()" class="qq-apercu">
         <span>Tu as écrit</span>
         <span ref="apercu" class="qq-apercu__math" v-html="apercuHtml"></span>
@@ -89,20 +116,27 @@
         <li v-for="(k, pos) in ordreDroite" :key="k" class="qq-cible">
           <span class="qq-lettre">{{ LETTRES[pos] }}</span>
           <QuizFigure v-if="q.droite_figures" :f="q.droite_figures[k]" />
-          <span v-else v-html="inline(q.droite[k])"></span>
+          <span v-else class="qq-cible__txt" v-html="inline(q.droite[k])"></span>
         </li>
       </ul>
       <ul class="qq-assoc__lignes">
         <li v-for="(g, i) in q.gauche" :key="i" :class="['qq-ligne', etatLigne(i)]">
           <span class="qq-ligne__txt" v-html="inline(g)"></span>
-          <span class="qq-ligne__choix" role="group" :aria-label="`Associer à`">
+          <span class="qq-ligne__choix" role="radiogroup" :aria-label="`Lettre associée à la ligne ${i + 1}`">
             <button
               v-for="(k, pos) in ordreDroite"
               :key="k"
               type="button"
-              :class="['qq-lettre-btn', { 'is-on': associations[i] === k, 'is-bonne': valide && k === i && associations[i] !== i }]"
+              role="radio"
+              :data-k="k"
+              :aria-checked="associations[i] === k"
+              :class="['qq-lettre-btn', {
+                'is-on': associations[i] === k,
+                'is-prise': !valide && associations[i] !== k && lettrePrise(k),
+                'is-bonne': valide && k === i && associations[i] !== i
+              }]"
               :disabled="valide"
-              @click="associations[i] = k"
+              @click="associer(i, k)"
             >{{ LETTRES[pos] }}</button>
           </span>
         </li>
@@ -111,43 +145,52 @@
 
     <!-- Remettre dans l'ordre -->
     <ol v-else-if="q.type === 'ordre'" class="qq-ordre">
-      <li v-for="(k, pos) in ordreEtapes" :key="k" :class="['qq-etape', etatEtape(k, pos)]">
-        <span class="qq-etape__num">{{ pos + 1 }}</span>
-        <span class="qq-etape__txt" v-html="inline(q.etapes[k])"></span>
-        <span v-if="!valide" class="qq-etape__btns">
-          <button type="button" :disabled="pos === 0" aria-label="Monter" @click="deplacer(pos, -1)"><ChevronUpIcon /></button>
-          <button type="button" :disabled="pos === ordreEtapes.length - 1" aria-label="Descendre" @click="deplacer(pos, 1)"><ChevronDownIcon /></button>
-        </span>
-      </li>
+      <TransitionGroup name="qq-glisse">
+        <li v-for="(k, pos) in ordreEtapes" :key="k" :data-k="k" :class="['qq-etape', etatEtape(k, pos)]">
+          <span class="qq-etape__num">{{ pos + 1 }}</span>
+          <span class="qq-etape__txt" v-html="inline(q.etapes[k])"></span>
+          <span v-if="!valide" class="qq-etape__btns">
+            <button type="button" :disabled="pos === 0" :aria-label="`Monter l’étape ${pos + 1}`" @click="deplacer(pos, -1)"><ChevronUpIcon aria-hidden="true" /></button>
+            <button type="button" :disabled="pos === ordreEtapes.length - 1" :aria-label="`Descendre l’étape ${pos + 1}`" @click="deplacer(pos, 1)"><ChevronDownIcon aria-hidden="true" /></button>
+          </span>
+        </li>
+      </TransitionGroup>
     </ol>
 
     <!-- Correction -->
-    <section v-if="valide" class="qq-correction" aria-live="polite">
+    <section v-if="valide" ref="correction" class="qq-correction" aria-live="polite">
       <p :class="['qq-verdict', passee ? 'is-passee' : juste ? 'is-ok' : 'is-ko']">
         <LightBulbIcon v-if="passee" aria-hidden="true" />
         <CheckCircleIcon v-else-if="juste" aria-hidden="true" />
         <XCircleIcon v-else aria-hidden="true" />
-        {{ passee ? 'Pas de souci, voici la correction.' : juste ? bravo : 'Pas tout à fait.' }}
+        <span>{{ passee ? 'Pas de souci, voici la correction.' : juste ? bravo : 'Pas tout à fait.' }}</span>
       </p>
-      <p v-if="!juste && bonneReponseHtml" class="qq-attendu">
-        <span>Réponse attendue :</span> <span v-html="bonneReponseHtml"></span>
+      <p v-if="!juste && bonneReponseHtml" :class="['qq-attendu', { 'qq-attendu--paires': q.type === 'associer' }]">
+        <span class="qq-attendu__label">Réponse attendue</span>
+        <span class="qq-attendu__valeur" v-html="bonneReponseHtml"></span>
       </p>
-      <ol v-if="!juste && q.type === 'ordre'" class="qq-ordre qq-ordre--corrige">
-        <li v-for="(e, i) in q.etapes" :key="i" class="qq-etape is-bonne">
-          <span class="qq-etape__num">{{ i + 1 }}</span>
-          <span class="qq-etape__txt" v-html="inline(e)"></span>
-        </li>
-      </ol>
+      <div v-if="!juste && q.type === 'ordre'" class="qq-attendu qq-attendu--ordre">
+        <span class="qq-attendu__label">Le bon ordre</span>
+        <ol class="qq-ordre qq-ordre--corrige">
+          <li v-for="(e, i) in q.etapes" :key="i" class="qq-etape is-bonne">
+            <span class="qq-etape__num">{{ i + 1 }}</span>
+            <span class="qq-etape__txt" v-html="inline(e)"></span>
+          </li>
+        </ol>
+      </div>
+      <p class="qq-correction__kicker">Correction</p>
       <div class="qq-explication" v-html="doc(q.explication, 'solution')"></div>
       <QuizFigure v-if="q.figure_corrige" :f="q.figure_corrige" class="qq-fig" />
     </section>
 
-    <footer class="qq-actions">
+    <footer :class="['qq-actions', { 'qq-actions--fin': valide }]">
       <template v-if="!valide">
         <button type="button" class="es-btn es-btn--ghost" @click="passer">Je ne sais pas</button>
-        <button type="button" class="es-btn" :disabled="!pret" @click="valider">Valider</button>
+        <button type="button" class="es-btn" :disabled="!pret" @click="valider">
+          Valider
+        </button>
       </template>
-      <button v-else type="button" class="es-btn" @click="$emit('suivant')">
+      <button v-else ref="suivantBtn" type="button" class="es-btn" @click="continuer">
         {{ dernier ? 'Voir mon résultat' : 'Question suivante' }}
         <ArrowRightIcon aria-hidden="true" />
       </button>
@@ -156,21 +199,28 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import {
   ArrowRightIcon,
+  ArrowsUpDownIcon,
   CheckCircleIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronUpIcon,
+  CursorArrowRaysIcon,
   LightBulbIcon,
+  LinkIcon,
+  ListBulletIcon,
+  PencilIcon,
+  ScaleIcon,
   XCircleIcon,
   XMarkIcon
 } from '@heroicons/vue/24/outline'
 import QuizFigure from './QuizFigure.vue'
 import { OPTITAB_MARKER, isOptitabDoc, renderInline, renderOptitabDoc } from '@/utils/optitabDoc'
 import { comparer, lire, nettoyerSaisie, versTex } from '@/utils/quizMath'
-import { tuneMathOverflow } from '@/utils/scientificRenderer'
+import { tuneMathOverflow, typesetElements } from '@/utils/scientificRenderer'
+import { amener } from '@/utils/quizEcran'
 
 const props = defineProps({
   q: { type: Object, required: true },
@@ -181,23 +231,38 @@ const props = defineProps({
 const emit = defineEmits(['reponse', 'suivant'])
 
 const LETTRES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
-const TOUCHES = [
-  { l: 'x', v: 'x' },
-  { l: 'e<sup>□</sup>', v: 'e^(' },
-  { l: 'ln', v: 'ln(' },
-  { l: '√', v: '√(' },
-  { l: '(', v: '(' },
-  { l: ')', v: ')' },
-  { l: 'x<sup>n</sup>', v: '^' },
-  { l: '/', v: '/' }
+// Touches d'aide à la saisie. Expression : la première touche est la variable
+// de la question (x, t, n…) ; nombre : pas de variable, π à la place.
+const touchesExpression = (variable) => [
+  { l: variable, v: variable, a: `variable ${variable}` },
+  { l: 'e<sup>□</sup>', v: 'e^(', a: 'e puissance' },
+  { l: 'ln', v: 'ln(', a: 'logarithme népérien' },
+  { l: '√', v: '√(', a: 'racine carrée' },
+  { l: '(', v: '(', a: 'parenthèse ouvrante' },
+  { l: ')', v: ')', a: 'parenthèse fermante' },
+  { l: 'a<sup>n</sup>', v: '^', a: 'puissance' },
+  { l: '/', v: '/', a: 'divisé par' }
+]
+const TOUCHES_NOMBRE = [
+  { l: 'e<sup>□</sup>', v: 'e^(', a: 'e puissance' },
+  { l: 'ln', v: 'ln(', a: 'logarithme népérien' },
+  { l: '√', v: '√(', a: 'racine carrée' },
+  { l: 'π', v: 'π', a: 'pi' },
+  { l: '(', v: '(', a: 'parenthèse ouvrante' },
+  { l: ')', v: ')', a: 'parenthèse fermante' },
+  { l: 'a<sup>n</sup>', v: '^', a: 'puissance' },
+  { l: '/', v: '/', a: 'divisé par' }
 ]
 const BRAVOS = ['Bonne réponse !', 'Exact !', 'Bravo !', 'Parfait !', 'Bien vu !']
 
 const racine = ref(null)
 const champ = ref(null)
 const apercu = ref(null)
+const correction = ref(null)
+const suivantBtn = ref(null)
 const valide = ref(false)
 const juste = ref(false)
+const passee = ref(false)
 const bravo = BRAVOS[Math.floor(Math.random() * BRAVOS.length)]
 
 // Ordres mélangés une fois pour toutes à l'affichage de la question
@@ -217,8 +282,7 @@ function melangeDifferent(n) {
 }
 
 const aFigures = computed(() => Array.isArray(props.q.choix_figures) && props.q.choix_figures.length > 0)
-const nbChoix = (props.q.choix_figures || props.q.choix || []).length
-const ordreChoix = melange(nbChoix)
+const ordreChoix = melange((props.q.choix_figures || props.q.choix || []).length)
 const ordreDroite = melange((props.q.droite_figures || props.q.droite || []).length)
 const ordreEtapes = ref(props.q.type === 'ordre' ? melangeDifferent(props.q.etapes.length) : [])
 
@@ -241,12 +305,22 @@ const consigne = computed(() => ({
   associer: 'Associe chaque ligne à la bonne lettre.',
   ordre: 'Remets les étapes dans le bon ordre avec les flèches.'
 }[props.q.type]))
+const iconeConsigne = computed(() => ({
+  qcm: CursorArrowRaysIcon,
+  multi: ListBulletIcon,
+  vf: ScaleIcon,
+  saisie: PencilIcon,
+  associer: LinkIcon,
+  ordre: ArrowsUpDownIcon
+}[props.q.type] || CursorArrowRaysIcon))
+const variable = computed(() => props.q.variable || 'x')
+const touches = computed(() => (props.q.nature === 'expression' ? touchesExpression(variable.value) : TOUCHES_NOMBRE))
 
 const doc = (texte, context) => renderOptitabDoc(isOptitabDoc(texte) ? texte : `${OPTITAB_MARKER}\n${texte || ''}`, { context })
 const inline = (texte) => renderInline(texte || '')
 
 /* ---------- Saisie ---------- */
-const lecture = computed(() => lire(nettoyerSaisie(saisie.value, props.q), props.q.nature === 'expression' ? props.q.variable || 'x' : null))
+const lecture = computed(() => lire(nettoyerSaisie(saisie.value, props.q), props.q.nature === 'expression' ? variable.value : null))
 const apercuHtml = computed(() => (lecture.value.arbre ? `$${versTex(lecture.value.arbre)}$` : ''))
 
 function inserer(v) {
@@ -264,6 +338,7 @@ function inserer(v) {
 /* ---------- Choix ---------- */
 const estChoisi = (k) => choisis.value.includes(k)
 function choisir(k) {
+  if (valide.value) return
   if (props.q.type === 'qcm') choisis.value = [k]
   else choisis.value = estChoisi(k) ? choisis.value.filter((x) => x !== k) : [...choisis.value, k]
 }
@@ -271,6 +346,15 @@ function deplacer(pos, d) {
   const t = [...ordreEtapes.value]
   ;[t[pos], t[pos + d]] = [t[pos + d], t[pos]]
   ordreEtapes.value = t
+}
+// Associer : une lettre ne va qu'avec une seule ligne (la reprendre la retire de l'autre)
+const lettrePrise = (k) => Object.values(associations).includes(k)
+function associer(i, k) {
+  if (valide.value) return
+  Object.keys(associations).forEach((j) => {
+    if (Number(j) !== i && associations[j] === k) delete associations[j]
+  })
+  associations[i] = k
 }
 
 const pret = computed(() => {
@@ -297,8 +381,8 @@ function corriger() {
     case 'qcm':
       return choisis.value[0] === q.bonne
     case 'multi': {
-      const b = [...q.bonnes].sort().join()
-      return [...choisis.value].sort().join() === b
+      const b = [...q.bonnes].sort((x, y) => x - y).join()
+      return [...choisis.value].sort((x, y) => x - y).join() === b
     }
     case 'vf':
       return reponseVF.value === q.reponse
@@ -320,8 +404,25 @@ function valider() {
   emit('reponse', juste.value, false)
 }
 
+// Un double clic sur le bouton qui a fait apparaître cette question (Commencer,
+// Question suivante) ne doit pas choisir aussitôt une réponse au même endroit
+const monteeA = Date.now()
+function filtrerClic(e) {
+  if (Date.now() - monteeA < 300) {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+}
+
+// « Question suivante » : une seule fois, même en cas de double clic pendant le fondu
+let parti = false
+function continuer() {
+  if (parti || !valide.value) return
+  parti = true
+  emit('suivant')
+}
+
 // « Je ne sais pas » : la correction s'affiche, la question compte comme à revoir
-const passee = ref(false)
 function passer() {
   if (valide.value) return
   passee.value = true
@@ -336,8 +437,13 @@ function etatOption(k) {
   const choisi = estChoisi(k)
   if (!valide.value) return { 'is-on': choisi }
   const bon = estBonne(k)
-  // une bonne réponse que l'élève n'a pas choisie : en vert pointillé (« oubliée »)
+  // une bonne réponse que l'élève n'a pas choisie : bordure verte en pointillés
   return { 'is-bonne': bon && choisi, 'is-oubliee': bon && !choisi, 'is-fausse': choisi && !bon, 'is-terne': !bon && !choisi }
+}
+function noteOption(k) {
+  if (!estBonne(k)) return 'fausse'
+  if (estChoisi(k)) return 'juste'
+  return props.q.type === 'multi' && !passee.value ? 'oubliée' : 'bonne réponse'
 }
 function etatVF(v) {
   if (!valide.value) return { 'is-on': reponseVF.value === v }
@@ -355,29 +461,54 @@ function etatEtape(k, pos) {
 const bonneReponseHtml = computed(() => {
   const q = props.q
   if (q.type === 'saisie') {
-    const l = lire(q.reponses[0], q.nature === 'expression' ? q.variable || 'x' : null)
+    const l = lire(q.reponses[0], q.nature === 'expression' ? variable.value : null)
     return l.arbre ? `$${versTex(l.arbre)}$${q.unite ? ` ${q.unite}` : ''}` : ''
   }
   if (q.type === 'associer') {
     return q.gauche
-      .map((g, i) => `${inline(g)} → <strong>${LETTRES[ordreDroite.indexOf(i)]}</strong>`)
-      .join(' ; ')
+      .map((g, i) => `<span class="qq-paire"><span class="qq-paire__gauche">${inline(g)}</span> <span class="qq-paire__lettre"><span aria-hidden="true">→</span>&nbsp;<strong>${LETTRES[ordreDroite.indexOf(i)]}</strong></span></span>`)
+      .join('')
   }
   return ''
 })
 
+/* ---------- Clavier ---------- */
+// A, B, C… (ou 1, 2, 3…) choisissent une réponse ; V et F pour vrai/faux ;
+// Entrée valide. Seulement quand l'onglet Quiz est affiché et hors d'une case.
+function touche(e) {
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || valide.value) return
+  const el = racine.value
+  if (!el || el.offsetParent === null) return
+  const cible = e.target
+  if (cible?.closest?.('input, textarea, select, [contenteditable="true"]')) return
+  if (cible?.closest?.('.qq') && cible.closest('.qq') !== el) return
+  const k = (e.key || '').toLowerCase()
+  if (e.key === 'Enter') {
+    if (cible?.closest?.('button, a, summary')) return
+    if (pret.value) {
+      e.preventDefault()
+      valider()
+    }
+    return
+  }
+  if (props.q.type === 'qcm' || props.q.type === 'multi') {
+    let pos = LETTRES.findIndex((l) => l.toLowerCase() === k)
+    if (pos < 0 && /^[1-8]$/.test(k)) pos = Number(k) - 1
+    if (pos >= 0 && pos < ordreChoix.length) {
+      e.preventDefault()
+      choisir(ordreChoix[pos])
+    }
+  } else if (props.q.type === 'vf' && (k === 'v' || k === 'f')) {
+    e.preventDefault()
+    reponseVF.value = k === 'v'
+  }
+}
+
 /* ---------- Formules ---------- */
-let enCours = null
 async function composer(el) {
   if (!el) return
-  const mj = window.MathJax
   try {
-    if (mj?.startup?.promise) await mj.startup.promise
-    if (mj?.typesetPromise) {
-      // MathJax ne doit pas composer deux fois en même temps
-      enCours = (enCours || Promise.resolve()).then(() => mj.typesetPromise([el]))
-      await enCours
-    }
+    await typesetElements([el])
   } catch (e) {
     console.warn('[Quiz] MathJax :', e)
   }
@@ -389,14 +520,37 @@ watch(apercuHtml, () => {
   clearTimeout(minuterie)
   minuterie = setTimeout(() => nextTick(() => composer(apercu.value)), 120)
 })
-watch(valide, () => nextTick(() => composer(racine.value)))
-onMounted(() => composer(racine.value))
+// Après la réponse : formules de la correction, puis la correction amenée à
+// l'écran et le bouton « Question suivante » prêt (Entrée pour continuer).
+watch(valide, async () => {
+  await nextTick()
+  suivantBtn.value?.focus({ preventScroll: true })
+  await composer(correction.value)
+  amener(correction.value, { seulementSiCache: true })
+})
+onMounted(() => {
+  composer(racine.value)
+  window.addEventListener('keydown', touche)
+  // Le focus passe sur la nouvelle question (lecteurs d'écran, clavier) ; jamais
+  // sur la case de saisie, qui ouvrirait le clavier du téléphone sur l'énoncé.
+  racine.value?.focus({ preventScroll: true })
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', touche)
+  clearTimeout(minuterie)
+})
 </script>
 
 <style scoped>
 .qq {
-  padding: 22px 26px 22px;
-  transition: border-color 0.2s ease;
+  padding: 24px 28px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qq:focus,
+.qq:focus-visible {
+  outline: none;
 }
 
 .qq.is-ok {
@@ -407,18 +561,24 @@ onMounted(() => composer(racine.value))
   border-color: rgba(232, 145, 45, 0.55);
 }
 
+.qq.is-passee {
+  border-color: rgba(27, 60, 142, 0.3);
+}
+
 .qq-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .qq-num {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--es-navy);
 }
 
@@ -432,7 +592,7 @@ onMounted(() => composer(racine.value))
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 6px 10px;
 }
 
 .qq-theme {
@@ -443,18 +603,29 @@ onMounted(() => composer(racine.value))
 
 .qq-enonce {
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
+  color: var(--es-ink);
 }
 
 .qq-fig {
-  margin: 14px auto 4px;
+  margin: 16px auto 4px;
 }
 
 .qq-consigne {
-  margin: 14px 0 10px !important;
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 12px !important;
+  font-size: 14px;
   font-weight: 600;
   color: var(--es-muted);
+}
+
+.qq-consigne svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--es-navy);
 }
 
 /* ---------- Choix ---------- */
@@ -472,7 +643,7 @@ onMounted(() => composer(racine.value))
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 52px;
+  min-height: 54px;
   padding: 10px 14px;
   border: 1.5px solid var(--es-line-strong);
   border-radius: 14px;
@@ -481,12 +652,14 @@ onMounted(() => composer(racine.value))
   color: var(--es-ink);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
-.qq-option:not(:disabled):hover {
-  border-color: var(--es-navy);
-  background: var(--es-navy-50);
+@media (hover: hover) {
+  .qq-option:not(:disabled):not(.is-on):hover {
+    border-color: var(--es-navy);
+    background: #f8f9fd;
+  }
 }
 
 .qq-option:disabled {
@@ -518,13 +691,20 @@ onMounted(() => composer(racine.value))
   box-shadow: none;
 }
 
+.qq-option.is-terne {
+  opacity: 0.55;
+}
+
 .qq-option__note {
   margin-left: auto;
   flex-shrink: 0;
-  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 11px;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--es-green-700);
 }
 
@@ -532,23 +712,27 @@ onMounted(() => composer(racine.value))
   color: var(--es-orange-700);
 }
 
-.qq-option.is-terne {
-  opacity: 0.6;
-}
-
 .qq-option__mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border: 1.5px solid var(--es-line-strong);
-  border-radius: 9px;
+  border-radius: 10px;
+  background: #fff;
   font-size: 14px;
   font-weight: 700;
   color: var(--es-muted);
-  background: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.qq-option__mark--case {
+  width: 26px;
+  height: 26px;
+  margin: 0 3px;
+  border-radius: 7px;
 }
 
 .qq-option__mark svg {
@@ -580,13 +764,20 @@ onMounted(() => composer(racine.value))
 }
 
 .qq-choix--figures .qq-option {
+  position: relative;
   flex-direction: column;
   align-items: stretch;
-  padding: 8px;
+  padding: 10px;
 }
 
 .qq-choix--figures .qq-option__mark {
   align-self: flex-start;
+}
+
+.qq-choix--figures .qq-option__note {
+  position: absolute;
+  top: 12px;
+  right: 10px;
 }
 
 .qq-option__txt {
@@ -608,6 +799,7 @@ onMounted(() => composer(racine.value))
 
 .qq-option--vf {
   justify-content: center;
+  min-height: 56px;
   font-weight: 700;
 }
 
@@ -616,15 +808,20 @@ onMounted(() => composer(racine.value))
   height: 20px;
 }
 
+.qq-option--vf .qq-option__note {
+  display: none;
+}
+
 /* ---------- Saisie ---------- */
 .qq-champ {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1.5px solid var(--es-line-strong);
   border-radius: 14px;
   background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .qq-champ:focus-within {
@@ -645,12 +842,16 @@ onMounted(() => composer(racine.value))
 .qq-champ input {
   flex: 1;
   min-width: 0;
-  height: 52px;
+  height: 54px;
   border: 0;
   outline: 0;
   background: transparent;
   font: 500 18px var(--es-font);
   color: var(--es-ink);
+}
+
+.qq-champ input::placeholder {
+  color: #98a2b3;
 }
 
 .qq-unite {
@@ -665,21 +866,16 @@ onMounted(() => composer(racine.value))
   margin-top: 10px;
 }
 
-@media (max-width: 560px) {
-  .qq-touches {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .qq-touche {
   height: 42px;
-  padding: 0 10px;
+  padding: 0 6px;
   border: 1px solid var(--es-line-strong);
   border-radius: 10px;
   background: var(--es-bg);
   font: 600 16px var(--es-font);
   color: var(--es-navy);
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .qq-touche:hover {
@@ -732,16 +928,21 @@ onMounted(() => composer(racine.value))
 .qq-cible {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: 12px;
+  padding: 10px 12px;
   border: 1px solid var(--es-line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--es-bg);
+}
+
+.qq-cible__txt {
+  min-width: 0;
 }
 
 .qq-assoc__cibles--figures .qq-cible {
   flex-direction: column;
   align-items: stretch;
+  background: #fff;
 }
 
 .qq-lettre {
@@ -789,39 +990,66 @@ onMounted(() => composer(racine.value))
 }
 
 .qq-ligne__txt {
+  min-width: 0;
   font-size: 16px;
 }
 
 .qq-ligne__choix {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .qq-lettre-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border: 1.5px solid var(--es-line-strong);
   border-radius: 10px;
   background: #fff;
   font: 700 15px var(--es-font);
   color: var(--es-navy);
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 
-.qq-lettre-btn.is-on {
+.qq-lettre-btn:not(:disabled):hover {
+  border-color: var(--es-navy);
+  background: var(--es-navy-50);
+}
+
+.qq-lettre-btn.is-on,
+.qq-lettre-btn.is-on:hover {
   border-color: var(--es-navy);
   background: var(--es-navy);
   color: #fff;
 }
 
+.qq-lettre-btn.is-prise {
+  opacity: 0.45;
+}
+
+.qq-ligne.is-bonne .qq-lettre-btn.is-on {
+  border-color: var(--es-green-700);
+  background: var(--es-green-700);
+}
+
+.qq-ligne.is-fausse .qq-lettre-btn.is-on {
+  border-color: var(--es-orange);
+  background: var(--es-orange);
+}
+
 .qq-lettre-btn.is-bonne {
   border-color: var(--es-green-700);
-  color: var(--es-green-700);
   border-style: dashed;
+  color: var(--es-green-700);
 }
 
 .qq-lettre-btn:disabled {
   cursor: default;
+}
+
+.qq-lettre-btn:disabled:not(.is-on):not(.is-bonne) {
+  opacity: 0.4;
 }
 
 /* ---------- Ordre ---------- */
@@ -872,6 +1100,11 @@ onMounted(() => composer(racine.value))
   color: #fff;
 }
 
+.qq-etape.is-fausse .qq-etape__num {
+  background: var(--es-orange);
+  color: #fff;
+}
+
 .qq-etape__txt {
   flex: 1;
   min-width: 0;
@@ -888,8 +1121,8 @@ onMounted(() => composer(racine.value))
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 28px;
+  width: 40px;
+  height: 30px;
   border: 1px solid var(--es-line-strong);
   border-radius: 8px;
   background: #fff;
@@ -897,8 +1130,13 @@ onMounted(() => composer(racine.value))
   cursor: pointer;
 }
 
+.qq-etape__btns button:not(:disabled):hover {
+  border-color: var(--es-navy);
+  background: var(--es-navy-50);
+}
+
 .qq-etape__btns button:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: default;
 }
 
@@ -907,17 +1145,22 @@ onMounted(() => composer(racine.value))
   height: 16px;
 }
 
+.qq-glisse-move {
+  transition: transform 0.2s ease;
+}
+
 /* ---------- Correction ---------- */
 .qq-correction {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--es-line);
+  margin-top: 20px;
+  scroll-margin-top: 140px;
 }
 
 .qq-verdict {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
   font-size: 17px;
   font-weight: 700;
 }
@@ -929,42 +1172,103 @@ onMounted(() => composer(racine.value))
 }
 
 .qq-verdict.is-ok {
+  background: var(--es-green-50);
   color: var(--es-green-700);
 }
 
 .qq-verdict.is-ko {
+  background: var(--es-orange-50);
   color: var(--es-orange-700);
 }
 
 .qq-verdict.is-passee {
+  background: var(--es-navy-50);
   color: var(--es-navy);
 }
 
 .qq-attendu {
-  margin-top: 8px !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 12px !important;
   font-size: 16px;
 }
 
-.qq-attendu > span:first-child {
-  font-weight: 600;
+.qq-attendu__label {
+  font-size: 13px;
+  font-weight: 700;
   color: var(--es-ink-soft);
 }
 
+.qq-attendu__label::after {
+  content: ' :';
+}
+
+.qq-attendu__valeur {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Associer : une paire par ligne ; le texte passe à la ligne, « → A » reste collé */
+.qq-attendu--paires .qq-attendu__valeur {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  gap: 8px;
+}
+
+.qq-attendu__valeur :deep(.qq-paire__lettre) {
+  white-space: nowrap;
+}
+
+.qq-attendu--ordre {
+  display: block;
+}
+
 .qq-ordre--corrige {
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+.qq-correction__kicker {
+  margin-top: 18px !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--es-muted);
 }
 
 .qq-explication {
-  margin-top: 12px;
+  margin-top: 6px;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
+/* ---------- Actions ---------- */
 .qq-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--es-line);
+}
+
+.qq-actions .es-btn {
+  min-width: 150px;
+}
+
+.qq-actions--fin {
+  justify-content: flex-end;
+}
+
+.qq-actions--fin .es-btn {
+  min-width: 220px;
 }
 
 @media (max-width: 640px) {
@@ -980,9 +1284,23 @@ onMounted(() => composer(racine.value))
     font-size: 15px;
   }
 
+  .qq-touches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .qq-actions .es-btn {
     flex: 1;
+    min-width: 0;
     padding: 0 12px;
+  }
+
+  .qq-ligne__choix {
+    width: 100%;
+  }
+
+  .qq-lettre-btn {
+    flex: 1;
+    max-width: 56px;
   }
 }
 
@@ -990,6 +1308,12 @@ onMounted(() => composer(racine.value))
   .qq-choix--figures,
   .qq-assoc__cibles--figures {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qq-glisse-move {
+    transition: none;
   }
 }
 </style>

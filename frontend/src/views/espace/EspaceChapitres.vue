@@ -35,20 +35,7 @@
     </header>
 
     <!-- Matières (seulement s'il y en a plusieurs) -->
-    <div v-if="matieres.length > 1" class="ec-subjects" role="tablist" aria-label="Matière">
-      <button
-        v-for="m in matieres"
-        :key="m.id"
-        type="button"
-        role="tab"
-        :aria-selected="matiereCourante === m.id"
-        :class="['ec-subject', { 'is-active': matiereCourante === m.id }]"
-        @click="matiereActive = m.id"
-      >
-        <span class="ec-subject__long">{{ m.nom }}</span>
-        <span class="ec-subject__court">{{ m.court }}</span>
-      </button>
-    </div>
+    <OngletsMatieres v-model="matiereCourante" :matieres="matieres" class="ec-subjects" />
 
     <p v-if="prof && progression" class="ec-aide">Ouvrez un chapitre, cliquez sur «&nbsp;Voir&nbsp;» pour lire l’énoncé et le corrigé d’un exercice, puis sur «&nbsp;À faire&nbsp;» pour le donner.</p>
 
@@ -150,7 +137,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import {
   BookOpenIcon,
@@ -163,11 +150,13 @@ import {
   PencilSquareIcon
 } from '@heroicons/vue/24/outline'
 import EspaceLayout from '@/components/espace/EspaceLayout.vue'
+import OngletsMatieres from '@/components/espace/OngletsMatieres.vue'
 import ProfChapitreExercices from '@/components/espace/ProfChapitreExercices.vue'
 import ProfEnvoi from '@/components/espace/ProfEnvoi.vue'
 import ProfExercice from '@/components/espace/ProfExercice.vue'
 import { getChildOverview, getChildProgression } from '@/api/progression'
 import { useChoixExercices } from '@/composables/useChoixExercices'
+import { useMatiereActive } from '@/composables/useMatiereActive'
 import { useProgression } from '@/composables/useProgression'
 import { useUserStore } from '@/stores/user'
 import { useSubscriptionStore } from '@/stores/subscription'
@@ -221,26 +210,6 @@ const progression = computed(() => {
 const filtre = ref('tous')
 const recherche = ref('')
 const rechercheRef = ref(null)
-// Dernière matière ouverte (Maths / Physique-Chimie…), gardée dans le navigateur :
-// on la retrouve après une actualisation ou un retour sur la page.
-const CLE_MATIERE = 'optitab:espace:matiere'
-const lireMatiere = () => {
-  try {
-    const v = Number(localStorage.getItem(CLE_MATIERE))
-    return Number.isFinite(v) && v > 0 ? v : null
-  } catch {
-    return null
-  }
-}
-const matiereActive = ref(lireMatiere())
-watch(matiereActive, (id) => {
-  try {
-    if (id) localStorage.setItem(CLE_MATIERE, String(id))
-  } catch {
-    /* stockage indisponible (navigation privée) : on garde juste le choix en mémoire */
-  }
-})
-
 const classe = computed(() => (props.prof
   ? eleve.value?.niveau || progression.value?.niveau || ''
   : userStore.niveau_pays?.nom || progression.value?.niveau || ''))
@@ -256,32 +225,8 @@ const tousChapitres = computed(() => {
   })
 })
 
-// Nom court des matières sur téléphone, pour que chaque onglet tienne sur une ligne.
-// « PC » seulement quand trois matières se partagent la largeur (Terminale avec
-// l'option maths expertes) ; avec deux matières, « Physique-chimie » tient.
-const nomCourtMatiere = (nom, nombre) => {
-  const n = nom || ''
-  if (/expert/i.test(n)) return 'Maths expertes'
-  if (/^math/i.test(n)) return 'Maths'
-  if (/physique/i.test(n)) return nombre > 2 ? 'PC' : 'Physique-chimie'
-  return n
-}
-
-const matieres = computed(() => {
-  const vues = new Map()
-  tousChapitres.value.forEach((c) => { if (!vues.has(c.matiere_id)) vues.set(c.matiere_id, { id: c.matiere_id, nom: c.matiere }) })
-  const liste = [...vues.values()]
-  return liste.map((m) => ({ ...m, court: nomCourtMatiere(m.nom, liste.length) }))
-})
-
-// Par défaut : Mathématiques (sinon la première matière de la liste).
-const matiereParDefaut = computed(() => {
-  const maths = matieres.value.find((m) => /math/i.test(m.nom || ''))
-  return (maths || matieres.value[0])?.id ?? null
-})
-const matiereCourante = computed(() =>
-  matieres.value.some((m) => m.id === matiereActive.value) ? matiereActive.value : matiereParDefaut.value
-)
+// Matière ouverte (onglets), gardée dans le navigateur et partagée avec le bulletin.
+const { matieres, matiereCourante } = useMatiereActive(tousChapitres)
 
 const chapitres = computed(() => {
   const id = matiereCourante.value
@@ -471,57 +416,9 @@ button.ec-row__main:focus-visible {
 
 /* ---------- Matières, filtres, recherche ---------- */
 
+/* Onglets des matières : style dans OngletsMatieres.vue */
 .ec-subjects {
-  display: inline-flex;
-  gap: 4px;
   margin-bottom: 16px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--es-navy-50);
-}
-
-.ec-subject {
-  min-height: 38px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  font: 600 14px var(--es-font);
-  color: var(--es-ink-soft);
-  cursor: pointer;
-}
-
-.ec-subject.is-active {
-  background: #fff;
-  color: var(--es-navy);
-  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1);
-}
-
-/* Nom complet sur grand écran, nom court sur téléphone (voir nomCourtMatiere). */
-.ec-subject__court {
-  display: none;
-}
-
-/* Téléphone : barre pleine largeur, chaque onglet sur une seule ligne. */
-@media (max-width: 640px) {
-  .ec-subjects {
-    display: flex;
-    width: 100%;
-  }
-
-  .ec-subject {
-    flex: 1 1 auto;
-    padding: 0 10px;
-    white-space: nowrap;
-  }
-
-  .ec-subject__long {
-    display: none;
-  }
-
-  .ec-subject__court {
-    display: inline;
-  }
 }
 
 .ec-tools {

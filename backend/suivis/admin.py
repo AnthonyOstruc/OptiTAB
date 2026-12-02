@@ -45,7 +45,7 @@ class QuizSubmissionAdmin(admin.ModelAdmin):
 
 @admin.register(ResultatQuizChapitre)
 class ResultatQuizChapitreAdmin(admin.ModelAdmin):
-    list_display = ['user', 'notion', 'note', 'bonnes', 'total', 'date_creation']
-    list_filter = ['date_creation']
+    list_display = ['user', 'notion', 'numero', 'note', 'bonnes', 'total', 'date_creation']
+    list_filter = ['numero', 'date_creation']
     search_fields = ['user__email', 'notion__titre']
     raw_id_fields = ['user', 'notion']

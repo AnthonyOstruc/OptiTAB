@@ -1,0 +1,432 @@
+{
+ "notion": 565,
+ "titre": "PGCD, théorèmes de Bézout et de Gauss",
+ "parties": [
+  "PGCD et algorithme d'Euclide",
+  "Théorèmes de Bézout et de Gauss",
+  "Congruences linéaires et inverses",
+  "Équations diophantiennes"
+ ],
+ "quiz": [
+  {
+   "titre": "PGCD et Bézout",
+   "intro": "Algorithme d'Euclide, entiers premiers entre eux, couple de Bézout et théorème de Gauss.",
+   "duree": 7,
+   "parties": [
+    "PGCD et algorithme d'Euclide",
+    "Théorèmes de Bézout et de Gauss"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calculer un PGCD",
+     "partie": "PGCD et algorithme d'Euclide",
+     "enonce": "$\\mathrm{PGCD}(84, 60)$ est égal à :",
+     "choix": [
+      "$12$",
+      "$6$",
+      "$24$",
+      "$4$"
+     ],
+     "bonne": 0,
+     "explication": "Algorithme d'Euclide : $84 = 60 \\times 1 + 24$, $60 = 24 \\times 2 + 12$, $24 = 12 \\times 2 + 0$.\n\n::: resultat\nLe dernier reste non nul est $12$ : $\\mathrm{PGCD}(84, 60) = 12$.\n:::\n\n::: attention Erreur fréquente\nDonner un diviseur commun qui n'est pas le plus grand ($6$, $4$) : le PGCD est le **dernier reste non nul**.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Premiers entre eux",
+     "partie": "Théorèmes de Bézout et de Gauss",
+     "enonce": "$21$ et $40$ sont premiers entre eux.",
+     "reponse": true,
+     "explication": "$21 = 3 \\times 7$ et $40 = 2^3 \\times 5$ n'ont aucun facteur premier commun : $\\mathrm{PGCD}(21, 40) = 1$. (Bézout : $21 \\times 21 - 40 \\times 11 = 441 - 440 = 1$.)\n\n::: resultat\nVrai, bien qu'aucun des deux ne soit un nombre premier.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Algorithme d'Euclide",
+     "partie": "PGCD et algorithme d'Euclide",
+     "enonce": "Avec l'algorithme d'Euclide, calculer $\\mathrm{PGCD}(437, 323)$.",
+     "nature": "nombre",
+     "reponses": [
+      "19"
+     ],
+     "placeholder": "un entier",
+     "explication": "On effectue les divisions euclidiennes successives :\n\n$$\n\\begin{aligned}\n437 &= 323 \\times 1 + 114 \\\\\n323 &= 114 \\times 2 + 95 \\\\\n114 &= 95 \\times 1 + 19 \\\\\n95 &= 19 \\times 5 + 0\n\\end{aligned}\n$$\n\n::: resultat\n$\\mathrm{PGCD}(437, 323) = 19$ ($437 = 19 \\times 23$ et $323 = 19 \\times 17$).\n:::\n\n::: attention Erreur fréquente\nPrendre le dernier reste, qui est nul : c'est le dernier reste **non nul**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/565/a3_corrige.png",
+      "w": 326,
+      "h": 194
+     }
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Couple de Bézout",
+     "partie": "Théorèmes de Bézout et de Gauss",
+     "enonce": "Remettre dans l'ordre la recherche d'un couple $(u, v)$ tel que $17u + 5v = 1$.",
+     "etapes": [
+      "$17 = 5 \\times 3 + 2$ et $5 = 2 \\times 2 + 1$",
+      "$1 = 5 - 2 \\times 2$",
+      "$1 = 5 - 2 \\times (17 - 5 \\times 3)$",
+      "$1 = 17 \\times (-2) + 5 \\times 7$ : $(u, v) = (-2, 7)$"
+     ],
+     "explication": "Algorithme d'Euclide étendu : on écrit les divisions, on isole le dernier reste non nul, puis on remplace chaque reste par son expression en remontant.\n\n::: resultat\n$17 \\times (-2) + 5 \\times 7 = -34 + 35 = 1$.\n:::\n\n::: attention Erreur fréquente\nOublier les parenthèses en remplaçant $2$ par $17 - 5 \\times 3$ : le signe moins porte sur toute l'expression.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bézout et Gauss",
+     "partie": "Théorèmes de Bézout et de Gauss",
+     "enonce": "Cocher les affirmations **vraies** ($n$ et $c$ sont des entiers).",
+     "choix": [
+      "L'équation $12x + 18y = 1$ n'a pas de solution entière.",
+      "$n$ et $2n + 1$ sont premiers entre eux.",
+      "Si $5$ divise $3c$, alors $5$ divise $c$.",
+      "Si $6$ divise $4c$, alors $6$ divise $c$.",
+      "Si $\\mathrm{PGCD}(a, b) = 1$, alors $a$ ou $b$ est un nombre premier."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- $12x + 18y$ est toujours multiple de $6$, il ne peut pas valoir $1$.\n- $(2n + 1) - 2 \\times n = 1$ : Bézout.\n- Gauss : $5 \\mid 3c$ et $\\mathrm{PGCD}(5, 3) = 1$.\n- Faux : $c = 3$ donne $6 \\mid 12$ mais $6 \\nmid 3$ ($\\mathrm{PGCD}(6, 4) = 2$).\n- Faux : $8$ et $15$ sont premiers entre eux.\n\n::: resultat\nVraies : l'équation sans solution, $n$ et $2n + 1$ premiers entre eux, et le théorème de Gauss avec $5$ et $3$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Inverses et congruences linéaires",
+   "intro": "Inverse modulo n, résolution de ax ≡ b (mod n), Bézout et Gauss en action.",
+   "duree": 8,
+   "parties": [
+    "Congruences linéaires et inverses",
+    "Théorèmes de Bézout et de Gauss"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Inverse modulo 9",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "Un inverse de $4$ modulo $9$ est :",
+     "choix": [
+      "$7$",
+      "$2$",
+      "$5$",
+      "$4$"
+     ],
+     "bonne": 0,
+     "explication": "On cherche $u$ tel que $4u \\equiv 1 \\pmod{9}$ : $4 \\times 7 = 28 = 3 \\times 9 + 1$.\n\n::: resultat\n$7$ est un inverse de $4$ modulo $9$.\n:::\n\n::: attention Erreur fréquente\nConfondre avec l'opposé ($4 + 5 = 9$, donc $5 \\equiv -4$) : l'inverse se teste avec un **produit** égal à $1$ modulo $9$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Existence d'un inverse",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "$6$ a un inverse modulo $15$.",
+     "reponse": false,
+     "explication": "$a$ a un inverse modulo $n$ si et seulement si $\\mathrm{PGCD}(a, n) = 1$. Or $\\mathrm{PGCD}(6, 15) = 3$ : $6u - 1$ ne peut jamais être multiple de $15$.\n\n::: resultat\nFaux.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Résoudre ax ≡ b",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "Résoudre $7x \\equiv 3 \\pmod{10}$ : donner le reste $r$ de $x$ modulo $10$ ($0 \\leqslant r \\leqslant 9$).",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "placeholder": "un entier",
+     "explication": "$\\mathrm{PGCD}(7, 10) = 1$ ; $7 \\times 3 = 21 \\equiv 1 \\pmod{10}$ : $3$ est un inverse de $7$. On multiplie par $3$ :\n\n$$7x \\equiv 3 \\iff 21x \\equiv 9 \\iff x \\equiv 9 \\pmod{10}$$\n\n::: resultat\n$x \\equiv 9 \\pmod{10}$ (vérification : $7 \\times 9 = 63 \\equiv 3$).\n:::\n\n::: attention Erreur fréquente\n« Diviser par $7$ » : on multiplie par un **inverse** de $7$ modulo $10$.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Congruences linéaires",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "Associer chaque congruence à l'ensemble de ses solutions.",
+     "gauche": [
+      "$2x \\equiv 1 \\pmod{5}$",
+      "$4x \\equiv 6 \\pmod{10}$",
+      "$6x \\equiv 3 \\pmod{9}$",
+      "$4x \\equiv 2 \\pmod{8}$"
+     ],
+     "droite": [
+      "$x \\equiv 3 \\pmod{5}$",
+      "$x \\equiv 4 \\pmod{5}$",
+      "$x \\equiv 2 \\pmod{3}$",
+      "aucune solution"
+     ],
+     "explication": "- $3$ est un inverse de $2$ modulo $5$ : $x \\equiv 3$.\n- $\\mathrm{PGCD}(4, 10) = 2$ divise $6$ : $2x \\equiv 3 \\pmod{5}$, puis $x \\equiv 3 \\times 3 = 9 \\equiv 4$.\n- $\\mathrm{PGCD}(6, 9) = 3$ divise $3$ : $2x \\equiv 1 \\pmod{3}$, donc $x \\equiv 2$.\n- $\\mathrm{PGCD}(4, 8) = 4$ ne divise pas $2$ : aucune solution.\n\n::: resultat\n$x \\equiv 3 \\pmod{5}$ ; $x \\equiv 4 \\pmod{5}$ ; $x \\equiv 2 \\pmod{3}$ ; aucune solution.\n:::\n\n::: attention Erreur fréquente\nDiviser $a$ et $b$ par le PGCD sans diviser aussi le **module**.\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bézout, Gauss et Python",
+     "partie": "Théorèmes de Bézout et de Gauss",
+     "enonce": "On rappelle la fonction :\n\n```python\ndef pgcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "Si $au + bv = 1$ avec $u$, $v$ entiers, alors $\\mathrm{PGCD}(a, b) = 1$.",
+      "Si $au + bv = 3$ avec $u$, $v$ entiers, alors $\\mathrm{PGCD}(a, b) = 3$.",
+      "Si $4$ et $9$ divisent $n$, alors $36$ divise $n$.",
+      "`pgcd(437, 323)` renvoie `19`.",
+      "$a$ a un inverse modulo $n$ si et seulement si $a$ est un nombre premier."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- Tout diviseur commun divise $au + bv = 1$.\n- Faux : le PGCD **divise** $3$ ; par exemple $1 \\times 3 + 2 \\times 0 = 3$ alors que $\\mathrm{PGCD}(1, 2) = 1$.\n- Corollaire de Gauss : $\\mathrm{PGCD}(4, 9) = 1$.\n- La boucle reproduit l'algorithme d'Euclide.\n- Faux : il faut $\\mathrm{PGCD}(a, n) = 1$ ; par exemple $4$ a un inverse modulo $9$.\n\n::: resultat\nVraies : la réciproque de Bézout, le corollaire avec $4$ et $9$, et `pgcd(437, 323)`.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Équations diophantiennes",
+   "intro": "Existence de solutions, solution particulière, solutions générales et problèmes concrets.",
+   "duree": 8,
+   "parties": [
+    "Équations diophantiennes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Existence de solutions",
+     "partie": "Équations diophantiennes",
+     "enonce": "L'équation $6x + 9y = 5$, d'inconnues entières $x$ et $y$, a :",
+     "choix": [
+      "aucune solution",
+      "exactement une solution",
+      "exactement deux solutions",
+      "une infinité de solutions"
+     ],
+     "bonne": 0,
+     "explication": "$\\mathrm{PGCD}(6, 9) = 3$ divise toujours $6x + 9y$, mais $3$ ne divise pas $5$.\n\n::: resultat\nAucune solution entière.\n:::\n\n::: attention Erreur fréquente\nChercher une solution « à la main » sans tester d'abord si le PGCD divise le second membre.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Solution particulière",
+     "partie": "Équations diophantiennes",
+     "enonce": "$(2\\,;1)$ est une solution de $4x - 5y = 3$.",
+     "reponse": true,
+     "explication": "$4 \\times 2 - 5 \\times 1 = 8 - 5 = 3$.\n\n::: resultat\nVrai : c'est une solution particulière.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compter des solutions",
+     "partie": "Équations diophantiennes",
+     "enonce": "Les solutions entières de $4x - 5y = 3$ sont $x = 2 + 5k$, $y = 1 + 4k$ ($k \\in \\mathbb{Z}$). Combien de solutions vérifient $0 \\leqslant x \\leqslant 30$ et $y \\geqslant 0$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un entier",
+     "explication": "$x \\geqslant 0$ et $y \\geqslant 0$ donnent $k \\geqslant 0$ ; $x \\leqslant 30$ donne $5k \\leqslant 28$, soit $k \\leqslant 5$.\n\n::: resultat\n$k \\in \\{0, 1, 2, 3, 4, 5\\}$ : $6$ solutions, de $(2\\,;1)$ à $(27\\,;21)$.\n:::\n\n::: attention Erreur fréquente\nOublier $k = 0$ ou compter $k = 6$ ($x = 32 > 30$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/565/c3_corrige.png",
+      "w": 422,
+      "h": 320
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Résoudre ax + by = c",
+     "partie": "Équations diophantiennes",
+     "enonce": "Remettre dans l'ordre la résolution de $7x + 3y = 2$ dans $\\mathbb{Z}^2$.",
+     "etapes": [
+      "$\\mathrm{PGCD}(7, 3) = 1$ et $7 \\times (-1) + 3 \\times 3 = 2$ : $(-1\\,;3)$ est une solution particulière",
+      "Par différence, $7(x + 1) = -3(y - 3)$",
+      "$3$ divise $7(x + 1)$ et $\\mathrm{PGCD}(3, 7) = 1$, donc $3$ divise $x + 1$ (Gauss)",
+      "$x = -1 + 3k$, puis $y = 3 - 7k$ ; réciproquement, ces couples conviennent"
+     ],
+     "explication": "Solution particulière, soustraction, théorème de Gauss, puis réciproque.\n\n::: resultat\nLes solutions sont les couples $(-1 + 3k\\,;3 - 7k)$, $k \\in \\mathbb{Z}$.\n:::\n\n::: attention Erreur fréquente\nInverser les pas : $x$ avance de $3$ (le coefficient de $y$) et $y$ de $-7$.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un problème concret",
+     "partie": "Équations diophantiennes",
+     "enonce": "On veut payer $50$ € avec des billets de $5$ € et de $20$ € : $5x + 20y = 50$, avec $x$, $y$ entiers naturels. Cocher les affirmations **vraies**.",
+     "choix": [
+      "L'équation se ramène à $x + 4y = 10$.",
+      "Il y a exactement $3$ façons de payer.",
+      "On peut payer exactement $52$ € avec ces billets.",
+      "Si $(x_0, y_0)$ est solution de $x + 4y = 10$, alors $(x_0 - 4, y_0 + 1)$ aussi.",
+      "L'équation $x + 4y = 10$ n'a qu'un nombre fini de solutions dans $\\mathbb{Z}^2$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- On divise par $\\mathrm{PGCD}(5, 20) = 5$.\n- $y \\in \\{0, 1, 2\\}$ et $x = 10 - 4y \\in \\{10, 6, 2\\}$.\n- Faux : $5x + 20y$ est un multiple de $5$.\n- $(x_0 - 4) + 4(y_0 + 1) = x_0 + 4y_0 = 10$.\n- Faux : dans $\\mathbb{Z}^2$, $(10 - 4k\\,;k)$ donne une infinité de solutions ; ce sont les conditions $x, y \\geqslant 0$ qui en limitent le nombre.\n\n::: resultat\nVraies : $x + 4y = 10$, les $3$ façons de payer, et le passage d'une solution à une autre.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les jetons du collectionneur",
+   "intro": "Une épreuve type bac en 8 questions : traduction par des congruences, inverse modulo 7, résolution d'un système et dénombrement des solutions.",
+   "duree": 25,
+   "parties": [
+    "Théorèmes de Bézout et de Gauss",
+    "Congruences linéaires et inverses",
+    "Équations diophantiennes"
+   ],
+   "contexte": "Un collectionneur possède $N$ jetons. S'il les range par paquets de $5$, il en reste $2$ ; s'il les range par paquets de $7$, il en reste $3$.\n\nOn cherche toutes les valeurs possibles de $N$, entier naturel.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Traduire l'énoncé",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "Les conditions de l'énoncé s'écrivent :",
+     "choix": [
+      "$N \\equiv 2 \\pmod{5}$ et $N \\equiv 3 \\pmod{7}$",
+      "$N \\equiv 5 \\pmod{2}$ et $N \\equiv 7 \\pmod{3}$",
+      "$N \\equiv 3 \\pmod{5}$ et $N \\equiv 2 \\pmod{7}$",
+      "$5N \\equiv 2$ et $7N \\equiv 3$"
+     ],
+     "bonne": 0,
+     "explication": "« Par paquets de $5$, il en reste $2$ » : le reste de la division euclidienne de $N$ par $5$ est $2$.\n\n::: resultat\n$N \\equiv 2 \\pmod{5}$ et $N \\equiv 3 \\pmod{7}$.\n:::\n\n::: attention Erreur fréquente\nÉchanger le module et le reste : le module est la taille du paquet.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une solution",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "$N = 17$ convient.",
+     "reponse": true,
+     "explication": "$17 = 5 \\times 3 + 2$ et $17 = 7 \\times 2 + 3$.\n\n::: resultat\nVrai : $17$ est une solution.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Inverse de 5 modulo 7",
+     "partie": "Théorèmes de Bézout et de Gauss",
+     "enonce": "Donner l'entier $u$, avec $0 \\leqslant u \\leqslant 6$, tel que $5u \\equiv 1 \\pmod{7}$.",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un entier",
+     "explication": "$\\mathrm{PGCD}(5, 7) = 1$ : un inverse existe. Bézout : $5 \\times 3 + 7 \\times (-2) = 1$, donc $5 \\times 3 \\equiv 1 \\pmod{7}$.\n\n::: resultat\n$u = 3$ ($5 \\times 3 = 15 = 2 \\times 7 + 1$).\n:::\n\n::: attention Erreur fréquente\nChercher $u$ tel que $5 + u \\equiv 0$ : l'inverse concerne le **produit**.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Résoudre le système",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "Remettre dans l'ordre la résolution du système.",
+     "etapes": [
+      "$N \\equiv 2 \\pmod{5}$ : on écrit $N = 5k + 2$, avec $k$ entier",
+      "$N \\equiv 3 \\pmod{7}$ donne $5k + 2 \\equiv 3$, soit $5k \\equiv 1 \\pmod{7}$",
+      "En multipliant par $3$, inverse de $5$ modulo $7$ : $k \\equiv 3 \\pmod{7}$",
+      "$k = 3 + 7m$, donc $N = 5(3 + 7m) + 2$",
+      "$N = 17 + 35m$, avec $m$ entier"
+     ],
+     "explication": "On exprime $N$ à l'aide de la première condition, puis on reporte dans la seconde : on obtient une congruence linéaire en $k$, résolue avec un inverse.\n\n::: resultat\nLes solutions sont les entiers $N = 17 + 35m$ ($m$ entier naturel ici).\n:::\n\n::: attention Erreur fréquente\n« Diviser » $5k \\equiv 1$ par $5$ : on multiplie par l'inverse $3$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Une contrainte",
+     "partie": "Équations diophantiennes",
+     "enonce": "Le collectionneur possède entre $100$ et $150$ jetons. Combien en a-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "122"
+     ],
+     "placeholder": "un entier",
+     "explication": "$100 \\leqslant 17 + 35m \\leqslant 150 \\iff 83 \\leqslant 35m \\leqslant 133$, donc $m = 3$ (car $35 \\times 2 = 70$ et $35 \\times 4 = 140$).\n\n::: resultat\n$N = 17 + 105 = 122$. Vérification : $122 = 5 \\times 24 + 2$ et $122 = 7 \\times 17 + 3$.\n:::\n\n::: attention Erreur fréquente\nRépondre $157$, la solution suivante, qui dépasse $150$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/565/x5_corrige.png",
+      "w": 444,
+      "h": 102
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Ensemble des solutions",
+     "partie": "Congruences linéaires et inverses",
+     "enonce": "L'ensemble des entiers $N$ qui vérifient les deux conditions est l'ensemble des entiers tels que :",
+     "choix": [
+      "$N \\equiv 17 \\pmod{35}$",
+      "$N \\equiv 17 \\pmod{12}$",
+      "$N \\equiv 2 \\pmod{35}$",
+      "$N = 17$"
+     ],
+     "bonne": 0,
+     "explication": "Si $N$ et $N'$ conviennent, $5$ et $7$ divisent $N - N'$ ; ils sont premiers entre eux, donc $35$ divise $N - N'$ (corollaire de Gauss). Avec la solution $17$ : $N \\equiv 17 \\pmod{35}$.\n\n::: resultat\n$N \\equiv 17 \\pmod{35}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les modules ($5 + 7 = 12$) : on les **multiplie**, car ils sont premiers entre eux.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan",
+     "partie": "Théorèmes de Bézout et de Gauss",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$\\mathrm{PGCD}(5, 7) = 1$ garantit l'existence d'un inverse de $5$ modulo $7$.",
+      "Deux solutions diffèrent toujours d'un multiple de $35$.",
+      "Le système $N \\equiv 1 \\pmod{4}$ et $N \\equiv 2 \\pmod{6}$ a des solutions.",
+      "$122$ vérifie les deux conditions.",
+      "$37$ vérifie les deux conditions."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- Bézout : $5u + 7v = 1$ donne $5u \\equiv 1 \\pmod{7}$.\n- Corollaire de Gauss (question précédente).\n- Faux : $N \\equiv 1 \\pmod{4}$ impose $N$ impair, $N \\equiv 2 \\pmod{6}$ impose $N$ pair.\n- $122 = 17 + 3 \\times 35$.\n- Faux : $37 = 7 \\times 5 + 2$, le reste modulo $7$ est $2$.\n\n::: resultat\nVraies : l'inverse, les solutions espacées de $35$, et $122$.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Dénombrer",
+     "partie": "Équations diophantiennes",
+     "enonce": "Combien d'entiers $N$ compris entre $1$ et $1\\,000$ vérifient les deux conditions ?",
+     "nature": "nombre",
+     "reponses": [
+      "29"
+     ],
+     "placeholder": "un entier",
+     "explication": "$1 \\leqslant 17 + 35m \\leqslant 1\\,000 \\iff 0 \\leqslant m \\leqslant \\dfrac{983}{35} \\approx 28{,}1$.\n\n::: resultat\n$m \\in \\{0, 1, \\ldots, 28\\}$ : $29$ entiers (le plus grand est $997$).\n:::\n\n::: attention Erreur fréquente\nOublier $m = 0$ (on trouverait $28$).\n:::"
+    }
+   ]
+  }
+ ]
+}

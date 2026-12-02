@@ -1,0 +1,466 @@
+{
+ "notion": 86,
+ "titre": "Fonction logarithme népérien",
+ "parties": [
+  "Définition",
+  "Propriétés algébriques",
+  "Étude de la fonction $\\ln$",
+  "Limites et croissances comparées",
+  "Équations, inéquations et seuils",
+  "Étude d'une fonction avec $\\ln$"
+ ],
+ "quiz": [
+  {
+   "titre": "Définition et propriétés algébriques",
+   "intro": "Passer de l'exponentielle au logarithme et utiliser les règles de calcul.",
+   "duree": 6,
+   "parties": [
+    "Définition",
+    "Propriétés algébriques"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Équation eˣ = a",
+     "partie": "Définition",
+     "enonce": "Résoudre l'équation $e^{x} = 7$. Donner la solution exacte.",
+     "nature": "nombre",
+     "reponses": [
+      "ln(7)"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "Par définition, pour $a \\gt 0$ : $e^{x} = a \\iff x = \\ln a$.\n\n::: resultat\n$S = \\{\\ln 7\\}$, avec $\\ln 7 \\approx 1{,}95$.\n:::\n\n::: attention Erreur fréquente\nRépondre $e^{7}$ : on cherche l'exposant $x$ tel que $e^{x}$ vaille $7$, c'est le **logarithme** de $7$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/a1_corrige.png",
+      "w": 336,
+      "h": 280
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Logarithme d'une somme",
+     "partie": "Propriétés algébriques",
+     "enonce": "Pour tous réels $a \\gt 0$ et $b \\gt 0$, $\\ln(a + b) = \\ln a + \\ln b$.",
+     "reponse": false,
+     "explication": "Contre-exemple avec $a = b = 1$ : $\\ln(1 + 1) = \\ln 2 \\approx 0{,}69$, alors que $\\ln 1 + \\ln 1 = 0$.\n\nLa relation fonctionnelle porte sur le **produit** : $\\ln(ab) = \\ln a + \\ln b$.\n\n::: resultat\nFaux : c'est $\\ln(ab)$, et non $\\ln(a + b)$, qui vaut $\\ln a + \\ln b$.\n:::\n\n::: attention Erreur fréquente\n« Distribuer » le logarithme sur une somme : il n'existe aucune formule pour $\\ln(a + b)$.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Écrire avec ln 2",
+     "partie": "Propriétés algébriques",
+     "enonce": "Associer chaque nombre à son écriture en fonction de $\\ln 2$.",
+     "gauche": [
+      "$\\ln 8$",
+      "$\\ln\\dfrac{1}{4}$",
+      "$\\ln\\sqrt{2}$",
+      "$\\ln 12 - \\ln 3$"
+     ],
+     "droite": [
+      "$3\\ln 2$",
+      "$-2\\ln 2$",
+      "$\\dfrac{1}{2}\\ln 2$",
+      "$2\\ln 2$"
+     ],
+     "explication": "On écrit chaque nombre à l'aide d'une puissance de $2$, puis on applique les règles.\n\n- Puissance : $\\ln 8 = \\ln\\left(2^{3}\\right) = 3\\ln 2$.\n- Inverse : $\\ln\\dfrac{1}{4} = -\\ln\\left(2^{2}\\right) = -2\\ln 2$.\n- Racine carrée : $\\ln\\sqrt{2} = \\dfrac{1}{2}\\ln 2$.\n- Quotient : $\\ln 12 - \\ln 3 = \\ln\\dfrac{12}{3} = \\ln 4 = 2\\ln 2$.\n\n::: resultat\n$\\ln 8 = 3\\ln 2$ ; $\\ln\\frac{1}{4} = -2\\ln 2$ ; $\\ln\\sqrt{2} = \\frac{1}{2}\\ln 2$ ; $\\ln 12 - \\ln 3 = 2\\ln 2$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\ln 12 - \\ln 3 = \\ln 9$ : une **différence** de logarithmes est le logarithme d'un **quotient**.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Simplifier",
+     "partie": "Définition",
+     "enonce": "Écrire $e^{2\\ln 3}$ sous la forme d'un nombre entier.",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "placeholder": "un entier",
+     "explication": "On écrit d'abord l'exposant comme un seul logarithme : $2\\ln 3 = \\ln\\left(3^{2}\\right) = \\ln 9$.\n\nPuis $e^{\\ln a} = a$ pour $a \\gt 0$ :\n\n$$e^{2\\ln 3} = e^{\\ln 9} = 9$$\n\n::: resultat\n$e^{2\\ln 3} = 9$\n:::\n\n::: attention Erreur fréquente\nRépondre $6$ : le facteur $2$ devient un **exposant** ($3^{2}$), pas un multiplicateur.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Règles de calcul",
+     "partie": "Propriétés algébriques",
+     "enonce": "Cocher les égalités **vraies pour tout réel $x \\gt 0$**.",
+     "choix": [
+      "$\\ln\\left(x^{2}\\right) = 2\\ln x$",
+      "$\\ln\\left(e^{3x}\\right) = 3x$",
+      "$\\ln\\dfrac{x}{e} = \\ln x - 1$",
+      "$\\ln(2x) = 2\\ln x$",
+      "$(\\ln x)^{2} = 2\\ln x$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- Puissance (avec $x \\gt 0$) : $\\ln\\left(x^{2}\\right) = 2\\ln x$.\n- $\\ln\\left(e^{X}\\right) = X$ pour tout réel $X$, ici $X = 3x$.\n- Quotient : $\\ln\\dfrac{x}{e} = \\ln x - \\ln e = \\ln x - 1$.\n- Produit : $\\ln(2x) = \\ln 2 + \\ln x$, et non $2\\ln x$ (pour $x = 1$ : $\\ln 2 \\neq 0$).\n- $(\\ln x)^{2}$ est un carré, pas $\\ln\\left(x^{2}\\right)$ : pour $x = e$, $(\\ln e)^{2} = 1$ alors que $2\\ln e = 2$.\n\n::: resultat\nVraies : $\\ln\\left(x^{2}\\right) = 2\\ln x$, $\\ln\\left(e^{3x}\\right) = 3x$ et $\\ln\\frac{x}{e} = \\ln x - 1$.\n:::\n\n::: attention Erreur fréquente\nConfondre $(\\ln x)^{2}$ et $\\ln\\left(x^{2}\\right)$ : seul le second se transforme en $2\\ln x$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Dérivée, variations et limites",
+   "intro": "Dériver ln u, lire le signe de ln x, tangente, croissances comparées et composition.",
+   "duree": 7,
+   "parties": [
+    "Étude de la fonction $\\ln$",
+    "Limites et croissances comparées"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dérivée de ln u",
+     "partie": "Étude de la fonction $\\ln$",
+     "enonce": "Pour tout réel $x$, la dérivée de $f(x) = \\ln\\left(x^{2} + 3\\right)$ est :",
+     "choix": [
+      "$\\dfrac{2x}{x^{2} + 3}$",
+      "$\\dfrac{1}{x^{2} + 3}$",
+      "$\\dfrac{1}{2x}$",
+      "$2x\\ln\\left(x^{2} + 3\\right)$"
+     ],
+     "bonne": 0,
+     "explication": "$u(x) = x^{2} + 3$ est dérivable et strictement positive sur $\\mathbb{R}$, et $(\\ln u)' = \\dfrac{u'}{u}$ avec $u'(x) = 2x$.\n\n::: resultat\n$f'(x) = \\dfrac{2x}{x^{2} + 3}$\n:::\n\n::: attention Erreur fréquente\nOublier $u'$ au numérateur : $\\dfrac{1}{u}$ n'est la dérivée de $\\ln u$ que si $u(x) = x$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Signe de ln x",
+     "partie": "Étude de la fonction $\\ln$",
+     "enonce": "Pour tout réel $x \\in \\,]0\\,;1[$, $\\ln x \\lt 0$.",
+     "reponse": true,
+     "explication": "$\\ln$ est strictement croissante sur $]0\\,;+\\infty[$ et $\\ln 1 = 0$ : pour $0 \\lt x \\lt 1$, $\\ln x \\lt \\ln 1 = 0$.\n\n::: resultat\nVrai : $\\ln x \\lt 0$ sur $]0\\,;1[$, $\\ln 1 = 0$ et $\\ln x \\gt 0$ sur $]1\\,;+\\infty[$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un logarithme est toujours positif : c'est le nombre $x$ qui doit être positif, pas $\\ln x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/b2_corrige.png",
+      "w": 380,
+      "h": 260
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Croissance comparée",
+     "partie": "Limites et croissances comparées",
+     "enonce": "Déterminer $\\lim\\limits_{x \\to +\\infty} \\dfrac{3\\ln x + x}{x}$.",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On sépare le quotient : $\\dfrac{3\\ln x + x}{x} = 3 \\times \\dfrac{\\ln x}{x} + 1$.\n\nPar croissance comparée, $\\lim\\limits_{x \\to +\\infty} \\dfrac{\\ln x}{x} = 0$.\n\n::: resultat\n$\\lim\\limits_{x \\to +\\infty} \\dfrac{3\\ln x + x}{x} = 3 \\times 0 + 1 = 1$\n:::\n\n::: attention Erreur fréquente\nConclure « $\\frac{\\infty}{\\infty}$, donc $1$ » sans calcul, ou « $3\\ln x \\to +\\infty$, donc $+\\infty$ » : il faut séparer et utiliser $\\frac{\\ln x}{x} \\to 0$.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Tangente",
+     "partie": "Étude de la fonction $\\ln$",
+     "enonce": "Une équation de la tangente à la courbe de $\\ln$ au point d'abscisse $e$ est :",
+     "choix": [
+      "$y = \\dfrac{x}{e}$",
+      "$y = x - 1$",
+      "$y = \\dfrac{x}{e} + 1$",
+      "$y = ex - e$"
+     ],
+     "bonne": 0,
+     "explication": "Formule $y = f'(a)(x - a) + f(a)$ avec $a = e$ : $\\ln e = 1$ et $\\ln'(e) = \\dfrac{1}{e}$.\n\n$$y = \\frac{1}{e}(x - e) + 1 = \\frac{x}{e} - 1 + 1$$\n\n::: resultat\n$y = \\dfrac{x}{e}$ : cette tangente passe par l'origine du repère.\n:::\n\n::: attention Erreur fréquente\nRecopier la tangente en $1$ ($y = x - 1$) : la pente dépend du point, ici $\\frac{1}{e}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/b4_corrige.png",
+      "w": 390,
+      "h": 263
+     }
+    },
+    {
+     "id": "b5",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Limites",
+     "partie": "Limites et croissances comparées",
+     "enonce": "Associer chaque limite à sa valeur.",
+     "gauche": [
+      "$\\lim\\limits_{x \\to 0^{+}} x\\ln x$",
+      "$\\lim\\limits_{x \\to 1^{+}} \\ln(x - 1)$",
+      "$\\lim\\limits_{x \\to +\\infty} (x - \\ln x)$",
+      "$\\lim\\limits_{x \\to 0} \\dfrac{\\ln(1 + x)}{x}$"
+     ],
+     "droite": [
+      "$0$",
+      "$-\\infty$",
+      "$+\\infty$",
+      "$1$"
+     ],
+     "explication": "- $x\\ln x$ en $0^{+}$ : croissance comparée, la limite vaut $0$.\n- $\\ln(x - 1)$ en $1^{+}$ : $x - 1 \\to 0^{+}$ et $\\lim\\limits_{X \\to 0^{+}} \\ln X = -\\infty$ (composition).\n- $x - \\ln x$ en $+\\infty$ : forme « $\\infty - \\infty$ » ; on factorise, $x\\left(1 - \\dfrac{\\ln x}{x}\\right)$, et la parenthèse tend vers $1$.\n- $\\dfrac{\\ln(1 + x)}{x}$ en $0$ : nombre dérivé de $x \\mapsto \\ln(1 + x)$ en $0$, égal à $\\dfrac{1}{1 + 0} = 1$.\n\n::: resultat\n$x\\ln x \\to 0$ ; $\\ln(x - 1) \\to -\\infty$ ; $x - \\ln x \\to +\\infty$ ; $\\dfrac{\\ln(1 + x)}{x} \\to 1$.\n:::\n\n::: attention Erreur fréquente\nAppliquer une croissance comparée à une **différence** : on factorise d'abord pour obtenir un produit.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Équations, seuils et étude de fonction",
+   "intro": "Résoudre avec ln, trouver un seuil, étudier une fonction et trancher des vrai-faux du bac.",
+   "duree": 7,
+   "parties": [
+    "Équations, inéquations et seuils",
+    "Étude d'une fonction avec $\\ln$"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Équation ln A = ln B",
+     "partie": "Équations, inéquations et seuils",
+     "enonce": "Résoudre $\\ln(3x - 2) = \\ln(x + 4)$. Donner la solution.",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. Existence : $3x - 2 \\gt 0$ et $x + 4 \\gt 0$, soit $x \\gt \\frac{2}{3}$.\n2. $\\ln$ est strictement croissante : $\\ln A = \\ln B \\iff A = B$, donc $3x - 2 = x + 4$, soit $2x = 6$.\n3. $x = 3$ vérifie bien $x \\gt \\frac{2}{3}$.\n\n::: resultat\n$S = \\{3\\}$\n:::\n\n::: attention Erreur fréquente\nOublier l'étape 1 : une solution de $A = B$ qui rend $A$ ou $B$ négatif doit être rejetée.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Inéquation",
+     "partie": "Équations, inéquations et seuils",
+     "enonce": "L'ensemble des solutions de $\\ln(x - 1) \\lt 2$ est :",
+     "choix": [
+      "$\\left]1\\,;1 + e^{2}\\right[$",
+      "$\\left]-\\infty\\,;1 + e^{2}\\right[$",
+      "$\\left]1\\,;3\\right[$",
+      "$\\left]1 + e^{2}\\,;+\\infty\\right[$"
+     ],
+     "bonne": 0,
+     "explication": "1. Existence : $x - 1 \\gt 0$, soit $x \\gt 1$.\n2. $2 = \\ln\\left(e^{2}\\right)$ et $\\ln$ est strictement croissante : $\\ln(x - 1) \\lt \\ln\\left(e^{2}\\right) \\iff x - 1 \\lt e^{2}$.\n3. On croise : $1 \\lt x \\lt 1 + e^{2}$.\n\n::: resultat\n$S = \\left]1\\,;1 + e^{2}\\right[$ (avec $1 + e^{2} \\approx 8{,}39$).\n:::\n\n::: attention Erreur fréquente\nOublier la condition $x \\gt 1$ (on obtiendrait $]-\\infty\\,;1 + e^{2}[$) ou écrire $x - 1 \\lt 2$ : on compare à $e^{2}$, pas à $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/c2_corrige.png",
+      "w": 372,
+      "h": 260
+     }
+    },
+    {
+     "id": "c3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Seuil",
+     "partie": "Équations, inéquations et seuils",
+     "enonce": "Remettre dans l'ordre la recherche du plus petit entier $n$ tel que $0{,}85^{n} \\lt 0{,}01$.",
+     "etapes": [
+      "$0{,}85^{n} \\lt 0{,}01 \\iff \\ln\\left(0{,}85^{n}\\right) \\lt \\ln 0{,}01$, car $\\ln$ est strictement croissante.",
+      "$\\iff n\\ln 0{,}85 \\lt \\ln 0{,}01$",
+      "$\\iff n \\gt \\dfrac{\\ln 0{,}01}{\\ln 0{,}85}$, car $\\ln 0{,}85 \\lt 0$ : le sens change.",
+      "$\\dfrac{\\ln 0{,}01}{\\ln 0{,}85} \\approx 28{,}3$, donc le plus petit entier est $n = 29$."
+     ],
+     "explication": "Méthode du seuil : on **prend le logarithme**, on utilise $\\ln\\left(q^{n}\\right) = n\\ln q$, puis on divise par $\\ln q$ en surveillant son signe.\n\nContrôle : $0{,}85^{28} \\approx 0{,}010\\,6$ et $0{,}85^{29} \\approx 0{,}009\\,0$.\n\n::: resultat\nLe plus petit entier est $n = 29$.\n:::\n\n::: attention Erreur fréquente\nGarder le sens « $\\lt$ » en divisant par $\\ln 0{,}85$, qui est **négatif** : on obtiendrait $n \\lt 28{,}3$, ce qui est absurde.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Minimum",
+     "partie": "Étude d'une fonction avec $\\ln$",
+     "enonce": "Sur $]0\\,;+\\infty[$, la fonction $f : x \\mapsto x - \\ln x$ admet un minimum égal à :",
+     "choix": [
+      "$1$",
+      "$0$",
+      "$e - 1$",
+      "$-1$"
+     ],
+     "bonne": 0,
+     "explication": "$f'(x) = 1 - \\dfrac{1}{x} = \\dfrac{x - 1}{x}$, du signe de $x - 1$ puisque $x \\gt 0$.\n\n$f$ est décroissante sur $]0\\,;1]$ et croissante sur $[1\\,;+\\infty[$ : le minimum est atteint en $1$.\n\n$$f(1) = 1 - \\ln 1 = 1 - 0$$\n\n::: resultat\nLe minimum de $f$ vaut $1$, atteint en $x = 1$ ; en particulier $x - \\ln x \\ge 1 \\gt 0$.\n:::\n\n::: attention Erreur fréquente\nDonner $0$ en pensant à $\\ln 1 = 0$ : le minimum est la valeur $f(1) = 1 - 0 = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/c4_corrige.png",
+      "w": 334,
+      "h": 260
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vrai ou faux du bac",
+     "partie": "Étude d'une fonction avec $\\ln$",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Pour tout réel $x \\gt 0$, $\\ln x \\le x - 1$.",
+      "L'équation $\\ln x = -5$ n'a pas de solution.",
+      "Pour tout réel $x \\neq 0$, $\\ln\\left(x^{2}\\right) = 2\\ln|x|$.",
+      "La fonction $\\ln$ est convexe sur $]0\\,;+\\infty[$.",
+      "Pour tout réel $x \\gt 0$, $\\ln x \\lt x$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- $d(x) = x - 1 - \\ln x$ a pour minimum $d(1) = 0$ : $\\ln x \\le x - 1$ (la courbe est sous sa tangente en $1$).\n- $\\ln$ prend toutes les valeurs réelles : $\\ln x = -5 \\iff x = e^{-5}$.\n- $x^{2} = |x|^{2}$ avec $|x| \\gt 0$, donc $\\ln\\left(x^{2}\\right) = 2\\ln|x|$ (et non $2\\ln x$, qui n'existe pas pour $x \\lt 0$).\n- $\\ln''(x) = -\\dfrac{1}{x^{2}} \\lt 0$ : $\\ln$ est **concave**.\n- $\\ln x \\le x - 1 \\lt x$.\n\n::: resultat\nVraies : $\\ln x \\le x - 1$, $\\ln\\left(x^{2}\\right) = 2\\ln|x|$ et $\\ln x \\lt x$.\n:::\n\n::: attention Erreur fréquente\nPenser que $\\ln x$ est toujours positif ou qu'il ne peut pas valoir $-5$ : sur $]0\\,;1[$, $\\ln$ prend toutes les valeurs négatives.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/c5_corrige.png",
+      "w": 382,
+      "h": 260
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : étude de f(x) = x ln x − x",
+   "intro": "Une épreuve type bac en 8 questions : calcul exact, dérivée, variations, limites aux bornes, équation et tangente.",
+   "duree": 25,
+   "parties": [
+    "Propriétés algébriques",
+    "Étude de la fonction $\\ln$",
+    "Limites et croissances comparées",
+    "Équations, inéquations et seuils",
+    "Étude d'une fonction avec $\\ln$"
+   ],
+   "contexte": "On considère la fonction $f$ définie sur $]0\\,;+\\infty[$ par\n\n$$f(x) = x\\ln x - x.$$\n\nOn note $\\mathcal{C}_f$ sa courbe représentative. On étudie $f$ : valeurs, dérivée, variations, limites aux bornes, équation $f(x) = 0$ et tangente.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Calcul exact",
+     "partie": "Propriétés algébriques",
+     "enonce": "Calculer la valeur exacte de $f\\left(e^{2}\\right)$.",
+     "nature": "nombre",
+     "reponses": [
+      "e^2"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "$\\ln\\left(e^{2}\\right) = 2$, donc\n\n$$f\\left(e^{2}\\right) = e^{2} \\times 2 - e^{2} = 2e^{2} - e^{2}$$\n\n::: resultat\n$f\\left(e^{2}\\right) = e^{2}$\n:::\n\n::: attention Erreur fréquente\nOublier de retrancher $e^{2}$ (on obtient $2e^{2}$) : $f(x)$ contient deux termes.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dérivée",
+     "partie": "Étude de la fonction $\\ln$",
+     "enonce": "Pour tout $x \\gt 0$, $f'(x)$ est égal à :",
+     "choix": [
+      "$\\ln x$",
+      "$\\ln x + 1$",
+      "$\\dfrac{1}{x} - 1$",
+      "$x\\ln x$"
+     ],
+     "bonne": 0,
+     "explication": "Produit $uv$ avec $u(x) = x$ et $v(x) = \\ln x$ : $(x\\ln x)' = 1 \\times \\ln x + x \\times \\dfrac{1}{x} = \\ln x + 1$.\n\nPuis on dérive $-x$ : $-1$.\n\n$$f'(x) = \\ln x + 1 - 1$$\n\n::: resultat\n$f'(x) = \\ln x$\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $\\ln x + 1$ en oubliant la dérivée du terme $-x$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Variations",
+     "partie": "Étude de la fonction $\\ln$",
+     "enonce": "$f$ est décroissante sur $]0\\,;1]$ et croissante sur $[1\\,;+\\infty[$.",
+     "reponse": true,
+     "explication": "$f'(x) = \\ln x$ : négatif sur $]0\\,;1]$, positif sur $[1\\,;+\\infty[$ (signe de $\\ln x$).\n\n::: resultat\nVrai : $f$ décroît sur $]0\\,;1]$ puis croît sur $[1\\,;+\\infty[$.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Minimum",
+     "partie": "Étude d'une fonction avec $\\ln$",
+     "enonce": "Quelle est la valeur du minimum de $f$ sur $]0\\,;+\\infty[$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "D'après les variations, le minimum est atteint en $x = 1$ :\n\n$$f(1) = 1 \\times \\ln 1 - 1 = 0 - 1$$\n\n::: resultat\nLe minimum de $f$ vaut $-1$, atteint en $x = 1$.\n:::\n\n::: attention Erreur fréquente\nRépondre $1$ : c'est l'abscisse du minimum, pas sa valeur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/x4_corrige.png",
+      "w": 357,
+      "h": 260
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Limite en 0",
+     "partie": "Limites et croissances comparées",
+     "enonce": "Que vaut $\\lim\\limits_{x \\to 0^{+}} f(x)$ ?",
+     "choix": [
+      "$0$",
+      "$-\\infty$",
+      "$-1$",
+      "$+\\infty$"
+     ],
+     "bonne": 0,
+     "explication": "Par croissance comparée, $\\lim\\limits_{x \\to 0^{+}} x\\ln x = 0$ ; et $\\lim\\limits_{x \\to 0^{+}} x = 0$.\n\n::: resultat\n$\\lim\\limits_{x \\to 0^{+}} f(x) = 0 - 0 = 0$ : la courbe part du point $(0\\,;0)$, sans l'atteindre.\n:::\n\n::: attention Erreur fréquente\nRépondre $-\\infty$ parce que $\\ln x \\to -\\infty$ : le facteur $x$ « l'emporte », $x\\ln x \\to 0$.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Limite en +∞",
+     "partie": "Limites et croissances comparées",
+     "enonce": "Remettre dans l'ordre le calcul de $\\lim\\limits_{x \\to +\\infty} f(x)$.",
+     "etapes": [
+      "On a une forme indéterminée « $\\infty - \\infty$ » : on factorise par $x$.",
+      "$f(x) = x\\,(\\ln x - 1)$.",
+      "$\\lim\\limits_{x \\to +\\infty} x = +\\infty$ et $\\lim\\limits_{x \\to +\\infty} (\\ln x - 1) = +\\infty$.",
+      "Par produit, $\\lim\\limits_{x \\to +\\infty} f(x) = +\\infty$."
+     ],
+     "explication": "Méthode : reconnaître la forme indéterminée, **factoriser** pour obtenir un produit, chercher la limite de chaque facteur, puis conclure.\n\n::: resultat\n$\\lim\\limits_{x \\to +\\infty} f(x) = +\\infty$\n:::\n\n::: attention Erreur fréquente\nConclure directement « $+\\infty - \\infty = 0$ » : $\\infty - \\infty$ est une forme indéterminée.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Équation",
+     "partie": "Équations, inéquations et seuils",
+     "enonce": "Résoudre $f(x) = 0$ sur $]0\\,;+\\infty[$. Donner la solution exacte.",
+     "nature": "nombre",
+     "reponses": [
+      "e"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "On factorise : $f(x) = x(\\ln x - 1)$. Comme $x \\gt 0$ :\n\n$$\n\\begin{aligned}\nf(x) = 0 &\\iff \\ln x - 1 = 0 \\\\\n&\\iff \\ln x = 1 \\iff x = e\n\\end{aligned}\n$$\n\n::: resultat\n$S = \\{e\\}$ : $\\mathcal{C}_f$ coupe l'axe des abscisses au point d'abscisse $e \\approx 2{,}72$.\n:::\n\n::: attention Erreur fréquente\nGarder $x = 0$ (produit nul) : $0$ n'appartient pas à l'ensemble de définition $]0\\,;+\\infty[$.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Synthèse",
+     "partie": "Étude d'une fonction avec $\\ln$",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$f(x) \\lt 0$ pour tout $x \\in \\,]0\\,;e[$.",
+      "La tangente à $\\mathcal{C}_f$ au point d'abscisse $e$ a pour équation $y = x - e$.",
+      "$f$ admet un maximum en $x = 1$.",
+      "L'équation $f(x) = -2$ a deux solutions.",
+      "L'équation $f(x) = -0{,}5$ a exactement deux solutions."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "- $f(x) = x(\\ln x - 1)$ avec $x \\gt 0$ et $\\ln x - 1 \\lt 0$ sur $]0\\,;e[$ : $f(x) \\lt 0$.\n- Tangente en $e$ : $f(e) = 0$ et $f'(e) = \\ln e = 1$, donc $y = 1 \\times (x - e) + 0$.\n- En $x = 1$, c'est un **minimum**.\n- Le minimum vaut $-1 \\gt -2$ : $f(x) = -2$ n'a aucune solution.\n- $-0{,}5$ est entre le minimum $-1$ et la limite $0$ en $0^{+}$ : une solution sur $]0\\,;1[$ (où $f$ décroît de $0$ à $-1$), une sur $]1\\,;e[$ (où $f$ croît de $-1$ à $0$).\n\n::: resultat\nVraies : $f \\lt 0$ sur $]0\\,;e[$, la tangente en $e$ est $y = x - e$, et $f(x) = -0{,}5$ a deux solutions.\n:::\n\n::: attention Erreur fréquente\nCompter les solutions sans regarder le minimum : une droite $y = k$ située sous le minimum ne coupe pas la courbe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/86/x8_corrige.png",
+      "w": 404,
+      "h": 260
+     }
+    }
+   ]
+  }
+ ]
+}

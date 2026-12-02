@@ -92,78 +92,46 @@ export function useXP() {
   }
 
   /**
-   * Met à jour instantanément le store utilisateur avec de nouveaux XP
+   * Gain d'XP d'un mini-jeu (ex. Math Run). Le serveur fixe le montant et le
+   * plafond du jour (backend/users/xp.py) : on affiche ce qu'il a réellement
+   * compté, jamais une estimation (au-delà du plafond, il renvoie 0).
+   * Le premier argument est gardé pour la compatibilité ; il n'est plus envoyé.
    */
-  async function updateUserXPInstantly(xpDelta, reason = 'manual_update') {
-    if (xpDelta === null || xpDelta === undefined) return { success: false }
-
+  async function updateUserXPInstantly(_xpDelta, reason = 'math_run') {
     const oldXp = Number(userStore.xp || 0)
     const oldLevel = Number(userStore.level || 0)
-    const newXp = oldXp + Number(xpDelta)
-
-    // Calculer le nouveau niveau avec la même logique que le backend
-    const { level: newLevel, xp_to_next: newXpToNext } = calculateUserLevel(newXp)
-
-    // Mettre à jour le store immédiatement
-    userStore.xp = newXp
-    userStore.level = newLevel
-    userStore.xp_to_next = newXpToNext
-
-    // Forcer la réactivité Vue pour s'assurer que les computed se mettent à jour
-    await nextTick()
-
-    // Synchroniser avec le backend en arrière-plan
     try {
-      await updateUserXP({
-        xp_delta: xpDelta,
-        reason: reason
-      })
-      console.log('✅ XP synchronisé avec le backend:', { xpDelta, reason })
+      const response = await updateUserXP({ reason })
+      const d = response?.data?.data || {}
+      const newXp = Number(d.new_xp ?? oldXp)
+      const calcule = calculateUserLevel(newXp)
+      const newLevel = Number(d.level ?? calcule.level)
+      const newXpToNext = Number(d.xp_to_next ?? calcule.xp_to_next)
+      userStore.xp = newXp
+      userStore.level = newLevel
+      userStore.xp_to_next = newXpToNext
+      await nextTick()
+      const levelUp = newLevel > oldLevel
+      if (levelUp) notificationStore.notifyLevelUp(newLevel, newXp, newXpToNext)
+      return { success: true, xpGained: Number(d.xp_gained || 0), oldXp, newXp, oldLevel, newLevel, levelUp }
     } catch (error) {
-      console.warn('⚠️ Erreur synchronisation XP avec backend:', error)
-      // Continuer même si la synchronisation échoue
-    }
-
-    // Vérifier s'il y a une montée de niveau
-    const levelUp = newLevel > oldLevel
-
-    console.log('📊 XP instantané:', { oldXp, newXp, oldLevel, newLevel, levelUp })
-
-    // Notification de montée de niveau
-    if (levelUp) {
-      notificationStore.notifyLevelUp(newLevel, newXp, newXpToNext)
-    }
-
-    return {
-      success: true,
-      oldXp,
-      newXp,
-      oldLevel,
-      newLevel,
-      levelUp
+      console.warn('⚠️ XP du jeu non enregistrés :', error)
+      return { success: false, xpGained: 0, oldXp, newXp: oldXp, oldLevel, newLevel: oldLevel, levelUp: false }
     }
   }
 
   /**
-   * Gère la complétion d'un quiz avec notification XP
+   * Fin d'un quiz : les XP ont déjà été comptés par le serveur à l'envoi du
+   * résultat ; on relit seulement le total pour mettre l'affichage à jour.
    */
   async function handleQuizCompletion(quizId, xpDelta, attempt = 1, quizTitle = 'Quiz') {
-    // Notification de gain d'XP (moderne dans le header)
-    notificationStore.notifyXPGained(xpDelta, quizTitle, attempt)
-
-    if (xpDelta > 0) {
-      // Mettre à jour instantanément les XP (avec vérification de level up)
-      const updateResult = await updateUserXPInstantly(xpDelta, 'quiz_completion')
-
-      // Rafraîchir les données réelles en arrière-plan (pour confirmation) sans écraser le store
-      const result = await refreshUserXP(true)
-
-      console.log('🎯 Quiz XP:', { quizId, xpGained: xpDelta, attempt, result, updateResult })
-
-      return result
+    const oldLevel = Number(userStore.level || 0)
+    if (xpDelta > 0) notificationStore.notifyXPGained(xpDelta, quizTitle, attempt)
+    const result = await refreshUserXP(false)
+    if (result?.success && result.newLevel > oldLevel) {
+      notificationStore.notifyLevelUp(result.newLevel, result.newXp, result.newXpToNext)
     }
-
-    return { success: true, gainedXp: 0 }
+    return result || { success: false, gainedXp: 0 }
   }
 
   return {

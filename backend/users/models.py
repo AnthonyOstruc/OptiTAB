@@ -363,3 +363,31 @@ class UserNotification(models.Model):
 
     def __str__(self):
         return f"Notification {self.type} → {self.user.email}"
+
+
+class GainXP(models.Model):
+    """Journal des XP gagnés (consigne du 2026-12-02 : XP calculés seulement par le
+    serveur, objectif du jour, série, résumé de la semaine pour les parents).
+
+    Une ligne par gain. `cle` rend un gain unique (ex. « exercice:42:compris ») :
+    le même gain ne peut jamais être donné deux fois. Le barème est dans users/xp.py.
+    """
+    user = models.ForeignKey('CustomUser', on_delete=models.CASCADE, related_name='gains_xp')
+    raison = models.CharField(max_length=30, db_index=True)
+    xp = models.PositiveIntegerField()
+    jour = models.DateField(db_index=True, help_text="Jour (heure de Paris) du gain")
+    cle = models.CharField(max_length=80, blank=True, null=True)
+    donnees = models.JSONField(blank=True, null=True)
+    date_creation = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-date_creation', '-id']
+        verbose_name = "Gain d'XP"
+        verbose_name_plural = "Gains d'XP"
+        indexes = [models.Index(fields=['user', 'jour'])]
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'cle'], name='gainxp_cle_unique_par_eleve'),
+        ]
+
+    def __str__(self):
+        return f"+{self.xp} XP {self.raison} → {self.user_id} ({self.jour})"

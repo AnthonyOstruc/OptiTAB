@@ -271,7 +271,7 @@ const handleTerms = () => {}
 const handlePrivacy = () => {}
 const handleForgotPasswordSubmit = (forgotPasswordData) => {}
 
-// Déclenche la récompense quotidienne de connexion (+1 XP)
+// Compte la connexion du jour (sans XP depuis le 02/12 : la série vient de l’objectif du jour)
 const handleDailyLoginReward = async () => {
   try {
     if (!userStore.isAuthenticated || !userStore.id) return

@@ -133,16 +133,20 @@ async function switchLeaderboard(category) {
   await loadLeaderboard(category)
 }
 
+// XP comptés par le serveur (plafond du jour compris) : on n'additionne que ses réponses.
+let gainsEnCours = []
 function handleCorrectAnswer() {
   if (!canAccessMathRun.value) return
-  xpEarned++
-  updateUserXPInstantly(1, 'math_run')
+  const gain = updateUserXPInstantly(1, 'math_run').then((r) => { xpEarned += r?.xpGained || 0 })
+  gainsEnCours.push(gain)
 }
 
 async function handleGameOver(event) {
   if (!canAccessMathRun.value) return
   const { score, category } = event.detail
   submitMathRunScore(score, category)
+  await Promise.allSettled(gainsEnCours)
+  gainsEnCours = []
   if (userStore.isAuthenticated && xpEarned > 0) {
     xpFlash.value = { visible: true, amount: xpEarned }
     setTimeout(() => { xpFlash.value.visible = false }, 3500)

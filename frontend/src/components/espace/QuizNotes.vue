@@ -1,26 +1,49 @@
 <template>
-  <section v-if="visible" class="es-card qn" :aria-labelledby="idTitre">
-    <div class="es-card__head">
+  <section v-if="visible" ref="carte" class="es-card qn" :aria-labelledby="idTitre">
+    <div class="es-card__head qn-tete">
       <h2 :id="idTitre" class="es-h2">{{ parent ? 'Notes aux quiz' : 'Mes quiz' }}</h2>
-      <span v-if="notes.length" class="qn-moyenne" :title="`Moyenne des dernières notes sur ${notes.length} chapitre${notes.length > 1 ? 's' : ''}`">
-        Moyenne <strong>{{ virgule(moyenne) }}</strong>/20
+      <span
+        v-if="notes.length"
+        :class="['qn-moyenne', `qn-ton--${ton(moyenne)}`]"
+        :title="`Moyenne des dernières notes sur ${notes.length} chapitre${notes.length > 1 ? 's' : ''}`"
+      >
+        Moyenne <strong>{{ virgule(moyenne) }}</strong><small>/20</small>
       </span>
     </div>
-    <div class="es-card__body">
+
+    <div class="es-card__body qn-corps">
       <ul v-if="notes.length" class="qn-liste">
         <li v-for="c in notes.slice(0, 4)" :key="c.id">
-          <component :is="parent ? 'div' : 'router-link'" :to="parent ? undefined : chapitreLink(c.id, 'quiz')" :class="['qn-ligne', { 'qn-ligne--lien': !parent }]">
-            <span :class="['qn-note', `qn-note--${ton(c.quiz.derniere)}`]">
+          <component
+            :is="parent ? 'div' : 'router-link'"
+            :to="parent ? undefined : chapitreLink(c.id, 'quiz')"
+            :class="['qn-ligne', { 'qn-ligne--lien': !parent }]"
+          >
+            <span :class="['qn-note', `qn-ton--${ton(c.quiz.derniere)}`]">
               <strong>{{ virgule(c.quiz.derniere) }}</strong><small>/20</small>
             </span>
-            <span class="qn-ligne__texte">
-              <strong>{{ c.titre }}</strong>
-              <span>
-                {{ depuis(c.quiz.quand) }}
-                <template v-if="c.quiz.essais > 1"> · meilleure {{ virgule(c.quiz.meilleure) }}/20</template>
+
+            <span class="qn-texte">
+              <span class="qn-titre">{{ c.titre }}</span>
+              <span class="qn-meta">
+                <span class="qn-pastilles" role="img" :aria-label="`${nbFaits(c)} quiz faits sur ${QUIZ_PAR_CHAPITRE}`">
+                  <i
+                    v-for="n in QUIZ_PAR_CHAPITRE"
+                    :key="n"
+                    :class="['qn-pastille', pastille(c, n)]"
+                    :title="infoQuiz(c, n)"
+                  ></i>
+                </span>
+                <span>{{ nbFaits(c) }}/{{ QUIZ_PAR_CHAPITRE }} · {{ depuis(c.quiz.quand) }}</span>
               </span>
-              <span v-if="c.quiz.a_revoir?.length" class="qn-revoir" v-html="`À revoir : ${c.quiz.a_revoir.map(inline).join(', ')}`"></span>
+              <span v-if="c.quiz.a_revoir?.length" class="qn-revoir">
+                <span class="qn-revoir__txt" v-html="`À revoir : ${inline(c.quiz.a_revoir[0])}`"></span>
+                <span v-if="c.quiz.a_revoir.length > 1" class="qn-revoir__plus" :title="`${c.quiz.a_revoir.length} parties à revoir`">
+                  +{{ c.quiz.a_revoir.length - 1 }}
+                </span>
+              </span>
             </span>
+
             <ChevronRightIcon v-if="!parent" class="qn-chev" aria-hidden="true" />
           </component>
         </li>
@@ -33,34 +56,44 @@
           <span>Les notes sur 20 des quiz de chapitre apparaîtront ici.</span>
         </template>
         <template v-else>
-          <strong>Teste-toi en 15 minutes</strong>
-          <span>Un quiz par chapitre, corrigé tout de suite, avec une note sur 20.</span>
+          <strong>Teste-toi en 5 minutes</strong>
+          <span>3 quiz de 5 questions et une épreuve de synthèse par chapitre, corrigés tout de suite, notés sur 20.</span>
           <router-link v-if="suggestion" :to="chapitreLink(suggestion.id, 'quiz')" class="es-btn es-btn--sm es-btn--green qn-vide__btn">
             Quiz : {{ suggestion.titre }}
           </router-link>
         </template>
       </div>
+
+      <router-link v-if="lienBulletin && notes.length" :to="lienBulletin" class="es-link qn-bulletin">
+        <DocumentChartBarIcon aria-hidden="true" />
+        Voir le bulletin complet
+      </router-link>
     </div>
   </section>
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, watch } from 'vue'
-import { BoltIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
-import { aUnQuiz } from '@/data/quiz'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { BoltIcon, ChevronRightIcon, DocumentChartBarIcon } from '@heroicons/vue/24/outline'
+import { QUIZ_PAR_CHAPITRE, aUnQuiz } from '@/data/quiz'
 import { chapitreLink } from '@/config/espace'
 import { depuis } from '@/utils/espaceFormat'
 import { renderInline } from '@/utils/optitabDoc'
+import { typesetElements } from '@/utils/scientificRenderer'
 
-// Notes des quiz de chapitre (tableau de bord élève et suivi parent) : dernière
-// note de chaque chapitre, la meilleure si plusieurs passages, moyenne générale.
+// Notes des quiz de chapitre (tableau de bord élève, suivi parent et professeur) :
+// dernière note de chaque chapitre (moyenne de ses quiz passés, comme au bulletin),
+// une pastille par quiz (1, 2, 3, épreuve), la première partie à revoir.
 const props = defineProps({
   chapitres: { type: Array, default: () => [] },
   parent: { type: Boolean, default: false },
   // chapitre proposé en premier quand aucun quiz n'est encore fait
-  prefere: { type: [Number, String], default: null }
+  prefere: { type: [Number, String], default: null },
+  // page du bulletin complet (élève : /bulletin ; parent : /child/<id>/bulletin)
+  lienBulletin: { type: [String, Object], default: null }
 })
 
+const carte = ref(null)
 const idTitre = `qn-${Math.random().toString(36).slice(2, 8)}`
 const notes = computed(() => props.chapitres
   .filter((c) => c.quiz)
@@ -72,16 +105,31 @@ const suggestion = computed(() => avecQuiz.value.find((c) => String(c.id) === St
 const visible = computed(() => notes.value.length > 0 || (!props.parent && avecQuiz.value.length > 0))
 
 const virgule = (n) => (Math.round(n * 10) / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 })
+// Mêmes seuils que le bulletin et l'onglet Quiz : 14 et 10
 const ton = (n) => (n >= 14 ? 'ok' : n >= 10 ? 'moyen' : 'faible')
 const inline = (t) => renderInline(t || '')
+
+const noteQuiz = (c, n) => c.quiz?.par_quiz?.[String(n)]?.derniere ?? null
+const nbFaits = (c) => (c.quiz?.par_quiz ? Object.keys(c.quiz.par_quiz).length : (c.quiz?.faits || [1]).length)
+function pastille(c, n) {
+  const note = noteQuiz(c, n)
+  if (note !== null) return `qn-ton--${ton(note)}`
+  // ancien format sans détail par quiz : seulement « fait / pas fait »
+  if (!c.quiz?.par_quiz && (c.quiz?.faits || [1]).includes(n)) return 'qn-ton--fait'
+  return 'qn-pastille--vide'
+}
+function infoQuiz(c, n) {
+  const nom = n === QUIZ_PAR_CHAPITRE ? 'Épreuve de synthèse' : `Quiz ${n}`
+  const note = noteQuiz(c, n)
+  return note !== null ? `${nom} : ${virgule(note)}/20` : `${nom} : pas encore fait`
+}
 
 // Les noms de parties peuvent contenir une formule ($e^{u}$)
 async function composer() {
   await nextTick()
-  const mj = window.MathJax
-  const el = document.getElementById(idTitre)?.closest('.qn')
+  if (!carte.value) return
   try {
-    if (el && mj?.typesetPromise) await mj.typesetPromise([el])
+    await typesetElements([carte.value])
   } catch {
     /* texte laissé tel quel */
   }
@@ -91,7 +139,16 @@ watch(notes, composer)
 </script>
 
 <style scoped>
+.qn {
+  min-width: 0;
+}
+
+.qn-tete {
+  align-items: baseline;
+}
+
 .qn-moyenne {
+  flex-shrink: 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--es-muted);
@@ -99,30 +156,76 @@ watch(notes, composer)
 }
 
 .qn-moyenne strong {
-  font-size: 16px;
-  color: var(--es-ink);
+  margin-left: 2px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ton);
 }
 
+.qn-moyenne small {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.qn-corps {
+  padding-top: 10px;
+}
+
+/* Une colonne qui ne s'élargit jamais au-delà de la carte */
 .qn-liste {
   display: grid;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.qn-liste li {
+  min-width: 0;
+}
+
+.qn-liste li + li {
+  border-top: 1px solid var(--es-line);
 }
 
 .qn-ligne {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 6px;
+  min-width: 0;
+  margin: 0 -8px;
+  padding: 10px 8px;
   border-radius: 12px;
   color: inherit;
   text-decoration: none;
+  transition: background-color 0.15s ease;
 }
 
 .qn-ligne--lien:hover {
   background: var(--es-bg);
+}
+
+/* Couleurs selon la note (vert ≥ 14, bleu ≥ 10, orange en dessous) */
+.qn-ton--ok {
+  --ton: var(--es-green-700);
+  --ton-fond: var(--es-green-50);
+  --ton-plein: var(--es-green);
+}
+
+.qn-ton--moyen {
+  --ton: var(--es-navy);
+  --ton-fond: var(--es-navy-50);
+  --ton-plein: var(--es-navy);
+}
+
+.qn-ton--faible {
+  --ton: var(--es-orange-700);
+  --ton-fond: var(--es-orange-50);
+  --ton-plein: var(--es-orange);
+}
+
+.qn-ton--fait {
+  --ton-plein: var(--es-navy);
 }
 
 .qn-note {
@@ -130,10 +233,12 @@ watch(notes, composer)
   align-items: baseline;
   justify-content: center;
   flex-shrink: 0;
-  min-width: 64px;
-  padding: 8px 6px;
+  width: 60px;
+  padding: 9px 4px;
   border-radius: 12px;
+  background: var(--ton-fond);
   line-height: 1;
+  color: var(--ton);
 }
 
 .qn-note strong {
@@ -147,41 +252,79 @@ watch(notes, composer)
   opacity: 0.8;
 }
 
-.qn-note--ok {
-  background: var(--es-green-50);
-  color: var(--es-green-700);
-}
-
-.qn-note--moyen {
-  background: var(--es-navy-50);
-  color: var(--es-navy);
-}
-
-.qn-note--faible {
-  background: var(--es-orange-50);
-  color: var(--es-orange-700);
-}
-
-.qn-ligne__texte {
+.qn-texte {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
-  font-size: 13px;
-  color: var(--es-muted);
 }
 
-.qn-ligne__texte strong {
+/* Titre du chapitre : deux lignes au plus, jamais hors de la carte */
+.qn-titre {
+  display: -webkit-box;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--es-ink);
+  overflow-wrap: anywhere;
+}
+
+.qn-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--es-muted);
+  white-space: nowrap;
+}
+
+.qn-pastilles {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 3px;
+}
+
+.qn-pastille {
+  width: 14px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ton-plein, var(--es-line));
+}
+
+.qn-pastille--vide {
+  background: var(--es-line);
+}
+
+.qn-revoir {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--es-orange-700);
+}
+
+.qn-revoir__txt {
+  min-width: 0;
+  overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-.qn-revoir {
-  color: var(--es-orange-700);
+.qn-revoir__plus {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--es-orange-50);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .qn-chev {
@@ -224,10 +367,29 @@ watch(notes, composer)
   height: 22px;
 }
 
+/* Titre de chapitre long : le bouton passe sur deux lignes au lieu de couper le texte */
 .qn-vide__btn {
   max-width: 100%;
+  height: auto;
   margin-top: 10px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+}
+
+.qn-bulletin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qn-bulletin svg {
+  width: 18px;
+  height: 18px;
 }
 </style>

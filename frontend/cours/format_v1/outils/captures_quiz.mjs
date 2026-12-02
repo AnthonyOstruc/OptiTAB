@@ -25,6 +25,23 @@ const page = await browser.newPage({ viewport, deviceScaleFactor: 2 })
 const erreurs = []
 page.on('console', (m) => { if (m.type() === 'error') erreurs.push(m.text().slice(0, 200)) })
 page.on('pageerror', (e) => erreurs.push(String(e).slice(0, 200)))
+// Canal de rechargement de Vite coupé : une écriture de fichier pendant la capture (autre session,
+// construire_quiz.py) ne recharge plus la page en plein passage (astuce de la session optitabv2-e1, 02/12).
+await page.addInitScript(() => {
+  const N = window.WebSocket
+  window.WebSocket = function (u, p) {
+    if (String(p || '').includes('vite')) {
+      const m = new EventTarget()
+      m.readyState = 1
+      m.send = () => {}
+      m.close = () => {}
+      setTimeout(() => m.dispatchEvent(new Event('open')), 0)
+      return m
+    }
+    return new N(u, p)
+  }
+  Object.assign(window.WebSocket, { OPEN: 1, CLOSED: 3, CONNECTING: 0, CLOSING: 2 })
+})
 
 let n = 0
 const problemes = []
@@ -45,52 +62,69 @@ async function photo(nom) {
 }
 
 await page.goto(`${BASE}/apercu/quiz/${id}`, { waitUntil: 'domcontentloaded' })
-await page.waitForSelector('.cq-accueil', { timeout: 60000 })
+await page.waitForSelector('.cq-quizs', { timeout: 60000 })
 // Le bandeau des cookies n'appartient pas au quiz : masqué pour les captures
 await page.addStyleTag({ content: '.cookie-consent-root{display:none!important}' })
-await photo('accueil')
-await page.click('.cq-go')
+await photo('liste_des_quiz')
 
-for (let k = 1; k <= 60; k += 1) {
-  const q = await page.$('.qq')
-  if (!q) break
-  const bien = k % 2 === 1
-  await photo(`q${k}_enonce`)
-  // Une question sur cinq : bouton « Je ne sais pas »
-  if (k % 5 === 0) {
-    await page.click('.qq-actions .es-btn--ghost')
-    await photo(`q${k}_je_ne_sais_pas`)
-    await page.click('.qq-actions .es-btn')
-    continue
+// 3 quiz de 5 questions (format du 2026-12-02) : on les joue l'un après l'autre
+const nbQuiz = (await page.$$('.cq-quiz')).length
+let k = 0
+for (let numero = 1; numero <= nbQuiz; numero += 1) {
+  if (numero === 1) {
+    await (await page.$$('.cq-quiz__go'))[0].click()
+  } else {
+    // bouton « Quiz suivant » de l'écran de résultat
+    await page.click('.cq-fin__actions .es-btn--green')
   }
-  // Répondre selon le type présent à l'écran
-  if (await page.$('.qq-choix')) {
-    const opts = await page.$$('.qq-choix .qq-option')
-    await opts[bien ? 0 : opts.length - 1].click()
-  } else if (await page.$('.qq-vf')) {
-    await (await page.$$('.qq-vf .qq-option'))[bien ? 0 : 1].click()
-  } else if (await page.$('.qq-saisie')) {
-    const expression = /calculatrice/.test(await page.innerText('.qq-consigne'))
-    await page.fill('.qq-champ input', expression ? (bien ? 'xe^x' : 'e^2x') : (bien ? '3' : '1/2'))
-    await page.waitForTimeout(400)
-    await photo(`q${k}_saisie`)
-  } else if (await page.$('.qq-assoc')) {
-    const lignes = await page.$$('.qq-ligne')
-    for (const [i, l] of lignes.entries()) {
-      const b = await l.$$('.qq-lettre-btn')
-      await b[i % b.length].click()
+  for (let j = 1; j <= 20; j += 1) {
+    const q = await page.$('.qq')
+    if (!q) break
+    k += 1
+    const bien = k % 2 === 1
+    await photo(`quiz${numero}_q${j}_enonce`)
+    // Une question sur cinq : bouton « Je ne sais pas »
+    if (k % 5 === 0) {
+      await page.click('.qq-actions .es-btn--ghost')
+      await photo(`quiz${numero}_q${j}_je_ne_sais_pas`)
+      await page.click('.qq-actions .es-btn')
+      continue
     }
+    // Répondre selon le type présent à l'écran
+    if (await page.$('.qq-choix')) {
+      const opts = await page.$$('.qq-choix .qq-option')
+      await opts[bien ? 0 : opts.length - 1].click()
+    } else if (await page.$('.qq-vf')) {
+      await (await page.$$('.qq-vf .qq-option'))[bien ? 0 : 1].click()
+    } else if (await page.$('.qq-saisie')) {
+      const expression = /calculatrice/.test(await page.innerText('.qq-consigne'))
+      await page.fill('.qq-champ input', expression ? (bien ? 'xe^x' : 'e^2x') : (bien ? '3' : '1/2'))
+      await page.waitForTimeout(400)
+      await photo(`quiz${numero}_q${j}_saisie`)
+    } else if (await page.$('.qq-assoc')) {
+      const lignes = await page.$$('.qq-ligne')
+      for (const [i, l] of lignes.entries()) {
+        const b = await l.$$('.qq-lettre-btn')
+        await b[i % b.length].click()
+      }
+    }
+    const valider = await page.$('.qq-actions .es-btn:not(.es-btn--ghost):not([disabled])')
+    if (!valider) { problemes.push(`quiz ${numero} q${j} : impossible de valider`); break }
+    await valider.click()
+    await photo(`quiz${numero}_q${j}_correction`)
+    await page.click('.qq-actions .es-btn')
   }
-  const valider = await page.$('.qq-actions .es-btn:not(.es-btn--ghost):not([disabled])')
-  if (!valider) { problemes.push(`q${k} : impossible de valider`); break }
-  await valider.click()
-  await photo(`q${k}_correction`)
-  await page.click('.qq-actions .es-btn')
+  await page.waitForSelector('.cq-fin', { timeout: 10000 })
+  await photo(`quiz${numero}_resultat`)
 }
-await page.waitForSelector('.cq-fin', { timeout: 10000 })
-await photo('resultat')
-await browser.close()
+// retour à la liste : meilleures notes affichées
+await page.click('.cq-fin__actions .es-btn--ghost:last-child')
+await page.waitForSelector('.cq-quizs', { timeout: 10000 })
+await photo('liste_apres')
 
+// bilan AVANT la fermeture : sous Windows, browser.close() reste parfois bloqué
 for (const e of erreurs) problemes.push(`console : ${e}`)
 console.log(`${n} captures dans ${dossier}`)
 console.log(problemes.length ? problemes.map((p) => '✗ ' + p).join('\n') : '✓ aucun problème détecté')
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))])
+process.exit(problemes.length ? 1 : 0)

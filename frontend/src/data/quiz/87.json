@@ -1,0 +1,495 @@
+{
+ "notion": 87,
+ "titre": "Dérivation et convexité",
+ "parties": [
+  "Dérivée d'une fonction composée",
+  "Dérivée seconde et convexité",
+  "Point d'inflexion",
+  "Convexité et inégalités",
+  "Étude complète et dérivabilité"
+ ],
+ "quiz": [
+  {
+   "titre": "Dériver une fonction composée",
+   "intro": "Composer deux fonctions, puis dériver e^u, √u, 1/u et u^n sans oublier u'.",
+   "duree": 6,
+   "parties": [
+    "Dérivée d'une fonction composée"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Composée",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "On pose $u(x) = 2x - 1$ et $v(x) = x^{2}$. Pour tout réel $x$, $(v \\circ u)(x)$ est égal à :",
+     "choix": [
+      "$(2x - 1)^{2}$",
+      "$2x^{2} - 1$",
+      "$2(x - 1)^{2}$",
+      "$(2x - 1)\\,x^{2}$"
+     ],
+     "bonne": 0,
+     "explication": "$(v \\circ u)(x) = v\\big(u(x)\\big)$ : on applique **d'abord $u$**, puis $v$ au résultat.\n\n$x \\;\\longmapsto\\; u(x) = 2x - 1 \\;\\longmapsto\\; v(2x - 1) = (2x - 1)^{2}$\n\n::: resultat\n$(v \\circ u)(x) = (2x - 1)^{2}$\n:::\n\n::: attention Erreur fréquente\nAppliquer les fonctions dans l'autre ordre : $(u \\circ v)(x) = 2x^{2} - 1$, c'est une autre fonction.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/a1_corrige.png",
+      "w": 409,
+      "h": 90
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Dérivée de eᵘ",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "$f(x) = e^{3x - 2}$. Écrire $f'(x)$.",
+     "nature": "expression",
+     "variable": "x",
+     "reponses": [
+      "3e^(3x-2)"
+     ],
+     "placeholder": "une expression en x",
+     "explication": "Forme $e^{u}$ avec $u(x) = 3x - 2$ et $u'(x) = 3$ : $\\left(e^{u}\\right)' = u'\\,e^{u}$.\n\n::: resultat\n$f'(x) = 3e^{3x - 2}$\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $u'(x) = 3$ : la dérivée de $e^{3x - 2}$ n'est pas $e^{3x - 2}$.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Dériver une composée",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "Associer chaque fonction à sa dérivée.",
+     "gauche": [
+      "$\\sqrt{x^{2} + 5}$",
+      "$e^{-x^{2}}$",
+      "$\\dfrac{1}{3x + 1}$",
+      "$(1 - x)^{3}$"
+     ],
+     "droite": [
+      "$\\dfrac{x}{\\sqrt{x^{2} + 5}}$",
+      "$-2x\\,e^{-x^{2}}$",
+      "$-\\dfrac{3}{(3x + 1)^{2}}$",
+      "$-3(1 - x)^{2}$"
+     ],
+     "explication": "On repère la fonction intérieure $u$, on calcule $u'$, puis on applique la formule.\n\n- $\\left(\\sqrt{u}\\right)' = \\dfrac{u'}{2\\sqrt{u}}$ avec $u' = 2x$ : $\\dfrac{2x}{2\\sqrt{x^{2} + 5}} = \\dfrac{x}{\\sqrt{x^{2} + 5}}$.\n- $\\left(e^{u}\\right)' = u'e^{u}$ avec $u' = -2x$.\n- $\\left(\\dfrac{1}{u}\\right)' = -\\dfrac{u'}{u^{2}}$ avec $u' = 3$.\n- $\\left(u^{3}\\right)' = 3u'u^{2}$ avec $u' = -1$.\n\n::: resultat\n$\\sqrt{x^{2} + 5} \\to \\dfrac{x}{\\sqrt{x^{2} + 5}}$ ; $e^{-x^{2}} \\to -2x\\,e^{-x^{2}}$ ; $\\dfrac{1}{3x + 1} \\to -\\dfrac{3}{(3x + 1)^{2}}$ ; $(1 - x)^{3} \\to -3(1 - x)^{2}$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe de $u'$ : pour $(1 - x)^{3}$, $u'(x) = -1$, d'où le « $-$ ».\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Dérivée de √u",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "La dérivée de $x \\mapsto \\sqrt{x^{2} + 4}$ est $x \\mapsto \\dfrac{1}{2\\sqrt{x^{2} + 4}}$.",
+     "reponse": false,
+     "explication": "$\\left(\\sqrt{u}\\right)' = \\dfrac{u'}{2\\sqrt{u}}$ : il manque $u'(x) = 2x$ au numérateur.\n\n$$\\frac{2x}{2\\sqrt{x^{2} + 4}} = \\frac{x}{\\sqrt{x^{2} + 4}}$$\n\n::: resultat\nFaux : la dérivée est $x \\mapsto \\dfrac{x}{\\sqrt{x^{2} + 4}}$.\n:::\n\n::: attention Erreur fréquente\nDériver seulement la fonction extérieure ($\\sqrt{\\phantom{x}}$) en oubliant de multiplier par la dérivée de l'intérieur.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Composée en cascade",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "$f(x) = \\sqrt{1 + e^{2x}}$. Calculer la valeur exacte de $f'(0)$.",
+     "nature": "nombre",
+     "reponses": [
+      "sqrt(2)/2"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "$u(x) = 1 + e^{2x}$, donc $u'(x) = 2e^{2x}$ (forme $e^{u}$ à l'intérieur).\n\n$$f'(x) = \\frac{2e^{2x}}{2\\sqrt{1 + e^{2x}}} = \\frac{e^{2x}}{\\sqrt{1 + e^{2x}}}$$\n\nEn $0$ : $f'(0) = \\dfrac{1}{\\sqrt{2}}$.\n\n::: resultat\n$f'(0) = \\dfrac{\\sqrt{2}}{2}$\n:::\n\n::: attention Erreur fréquente\nÉcrire $u'(x) = e^{2x}$ : la dérivée de $e^{2x}$ est $2e^{2x}$, il y a deux composées emboîtées.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Dérivée seconde, convexité et inflexion",
+   "intro": "Reconnaître une fonction convexe, lire la courbe de f', trouver un point d'inflexion.",
+   "duree": 7,
+   "parties": [
+    "Dérivée seconde et convexité",
+    "Point d'inflexion"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître une fonction convexe",
+     "partie": "Dérivée seconde et convexité",
+     "enonce": "Laquelle de ces courbes représente une fonction **convexe sur $[-2\\,;2]$** ?",
+     "choix_figures": [
+      {
+       "src": "/quiz/87/b1_a.png",
+       "w": 240,
+       "h": 214
+      },
+      {
+       "src": "/quiz/87/b1_b.png",
+       "w": 240,
+       "h": 214
+      },
+      {
+       "src": "/quiz/87/b1_c.png",
+       "w": 240,
+       "h": 214
+      },
+      {
+       "src": "/quiz/87/b1_d.png",
+       "w": 240,
+       "h": 214
+      }
+     ],
+     "bonne": 0,
+     "explication": "Une fonction convexe a une courbe « en creux » : elle est **au-dessus de ses tangentes** et **en dessous de ses sécantes**.\n\n- Une courbe « en bosse » est concave.\n- Une courbe qui change de courbure (point d'inflexion) n'est ni convexe ni concave sur tout l'intervalle.\n\n::: resultat\nLa courbe en creux sur tout $[-2\\,;2]$ est celle d'une fonction convexe.\n:::\n\n::: attention Erreur fréquente\nConfondre convexe et croissante : une courbe convexe peut descendre puis remonter.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/b1_corrige.png",
+      "w": 334,
+      "h": 246
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Dérivée seconde",
+     "partie": "Dérivée seconde et convexité",
+     "enonce": "$f(x) = x^{3} - 6x^{2} + 1$. Calculer $f''(1)$.",
+     "nature": "nombre",
+     "reponses": [
+      "-6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "On dérive deux fois : $f'(x) = 3x^{2} - 12x$, puis $f''(x) = 6x - 12$.\n\n$$f''(1) = 6 - 12$$\n\n::: resultat\n$f''(1) = -6$ : $f$ est concave au voisinage de $1$.\n:::\n\n::: attention Erreur fréquente\nDonner $f'(1) = -9$ : on demande la dérivée **seconde**.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Lire la courbe de f'",
+     "partie": "Dérivée seconde et convexité",
+     "enonce": "La figure représente la courbe de la **dérivée** $f'$ d'une fonction $f$ définie sur $\\mathbb{R}$. Sur quel intervalle $f$ est-elle convexe ?",
+     "figure": {
+      "src": "/quiz/87/b3_enonce.png",
+      "w": 334,
+      "h": 260
+     },
+     "choix": [
+      "$]-\\infty\\,;1]$",
+      "$[1\\,;+\\infty[$",
+      "$\\left[1 - \\sqrt{2}\\,;1 + \\sqrt{2}\\right]$",
+      "$\\mathbb{R}$"
+     ],
+     "bonne": 0,
+     "explication": "$f$ est convexe là où $f'$ est **croissante**. Sur la figure, $f'$ croît jusqu'à son maximum en $x = 1$, puis décroît.\n\n::: resultat\n$f$ est convexe sur $]-\\infty\\,;1]$ et concave sur $[1\\,;+\\infty[$ ; le point d'abscisse $1$ est un point d'inflexion.\n:::\n\n::: attention Erreur fréquente\nRegarder le **signe** de $f'$ (positive entre $1 - \\sqrt{2}$ et $1 + \\sqrt{2}$) : il donne les variations de $f$, pas sa convexité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/b3_corrige.png",
+      "w": 334,
+      "h": 258
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Point d'inflexion",
+     "partie": "Point d'inflexion",
+     "enonce": "$f(x) = x\\,e^{x}$. Donner l'abscisse du point d'inflexion de sa courbe.",
+     "nature": "nombre",
+     "reponses": [
+      "-2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$f'(x) = e^{x} + x\\,e^{x} = (x + 1)e^{x}$, puis $f''(x) = e^{x} + (x + 1)e^{x} = (x + 2)e^{x}$.\n\n$e^{x} \\gt 0$ : $f''(x)$ a le signe de $x + 2$, qui s'annule en $-2$ **en changeant de signe**.\n\n::: resultat\nLe point d'inflexion a pour abscisse $-2$ : $f$ est concave sur $]-\\infty\\,;-2]$ et convexe sur $[-2\\,;+\\infty[$.\n:::\n\n::: attention Erreur fréquente\nRépondre $-1$ : c'est là que $f'$ s'annule (minimum de $f$), pas $f''$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/b4_corrige.png",
+      "w": 362,
+      "h": 274
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Convexité et inflexion",
+     "partie": "Point d'inflexion",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Si $f''(a) = 0$, la courbe de $f$ a un point d'inflexion d'abscisse $a$.",
+      "$x \\mapsto x^{4}$ est convexe sur $\\mathbb{R}$.",
+      "$x \\mapsto e^{-x}$ est convexe sur $\\mathbb{R}$.",
+      "$\\ln$ est convexe sur $]0\\,;+\\infty[$.",
+      "La courbe de $x \\mapsto x^{3}$ traverse sa tangente au point d'abscisse $0$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "- $f''(a) = 0$ ne suffit pas, il faut un **changement de signe** : pour $x^{4}$, $f''(x) = 12x^{2} \\ge 0$ s'annule en $0$ sans changer de signe.\n- $\\left(x^{4}\\right)'' = 12x^{2} \\ge 0$ : convexe.\n- $\\left(e^{-x}\\right)'' = e^{-x} \\gt 0$ : convexe.\n- $\\ln''(x) = -\\dfrac{1}{x^{2}} \\lt 0$ : concave.\n- $\\left(x^{3}\\right)'' = 6x$ change de signe en $0$ : point d'inflexion, la courbe traverse sa tangente $y = 0$.\n\n::: resultat\nVraies : $x^{4}$ et $e^{-x}$ sont convexes, et la courbe de $x^{3}$ traverse sa tangente en $0$.\n:::\n\n::: attention Erreur fréquente\nConclure « point d'inflexion » dès que $f''(a) = 0$ : on vérifie toujours le changement de signe.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Inégalités, position et étude complète",
+   "intro": "Tangentes et inégalités, position d'une courbe, points anguleux, étude avec f' et f''.",
+   "duree": 7,
+   "parties": [
+    "Convexité et inégalités",
+    "Étude complète et dérivabilité"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Convexe et croissante",
+     "partie": "Étude complète et dérivabilité",
+     "enonce": "Une fonction convexe sur $\\mathbb{R}$ est croissante sur $\\mathbb{R}$.",
+     "reponse": false,
+     "explication": "Contre-exemple : $x \\mapsto x^{2}$ est convexe sur $\\mathbb{R}$ ($f'' = 2 \\gt 0$), mais décroissante sur $]-\\infty\\,;0]$.\n\nLa convexité dit que $f'$ est croissante, pas que $f'$ est positive.\n\n::: resultat\nFaux : convexe ne veut pas dire croissante.\n:::\n\n::: attention Erreur fréquente\nConfondre le sens de variation de $f$ (signe de $f'$) et la convexité (signe de $f''$).\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Inégalité par une tangente",
+     "partie": "Convexité et inégalités",
+     "enonce": "La fonction $x \\mapsto \\sqrt{x}$ est concave sur $]0\\,;+\\infty[$ et sa tangente au point d'abscisse $4$ a pour équation $y = \\dfrac{x}{4} + 1$. On en déduit que, pour tout $x \\gt 0$ :",
+     "choix": [
+      "$\\sqrt{x} \\le \\dfrac{x}{4} + 1$",
+      "$\\sqrt{x} \\ge \\dfrac{x}{4} + 1$",
+      "$\\sqrt{x} \\le \\dfrac{x}{4}$",
+      "$\\sqrt{x} = \\dfrac{x}{4} + 1$"
+     ],
+     "bonne": 0,
+     "explication": "Une fonction **concave** a sa courbe **en dessous** de chacune de ses tangentes.\n\nContrôle de la tangente : $\\sqrt{4} = 2$ et $\\left(\\sqrt{x}\\right)' = \\dfrac{1}{2\\sqrt{x}}$ vaut $\\dfrac{1}{4}$ en $4$, d'où $y = \\dfrac{1}{4}(x - 4) + 2 = \\dfrac{x}{4} + 1$.\n\n::: resultat\nPour tout $x \\gt 0$, $\\sqrt{x} \\le \\dfrac{x}{4} + 1$, avec égalité seulement pour $x = 4$.\n:::\n\n::: attention Erreur fréquente\nInverser : « au-dessus des tangentes », c'est pour une fonction **convexe**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/c2_corrige.png",
+      "w": 372,
+      "h": 254
+     }
+    },
+    {
+     "id": "c3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Position courbe et tangente",
+     "partie": "Convexité et inégalités",
+     "enonce": "$f(x) = x^{3} - 3x$. Remettre dans l'ordre l'étude de la position de la courbe par rapport à sa tangente au point d'abscisse $-1$.",
+     "etapes": [
+      "$f(-1) = 2$ et $f'(-1) = 3 \\times 1 - 3 = 0$ : la tangente a pour équation $y = 2$.",
+      "On étudie la différence $d(x) = f(x) - 2 = x^{3} - 3x - 2$.",
+      "On factorise : $d(x) = (x + 1)^{2}(x - 2)$.",
+      "$(x + 1)^{2} \\ge 0$, donc $d(x)$ a le signe de $x - 2$ : courbe sous la tangente sur $]-\\infty\\,;2]$, au-dessus sur $[2\\,;+\\infty[$."
+     ],
+     "explication": "Méthode **par une différence** : équation de la tangente, différence $d(x)$, factorisation (le facteur $(x + 1)^{2}$ traduit le contact en $-1$), signe.\n\nContrôle : $(x + 1)^{2}(x - 2) = \\left(x^{2} + 2x + 1\\right)(x - 2) = x^{3} - 3x - 2$.\n\n::: resultat\nLa courbe est sous sa tangente $y = 2$ sur $]-\\infty\\,;2]$ et au-dessus sur $[2\\,;+\\infty[$.\n:::\n\n::: attention Erreur fréquente\nConclure « au-dessus partout » à cause du carré : il reste le facteur $x - 2$, qui change de signe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/c3_corrige.png",
+      "w": 352,
+      "h": 266
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Point anguleux",
+     "partie": "Étude complète et dérivabilité",
+     "enonce": "En quels points la fonction $x \\mapsto \\left|x^{2} - 4\\right|$ n'est-elle **pas dérivable** ?",
+     "choix": [
+      "En $-2$ et en $2$",
+      "En $0$",
+      "En $4$",
+      "Elle est dérivable sur $\\mathbb{R}$"
+     ],
+     "bonne": 0,
+     "explication": "La valeur absolue peut créer un **point anguleux** là où l'intérieur s'annule en changeant de signe : $x^{2} - 4 = 0 \\iff x = -2$ ou $x = 2$.\n\nEn $2$ : à gauche, $f(x) = 4 - x^{2}$, de pente $-4$ ; à droite, $f(x) = x^{2} - 4$, de pente $4$. Les deux demi-tangentes diffèrent (de même en $-2$).\n\nEn $0$, $f(x) = 4 - x^{2}$ est dérivable, avec $f'(0) = 0$ : c'est un maximum, pas un angle.\n\n::: resultat\n$f$ n'est pas dérivable en $-2$ et en $2$ (points anguleux).\n:::\n\n::: attention Erreur fréquente\nChercher les problèmes en $0$ : avec $|u|$, ce sont les valeurs où $u$ s'**annule** qui sont suspectes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/c4_corrige.png",
+      "w": 344,
+      "h": 250
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Étude avec f' et f''",
+     "partie": "Étude complète et dérivabilité",
+     "enonce": "$f(x) = x^{3} - 3x^{2}$ sur $\\mathbb{R}$. Cocher les affirmations **vraies**.",
+     "choix": [
+      "$f$ est concave sur $]-\\infty\\,;1]$.",
+      "$f$ admet un maximum local en $0$.",
+      "Le point d'inflexion de la courbe a pour coordonnées $(1\\,;-2)$.",
+      "$f$ est convexe sur $\\mathbb{R}$.",
+      "$f'(2) = 0$, donc la courbe a un point d'inflexion d'abscisse $2$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "$f'(x) = 3x^{2} - 6x = 3x(x - 2)$ et $f''(x) = 6x - 6 = 6(x - 1)$.\n\n- $f''(x) \\le 0$ pour $x \\le 1$ : concave sur $]-\\infty\\,;1]$ ; convexe sur $[1\\,;+\\infty[$, donc pas sur $\\mathbb{R}$.\n- $f'$ est positive avant $0$, négative entre $0$ et $2$ : maximum local $f(0) = 0$.\n- $f''$ change de signe en $1$ et $f(1) = 1 - 3 = -2$ : inflexion en $(1\\,;-2)$.\n- $f'(2) = 0$ donne un **minimum** local, pas un point d'inflexion (c'est $f''$ qui compte).\n\n::: resultat\nVraies : concave sur $]-\\infty\\,;1]$, maximum local en $0$, point d'inflexion $(1\\,;-2)$.\n:::\n\n::: attention Erreur fréquente\nConfondre les rôles : $f'$ donne les **variations** et les extremums, $f''$ la **convexité** et les points d'inflexion.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/c5_corrige.png",
+      "w": 334,
+      "h": 257
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la courbe de Lorenz",
+   "intro": "Une épreuve type bac en 8 questions : dérivée d'un produit avec une composée, dérivée seconde, convexité, position par rapport à une droite et à une tangente.",
+   "duree": 25,
+   "parties": [
+    "Dérivée d'une fonction composée",
+    "Dérivée seconde et convexité",
+    "Point d'inflexion",
+    "Convexité et inégalités"
+   ],
+   "contexte": "Dans un pays, on classe la population de la plus pauvre à la plus riche. La **courbe de Lorenz** associe à la proportion $x$ de la population la plus pauvre ($0 \\le x \\le 1$) la proportion $L(x)$ des richesses totales qu'elle possède. On modélise :\n\n$$L(x) = x\\,e^{x - 1}, \\qquad x \\in [0\\,;1].$$\n\nLa droite d'équation $y = x$ est la **droite d'égalité** : sur elle, chaque part de la population possède la même part des richesses.",
+   "contexte_figure": {
+    "src": "/quiz/87/ex_contexte.png",
+    "w": 308,
+    "h": 284
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Valeur",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "Calculer $L(1)$.",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$L(1) = 1 \\times e^{1 - 1} = 1 \\times e^{0} = 1$.\n\n::: resultat\n$L(1) = 1$ : la population entière possède $100\\,\\%$ des richesses, comme il se doit.\n:::\n\n::: attention Erreur fréquente\nCalculer $e^{1}$ au lieu de $e^{1 - 1}$ : l'exposant est $x - 1$.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dérivée",
+     "partie": "Dérivée d'une fonction composée",
+     "enonce": "Pour tout $x \\in [0\\,;1]$, $L'(x)$ est égal à :",
+     "choix": [
+      "$(x + 1)\\,e^{x - 1}$",
+      "$e^{x - 1}$",
+      "$x\\,e^{x - 1}$",
+      "$(x - 1)\\,e^{x - 1}$"
+     ],
+     "bonne": 0,
+     "explication": "Produit $uv$ avec $u(x) = x$ et $v(x) = e^{x - 1}$ : $u'(x) = 1$ et, par composée, $v'(x) = 1 \\times e^{x - 1}$.\n\n$$L'(x) = 1 \\times e^{x - 1} + x\\,e^{x - 1}$$\n\n::: resultat\n$L'(x) = (x + 1)\\,e^{x - 1}$\n:::\n\n::: attention Erreur fréquente\nDériver seulement l'exponentielle ($x\\,e^{x - 1}$) : $L$ est un **produit**, on applique $(uv)' = u'v + uv'$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Variations",
+     "partie": "Dérivée seconde et convexité",
+     "enonce": "La fonction $L$ est croissante sur $[0\\,;1]$.",
+     "reponse": true,
+     "explication": "Pour $x \\in [0\\,;1]$ : $x + 1 \\gt 0$ et $e^{x - 1} \\gt 0$, donc $L'(x) \\gt 0$.\n\n::: resultat\nVrai : $L$ est strictement croissante sur $[0\\,;1]$ (plus on prend de monde, plus la part des richesses augmente).\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Dérivée seconde",
+     "partie": "Dérivée seconde et convexité",
+     "enonce": "Calculer la valeur exacte de $L''(0)$.",
+     "nature": "nombre",
+     "reponses": [
+      "2/e"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "On dérive $L'(x) = (x + 1)e^{x - 1}$ comme un produit :\n\n$$L''(x) = 1 \\times e^{x - 1} + (x + 1)e^{x - 1} = (x + 2)\\,e^{x - 1}$$\n\nEn $0$ : $L''(0) = 2\\,e^{-1}$.\n\n::: resultat\n$L''(0) = \\dfrac{2}{e}$\n:::\n\n::: attention Erreur fréquente\nPrendre $e^{0} = 1$ : en $x = 0$, l'exposant vaut $0 - 1 = -1$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Convexité",
+     "partie": "Point d'inflexion",
+     "enonce": "Sur $[0\\,;1]$, la fonction $L$ est :",
+     "choix": [
+      "convexe, sans point d'inflexion",
+      "concave",
+      "convexe puis concave, avec un point d'inflexion",
+      "ni convexe ni concave"
+     ],
+     "bonne": 0,
+     "explication": "$L''(x) = (x + 2)e^{x - 1}$ : sur $[0\\,;1]$, $x + 2 \\gt 0$ et $e^{x - 1} \\gt 0$, donc $L''(x) \\gt 0$.\n\n$L''$ ne s'annule pas sur $[0\\,;1]$ : pas de changement de signe, donc pas de point d'inflexion.\n\n::: resultat\n$L$ est convexe sur $[0\\,;1]$, sans point d'inflexion.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Position par rapport à la droite d'égalité",
+     "partie": "Convexité et inégalités",
+     "enonce": "On a $L(0) = 0$ et $L(1) = 1$. Sur $[0\\,;1]$, la courbe de $L$ est :",
+     "choix": [
+      "en dessous de la droite d'égalité $y = x$",
+      "au-dessus de la droite d'égalité $y = x$",
+      "confondue avec la droite $y = x$",
+      "au-dessus de $y = x$ sur $[0\\,;0{,}5]$, puis en dessous"
+     ],
+     "bonne": 0,
+     "explication": "La droite $y = x$ passe par $(0\\,;0)$ et $(1\\,;1)$, qui sont sur la courbe : c'est une **sécante** de la courbe de $L$.\n\n$L$ est convexe : sa courbe est **en dessous de ses sécantes** entre les deux points.\n\n::: resultat\nPour tout $x \\in [0\\,;1]$, $L(x) \\le x$ : la répartition n'est pas égalitaire, les plus pauvres possèdent moins que leur part.\n:::\n\n::: attention Erreur fréquente\nConfondre sécantes et tangentes : une fonction convexe est **au-dessus** de ses tangentes, mais **en dessous** de ses sécantes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/x6_corrige.png",
+      "w": 308,
+      "h": 300
+     }
+    },
+    {
+     "id": "x7",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Inégalité par la tangente",
+     "partie": "Convexité et inégalités",
+     "enonce": "Remettre dans l'ordre la démonstration : pour tout $x \\in [0\\,;1]$, $L(x) \\ge 2x - 1$.",
+     "etapes": [
+      "$L(1) = 1$ et $L'(1) = 2\\,e^{0} = 2$.",
+      "La tangente en $1$ a pour équation $y = 2(x - 1) + 1$, soit $y = 2x - 1$.",
+      "$L$ est convexe sur $[0\\,;1]$ : sa courbe est au-dessus de cette tangente.",
+      "Donc $L(x) \\ge 2x - 1$ pour tout $x \\in [0\\,;1]$."
+     ],
+     "explication": "Méthode : écrire la **tangente** en un point bien choisi, puis utiliser la **convexité** (courbe au-dessus de ses tangentes).\n\n::: resultat\nPour tout $x \\in [0\\,;1]$, $2x - 1 \\le L(x) \\le x$ : la courbe de Lorenz est coincée entre la tangente en $1$ et la droite d'égalité.\n:::\n\n::: attention Erreur fréquente\nOublier de justifier par la convexité : connaître l'équation de la tangente ne dit pas de quel côté est la courbe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/87/x7_corrige.png",
+      "w": 308,
+      "h": 300
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Interprétation",
+     "partie": "Convexité et inégalités",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$L(0{,}5) \\approx 0{,}30$ : la moitié la plus pauvre possède environ $30\\,\\%$ des richesses.",
+      "Pour tout $x \\in [0\\,;1]$, $L(x) \\le x$.",
+      "La courbe de $L$ a un point d'inflexion sur $[0\\,;1]$.",
+      "La courbe de $L$ est en dessous de sa tangente au point d'abscisse $1$."
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "- $L(0{,}5) = 0{,}5\\,e^{-0{,}5} \\approx 0{,}5 \\times 0{,}607 \\approx 0{,}30$.\n- $L(x) \\le x$ : la courbe est sous sa sécante $y = x$ (question précédente).\n- $L'' \\gt 0$ sur $[0\\,;1]$ : aucun point d'inflexion.\n- Convexe : la courbe est **au-dessus** de ses tangentes, pas en dessous.\n\n::: resultat\nVraies : $L(0{,}5) \\approx 0{,}30$ et $L(x) \\le x$ sur $[0\\,;1]$.\n:::\n\n::: attention Erreur fréquente\nLire $L(0{,}5) \\approx 0{,}30$ comme « $30\\,\\%$ de la population » : c'est la part des **richesses** de la moitié la plus pauvre.\n:::"
+    }
+   ]
+  }
+ ]
+}

@@ -90,6 +90,9 @@ class ResultatQuizChapitre(BaseModel):
     on garde ici seulement le résultat de chaque passage complet."""
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='resultats_quiz_chapitre')
     notion = models.ForeignKey('curriculum.Notion', on_delete=models.CASCADE, related_name='resultats_quiz')
+    # Un chapitre a 3 quiz de 5 questions (numéros 1, 2, 3) et un exercice complet (numéro 4).
+    # db_default : l'ancien serveur, qui n'envoie pas ce champ, continue d'enregistrer (quiz 1).
+    numero = models.PositiveSmallIntegerField(default=1, db_default=1, help_text="Quiz 1, 2 ou 3 du chapitre")
     bonnes = models.PositiveSmallIntegerField()
     total = models.PositiveSmallIntegerField()
     note = models.DecimalField(max_digits=4, decimal_places=1, help_text="Note sur 20")

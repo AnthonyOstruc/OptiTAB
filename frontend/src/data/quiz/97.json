@@ -1,0 +1,450 @@
+{
+ "notion": 97,
+ "titre": "Schéma de Bernoulli et loi binomiale",
+ "parties": [
+  "Épreuve et loi de Bernoulli",
+  "Schéma de Bernoulli et loi binomiale",
+  "Espérance, variance et allure de la loi",
+  "Probabilités cumulées et seuils",
+  "Méthodes du bac"
+ ],
+ "quiz": [
+  {
+   "titre": "Bernoulli et loi binomiale",
+   "intro": "Loi de Bernoulli, reconnaître un schéma de Bernoulli, calculer et démontrer P(X = k).",
+   "duree": 6,
+   "parties": [
+    "Épreuve et loi de Bernoulli",
+    "Schéma de Bernoulli et loi binomiale"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Loi de Bernoulli",
+     "partie": "Épreuve et loi de Bernoulli",
+     "enonce": "On lance une pièce équilibrée ; $X$ vaut $1$ si l'on obtient « pile » et $0$ sinon. Alors $V(X) = 0{,}25$.",
+     "reponse": true,
+     "explication": "$X$ suit la loi de Bernoulli de paramètre $p = 0{,}5$ : $V(X) = p(1 - p) = 0{,}5 \\times 0{,}5$.\n\n::: resultat\nVrai : $V(X) = 0{,}25$ (et $E(X) = 0{,}5$).\n:::\n\n::: attention Erreur fréquente\nConfondre variance et espérance : $E(X) = p$, mais $V(X) = p(1 - p)$.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître une loi binomiale",
+     "partie": "Schéma de Bernoulli et loi binomiale",
+     "enonce": "Dans quelle situation la variable aléatoire suit-elle une loi binomiale ?",
+     "choix": [
+      "On lance $8$ fois un dé équilibré et on compte le nombre de $6$.",
+      "On tire $3$ boules **sans remise** dans une urne de $5$ boules et on compte les rouges.",
+      "On lance un dé jusqu'à obtenir $6$ et on compte le nombre de lancers.",
+      "On lance $8$ dés et on calcule la somme des points."
+     ],
+     "bonne": 0,
+     "explication": "Une loi binomiale compte le **nombre de succès** dans $n$ épreuves de Bernoulli **identiques et indépendantes**.\n\n- Lancers de dé : $n = 8$ épreuves indépendantes, succès « obtenir $6$ » de probabilité $\\frac{1}{6}$.\n- Sans remise dans une petite urne : les tirages ne sont pas indépendants.\n- « Jusqu'à obtenir $6$ » : le nombre d'épreuves n'est pas fixé.\n- La somme des points ne compte pas des succès.\n\n::: resultat\nLe nombre de $6$ en $8$ lancers suit $\\mathcal{B}\\left(8\\,;\\frac{1}{6}\\right)$.\n:::\n\n::: attention Erreur fréquente\nOublier les conditions : nombre d'épreuves **fixé**, deux issues, épreuves **indépendantes** de même probabilité.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calculer P(X = k)",
+     "partie": "Schéma de Bernoulli et loi binomiale",
+     "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(3\\,;0{,}4)$. Calculer $P(X = 2)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0.288"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$$P(X = 2) = \\binom{3}{2} \\times 0{,}4^{2} \\times 0{,}6^{1} = 3 \\times 0{,}16 \\times 0{,}6$$\n\nSur l'arbre, $3$ chemins comportent exactement $2$ succès, chacun de probabilité $0{,}4^{2} \\times 0{,}6 = 0{,}096$.\n\n::: resultat\n$P(X = 2) = 0{,}288$\n:::\n\n::: attention Erreur fréquente\nOublier le coefficient $\\binom{3}{2} = 3$ (on trouve $0{,}096$, la probabilité d'**un seul** chemin).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/97/a3_corrige.png",
+      "w": 316,
+      "h": 208
+     }
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Démontrer la formule",
+     "partie": "Schéma de Bernoulli et loi binomiale",
+     "enonce": "Remettre dans l'ordre la démonstration de $P(X = k) = \\binom{n}{k}p^{k}(1 - p)^{n - k}$.",
+     "etapes": [
+      "L'événement $\\{X = k\\}$ est formé des chemins de l'arbre qui comportent exactement $k$ succès et $n - k$ échecs.",
+      "Les épreuves étant indépendantes, chacun de ces chemins a pour probabilité $p^{k}(1 - p)^{n - k}$.",
+      "Ces chemins ont donc tous la même probabilité ; il y en a autant que de choix des $k$ rangs des succès parmi $n$, soit $\\binom{n}{k}$.",
+      "En additionnant : $P(X = k) = \\binom{n}{k}p^{k}(1 - p)^{n - k}$."
+     ],
+     "explication": "On décrit l'événement par des chemins, on calcule la probabilité d'un chemin (produit, grâce à l'indépendance), on compte les chemins (coefficient binomial), puis on additionne.\n\n::: resultat\nChemins → probabilité d'un chemin → nombre de chemins → somme.\n:::\n\n::: attention Erreur fréquente\nMultiplier les probabilités sans invoquer l'**indépendance** des épreuves.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Lire la loi",
+     "partie": "Schéma de Bernoulli et loi binomiale",
+     "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(5\\,;0{,}2)$. Cocher les affirmations **vraies**.",
+     "choix": [
+      "$P(X = 0) = 0{,}8^{5}$.",
+      "$P(X = 5) = 0{,}2^{5}$.",
+      "$P(X = 1) = 0{,}2 \\times 0{,}8^{4}$.",
+      "$X$ peut prendre $6$ valeurs.",
+      "$\\displaystyle\\sum_{k=0}^{5} P(X = k) = 5$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- $P(X = 0) = \\binom{5}{0} \\times 0{,}2^{0} \\times 0{,}8^{5} = 0{,}8^{5}$ : un seul chemin sans succès.\n- $P(X = 5) = 0{,}2^{5}$ : un seul chemin avec $5$ succès.\n- $P(X = 1) = \\binom{5}{1} \\times 0{,}2 \\times 0{,}8^{4} = 5 \\times 0{,}2 \\times 0{,}8^{4}$ : il manque le facteur $5$.\n- Les valeurs possibles sont $0, 1, 2, 3, 4, 5$ : six valeurs.\n- La somme des probabilités d'une loi vaut toujours $1$.\n\n::: resultat\nVraies : $P(X = 0) = 0{,}8^{5}$, $P(X = 5) = 0{,}2^{5}$ et $X$ prend $6$ valeurs.\n:::\n\n::: attention Erreur fréquente\nOublier que $0$ est une valeur possible : de $0$ à $n$, il y a $n + 1$ valeurs.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Espérance, diagrammes et seuils",
+   "intro": "Espérance et écart-type, lire un diagramme, probabilités cumulées et seuil sur n.",
+   "duree": 7,
+   "parties": [
+    "Espérance, variance et allure de la loi",
+    "Probabilités cumulées et seuils"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Espérance",
+     "partie": "Espérance, variance et allure de la loi",
+     "enonce": "$X$ suit la loi binomiale $\\mathcal{B}(40\\,;0{,}15)$. $E(X)$ est égal à :",
+     "choix": [
+      "$6$",
+      "$0{,}15$",
+      "$5{,}1$",
+      "$40$"
+     ],
+     "bonne": 0,
+     "explication": "$E(X) = np = 40 \\times 0{,}15$.\n\n::: resultat\n$E(X) = 6$\n:::\n\n::: attention Erreur fréquente\nDonner la variance $np(1 - p) = 5{,}1$ au lieu de l'espérance.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Écart-type",
+     "partie": "Espérance, variance et allure de la loi",
+     "enonce": "L'écart-type de la loi binomiale $\\mathcal{B}(64\\,;0{,}5)$ vaut $4$.",
+     "reponse": true,
+     "explication": "$V(X) = 64 \\times 0{,}5 \\times 0{,}5 = 16$, donc $\\sigma(X) = \\sqrt{16}$.\n\n::: resultat\nVrai : $\\sigma(X) = 4$.\n:::\n\n::: attention Erreur fréquente\nRépondre $16$ : c'est la variance, l'écart-type en est la racine carrée.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Lire un diagramme en bâtons",
+     "partie": "Espérance, variance et allure de la loi",
+     "enonce": "Le diagramme (figure) représente une loi binomiale de paramètre $n = 10$. Laquelle ?",
+     "figure": {
+      "src": "/quiz/97/b3_enonce.png",
+      "w": 368,
+      "h": 239
+     },
+     "choix": [
+      "$\\mathcal{B}(10\\,;0{,}3)$",
+      "$\\mathcal{B}(10\\,;0{,}7)$",
+      "$\\mathcal{B}(10\\,;0{,}5)$",
+      "$\\mathcal{B}(10\\,;0{,}03)$"
+     ],
+     "bonne": 0,
+     "explication": "La barre la plus haute est proche de l'espérance $np$. Ici le pic est en $k = 3$, et le diagramme penche vers la gauche : $p \\lt 0{,}5$.\n\n- $\\mathcal{B}(10\\,;0{,}3)$ : $np = 3$ ✓.\n- $\\mathcal{B}(10\\,;0{,}7)$ : pic vers $7$ ; $\\mathcal{B}(10\\,;0{,}5)$ : diagramme symétrique autour de $5$ ; $\\mathcal{B}(10\\,;0{,}03)$ : presque tout en $0$.\n\n::: resultat\nC'est la loi $\\mathcal{B}(10\\,;0{,}3)$.\n:::\n\n::: attention Erreur fréquente\nConfondre $p$ et $1 - p$ : avec $p = 0{,}7$, le pic serait à droite, vers $7$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/97/b3_corrige.png",
+      "w": 368,
+      "h": 258
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Probabilité « au moins »",
+     "partie": "Probabilités cumulées et seuils",
+     "enonce": "$X$ suit $\\mathcal{B}(20\\,;0{,}3)$ et la calculatrice donne $P(X \\le 4) \\approx 0{,}2375$. En déduire $P(X \\ge 5)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0.7625"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 1e-05,
+     "explication": "$\\{X \\ge 5\\}$ est l'événement contraire de $\\{X \\le 4\\}$.\n\n$$P(X \\ge 5) = 1 - P(X \\le 4) \\approx 1 - 0{,}2375$$\n\n::: resultat\n$P(X \\ge 5) \\approx 0{,}7625$\n:::\n\n::: attention Erreur fréquente\nÉcrire $1 - P(X \\le 5)$ : le contraire de « au moins $5$ » est « au plus $4$ ».\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Seuil sur n",
+     "partie": "Probabilités cumulées et seuils",
+     "enonce": "Une épreuve réussit avec la probabilité $0{,}1$. Combien de répétitions indépendantes faut-il au minimum pour que la probabilité d'obtenir **au moins un succès** soit au moins $0{,}9$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "22"
+     ],
+     "placeholder": "un entier",
+     "explication": "$$\n\\begin{aligned}\n1 - 0{,}9^{n} \\ge 0{,}9 &\\iff 0{,}9^{n} \\le 0{,}1 \\\\\n&\\iff n\\ln 0{,}9 \\le \\ln 0{,}1 \\\\\n&\\iff n \\ge \\frac{\\ln 0{,}1}{\\ln 0{,}9} \\approx 21{,}85\n\\end{aligned}\n$$\n\n(le sens change car $\\ln 0{,}9 \\lt 0$).\n\n::: resultat\nIl faut au moins $n = 22$ répétitions ($1 - 0{,}9^{21} \\approx 0{,}891$ et $1 - 0{,}9^{22} \\approx 0{,}902$).\n:::\n\n::: attention Erreur fréquente\nArrondir $21{,}85$ à $21$ : on cherche le premier entier qui **dépasse** le seuil.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Méthodes du bac",
+   "intro": "Traduire « au moins » et « au plus », arbre puis loi binomiale, gain, encadrement et vrai-faux.",
+   "duree": 7,
+   "parties": [
+    "Méthodes du bac"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Traduire les mots",
+     "partie": "Méthodes du bac",
+     "enonce": "$X$ est un nombre de succès (entier). Associer chaque phrase à l'événement correspondant.",
+     "gauche": [
+      "au moins 3 succès",
+      "au plus 3 succès",
+      "plus de 3 succès",
+      "moins de 3 succès"
+     ],
+     "droite": [
+      "$X \\ge 3$",
+      "$X \\le 3$",
+      "$X \\ge 4$",
+      "$X \\le 2$"
+     ],
+     "explication": "- « Au moins $3$ » : $3$ ou plus, $X \\ge 3$.\n- « Au plus $3$ » : $3$ ou moins, $X \\le 3$.\n- « Plus de $3$ » : strictement plus, $X \\gt 3$, soit $X \\ge 4$ pour un entier.\n- « Moins de $3$ » : strictement moins, $X \\lt 3$, soit $X \\le 2$.\n\n::: resultat\n$X \\ge 3$ ; $X \\le 3$ ; $X \\ge 4$ ; $X \\le 2$.\n:::\n\n::: attention Erreur fréquente\nTraduire « plus de $3$ » par $X \\ge 3$ : « plus de » est **strict**.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Arbre puis loi binomiale",
+     "partie": "Méthodes du bac",
+     "enonce": "$70\\,\\%$ des pièces viennent de la machine A ($2\\,\\%$ de défauts), les autres de la machine B ($5\\,\\%$ de défauts). Quelle est la probabilité $p$ qu'une pièce prise au hasard soit défectueuse ?",
+     "nature": "nombre",
+     "reponses": [
+      "0.029"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Formule des probabilités totales (arbre) :\n\n$$p = 0{,}7 \\times 0{,}02 + 0{,}3 \\times 0{,}05 = 0{,}014 + 0{,}015$$\n\n::: resultat\n$p = 0{,}029$. Pour $10$ pièces indépendantes, le nombre de pièces défectueuses suit alors $\\mathcal{B}(10\\,;0{,}029)$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne $\\frac{0{,}02 + 0{,}05}{2} = 0{,}035$ : il faut pondérer par la part de chaque machine.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/97/c2_corrige.png",
+      "w": 256,
+      "h": 128
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Gain affine",
+     "partie": "Méthodes du bac",
+     "enonce": "Un jeu coûte $30$ euros ; chaque succès rapporte $15$ euros. Le nombre de succès $X$ suit $\\mathcal{B}(8\\,;0{,}25)$ et le gain est $G = 15X - 30$. $E(G)$ vaut :",
+     "choix": [
+      "$0$",
+      "$30$",
+      "$-30$",
+      "$15$"
+     ],
+     "bonne": 0,
+     "explication": "$E(X) = 8 \\times 0{,}25 = 2$, puis par linéarité $E(G) = 15 \\times 2 - 30$.\n\n::: resultat\n$E(G) = 0$ euro : le jeu est équitable.\n:::\n\n::: attention Erreur fréquente\nOublier la mise de $30$ euros (on trouve $30$).\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Probabilité d'un encadrement",
+     "partie": "Méthodes du bac",
+     "enonce": "$X$ suit $\\mathcal{B}(6\\,;0{,}5)$. Calculer la valeur exacte de $P(2 \\le X \\le 4)$.",
+     "nature": "nombre",
+     "reponses": [
+      "25/32"
+     ],
+     "placeholder": "une fraction",
+     "explication": "$P(X = k) = \\binom{6}{k} \\times 0{,}5^{6} = \\dfrac{\\binom{6}{k}}{64}$.\n\n$$P(2 \\le X \\le 4) = \\frac{\\binom{6}{2} + \\binom{6}{3} + \\binom{6}{4}}{64} = \\frac{15 + 20 + 15}{64} = \\frac{50}{64}$$\n\n::: resultat\n$P(2 \\le X \\le 4) = \\dfrac{25}{32}$\n:::\n\n::: attention Erreur fréquente\nÉcrire $P(X \\le 4) - P(X \\le 2)$ : on retirerait la valeur $2$, qui fait partie de l'encadrement ; c'est $P(X \\le 4) - P(X \\le 1)$.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vrai ou faux du bac",
+     "partie": "Méthodes du bac",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "Si $X \\sim \\mathcal{B}(20\\,;0{,}5)$, alors $P(X \\ge 10) = 0{,}5$.",
+      "Pour $n$ fixé, l'écart-type $\\sqrt{np(1 - p)}$ est maximal pour $p = 0{,}5$.",
+      "On lance $8$ fois une pièce équilibrée : il est plus probable d'obtenir $4$ « pile » que $3$.",
+      "Le nombre de boules rouges obtenues en tirant $3$ boules sans remise dans une urne de $6$ boules suit une loi binomiale.",
+      "Si $X \\sim \\mathcal{B}(n\\,;p)$, alors $P(X \\ge 1) = 1 - (1 - p)^{n}$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "- Par symétrie, $P(X \\le 9) = P(X \\ge 11)$ ; avec $P(X = 10) \\gt 0$, on obtient $P(X \\ge 10) \\gt 0{,}5$ (environ $0{,}588$).\n- $p(1 - p)$ est maximal pour $p = 0{,}5$ (sommet de la parabole).\n- $\\binom{8}{4} = 70 \\gt \\binom{8}{3} = 56$, avec le même facteur $0{,}5^{8}$.\n- Sans remise dans une petite urne : tirages non indépendants, pas de loi binomiale.\n- L'événement contraire de « au moins un succès » est « aucun succès », de probabilité $(1 - p)^{n}$.\n\n::: resultat\nVraies : l'écart-type maximal en $p = 0{,}5$, $4$ « pile » plus probable que $3$, et $P(X \\ge 1) = 1 - (1 - p)^{n}$.\n:::\n\n::: attention Erreur fréquente\nPenser que « la moitié » vaut toujours $0{,}5$ : la valeur centrale elle-même a une probabilité non nulle.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : des stylos défectueux",
+   "intro": "Une épreuve type bac en 8 questions : arbre et probabilités totales, loi binomiale, probabilités, seuil avec le logarithme.",
+   "duree": 25,
+   "parties": [
+    "Schéma de Bernoulli et loi binomiale",
+    "Espérance, variance et allure de la loi",
+    "Probabilités cumulées et seuils",
+    "Méthodes du bac"
+   ],
+   "contexte": "Une usine fabrique des stylos sur deux machines : $M_1$ produit $60\\,\\%$ des stylos, dont $3\\,\\%$ sont défectueux ; $M_2$ produit le reste, dont $8\\,\\%$ sont défectueux (arbre ci-dessous).\n\nOn prélève au hasard des lots de $20$ stylos ; la production est assez grande pour assimiler ce prélèvement à des tirages avec remise. $X$ est le nombre de stylos défectueux d'un lot.",
+   "contexte_figure": {
+    "src": "/quiz/97/ex_contexte.png",
+    "w": 220,
+    "h": 128
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Probabilités totales",
+     "partie": "Méthodes du bac",
+     "enonce": "Calculer la probabilité $p$ qu'un stylo pris au hasard soit défectueux.",
+     "nature": "nombre",
+     "reponses": [
+      "0.05"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Probabilités totales :\n\n$$p = 0{,}6 \\times 0{,}03 + 0{,}4 \\times 0{,}08 = 0{,}018 + 0{,}032$$\n\n::: resultat\n$p = 0{,}05$ : $5\\,\\%$ des stylos sont défectueux.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne simple $\\frac{3 + 8}{2} = 5{,}5\\,\\%$ : les deux machines n'ont pas la même production.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/97/x1_corrige.png",
+      "w": 256,
+      "h": 128
+     }
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Loi de X",
+     "partie": "Schéma de Bernoulli et loi binomiale",
+     "enonce": "La variable $X$ suit la loi :",
+     "choix": [
+      "$\\mathcal{B}(20\\,;0{,}05)$",
+      "$\\mathcal{B}(0{,}05\\,;20)$",
+      "$\\mathcal{B}(20\\,;0{,}03)$",
+      "$\\mathcal{B}(20\\,;0{,}08)$"
+     ],
+     "bonne": 0,
+     "explication": "On répète $20$ fois, de façon identique et indépendante (tirages assimilés à des tirages avec remise), l'épreuve « prélever un stylo », dont le succès « défectueux » a la probabilité $p = 0{,}05$. $X$ compte les succès.\n\n::: resultat\n$X \\sim \\mathcal{B}(20\\,;0{,}05)$ : d'abord le nombre d'épreuves, puis la probabilité de succès.\n:::\n\n::: attention Erreur fréquente\nPrendre la probabilité d'une seule machine : un stylo du lot peut venir de $M_1$ ou de $M_2$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Espérance",
+     "partie": "Espérance, variance et allure de la loi",
+     "enonce": "Calculer $E(X)$.",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$E(X) = np = 20 \\times 0{,}05$.\n\n::: resultat\n$E(X) = 1$ : en moyenne, un stylo défectueux par lot de $20$.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Aucun défaut",
+     "partie": "Probabilités cumulées et seuils",
+     "enonce": "Calculer la probabilité qu'un lot ne contienne **aucun** stylo défectueux (arrondie au millième).",
+     "nature": "nombre",
+     "reponses": [
+      "0.358"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.0006,
+     "explication": "$P(X = 0) = \\binom{20}{0} \\times 0{,}05^{0} \\times 0{,}95^{20} = 0{,}95^{20}$.\n\n::: resultat\n$P(X = 0) \\approx 0{,}358$\n:::\n\n::: attention Erreur fréquente\nCalculer $0{,}05^{20}$ : c'est la probabilité que **tous** les stylos soient défectueux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/97/x4_corrige.png",
+      "w": 368,
+      "h": 259
+     }
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Au moins un défaut",
+     "partie": "Probabilités cumulées et seuils",
+     "enonce": "La probabilité qu'un lot contienne au moins un stylo défectueux est environ $0{,}642$.",
+     "reponse": true,
+     "explication": "$P(X \\ge 1) = 1 - P(X = 0) = 1 - 0{,}95^{20} \\approx 1 - 0{,}358$.\n\n::: resultat\nVrai : $P(X \\ge 1) \\approx 0{,}642$.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Seuil sur la taille du lot",
+     "partie": "Probabilités cumulées et seuils",
+     "enonce": "Quelle taille $n$ doit avoir un lot, au minimum, pour que la probabilité qu'il contienne au moins un stylo défectueux soit au moins $0{,}99$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "90"
+     ],
+     "placeholder": "un entier",
+     "explication": "On cherche le plus petit $n$ tel que $1 - 0{,}95^{n} \\ge 0{,}99$, soit $0{,}95^{n} \\le 0{,}01$ ; avec le logarithme, $n \\ge \\dfrac{\\ln 0{,}01}{\\ln 0{,}95} \\approx 89{,}8$.\n\n::: resultat\nIl faut des lots d'au moins $90$ stylos.\n:::\n\n::: attention Erreur fréquente\nGarder le sens « $\\le$ » en divisant par $\\ln 0{,}95 \\lt 0$ : le sens de l'inégalité change.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Résoudre l'inéquation",
+     "partie": "Probabilités cumulées et seuils",
+     "enonce": "Remettre dans l'ordre la résolution de $1 - 0{,}95^{n} \\ge 0{,}99$.",
+     "etapes": [
+      "$1 - 0{,}95^{n} \\ge 0{,}99 \\iff 0{,}95^{n} \\le 0{,}01$",
+      "$\\iff n\\ln 0{,}95 \\le \\ln 0{,}01$, car $\\ln$ est strictement croissante.",
+      "$\\iff n \\ge \\dfrac{\\ln 0{,}01}{\\ln 0{,}95}$, car $\\ln 0{,}95 \\lt 0$.",
+      "$\\dfrac{\\ln 0{,}01}{\\ln 0{,}95} \\approx 89{,}8$, donc $n \\ge 90$."
+     ],
+     "explication": "On isole la puissance, on applique $\\ln$, puis on divise par un nombre **négatif** (le sens change), enfin on arrondit à l'entier supérieur.\n\nContrôle : $1 - 0{,}95^{89} \\approx 0{,}9896$ et $1 - 0{,}95^{90} \\approx 0{,}9901$.\n\n::: resultat\n$n \\ge 90$\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Synthèse",
+     "partie": "Méthodes du bac",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$\\sigma(X) = \\sqrt{0{,}95} \\approx 0{,}97$.",
+      "$P(X \\le 1) = 0{,}95^{20} + 20 \\times 0{,}05 \\times 0{,}95^{19}$.",
+      "Un stylo défectueux a plus de chances de venir de $M_2$ que de $M_1$.",
+      "$P(X = 20) = 0{,}05$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- $V(X) = 20 \\times 0{,}05 \\times 0{,}95 = 0{,}95$, donc $\\sigma(X) = \\sqrt{0{,}95}$.\n- $P(X \\le 1) = P(X = 0) + P(X = 1) = 0{,}95^{20} + \\binom{20}{1} \\times 0{,}05 \\times 0{,}95^{19}$.\n- $P_D(M_2) = \\dfrac{0{,}032}{0{,}05} = 0{,}64 \\gt 0{,}5$.\n- $P(X = 20) = 0{,}05^{20}$, presque nul.\n\n::: resultat\nVraies : $\\sigma(X) = \\sqrt{0{,}95}$, la formule de $P(X \\le 1)$, et un stylo défectueux vient plutôt de $M_2$.\n:::\n\n::: attention Erreur fréquente\nConfondre $P(M_2 \\cap D) = 0{,}032$ et $P_D(M_2) = 0{,}64$ : sachant que le stylo est défectueux, on divise par $P(D)$.\n:::"
+    }
+   ]
+  }
+ ]
+}

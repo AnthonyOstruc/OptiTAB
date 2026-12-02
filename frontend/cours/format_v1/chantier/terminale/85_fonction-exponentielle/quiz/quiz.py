@@ -8,11 +8,9 @@ Le logarithme népérien n'est pas encore vu dans ce chapitre (cours_89, fiche_3
 aucune réponse n'utilise ln ; les valeurs exactes s'écrivent avec e.
 """
 
-QUIZ = {
+_CHAPITRE = {
     "notion": 85,
     "titre": "Fonction exponentielle",
-    "intro": "16 questions pour vérifier que tu maîtrises la fonction exponentielle, des règles de calcul à l'étude de fonction.",
-    "duree": 16,
     # parties du cours (ordre du cours) : bilan « Acquis / En cours / À revoir » en fin de quiz
     "parties": [
         "Rappels de Première",
@@ -21,9 +19,9 @@ QUIZ = {
         "Étude complète d'une fonction",
         "Un modèle exponentiel",
     ],
-    "questions": [
+}
 
-        # ------------------------------------------------------------ Découverte
+_LISTE = [
         {
             "id": "q01",
             "type": "vf",
@@ -91,7 +89,7 @@ $\left(e^{x}\right)^{3} = e^{3x}$, et non $e^{x^{3}}$. Au clavier, mettre l'expo
             "type": "qcm",
             "niveau": "Découverte",
             "theme": "Tangente en 0",
-            "partie": "Rappels de Première",
+            "partie": "Étude complète d'une fonction",
             "enonce": r"La droite $T$ est tangente à la courbe de $x \mapsto e^{x}$ au point d'abscisse $0$. Quelle est son équation ?",
             "figure": "q04_enonce",
             "choix": [r"$y = x + 1$", r"$y = x$", r"$y = e\,x$", r"$y = x - 1$"],
@@ -109,7 +107,6 @@ La courbe est au-dessus de sa tangente : pour tout réel $x$, $e^{x} \ge x + 1$.
             "figure_corrige": "q04_corrige",
         },
 
-        # ------------------------------------------------------------ Entraînement
         {
             "id": "q05",
             "type": "multi",
@@ -142,9 +139,9 @@ Trois égalités vraies : $e^{2x} = \left(e^{x}\right)^{2}$, $e^{-x} = \dfrac{1}
         {
             "id": "q06",
             "type": "vf",
-            "niveau": "Entraînement",
+            "niveau": "Découverte",
             "theme": "Sens de variation",
-            "partie": "Rappels de Première",
+            "partie": 'Fonctions de la forme $e^{u}$',
             "enonce": r"La fonction $f : x \mapsto e^{-2x+1}$ est croissante sur $\mathbb{R}$, car la fonction exponentielle est croissante.",
             "reponse": False,
             "explication": r"""$e^{u}$ a les **mêmes variations que $u$**. Ici $u(x) = -2x + 1$ est décroissante.
@@ -206,31 +203,6 @@ $(uv)' \ne u'v'$ : en dérivant chaque facteur séparément, on trouverait $e^{x
 :::""",
         },
         {
-            "id": "q09",
-            "type": "saisie",
-            "niveau": "Entraînement",
-            "theme": "Équations",
-            "partie": "Rappels de Première",
-            "enonce": r"Résoudre dans $\mathbb{R}$ l'équation $e^{2x-1} = e^{x+3}$. Donner la solution.",
-            "nature": "nombre",
-            "reponses": ["4"],
-            "placeholder": "par exemple 2,5",
-            "acceptees": ["4", "4,0", "4.0", "8/2"],
-            "refusees": ["2", "-4", "4/3", "e^4"],
-            "explication": r"""Pour tous réels $a$ et $b$ : $e^{a} = e^{b} \iff a = b$. On compare les exposants.
-
-$$
-\begin{aligned}
-e^{2x-1} = e^{x+3} &\iff 2x - 1 = x + 3 \\
-&\iff x = 4
-\end{aligned}
-$$
-
-::: resultat
-$S = \{4\}$
-:::""",
-        },
-        {
             "id": "q10",
             "type": "ordre",
             "niveau": "Entraînement",
@@ -260,7 +232,6 @@ $S = \left]-\infty\,;3\right[$
             "figure_corrige": "q10_corrige",
         },
 
-        # ------------------------------------------------------------ Approfondissement
         {
             "id": "q11",
             "type": "multi",
@@ -293,7 +264,7 @@ Les limites exactes : $\lim\limits_{x \to -\infty} e^{x} = 0$, $\lim\limits_{x \
         {
             "id": "q11b",
             "type": "qcm",
-            "niveau": "Approfondissement",
+            "niveau": "Entraînement",
             "theme": "Limites",
             "partie": "Limites",
             "enonce": r"Que vaut $\lim\limits_{x \to +\infty} \left(e^{2x} - 3e^{x}\right)$ ?",
@@ -332,31 +303,6 @@ S'arrêter à « $\infty - \infty$, on ne peut pas conclure » : une forme indé
 ::: resultat
 Pour reconnaître une courbe : sens de variation (signe de $u'$), valeur en $0$, signe de la fonction.
 :::""",
-        },
-        {
-            "id": "q13",
-            "type": "qcm",
-            "niveau": "Approfondissement",
-            "theme": "Suites géométriques",
-            "partie": "Rappels de Première",
-            "enonce": r"Soit la suite définie pour tout entier naturel $n$ par $u_n = e^{-0{,}5n}$. Cette suite est :",
-            "choix": [
-                r"géométrique de raison $e^{-0{,}5}$",
-                r"arithmétique de raison $-0{,}5$",
-                r"géométrique de raison $-0{,}5$",
-                r"arithmétique de raison $e^{-0{,}5}$",
-            ],
-            "bonne": 0,
-            "explication": r"""On exprime $u_{n+1}$ en fonction de $u_n$ avec $e^{a+b} = e^{a} \times e^{b}$ :
-
-$$u_{n+1} = e^{-0{,}5(n+1)} = e^{-0{,}5n} \times e^{-0{,}5} = e^{-0{,}5} \times u_n$$
-
-::: resultat
-$(u_n)$ est géométrique de raison $q = e^{-0{,}5} \approx 0{,}61$ et de premier terme $u_0 = 1$.
-:::
-
-Comme $0 \lt q \lt 1$ et $u_0 \gt 0$, la suite est décroissante et tend vers $0$.""",
-            "figure_corrige": "q13_corrige",
         },
         {
             "id": "q14",
@@ -422,5 +368,59 @@ Le signe de l'exposant : $-0{,}5 \times 4 = -2$, donc $e^{-2} \approx 0{,}14$ (e
 :::""",
             "figure_corrige": "q15_corrige",
         },
-    ],
-}
+        {
+            "id": "q16",
+            "type": "vf",
+            "niveau": "Entraînement",
+            "theme": "Modèle exponentiel",
+            "partie": "Un modèle exponentiel",
+            "enonce": r"La tension $u(t) = 5\left(1 - e^{-0{,}5t}\right)$ ($t$ en secondes, $u$ en volts) finit par dépasser $5$ V.",
+            "reponse": False,
+            "explication": r"""Pour tout $t \ge 0$, $e^{-0{,}5t} \gt 0$, donc $1 - e^{-0{,}5t} \lt 1$ et $u(t) \lt 5$.
+
+De plus, $\lim\limits_{t \to +\infty} e^{-0{,}5t} = 0$, donc $\lim\limits_{t \to +\infty} u(t) = 5$ : la tension se rapproche de $5$ V **sans jamais l'atteindre**.
+
+::: resultat
+Faux : $u(t) \lt 5$ pour tout $t$ ; la droite $u = 5$ est asymptote horizontale.
+:::
+
+::: attention Erreur fréquente
+Penser qu'une grandeur qui « tend vers $5$ » finit par dépasser $5$ : ici elle reste toujours en dessous.
+:::""",
+        },
+]
+
+# Quiz 4 « Exercice complet » (consigne du 2026-12-02) : fichier exercice.py, dans le même dossier
+import importlib.util as _ilu
+from pathlib import Path as _Path
+_spec = _ilu.spec_from_file_location("exercice85", _Path(__file__).with_name("exercice.py"))
+_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+EXERCICE = _mod.EXERCICE
+
+_Q = {q["id"]: q for q in _LISTE}
+
+QUIZ = {**_CHAPITRE, "quiz": [
+    {
+        "titre": 'Rappels de Première',
+        "intro": "Signe, courbe, règles de calcul et inéquations avec l'exponentielle.",
+        "duree": 6,
+        "parties": ['Rappels de Première'],
+        "questions": [_Q[i] for i in ('q01', 'q02', 'q03', 'q05', 'q10')],
+    },
+    {
+        "titre": 'Limites et fonctions $e^{u}$',
+        "intro": "Limites de l'exponentielle, croissances comparées et fonctions $x \\mapsto e^{u(x)}$.",
+        "duree": 6,
+        "parties": ['Limites', 'Fonctions de la forme $e^{u}$'],
+        "questions": [_Q[i] for i in ('q06', 'q07', 'q11b', 'q11', 'q12')],
+    },
+    {
+        "titre": 'Étude de fonction et modèle exponentiel',
+        "intro": "Tangente, dérivée d'un produit, extremum et modèle de charge d'un condensateur.",
+        "duree": 6,
+        "parties": ["Étude complète d'une fonction", 'Un modèle exponentiel'],
+        "questions": [_Q[i] for i in ('q04', 'q08', 'q16', 'q14', 'q15')],
+    },
+    EXERCICE,
+]}

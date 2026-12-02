@@ -1,0 +1,465 @@
+{
+ "notion": 100,
+ "titre": "Algorithmes du programme de Terminale",
+ "parties": [
+  "Suites : terme, somme et seuil",
+  "Dichotomie et méthode de Newton",
+  "Méthode des rectangles",
+  "Seuils avec exp et ln",
+  "Simuler en probabilités",
+  "Dénombrement : triangle de Pascal"
+ ],
+ "quiz": [
+  {
+   "titre": "Suites et seuils",
+   "intro": "Terme, somme, algorithme de seuil, seuils avec l'exponentielle et le logarithme.",
+   "duree": 8,
+   "parties": [
+    "Suites : terme, somme et seuil",
+    "Seuils avec exp et ln"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Terme de rang n",
+     "partie": "Suites : terme, somme et seuil",
+     "enonce": "La suite $(u_n)$ est définie par $u_0 = 2$ et $u_{n+1} = 0{,}5\\,u_n + 3$. On considère les fonctions :\n\n```python\ndef terme(n):\n    u = 2\n    for k in range(n):\n        u = 0.5 * u + 3\n    return u\n\ndef seuil(A):\n    n = 0\n    u = 2\n    while u <= A:\n        u = 0.5 * u + 3\n        n = n + 1\n    return n\n```\n\nQue renvoie `terme(2)` ?",
+     "choix": [
+      "`5.0`",
+      "`4.0`",
+      "`5.5`",
+      "`2`"
+     ],
+     "bonne": 0,
+     "explication": "La boucle fait $2$ tours : $u_1 = 0{,}5 \\times 2 + 3 = 4$, puis $u_2 = 0{,}5 \\times 4 + 3 = 5$.\n\n::: resultat\n`terme(2)` renvoie `5.0`, c'est-à-dire $u_2 = 5$.\n:::\n\n::: attention Erreur fréquente\nFaire un tour de trop ($5{,}5 = u_3$) ou de moins ($4 = u_1$) : `range(n)` donne exactement $n$ tours, de $u_0$ à $u_n$.\n:::"
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Somme de termes",
+     "partie": "Suites : terme, somme et seuil",
+     "enonce": "Pour calculer la somme $u_0 + u_1 + \\dots + u_n$ avec une boucle `for`, il faut exactement $n$ tours de boucle.",
+     "reponse": false,
+     "explication": "La somme $u_0 + \\dots + u_n$ compte $n + 1$ termes : il faut `range(n + 1)`, soit $n + 1$ tours (un ajout par terme).\n\n::: resultat\nFaux : $n + 1$ tours.\n:::\n\n::: attention Erreur fréquente\nOublier le terme $u_0$ : de $0$ à $n$, il y a $n + 1$ entiers.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Algorithme de seuil",
+     "partie": "Suites : terme, somme et seuil",
+     "enonce": "Avec les mêmes fonctions :\n\n```python\ndef terme(n):\n    u = 2\n    for k in range(n):\n        u = 0.5 * u + 3\n    return u\n\ndef seuil(A):\n    n = 0\n    u = 2\n    while u <= A:\n        u = 0.5 * u + 3\n        n = n + 1\n    return n\n```\n\nQue renvoie `seuil(5.9)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Tableau d'exécution : les termes sont $2$ ; $4$ ; $5$ ; $5{,}5$ ; $5{,}75$ ; $5{,}875$ ; $5{,}937\\,5$. Le test `u <= 5.9` devient faux pour la première fois quand $u = u_6 \\approx 5{,}94$.\n\nPar le calcul : $u_n = 6 - 4 \\times 0{,}5^n$, et $u_n > 5{,}9 \\iff 0{,}5^n < 0{,}025 \\iff n > \\dfrac{\\ln(40)}{\\ln(2)} \\approx 5{,}32$.\n\n::: resultat\n`seuil(5.9)` renvoie $6$.\n:::\n\n::: attention Erreur fréquente\nRépondre $5$ : $u_5 = 5{,}875 \\le 5{,}9$, la boucle continue encore un tour.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/a3_corrige.png",
+      "w": 376,
+      "h": 281
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Seuils par le logarithme",
+     "partie": "Seuils avec exp et ln",
+     "enonce": "Associer chaque inéquation au plus petit entier qui la vérifie.",
+     "gauche": [
+      "$1{,}05^n > 2$",
+      "$0{,}9^n < 0{,}5$",
+      "$e^{0{,}3t} > 10$",
+      "$e^{-0{,}5t} < 0{,}01$"
+     ],
+     "droite": [
+      "$n = 15$",
+      "$n = 7$",
+      "$t = 8$",
+      "$t = 10$"
+     ],
+     "explication": "On applique $\\ln$, fonction croissante, puis on divise (le sens change si l'on divise par un nombre négatif) :\n\n- $n > \\dfrac{\\ln(2)}{\\ln(1{,}05)} \\approx 14{,}2$ ;\n- $n > \\dfrac{\\ln(0{,}5)}{\\ln(0{,}9)} \\approx 6{,}58$ (division par $\\ln(0{,}9) < 0$) ;\n- $t > \\dfrac{\\ln(10)}{0{,}3} \\approx 7{,}68$ ;\n- $t > \\dfrac{\\ln(100)}{0{,}5} \\approx 9{,}21$ (division par $-0{,}5$).\n\n::: resultat\n$15$ ; $7$ ; $8$ ; $10$ : le premier entier **strictement supérieur** à la valeur trouvée.\n:::\n\n::: attention Erreur fréquente\nGarder le sens de l'inégalité en divisant par $\\ln(0{,}9)$ ou par $-0{,}5$, qui sont négatifs.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Seuil avec l'exponentielle",
+     "partie": "Seuils avec exp et ln",
+     "enonce": "On considère le programme :\n\n```python\nfrom math import exp\n\nt = 0\nwhile 50 * exp(-0.2*t) >= 5:\n    t = t + 1\nprint(t)\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "Il affiche le plus petit entier $t$ tel que $50\\,e^{-0{,}2t} < 5$.",
+      "Il affiche `12`.",
+      "Pour résoudre l'inéquation par le calcul, on divise par $-0{,}2$ sans changer le sens.",
+      "En remplaçant `exp(-0.2*t)` par `exp(0.2*t)`, la boucle ne s'arrêterait jamais.",
+      "Il affiche la valeur exacte de $5\\ln(10)$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- La boucle tourne **tant que** $50\\,e^{-0{,}2t} \\ge 5$ : elle s'arrête au premier $t$ où la condition contraire est vraie.\n- $50\\,e^{-0{,}2t} < 5 \\iff e^{-0{,}2t} < 0{,}1 \\iff t > 5\\ln(10) \\approx 11{,}51$ : le programme affiche $12$.\n- Faux : diviser par $-0{,}2 < 0$ **change** le sens.\n- Vrai : $50\\,e^{0{,}2t} \\ge 50 \\ge 5$ pour tout $t \\ge 0$.\n- Faux : il affiche un entier, une valeur approchée par excès.\n\n::: resultat\nVraies : le plus petit entier qui convient, l'affichage `12`, et la boucle infinie avec `exp(0.2*t)`.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Dichotomie, Newton, rectangles",
+   "intro": "Résoudre f(x) = 0 et approcher une intégrale.",
+   "duree": 8,
+   "parties": [
+    "Dichotomie et méthode de Newton",
+    "Méthode des rectangles"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dichotomie",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "Dans la méthode de dichotomie sur $[a\\,;b]$, avec $m = \\dfrac{a + b}{2}$, on remplace $b$ par $m$ lorsque :",
+     "choix": [
+      "$f(a) \\times f(m) \\le 0$",
+      "$f(m) > 0$",
+      "$f(a) \\times f(m) > 0$",
+      "$m > b$"
+     ],
+     "bonne": 0,
+     "explication": "Si $f(a)$ et $f(m)$ sont de signes contraires, $f$ change de signe sur $[a\\,;m]$ : la solution est dans cette moitié, on garde $[a\\,;m]$.\n\n::: resultat\nOn remplace $b$ par $m$ quand $f(a) \\times f(m) \\le 0$.\n:::\n\n::: attention Erreur fréquente\nTester seulement le signe de $f(m)$ : cela ne marche que si l'on connaît le sens de variation de $f$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Amplitude",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "Après $n$ tours de dichotomie à partir de l'intervalle $[0\\,;1]$, l'intervalle obtenu a pour amplitude $\\dfrac{1}{2^n}$.",
+     "reponse": true,
+     "explication": "Chaque tour garde une moitié de l'intervalle : l'amplitude est divisée par $2$ à chaque tour.\n\n::: resultat\nVrai : $1 \\to \\frac{1}{2} \\to \\frac{1}{4} \\to \\dots \\to \\frac{1}{2^n}$.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Méthode de Newton",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "On applique la méthode de Newton à $f(x) = x^2 - 3$, en partant de $x_0 = 3$ : $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$. Calculer $x_2$.",
+     "nature": "nombre",
+     "reponses": [
+      "7/4"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$f'(x) = 2x$.\n\n- $x_1 = 3 - \\dfrac{9 - 3}{6} = 3 - 1 = 2$ ;\n- $x_2 = 2 - \\dfrac{4 - 3}{4} = 2 - 0{,}25$.\n\n::: resultat\n$x_2 = 1{,}75$, déjà proche de $\\sqrt{3} \\approx 1{,}732$.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $f'(x_n)$ : $x_1 = 3 - 6$ n'a pas de sens ici.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/b3_corrige.png",
+      "w": 400,
+      "h": 342
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Rectangles à gauche",
+     "partie": "Méthode des rectangles",
+     "enonce": "On approche $\\displaystyle\\int_0^2 (x^2 + 1)\\,\\mathrm{d}x$ par $4$ rectangles à gauche. Remettre le calcul dans l'ordre.",
+     "etapes": [
+      "Largeur : $h = \\dfrac{2 - 0}{4} = 0{,}5$.",
+      "Abscisses à gauche : $0$ ; $0{,}5$ ; $1$ ; $1{,}5$.",
+      "Hauteurs : $1$ ; $1{,}25$ ; $2$ ; $3{,}25$, de somme $7{,}5$.",
+      "Valeur approchée : $S = 0{,}5 \\times 7{,}5 = 3{,}75$."
+     ],
+     "explication": "Méthode : largeur $h = \\dfrac{b - a}{n}$, puis les $n$ abscisses de gauche $a$, $a + h$, …, $a + (n - 1)h$, puis $S = h \\times$ (somme des hauteurs).\n\n::: resultat\n$S = 3{,}75$ ; la valeur exacte est $\\frac{14}{3} \\approx 4{,}67$ : $f$ est croissante, les rectangles à gauche sont **sous** la courbe.\n:::\n\n::: attention Erreur fréquente\nPrendre l'abscisse $2$ pour un rectangle à gauche : les abscisses de gauche s'arrêtent à $b - h = 1{,}5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/b4_corrige.png",
+      "w": 380,
+      "h": 332
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Programme des rectangles",
+     "partie": "Méthode des rectangles",
+     "enonce": "On considère le programme :\n\n```python\ndef f(x):\n    return x**2\n\ndef gauche(a, b, n):\n    h = (b - a) / n\n    S = 0\n    for k in range(n):\n        S = S + h * f(a + k*h)\n    return S\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "`gauche(1, 3, 4)` renvoie `6.75`.",
+      "$f$ étant croissante sur $[1\\,;3]$, `gauche(1, 3, n)` est une valeur approchée par défaut de $\\displaystyle\\int_1^3 x^2\\,\\mathrm{d}x$.",
+      "Pour les rectangles à droite, on remplace `range(n)` par `range(1, n + 1)`.",
+      "`gauche(1, 3, 4)` est supérieur à $\\displaystyle\\int_1^3 x^2\\,\\mathrm{d}x = \\frac{26}{3}$.",
+      "Doubler $n$ double l'écart entre rectangles à droite et à gauche."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- $h = 0{,}5$ ; hauteurs $f(1) = 1$, $f(1{,}5) = 2{,}25$, $f(2) = 4$, $f(2{,}5) = 6{,}25$ ; $S = 0{,}5 \\times 13{,}5 = 6{,}75$.\n- $f$ croissante : chaque rectangle à gauche est sous la courbe.\n- À droite, les hauteurs sont $f(x_1)$, …, $f(x_n)$.\n- Faux : $6{,}75 < \\frac{26}{3} \\approx 8{,}67$.\n- Faux : l'écart vaut $h\\,\\big(f(3) - f(1)\\big) = \\frac{16}{n}$ ; doubler $n$ le **divise** par $2$.\n\n::: resultat\nVraies : la valeur $6{,}75$, l'approximation par défaut, et `range(1, n + 1)` à droite.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Simulation et triangle de Pascal",
+   "intro": "Bernoulli, seuil binomial, échantillons et lignes du triangle de Pascal.",
+   "duree": 8,
+   "parties": [
+    "Simuler en probabilités",
+    "Dénombrement : triangle de Pascal"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Épreuve de Bernoulli",
+     "partie": "Simuler en probabilités",
+     "enonce": "`random()` renvoie un nombre au hasard dans $[0\\,;1[$. Le test `random() < 0.2` est vrai avec la probabilité :",
+     "choix": [
+      "$0{,}2$",
+      "$0{,}8$",
+      "$0{,}5$",
+      "on ne peut pas savoir"
+     ],
+     "bonne": 0,
+     "explication": "Le nombre tiré est uniforme sur $[0\\,;1[$ : il tombe dans $[0\\,;0{,}2[$, de longueur $0{,}2$, avec la probabilité $0{,}2$.\n\n::: resultat\n$0{,}2$ : ce test simule un succès de probabilité $0{,}2$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}8$ : c'est la probabilité du test contraire, `random() >= 0.2`.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Triangle de Pascal",
+     "partie": "Dénombrement : triangle de Pascal",
+     "enonce": "Dans le triangle de Pascal, la ligne qui suit `[1, 4, 6, 4, 1]` est `[1, 5, 10, 10, 5, 1]`.",
+     "reponse": true,
+     "explication": "Chaque nombre intérieur est la somme des deux voisins du dessus : $1 + 4 = 5$, $4 + 6 = 10$, $6 + 4 = 10$, $4 + 1 = 5$, et la ligne commence et finit par $1$.\n\n::: resultat\nVrai : ce sont les coefficients $\\binom{5}{k}$.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Seuil pour une loi binomiale",
+     "partie": "Simuler en probabilités",
+     "enonce": "On considère le programme :\n\n```python\nfrom math import comb\n\ndef p_binom(n, p, k):\n    return comb(n, k) * p**k * (1 - p)**(n - k)\n\ndef seuil_binom(n, p, a):\n    k = 0\n    s = p_binom(n, p, 0)\n    while s < a:\n        k = k + 1\n        s = s + p_binom(n, p, k)\n    return k\n```\n\nQue renvoie `seuil_binom(8, 0.5, 0.9)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Pour $X \\sim \\mathcal{B}(8\\,;0{,}5)$, on ajoute les $P(X = k) = \\frac{\\binom{8}{k}}{256}$ tant que la somme est inférieure à $0{,}9$ :\n\n- $P(X \\le 5) = \\frac{219}{256} \\approx 0{,}855 < 0{,}9$ ;\n- $P(X \\le 6) = \\frac{247}{256} \\approx 0{,}965 \\ge 0{,}9$.\n\n::: resultat\n`seuil_binom(8, 0.5, 0.9)` renvoie $6$ : c'est le plus petit $k$ tel que $P(X \\le k) \\ge 0{,}9$.\n:::\n\n::: attention Erreur fréquente\nRépondre $5$ en s'arrêtant au dernier $k$ **sous** le seuil : la boucle fait encore un tour.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/c3_corrige.png",
+      "w": 420,
+      "h": 297
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Ligne suivante",
+     "partie": "Dénombrement : triangle de Pascal",
+     "enonce": "La fonction suivante calcule la ligne suivante du triangle de Pascal :\n\n```python\ndef suivante(L):\n    M = [1]\n    for k in range(len(L) - 1):\n        M.append(L[k] + L[k + 1])\n    M.append(1)\n    return M\n```\n\nAssocier chaque appel à ce qu'il renvoie.",
+     "gauche": [
+      "`suivante([1])`",
+      "`suivante([1, 1])`",
+      "`suivante([1, 3, 3, 1])`",
+      "`suivante([1, 5, 10, 10, 5, 1])`"
+     ],
+     "droite": [
+      "`[1, 1]`",
+      "`[1, 2, 1]`",
+      "`[1, 4, 6, 4, 1]`",
+      "`[1, 6, 15, 20, 15, 6, 1]`"
+     ],
+     "explication": "La boucle ajoute les sommes de deux voisins ; avec `[1]`, `range(0)` ne fait aucun tour : on obtient `[1, 1]`.\n\n$$1 + 5 = 6, \\quad 5 + 10 = 15, \\quad 10 + 10 = 20$$\n\n::: resultat\n`[1, 1]` ; `[1, 2, 1]` ; `[1, 4, 6, 4, 1]` ; `[1, 6, 15, 20, 15, 6, 1]` : une ligne de longueur $n + 1$ en donne une de longueur $n + 2$.\n:::\n\n::: attention Erreur fréquente\nOublier le `1` final ajouté après la boucle.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Échantillon et fréquence",
+     "partie": "Simuler en probabilités",
+     "enonce": "On considère le programme :\n\n```python\nfrom random import random, seed\n\nseed(2026)\nn = 1000\ns = 0\nfor i in range(n):\n    if random() < 0.3:\n        s = s + 1\nprint(s / n)\n```\n\nCocher les affirmations **vraies**.",
+     "choix": [
+      "`s / n` est la fréquence des succès dans un échantillon de taille $1\\,000$.",
+      "Le programme affiche exactement `0.3`.",
+      "Avec $n = 100\\,000$, la fréquence serait en général plus proche de $0{,}3$.",
+      "Sans `seed(2026)`, deux exécutions donnent en général deux affichages différents.",
+      "`s` suit la loi binomiale $\\mathcal{B}(1\\,000\\,;0{,}7)$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- `s` compte les succès, `s / n` est leur fréquence.\n- Faux : la fréquence observée **fluctue** autour de $0{,}3$ (ici, le programme affiche `0.286`).\n- Vrai : c'est la loi des grands nombres.\n- Vrai : la graine fixe la suite des nombres pseudo-aléatoires.\n- Faux : chaque tour est un succès avec la probabilité $0{,}3$ : $s$ suit $\\mathcal{B}(1\\,000\\,;0{,}3)$.\n\n::: resultat\nVraies : la fréquence, la loi des grands nombres, et le rôle de la graine.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une équation et une aire",
+   "intro": "Une épreuve type bac en 8 questions : théorème des valeurs intermédiaires, dichotomie, méthode de Newton et méthode des rectangles.",
+   "duree": 25,
+   "parties": [
+    "Dichotomie et méthode de Newton",
+    "Méthode des rectangles"
+   ],
+   "contexte": "On considère la fonction $g$ définie sur $[0\\,;1]$ par $g(x) = e^{-x} - x$, et le programme :\n\n```python\nfrom math import exp\n\ndef g(x):\n    return exp(-x) - x\n\ndef dichotomie(a, b, e):\n    while b - a > e:\n        m = (a + b) / 2\n        if g(a) * g(m) <= 0:\n            b = m\n        else:\n            a = m\n    return a, b\n```\n\nDans la dernière partie, on approche $I = \\displaystyle\\int_0^1 e^{-x}\\,\\mathrm{d}x$ par la méthode des rectangles.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dérivée",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "La dérivée de $g$ sur $[0\\,;1]$ est :",
+     "choix": [
+      "$g'(x) = -e^{-x} - 1$",
+      "$g'(x) = e^{-x} - 1$",
+      "$g'(x) = -e^{-x}$",
+      "$g'(x) = -e^{-x} - x$"
+     ],
+     "bonne": 0,
+     "explication": "La dérivée de $e^{-x}$ est $-e^{-x}$ (dérivée de $e^{u}$ : $u'\\,e^{u}$, avec $u' = -1$), et celle de $x$ est $1$.\n\n::: resultat\n$g'(x) = -e^{-x} - 1 < 0$ : $g$ est strictement décroissante sur $[0\\,;1]$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $-1$ : la dérivée de $e^{-x}$ n'est pas $e^{-x}$.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Valeurs intermédiaires",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "L'équation $g(x) = 0$ admet une unique solution $\\alpha$ dans $[0\\,;1]$.",
+     "reponse": true,
+     "explication": "$g$ est continue et strictement décroissante sur $[0\\,;1]$, avec $g(0) = 1 > 0$ et $g(1) = e^{-1} - 1 \\approx -0{,}63 < 0$. D'après le corollaire du théorème des valeurs intermédiaires, $g(x) = 0$ a une unique solution.\n\n::: resultat\nVrai : il existe un unique $\\alpha \\in [0\\,;1]$ tel que $g(\\alpha) = 0$.\n:::\n\n::: attention Erreur fréquente\nOublier la stricte monotonie : sans elle, on prouve l'existence, pas l'unicité.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Tableau d'exécution",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "On appelle `dichotomie(0, 1, 0.1)`. Remettre dans l'ordre les intervalles obtenus à la fin de chaque tour.",
+     "etapes": [
+      "$m = 0{,}5$ et $g(0{,}5) > 0$ : intervalle $[0{,}5\\,;1]$.",
+      "$m = 0{,}75$ et $g(0{,}75) < 0$ : intervalle $[0{,}5\\,;0{,}75]$.",
+      "$m = 0{,}625$ et $g(0{,}625) < 0$ : intervalle $[0{,}5\\,;0{,}625]$.",
+      "$m = 0{,}5625$ et $g(0{,}5625) > 0$ : intervalle $[0{,}5625\\,;0{,}625]$, d'amplitude $0{,}0625 \\le 0{,}1$ : arrêt."
+     ],
+     "explication": "À chaque tour, on garde la moitié où $g$ change de signe : comme $g(a) > 0$, on remplace $b$ par $m$ quand $g(m) \\le 0$, sinon $a$ par $m$.\n\n::: resultat\nLa fonction renvoie `(0.5625, 0.625)` : $0{,}5625 \\le \\alpha \\le 0{,}625$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter quand $g(m)$ est « petit » : le test d'arrêt porte sur l'amplitude $b - a$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/x3_corrige.png",
+      "w": 410,
+      "h": 360
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Nombre de tours",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "Combien de tours de boucle fait l'appel `dichotomie(0, 1, 0.001)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "10"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Après $n$ tours, l'amplitude vaut $\\dfrac{1}{2^n}$. On cherche le plus petit $n$ tel que $\\dfrac{1}{2^n} \\le 0{,}001$, c'est-à-dire $2^n \\ge 1\\,000$ :\n\n$$2^9 = 512 < 1\\,000 \\le 2^{10} = 1\\,024$$\n\n::: resultat\nLa boucle fait $10$ tours.\n:::\n\n::: attention Erreur fréquente\nRépondre $3$ (trois décimales) : la dichotomie gagne environ une décimale tous les $3$ ou $4$ tours.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Méthode de Newton",
+     "partie": "Dichotomie et méthode de Newton",
+     "enonce": "On applique la méthode de Newton à $g$ en partant de $x_0 = 0$ : $x_{n+1} = x_n - \\dfrac{g(x_n)}{g'(x_n)}$. Le terme $x_1$ vaut :",
+     "choix": [
+      "$0{,}5$",
+      "$-0{,}5$",
+      "$1$",
+      "$2$"
+     ],
+     "bonne": 0,
+     "explication": "$g(0) = 1$ et $g'(0) = -e^{0} - 1 = -2$ :\n\n$$x_1 = 0 - \\frac{1}{-2} = 0{,}5$$\n\nC'est l'abscisse où la tangente en $0$, d'équation $y = 1 - 2x$, coupe l'axe des abscisses.\n\n::: resultat\n$x_1 = 0{,}5$ (puis $x_2 \\approx 0{,}566$, déjà très proche de $\\alpha \\approx 0{,}567$).\n:::\n\n::: attention Erreur fréquente\nSe tromper de signe : $-\\dfrac{1}{-2} = +0{,}5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/x5_corrige.png",
+      "w": 400,
+      "h": 322
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Rectangles à gauche",
+     "partie": "Méthode des rectangles",
+     "enonce": "On approche $I$ avec $4$ rectangles à gauche (figure). Donner la valeur obtenue, arrondie au millième.",
+     "figure": {
+      "src": "/quiz/100/x6_enonce.png",
+      "w": 391,
+      "h": 304
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0.714"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.0006,
+     "explication": "$h = \\dfrac{1}{4} = 0{,}25$ ; les hauteurs sont $e^{0}$, $e^{-0{,}25}$, $e^{-0{,}5}$, $e^{-0{,}75}$ :\n\n$$\n\\begin{aligned}\nS &= 0{,}25 \\times \\left(1 + e^{-0{,}25} + e^{-0{,}5} + e^{-0{,}75}\\right) \\\\\n&\\approx 0{,}25 \\times 2{,}858\n\\end{aligned}\n$$\n\n::: resultat\n$S \\approx 0{,}714$.\n:::\n\n::: attention Erreur fréquente\nOublier de multiplier par la largeur $h$ (on obtiendrait $2{,}858$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/100/x6_corrige.png",
+      "w": 391,
+      "h": 304
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Encadrement de l'intégrale",
+     "partie": "Méthode des rectangles",
+     "enonce": "On note $S_n$ et $s_n$ les valeurs obtenues avec $n$ rectangles à gauche et à droite. Cocher les affirmations **vraies**.",
+     "choix": [
+      "$S_n \\ge I$ pour tout $n$.",
+      "$s_n \\ge I$ pour tout $n$.",
+      "$S_n - s_n = \\dfrac{1 - e^{-1}}{n}$.",
+      "$I = 1 - e^{-1}$.",
+      "$S_n - s_n$ ne dépend pas de $n$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- $x \\mapsto e^{-x}$ est décroissante : les rectangles à gauche sont **au-dessus** de la courbe, ceux de droite en dessous ($s_n \\le I \\le S_n$).\n- Les termes communs se simplifient : $S_n - s_n = h\\,\\big(f(0) - f(1)\\big) = \\frac{1}{n}\\,(1 - e^{-1})$.\n- $I = \\big[-e^{-x}\\big]_0^1 = -e^{-1} + 1$.\n- Faux : l'écart est divisé par $2$ quand $n$ double.\n\n::: resultat\nVraies : $S_n \\ge I$, $S_n - s_n = \\frac{1 - e^{-1}}{n}$ et $I = 1 - e^{-1} \\approx 0{,}632$.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Précision voulue",
+     "partie": "Méthode des rectangles",
+     "enonce": "Quel est le plus petit entier $n$ tel que $S_n - s_n \\le 0{,}01$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "64"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$$\\frac{1 - e^{-1}}{n} \\le 0{,}01 \\iff n \\ge 100\\,(1 - e^{-1}) \\approx 63{,}2$$\n\n::: resultat\n$n = 64$ : avec $64$ rectangles, $s_{64} \\le I \\le S_{64}$ est un encadrement d'amplitude au plus $0{,}01$.\n:::\n\n::: attention Erreur fréquente\nArrondir $63{,}2$ à $63$ : il faut l'entier **supérieur**, sinon l'écart dépasse $0{,}01$.\n:::"
+    }
+   ]
+  }
+ ]
+}

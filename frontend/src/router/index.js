@@ -116,6 +116,10 @@ const routes = [
   { path: '/chapitres', name: 'Chapitres', component: () => import('@/views/espace/EspaceChapitres.vue'), meta: { requiresAuth: true } },
   { path: '/chapitre/:notionId', name: 'Chapitre', component: () => import('@/views/espace/EspaceChapitre.vue'), meta: { requiresAuth: true } },
   { path: '/child/:childId', name: 'ChildOverview', component: () => import('@/views/espace/EspaceEnfant.vue'), meta: { requiresAuth: true } },
+  // Bulletin des quiz de chapitre : élève, parent (enfant lié) et professeur.
+  { path: '/bulletin', name: 'Bulletin', component: () => import('@/views/espace/EspaceBulletin.vue'), meta: { requiresAuth: true } },
+  { path: '/child/:childId/bulletin', name: 'ChildBulletin', component: () => import('@/views/espace/EspaceBulletin.vue'), meta: { requiresAuth: true } },
+  { path: '/professeur/eleve/:childId/bulletin', name: 'ProfesseurEleveBulletin', component: () => import('@/views/espace/EspaceBulletin.vue'), meta: { requiresAuth: true } },
   // Espace professeur (administrateurs et comptes autorisés) : élèves, puis suivi d'un élève.
   { path: '/professeur', name: 'Professeur', component: () => import('@/views/espace/EspaceProfesseur.vue'), meta: { requiresAuth: true } },
   { path: '/professeur/eleve/:childId', name: 'ProfesseurEleve', component: () => import('@/views/espace/ProfEleve.vue'), meta: { requiresAuth: true } },
@@ -213,6 +217,7 @@ const routes = [
   },
   // Aperçu d'un quiz sans connexion, en local seulement (relecture et captures du chantier).
   ...(import.meta.env.DEV ? [{ path: '/apercu/quiz/:notionId', name: 'ApercuQuiz', component: () => import('@/views/espace/ApercuQuiz.vue') }] : []),
+  ...(import.meta.env.DEV ? [{ path: '/apercu/bulletin', name: 'ApercuBulletin', component: () => import('@/views/espace/EspaceBulletin.vue'), props: { exemple: true } }] : []),
   { path: '/:pathMatch(.*)*', name: 'NotFound', component: () => import('@/views/NotFound.vue') }
 ]
 

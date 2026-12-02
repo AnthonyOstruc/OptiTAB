@@ -25,7 +25,8 @@
         <p class="es-sub">{{ sousTitre }}</p>
       </div>
       <div class="ae-head__right">
-        <span v-if="serie > 0" class="ae-chip ae-chip--fire" :title="`Connecté ${serie} jours de suite`">
+        <!-- La série est dans la carte « Objectif du jour » ; ici seulement si le serveur ne l'envoie pas -->
+        <span v-if="!assiduite && serie > 0" class="ae-chip ae-chip--fire" :title="`Connecté ${serie} jours de suite`">
           <FireIcon aria-hidden="true" />
           {{ serie }} {{ serie > 1 ? 'jours de suite' : 'jour' }}
         </span>
@@ -102,8 +103,11 @@
         </template>
       </section>
 
-      <!-- Cette semaine -->
-      <section class="es-card ae-week" aria-labelledby="ae-week-title">
+      <!-- Objectif du jour, série, semaine, niveau (barème : backend/users/xp.py) -->
+      <ObjectifJour v-if="assiduite" :assiduite="assiduite" class="ae-week" />
+
+      <!-- Ancienne carte, si le serveur n'envoie pas encore l'objectif du jour -->
+      <section v-else class="es-card ae-week" aria-labelledby="ae-week-title">
         <div class="es-card__head">
           <h2 id="ae-week-title" class="es-h2">Cette semaine</h2>
           <span class="ae-week__goal-label">Objectif {{ OBJECTIF_SEMAINE }}</span>
@@ -227,7 +231,7 @@
           </div>
         </section>
 
-        <QuizNotes :chapitres="chapitres" :prefere="reprise?.chapitre?.id" />
+        <QuizNotes :chapitres="chapitres" :prefere="reprise?.chapitre?.id" lien-bulletin="/bulletin" />
 
         <!-- Ordinateur : la méthode ; téléphone : le prof (le menu latéral n'y est pas) -->
         <section class="es-card ae-tip" aria-labelledby="ae-tip-title">
@@ -276,6 +280,7 @@ import {
 import ProgressRing from './ProgressRing.vue'
 import WeekBars from './WeekBars.vue'
 import QuizNotes from './QuizNotes.vue'
+import ObjectifJour from './ObjectifJour.vue'
 import AFaire from './AFaire.vue'
 import SubscriptionPromptModal from '@/components/modals/SubscriptionPromptModal.vue'
 import { fetchMyOverview, fetchParentInvitations, respondParentInvitation } from '@/api/users'
@@ -303,6 +308,7 @@ const invitationEnCours = ref('')
 const progression = computed(() => (props.exemple ? appliquerExemple(progressionServeur.value) : progressionServeur.value))
 const prenom = computed(() => userStore.firstName || '')
 const classe = computed(() => userStore.niveau_pays?.nom || progression.value?.niveau || '')
+const assiduite = computed(() => progression.value?.assiduite || null)
 const serie = computed(() => Number(userStore.loginStreakCount || 0))
 const salut = new Date().getHours() >= 18 ? 'Bonsoir' : 'Bonjour'
 

@@ -205,3 +205,17 @@ XLAB = {
 # Graduations placées à la main : étiquettes automatiques vides, sans fond blanc.
 for _nom in XLAB:
     FIGURES[_nom] = FIGURES[_nom].replace(r"\begin{axis}[", r"\begin{axis}[xticklabel style={fill=none}, ", 1)
+
+# =============================================================== exercice complet (quiz 4) : f(x) = (2 - x) e^x, maximum e en 1
+FIGURES["x4_corrige"] = r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=4.6cm, xmin=-4.4, xmax=3.0, ymin=-2.8, ymax=3.5,
+  xtick={-4,-3,-2,-1,1,2}, ytick={-2,-1,1,2,3}]
+  \addplot[courbe, domain=-4.3:2.45, samples=300, restrict y to domain=-2.7:3.4, unbounded coords=jump] {(2-x)*exp(x)};
+  \guides{1}{2.71828}
+  \pnt[otGreenDark]{1}{2.71828}
+  \node[etiq,text=otGreenDark,anchor=south west] at (axis cs:1.12,2.86) {max : $e$};
+  \node[etiq,text=otMuted,anchor=east] at (axis cs:-0.08,2.71828) {$e$};
+  \node[etiq,text=otNavy,anchor=south] at (axis cs:-2.6,1.3) {$\mathcal{C}_f$};
+\end{axis}
+\end{tikzpicture}"""

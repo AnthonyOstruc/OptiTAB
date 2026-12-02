@@ -1,0 +1,447 @@
+{
+ "notion": 567,
+ "titre": "Chaînes de Markov",
+ "parties": [
+  "Matrice de transition et graphe",
+  "Distribution après n étapes",
+  "Distribution invariante",
+  "Marche aléatoire sur un graphe"
+ ],
+ "quiz": [
+  {
+   "titre": "Matrice de transition et distributions",
+   "intro": "Écrire la matrice, calculer une distribution, probabilités en deux étapes.",
+   "duree": 7,
+   "parties": [
+    "Matrice de transition et graphe",
+    "Distribution après n étapes"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Écrire la matrice",
+     "partie": "Matrice de transition et graphe",
+     "enonce": "Chaque soir, Léa lit le journal ($L$) ou regarde la télévision ($T$). Si elle a lu, elle relit le lendemain avec la probabilité $0{,}6$ ; si elle a regardé la télévision, elle lit le lendemain avec la probabilité $0{,}1$. La matrice de transition, dans l'ordre $L$, $T$, est :",
+     "choix": [
+      "$\\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}6 & 0{,}1 \\\\ 0{,}4 & 0{,}9 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}9 & 0{,}1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}4 & 0{,}6 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "Ligne $=$ état de départ, colonne $=$ état d'arrivée. Depuis $L$ : $0{,}6$ vers $L$, donc $0{,}4$ vers $T$ (complément à $1$). Depuis $T$ : $0{,}1$ vers $L$, donc $0{,}9$ vers $T$.\n\n::: resultat\n$P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$ : chaque ligne a pour somme $1$.\n:::\n\n::: attention Erreur fréquente\nÉcrire la transposée : ce sont les **lignes**, pas les colonnes, qui ont pour somme $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/567/a1_corrige.png",
+      "w": 356,
+      "h": 116
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Sommes dans P",
+     "partie": "Matrice de transition et graphe",
+     "enonce": "Dans une matrice de transition, chaque **colonne** a pour somme $1$.",
+     "reponse": false,
+     "explication": "Ce sont les **lignes** : la ligne $i$ contient les probabilités d'aller de l'état $i$ vers chacun des états, et leur somme vaut $1$.\n\n::: resultat\nFaux. Par exemple, la première colonne de $\\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$ a pour somme $0{,}7$.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une étape",
+     "partie": "Distribution après n étapes",
+     "enonce": "Avec $P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$ (ordre $L$, $T$) et $\\pi_0 = \\begin{pmatrix} 0{,}5 & 0{,}5 \\end{pmatrix}$, calculer $P(X_1 = L)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0.35"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$\\pi_1 = \\pi_0P$ ; sa première coordonnée est obtenue avec la première **colonne** de $P$ :\n\n$$P(X_1 = L) = 0{,}5 \\times 0{,}6 + 0{,}5 \\times 0{,}1$$\n\n::: resultat\n$P(X_1 = L) = 0{,}35$, et $\\pi_1 = \\begin{pmatrix} 0{,}35 & 0{,}65 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nUtiliser la première **ligne** de $P$ ($0{,}5 \\times 0{,}6 + 0{,}5 \\times 0{,}4 = 0{,}5$) : avec $\\pi_0$ à gauche, on multiplie par les colonnes.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Deux étapes",
+     "partie": "Distribution après n étapes",
+     "enonce": "Avec $P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$, associer chaque probabilité (en deux soirées) à sa valeur.",
+     "gauche": [
+      "de $L$ à $L$",
+      "de $L$ à $T$",
+      "de $T$ à $L$",
+      "de $T$ à $T$"
+     ],
+     "droite": [
+      "$0{,}4$",
+      "$0{,}6$",
+      "$0{,}15$",
+      "$0{,}85$"
+     ],
+     "explication": "Ce sont les coefficients de $P^2$ : on additionne les probabilités des chemins de longueur $2$.\n\n- $L \\to L$ : $0{,}6 \\times 0{,}6 + 0{,}4 \\times 0{,}1 = 0{,}4$ ;\n- $L \\to T$ : $0{,}6 \\times 0{,}4 + 0{,}4 \\times 0{,}9 = 0{,}6$ ;\n- $T \\to L$ : $0{,}1 \\times 0{,}6 + 0{,}9 \\times 0{,}1 = 0{,}15$ ;\n- $T \\to T$ : $0{,}1 \\times 0{,}4 + 0{,}9 \\times 0{,}9 = 0{,}85$.\n\n::: resultat\n$P^2 = \\begin{pmatrix} 0{,}4 & 0{,}6 \\\\ 0{,}15 & 0{,}85 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nÉlever chaque coefficient au carré ($0{,}6^2 = 0{,}36$) : il faut tous les chemins passant par chaque état intermédiaire.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Distribution et chemins",
+     "partie": "Distribution après n étapes",
+     "enonce": "Cocher les affirmations **vraies** ($P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$, ordre $L$, $T$).",
+     "choix": [
+      "$\\pi_{n+1} = \\pi_nP$ pour tout $n$.",
+      "$\\pi_n = P^n\\pi_0$ pour tout $n$.",
+      "Partant de $L$, la probabilité du chemin $L \\to L \\to T$ est $0{,}6 \\times 0{,}4 = 0{,}24$.",
+      "$(P^n)_{ij}$ est la probabilité de passer de l'état $i$ à l'état $j$ en $n$ étapes.",
+      "Si $\\pi_0 = \\begin{pmatrix} 1 & 0 \\end{pmatrix}$, alors $\\pi_2$ est la première **colonne** de $P^2$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "- Formule des probabilités totales.\n- Faux : la distribution est une matrice **ligne**, à gauche : $\\pi_n = \\pi_0P^n$.\n- On multiplie les probabilités le long du chemin.\n- C'est le sens des coefficients des puissances de $P$.\n- Faux : c'est la première **ligne** de $P^2$.\n\n::: resultat\nVraies : $\\pi_{n+1} = \\pi_nP$, le chemin $0{,}24$, et le sens de $(P^n)_{ij}$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Distribution invariante",
+   "intro": "Résoudre πP = π, suite p(n) et comportement à long terme.",
+   "duree": 8,
+   "parties": [
+    "Distribution invariante"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Distribution invariante",
+     "partie": "Distribution invariante",
+     "enonce": "La distribution invariante de $P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$ est :",
+     "choix": [
+      "$\\begin{pmatrix} 0{,}2 & 0{,}8 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}8 & 0{,}2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}5 & 0{,}5 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}1 & 0{,}4 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "Pour $P = \\begin{pmatrix} 1 - a & a \\\\ b & 1 - b \\end{pmatrix}$ avec $a = 0{,}4$ et $b = 0{,}1$ : $\\pi = \\begin{pmatrix} \\frac{b}{a + b} & \\frac{a}{a + b} \\end{pmatrix} = \\begin{pmatrix} \\frac{0{,}1}{0{,}5} & \\frac{0{,}4}{0{,}5} \\end{pmatrix}$.\n\nVérification : $0{,}2 \\times 0{,}6 + 0{,}8 \\times 0{,}1 = 0{,}2$.\n\n::: resultat\n$\\pi = \\begin{pmatrix} 0{,}2 & 0{,}8 \\end{pmatrix}$ : à long terme, Léa lit $20\\,\\%$ des soirs.\n:::\n\n::: attention Erreur fréquente\nÉchanger les deux coordonnées : vérifiez toujours $\\pi P = \\pi$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Définition",
+     "partie": "Distribution invariante",
+     "enonce": "Une distribution invariante $\\pi$ vérifie $\\pi P = \\pi$ et ses coefficients, positifs, ont pour somme $1$.",
+     "reponse": true,
+     "explication": "C'est la définition : si la chaîne a la distribution $\\pi$ à une étape, elle la garde aux étapes suivantes.\n\n::: resultat\nVrai. L'équation $\\pi P = \\pi$ seule ne suffit pas : il faut ajouter la condition « somme égale à $1$ ».\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Suite p(n)",
+     "partie": "Distribution invariante",
+     "enonce": "Avec $P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$, on note $p_n = P(X_n = L)$, avec $p_0 = 1$. On a $p_{n+1} = 0{,}5\\,p_n + 0{,}1$. Calculer $p_3$.",
+     "nature": "nombre",
+     "reponses": [
+      "0.3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "$p_1 = 0{,}5 + 0{,}1 = 0{,}6$, $p_2 = 0{,}3 + 0{,}1 = 0{,}4$, $p_3 = 0{,}2 + 0{,}1 = 0{,}3$.\n\n(La relation vient des probabilités totales : $p_{n+1} = 0{,}6\\,p_n + 0{,}1\\,(1 - p_n)$.)\n\n::: resultat\n$p_3 = 0{,}3$ ; la suite décroît vers $0{,}2$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $p_2 = 0{,}4$ (un calcul de moins) : $p_0 = 1$ est le premier terme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/567/b3_corrige.png",
+      "w": 390,
+      "h": 284
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Méthode",
+     "partie": "Distribution invariante",
+     "enonce": "Remettre dans l'ordre la recherche de la distribution invariante de $P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$.",
+     "etapes": [
+      "On pose $\\pi = \\begin{pmatrix} p & q \\end{pmatrix}$ et on écrit $\\pi P = \\pi$",
+      "Première équation : $0{,}6p + 0{,}1q = p$, soit $0{,}1q = 0{,}4p$",
+      "Donc $q = 4p$ ; avec $p + q = 1$ : $5p = 1$",
+      "$\\pi = \\begin{pmatrix} 0{,}2 & 0{,}8 \\end{pmatrix}$"
+     ],
+     "explication": "Système $\\pi P = \\pi$ (ses deux équations sont équivalentes), plus la condition $p + q = 1$.\n\n::: resultat\n$\\pi = \\begin{pmatrix} 0{,}2 & 0{,}8 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nOublier $p + q = 1$ : l'équation $\\pi P = \\pi$ seule a une infinité de solutions ($q = 4p$).\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Long terme",
+     "partie": "Distribution invariante",
+     "enonce": "Avec $P = \\begin{pmatrix} 0{,}6 & 0{,}4 \\\\ 0{,}1 & 0{,}9 \\end{pmatrix}$ et $p_n = P(X_n = L)$, cocher les affirmations **vraies**.",
+     "choix": [
+      "$p_n = 0{,}2 + (p_0 - 0{,}2) \\times 0{,}5^n$.",
+      "$p_n$ tend vers $0{,}2$, quelle que soit $p_0$.",
+      "Pour $P = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$, la distribution $\\pi_n$ converge toujours.",
+      "La limite de $p_n$ dépend de la distribution initiale.",
+      "Avec $p_0 = 1$, le plus petit $n$ tel que $p_n \\leqslant 0{,}21$ est $7$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "- $\\ell = 0{,}5\\ell + 0{,}1$ donne $\\ell = 0{,}2$ ; $(p_n - 0{,}2)$ est géométrique de raison $0{,}5$.\n- $0{,}5^n$ tend vers $0$.\n- Faux : en partant de $L$, $\\pi_n$ alterne entre $(1\\ \\ 0)$ et $(0\\ \\ 1)$.\n- Faux : la limite $0{,}2$ ne dépend pas de $p_0$.\n- $0{,}8 \\times 0{,}5^n \\leqslant 0{,}01 \\iff 0{,}5^n \\leqslant 0{,}0125$ : $0{,}5^6 \\approx 0{,}0156$ et $0{,}5^7 \\approx 0{,}0078$.\n\n::: resultat\nVraies : la formule explicite, la limite $0{,}2$, et le seuil $n = 7$.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Marche aléatoire sur un graphe",
+   "intro": "Probabilités de transition et loi invariante proportionnelle aux degrés.",
+   "duree": 7,
+   "parties": [
+    "Marche aléatoire sur un graphe",
+    "Distribution invariante"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Probabilité d'un pas",
+     "partie": "Marche aléatoire sur un graphe",
+     "enonce": "Dans une marche aléatoire sur un graphe, le marcheur est sur un sommet de degré $4$. La probabilité d'aller vers un voisin donné est :",
+     "choix": [
+      "$\\dfrac{1}{4}$",
+      "$\\dfrac{1}{2}$",
+      "$4$",
+      "$\\dfrac{1}{8}$"
+     ],
+     "bonne": 0,
+     "explication": "Le voisin est choisi au hasard parmi les $4$ voisins, avec la même probabilité.\n\n::: resultat\n$\\dfrac{1}{4}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par le nombre total de sommets du graphe : seuls les **voisins** comptent.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Loi invariante",
+     "partie": "Marche aléatoire sur un graphe",
+     "enonce": "Pour une marche aléatoire sur un graphe connexe, la distribution invariante est proportionnelle aux degrés des sommets.",
+     "reponse": true,
+     "explication": "Si le graphe a $m$ arêtes, $\\pi_i = \\dfrac{d_i}{2m}$ est invariante.\n\n::: resultat\nVrai : les sommets les plus reliés sont les plus visités.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Loi invariante d'une marche",
+     "partie": "Marche aléatoire sur un graphe",
+     "enonce": "On considère la marche aléatoire sur le graphe ci-dessous (un carré $ABCD$ et sa diagonale $[AC]$). Donner $\\pi_A$, la probabilité invariante du sommet $A$.",
+     "figure": {
+      "src": "/quiz/567/c3_enonce.png",
+      "w": 182,
+      "h": 182
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0.3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Le graphe a $m = 5$ arêtes ; les degrés sont $3$, $2$, $3$, $2$ pour $A$, $B$, $C$, $D$ (somme $10 = 2m$).\n\n$$\\pi_A = \\frac{d_A}{2m} = \\frac{3}{10}$$\n\n::: resultat\n$\\pi_A = 0{,}3$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $m = 5$ au lieu de $2m = 10$ (on trouverait $0{,}6$, et la somme ne vaudrait plus $1$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/567/c3_corrige.png",
+      "w": 356,
+      "h": 240
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Probabilités de la marche",
+     "partie": "Marche aléatoire sur un graphe",
+     "enonce": "Sur le même graphe (carré $ABCD$ et diagonale $[AC]$), associer chaque grandeur à sa valeur.",
+     "gauche": [
+      "$p_{AB}$",
+      "$p_{BC}$",
+      "$p_{BD}$",
+      "$\\pi_B$"
+     ],
+     "droite": [
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{1}{2}$",
+      "$0$",
+      "$\\dfrac{1}{5}$"
+     ],
+     "explication": "- $A$ a $3$ voisins : $p_{AB} = \\frac{1}{3}$.\n- $B$ a $2$ voisins ($A$ et $C$) : $p_{BC} = \\frac{1}{2}$.\n- $B$ et $D$ ne sont pas reliés : $p_{BD} = 0$.\n- $\\pi_B = \\frac{2}{10} = \\frac{1}{5}$.\n\n::: resultat\n$\\frac{1}{3}$ ; $\\frac{1}{2}$ ; $0$ ; $\\frac{1}{5}$.\n:::\n\n::: attention Erreur fréquente\nCroire que $p_{AB} = p_{BA}$ : $p_{BA} = \\frac{1}{2}$ dépend du degré de $B$.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur la marche",
+     "partie": "Distribution invariante",
+     "enonce": "Pour la marche aléatoire sur le carré $ABCD$ et sa diagonale $[AC]$, cocher les affirmations **vraies**.",
+     "choix": [
+      "La somme des degrés vaut $2m = 10$.",
+      "$\\pi = \\begin{pmatrix} 0{,}3 & 0{,}2 & 0{,}3 & 0{,}2 \\end{pmatrix}$ vérifie $\\pi P = \\pi$ (ordre $A$, $B$, $C$, $D$).",
+      "À long terme, le marcheur passe autant de temps en $A$ qu'en $C$.",
+      "$\\pi_D = \\dfrac{2}{5}$.",
+      "La distribution invariante est uniforme."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "- $3 + 2 + 3 + 2 = 10$.\n- Par exemple, coefficient $A$ de $\\pi P$ : $\\pi_B \\times \\frac{1}{2} + \\pi_C \\times \\frac{1}{3} + \\pi_D \\times \\frac{1}{2} = 0{,}1 + 0{,}1 + 0{,}1 = 0{,}3$.\n- $\\pi_A = \\pi_C = 0{,}3$ (même degré).\n- Faux : $\\pi_D = \\frac{2}{10} = \\frac{1}{5}$.\n- Faux : les degrés ne sont pas tous égaux.\n\n::: resultat\nVraies : la somme des degrés, l'invariance de $\\pi$, et le temps égal en $A$ et en $C$.\n:::"
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les parties d'un joueur d'échecs",
+   "intro": "Une épreuve type bac en 8 questions : matrice de transition, probabilité d'un chemin, suite arithmético-géométrique, distribution invariante et seuil.",
+   "duree": 25,
+   "parties": [
+    "Matrice de transition et graphe",
+    "Distribution après n étapes",
+    "Distribution invariante"
+   ],
+   "contexte": "Un joueur d'échecs enchaîne les parties. S'il a gagné une partie, il gagne la suivante avec la probabilité $0{,}7$ ; s'il a perdu, il gagne la suivante avec la probabilité $0{,}4$. Il n'y a pas de partie nulle.\n\nIl gagne la partie numéro $0$. On note $p_n$ la probabilité qu'il gagne la partie numéro $n$ : $p_0 = 1$. On étudie la chaîne de Markov à deux états $V$ (victoire) et $D$ (défaite), dans cet ordre.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Matrice de transition",
+     "partie": "Matrice de transition et graphe",
+     "enonce": "La matrice de transition $P$ (ordre $V$, $D$) est :",
+     "choix": [
+      "$\\begin{pmatrix} 0{,}7 & 0{,}3 \\\\ 0{,}4 & 0{,}6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}7 & 0{,}4 \\\\ 0{,}3 & 0{,}6 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}7 & 0{,}3 \\\\ 0{,}6 & 0{,}4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}3 & 0{,}7 \\\\ 0{,}4 & 0{,}6 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "Depuis $V$ : $0{,}7$ vers $V$, donc $0{,}3$ vers $D$. Depuis $D$ : $0{,}4$ vers $V$, donc $0{,}6$ vers $D$.\n\n::: resultat\n$P = \\begin{pmatrix} 0{,}7 & 0{,}3 \\\\ 0{,}4 & 0{,}6 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nPlacer $0{,}4$ en première ligne : c'est une probabilité de transition **depuis** $D$, donc sur la ligne de $D$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/567/x1_corrige.png",
+      "w": 356,
+      "h": 116
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Probabilité d'un chemin",
+     "partie": "Distribution après n étapes",
+     "enonce": "Quelle est la probabilité qu'il gagne la partie $1$ et perde la partie $2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "0.21"
+     ],
+     "placeholder": "un nombre",
+     "explication": "Chemin $V \\to V \\to D$ (la partie $0$ est gagnée) : on multiplie les probabilités de transition.\n\n$$0{,}7 \\times 0{,}3 = 0{,}21$$\n\n::: resultat\nLa probabilité est $0{,}21$.\n:::\n\n::: attention Erreur fréquente\nOublier la première transition $V \\to V$ et répondre $0{,}3$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Deux parties plus tard",
+     "partie": "Distribution après n étapes",
+     "enonce": "$p_2 = 0{,}61$.",
+     "reponse": true,
+     "explication": "$p_1 = 0{,}7$, puis $p_2 = 0{,}7 \\times 0{,}7 + 0{,}3 \\times 0{,}4 = 0{,}49 + 0{,}12$ (probabilités totales : il a gagné ou perdu la partie $1$).\n\n::: resultat\nVrai : $p_2 = 0{,}61$, c'est aussi le coefficient $(P^2)_{VV}$.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Relation de récurrence",
+     "partie": "Distribution invariante",
+     "enonce": "Remettre dans l'ordre l'étude de la suite $(p_n)$.",
+     "etapes": [
+      "Probabilités totales : $p_{n+1} = 0{,}7\\,p_n + 0{,}4\\,(1 - p_n)$",
+      "Donc $p_{n+1} = 0{,}3\\,p_n + 0{,}4$",
+      "$\\ell = 0{,}3\\,\\ell + 0{,}4$ donne $\\ell = \\frac{4}{7}$",
+      "$p_{n+1} - \\frac{4}{7} = 0{,}3\\left(p_n - \\frac{4}{7}\\right)$ : suite géométrique de raison $0{,}3$"
+     ],
+     "explication": "Relation de récurrence, point fixe $\\ell$, puis suite auxiliaire géométrique $(p_n - \\ell)$.\n\n::: resultat\n$p_n = \\frac{4}{7} + \\left(1 - \\frac{4}{7}\\right) \\times 0{,}3^n = \\frac{4}{7} + \\frac{3}{7} \\times 0{,}3^n$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $p_{n+1} = 0{,}7\\,p_n + 0{,}4$ en oubliant le facteur $(1 - p_n)$.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Limite",
+     "partie": "Distribution invariante",
+     "enonce": "Donner la limite de $p_n$ (valeur exacte).",
+     "nature": "nombre",
+     "reponses": [
+      "4/7"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "$0{,}3^n$ tend vers $0$ car $0 < 0{,}3 < 1$, donc $p_n$ tend vers $\\ell = \\frac{4}{7}$.\n\nOn retrouve la formule $\\frac{b}{a + b}$ avec $a = 0{,}3$ et $b = 0{,}4$.\n\n::: resultat\n$\\lim p_n = \\dfrac{4}{7} \\approx 0{,}571$.\n:::\n\n::: attention Erreur fréquente\nDonner une valeur approchée comme $0{,}57$ alors que la valeur exacte est demandée.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Distribution invariante",
+     "partie": "Distribution invariante",
+     "enonce": "La distribution invariante de la chaîne est :",
+     "choix": [
+      "$\\begin{pmatrix} \\frac{4}{7} & \\frac{3}{7} \\end{pmatrix}$",
+      "$\\begin{pmatrix} \\frac{3}{7} & \\frac{4}{7} \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}7 & 0{,}3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0{,}5 & 0{,}5 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "Avec $\\pi = \\begin{pmatrix} p & q \\end{pmatrix}$ : $0{,}7p + 0{,}4q = p$ donne $0{,}4q = 0{,}3p$, et $p + q = 1$ donne $p = \\frac{4}{7}$, $q = \\frac{3}{7}$.\n\n::: resultat\n$\\pi = \\begin{pmatrix} \\frac{4}{7} & \\frac{3}{7} \\end{pmatrix}$ : c'est la limite de $\\pi_n$.\n:::\n\n::: attention Erreur fréquente\nPrendre la première ligne de $P$ : elle décrit seulement la partie qui suit une victoire.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan",
+     "partie": "Distribution invariante",
+     "enonce": "Cocher les affirmations **vraies**.",
+     "choix": [
+      "$p_n = \\dfrac{4}{7} + \\dfrac{3}{7} \\times 0{,}3^n$ pour tout $n$.",
+      "$p_n \\geqslant \\dfrac{4}{7}$ pour tout $n$.",
+      "La suite $(p_n)$ est croissante.",
+      "Sur un très grand nombre de parties, il en gagne environ $57\\,\\%$.",
+      "À long terme, la proportion de victoires dépend du résultat de la partie $0$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "- $p_0 - \\frac{4}{7} = \\frac{3}{7}$ et la raison vaut $0{,}3$.\n- $\\frac{3}{7} \\times 0{,}3^n > 0$.\n- Faux : $0{,}3^n$ décroît, donc $(p_n)$ **décroît** vers $\\frac{4}{7}$.\n- $\\frac{4}{7} \\approx 0{,}571$.\n- Faux : la limite ne dépend pas de $p_0$.\n\n::: resultat\nVraies : la formule, $p_n \\geqslant \\frac{4}{7}$, et les $57\\,\\%$ de victoires à long terme.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Seuil",
+     "partie": "Distribution invariante",
+     "enonce": "Déterminer le plus petit entier $n$ tel que $p_n - \\dfrac{4}{7} < 0{,}001$.",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un entier",
+     "explication": "$\\frac{3}{7} \\times 0{,}3^n < 0{,}001 \\iff 0{,}3^n < \\frac{0{,}007}{3}$, soit $n > \\dfrac{\\ln(0{,}007/3)}{\\ln(0{,}3)} \\approx 5{,}03$ (le sens change car $\\ln(0{,}3) < 0$).\n\nContrôle : $\\frac{3}{7} \\times 0{,}3^5 \\approx 0{,}00104$ et $\\frac{3}{7} \\times 0{,}3^6 \\approx 0{,}00031$.\n\n::: resultat\n$n = 6$.\n:::\n\n::: attention Erreur fréquente\nArrondir $5{,}03$ à $5$ : il faut l'entier strictement supérieur.\n:::"
+    }
+   ]
+  }
+ ]
+}

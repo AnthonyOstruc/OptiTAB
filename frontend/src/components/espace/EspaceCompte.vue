@@ -27,7 +27,7 @@
         <!-- Progression (élèves) -->
         <div v-if="avecNiveau" class="ec__level">
           <div class="ec__level-row">
-            <strong>Niveau {{ niveau }}</strong>
+            <strong>Niveau {{ niveau }}<template v-if="nomNiveau"> · {{ nomNiveau }}</template></strong>
             <span>{{ formater(xp) }} XP</span>
           </div>
           <div class="ec__bar" role="progressbar" :aria-valuenow="progression" aria-valuemin="0" aria-valuemax="100" :aria-label="`Progression vers le niveau ${niveau + 1}`">
@@ -67,6 +67,7 @@ import {
 } from '@heroicons/vue/24/outline'
 import { useUserStore } from '@/stores/user'
 import { useSubscriptionStore } from '@/stores/subscription'
+import { useProgression } from '@/composables/useProgression'
 import { logoutUser } from '@/api'
 import { initiales as initialesDe } from '@/utils/espaceFormat'
 import * as analytics from '@/services/analytics'
@@ -96,6 +97,12 @@ const progression = computed(() => {
   return Math.min(100, Math.max(0, Math.round(((xp.value - debut) / etendue) * 100)))
 })
 const formater = (n) => new Intl.NumberFormat('fr-FR').format(n)
+// Nom du niveau (Débutant, Apprenti…) : donné par le serveur avec la progression déjà chargée
+const { progression: progressionEleve } = useProgression()
+const nomNiveau = computed(() => {
+  const n = progressionEleve.value?.assiduite?.niveau
+  return n && n.numero === niveau.value ? n.nom : ''
+})
 
 const liens = computed(() => [
   { label: 'Mon compte', to: '/account', icon: UserCircleIcon },

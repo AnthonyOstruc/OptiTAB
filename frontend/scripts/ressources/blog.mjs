@@ -83,9 +83,10 @@ const icone = (nom, cls = 'rg-ico') => `<svg class="${cls}" viewBox="0 0 24 24" 
 const dateLongue = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const dateCourte = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
 const sansBalises = (html) => String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-// Typographie française : espace insécable avant ? ! : ; (jamais de signe seul
-// en début de ligne). Appliquée au texte seulement, pas aux balises.
-const typo = (texte) => String(texte).replace(/ ([?!:;])/g, ' $1')
+// Typographie française : espace insécable avant ? ! : ; et à l'intérieur des
+// guillemets « … » (jamais de signe seul en début ou en fin de ligne).
+// Appliquée au texte seulement, pas aux balises.
+const typo = (texte) => String(texte).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ')
 const typoHtml = (html) => String(html).split(/(<[^>]+>)/).map((morceau) => (morceau.startsWith('<') ? morceau : typo(morceau))).join('')
 
 // ---------- Faits du site dans les articles ----------
@@ -138,8 +139,18 @@ function lireArticle(fichier) {
     titres.push({ id, texte: sansBalises(interieur) })
     return `<h2 id="${id}">${interieur}</h2>`
   })
-  // Liens sortants : nouvel onglet, sans transmettre de droits.
-  html = html.replace(/<a href="(https?:\/\/(?!www\.optitab\.net)[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener nofollow"')
+  // Liens sortants : nouvel onglet, sans transmettre de droits (nofollow), sauf
+  // les adresses exactes du champ « liensSuivis » (lien accordé à un partenaire,
+  // par exemple pour un article invité) : rel="noopener" seulement.
+  const suivis = new Set(info.liensSuivis || [])
+  const suivisVus = new Set()
+  html = html.replace(/<a href="(https?:\/\/(?!www\.optitab\.net)[^"]+)"/g, (tout, href) => {
+    if (suivis.has(href)) suivisVus.add(href)
+    return `<a href="${href}" target="_blank" rel="${suivis.has(href) ? 'noopener' : 'noopener nofollow'}"`
+  })
+  for (const href of suivis) {
+    if (!suivisVus.has(href)) throw new Error(`${path.basename(fichier)} : « liensSuivis » cite ${href}, absent du texte`)
+  }
   // Tableaux comparatifs : chaque cellule reçoit le titre de sa colonne
   // (data-label), affiché devant la valeur quand le tableau passe en fiches
   // empilées sur téléphone (voir .bl-table dans blog.css).

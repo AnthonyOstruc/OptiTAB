@@ -50,6 +50,7 @@ Articles présents dans les fichiers locaux au 29/11/2026 :
 | Aider son enfant à résoudre les problèmes au primaire | `aider-enfant-problemes-maths-primaire` |
 | Exercices d'automatismes du brevet | `automatismes-brevet-maths-exercices` |
 | Exercices d'automatismes de Première | `automatismes-bac-maths-premiere-exercices` |
+| Maths aux concours d'ingénieurs post-bac (article invité de Groupe Réussite) | `maths-concours-ingenieurs-post-bac` |
 
 Préparé et envoyé au dépôt le 29/11/2026 : `reviser-bac-specialite-maths`
 (révisions de la spécialité maths de Terminale). Déploiement Render à vérifier.
@@ -210,6 +211,15 @@ le corps : la FAQ est générée à partir de `faq`. Dates réelles ISO : conser
 `publie`, changer `modifie` seulement après une modification réelle. Garder
 une URL déjà publiée ; `brouillon: true` exclut l'article, mais les liens
 `lireAussi` vers lui échouent pendant la construction.
+
+**Liens sortants et articles invités.** Par défaut, tout lien vers un autre
+site reçoit `target="_blank" rel="noopener nofollow"`. Si un accord prévoit un
+lien sans `nofollow` (article invité, partenariat), lister l'adresse exacte dans
+le champ `liensSuivis` de l'article : ce lien reçoit seulement `rel="noopener"`,
+et la construction échoue si l'adresse ne figure pas dans le texte. Vérifier un
+article invité comme un article maison : le 03/12/2026, le texte reçu de Groupe
+Réussite contenait des règles périmées (barème Avenir 2027, format de l'épreuve
+anticipée), corrigées d'après les règlements officiels.
 
 Pour la couverture, choisir une icône et une rubrique existantes dans
 `scripts/ressources/couvertures.mjs`, puis depuis `frontend/` :

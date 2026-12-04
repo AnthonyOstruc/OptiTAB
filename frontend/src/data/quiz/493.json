@@ -1,0 +1,592 @@
+{
+ "notion": 493,
+ "titre": "Énergie potentielle et énergie mécanique",
+ "parties": [
+  "L’énergie potentielle de pesanteur",
+  "L’énergie mécanique",
+  "Quand l’énergie mécanique ne se conserve pas",
+  "Bilan énergétique avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Énergie potentielle et énergie mécanique",
+   "intro": "Une palette sur un toit, un gouffre, un funiculaire, une noix de coco qui tombe, un toboggan aquatique.",
+   "duree": 8,
+   "parties": [
+    "L’énergie potentielle de pesanteur",
+    "L’énergie mécanique"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une palette sur un toit",
+     "partie": "L’énergie potentielle de pesanteur",
+     "enonce": "Une grue soulève une palette de briques de $350$ kg du sol jusqu'au toit d'un immeuble, à $24$ m de hauteur. Quelle est l'énergie potentielle de pesanteur de la palette posée sur le toit, avec l'origine des altitudes au sol ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "choix": [
+      "$8{,}4 \\times 10^{3}$ J",
+      "$-8{,}2 \\times 10^{4}$ J",
+      "$8{,}2 \\times 10^{4}$ J",
+      "$3{,}4 \\times 10^{3}$ J"
+     ],
+     "bonne": 2,
+     "explication": "1. **Axe et origine** : axe $(Oz)$ vertical vers le haut, origine au sol : la palette est à l'altitude $z = 24$ m.\n2. **Formule** : $E_{pp} = m g z = 350 \\times 9{,}8 \\times 24$.\n3. **Calcul** : $E_{pp} = 82\\,320$ J $\\approx 8{,}2 \\times 10^{4}$ J ; elle est positive, car la palette est au-dessus de l'origine (figure).\n\n::: resultat\n$E_{pp} \\approx 8{,}2 \\times 10^{4}$ J.\n:::\n\n::: attention Erreur fréquente\nOublier $g$ : $350 \\times 24 = 8\\,400$ n'est pas une énergie ; $E_{pp} = m g z$ fait intervenir le poids $m g$, en newtons.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/a1_corrige.png",
+      "w": 364,
+      "h": 252
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Au fond d'un gouffre",
+     "partie": "L’énergie potentielle de pesanteur",
+     "enonce": "Un spéléologue descend au fond d'un gouffre, $120$ m sous l'entrée. Avec l'origine des altitudes à l'entrée du gouffre et l'axe $(Oz)$ orienté vers le haut, son énergie potentielle de pesanteur au fond est négative.",
+     "reponse": true,
+     "explication": "1. **Altitude** : l'axe est orienté vers le haut et l'origine est à l'entrée ; le fond, plus bas, a une altitude négative : $z = -120$ m.\n2. **Signe** : $E_{pp} = m g z$, avec $m > 0$ et $g > 0$ : $E_{pp}$ a le signe de $z$, elle est donc négative.\n3. **Sens physique** : en descendant, le spéléologue perd de l'énergie potentielle ; nulle à l'entrée, elle devient négative au fond (figure).\n\n::: resultat\nVrai : $z = -120$ m, donc $E_{pp} = m g z < 0$.\n:::\n\n::: attention Erreur fréquente\nCompter la profondeur positivement ($z = +120$ m) : l'axe est orienté vers le haut, une position située sous l'origine a une altitude négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/a2_corrige.png",
+      "w": 428,
+      "h": 272
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La montée d'un funiculaire",
+     "partie": "L’énergie potentielle de pesanteur",
+     "enonce": "Un funiculaire de $6{,}0$ t, passagers compris, gravit $300$ m de voie rectiligne inclinée de $20°$ sur l'horizontale (figure). De combien son énergie potentielle de pesanteur augmente-t-elle ? Donner le résultat en mégajoules ($1$ MJ $= 10^{6}$ J ; $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$).",
+     "figure": {
+      "src": "/quiz/493/a3_enonce.png",
+      "w": 372,
+      "h": 160
+     },
+     "nature": "nombre",
+     "reponses": [
+      "6,0"
+     ],
+     "tolerance": 0.05,
+     "unite": "MJ",
+     "placeholder": "énergie",
+     "explication": "1. **Dénivellation** : le long des $300$ m de voie, le funiculaire s'élève de $h = 300 \\times \\sin 20° \\approx 103$ m (figure).\n2. **Variation** : $m = 6{,}0 \\times 10^{3}$ kg, donc $\\Delta E_{pp} = m g h$ $= 6{,}0 \\times 10^{3} \\times 9{,}8 \\times 103$ $\\approx 6{,}0 \\times 10^{6}$ J.\n3. **Conversion et signe** : $\\Delta E_{pp} \\approx 6{,}0$ MJ ; elle est positive, car le funiculaire monte.\n\n::: resultat\n$\\Delta E_{pp} \\approx 6{,}0$ MJ.\n:::\n\n::: attention Erreur fréquente\nUtiliser la longueur de la voie ($300$ m) au lieu de la dénivellation : on trouverait $17{,}6$ MJ, presque trois fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/a3_corrige.png",
+      "w": 424,
+      "h": 254
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Les énergies d'une noix de coco qui tombe",
+     "partie": "L’énergie mécanique",
+     "enonce": "Une noix de coco de $1{,}5$ kg se détache d'un cocotier et tombe sans vitesse initiale d'une hauteur de $15$ m ; on néglige les frottements de l'air et on prend l'origine des altitudes au sol (figure). Associer chaque position de la noix de coco à ses énergies ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$).",
+     "figure": {
+      "src": "/quiz/493/a4_enonce.png",
+      "w": 345,
+      "h": 236
+     },
+     "gauche": [
+      "Au départ, à $z = 15$ m",
+      "À $z = 12$ m",
+      "À mi-hauteur, à $z = 7{,}5$ m",
+      "Juste avant le sol, à $z = 0$"
+     ],
+     "droite": [
+      "$E_c = 0$ et $E_{pp} \\approx 220$ J",
+      "$E_c \\approx 44$ J et $E_{pp} \\approx 176$ J",
+      "$E_c = E_{pp} \\approx 110$ J",
+      "$E_c \\approx 220$ J et $E_{pp} = 0$"
+     ],
+     "explication": "1. **Énergie mécanique** : au départ, $E_m = E_{pp} = 1{,}5 \\times 9{,}8 \\times 15 \\approx 220$ J ; sans frottements, elle reste égale à $220$ J pendant toute la chute.\n2. **À chaque altitude** : $E_{pp} = m g z$, puis $E_c = E_m - E_{pp}$ ; à $12$ m, $E_{pp} \\approx 176$ J et $E_c \\approx 44$ J.\n3. **Mi-hauteur et sol** : à $7{,}5$ m, $E_{pp}$ vaut la moitié de $220$ J, donc $E_c = E_{pp} \\approx 110$ J ; au sol, toute l'énergie est cinétique (figure).\n\n::: resultat\n$15$ m : $E_c = 0$ ; $12$ m : $44$ J et $176$ J ; $7{,}5$ m : $110$ J chacune ; sol : $E_c \\approx 220$ J.\n:::\n\n::: attention Erreur fréquente\nCroire qu'à mi-hauteur la noix a la moitié de sa vitesse finale : c'est l'énergie cinétique qui vaut la moitié ; la vitesse, elle, vaut environ $71\\ \\%$ de la vitesse finale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/a4_corrige.png",
+      "w": 402,
+      "h": 262
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un toboggan aquatique",
+     "partie": "L’énergie mécanique",
+     "enonce": "Un enfant de $30$ kg s'élance du haut $A$ d'un toboggan aquatique, à $8{,}0$ m au-dessus de l'eau, avec une vitesse de $1{,}0\\ \\mathrm{m \\cdot s^{-1}}$ ; il arrive en $B$, au ras de l'eau (figure). On néglige les frottements, car le toboggan est arrosé ; l'origine des altitudes est au niveau de l'eau. Quelles affirmations sont justes ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "figure": {
+      "src": "/quiz/493/a5_enonce.png",
+      "w": 442,
+      "h": 232
+     },
+     "choix": [
+      "La réaction du toboggan ne modifie pas l'énergie mécanique de l'enfant",
+      "Son énergie mécanique en $A$ vaut environ $2{,}4 \\times 10^{3}$ J",
+      "Un enfant de $60$ kg, parti dans les mêmes conditions, arriverait deux fois plus vite",
+      "Sa vitesse en $B$ dépend de la forme du toboggan",
+      "Il arrive dans l'eau à environ $12{,}6\\ \\mathrm{m \\cdot s^{-1}}$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Forces** : le poids et la réaction du toboggan, perpendiculaire à la piste, dont le travail est nul ; sans frottements, l'énergie mécanique se conserve : juste.\n2. **En $A$** : $E_m(A)$ $= \\dfrac{1}{2} \\times 30 \\times 1{,}0^2 + 30 \\times 9{,}8 \\times 8{,}0$ $= 15 + 2\\,352 = 2\\,367$ J $\\approx 2{,}4 \\times 10^{3}$ J : juste.\n3. **En $B$** : $z_B = 0$, donc $E_c(B) = E_m(A)$ et $v_B = \\sqrt{\\dfrac{2 \\times 2\\,367}{30}} \\approx 12{,}6\\ \\mathrm{m \\cdot s^{-1}}$ : juste ; seules les altitudes comptent, pas la forme du toboggan : faux.\n4. **Masse** : $v_B = \\sqrt{v_A^2 + 2 g h}$ ne dépend pas de la masse ; un enfant plus lourd n'arrive pas plus vite : faux (figure).\n\n::: resultat\nJustes : la réaction ne modifie pas $E_m$, $E_m(A) \\approx 2{,}4 \\times 10^{3}$ J, $v_B \\approx 12{,}6\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un enfant plus lourd va plus vite : la masse se simplifie dans $E_m(A) = E_m(B)$ ; sans frottements, tous arrivent à la même vitesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/a5_corrige.png",
+      "w": 410,
+      "h": 232
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Conservation ou non de l'énergie mécanique",
+   "intro": "Le saut d'un dauphin, un parapentiste, une cycliste en roue libre, la méthode du bilan, un téléphérique.",
+   "duree": 8,
+   "parties": [
+    "L’énergie mécanique",
+    "Quand l’énergie mécanique ne se conserve pas"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le saut d'un dauphin",
+     "partie": "L’énergie mécanique",
+     "enonce": "Le centre de gravité d'un dauphin quitte la surface de l'eau verticalement, à $11\\ \\mathrm{m \\cdot s^{-1}}$. Sans frottements, jusqu'à quelle hauteur au-dessus de l'eau peut-il monter ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "choix": [
+      "$0{,}56$ m",
+      "$6{,}2$ m",
+      "$12$ m",
+      "$1{,}1$ m"
+     ],
+     "bonne": 1,
+     "explication": "1. **Conservation** : hors de l'eau, sans frottements, seul le poids travaille ; avec l'origine à la surface, $\\dfrac{1}{2} m v^2 + 0 = 0 + m g h$, car la vitesse est nulle au sommet.\n2. **Hauteur** : la masse se simplifie : $h = \\dfrac{v^2}{2 g}$.\n3. **Calcul** : $h = \\dfrac{11^2}{2 \\times 9{,}8} \\approx 6{,}2$ m (figure).\n\n::: resultat\n$h \\approx 6{,}2$ m.\n:::\n\n::: attention Erreur fréquente\nOublier le carré de la vitesse : $\\dfrac{11}{2 \\times 9{,}8} \\approx 0{,}56$, qui n'est même pas une longueur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/b1_corrige.png",
+      "w": 443,
+      "h": 206
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un parapentiste à vitesse constante",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Un parapentiste descend en ligne droite, à vitesse constante. Son énergie mécanique se conserve.",
+     "reponse": false,
+     "explication": "1. **Énergie cinétique** : la vitesse est constante, donc $E_c$ ne varie pas.\n2. **Énergie potentielle** : il descend, son altitude diminue, donc $E_{pp} = m g z$ diminue.\n3. **Énergie mécanique** : $E_m = E_c + E_{pp}$ diminue ; l'air exerce sur la voile des forces non conservatives, qui dissipent cette énergie (figure).\n\n::: resultat\nFaux : $E_m$ diminue, car $E_{pp}$ diminue alors que $E_c$ reste constante.\n:::\n\n::: attention Erreur fréquente\nConfondre « vitesse constante » et « énergie mécanique constante » : seule l'énergie cinétique est constante.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/b2_corrige.png",
+      "w": 448,
+      "h": 279
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une cycliste en roue libre",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Une cycliste de $80$ kg, vélo compris, descend une route en roue libre, sans pédaler. Elle passe en $A$ à $5{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et arrive en $B$, $24$ m plus bas, à $15\\ \\mathrm{m \\cdot s^{-1}}$, après $400$ m de route (figure). Quelle est la valeur moyenne de la force de frottement (air et route) qui s'oppose à son mouvement ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "figure": {
+      "src": "/quiz/493/b3_enonce.png",
+      "w": 445,
+      "h": 160
+     },
+     "nature": "nombre",
+     "reponses": [
+      "27"
+     ],
+     "tolerance": 0.5,
+     "unite": "N",
+     "placeholder": "force",
+     "explication": "1. **Énergies mécaniques** (origine en $B$) : $E_m(A)$ $= \\dfrac{1}{2} \\times 80 \\times 5{,}0^2 + 80 \\times 9{,}8 \\times 24$ $= 1\\,000 + 18\\,816 = 19\\,816$ J et $E_m(B) = \\dfrac{1}{2} \\times 80 \\times 15^2 = 9\\,000$ J.\n2. **Variation** : $\\Delta E_m = 9\\,000 - 19\\,816 = -10\\,816$ J : c'est le travail des frottements.\n3. **Force moyenne** : $W(\\vec f) = -f \\times L$, donc $f = \\dfrac{10\\,816}{400} \\approx 27$ N (figure).\n\n::: resultat\n$f \\approx 27$ N.\n:::\n\n::: attention Erreur fréquente\nOublier l'énergie cinétique en $A$ : la cycliste n'y est pas arrêtée ; on trouverait $24{,}5$ N.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/b3_corrige.png",
+      "w": 278,
+      "h": 306
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La méthode du bilan avec frottements",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "On veut calculer la force de frottement moyenne subie par un système entre deux positions $A$ et $B$. Remettre dans l'ordre les étapes de la méthode.",
+     "etapes": [
+      "Faire le bilan des forces et repérer les forces non conservatives",
+      "Choisir l'origine des altitudes et la garder pendant tout le calcul",
+      "Calculer $E_m(A)$ et $E_m(B)$ à partir des vitesses et des altitudes",
+      "Écrire $\\Delta E_m = W(\\vec f) = -f \\times L$ et en déduire $f$"
+     ],
+     "explication": "1. **Bilan des forces** : il dit si l'énergie mécanique se conserve ; ici, les frottements sont les forces non conservatives qui travaillent.\n2. **Origine** : la même pour $A$ et pour $B$, sinon les énergies potentielles ne sont pas comparables.\n3. **Énergies mécaniques** : $E_m = \\dfrac{1}{2} m v^2 + m g z$ en $A$ puis en $B$.\n4. **Force** : la variation $\\Delta E_m$ est le travail des frottements, $-f \\times L$ ; on isole $f$ (figure).\n\n::: resultat\nBilan des forces, origine des altitudes, énergies mécaniques, force moyenne.\n:::\n\n::: attention Erreur fréquente\nAjouter le travail du poids dans $\\Delta E_m = W(\\vec F_{nc})$ : il est déjà compté dans la variation de l'énergie potentielle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/b4_corrige.png",
+      "w": 371,
+      "h": 201
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La montée d'un téléphérique",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Une cabine de téléphérique de $2{,}4$ t, passagers compris, monte à vitesse constante de la gare de départ, à $850$ m d'altitude, à la gare d'arrivée, à $1\\,450$ m (figure). Le câble tracteur la tire ; on néglige les frottements. Quelles affirmations sont justes ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "figure": {
+      "src": "/quiz/493/b5_enonce.png",
+      "w": 422,
+      "h": 227
+     },
+     "choix": [
+      "Son énergie cinétique ne varie pas",
+      "Son énergie mécanique se conserve, puisque sa vitesse est constante",
+      "Son énergie potentielle augmente d'environ $1{,}4 \\times 10^{7}$ J",
+      "Le travail du câble tracteur vaut environ $+1{,}4 \\times 10^{7}$ J",
+      "Le travail du poids vaut environ $+1{,}4 \\times 10^{7}$ J"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Énergie cinétique** : la vitesse est constante, donc $\\Delta E_c = 0$ : juste.\n2. **Énergie potentielle** : $\\Delta E_{pp} = m g (z_B - z_A)$ $= 2{,}4 \\times 10^{3} \\times 9{,}8 \\times 600$ $\\approx 1{,}4 \\times 10^{7}$ J : juste ; $E_m$ augmente d'autant, elle ne se conserve pas : faux.\n3. **Câble tracteur** : c'est la force non conservative qui travaille : $W(\\vec T) = \\Delta E_m \\approx +1{,}4 \\times 10^{7}$ J : juste.\n4. **Poids** : $W(\\vec P) = -\\Delta E_{pp} \\approx -1{,}4 \\times 10^{7}$ J, travail résistant : faux (figure).\n\n::: resultat\nJustes : $\\Delta E_c = 0$, $\\Delta E_{pp} \\approx 1{,}4 \\times 10^{7}$ J, $W(\\vec T) \\approx +1{,}4 \\times 10^{7}$ J.\n:::\n\n::: attention Erreur fréquente\nCroire que l'énergie mécanique se conserve dès que la vitesse est constante : ici, le câble fournit de l'énergie, stockée sous forme d'énergie potentielle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/b5_corrige.png",
+      "w": 430,
+      "h": 276
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Frottements et bilans avec Python",
+   "intro": "Un glaçon dans un saladier, un freinage, un colis sur une goulotte, une piste de luge et un grêlon en Python.",
+   "duree": 8,
+   "parties": [
+    "Quand l’énergie mécanique ne se conserve pas",
+    "Bilan énergétique avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un glaçon dans un saladier",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Un glaçon de $20$ g est lâché sans vitesse sur le bord d'un saladier, à $6{,}0$ cm au-dessus du fond ; il glisse et remonte de l'autre côté jusqu'à $5{,}4$ cm seulement (figure). Quelle énergie mécanique a-t-il perdue ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "figure": {
+      "src": "/quiz/493/c1_enonce.png",
+      "w": 446,
+      "h": 170
+     },
+     "choix": [
+      "$0{,}12$ J",
+      "$1{,}2 \\times 10^{-3}$ J",
+      "$1{,}1 \\times 10^{-2}$ J",
+      "$0$ J : l'énergie mécanique se conserve"
+     ],
+     "bonne": 1,
+     "explication": "1. **Aux deux sommets** : la vitesse est nulle, donc $E_m = E_{pp} = m g z$, avec l'origine au fond du saladier.\n2. **Variation** : $\\Delta E_m = m g (z_2 - z_1)$ $= 0{,}020 \\times 9{,}8 \\times (0{,}054 - 0{,}060)$ $\\approx -1{,}2 \\times 10^{-3}$ J.\n3. **Interprétation** : le glaçon a perdu $1{,}2 \\times 10^{-3}$ J, soit $10\\ \\%$ de son énergie mécanique, dissipés par les frottements (figure).\n\n::: resultat\nLe glaçon a perdu environ $1{,}2 \\times 10^{-3}$ J.\n:::\n\n::: attention Erreur fréquente\nGarder les hauteurs en centimètres : on trouverait $0{,}12$ J, cent fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/c1_corrige.png",
+      "w": 446,
+      "h": 268
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Où passe l'énergie d'un freinage ?",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Quand une voiture freine jusqu'à l'arrêt sur une route horizontale, l'énergie mécanique qu'elle perd disparaît.",
+     "reponse": false,
+     "explication": "1. **Énergie mécanique** : la route est horizontale, $E_{pp}$ ne change pas ; $E_c$ passe de $\\dfrac{1}{2} m v^2$ à $0$ : $E_m$ diminue.\n2. **Forces non conservatives** : les frottements des plaquettes sur les disques de frein ont un travail négatif.\n3. **Transfert** : l'énergie perdue devient de l'énergie thermique ; disques, plaquettes, pneus et air s'échauffent : l'énergie totale se conserve (figure).\n\n::: resultat\nFaux : l'énergie mécanique perdue est transférée sous forme d'énergie thermique.\n:::\n\n::: attention Erreur fréquente\nDire que l'énergie mécanique « se transforme en énergie potentielle » : la voiture ne monte pas ; elle se transforme en énergie thermique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/c2_corrige.png",
+      "w": 352,
+      "h": 218
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un colis sur une goulotte",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Dans un entrepôt, un colis de $15$ kg descend une goulotte, un toboggan à colis. Il entre en $A$ à $2{,}0\\ \\mathrm{m \\cdot s^{-1}}$ et sort en $B$, $4{,}0$ m plus bas (figure) ; pendant la descente, les frottements dissipent $300$ J. Avec quelle vitesse sort-il en $B$ ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "figure": {
+      "src": "/quiz/493/c3_enonce.png",
+      "w": 400,
+      "h": 171
+     },
+     "nature": "nombre",
+     "reponses": [
+      "6,5"
+     ],
+     "tolerance": 0.05,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **En $A$** (origine en $B$) : $E_m(A)$ $= \\dfrac{1}{2} \\times 15 \\times 2{,}0^2 + 15 \\times 9{,}8 \\times 4{,}0$ $= 30 + 588 = 618$ J.\n2. **En $B$** : $\\Delta E_m = W(\\vec f) = -300$ J, donc $E_m(B) = 618 - 300 = 318$ J, entièrement sous forme cinétique ($z_B = 0$).\n3. **Vitesse** : $v_B = \\sqrt{\\dfrac{2 \\times 318}{15}} \\approx 6{,}5\\ \\mathrm{m \\cdot s^{-1}}$ (figure).\n\n::: resultat\n$v_B \\approx 6{,}5\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nIgnorer les frottements : on trouverait $9{,}1\\ \\mathrm{m \\cdot s^{-1}}$ ; les $300$ J dissipés doivent être retirés de l'énergie mécanique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/c3_corrige.png",
+      "w": 278,
+      "h": 316
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Les frottements sur une piste de luge",
+     "partie": "Bilan énergétique avec Python",
+     "enonce": "Une luge de $40$ kg, enfant compris, part sans vitesse du haut $A$ d'une piste et arrive en $B$, $12$ m plus bas, après $150$ m de piste. Sa vitesse d'arrivée a été mesurée lors de trois descentes, sur des neiges différentes. Ce programme calcule la force de frottement moyenne pour chaque vitesse mesurée (origine des altitudes en $B$).\n\n```python\nm, g, h, L = 40, 9.8, 12, 150\nfor v in [12, 10, 8]:\n    Em_A = m * g * h\n    Em_B = 0.5 * m * v**2\n    f = (Em_A - Em_B) / L\n    print(v, round(f, 1))\n```\n\nAssocier chaque morceau du programme à son rôle.",
+     "gauche": [
+      "`for v in [12, 10, 8]:`",
+      "`m * g * h`",
+      "`0.5 * m * v**2`",
+      "`(Em_A - Em_B) / L`"
+     ],
+     "droite": [
+      "Reprendre le calcul pour chaque vitesse d'arrivée mesurée",
+      "Énergie mécanique en $A$, où la vitesse est nulle",
+      "Énergie mécanique en $B$, à l'altitude zéro",
+      "Force de frottement moyenne, tirée de $\\Delta E_m = -f \\times L$"
+     ],
+     "explication": "1. **Boucle** : `for v in [12, 10, 8]:` reprend le calcul pour chacune des trois vitesses d'arrivée, en $\\mathrm{m \\cdot s^{-1}}$.\n2. **Départ** : en $A$, $v = 0$, donc $E_m(A) = m g h$, calculée par `m * g * h`.\n3. **Arrivée** : en $B$, $z = 0$, donc $E_m(B) = \\dfrac{1}{2} m v^2$, calculée par `0.5 * m * v**2`.\n4. **Force** : $\\Delta E_m = -f \\times L$ donne $f = \\dfrac{E_m(A) - E_m(B)}{L}$ ; le programme affiche `12 12.2`, `10 18.0` et `8 22.8` : plus la luge arrive lentement, plus les frottements ont été forts (figure).\n\n::: resultat\nBoucle : les vitesses ; `m * g * h` : $E_m(A)$ ; `0.5 * m * v**2` : $E_m(B)$ ; `(Em_A - Em_B) / L` : force moyenne.\n:::\n\n::: attention Erreur fréquente\nPrendre `Em_A - Em_B` pour le travail des frottements : c'en est l'opposé ; le travail des frottements, $-f \\times L$, est négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/c4_corrige.png",
+      "w": 345,
+      "h": 223
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La chute d'un grêlon",
+     "partie": "Bilan énergétique avec Python",
+     "enonce": "Un grêlon de $4{,}0$ g tombe sans vitesse initiale d'une altitude de $300$ m. Ce programme simule sa chute sans frottements ($k = 0$), puis avec le frottement de l'air, de valeur $k v^2$, et affiche son énergie mécanique à l'arrivée au sol (origine au sol).\n\n```python\nm, g = 0.004, 9.8\nfor k in [0, 0.0001]:\n    z, v, dt = 300.0, 0.0, 0.001\n    while z > 0:\n        a = -g + k * v**2 / m\n        v = v + a * dt\n        z = z + v * dt\n    Em = 0.5 * m * v**2\n    print(k, round(Em, 1))\n```\n\nIl affiche `0 11.8` et `0.0001 0.8`. Quelles affirmations sont justes ?",
+     "choix": [
+      "Sans frottements, l'énergie mécanique à l'arrivée est égale à celle du départ, $m g z = 11{,}8$ J",
+      "La ligne `a = -g + k * v**2 / m` montre que le frottement est dirigé vers le bas",
+      "Avec frottements, plus de $90\\ \\%$ de l'énergie mécanique de départ est dissipée",
+      "Avec frottements, la vitesse du grêlon augmente sans limite jusqu'au sol",
+      "Sans frottements, le grêlon arriverait au sol à environ $77\\ \\mathrm{m \\cdot s^{-1}}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Sans frottements** : au départ, $E_m = m g z = 0{,}004 \\times 9{,}8 \\times 300$ $\\approx 11{,}8$ J ; le programme affiche la même valeur à l'arrivée : juste ; la vitesse vaudrait alors $\\sqrt{2 g z} \\approx 77\\ \\mathrm{m \\cdot s^{-1}}$ : juste.\n2. **Avec frottements** : il ne reste que $0{,}8$ J sur $11{,}8$ J ; environ $93\\ \\%$ ont été dissipés en énergie thermique : juste.\n3. **Signe** : le grêlon descend, `v` est négative ; le terme `+ k * v**2 / m` est positif : le frottement est dirigé vers le haut, opposé au poids : faux.\n4. **Vitesse limite** : le frottement grandit avec la vitesse jusqu'à compenser le poids ; le grêlon atteint alors une vitesse constante d'environ $20\\ \\mathrm{m \\cdot s^{-1}}$ : faux (figure).\n\n::: resultat\nJustes : conservation sans frottements ($11{,}8$ J), plus de $90\\ \\%$ dissipés avec frottements, $77\\ \\mathrm{m \\cdot s^{-1}}$ sans frottements.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un grêlon tombé de haut arrive à une vitesse énorme : les frottements de l'air limitent sa vitesse à environ $20\\ \\mathrm{m \\cdot s^{-1}}$, soit $70\\ \\mathrm{km \\cdot h^{-1}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/c5_corrige.png",
+      "w": 387,
+      "h": 334
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le vol d'une fusée à eau",
+   "intro": "Une épreuve en 8 questions : énergie potentielle, énergie mécanique, altitude maximale, énergie dissipée par l'air puis par le parachute, programme Python.",
+   "duree": 30,
+   "parties": [
+    "L’énergie potentielle de pesanteur",
+    "L’énergie mécanique",
+    "Quand l’énergie mécanique ne se conserve pas",
+    "Bilan énergétique avec Python"
+   ],
+   "contexte": "Des élèves lancent une fusée à eau verticalement (figure). À la fin de la propulsion, la fusée, vidée de son eau, a une masse $m = 250$ g ; elle se trouve alors à $2{,}0$ m du sol et monte à $20\\ \\mathrm{m \\cdot s^{-1}}$. Ensuite, elle n'est soumise qu'à son poids et aux frottements de l'air. Une vidéo montre qu'elle atteint son point le plus haut $S$ à $20{,}6$ m du sol.\n\nDonnées : $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$ ; axe $(Oz)$ vertical, vers le haut, origine au sol.",
+   "contexte_figure": {
+    "src": "/quiz/493/ex_enonce.png",
+    "w": 310,
+    "h": 271
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'énergie potentielle au départ",
+     "partie": "L’énergie potentielle de pesanteur",
+     "enonce": "Quelle est l'énergie potentielle de pesanteur de la fusée à la fin de la propulsion ?",
+     "choix": [
+      "$0{,}50$ J",
+      "$4{,}9$ J",
+      "$4{,}9 \\times 10^{3}$ J",
+      "$2{,}5$ J"
+     ],
+     "bonne": 1,
+     "explication": "1. **Conversion** : $m = 250$ g $= 0{,}250$ kg.\n2. **Altitude** : avec l'origine au sol, $z_0 = 2{,}0$ m.\n3. **Calcul** : $E_{pp} = m g z_0$ $= 0{,}250 \\times 9{,}8 \\times 2{,}0 = 4{,}9$ J (figure).\n\n::: resultat\n$E_{pp} = 4{,}9$ J.\n:::\n\n::: attention Erreur fréquente\nGarder la masse en grammes : $250 \\times 9{,}8 \\times 2{,}0 = 4\\,900$, mille fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x1_corrige.png",
+      "w": 314,
+      "h": 156
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une montée sans frottements",
+     "partie": "L’énergie mécanique",
+     "enonce": "Si l'on négligeait les frottements de l'air, toute l'énergie cinétique perdue par la fusée pendant la montée serait gagnée sous forme d'énergie potentielle.",
+     "reponse": true,
+     "explication": "1. **Forces** : sans frottements, la fusée n'est soumise qu'à son poids, une force conservative.\n2. **Conservation** : son énergie mécanique $E_m = E_c + E_{pp}$ reste alors constante.\n3. **Échange** : ce que $E_c$ perd, $E_{pp}$ le gagne ; au sommet, $E_c = 0$ et toute l'énergie mécanique est potentielle (figure).\n\n::: resultat\nVrai : sans frottements, l'énergie cinétique se convertit entièrement en énergie potentielle.\n:::\n\n::: attention Erreur fréquente\nPenser que l'énergie cinétique « disparaît » au sommet : elle a été convertie en énergie potentielle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x2_corrige.png",
+      "w": 330,
+      "h": 286
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "L'énergie mécanique au départ",
+     "partie": "L’énergie mécanique",
+     "enonce": "Quelle est l'énergie mécanique de la fusée à la fin de la propulsion ?",
+     "choix": [
+      "$50$ J",
+      "$4{,}9$ J",
+      "$105$ J",
+      "$54{,}9$ J"
+     ],
+     "bonne": 3,
+     "explication": "1. **Énergie cinétique** : $E_c = \\dfrac{1}{2} \\times 0{,}250 \\times 20^2 = 50$ J.\n2. **Énergie potentielle** : $E_{pp} = 4{,}9$ J (question 1).\n3. **Somme** : $E_m = E_c + E_{pp} = 50 + 4{,}9 = 54{,}9$ J (figure).\n\n::: resultat\n$E_m = 54{,}9$ J.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $\\dfrac{1}{2}$ : $0{,}250 \\times 20^2 + 4{,}9 \\approx 105$ J, presque deux fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x3_corrige.png",
+      "w": 324,
+      "h": 163
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'altitude maximale sans frottements",
+     "partie": "L’énergie mécanique",
+     "enonce": "Sans frottements, quelle altitude maximale la fusée atteindrait-elle ?",
+     "nature": "nombre",
+     "reponses": [
+      "22,4"
+     ],
+     "tolerance": 0.05,
+     "unite": "m",
+     "placeholder": "altitude",
+     "explication": "1. **Conservation** : au sommet, $v = 0$, donc $E_m = m g z_{max}$, égale aux $54{,}9$ J du départ.\n2. **Altitude** : $z_{max} = \\dfrac{E_m}{m g} = \\dfrac{54{,}9}{0{,}250 \\times 9{,}8} \\approx 22{,}4$ m.\n3. **Autre écriture** : $z_{max} = z_0 + \\dfrac{v_0^2}{2 g} = 2{,}0 + 20{,}4$ $= 22{,}4$ m (figure).\n\n::: resultat\n$z_{max} \\approx 22{,}4$ m sans frottements.\n:::\n\n::: attention Erreur fréquente\nOublier l'altitude de départ : $\\dfrac{v_0^2}{2 g} \\approx 20{,}4$ m est la hauteur gagnée au-dessus du point de départ, pas l'altitude atteinte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x4_corrige.png",
+      "w": 392,
+      "h": 336
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'énergie dissipée pendant la montée",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "En réalité, la fusée culmine à $20{,}6$ m. Quelle énergie mécanique les frottements de l'air ont-ils dissipée pendant la montée ?",
+     "nature": "nombre",
+     "reponses": [
+      "4,4"
+     ],
+     "tolerance": 0.05,
+     "unite": "J",
+     "placeholder": "énergie",
+     "explication": "1. **Au sommet** : $v = 0$, donc $E_m(S) = m g z_S$ $= 0{,}250 \\times 9{,}8 \\times 20{,}6 \\approx 50{,}5$ J.\n2. **Variation** : $\\Delta E_m = E_m(S) - E_m(0)$ $= 50{,}5 - 54{,}9 \\approx -4{,}4$ J.\n3. **Énergie dissipée** : les frottements ont dissipé environ $4{,}4$ J, transférés à l'air sous forme d'énergie thermique (figure).\n\n::: resultat\nEnviron $4{,}4$ J dissipés pendant la montée.\n:::\n\n::: attention Erreur fréquente\nRépondre par l'écart d'altitude, $22{,}4 - 20{,}6 = 1{,}8$ m : c'est une longueur ; l'énergie dissipée vaut $m g \\times 1{,}8 \\approx 4{,}4$ J.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x5_corrige.png",
+      "w": 334,
+      "h": 292
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La force de frottement de l'air",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "On modélise les frottements de l'air pendant la montée par une force de valeur moyenne $f$, opposée au mouvement. Quelles affirmations sont justes ?",
+     "choix": [
+      "Pour calculer $f$, on divise l'énergie dissipée par $20{,}6$ m",
+      "La force de frottement moyenne vaut environ $0{,}24$ N",
+      "L'énergie dissipée s'est transformée en énergie potentielle",
+      "Cette force vaut environ un dixième du poids de la fusée",
+      "Pendant la montée, le poids et la force de frottement sont tous deux dirigés vers le bas"
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Distance** : pendant la montée, la fusée parcourt $20{,}6 - 2{,}0 = 18{,}6$ m, et non $20{,}6$ m : faux.\n2. **Force moyenne** : $\\Delta E_m = -f \\times d$, donc $f = \\dfrac{4{,}43}{18{,}6} \\approx 0{,}24$ N : juste.\n3. **Comparaison** : $P = m g = 0{,}250 \\times 9{,}8 \\approx 2{,}5$ N ; $f$ en vaut environ un dixième : juste.\n4. **Sens et devenir** : à la montée, le frottement s'oppose au mouvement : il est dirigé vers le bas, comme le poids : juste ; l'énergie dissipée devient de l'énergie thermique, pas potentielle : faux (figure).\n\n::: resultat\nJustes : $f \\approx 0{,}24$ N, environ un dixième du poids, poids et frottement dirigés vers le bas.\n:::\n\n::: attention Erreur fréquente\nDiviser par l'altitude du sommet au lieu de la distance parcourue : la fusée est partie de $2{,}0$ m.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x6_corrige.png",
+      "w": 412,
+      "h": 341
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "La descente sous parachute",
+     "partie": "Quand l’énergie mécanique ne se conserve pas",
+     "enonce": "Au sommet, un parachute s'ouvre : la fusée redescend et touche le sol à $4{,}0\\ \\mathrm{m \\cdot s^{-1}}$. Quelle énergie mécanique a été dissipée pendant la descente ?",
+     "choix": [
+      "$0$ J, car le poids est la seule force qui travaille",
+      "$2{,}0$ J",
+      "$50{,}5$ J",
+      "Environ $48$ J"
+     ],
+     "bonne": 3,
+     "explication": "1. **Au sommet** : $E_m(S) \\approx 50{,}5$ J (question 5).\n2. **Au sol** : $z = 0$, donc $E_m = \\dfrac{1}{2} \\times 0{,}250 \\times 4{,}0^2 = 2{,}0$ J.\n3. **Énergie dissipée** : $50{,}5 - 2{,}0 \\approx 48$ J ; le parachute dissipe plus de $95\\ \\%$ de l'énergie mécanique, d'où une arrivée en douceur (figure).\n\n::: resultat\nEnviron $48$ J dissipés pendant la descente.\n:::\n\n::: attention Erreur fréquente\nOublier l'énergie cinétique au sol : on trouverait $50{,}5$ J ; la fusée touche le sol à $4{,}0\\ \\mathrm{m \\cdot s^{-1}}$, pas à vitesse nulle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x7_corrige.png",
+      "w": 308,
+      "h": 272
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Modéliser les frottements en Python",
+     "partie": "Bilan énergétique avec Python",
+     "enonce": "Pour modéliser les frottements de la montée par une force de valeur $k v^2$, on teste trois valeurs de $k$ avec ce programme.\n\n```python\nm, g = 0.25, 9.8\nfor k in [0.0008, 0.0012, 0.0016]:\n    z, v, dt = 2.0, 20.0, 0.001\n    while v > 0:\n        a = -g - k * v**2 / m\n        v = v + a * dt\n        z = z + v * dt\n    print(k, round(z, 1))\n```\n\nIl affiche `0.0008 21.2`, `0.0012 20.6` et `0.0016 20.1`. Quelle affirmation est juste ?",
+     "choix": [
+      "La valeur $k = 0{,}0016$ convient, car plus $k$ est grand, plus la fusée monte haut",
+      "La boucle `while v > 0:` s'arrête quand la fusée touche le sol",
+      "La valeur $k = 0{,}0012$ rend compte de l'altitude mesurée ; le signe `-` devant `k` traduit un frottement dirigé vers le bas pendant la montée",
+      "Avec $k = 0$, le programme afficherait environ $20{,}0$ m"
+     ],
+     "bonne": 2,
+     "explication": "1. **Arrêt de la boucle** : `while v > 0:` répète les pas tant que la fusée monte ; la boucle s'arrête au sommet, quand la vitesse s'annule : `z` est alors l'altitude maximale.\n2. **Signe** : pendant la montée, `v` est positive ; le frottement, opposé au mouvement, est dirigé vers le bas, comme le poids : d'où `- k * v**2 / m`.\n3. **Comparaison** : plus $k$ est grand, moins la fusée monte ; seule $k = 0{,}0012$ redonne les $20{,}6$ m mesurés ; avec $k = 0$, on retrouverait $22{,}4$ m (question 4) (figure).\n\n::: resultat\n$k = 0{,}0012$ rend compte de l'altitude mesurée.\n:::\n\n::: attention Erreur fréquente\nRecopier le signe du programme de chute (`+ k * v**2`) : il vaut pour une descente, où `v` est négative ; à la montée, frottement et poids sont tous deux dirigés vers le bas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/493/x8_corrige.png",
+      "w": 428,
+      "h": 270
+     }
+    }
+   ]
+  }
+ ]
+}

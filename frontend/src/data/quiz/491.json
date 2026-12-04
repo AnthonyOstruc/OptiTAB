@@ -1,0 +1,577 @@
+{
+ "notion": 491,
+ "titre": "Énergie et puissance électriques",
+ "parties": [
+  "Le courant électrique",
+  "Modéliser une source réelle de tension",
+  "Puissance et énergie électriques",
+  "L’effet Joule",
+  "Bilan de puissance et rendement",
+  "Calculer une consommation avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Courant électrique et source réelle",
+   "intro": "Électrons dans un fil, capacité d'une batterie, modèle et caractéristique d'une source réelle.",
+   "duree": 8,
+   "parties": [
+    "Le courant électrique",
+    "Modéliser une source réelle de tension"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les électrons dans le circuit d'une lampe",
+     "partie": "Le courant électrique",
+     "enonce": "Une pile alimente une lampe. Dans le fil qui relie la borne $-$ de la pile à la lampe, comment se déplacent les électrons libres ?",
+     "choix": [
+      "De la lampe vers la borne $-$ de la pile",
+      "De la borne $-$ de la pile vers la lampe",
+      "Ils ne se déplacent pas : seul le courant circule",
+      "Dans le sens conventionnel du courant"
+     ],
+     "bonne": 1,
+     "explication": "1. **Sens conventionnel** : à l'extérieur de la pile, le courant va de la borne $+$ vers la borne $-$ ; dans ce fil, il va donc de la lampe vers la borne $-$.\n2. **Électrons** : chargés négativement, ils se déplacent dans le sens opposé au sens conventionnel.\n3. **Conclusion** : dans ce fil, ils partent de la borne $-$ et vont vers la lampe (figure).\n\n::: resultat\nLes électrons vont de la borne $-$ de la pile vers la lampe, en sens opposé au courant conventionnel.\n:::\n\n::: attention Erreur fréquente\nConfondre le sens du courant et le sens de déplacement des électrons : dans un métal, ils sont opposés.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/a1_corrige.png",
+      "w": 424,
+      "h": 265
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La capacité d'une batterie externe",
+     "partie": "Le courant électrique",
+     "enonce": "Une batterie externe de capacité $10\\,000$ mAh peut faire circuler une charge de $3{,}6 \\times 10^{4}$ C.",
+     "reponse": true,
+     "explication": "1. **Conversion** : $10\\,000\\ \\mathrm{mAh} = 10\\ \\mathrm{Ah}$.\n2. **Ampère-heure** : $1\\ \\mathrm{Ah} = 1\\ \\mathrm{A} \\times 3\\,600\\ \\mathrm{s} = 3\\,600$ C.\n3. **Calcul** : $Q = 10 \\times 3\\,600 = 36\\,000\\ \\mathrm{C}$ $= 3{,}6 \\times 10^{4}$ C (figure).\n\n::: resultat\nVrai : $Q = 3{,}6 \\times 10^{4}$ C.\n:::\n\n::: attention Erreur fréquente\nÉcrire $10\\,000$ C : les milliampères-heures ne sont pas des coulombs ; il faut passer en ampères et en secondes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/a2_corrige.png",
+      "w": 286,
+      "h": 130
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Les électrons d'une lampe torche",
+     "partie": "Le courant électrique",
+     "enonce": "Une lampe torche est traversée par un courant de $0{,}32$ A pendant $5{,}0$ min. Combien d'électrons traversent une section du fil pendant cette durée ? Donner le résultat en $10^{20}$ électrons ($e = 1{,}6 \\times 10^{-19}$ C).",
+     "nature": "nombre",
+     "reponses": [
+      "6,0"
+     ],
+     "tolerance": 0.05,
+     "unite": "× 10^20",
+     "placeholder": "nombre",
+     "explication": "1. **Durée en secondes** : $\\Delta t = 5{,}0 \\times 60 = 300$ s.\n2. **Charge** : $Q = I \\times \\Delta t = 0{,}32 \\times 300 = 96$ C.\n3. **Nombre d'électrons** : $N = \\dfrac{Q}{e} = \\dfrac{96}{1{,}6 \\times 10^{-19}} = 6{,}0 \\times 10^{20}$ (figure).\n\n::: resultat\n$N = 6{,}0 \\times 10^{20}$ électrons.\n:::\n\n::: attention Erreur fréquente\nGarder la durée en minutes : $Q = 0{,}32 \\times 5{,}0 = 1{,}6$ C donne soixante fois trop peu d'électrons.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/a3_corrige.png",
+      "w": 286,
+      "h": 148
+     }
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Modéliser une source réelle",
+     "partie": "Modéliser une source réelle de tension",
+     "enonce": "On veut modéliser une pile réelle par $U = E - r I$ à partir de mesures. Remettre dans l'ordre les étapes de la méthode.",
+     "etapes": [
+      "Mesurer $U$ et $I$ pour plusieurs résistances branchées aux bornes de la pile",
+      "Tracer la caractéristique $U = f(I)$ et vérifier que les points sont alignés sur une droite décroissante",
+      "Lire l'ordonnée à l'origine : c'est la tension à vide $E$",
+      "Calculer le coefficient directeur de la droite : $r$ en est l'opposé"
+     ],
+     "explication": "1. **Mesures** : un ampèremètre en série et un voltmètre aux bornes de la pile donnent des couples $(I\\ ;\\ U)$.\n2. **Caractéristique** : si les points sont alignés sur une droite décroissante, le modèle $U = E - r I$ convient.\n3. **Tension à vide** : pour $I = 0$, $U = E$ : c'est l'ordonnée à l'origine.\n4. **Résistance interne** : la droite a pour coefficient directeur $-r$ ; on en déduit aussi la tension perdue $r I$ et l'intensité de court-circuit $\\dfrac{E}{r}$ (figure).\n\n::: resultat\nMesurer, tracer et vérifier l'alignement, lire $E$, calculer $r$ à partir du coefficient directeur.\n:::\n\n::: attention Erreur fréquente\nPrendre $r$ égal au coefficient directeur : celui-ci est négatif, alors qu'une résistance est toujours positive.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/a4_corrige.png",
+      "w": 390,
+      "h": 310
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La caractéristique d'une lampe frontale",
+     "partie": "Modéliser une source réelle de tension",
+     "enonce": "On relève la tension $U$ aux bornes du bloc de piles d'une lampe frontale pour plusieurs intensités $I$ (figure). Quelles affirmations sont justes ?",
+     "figure": {
+      "src": "/quiz/491/a5_enonce.png",
+      "w": 398,
+      "h": 276
+     },
+     "choix": [
+      "La tension à vide vaut $6{,}0$ V",
+      "La résistance interne vaut $-1{,}6\\ \\Omega$",
+      "Pour $I = 1{,}25$ A, la tension aux bornes vaut $4{,}0$ V",
+      "En court-circuit, l'intensité vaudrait $9{,}6$ A",
+      "Quand $I$ augmente de $0{,}25$ A, $U$ diminue de $0{,}40$ V"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Allure** : points alignés sur une droite décroissante : le modèle $U = E - r I$ convient ; à $I = 0$, $E = 6{,}0$ V : juste.\n2. **Pente** : quand $I$ augmente de $0{,}25$ A, $U$ baisse de $0{,}40$ V : juste ; $r = \\dfrac{0{,}40}{0{,}25} = 1{,}6\\ \\Omega$, positive : $-1{,}6\\ \\Omega$ est faux.\n3. **Prévision** : $U = 6{,}0 - 1{,}6 \\times 1{,}25 = 4{,}0$ V : juste.\n4. **Court-circuit** : $I_{cc} = \\dfrac{E}{r} = \\dfrac{6{,}0}{1{,}6} \\approx 3{,}8$ A ; $9{,}6$ vient de $E \\times r$ : faux (figure).\n\n::: resultat\nJustes : $E = 6{,}0$ V, $U = 4{,}0$ V pour $1{,}25$ A, baisse de $0{,}40$ V pour $0{,}25$ A.\n:::\n\n::: attention Erreur fréquente\nCalculer le court-circuit par $E \\times r$ : l'intensité de court-circuit est $E / r$, obtenue pour $U = 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/a5_corrige.png",
+      "w": 398,
+      "h": 389
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Puissance, énergie et effet Joule",
+   "intro": "Un sèche-cheveux, une lampe et un micro-ondes, une plaque à induction, l'effet Joule, une ligne électrique.",
+   "duree": 8,
+   "parties": [
+    "Puissance et énergie électriques",
+    "L’effet Joule"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'énergie d'un sèche-cheveux",
+     "partie": "Puissance et énergie électriques",
+     "enonce": "Un sèche-cheveux de $1\\,800$ W fonctionne pendant $10$ min. Quelle énergie électrique reçoit-il ?",
+     "choix": [
+      "$18$ kWh",
+      "$0{,}30$ kWh",
+      "$1{,}8$ kWh",
+      "$0{,}18$ kWh"
+     ],
+     "bonne": 1,
+     "explication": "1. **Durée en heures** : $10\\ \\mathrm{min} = \\dfrac{10}{60}\\ \\mathrm{h} \\approx 0{,}167$ h.\n2. **Puissance en kilowatts** : $P = 1{,}8$ kW.\n3. **Énergie** : $\\mathcal{E} = P \\times \\Delta t = 1{,}8 \\times \\dfrac{10}{60} = 0{,}30$ kWh, soit $1{,}1 \\times 10^{6}$ J (figure).\n\n::: resultat\n$\\mathcal{E} = 0{,}30$ kWh.\n:::\n\n::: attention Erreur fréquente\nÉcrire $10\\ \\mathrm{min} = 0{,}10$ h : une heure compte $60$ minutes, pas $100$ ; on trouverait $0{,}18$ kWh.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/b1_corrige.png",
+      "w": 276,
+      "h": 167
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Puissance et énergie",
+     "partie": "Puissance et énergie électriques",
+     "enonce": "Un appareil de grande puissance consomme toujours plus d'énergie qu'un appareil de petite puissance.",
+     "reponse": false,
+     "explication": "1. **Relation** : $\\mathcal{E} = P \\times \\Delta t$ : l'énergie dépend de la puissance **et** de la durée.\n2. **Exemple** : une lampe de $8{,}0$ W allumée $100$ h consomme $8{,}0 \\times 100 = 800$ Wh $= 0{,}80$ kWh.\n3. **Comparaison** : un micro-ondes de $1\\,200$ W utilisé $30$ min consomme $1{,}2 \\times 0{,}50 = 0{,}60$ kWh : moins que la lampe (figure).\n\n::: resultat\nFaux : un appareil peu puissant mais longtemps allumé peut consommer davantage.\n:::\n\n::: attention Erreur fréquente\nConfondre puissance et énergie : la puissance mesure la rapidité du transfert, l'énergie sa quantité totale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/b2_corrige.png",
+      "w": 433,
+      "h": 104
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La plaque à induction",
+     "partie": "Puissance et énergie électriques",
+     "enonce": "La plaque signalétique d'une table de cuisson à induction indique « $230$ V ; $3\\,680$ W ». Quelle est l'intensité du courant qui la traverse en fonctionnement nominal, en A ?",
+     "nature": "nombre",
+     "reponses": [
+      "16"
+     ],
+     "tolerance": 0.1,
+     "unite": "A",
+     "placeholder": "intensité",
+     "explication": "1. **Relation** : $P = U \\times I$, donc $I = \\dfrac{P}{U}$.\n2. **Valeurs nominales** : $P = 3\\,680$ W et $U = 230$ V.\n3. **Calcul** : $I = \\dfrac{3\\,680}{230} = 16$ A ; c'est pourquoi ce type d'appareil a sa propre ligne, protégée par un disjoncteur adapté (figure).\n\n::: resultat\n$I = 16$ A.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{U}{P}$ : on obtient $0{,}0625$, qui n'est pas une intensité ; c'est la puissance qu'on divise par la tension.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/b3_corrige.png",
+      "w": 250,
+      "h": 150
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Effet Joule utile ou nuisible",
+     "partie": "L’effet Joule",
+     "enonce": "Associer chaque appareil au rôle qu'y joue l'effet Joule.",
+     "gauche": [
+      "Un grille-pain",
+      "Un fusible",
+      "Une ligne électrique",
+      "Le processeur d'un ordinateur"
+     ],
+     "droite": [
+      "Utile : il dore le pain",
+      "Utile : il fond et coupe le courant s'il est trop intense",
+      "Nuisible : on le réduit en transportant sous haute tension",
+      "Nuisible : un ventilateur évacue la chaleur"
+     ],
+     "explication": "1. **Principe** : tout conducteur parcouru par un courant s'échauffe ; l'énergie thermique est soit recherchée, soit perdue.\n2. **Effet utile** : le grille-pain chauffe grâce à lui ; le fil d'un fusible fond si l'intensité, donc $R I^2$, devient trop grande.\n3. **Effet nuisible** : dans une ligne, les pertes $R I^2$ diminuent quand on élève la tension ; dans un processeur, la chaleur doit être évacuée (figure).\n\n::: resultat\nGrille-pain et fusible : effet Joule utile ; ligne électrique et processeur : effet Joule nuisible.\n:::\n\n::: attention Erreur fréquente\nCroire que l'effet Joule est toujours une perte : dans un appareil de chauffage ou un fusible, c'est lui qui est recherché.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/b4_corrige.png",
+      "w": 404,
+      "h": 136
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une ligne vers un village",
+     "partie": "L’effet Joule",
+     "enonce": "Une ligne de résistance $R = 2{,}5\\ \\Omega$ transporte une puissance de $200$ kW vers un village (figure). On compare un transport sous $5{,}0$ kV et sous $50$ kV. Quelles affirmations sont justes ?",
+     "figure": {
+      "src": "/quiz/491/b5_enonce.png",
+      "w": 362,
+      "h": 104
+     },
+     "choix": [
+      "Sous $5{,}0$ kV, l'intensité dans la ligne vaut $40$ A",
+      "Sous $5{,}0$ kV, les pertes par effet Joule valent $4{,}0$ kW, soit $2{,}0\\ \\%$ de la puissance transportée",
+      "Passer à $50$ kV divise les pertes par $10$",
+      "Sous $50$ kV, les pertes valent $40$ W",
+      "Doubler la résistance de la ligne ne change pas les pertes"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Intensité** : $I = \\dfrac{P}{U} = \\dfrac{2{,}0 \\times 10^{5}}{5{,}0 \\times 10^{3}} = 40\\ \\mathrm{A}$ : juste.\n2. **Pertes** : $P_J = R I^2 = 2{,}5 \\times 40^2$ $= 4{,}0 \\times 10^{3}\\ \\mathrm{W}$, soit $\\dfrac{4{,}0}{200} = 2{,}0\\ \\%$ : juste.\n3. **Sous $50$ kV** : $I = 4{,}0$ A et $P_J = 2{,}5 \\times 4{,}0^2 = 40$ W : juste ; la tension est multipliée par $10$, les pertes sont divisées par $10^2 = 100$ : « par $10$ » est faux (figure).\n4. **Résistance** : $P_J = R I^2$ est proportionnelle à $R$ : doubler $R$ double les pertes : faux.\n\n::: resultat\nJustes : $40$ A sous $5{,}0$ kV, pertes de $4{,}0$ kW ($2{,}0\\ \\%$), puis $40$ W sous $50$ kV.\n:::\n\n::: attention Erreur fréquente\nOublier le carré dans $R I^2$ : diviser l'intensité par $10$ divise les pertes par $100$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/b5_corrige.png",
+      "w": 304,
+      "h": 186
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Bilan de puissance, rendement et programmes",
+   "intro": "Une perceuse, le bilan d'une pile, une batterie et sa résistance, deux programmes Python à lire.",
+   "duree": 8,
+   "parties": [
+    "Bilan de puissance et rendement",
+    "Calculer une consommation avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le rendement d'une perceuse",
+     "partie": "Bilan de puissance et rendement",
+     "enonce": "Une perceuse reçoit une puissance électrique de $600$ W et fournit une puissance mécanique de $420$ W. Quel est son rendement ?",
+     "choix": [
+      "$1{,}4$",
+      "$0{,}30$",
+      "$0{,}70$",
+      "$180$ W"
+     ],
+     "bonne": 2,
+     "explication": "1. **Bilan** : puissance reçue $600$ W (électrique) ; puissance utile $420$ W (mécanique) ; le reste est perdu en chaleur.\n2. **Rendement** : $\\eta = \\dfrac{P_{utile}}{P_{reçue}} = \\dfrac{420}{600} = 0{,}70$, soit $70\\ \\%$.\n3. **Pertes** : $600 - 420 = 180$ W, surtout par effet Joule dans les bobinages et par frottements (figure).\n\n::: resultat\n$\\eta = 0{,}70$, soit $70\\ \\%$.\n:::\n\n::: attention Erreur fréquente\nInverser le rapport : $\\dfrac{600}{420} \\approx 1{,}4$ est supérieur à $1$, ce qui est impossible pour un rendement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/c1_corrige.png",
+      "w": 436,
+      "h": 268
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le bilan de puissance d'une pile",
+     "partie": "Bilan de puissance et rendement",
+     "enonce": "Dans le bilan de puissance d'une pile, $E I = U I + r I^2$, le terme $U I$ représente la puissance perdue dans la pile.",
+     "reponse": false,
+     "explication": "1. **Terme $E I$** : puissance totale convertie par la pile, d'énergie chimique en énergie électrique.\n2. **Terme $U I$** : puissance électrique fournie au reste du circuit, c'est la puissance **utile**.\n3. **Terme $r I^2$** : puissance dissipée par effet Joule dans la pile elle-même : c'est lui, la perte (figure).\n\n::: resultat\nFaux : la perte dans la pile est $r I^2$ ; $U I$ est la puissance fournie au circuit.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux termes : la tension $U$ est celle **aux bornes**, disponible pour le circuit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/c2_corrige.png",
+      "w": 424,
+      "h": 281
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une batterie alimente une résistance",
+     "partie": "Bilan de puissance et rendement",
+     "enonce": "Une batterie ($E = 12$ V, $r = 0{,}40\\ \\Omega$) alimente une résistance $R = 5{,}6\\ \\Omega$. Quel est le rendement de la batterie, en % ?",
+     "nature": "nombre",
+     "reponses": [
+      "93"
+     ],
+     "tolerance": 0.5,
+     "unite": "%",
+     "placeholder": "rendement",
+     "explication": "1. **Intensité** : loi des mailles, $E = (R + r) I$, donc $I = \\dfrac{12}{5{,}6 + 0{,}40} = 2{,}0$ A.\n2. **Puissances** : la batterie convertit $E I = 12 \\times 2{,}0 = 24$ W ; elle fournit à la résistance $R I^2 = 5{,}6 \\times 2{,}0^2 = 22{,}4$ W ; elle perd $r I^2 = 1{,}6$ W.\n3. **Rendement** : $\\eta = \\dfrac{22{,}4}{24} \\approx 0{,}933$, soit $93\\ \\%$ (figure).\n\n::: resultat\n$\\eta \\approx 93\\ \\%$.\n:::\n\n::: attention Erreur fréquente\nOublier la résistance interne dans la loi des mailles : $I = \\dfrac{12}{5{,}6}$ serait trop grande et le rendement vaudrait faussement $100\\ \\%$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/c3_corrige.png",
+      "w": 372,
+      "h": 286
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Le coût des veilles",
+     "partie": "Calculer une consommation avec Python",
+     "enonce": "Ce programme calcule l'énergie consommée en un an par trois appareils laissés en veille jour et nuit ; le second nombre de chaque appareil est sa puissance de veille, en watts.\n\n```python\nveilles = [(\"télévision\", 1.0),\n           (\"décodeur\", 12.0),\n           (\"console\", 8.0)]\ntotal = 0\nfor nom, P in veilles:\n    total = total + P * 8760 / 1000\nprint(round(total, 1), \"kWh\")\n```\n\nAssocier chaque morceau du programme à son rôle.",
+     "gauche": [
+      "`total = 0`",
+      "`for nom, P in veilles:`",
+      "`P * 8760`",
+      "`/ 1000`"
+     ],
+     "droite": [
+      "Partir d'une énergie totale nulle",
+      "Prendre les appareils un par un",
+      "Énergie d'un appareil en un an, en wattheures",
+      "Convertir les wattheures en kilowattheures"
+     ],
+     "explication": "1. **Initialisation** : `total = 0` : la somme part de zéro.\n2. **Boucle** : `for nom, P in veilles:` traite chaque appareil à son tour, avec sa puissance `P`.\n3. **Énergie** : une année compte $365 \\times 24 = 8\\,760$ h ; `P * 8760` est l'énergie en wattheures.\n4. **Conversion** : `/ 1000` donne des kilowattheures ; le programme affiche `184.0 kWh`, soit environ $37$ € par an à $0{,}20$ € le kilowattheure (figure).\n\n::: resultat\n`total = 0` : initialiser ; `for` : parcourir les appareils ; `P * 8760` : énergie annuelle en Wh ; `/ 1000` : passage en kWh.\n:::\n\n::: attention Erreur fréquente\nOublier la division par $1\\,000$ : le total serait en wattheures, mille fois plus grand que le nombre de kilowattheures.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/c4_corrige.png",
+      "w": 415,
+      "h": 272
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Deux radiateurs simulés",
+     "partie": "Calculer une consommation avec Python",
+     "enonce": "On étudie deux radiateurs électriques sous $230$ V.\n\n```python\nfor P in [400, 1200]:\n    R = 230 ** 2 / P\n    I = 230 / R\n    print(P, round(R), round(I, 1))\n```\n\nLe programme affiche `400 132 1.7` puis `1200 44 5.2`. Quelles affirmations sont justes ?",
+     "choix": [
+      "Le programme calcule la résistance par $R = \\dfrac{U^2}{P}$",
+      "Plus la puissance est grande, plus la résistance est grande",
+      "Pour $1\\,200$ W, l'intensité vaut environ $5{,}2$ A",
+      "L'intensité est calculée par la loi d'Ohm, $I = \\dfrac{U}{R}$",
+      "Le programme affiche les énergies consommées en une heure, en joules"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Résistance** : `R = 230 ** 2 / P` traduit $P = \\dfrac{U^2}{R}$, soit $R = \\dfrac{U^2}{P}$ : juste.\n2. **Comparaison** : $132\\ \\Omega$ pour $400$ W, $44\\ \\Omega$ pour $1\\,200$ W : la résistance est plus **petite** quand la puissance est plus grande : faux.\n3. **Intensité** : `I = 230 / R` est la loi d'Ohm : juste ; pour $1\\,200$ W, $I = \\dfrac{230}{44{,}1} \\approx 5{,}2$ A : juste, et l'on vérifie $U I = 230 \\times 5{,}2 \\approx 1\\,200$ W (figure).\n4. **Affichage** : chaque ligne donne la puissance, la résistance et l'intensité, aucune énergie : faux.\n\n::: resultat\nJustes : $R = U^2 / P$, $I \\approx 5{,}2$ A pour $1\\,200$ W, intensité calculée par la loi d'Ohm.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une plus grande résistance chauffe davantage sous la même tension : $P = \\dfrac{U^2}{R}$ diminue quand $R$ augmente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/c5_corrige.png",
+      "w": 338,
+      "h": 192
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : un robot tondeuse",
+   "intro": "Une épreuve en 8 questions : porteurs de charge, capacité de la batterie, tension aux bornes, puissance et énergie, bilan de puissance, rendement, programme Python.",
+   "duree": 30,
+   "parties": [
+    "Le courant électrique",
+    "Modéliser une source réelle de tension",
+    "Puissance et énergie électriques",
+    "L’effet Joule",
+    "Bilan de puissance et rendement",
+    "Calculer une consommation avec Python"
+   ],
+   "contexte": "Un robot tondeuse est alimenté par une batterie modélisée par une source idéale de tension $E = 24$ V en série avec une résistance interne $r = 0{,}25\\ \\Omega$ (figure). Sa capacité vaut $5{,}0$ Ah.\n\nPendant la tonte, le moteur de la lame est traversé par un courant d'intensité constante $I = 8{,}0$ A et fournit une puissance mécanique de $132$ W. Données : $e = 1{,}6 \\times 10^{-19}\\ \\mathrm{C}$ ; $1\\ \\mathrm{Ah} = 3\\,600\\ \\mathrm{C}$.",
+   "contexte_figure": {
+    "src": "/quiz/491/ex_enonce.png",
+    "w": 370,
+    "h": 232
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les porteurs de charge dans les câbles",
+     "partie": "Le courant électrique",
+     "enonce": "Les câbles en cuivre qui relient la batterie au moteur sont parcourus par le courant. Quels porteurs de charge s'y déplacent, et dans quel sens ?",
+     "choix": [
+      "Des ions positifs, de la borne $+$ vers la borne $-$",
+      "Des électrons libres, de la borne $+$ vers la borne $-$ à l'extérieur de la batterie",
+      "Des électrons libres, de la borne $-$ vers la borne $+$ à l'extérieur de la batterie",
+      "Des protons, dans le sens conventionnel du courant"
+     ],
+     "bonne": 2,
+     "explication": "1. **Porteurs** : dans un métal comme le cuivre, ce sont des électrons libres, de charge $-e$.\n2. **Sens conventionnel** : à l'extérieur de la batterie, le courant va de la borne $+$ vers la borne $-$.\n3. **Électrons** : négatifs, ils vont en sens inverse, de la borne $-$ vers la borne $+$ en passant par le moteur (figure).\n\n::: resultat\nDes électrons libres, qui vont de la borne $-$ vers la borne $+$ à l'extérieur de la batterie.\n:::\n\n::: attention Erreur fréquente\nPenser que des ions circulent dans un fil métallique : les ions sont les porteurs de charge des solutions, pas des métaux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x1_corrige.png",
+      "w": 370,
+      "h": 317
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "La charge de la batterie",
+     "partie": "Le courant électrique",
+     "enonce": "Quelle charge électrique la batterie pleine peut-elle faire circuler ? Donner le résultat en $10^{4}$ C.",
+     "nature": "nombre",
+     "reponses": [
+      "1,8"
+     ],
+     "tolerance": 0.02,
+     "unite": "× 10^4 C",
+     "placeholder": "charge",
+     "explication": "1. **Capacité** : $5{,}0$ Ah, c'est-à-dire $5{,}0$ A pendant une heure.\n2. **Conversion** : $1\\ \\mathrm{Ah} = 3\\,600$ C.\n3. **Calcul** : $Q = 5{,}0 \\times 3\\,600 = 18\\,000$ C $= 1{,}8 \\times 10^{4}$ C, soit $\\dfrac{Q}{e} \\approx 1{,}1 \\times 10^{23}$ électrons (figure).\n\n::: resultat\n$Q = 1{,}8 \\times 10^{4}$ C.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $60$ au lieu de $3\\,600$ : une heure compte $3\\,600$ secondes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x2_corrige.png",
+      "w": 267,
+      "h": 130
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La tension aux bornes de la batterie",
+     "partie": "Modéliser une source réelle de tension",
+     "enonce": "Pendant la tonte, quelle est la tension $U$ aux bornes de la batterie ?",
+     "choix": [
+      "$24$ V",
+      "$16$ V",
+      "$22$ V",
+      "$26$ V"
+     ],
+     "bonne": 2,
+     "explication": "1. **Modèle** : $U = E - r I$.\n2. **Tension perdue** : $r I = 0{,}25 \\times 8{,}0 = 2{,}0$ V.\n3. **Calcul** : $U = 24 - 2{,}0 = 22$ V (figure).\n\n::: resultat\n$U = 22$ V.\n:::\n\n::: attention Erreur fréquente\nRetrancher l'intensité au lieu de $r I$ ($24 - 8 = 16$) ou ajouter la tension perdue : une source réelle débite sous une tension **inférieure** à $E$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x3_corrige.png",
+      "w": 391,
+      "h": 242
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La puissance reçue par le moteur",
+     "partie": "Puissance et énergie électriques",
+     "enonce": "Quelle puissance électrique le moteur reçoit-il, en W ?",
+     "nature": "nombre",
+     "reponses": [
+      "176"
+     ],
+     "tolerance": 1,
+     "unite": "W",
+     "placeholder": "puissance",
+     "explication": "1. **Relation** : le moteur reçoit $P = U \\times I$, où $U$ est la tension à ses bornes, celle de la batterie.\n2. **Valeurs** : $U = 22$ V et $I = 8{,}0$ A.\n3. **Calcul** : $P = 22 \\times 8{,}0 = 176$ W (figure).\n\n::: resultat\n$P = 176$ W.\n:::\n\n::: attention Erreur fréquente\nUtiliser $E$ au lieu de $U$ : $E I = 192$ W est la puissance convertie par la batterie, pas celle que reçoit le moteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x4_corrige.png",
+      "w": 356,
+      "h": 115
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'énergie d'une tonte",
+     "partie": "Puissance et énergie électriques",
+     "enonce": "La batterie, pleine au départ, alimente le moteur jusqu'à ce que toute sa charge ait circulé. Quelle énergie électrique le moteur a-t-il alors reçue, en Wh ?",
+     "nature": "nombre",
+     "reponses": [
+      "110"
+     ],
+     "tolerance": 1,
+     "unite": "Wh",
+     "placeholder": "énergie",
+     "explication": "1. **Durée** : $Q = I \\Delta t$, donc $\\Delta t = \\dfrac{5{,}0\\ \\mathrm{Ah}}{8{,}0\\ \\mathrm{A}} = 0{,}625$ h, soit $37{,}5$ min.\n2. **Relation** : $\\mathcal{E} = P \\times \\Delta t$, avec $P = 176$ W.\n3. **Calcul** : $\\mathcal{E} = 176 \\times 0{,}625 = 110$ Wh, soit $4{,}0 \\times 10^{5}$ J (figure).\n\n::: resultat\n$\\mathcal{E} = 110$ Wh.\n:::\n\n::: attention Erreur fréquente\nMultiplier la puissance par la capacité ($176 \\times 5{,}0$) : des ampères-heures ne sont pas des heures ; il faut d'abord calculer la durée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x5_corrige.png",
+      "w": 276,
+      "h": 148
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le bilan de puissance de la batterie",
+     "partie": "L’effet Joule",
+     "enonce": "Pendant la tonte, on fait le bilan de puissance de la batterie. Quelles affirmations sont justes ?",
+     "choix": [
+      "La batterie convertit une puissance $E I = 192$ W",
+      "La puissance dissipée par effet Joule dans la batterie vaut $2{,}0$ W",
+      "Les pertes par effet Joule dans la batterie valent $16$ W",
+      "Si la lame se bloquait et que l'intensité passait à $16$ A, ces pertes doubleraient",
+      "La puissance fournie au moteur vaut $E I - r I^2$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Puissance convertie** : $E I = 24 \\times 8{,}0 = 192$ W : juste.\n2. **Effet Joule** : $r I^2 = 0{,}25 \\times 8{,}0^2 = 16$ W : juste ; $2{,}0$ est la tension perdue $r I$, en volts : faux.\n3. **Bilan** : $E I = U I + r I^2$, donc $U I = 192 - 16 = 176$ W $= E I - r I^2$ : juste (figure).\n4. **Intensité doublée** : $r I^2$ est multipliée par $2^2 = 4$ : $64$ W, pas le double : faux.\n\n::: resultat\nJustes : $E I = 192$ W, pertes de $16$ W, puissance fournie $E I - r I^2 = 176$ W.\n:::\n\n::: attention Erreur fréquente\nOublier le carré de l'intensité : doubler $I$ multiplie les pertes par effet Joule par $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x6_corrige.png",
+      "w": 427,
+      "h": 288
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Le rendement de l'ensemble",
+     "partie": "Bilan de puissance et rendement",
+     "enonce": "Quel est le rendement de l'ensemble batterie et moteur, de la puissance convertie par la batterie à la puissance mécanique de la lame, en % ?",
+     "nature": "nombre",
+     "reponses": [
+      "69"
+     ],
+     "tolerance": 0.6,
+     "unite": "%",
+     "placeholder": "rendement",
+     "explication": "1. **Puissance reçue par l'ensemble** : la batterie convertit $E I = 192$ W.\n2. **Puissance utile** : la lame reçoit $132$ W de puissance mécanique.\n3. **Rendement** : $\\eta = \\dfrac{132}{192} \\approx 0{,}69$, soit $69\\ \\%$ ; c'est le produit des rendements de la batterie, $\\dfrac{176}{192} \\approx 0{,}92$, et du moteur, $\\dfrac{132}{176} = 0{,}75$ (figure).\n\n::: resultat\n$\\eta \\approx 69\\ \\%$ : $60$ W sont perdus, $16$ W dans la batterie et $44$ W dans le moteur.\n:::\n\n::: attention Erreur fréquente\nNe garder que le rendement du moteur ($75\\ \\%$) : les pertes dans la batterie font aussi partie de la chaîne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x7_corrige.png",
+      "w": 366,
+      "h": 210
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Le coût annuel des recharges",
+     "partie": "Calculer une consommation avec Python",
+     "enonce": "La batterie stocke environ $0{,}12$ kWh ; son chargeur a un rendement de $0{,}80$ ; le robot est rechargé $120$ fois par an et le kilowattheure coûte $0{,}20$ €.\n\n```python\nE_bat, eta = 0.12, 0.80\nprix, n = 0.20, 120\nE_r = E_bat / eta\nc = E_r * prix * n\nprint(round(E_r, 2), round(c, 1))\n```\n\nLe programme affiche `0.15 3.6`. Quelle interprétation est juste ?",
+     "choix": [
+      "Chaque recharge coûte $0{,}15$ €",
+      "Chaque recharge prend $0{,}15$ kWh au réseau, et les $120$ recharges de l'année coûtent environ $3{,}60$ €",
+      "Le chargeur perd $0{,}15$ kWh à chaque recharge",
+      "Le réseau fournit moins d'énergie que la batterie n'en stocke"
+     ],
+     "bonne": 1,
+     "explication": "1. **Énergie prise au réseau** : `E_r = E_bat / eta` : $\\dfrac{0{,}12}{0{,}80} = 0{,}15$ kWh par recharge, plus que l'énergie stockée, à cause des pertes.\n2. **Pertes du chargeur** : $0{,}15 - 0{,}12 = 0{,}03$ kWh par recharge, et non $0{,}15$.\n3. **Coût** : `c = E_r * prix * n` : $0{,}15 \\times 0{,}20 \\times 120 = 3{,}6$ € pour l'année (figure).\n\n::: resultat\n$0{,}15$ kWh pris au réseau par recharge ; environ $3{,}60$ € par an.\n:::\n\n::: attention Erreur fréquente\nMultiplier par le rendement au lieu de diviser : l'énergie prise au réseau est toujours **plus grande** que l'énergie utile stockée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/491/x8_corrige.png",
+      "w": 331,
+      "h": 198
+     }
+    }
+   ]
+  }
+ ]
+}

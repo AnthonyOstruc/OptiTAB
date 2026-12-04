@@ -1,0 +1,569 @@
+{
+ "notion": 177,
+ "titre": "Utiliser les variables et les instructions élémentaires",
+ "parties": [
+  "Variables et types",
+  "Affectation et séquence d’instructions",
+  "Écrire une formule combinant des variables",
+  "Instruction conditionnelle",
+  "Boucle bornée : for",
+  "Boucle non bornée : while",
+  "Conditions composées : and, or, not",
+  "Listes : stocker, parcourir et filtrer des données",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Variables, affectations et formules",
+   "intro": "Reconnaître un type, suivre des affectations, utiliser les opérateurs et traduire une formule avec les bonnes parenthèses.",
+   "duree": 8,
+   "parties": [
+    "Variables et types",
+    "Affectation et séquence d’instructions",
+    "Écrire une formule combinant des variables"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le type d'une valeur",
+     "partie": "Variables et types",
+     "enonce": "Quel est le type de la valeur de l'expression Python `9 / 3` ?",
+     "choix": [
+      "`float`",
+      "`int`",
+      "`str`",
+      "`bool`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le calcul** : `9 / 3` est une division avec l'opérateur `/`.\n2. **La règle** : en Python, `/` donne toujours un nombre flottant, même quand la division tombe juste : `9 / 3` vaut `3.0` (figure).\n3. **Le type** : `3.0` est un `float` ; c'est le quotient entier `9 // 3` qui donne l'entier `3`, de type `int`.\n\n::: resultat\n`9 / 3` vaut `3.0`, de type `float`.\n:::\n\n::: attention Erreur fréquente\nRépondre `int` parce que $9 \\div 3 = 3$ tombe juste : le type dépend de l'opérateur, pas du résultat mathématique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/a1_corrige.png",
+      "w": 336,
+      "h": 180
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une affectation ne se met pas à jour",
+     "partie": "Affectation et séquence d’instructions",
+     "enonce": "On exécute les instructions suivantes.\n\n```python\na = 9\nb = a * 3\na = 10\n```\n\nÀ la fin, `b` vaut `30`.",
+     "reponse": false,
+     "explication": "1. **Ligne 2** : Python calcule `a * 3` avec la valeur **actuelle** de `a`, soit $9 \\times 3 = 27$, et range $27$ dans `b`.\n2. **Ligne 3** : `a` reçoit $10$ ; l'ancienne valeur $9$ est perdue, mais `b` n'est pas recalculé (figure).\n3. **État final** : `a` vaut $10$ et `b` vaut $27$ ; $30 = 10 \\times 3$ serait le résultat d'un recalcul, qui n'a pas lieu.\n\n::: resultat\nFaux : à la fin, `b` vaut `27`.\n:::\n\n::: attention Erreur fréquente\nLire `b = a * 3` comme une formule toujours vraie : c'est un calcul fait **une fois**, au moment où la ligne s'exécute.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/a2_corrige.png",
+      "w": 340,
+      "h": 151
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un tableau de suivi",
+     "partie": "Affectation et séquence d’instructions",
+     "enonce": "Quelle est la valeur de `y` après les instructions suivantes ?\n\n```python\nx = 2\ny = 5\nz = x\nx = y + z\ny = x - y\n```",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de y",
+     "explication": "1. **Les trois premières lignes** : `x` vaut $2$, `y` vaut $5$, `z` reçoit une copie de `x`, soit $2$.\n2. **Ligne 4** : `x = y + z` donne $5 + 2 = 7$ ; **ligne 5** : `y = x - y` utilise les valeurs actuelles, $7 - 5 = 2$ (figure).\n3. **État final** : `x` vaut $7$, `y` vaut $2$ et `z` vaut $2$.\n\n::: resultat\nÀ la fin, `y` vaut `2`.\n:::\n\n::: attention Erreur fréquente\nReprendre l'ancienne valeur de `x` ($2$) à la ligne 5 : chaque ligne utilise les valeurs **du moment**, après les lignes précédentes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/a3_corrige.png",
+      "w": 287,
+      "h": 203
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Les opérateurs de Python",
+     "partie": "Écrire une formule combinant des variables",
+     "enonce": "On a exécuté `a = 23` et `b = 4`. Associer chaque expression à sa valeur.",
+     "gauche": [
+      "`a // b`",
+      "`a % b`",
+      "`a / b`",
+      "`b ** 2 + a`"
+     ],
+     "droite": [
+      "`5`",
+      "`3`",
+      "`5.75`",
+      "`39`"
+     ],
+     "explication": "1. **Division euclidienne** : $23 = 4 \\times 5 + 3$ ; le quotient entier `a // b` vaut $5$ et le reste `a % b` vaut $3$ (figure).\n2. **Division décimale** : `a / b` vaut $23 \\div 4 = 5{,}75$, écrit `5.75` en Python.\n3. **Priorités** : dans `b ** 2 + a`, la puissance passe d'abord : $4^2 + 23 = 16 + 23 = 39$.\n\n::: resultat\n`a // b` : `5` ; `a % b` : `3` ; `a / b` : `5.75` ; `b ** 2 + a` : `39`.\n:::\n\n::: attention Erreur fréquente\nConfondre `//` (quotient entier) et `%` (reste), ou lire `**` comme une multiplication : `4 ** 2` vaut $16$, pas $8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/a4_corrige.png",
+      "w": 264,
+      "h": 196
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Traduire une formule",
+     "partie": "Écrire une formule combinant des variables",
+     "enonce": "Les notes `a` et `b` ont les coefficients $2$ et $3$ : la moyenne est $M = \\dfrac{2a + 3b}{5}$. Cocher les instructions qui calculent correctement $M$.",
+     "choix": [
+      "`M = (2 * a + 3 * b) / 5`",
+      "`M = 2 * a + 3 * b / 5`",
+      "`M = (a * 2 + b * 3) / 5`",
+      "`M = (2a + 3b) / 5`",
+      "`M = 0.4 * a + 0.6 * b`"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Les parenthèses** : sans elles, seul `3 * b` est divisé par $5$ : `2 * a + 3 * b / 5` calcule $2a + \\dfrac{3b}{5}$ (faux) ; avec elles, `(2 * a + 3 * b) / 5` est juste, et l'ordre des facteurs ne change rien (`a * 2`, vrai).\n2. **Le signe `*`** : il ne s'omet jamais ; `2a` provoque une `SyntaxError` (faux).\n3. **Une écriture équivalente** : $\\dfrac{2a + 3b}{5} = 0{,}4a + 0{,}6b$, donc `0.4 * a + 0.6 * b` convient (vrai) ; par exemple avec $a = 12$ et $b = 15$, on trouve $13{,}8$ (figure).\n\n::: resultat\nCorrectes : `(2 * a + 3 * b) / 5`, `(a * 2 + b * 3) / 5` et `0.4 * a + 0.6 * b`.\n:::\n\n::: attention Erreur fréquente\nOublier les parenthèses autour du numérateur : Python applique les priorités, la division passe avant l'addition.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/a5_corrige.png",
+      "w": 416,
+      "h": 289
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Instructions conditionnelles et boucles",
+   "intro": "Simuler un if / elif / else, lire un range, suivre une boucle for, écrire et analyser une boucle while.",
+   "duree": 8,
+   "parties": [
+    "Instruction conditionnelle",
+    "Boucle bornée : for",
+    "Boucle non bornée : while"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un test à trois cas",
+     "partie": "Instruction conditionnelle",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nt = 31\nif t >= 35:\n    print(\"canicule\")\nelif t >= 25:\n    print(\"chaud\")\nelse:\n    print(\"doux\")\n```",
+     "choix": [
+      "`chaud`",
+      "`canicule`",
+      "`doux`",
+      "`chaud` puis `doux`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Premier test** : `31 >= 35` est faux, le bloc `print(\"canicule\")` est sauté.\n2. **Deuxième test** : `31 >= 25` est vrai : Python exécute `print(\"chaud\")` (figure).\n3. **La suite** : un test vrai met fin à l'instruction conditionnelle ; le `else` est ignoré.\n\n::: resultat\nLe programme affiche `chaud`.\n:::\n\n::: attention Erreur fréquente\nExécuter aussi le `else` : dans un `if` / `elif` / `else`, un seul bloc s'exécute, celui du premier test vrai.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/b1_corrige.png",
+      "w": 406,
+      "h": 156
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Les valeurs d'un range",
+     "partie": "Boucle bornée : for",
+     "enonce": "Dans `for i in range(3, 12, 4):`, la variable `i` prend successivement les valeurs $3$, $7$ et $11$.",
+     "reponse": true,
+     "explication": "1. **Les trois nombres** : `range(3, 12, 4)` part de $3$, avance de $4$ en $4$ et s'arrête **avant** $12$.\n2. **Les valeurs** : $3$, puis $3 + 4 = 7$, puis $7 + 4 = 11$ ; la suivante, $15$, dépasse la borne (figure).\n3. **Conclusion** : la boucle fait $3$ tours, avec `i` égal à $3$, $7$ puis $11$.\n\n::: resultat\nVrai : `i` vaut $3$, $7$, puis $11$.\n:::\n\n::: attention Erreur fréquente\nLire le troisième nombre comme le nombre de valeurs : c'est le **pas**, l'écart entre deux valeurs successives.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/b2_corrige.png",
+      "w": 411,
+      "h": 121
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une boucle for avec un calcul",
+     "partie": "Boucle bornée : for",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\np = 1\nfor k in range(1, 5):\n    p = p * 2 + k\nprint(p)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "42"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur affichée",
+     "explication": "1. **Les tours** : `range(1, 5)` donne `k` égal à $1$, $2$, $3$, $4$ : quatre tours.\n2. **Le tableau de suivi** : `p` vaut $1$, puis $1 \\times 2 + 1 = 3$, $3 \\times 2 + 2 = 8$, $8 \\times 2 + 3 = 19$, $19 \\times 2 + 4 = 42$ (figure).\n3. **L'affichage** : `print(p)` n'est pas indenté, il s'exécute une fois, après la boucle : $42$.\n\n::: resultat\nLe programme affiche `42`.\n:::\n\n::: attention Erreur fréquente\nFaire un tour de trop avec `k = 5` (on trouve $89$) ou un tour de moins (on trouve $19$) : `range(1, 5)` s'arrête à $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/b3_corrige.png",
+      "w": 270,
+      "h": 211
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Écrire une recherche de seuil",
+     "partie": "Boucle non bornée : while",
+     "enonce": "Une population de $800$ bactéries double chaque heure. Remettre dans l'ordre les étapes d'un programme qui affiche au bout de combien d'heures elle dépasse $10\\,000$ bactéries.",
+     "etapes": [
+      "Initialiser : `n = 0` et `u = 800`",
+      "Tester : `while u <= 10000:`",
+      "Dans la boucle : `u = 2 * u` puis `n = n + 1`",
+      "Après la boucle : `print(n)`",
+      "Résultat : $4$, car $6\\,400 \\le 10\\,000 \\lt 12\\,800$"
+     ],
+     "explication": "1. **Avant la boucle** : le compteur d'heures `n` part de $0$ et la population `u` de $800$.\n2. **La boucle `while`** : on ne connaît pas le nombre d'heures à l'avance ; on recommence **tant que** `u <= 10000`, en doublant `u` et en comptant le tour.\n3. **Le résultat** : `u` vaut $1\\,600$, $3\\,200$, $6\\,400$, puis $12\\,800$ au quatrième tour ; le test devient faux et le programme affiche $4$ (figure).\n\n::: resultat\nOrdre : initialiser ; `while u <= 10000:` ; doubler et compter ; `print(n)` ; le programme affiche $4$.\n:::\n\n::: attention Erreur fréquente\nÉcrire la condition d'arrêt au lieu de la condition pour continuer (`while u > 10000:`) : la boucle ne ferait alors aucun tour.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/b4_corrige.png",
+      "w": 295,
+      "h": 194
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Analyser une boucle while",
+     "partie": "Boucle non bornée : while",
+     "enonce": "On considère le programme suivant.\n\n```python\nn = 30\nc = 0\nwhile n > 0:\n    n = n - 7\n    c = c + 1\nprint(c)\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Le programme affiche $5$",
+      "À la sortie de la boucle, `n` vaut $2$",
+      "Avec `n = 0` à la première ligne, la boucle ne fait aucun tour",
+      "Si l'on supprime la ligne `n = n - 7`, le programme ne s'arrête jamais",
+      "Le programme calcule le reste de la division de $30$ par $7$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le suivi** : `n` vaut $30$, $23$, $16$, $9$, $2$, puis $-5$ ; le test `-5 > 0` est faux après $5$ tours : le programme affiche $5$ (vrai) et `n` vaut $-5$, pas $2$ (faux, figure).\n2. **Le test d'entrée** : il est fait **avant** chaque tour ; avec `n = 0`, `0 > 0` est faux d'emblée : aucun tour (vrai).\n3. **Condition d'arrêt** : sans `n = n - 7`, `n` reste à $30$ et la condition reste vraie : boucle infinie (vrai) ; le programme compte des soustractions, il ne renvoie pas le reste, qui vaut $2$ (faux).\n\n::: resultat\nVraies : il affiche $5$ ; avec `n = 0`, aucun tour ; sans `n = n - 7`, il ne s'arrête pas.\n:::\n\n::: attention Erreur fréquente\nPenser que la boucle s'arrête « juste avant » de passer sous $0$ : elle s'arrête au premier test faux, donc après le tour qui amène `n` à $-5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/b5_corrige.png",
+      "w": 303,
+      "h": 212
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Conditions composées, listes et erreurs",
+   "intro": "Évaluer and, or, not, lire et filtrer une liste, reconnaître les messages d'erreur et les réflexes du chapitre.",
+   "duree": 8,
+   "parties": [
+    "Conditions composées : and, or, not",
+    "Listes : stocker, parcourir et filtrer des données",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une condition avec and",
+     "partie": "Conditions composées : and, or, not",
+     "enonce": "On a exécuté `x = 14`. Que vaut l'expression `x > 5 and x % 5 == 0` ?",
+     "choix": [
+      "`False`",
+      "`True`",
+      "`4`",
+      "Une erreur"
+     ],
+     "bonne": 0,
+     "explication": "1. **Première condition** : `14 > 5` vaut `True`.\n2. **Seconde condition** : `14 % 5` est le reste de la division de $14$ par $5$, soit $4$ ; `4 == 0` vaut `False` (figure).\n3. **Le connecteur `and`** : il faut que les **deux** conditions soient vraies ; ici, l'une est fausse.\n\n::: resultat\nL'expression vaut `False`.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à la première condition vraie : c'est le comportement de `or`, pas de `and`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/c1_corrige.png",
+      "w": 404,
+      "h": 156
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Lire un élément de liste",
+     "partie": "Listes : stocker, parcourir et filtrer des données",
+     "enonce": "On a exécuté `L = [8, 3, 11, 6]`. Alors `L[2]` vaut `3`.",
+     "reponse": false,
+     "explication": "1. **Les indices** : ils commencent à $0$ : `L[0]` vaut $8$, `L[1]` vaut $3$, `L[2]` vaut $11$, `L[3]` vaut $6$ (figure).\n2. **L'indice $2$** : c'est le **troisième** élément, $11$.\n3. **Conclusion** : `3` est `L[1]`, le deuxième élément.\n\n::: resultat\nFaux : `L[2]` vaut `11`.\n:::\n\n::: attention Erreur fréquente\nNuméroter les éléments à partir de $1$ : en Python, le premier élément a l'indice $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/c2_corrige.png",
+      "w": 286,
+      "h": 102
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Filtrer et compter",
+     "partie": "Listes : stocker, parcourir et filtrer des données",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nL = [14, 9, 20, 5, 17, 12]\nnb = 0\nfor v in L:\n    if v > 10 and v % 2 == 0:\n        nb = nb + 1\nprint(nb)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur affichée",
+     "explication": "1. **Le filtre** : on compte les valeurs à la fois supérieures à $10$ **et** paires (reste $0$ dans la division par $2$).\n2. **Le parcours** : $14$ oui ; $9$ non ; $20$ oui ; $5$ non ; $17$ non (impair) ; $12$ oui (figure).\n3. **Le compteur** : `nb` augmente de $1$ trois fois ; le programme affiche $3$.\n\n::: resultat\nLe programme affiche `3`.\n:::\n\n::: attention Erreur fréquente\nOublier la seconde condition et compter aussi $17$ (on trouve $4$) : avec `and`, les deux conditions doivent être vraies.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/c3_corrige.png",
+      "w": 299,
+      "h": 96
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire un message d'erreur",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Associer chaque instruction (ou suite d'instructions) au message d'erreur qu'elle provoque.",
+     "gauche": [
+      "`if n = 4:`",
+      "`total = prix + 2`, alors que `prix` n'a reçu aucune valeur",
+      "`L = [4, 7, 1]` puis `print(L[3])`",
+      "`r = \"20\" - 5`"
+     ],
+     "droite": [
+      "`SyntaxError`",
+      "`NameError`",
+      "`IndexError`",
+      "`TypeError`"
+     ],
+     "explication": "1. **Faute d'écriture** : un test compare avec `==` ; `if n = 4:` est une `SyntaxError`. **Variable inconnue** : utiliser `prix` avant de lui donner une valeur provoque une `NameError`.\n2. **Indice hors de la liste** : `L` a $3$ éléments, d'indices $0$, $1$, $2$ ; `L[3]` provoque une `IndexError` (figure).\n3. **Types incompatibles** : `\"20\"` est une chaîne ; on ne peut pas lui soustraire un nombre : `TypeError`.\n\n::: resultat\n`if n = 4:` : `SyntaxError` ; `prix` sans valeur : `NameError` ; `L[3]` : `IndexError` ; `\"20\" - 5` : `TypeError`.\n:::\n\n::: attention Erreur fréquente\nCroire que `\"20\"` est un nombre parce qu'il s'écrit avec des chiffres : entre guillemets, c'est un texte (`str`).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/c4_corrige.png",
+      "w": 418,
+      "h": 158
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les réflexes du chapitre",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "`not (x > 3 and x < 8)` équivaut à `x <= 3 or x >= 8`",
+      "`x == 2 or 5` teste si `x` vaut $2$ ou $5$",
+      "Si `L = [6, 1, 9]`, alors `len(L)` vaut $3$ et le dernier indice est $2$",
+      "`range(0, 10, 2)` contient $10$",
+      "`a = b` donne à `a` la valeur de `b`, alors que `a == b` teste si elles sont égales"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Négation** : le contraire de « $3 \\lt x$ **et** $x \\lt 8$ » est « $x \\le 3$ **ou** $x \\ge 8$ » : vrai ; `x == 2 or 5` vaut toujours « vrai » à cause du `5` seul, il faut écrire `x == 2 or x == 5` : faux (figure).\n2. **Listes et `range`** : $3$ éléments, d'indices $0$, $1$, $2$ : vrai ; `range(0, 10, 2)` donne $0$, $2$, $4$, $6$, $8$, sans $10$ : faux.\n3. **`=` et `==`** : le premier affecte, le second compare : vrai.\n\n::: resultat\nVraies : la négation avec `or` ; `len(L)` vaut $3$ et le dernier indice $2$ ; `=` affecte, `==` compare.\n:::\n\n::: attention Erreur fréquente\nGarder `and` en prenant le contraire d'une condition : la négation transforme le ET en OU et inverse chaque comparaison.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/c5_corrige.png",
+      "w": 413,
+      "h": 274
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les relevés de pluie",
+   "intro": "Une épreuve en 8 questions : indices d'une liste, types, boucle for, conditions composées, if / elif / else, boucle while, recherche du maximum, bilan.",
+   "duree": 30,
+   "parties": [
+    "Variables et types",
+    "Instruction conditionnelle",
+    "Boucle bornée : for",
+    "Boucle non bornée : while",
+    "Conditions composées : and, or, not",
+    "Listes : stocker, parcourir et filtrer des données",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Une station météo a noté la hauteur de pluie tombée chaque jour, en millimètres, pendant $10$ jours (figure). Les relevés sont rangés dans l'ordre des jours dans une liste Python :\n\n```python\npluie = [0, 12, 3, 0, 25,\n         8, 0, 17, 4, 31]\n```\n\nLes programmes des questions sont écrits à la suite de cette ligne.",
+   "contexte_figure": {
+    "src": "/quiz/177/ex_enonce.png",
+    "w": 410,
+    "h": 185
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Indice et rang",
+     "partie": "Listes : stocker, parcourir et filtrer des données",
+     "enonce": "Que vaut `pluie[4]` ?",
+     "choix": [
+      "`25`",
+      "`0`",
+      "`8`",
+      "Une erreur `IndexError`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les indices** : le premier élément a l'indice $0$ ; les indices vont donc de $0$ à $9$ pour $10$ éléments.\n2. **L'indice $4$** : c'est le **cinquième** élément de la liste, la pluie du jour $5$ (figure).\n3. **La lecture** : `pluie[0]` à `pluie[4]` valent $0$, $12$, $3$, $0$, $25$ : `pluie[4]` vaut $25$.\n\n::: resultat\n`pluie[4]` vaut `25` (pluie du cinquième jour).\n:::\n\n::: attention Erreur fréquente\nCompter les indices à partir de $1$ : on lit alors le quatrième élément, `0`, au lieu du cinquième.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x1_corrige.png",
+      "w": 444,
+      "h": 127
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le type d'un quotient",
+     "partie": "Variables et types",
+     "enonce": "La pluie totale est de $100$ mm. L'expression `100 / len(pluie)` est de type `int`, puisque sa valeur est un nombre entier.",
+     "reponse": false,
+     "explication": "1. **La longueur** : `len(pluie)` vaut $10$, donc l'expression calcule $100 \\div 10$.\n2. **L'opérateur `/`** : en Python, une division `/` donne **toujours** un flottant, même quand le résultat tombe juste (figure).\n3. **Le résultat** : `100 / len(pluie)` vaut `10.0`, de type `float` ; seul le quotient entier `100 // len(pluie)` donnerait l'entier `10`.\n\n::: resultat\nFaux : `100 / len(pluie)` vaut `10.0`, de type `float`.\n:::\n\n::: attention Erreur fréquente\nJuger le type sur la valeur mathématique : `10.0` et `10` sont égaux, mais `10.0` est un `float` et `10` un `int`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x2_corrige.png",
+      "w": 436,
+      "h": 130
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une somme avec range",
+     "partie": "Boucle bornée : for",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nt = 0\nfor i in range(4, 8):\n    t = t + pluie[i]\nprint(t)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "50"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur affichée",
+     "explication": "1. **Les indices parcourus** : `range(4, 8)` donne $4$, $5$, $6$, $7$ ; la borne $8$ est exclue.\n2. **Le tableau de suivi** : `t` vaut $0$, puis $0 + 25 = 25$, $25 + 8 = 33$, $33 + 0 = 33$, $33 + 17 = 50$ (figure).\n3. **L'affichage** : après la boucle, le programme affiche $50$, la pluie des jours $5$ à $8$.\n\n::: resultat\nLe programme affiche `50`.\n:::\n\n::: attention Erreur fréquente\nInclure l'indice $8$ (on trouve $54$) ou décaler les indices d'un rang (on trouve $33$) : `range(4, 8)` donne exactement $4$, $5$, $6$, $7$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x3_corrige.png",
+      "w": 276,
+      "h": 194
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Compter avec des conditions",
+     "partie": "Conditions composées : and, or, not",
+     "enonce": "Pour chaque condition portant sur une hauteur `h` de la liste, associer le nombre de jours qui la vérifient.",
+     "gauche": [
+      "`h == 0`",
+      "`h >= 20`",
+      "`not (h > 5)`",
+      "`h < 5 or h > 20`"
+     ],
+     "droite": [
+      "$3$",
+      "$2$",
+      "$5$",
+      "$7$"
+     ],
+     "explication": "1. **Conditions simples** : `h == 0` est vraie pour les trois jours sans pluie ; `h >= 20` pour $25$ et $31$, soit $2$ jours (figure).\n2. **Le connecteur `not`** : `not (h > 5)` équivaut à `h <= 5` : $0$, $3$, $0$, $0$, $4$, soit $5$ jours.\n3. **Le connecteur `or`** : `h < 5 or h > 20` est vraie si l'une des deux l'est : $0$, $3$, $0$, $0$, $4$ (moins de $5$) et $25$, $31$ (plus de $20$), soit $7$ jours.\n\n::: resultat\n`h == 0` : $3$ jours ; `h >= 20` : $2$ ; `not (h > 5)` : $5$ ; `h < 5 or h > 20` : $7$.\n:::\n\n::: attention Erreur fréquente\nTraduire `not (h > 5)` par `h < 5` : le contraire de « strictement plus grand que $5$ » est « inférieur **ou égal** à $5$ ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x4_corrige.png",
+      "w": 430,
+      "h": 184
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Classer une journée",
+     "partie": "Instruction conditionnelle",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nh = pluie[8]\nif h >= 20:\n    print(\"forte\")\nelif h >= 5:\n    print(\"modérée\")\nelif h > 0:\n    print(\"faible\")\nelse:\n    print(\"sèche\")\n```",
+     "choix": [
+      "`faible`",
+      "`modérée`",
+      "`sèche`",
+      "`faible` puis `sèche`"
+     ],
+     "bonne": 0,
+     "explication": "1. **La valeur** : `pluie[8]` est le neuvième relevé, `h` vaut $4$.\n2. **Les tests, dans l'ordre** : `4 >= 20` est faux, `4 >= 5` est faux, `4 > 0` est vrai : Python exécute `print(\"faible\")` (figure).\n3. **La suite** : dès qu'un test est vrai, les autres cas (`else` compris) sont ignorés : une seule ligne est affichée.\n\n::: resultat\nLe programme affiche `faible`.\n:::\n\n::: attention Erreur fréquente\nCroire que le `else` s'exécute aussi : dans un `if` / `elif` / `else`, **un seul** bloc est exécuté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x5_corrige.png",
+      "w": 366,
+      "h": 180
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Un cumul avec while",
+     "partie": "Boucle non bornée : while",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nc = 0\nj = 0\nwhile c <= 50:\n    c = c + pluie[j]\n    j = j + 1\nprint(j)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur affichée",
+     "explication": "1. **Le principe** : `c` cumule les hauteurs de pluie, `j` compte les jours ; on continue **tant que** le cumul ne dépasse pas $50$ mm.\n2. **Le tableau de suivi** : après chaque tour, `c` vaut $0$, $12$, $15$, $15$, $40$, $48$, $48$, puis $65$ au huitième tour, et `j` vaut alors $8$ (figure).\n3. **La sortie** : le test `65 <= 50` est faux, la boucle s'arrête et le programme affiche $8$ : le cumul dépasse $50$ mm au bout de $8$ jours.\n\n::: resultat\nLe programme affiche `8`.\n:::\n\n::: attention Erreur fréquente\nRépondre l'indice du dernier relevé ajouté ($7$) ou la valeur de `c` ($65$) : `j` a été augmenté **après** l'ajout, il compte les jours.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x6_corrige.png",
+      "w": 364,
+      "h": 283
+     }
+    },
+    {
+     "id": "x7",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Chercher la plus forte pluie",
+     "partie": "Listes : stocker, parcourir et filtrer des données",
+     "enonce": "Remettre dans l'ordre les lignes d'un programme qui affiche la plus forte pluie de la période.",
+     "etapes": [
+      "`m = pluie[0]`",
+      "`for h in pluie:`",
+      "`if h > m:` (indenté une fois)",
+      "`m = h` (indenté deux fois)",
+      "`print(m)` (sans indentation)"
+     ],
+     "explication": "1. **Initialiser** : on part du premier relevé, `m = pluie[0]`, avant la boucle.\n2. **Parcourir et comparer** : `for h in pluie:` puis, dans la boucle, `if h > m:` et, dans ce test, `m = h` : `m` prend successivement les valeurs $0$, $12$, $25$, $31$ (figure).\n3. **Afficher après la boucle** : `print(m)` n'est pas indenté ; le programme affiche $31$.\n\n::: resultat\nOrdre : `m = pluie[0]` ; `for h in pluie:` ; `if h > m:` ; `m = h` ; `print(m)`. Il affiche `31`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `m = 0` « par habitude » ou mettre `print(m)` dans la boucle : on affiche alors un maximum provisoire à chaque tour.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x7_corrige.png",
+      "w": 380,
+      "h": 99
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur la liste",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "`pluie[10]` provoque une erreur `IndexError`",
+      "`for i in range(1, 10):` parcourt tous les indices de `pluie`",
+      "La pluie moyenne, $10$ mm, s'obtient en additionnant les hauteurs dans une boucle puis en divisant par `len(pluie)`",
+      "`if h = 0:` teste si le jour est sec",
+      "Après `pluie.append(6)`, `len(pluie)` vaut $11$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Indices** : ils vont de $0$ à $9$ : `pluie[10]` n'existe pas (`IndexError`, vrai) et `range(1, 10)` oublie l'indice $0$ (faux).\n2. **Moyenne** : le total vaut $100$, et $100 \\div 10 = 10$ : vrai ; **comparer** se fait avec `==`, `if h = 0:` est une `SyntaxError` : faux (figure).\n3. **Ajouter** : `append` place $6$ à la fin, la liste compte alors $11$ éléments : vrai.\n\n::: resultat\nVraies : `pluie[10]` provoque `IndexError` ; la moyenne vaut $10$ mm ; après `append`, la longueur est $11$.\n:::\n\n::: attention Erreur fréquente\nOublier que le dernier indice est `len(pluie) - 1` : une liste de $10$ éléments n'a pas d'indice $10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/177/x8_corrige.png",
+      "w": 418,
+      "h": 208
+     }
+    }
+   ]
+  }
+ ]
+}

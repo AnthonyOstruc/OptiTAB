@@ -1,0 +1,551 @@
+{
+ "notion": 475,
+ "titre": "Espaces préhilbertiens réels",
+ "parties": [
+  "Produit scalaire",
+  "Norme associée à un produit scalaire",
+  "Orthogonalité",
+  "Bases orthonormées",
+  "Projection orthogonale sur un sous-espace de dimension finie"
+ ],
+ "quiz": [
+  {
+   "titre": "Produit scalaire et norme",
+   "intro": "Reconnaître un produit scalaire, produit scalaire intégral, développement d'une norme, identité de polarisation, inégalité de Cauchy-Schwarz et cas d'égalité.",
+   "duree": 8,
+   "parties": [
+    "Produit scalaire",
+    "Norme associée à un produit scalaire"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un produit scalaire",
+     "partie": "Produit scalaire",
+     "enonce": "Pour $x = (x_1, x_2)$ et $y = (y_1, y_2)$ dans $\\mathbb{R}^2$, laquelle de ces expressions définit un produit scalaire sur $\\mathbb{R}^2$ ?",
+     "choix": [
+      "$x_1y_1 - x_1y_2 - x_2y_1 + 4x_2y_2$",
+      "$x_1y_1 - x_2y_2$",
+      "$x_1y_2 + x_2y_1$",
+      "$x_1y_1 + 3x_1y_2 + x_2y_2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les propriétés à vérifier** : ces quatre expressions sont bilinéaires ; il reste la symétrie et le caractère défini positif de $\\varphi(x, x)$.\n2. **Les candidates écartées** : $x_1y_1 + 3x_1y_2 + x_2y_2$ n'est pas symétrique ($\\varphi(e_1, e_2) = 3$, mais $\\varphi(e_2, e_1) = 0$) ; $x_1y_1 - x_2y_2$ vaut $-1$ pour $x = y = (0, 1)$ ; $x_1y_2 + x_2y_1$ vaut $2x_1x_2 = -2$ pour $x = y = (1, -1)$.\n3. **La bonne** : elle est symétrique et $\\varphi(x, x) = x_1^2 - 2x_1x_2 + 4x_2^2$ $= (x_1 - x_2)^2 + 3x_2^2$, positif, nul seulement si $x_2 = 0$ et $x_1 = x_2$, c'est-à-dire $x = 0$ (figure).\n\n::: resultat\n$x_1y_1 - x_1y_2 - x_2y_1 + 4x_2y_2$ définit un produit scalaire sur $\\mathbb{R}^2$.\n:::\n\n::: attention Erreur fréquente\nConclure à la positivité en testant quelques vecteurs : il faut une écriture de $\\varphi(x, x)$ valable pour tout $x$, comme une somme de carrés.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/a1_corrige.png",
+      "w": 348,
+      "h": 270
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Développer une norme",
+     "partie": "Norme associée à un produit scalaire",
+     "enonce": "Dans un espace préhilbertien réel, si $\\|x\\| = 3$, $\\|y\\| = 4$ et $\\langle x, y \\rangle = 2$, alors $\\|x + y\\|^2 = 29$.",
+     "reponse": true,
+     "explication": "1. **Développer** : par bilinéarité et symétrie, $\\|x + y\\|^2 = \\|x\\|^2 + 2\\langle x, y \\rangle + \\|y\\|^2$.\n2. **Remplacer** : $9 + 2 \\times 2 + 16 = 29$ (figure).\n3. **Interpréter** : $\\cos\\theta = \\dfrac{\\langle x, y \\rangle}{\\|x\\|\\,\\|y\\|} = \\dfrac{1}{6}$ ; l'angle est un peu inférieur à un angle droit, et la diagonale $\\sqrt{29} \\approx 5{,}4$ dépasse un peu $\\sqrt{9 + 16} = 5$.\n\n::: resultat\nVrai : $\\|x + y\\|^2 = 29$.\n:::\n\n::: attention Erreur fréquente\nOublier le double produit : $\\|x + y\\|^2 = \\|x\\|^2 + \\|y\\|^2$ n'est vrai que si $x \\perp y$ ; ou n'ajouter $\\langle x, y \\rangle$ qu'une fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/a2_corrige.png",
+      "w": 226,
+      "h": 208
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Identité de polarisation",
+     "partie": "Norme associée à un produit scalaire",
+     "enonce": "Dans un espace préhilbertien réel, deux vecteurs $x$ et $y$ vérifient $\\|x + y\\| = 7$ et $\\|x - y\\| = 5$. Calculer $\\langle x, y \\rangle$.",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Développer les deux carrés** : $\\|x + y\\|^2 = \\|x\\|^2 + 2\\langle x, y \\rangle + \\|y\\|^2$ et $\\|x - y\\|^2 = \\|x\\|^2 - 2\\langle x, y \\rangle + \\|y\\|^2$.\n2. **Soustraire (polarisation)** : $\\|x + y\\|^2 - \\|x - y\\|^2 = 4\\langle x, y \\rangle$ (figure).\n3. **Calcul** : $\\langle x, y \\rangle = \\dfrac{49 - 25}{4} = 6$.\n\n::: resultat\n$\\langle x, y \\rangle = 6$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $4$ ($24$) ou ne diviser que par $2$ ($12$) : la différence des deux carrés contient quatre fois $\\langle x, y \\rangle$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/a3_corrige.png",
+      "w": 370,
+      "h": 255
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Un produit scalaire intégral",
+     "partie": "Produit scalaire",
+     "enonce": "On munit $\\mathbb{R}[X]$ du produit scalaire $\\langle P, Q \\rangle = \\displaystyle\\int_0^3 P(t)\\,Q(t)\\,\\mathrm{d}t$. Associer chaque quantité à sa valeur.",
+     "gauche": [
+      "$\\|1\\|^2$",
+      "$\\langle 1, X \\rangle$",
+      "$\\|X\\|^2$",
+      "$\\langle X, X^2 \\rangle$"
+     ],
+     "droite": [
+      "$3$",
+      "$\\dfrac{9}{2}$",
+      "$9$",
+      "$\\dfrac{81}{4}$"
+     ],
+     "explication": "1. **Définition** : chaque quantité est l'intégrale sur $[0\\,;3]$ d'un produit de deux polynômes ; $\\|1\\|^2 = \\int_0^3 1\\,\\mathrm{d}t = 3$.\n2. **Primitives** : $\\langle 1, X \\rangle = \\int_0^3 t\\,\\mathrm{d}t = \\dfrac{9}{2}$ et $\\|X\\|^2 = \\int_0^3 t^2\\,\\mathrm{d}t = \\dfrac{27}{3} = 9$ (figure).\n3. **Degré trois** : $\\langle X, X^2 \\rangle = \\int_0^3 t^3\\,\\mathrm{d}t = \\dfrac{81}{4}$.\n\n::: resultat\n$\\|1\\|^2 = 3$ ; $\\langle 1, X \\rangle = \\dfrac{9}{2}$ ; $\\|X\\|^2 = 9$ ; $\\langle X, X^2 \\rangle = \\dfrac{81}{4}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\langle 1, X \\rangle$ comme $\\int_0^3 1 \\times \\int_0^3 t$ : l'intégrale d'un produit n'est pas le produit des intégrales.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/a4_corrige.png",
+      "w": 262,
+      "h": 305
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Cauchy-Schwarz et inégalité triangulaire",
+     "partie": "Norme associée à un produit scalaire",
+     "enonce": "Soit $E$ un espace préhilbertien réel. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tous réels $a$, $b$, $c$ : $(a + 4b + 8c)^2 \\le 81\\left(a^2 + b^2 + c^2\\right)$.",
+      "Pour toute fonction $f$ continue sur $[0\\,;1]$ : $\\left(\\displaystyle\\int_0^1 t\\,f(t)\\,\\mathrm{d}t\\right)^2$ $\\le \\dfrac{1}{3}\\displaystyle\\int_0^1 f(t)^2\\,\\mathrm{d}t$.",
+      "Si $\\|x + y\\| = \\|x\\| + \\|y\\|$, alors $x = y$.",
+      "Si $|\\langle x, y \\rangle| = \\|x\\|\\,\\|y\\|$, alors $x$ et $y$ sont colinéaires.",
+      "Pour tous $x$, $y$ de $E$ : $\\|x + y\\|^2 = \\|x\\|^2 + \\|y\\|^2$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Cauchy-Schwarz dans deux espaces** : $a + 4b + 8c$ $= \\langle (a, b, c), (1, 4, 8) \\rangle$ avec $\\|(1, 4, 8)\\|^2 = 1 + 16 + 64 = 81$ ; $\\int_0^1 t\\,f(t)\\,\\mathrm{d}t = \\langle f, t \\mapsto t \\rangle$ avec $\\int_0^1 t^2\\,\\mathrm{d}t = \\dfrac{1}{3}$ (figure).\n2. **Cas d'égalité** : $|\\langle x, y \\rangle| = \\|x\\|\\,\\|y\\|$ si et seulement si $x$ et $y$ sont colinéaires ; $\\|x + y\\| = \\|x\\| + \\|y\\|$ si et seulement si l'un est un multiple positif de l'autre, par exemple $x = 2y$, sans que $x = y$.\n3. **Pythagore** : $\\|x + y\\|^2 = \\|x\\|^2 + \\|y\\|^2$ équivaut à $\\langle x, y \\rangle = 0$ ; pour $x = y \\ne 0$, on trouve $4\\|x\\|^2 \\ne 2\\|x\\|^2$.\n\n::: resultat\nJustes : les deux inégalités de Cauchy-Schwarz et la colinéarité dans le cas d'égalité.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux cas d'égalité : Cauchy-Schwarz demande la colinéarité, l'inégalité triangulaire la colinéarité **de même sens**, et aucune des deux n'impose $x = y$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/a5_corrige.png",
+      "w": 424,
+      "h": 186
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Orthogonalité et bases orthonormées",
+   "intro": "Vecteurs orthogonaux, familles orthonormées, procédé de Gram-Schmidt, calculs dans une base orthonormée.",
+   "duree": 8,
+   "parties": [
+    "Orthogonalité",
+    "Bases orthonormées"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Vecteur orthogonal à deux vecteurs",
+     "partie": "Orthogonalité",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, quel vecteur est orthogonal à la fois à $(2, -1, 3)$ et à $(0, 1, 1)$ ?",
+     "choix": [
+      "$(2, 1, -1)$",
+      "$(1, 2, 0)$",
+      "$(1, 1, -1)$",
+      "$(1, 0, 1)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Deux conditions** : $w = (a, b, c)$ doit vérifier $2a - b + 3c = 0$ et $b + c = 0$.\n2. **Tester** : $(2, 1, -1)$ donne $4 - 1 - 3 = 0$ et $1 - 1 = 0$ (figure) ; $(1, 2, 0)$ n'est orthogonal qu'à $(2, -1, 3)$, $(1, 1, -1)$ qu'à $(0, 1, 1)$, et $(1, 0, 1)$ à aucun des deux.\n3. **Toutes les solutions** : $c = -b$, puis $2a = b - 3c = 4b$ : les solutions forment la droite $\\operatorname{Vect}\\big((2, 1, -1)\\big)$, orthogonale au plan engendré par les deux vecteurs.\n\n::: resultat\n$(2, 1, -1)$ est orthogonal aux deux vecteurs.\n:::\n\n::: attention Erreur fréquente\nNe tester qu'un des deux produits scalaires : $(1, 2, 0)$ est orthogonal à $(2, -1, 3)$, mais pas à $(0, 1, 1)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/b1_corrige.png",
+      "w": 386,
+      "h": 177
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Famille orthonormée",
+     "partie": "Orthogonalité",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, la famille $\\big((2, 2, 1), (2, -1, -2), (1, -2, 2)\\big)$ est une base orthonormée.",
+     "reponse": false,
+     "explication": "1. **Orthogonalité** : $4 - 2 - 2 = 0$, $2 - 4 + 2 = 0$ et $2 + 2 - 4 = 0$ : les trois produits scalaires deux à deux sont nuls (figure).\n2. **Normes** : chacun des trois vecteurs a pour norme $\\sqrt{4 + 4 + 1} = 3$, et non $1$.\n3. **Conclure** : la famille est une base orthogonale, pas orthonormée ; en divisant chaque vecteur par $3$, on obtient une base orthonormée.\n\n::: resultat\nFaux : la famille est orthogonale, mais ses vecteurs sont de norme $3$.\n:::\n\n::: attention Erreur fréquente\nNe vérifier que les produits scalaires deux à deux : « orthonormée » exige aussi des vecteurs de norme $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/b2_corrige.png",
+      "w": 374,
+      "h": 170
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calculer en base orthonormée",
+     "partie": "Bases orthonormées",
+     "enonce": "Dans une base orthonormée $(e_1, e_2, e_3)$ d'un espace euclidien, $x = 2e_1 - e_2 + 2e_3$ et $y = e_1 + 4e_2 - e_3$. Calculer $\\langle x, y \\rangle$.",
+     "nature": "nombre",
+     "reponses": [
+      "-4"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Base orthonormée** : $\\langle e_i, e_j \\rangle$ vaut $1$ si $i = j$ et $0$ sinon.\n2. **Développer** : par bilinéarité, tous les termes croisés disparaissent et $\\langle x, y \\rangle$ $= 2 \\times 1 + (-1) \\times 4 + 2 \\times (-1)$ (figure).\n3. **Calcul** : $2 - 4 - 2 = -4$.\n\n::: resultat\n$\\langle x, y \\rangle = -4$.\n:::\n\n::: attention Erreur fréquente\nUtiliser cette formule dans une base qui n'est pas orthonormée : les termes croisés $\\langle e_i, e_j \\rangle$ ne disparaissent que si la base est orthonormée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/b3_corrige.png",
+      "w": 332,
+      "h": 152
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Procédé de Gram-Schmidt",
+     "partie": "Orthogonalité",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, remettre dans l'ordre les étapes du procédé de Gram-Schmidt appliqué à $v_1 = (1, 0, 1)$ et $v_2 = (1, 2, 0)$.",
+     "etapes": [
+      "Normaliser $v_1$ : $e_1 = \\dfrac{1}{\\sqrt{2}}(1, 0, 1).$",
+      "Calculer le produit scalaire $\\langle v_2, e_1 \\rangle = \\dfrac{1}{\\sqrt{2}}.$",
+      "Retirer la composante sur $e_1$ : $w_2 = v_2 - \\dfrac{1}{\\sqrt{2}}\\,e_1 = \\left(\\dfrac{1}{2}, 2, -\\dfrac{1}{2}\\right).$",
+      "Normaliser $w_2$ : $e_2 = \\dfrac{1}{3\\sqrt{2}}(1, 4, -1).$"
+     ],
+     "explication": "1. **Le premier vecteur** : $e_1$ est $v_1$ divisé par sa norme $\\sqrt{2}$.\n2. **Le second** : on retire à $v_2$ sa composante $\\langle v_2, e_1 \\rangle e_1 = \\dfrac{1}{2}(1, 0, 1)$ ; le reste $w_2 = \\left(\\dfrac{1}{2}, 2, -\\dfrac{1}{2}\\right)$ est orthogonal à $e_1$ (figure).\n3. **Normaliser** : $\\|w_2\\|^2 = \\dfrac{1}{4} + 4 + \\dfrac{1}{4} = \\dfrac{9}{2}$, donc $e_2 = \\dfrac{w_2}{\\|w_2\\|} = \\dfrac{1}{3\\sqrt{2}}(1, 4, -1)$.\n\n::: resultat\nNormaliser $v_1$, calculer $\\langle v_2, e_1 \\rangle$, retirer la composante, normaliser : $e_1 = \\dfrac{1}{\\sqrt{2}}(1, 0, 1)$ et $e_2 = \\dfrac{1}{3\\sqrt{2}}(1, 4, -1)$.\n:::\n\n::: attention Erreur fréquente\nNormaliser $v_2$ avant de retirer sa composante sur $e_1$ : après la soustraction, le vecteur obtenu ne serait plus de norme $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/b4_corrige.png",
+      "w": 246,
+      "h": 271
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bases orthonormées",
+     "partie": "Bases orthonormées",
+     "enonce": "Soit $E$ un espace euclidien de dimension $n$. Cocher les affirmations vraies.",
+     "choix": [
+      "Dans une base orthonormée, $\\langle x, y \\rangle = \\displaystyle\\sum_{i=1}^{n} x_i y_i$, où les $x_i$ et les $y_i$ sont les coordonnées de $x$ et de $y$.",
+      "Dans toute base de $E$, $\\langle x, y \\rangle = \\displaystyle\\sum_{i=1}^{n} x_i y_i$.",
+      "Si $(e_1, e_2)$ est une base orthonormée d'un plan et si $x = 3e_1 - 4e_2$, alors $\\|x\\| = 5$.",
+      "Une famille orthonormée de $n$ vecteurs de $E$ est une base de $E$.",
+      "Toute famille orthogonale de vecteurs de $E$ est libre."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Coordonnées en base orthonormée** : par bilinéarité, $\\langle x, y \\rangle = \\sum_{i,j} x_i y_j \\langle e_i, e_j \\rangle$, qui se réduit à $\\sum x_i y_i$ quand $\\langle e_i, e_j \\rangle$ vaut $1$ si $i = j$ et $0$ sinon ; pour $x = 3e_1 - 4e_2$, $\\|x\\|^2 = 9 + 16 = 25$ (figure).\n2. **Familles orthonormées** : une famille orthogonale de vecteurs **non nuls** est libre ; $n$ vecteurs orthonormés forment une famille libre de $n$ vecteurs en dimension $n$, donc une base.\n3. **Les fausses** : dans la base $\\big((1, 0), (2, 1)\\big)$ de $\\mathbb{R}^2$ canonique, le vecteur $(2, 1)$ a pour coordonnées $(0, 1)$, et la formule donnerait $\\|(2, 1)\\|^2 = 1$ au lieu de $5$ ; la famille $\\big((1, 0), (0, 0)\\big)$ est orthogonale mais liée.\n\n::: resultat\nJustes : la formule $\\sum x_i y_i$ en base orthonormée, $\\|3e_1 - 4e_2\\| = 5$, et $n$ vecteurs orthonormés forment une base.\n:::\n\n::: attention Erreur fréquente\nOublier « non nuls » : le vecteur nul est orthogonal à tout vecteur, et une famille qui le contient est orthogonale sans être libre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/b5_corrige.png",
+      "w": 240,
+      "h": 185
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Projection orthogonale et distance",
+   "intro": "Distance à un plan, projeté sur une droite, sur un plan et sur un sous-espace engendré, propriétés de la projection orthogonale.",
+   "duree": 8,
+   "parties": [
+    "Projection orthogonale sur un sous-espace de dimension finie"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Distance à un plan",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, quelle est la distance du vecteur $a = (4, 1, -1)$ au plan $P$ d'équation $x + 2y - 2z = 0$ ?",
+     "choix": [
+      "$\\dfrac{8}{3}$",
+      "$\\dfrac{8}{9}$",
+      "$8$",
+      "$\\dfrac{4}{3}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Vecteur normal** : les coefficients de l'équation donnent $n = (1, 2, -2)$, normal à $P$, de norme $\\sqrt{1 + 4 + 4} = 3$.\n2. **La formule** : $d(a, P) = \\dfrac{|\\langle a, n \\rangle|}{\\|n\\|}$, avec $\\langle a, n \\rangle = 4 + 2 + 2 = 8$ (figure).\n3. **Conclure** : $d(a, P) = \\dfrac{8}{3}$.\n\n::: resultat\n$d(a, P) = \\dfrac{8}{3}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $\\|n\\|^2 = 9$ au lieu de $\\|n\\| = 3$ ($\\dfrac{8}{9}$ est le coefficient du projeté sur $n$), ou se tromper de signe sur $-2 \\times (-1)$ ($\\dfrac{4}{3}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/c1_corrige.png",
+      "w": 238,
+      "h": 212
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Projeté sur une droite",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, le projeté orthogonal de $a = (3, 0, 3)$ sur la droite $D = \\operatorname{Vect}(u)$, avec $u = (2, 1, 2)$, est $4u = (8, 4, 8)$.",
+     "reponse": false,
+     "explication": "1. **La formule** : $p_D(a) = \\dfrac{\\langle a, u \\rangle}{\\|u\\|^2}\\,u$.\n2. **Les nombres** : $\\langle a, u \\rangle = 6 + 0 + 6 = 12$ et $\\|u\\|^2 = 9$, donc $p_D(a) = \\dfrac{4}{3}\\,u = \\left(\\dfrac{8}{3}, \\dfrac{4}{3}, \\dfrac{8}{3}\\right)$ (figure).\n3. **Contrôle** : $a - p_D(a) = \\left(\\dfrac{1}{3}, -\\dfrac{4}{3}, \\dfrac{1}{3}\\right)$ est orthogonal à $u$ ($\\dfrac{2}{3} - \\dfrac{4}{3} + \\dfrac{2}{3} = 0$) ; avec $4u$, $a - 4u = (-5, -4, -5)$ ne l'est pas.\n\n::: resultat\nFaux : le projeté orthogonal est $\\dfrac{4}{3}\\,u$.\n:::\n\n::: attention Erreur fréquente\nDiviser $\\langle a, u \\rangle$ par $\\|u\\| = 3$ au lieu de $\\|u\\|^2 = 9$ : $\\dfrac{\\langle a, u \\rangle}{\\|u\\|} = 4$ est la **longueur** du projeté, pas son coefficient sur $u$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/c2_corrige.png",
+      "w": 406,
+      "h": 206
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Distance à un plan engendré",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, on note $F = \\operatorname{Vect}\\big((1, 0, -1), (0, 1, 0)\\big)$ et $a = (5, -2, 1)$. Calculer $d(a, F)^2$.",
+     "nature": "nombre",
+     "reponses": [
+      "18"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Une base orthogonale de $F$** : $f_1 = (1, 0, -1)$ et $f_2 = (0, 1, 0)$ sont orthogonaux, avec $\\|f_1\\|^2 = 2$ et $\\|f_2\\|^2 = 1$.\n2. **Le projeté** : $p_F(a)$ $= \\dfrac{\\langle a, f_1 \\rangle}{\\|f_1\\|^2}\\,f_1 + \\dfrac{\\langle a, f_2 \\rangle}{\\|f_2\\|^2}\\,f_2$ $= 2(1, 0, -1) - 2(0, 1, 0)$ $= (2, -2, -2)$ (figure).\n3. **La distance** : $a - p_F(a) = (3, 0, 3)$, donc $d(a, F)^2 = 9 + 0 + 9 = 18$ ; Pythagore le confirme : $\\|a\\|^2 = 30 = 12 + 18$.\n\n::: resultat\n$d(a, F)^2 = 18$, soit $d(a, F) = 3\\sqrt{2}$.\n:::\n\n::: attention Erreur fréquente\nDonner $\\|p_F(a)\\|^2 = 12$ : la distance se lit sur la composante orthogonale $a - p_F(a)$, pas sur le projeté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/c3_corrige.png",
+      "w": 383,
+      "h": 176
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Projeté sur un plan",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "Dans $\\mathbb{R}^3$ muni du produit scalaire canonique, remettre dans l'ordre les étapes du calcul du projeté orthogonal de $a = (2, 3, 1)$ sur le plan $P$ d'équation $x + y - z = 0$.",
+     "etapes": [
+      "Lire un vecteur normal au plan : $n = (1, 1, -1).$",
+      "Calculer $\\langle a, n \\rangle = 4$ et $\\|n\\|^2 = 3.$",
+      "Retirer la composante normale : $p_P(a) = a - \\dfrac{4}{3}\\,n = \\left(\\dfrac{2}{3}, \\dfrac{5}{3}, \\dfrac{7}{3}\\right).$",
+      "Contrôler l'appartenance au plan : $\\dfrac{2}{3} + \\dfrac{5}{3} - \\dfrac{7}{3} = 0.$"
+     ],
+     "explication": "1. **Le vecteur normal** : $P = \\{n\\}^\\perp$, et le projeté de $a$ sur $P$ est $a$ privé de son projeté sur la droite $\\operatorname{Vect}(n)$.\n2. **La composante normale** : $\\dfrac{\\langle a, n \\rangle}{\\|n\\|^2}\\,n = \\dfrac{4}{3}(1, 1, -1)$, d'où $p_P(a) = \\left(\\dfrac{2}{3}, \\dfrac{5}{3}, \\dfrac{7}{3}\\right)$ (figure).\n3. **Le contrôle** : le résultat vérifie l'équation du plan, et $a - p_P(a) = \\dfrac{4}{3}\\,n$ est bien normal à $P$.\n\n::: resultat\nVecteur normal, produit scalaire et norme, soustraction, contrôle : $p_P(a) = \\left(\\dfrac{2}{3}, \\dfrac{5}{3}, \\dfrac{7}{3}\\right)$.\n:::\n\n::: attention Erreur fréquente\nDonner le projeté sur la droite $\\operatorname{Vect}(n)$, $\\dfrac{4}{3}\\,n$, au lieu du projeté sur le plan : cette composante doit être **retirée** de $a$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/c4_corrige.png",
+      "w": 322,
+      "h": 260
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Propriétés de la projection orthogonale",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "Soient $F$ un sous-espace de dimension finie d'un espace préhilbertien réel $E$ et $p$ la projection orthogonale sur $F$. Cocher les affirmations vraies.",
+     "choix": [
+      "$p \\circ p = p$",
+      "Pour tout $x$ de $E$, $\\|p(x)\\| = \\|x\\|$.",
+      "Le noyau de $p$ est $F^\\perp$.",
+      "Si $F \\subset G$, avec $G$ de dimension finie, alors $p_F \\circ p_G = p_G$.",
+      "Pour tout $x$ de $E$ et tout $y$ de $F$, $\\|x - p(x)\\| \\le \\|x - y\\|$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Projecteur** : $p(x) \\in F$ et $p$ fixe les vecteurs de $F$, donc $p \\circ p = p$ ; $p(x) = 0$ équivaut à $x \\in F^\\perp$, d'où $\\operatorname{Ker} p = F^\\perp$.\n2. **Distance minimale** : pour $y \\in F$, $x - y = \\big(x - p(x)\\big) + \\big(p(x) - y\\big)$, avec $x - p(x) \\in F^\\perp$ et $p(x) - y \\in F$ ; par Pythagore, $\\|x - y\\|^2$ $= \\|x - p(x)\\|^2 + \\|p(x) - y\\|^2$ $\\ge \\|x - p(x)\\|^2$ (figure).\n3. **Les fausses** : $\\|p(x)\\| \\le \\|x\\|$, avec égalité seulement si $x \\in F$ ; si $F \\subset G$, alors $p_F \\circ p_G = p_F$ (projeter d'abord sur le plus grand sous-espace ne change rien), et non $p_G$.\n\n::: resultat\nJustes : $p \\circ p = p$, $\\operatorname{Ker} p = F^\\perp$ et la propriété de distance minimale.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une projection orthogonale conserve la norme : elle la diminue, car $\\|p(x)\\|^2 = \\|x\\|^2 - \\|x - p(x)\\|^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/c5_corrige.png",
+      "w": 352,
+      "h": 184
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : un produit scalaire pondéré sur l'espace",
+   "intro": "Une épreuve en 8 questions sur un produit scalaire de l'espace autre que le produit canonique : caractère défini, norme, orthogonalité, base orthonormée, projeté orthogonal, Cauchy-Schwarz, distance à un plan, Gram-Schmidt.",
+   "duree": 30,
+   "parties": [
+    "Produit scalaire",
+    "Norme associée à un produit scalaire",
+    "Orthogonalité",
+    "Bases orthonormées",
+    "Projection orthogonale sur un sous-espace de dimension finie"
+   ],
+   "contexte": "On munit $\\mathbb{R}^3$ de l'application définie, pour $x = (x_1, x_2, x_3)$ et $y = (y_1, y_2, y_3)$, par\n$$\\langle x, y \\rangle = x_1y_1 + 2x_2y_2 + 3x_3y_3.$$\nOn admet qu'elle est bilinéaire et symétrique ; on note $\\|\\cdot\\|$ la norme associée et l'on pose $u = (1, -1, 1)$.\n\nPlusieurs questions comparent ce produit scalaire au produit scalaire canonique $x_1y_1 + x_2y_2 + x_3y_3$ : les résultats changent avec le produit scalaire choisi.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Caractère défini positif",
+     "partie": "Produit scalaire",
+     "enonce": "Quelle justification établit que $\\langle \\cdot, \\cdot \\rangle$ est défini positif ?",
+     "choix": [
+      "$\\langle x, x \\rangle = x_1^2 + 2x_2^2 + 3x_3^2$ est une somme de termes positifs, nulle seulement si $x_1 = x_2 = x_3 = 0$.",
+      "L'application est symétrique.",
+      "On a $\\langle x, x \\rangle \\ge 0$ pour tout $x$.",
+      "Les coefficients $1$, $2$ et $3$ sont deux à deux distincts."
+     ],
+     "bonne": 0,
+     "explication": "1. **Ce qu'il faut montrer** : $\\langle x, x \\rangle \\ge 0$ pour tout $x$ (positivité) et $\\langle x, x \\rangle = 0 \\implies x = 0$ (caractère défini).\n2. **Le calcul** : $\\langle x, x \\rangle = x_1^2 + 2x_2^2 + 3x_3^2$ ; chaque terme est positif car les poids $1$, $2$, $3$ sont strictement positifs (figure).\n3. **Le cas nul** : une somme de termes positifs est nulle si et seulement si chacun l'est : $x_1 = x_2 = x_3 = 0$, donc $x = 0$.\n\n::: resultat\n$\\langle x, x \\rangle = x_1^2 + 2x_2^2 + 3x_3^2$ est positif et ne s'annule qu'en $x = 0$ : c'est un produit scalaire.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $\\langle x, x \\rangle \\ge 0$ : la positivité ne suffit pas, il faut aussi que seul le vecteur nul donne $0$ ; la symétrie, elle, est une autre propriété.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x1_corrige.png",
+      "w": 358,
+      "h": 308
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Norme associée",
+     "partie": "Norme associée à un produit scalaire",
+     "enonce": "Pour ce produit scalaire, $\\|u\\| = \\sqrt{6}$.",
+     "reponse": true,
+     "explication": "1. **Définition** : $\\|u\\| = \\sqrt{\\langle u, u \\rangle}$, avec les poids $1$, $2$, $3$.\n2. **Calcul** : $\\langle u, u \\rangle$ $= 1 \\times 1^2 + 2 \\times (-1)^2 + 3 \\times 1^2$ $= 1 + 2 + 3 = 6$ (figure).\n3. **Conclure** : $\\|u\\| = \\sqrt{6}$, alors que la norme canonique de $u$ vaut $\\sqrt{3}$.\n\n::: resultat\nVrai : $\\|u\\| = \\sqrt{6}$.\n:::\n\n::: attention Erreur fréquente\nCalculer la norme canonique $\\sqrt{1 + 1 + 1} = \\sqrt{3}$ : la norme dépend du produit scalaire choisi, ici les carrés sont pondérés par $1$, $2$ et $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x2_corrige.png",
+      "w": 334,
+      "h": 154
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Vecteurs orthogonaux",
+     "partie": "Orthogonalité",
+     "enonce": "Pour quelle valeur du réel $a$ le vecteur $(a, 1, 2)$ est-il orthogonal au vecteur $(1, 1, -1)$ pour ce produit scalaire ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Traduire** : les deux vecteurs sont orthogonaux si et seulement si leur produit scalaire est nul.\n2. **Calculer avec les poids** : $\\langle (a, 1, 2), (1, 1, -1) \\rangle$ $= a \\times 1 + 2 \\times 1 \\times 1 + 3 \\times 2 \\times (-1)$ $= a + 2 - 6$ (figure).\n3. **Résoudre** : $a - 4 = 0$, donc $a = 4$.\n\n::: resultat\n$a = 4$.\n:::\n\n::: attention Erreur fréquente\nUtiliser le produit scalaire canonique : $a + 1 - 2 = 0$ donnerait $a = 1$ ; l'orthogonalité dépend du produit scalaire choisi.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x3_corrige.png",
+      "w": 315,
+      "h": 196
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Coordonnées dans une base orthonormée",
+     "partie": "Bases orthonormées",
+     "enonce": "La famille $e_1 = (1, 0, 0)$, $e_2 = \\left(0, \\frac{1}{\\sqrt{2}}, 0\\right)$, $e_3 = \\left(0, 0, \\frac{1}{\\sqrt{3}}\\right)$ est une base orthonormée pour ce produit scalaire. Pour $x = (4, 1, 1)$, associer chaque quantité à sa valeur.",
+     "gauche": [
+      "$\\langle x, e_1 \\rangle$",
+      "$\\langle x, e_2 \\rangle$",
+      "$\\langle x, e_3 \\rangle$",
+      "$\\|x\\|^2$"
+     ],
+     "droite": [
+      "$4$",
+      "$\\sqrt{2}$",
+      "$\\sqrt{3}$",
+      "$21$"
+     ],
+     "explication": "1. **Coordonnées** : dans une base orthonormée, la coordonnée de $x$ sur $e_i$ est $\\langle x, e_i \\rangle$, à calculer avec les poids.\n2. **Calculs** : $\\langle x, e_1 \\rangle = 4$ ; $\\langle x, e_2 \\rangle = 2 \\times 1 \\times \\frac{1}{\\sqrt{2}} = \\sqrt{2}$ ; $\\langle x, e_3 \\rangle = 3 \\times 1 \\times \\frac{1}{\\sqrt{3}} = \\sqrt{3}$ (figure).\n3. **Norme** : dans une base orthonormée, $\\|x\\|^2$ est la somme des carrés des coordonnées : $16 + 2 + 3 = 21$, ce que confirme $16 + 2 \\times 1 + 3 \\times 1$.\n\n::: resultat\n$\\langle x, e_1 \\rangle = 4$ ; $\\langle x, e_2 \\rangle = \\sqrt{2}$ ; $\\langle x, e_3 \\rangle = \\sqrt{3}$ ; $\\|x\\|^2 = 21$.\n:::\n\n::: attention Erreur fréquente\nLire les coordonnées $4$, $1$, $1$ de $x$ dans la base canonique : la base canonique n'est pas orthonormée pour ce produit scalaire ($\\|(0, 1, 0)\\|^2 = 2$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x4_corrige.png",
+      "w": 325,
+      "h": 211
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Projeté sur une droite",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "Quel est le projeté orthogonal de $x = (4, 1, 1)$ sur la droite $\\operatorname{Vect}(u)$, pour ce produit scalaire ?",
+     "choix": [
+      "$\\dfrac{5}{6}\\,u$",
+      "$\\dfrac{4}{3}\\,u$",
+      "$\\dfrac{5}{\\sqrt{6}}\\,u$",
+      "$5\\,u$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La formule** : le projeté orthogonal sur $\\operatorname{Vect}(u)$ est $\\dfrac{\\langle x, u \\rangle}{\\|u\\|^2}\\,u$.\n2. **Les deux nombres** : $\\langle x, u \\rangle = 4 - 2 + 3 = 5$ et $\\|u\\|^2 = 6$ (figure).\n3. **Conclure** : le projeté est $\\dfrac{5}{6}\\,u = \\left(\\dfrac{5}{6}, -\\dfrac{5}{6}, \\dfrac{5}{6}\\right)$.\n\n::: resultat\nLe projeté orthogonal de $x$ sur $\\operatorname{Vect}(u)$ est $\\dfrac{5}{6}\\,u$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $\\|u\\|$ au lieu de $\\|u\\|^2$ ($\\dfrac{5}{\\sqrt{6}}\\,u$), ou calculer avec le produit canonique ($\\dfrac{4}{3}\\,u$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x5_corrige.png",
+      "w": 313,
+      "h": 189
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inégalité de Cauchy-Schwarz",
+     "partie": "Norme associée à un produit scalaire",
+     "enonce": "Cocher les affirmations vraies pour tous réels $x_1$, $x_2$, $x_3$.",
+     "choix": [
+      "$(x_1 - 2x_2 + 3x_3)^2$ $\\le 6\\left(x_1^2 + 2x_2^2 + 3x_3^2\\right)$",
+      "$(x_1 - 2x_2 + 3x_3)^2$ $\\le 3\\left(x_1^2 + 2x_2^2 + 3x_3^2\\right)$",
+      "$(x_1 + x_2 + x_3)^2$ $\\le \\dfrac{11}{6}\\left(x_1^2 + 2x_2^2 + 3x_3^2\\right)$",
+      "L'inégalité de constante $6$ est une égalité si et seulement si $(x_1, x_2, x_3)$ est colinéaire à $u$.",
+      "L'inégalité de constante $6$ est une égalité pour $(x_1, x_2, x_3) = (1, -2, 3)$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Reconnaître un produit scalaire** : $x_1 - 2x_2 + 3x_3 = \\langle x, u \\rangle$, et Cauchy-Schwarz donne $\\langle x, u \\rangle^2 \\le \\|x\\|^2\\|u\\|^2$ $= 6\\left(x_1^2 + 2x_2^2 + 3x_3^2\\right)$, avec égalité si et seulement si $x$ et $u$ sont colinéaires (figure).\n2. **Le bon vecteur** : avec $v = \\left(1, \\frac{1}{2}, \\frac{1}{3}\\right)$, $\\langle x, v \\rangle = x_1 + x_2 + x_3$ et $\\|v\\|^2 = 1 + \\frac{2}{4} + \\frac{3}{9} = \\frac{11}{6}$, d'où l'inégalité de constante $\\dfrac{11}{6}$.\n3. **Contre-exemples** : pour $x = u$, $36 \\gt 3 \\times 6 = 18$, donc la constante $3$ ne convient pas ; pour $x = (1, -2, 3)$, non colinéaire à $u$, on trouve $196 \\lt 216$ : pas d'égalité.\n\n::: resultat\nJustes : la constante $6 = \\|u\\|^2$, la constante $\\dfrac{11}{6}$ et le cas d'égalité « $x$ colinéaire à $u$ ».\n:::\n\n::: attention Erreur fréquente\nPrendre pour cas d'égalité le vecteur des coefficients $(1, -2, 3)$ : avec un produit scalaire pondéré, $x_1 - 2x_2 + 3x_3 = \\langle x, u \\rangle$ avec $u = (1, -1, 1)$, et c'est à $u$ que $x$ doit être colinéaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x6_corrige.png",
+      "w": 353,
+      "h": 148
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Distance à un plan",
+     "partie": "Projection orthogonale sur un sous-espace de dimension finie",
+     "enonce": "On note $H$ le plan orthogonal à $u$ pour ce produit scalaire. Calculer le carré $d(x, H)^2$ de la distance de $x = (4, 1, 1)$ à $H$.",
+     "nature": "nombre",
+     "reponses": [
+      "25/6"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **Vecteur normal** : $u$ est normal à $H = \\{u\\}^\\perp$, donc la distance de $x$ à $H$ est la norme de la composante de $x$ sur $u$.\n2. **La formule** : $d(x, H) = \\dfrac{|\\langle x, u \\rangle|}{\\|u\\|} = \\dfrac{5}{\\sqrt{6}}$ (figure).\n3. **Le carré** : $d(x, H)^2 = \\dfrac{25}{6}$ ; par Pythagore, $\\|x\\|^2 = 21$ se partage en $\\dfrac{25}{6}$ (sur $u$) et $21 - \\dfrac{25}{6} = \\dfrac{101}{6}$ (dans $H$).\n\n::: resultat\n$d(x, H)^2 = \\dfrac{25}{6}$.\n:::\n\n::: attention Erreur fréquente\nCalculer avec le produit canonique, $\\dfrac{4^2}{3} = \\dfrac{16}{3}$ : le plan $H$ et la distance dépendent du produit scalaire choisi.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x7_corrige.png",
+      "w": 238,
+      "h": 263
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Procédé de Gram-Schmidt",
+     "partie": "Orthogonalité",
+     "enonce": "On applique le procédé de Gram-Schmidt, pour ce produit scalaire, à la famille $\\big(u, (1, 0, 0)\\big)$ ; on note $w_2$ le second vecteur obtenu avant normalisation. Cocher les affirmations vraies.",
+     "choix": [
+      "$w_2 = \\left(\\dfrac{5}{6}, \\dfrac{1}{6}, -\\dfrac{1}{6}\\right)$",
+      "$w_2$ est orthogonal à $u$ pour ce produit scalaire.",
+      "$w_2$ est orthogonal à $u$ pour le produit scalaire canonique.",
+      "$\\|w_2\\|^2 = \\dfrac{5}{6}$",
+      "$\\left(\\dfrac{u}{\\sqrt{6}}, \\dfrac{w_2}{\\|w_2\\|}\\right)$ est orthonormée pour le produit scalaire canonique."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Retirer la composante sur $u$** : $w_2 = v_2 - \\dfrac{\\langle v_2, u \\rangle}{\\|u\\|^2}\\,u$ avec $v_2 = (1, 0, 0)$, $\\langle v_2, u \\rangle = 1$ et $\\|u\\|^2 = 6$, d'où $w_2 = \\left(\\dfrac{5}{6}, \\dfrac{1}{6}, -\\dfrac{1}{6}\\right)$ (figure).\n2. **Contrôler** : $\\langle w_2, u \\rangle = \\dfrac{5}{6} - \\dfrac{2}{6} - \\dfrac{3}{6} = 0$, mais le produit canonique vaut $\\dfrac{5}{6} - \\dfrac{1}{6} - \\dfrac{1}{6} = \\dfrac{1}{2} \\ne 0$.\n3. **Norme** : $\\|w_2\\|^2 = \\dfrac{25}{36} + 2 \\times \\dfrac{1}{36} + 3 \\times \\dfrac{1}{36}$ $= \\dfrac{30}{36} = \\dfrac{5}{6}$ ; la famille normalisée est orthonormée pour $\\langle \\cdot, \\cdot \\rangle$, pas pour le produit canonique.\n\n::: resultat\nJustes : $w_2 = \\left(\\dfrac{5}{6}, \\dfrac{1}{6}, -\\dfrac{1}{6}\\right)$, $w_2 \\perp u$ pour ce produit scalaire et $\\|w_2\\|^2 = \\dfrac{5}{6}$.\n:::\n\n::: attention Erreur fréquente\nVérifier l'orthogonalité avec le produit canonique : la famille obtenue est orthonormée pour le produit scalaire **utilisé** dans le procédé, et pour lui seul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/475/x8_corrige.png",
+      "w": 318,
+      "h": 242
+     }
+    }
+   ]
+  }
+ ]
+}

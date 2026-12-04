@@ -1,0 +1,545 @@
+{
+ "notion": 465,
+ "titre": "Structures algébriques usuelles",
+ "parties": [
+  "Lois de composition interne",
+  "Groupes",
+  "Sous-groupes",
+  "Morphismes de groupes",
+  "Anneaux et corps"
+ ],
+ "quiz": [
+  {
+   "titre": "Lois de composition et groupes",
+   "intro": "Associativité, commutativité, neutre et inverses pour une loi ; groupes, calcul dans un groupe, permutations, groupe produit.",
+   "duree": 8,
+   "parties": [
+    "Lois de composition interne",
+    "Groupes"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Associativité et commutativité",
+     "partie": "Lois de composition interne",
+     "enonce": "Sur $\\mathbb{R}$, on pose $x \\star y = 2x + y$. Quelle affirmation est vraie ?",
+     "choix": [
+      "La loi $\\star$ n'est ni commutative, ni associative.",
+      "La loi $\\star$ est commutative, mais pas associative.",
+      "La loi $\\star$ est associative, mais pas commutative.",
+      "La loi $\\star$ est associative et commutative."
+     ],
+     "bonne": 0,
+     "explication": "1. **Commutativité** : un contre-exemple suffit : $1 \\star 0 = 2$ alors que $0 \\star 1 = 1$ ; la table de la loi n'est pas symétrique (figure).\n2. **Associativité, en général** : $(x \\star y) \\star z = 2(2x + y) + z$ $= 4x + 2y + z$, alors que $x \\star (y \\star z) = 2x + (2y + z)$ $= 2x + 2y + z$ ; ces expressions diffèrent dès que $x \\ne 0$.\n3. **Un contre-exemple chiffré** : $(1 \\star 0) \\star 0 = 2 \\star 0 = 4$, mais $1 \\star (0 \\star 0) = 1 \\star 0 = 2$ : la loi n'est pas associative.\n\n::: resultat\n$\\star$ n'est ni commutative ($1 \\star 0 \\ne 0 \\star 1$), ni associative ($(1 \\star 0) \\star 0 \\ne 1 \\star (0 \\star 0)$).\n:::\n\n::: attention Erreur fréquente\nConclure à l'associativité sur un exemple favorable, comme $(0 \\star 0) \\star 0 = 0 \\star (0 \\star 0)$ : une égalité vraie pour quelques valeurs ne prouve rien ; pour nier, en revanche, un seul contre-exemple suffit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/a1_corrige.png",
+      "w": 433,
+      "h": 160
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un groupe multiplicatif",
+     "partie": "Groupes",
+     "enonce": "L'ensemble $\\{2^n \\mid n \\in \\mathbb{Z}\\}$, muni de la multiplication, est un groupe.",
+     "reponse": true,
+     "explication": "1. **Loi interne et associative** : $2^m \\times 2^n = 2^{m+n}$, avec $m + n \\in \\mathbb{Z}$ : le produit reste dans l'ensemble ; la multiplication des réels est associative.\n2. **Neutre** : $1 = 2^0$ appartient à l'ensemble.\n3. **Inverses** : l'inverse de $2^n$ est $2^{-n}$, qui appartient à l'ensemble, car $-n \\in \\mathbb{Z}$ (figure).\n\n::: resultat\nVrai : c'est un groupe (et même un sous-groupe de $\\left(\\mathbb{R}_+^*, \\times\\right)$).\n:::\n\n::: attention Erreur fréquente\nOublier les exposants négatifs : $\\{2^n \\mid n \\in \\mathbb{N}\\}$ n'est **pas** un groupe, car l'inverse $\\frac{1}{2}$ de $2$ n'y est pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/a2_corrige.png",
+      "w": 438,
+      "h": 232
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Neutre et inverse pour une loi",
+     "partie": "Lois de composition interne",
+     "enonce": "Sur $\\mathbb{Z}$, la loi $x \\star y = x + y - 3$ est associative et commutative. Quel est l'inverse de $10$ pour la loi $\\star$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-4"
+     ],
+     "tolerance": 0,
+     "placeholder": "inverse",
+     "explication": "1. **Le neutre d'abord** : $x \\star e = x$ s'écrit $x + e - 3 = x$, donc $e = 3$ ; et $3 \\star x = x$ aussi, la loi étant commutative.\n2. **L'inverse** : on cherche $y$ tel que $10 \\star y = 3$, c'est-à-dire $10 + y - 3 = 3$, d'où $y = -4$ ; et $y \\star 10 = 3$ par commutativité.\n3. **Lecture** : $x \\star y = 3 \\iff x + y = 6$ : l'inverse de $x$ est $6 - x$, le symétrique de $x$ par rapport à $3$ (figure).\n\n::: resultat\nL'inverse de $10$ pour $\\star$ est $-4$ : $10 \\star (-4) = 10 - 4 - 3 = 3$, le neutre.\n:::\n\n::: attention Erreur fréquente\nChercher $y$ tel que $10 \\star y = 0$ : l'inverse ramène au **neutre de la loi**, ici $3$, et non au neutre de l'addition ; $0$ ne joue aucun rôle particulier pour $\\star$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/a3_corrige.png",
+      "w": 366,
+      "h": 156
+     }
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Un groupe où tout carré vaut e",
+     "partie": "Groupes",
+     "enonce": "Soit $(G, \\cdot)$ un groupe de neutre $e$ tel que $x^2 = e$ pour tout $x \\in G$. Remettre dans l'ordre les étapes de la preuve : $G$ est commutatif.",
+     "etapes": [
+      "Soient $x$ et $y$ dans $G$ : par hypothèse, $(xy)^2 = e$, c'est-à-dire $xyxy = e.$",
+      "En multipliant à gauche par $x$ : $x^2\\,yxy = x$, donc $yxy = x.$",
+      "Puis, en multipliant à droite par $y$ : $yxy^2 = xy$, donc $yx = xy.$",
+      "Comme $x$ et $y$ sont quelconques, $G$ est commutatif."
+     ],
+     "explication": "1. **Appliquer l'hypothèse à un produit** : elle vaut pour tout élément, donc aussi pour $xy$ : $xyxy = e$ (figure).\n2. **Faire disparaître les facteurs extrêmes** : multiplier à gauche par $x$, avec $x^2 = e$, supprime le premier $x$ ; multiplier ensuite à droite par $y$, avec $y^2 = e$, supprime le dernier $y$.\n3. **Conclure** : il reste $yx = xy$ pour tous $x$, $y$ : c'est la commutativité. Autre lecture : $x^2 = e$ signifie $x^{-1} = x$, d'où $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$.\n\n::: resultat\n$xyxy = e$, puis $yxy = x$, puis $yx = xy$ : $G$ est commutatif.\n:::\n\n::: attention Erreur fréquente\nMultiplier « d'un côté ou de l'autre » sans y prendre garde : tant que la commutativité n'est pas démontrée, multiplier à gauche et multiplier à droite donnent des résultats différents ; il faut suivre exactement le côté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/a4_corrige.png",
+      "w": 337,
+      "h": 234
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Calculer dans un groupe",
+     "partie": "Groupes",
+     "enonce": "Dans cette question, $(G, \\cdot)$ désigne un groupe et $a$, $b$, $c$ des éléments de $G$. Cocher les affirmations vraies.",
+     "choix": [
+      "Si $ab = ca$, alors $b = c$.",
+      "L'équation $xa = b$, d'inconnue $x \\in G$, a pour unique solution $x = ba^{-1}$.",
+      "$(ab)^2 = a^2b^2$.",
+      "Le groupe des permutations de $\\{1, 2, 3\\}$ n'est pas commutatif.",
+      "Le neutre du groupe produit $(\\mathbb{R}^*, \\times) \\times (\\mathbb{Z}, +)$ est $(1, 0)$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Simplifier du bon côté** : de $xa = b$ on tire $x = ba^{-1}$ en multipliant **à droite** par $a^{-1}$, et cette valeur convient (vrai). Mais $ab = ca$ ne permet pas de simplifier par $a$, qui n'est pas du même côté : avec les permutations $\\sigma$ (qui échange $1$ et $2$) et $\\tau$ (qui échange $2$ et $3$), $a = \\sigma$, $b = \\tau$ et $c = \\sigma\\tau\\sigma$, on a $ca = \\sigma\\tau\\sigma^2 = \\sigma\\tau = ab$, mais $c \\ne b$ (faux).\n2. **Non-commutativité** : $\\sigma\\tau(1) = 2$ et $\\tau\\sigma(1) = 3$, donc $\\sigma\\tau \\ne \\tau\\sigma$ : $S_3$ n'est pas commutatif (vrai, figure). Pour la même raison, $(ab)^2 = abab$ diffère en général de $a^2b^2 = aabb$ : $(\\sigma\\tau)^2 \\ne \\mathrm{Id} = \\sigma^2\\tau^2$ (faux).\n3. **Groupe produit** : les neutres sont $1$ pour $\\times$ et $0$ pour $+$, donc le neutre du produit est $(1, 0)$ (vrai).\n\n::: resultat\nJustes : $xa = b$ a pour unique solution $ba^{-1}$ ; le groupe des permutations de $\\{1, 2, 3\\}$ n'est pas commutatif ; le neutre de $(\\mathbb{R}^*, \\times) \\times (\\mathbb{Z}, +)$ est $(1, 0)$.\n:::\n\n::: attention Erreur fréquente\nSimplifier $ab = ca$ en $b = c$ « comme avec des nombres » : on ne simplifie que du **même côté** ($ab = ac$ ou $ba = ca$) ; dans un groupe non commutatif, l'ordre des facteurs compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/a5_corrige.png",
+      "w": 348,
+      "h": 180
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Sous-groupes et morphismes",
+   "intro": "Reconnaître un sous-groupe, intersection de sous-groupes, morphismes, noyaux, isomorphismes.",
+   "duree": 8,
+   "parties": [
+    "Sous-groupes",
+    "Morphismes de groupes"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un sous-groupe",
+     "partie": "Sous-groupes",
+     "enonce": "Lequel de ces ensembles est un sous-groupe de $(\\mathbb{C}^*, \\times)$ ?",
+     "choix": [
+      "$\\{z \\in \\mathbb{C}^* \\mid z^4 \\in \\mathbb{R}\\}$",
+      "$\\{z \\in \\mathbb{C}^* \\mid |z| = 2\\}$",
+      "$\\{z \\in \\mathbb{C}^* \\mid \\mathrm{Re}(z) \\gt 0\\}$",
+      "$\\{z \\in \\mathbb{C}^* \\mid |z| \\le 1\\}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La caractérisation** : $H$ est un sous-groupe de $\\mathbb{C}^*$ si $1 \\in H$ et si $zw^{-1} \\in H$ pour tous $z$, $w$ de $H$.\n2. **Le bon candidat** : $1^4 = 1 \\in \\mathbb{R}$ ; si $z^4$ et $w^4$ sont réels (et non nuls), $\\left(zw^{-1}\\right)^4 = \\dfrac{z^4}{w^4} \\in \\mathbb{R}$ : c'est un sous-groupe, formé des complexes non nuls d'argument multiple de $\\frac{\\pi}{4}$ (figure).\n3. **Les autres** : $1$ n'est pas de module $2$ ; $\\mathrm{Re}(1 + \\mathrm{i}) \\gt 0$, mais $(1 + \\mathrm{i})^2 = 2\\mathrm{i}$ a une partie réelle nulle ; $\\frac{1}{2}$ est de module au plus $1$, mais pas son inverse $2$.\n\n::: resultat\n$\\{z \\in \\mathbb{C}^* \\mid z^4 \\in \\mathbb{R}\\}$ est un sous-groupe de $(\\mathbb{C}^*, \\times)$.\n:::\n\n::: attention Erreur fréquente\nSe contenter de la stabilité par produit : $\\{z \\mid |z| \\le 1\\}$ contient $1$ et est stable par produit, mais les inverses en sortent ; les trois conditions sont nécessaires.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/b1_corrige.png",
+      "w": 438,
+      "h": 333
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Intersection de sous-groupes",
+     "partie": "Sous-groupes",
+     "enonce": "$4\\mathbb{Z} \\cap 6\\mathbb{Z} = 12\\mathbb{Z}$.",
+     "reponse": true,
+     "explication": "1. **Structure** : l'intersection de deux sous-groupes de $(\\mathbb{Z}, +)$ est un sous-groupe de $\\mathbb{Z}$.\n2. **Les éléments** : un entier est dans $4\\mathbb{Z} \\cap 6\\mathbb{Z}$ s'il est multiple de $4$ et de $6$, c'est-à-dire multiple de leur PPCM $12$ (figure).\n3. **Les deux inclusions** : $12k = 4 \\times 3k = 6 \\times 2k$ donne $12\\mathbb{Z} \\subset 4\\mathbb{Z} \\cap 6\\mathbb{Z}$ ; un multiple commun de $4$ et de $6$ est un multiple de $4 \\vee 6 = 12$, d'où l'autre inclusion.\n\n::: resultat\nVrai : $4\\mathbb{Z} \\cap 6\\mathbb{Z} = 12\\mathbb{Z}$, un sous-groupe de $\\mathbb{Z}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $24\\mathbb{Z}$ en multipliant $4$ par $6$ : on prend le **PPCM**, $12$, et non le produit ; $12$ est déjà multiple de $4$ et de $6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/b2_corrige.png",
+      "w": 419,
+      "h": 168
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un morphisme déterminé par une valeur",
+     "partie": "Morphismes de groupes",
+     "enonce": "Soit $f$ un morphisme de groupes de $(\\mathbb{Z}, +)$ dans $(\\mathbb{R}^*, \\times)$ tel que $f(3) = 8$. Que vaut $f(5)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "32"
+     ],
+     "tolerance": 0,
+     "placeholder": "f(5)",
+     "explication": "1. **Multiples et puissances** : un morphisme transforme les multiples en puissances : $f(n) = f(n \\times 1) = f(1)^n$ pour tout $n \\in \\mathbb{Z}$.\n2. **Trouver $f(1)$** : $f(3) = f(1)^3 = 8$ ; la fonction cube est injective sur $\\mathbb{R}$, donc $f(1) = 2$.\n3. **Calculer** : $f(5) = 2^5 = 32$ ; plus généralement, $f(n) = 2^n$ pour tout $n \\in \\mathbb{Z}$ (figure).\n\n::: resultat\n$f(5) = 32$.\n:::\n\n::: attention Erreur fréquente\nAppliquer la proportionnalité, $f(5) = \\frac{5}{3} \\times 8$, ou ajouter des valeurs : $f$ transforme l'**addition** de $\\mathbb{Z}$ en **multiplication** de $\\mathbb{R}^*$, $f(3 + 2) = f(3)\\,f(2)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/b3_corrige.png",
+      "w": 394,
+      "h": 162
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Noyaux de morphismes",
+     "partie": "Morphismes de groupes",
+     "enonce": "Associer chaque morphisme de groupes à son noyau.",
+     "gauche": [
+      "$t \\mapsto \\mathrm{e}^{4\\mathrm{i}t}$, de $(\\mathbb{R}, +)$ dans $(\\mathbb{U}, \\times)$",
+      "$z \\mapsto z^3$, de $(\\mathbb{C}^*, \\times)$ dans $(\\mathbb{C}^*, \\times)$",
+      "$n \\mapsto \\mathrm{i}^n$, de $(\\mathbb{Z}, +)$ dans $(\\mathbb{C}^*, \\times)$",
+      "$x \\mapsto x^2$, de $(\\mathbb{R}^*, \\times)$ dans $(\\mathbb{R}^*, \\times)$"
+     ],
+     "droite": [
+      "$\\dfrac{\\pi}{2}\\mathbb{Z}$",
+      "$\\mathbb{U}_3$",
+      "$4\\mathbb{Z}$",
+      "$\\{-1, 1\\}$"
+     ],
+     "explication": "1. **Résoudre $f(x) = e'$** : le noyau est l'ensemble des antécédents du neutre d'arrivée, qui vaut $1$ dans les quatre cas (figure).\n2. **Les calculs** : $\\mathrm{e}^{4\\mathrm{i}t}$ $= 1 \\iff 4t \\in 2\\pi\\mathbb{Z} \\iff t \\in \\frac{\\pi}{2}\\mathbb{Z}$ ; $z^3 = 1 \\iff z \\in \\mathbb{U}_3$ ; $\\mathrm{i}^n = 1 \\iff n \\in 4\\mathbb{Z}$, car les puissances de $\\mathrm{i}$ parcourent $1$, $\\mathrm{i}$, $-1$, $-\\mathrm{i}$ ; $x^2 = 1 \\iff x = \\pm 1$.\n3. **Contrôle** : chaque noyau est bien un sous-groupe du groupe de départ ; aucun n'est réduit au neutre, donc aucun de ces morphismes n'est injectif.\n\n::: resultat\n$\\mathrm{e}^{4\\mathrm{i}t} \\to \\frac{\\pi}{2}\\mathbb{Z}$ ; $z^3 \\to \\mathbb{U}_3$ ; $\\mathrm{i}^n \\to 4\\mathbb{Z}$ ; $x^2 \\to \\{-1, 1\\}$.\n:::\n\n::: attention Erreur fréquente\nChercher les $x$ tels que $f(x) = 0$ : le noyau est l'ensemble des antécédents du **neutre** du groupe d'arrivée ; pour un groupe multiplicatif, c'est $1$, et $0$ n'appartient même pas au groupe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/b4_corrige.png",
+      "w": 334,
+      "h": 211
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Morphismes et isomorphismes",
+     "partie": "Morphismes de groupes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$x \\mapsto x^3$ est un morphisme du groupe $(\\mathbb{R}, +)$ dans lui-même.",
+      "$x \\mapsto 2x$ est un automorphisme du groupe $(\\mathbb{R}, +)$.",
+      "Les groupes $(\\mathbb{Z}, +)$ et $(2\\mathbb{Z}, +)$ sont isomorphes.",
+      "Si $f : G \\to G'$ est un morphisme de groupes et si $G$ est commutatif, alors $G'$ est commutatif.",
+      "Si $f$ est un morphisme de groupes et si $f(a) = f(b)$, alors $ab^{-1} \\in \\operatorname{Ker} f$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Tester la relation** : $(1 + 1)^3 = 8$, alors que $1^3 + 1^3 = 2$ (faux) ; $2(x + y) = 2x + 2y$, et $x \\mapsto 2x$ est bijective, de réciproque $y \\mapsto \\frac{y}{2}$ (vrai).\n2. **Un isomorphisme sur une partie stricte** : $n \\mapsto 2n$ est un morphisme de $(\\mathbb{Z}, +)$ dans $(2\\mathbb{Z}, +)$, injectif (noyau $\\{0\\}$) et surjectif : les deux groupes sont isomorphes, bien que $2\\mathbb{Z} \\ne \\mathbb{Z}$ (vrai, figure).\n3. **Noyau et image** : $f(ab^{-1}) = f(a)\\,f(b)^{-1} = e'$ (vrai) ; mais seule l'**image** de $f$ hérite de la commutativité : le morphisme constant $n \\mapsto \\mathrm{Id}$, de $(\\mathbb{Z}, +)$ dans le groupe non commutatif $S_3$, est un contre-exemple (faux).\n\n::: resultat\nJustes : $x \\mapsto 2x$ est un automorphisme de $(\\mathbb{R}, +)$ ; $(\\mathbb{Z}, +)$ et $(2\\mathbb{Z}, +)$ sont isomorphes ; $f(a) = f(b)$ entraîne $ab^{-1} \\in \\operatorname{Ker} f$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un groupe ne peut pas être isomorphe à l'une de ses parties strictes : c'est impossible pour un groupe **fini** (même nombre d'éléments), mais tout à fait possible pour un groupe infini comme $\\mathbb{Z}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/b5_corrige.png",
+      "w": 388,
+      "h": 189
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Anneaux et corps",
+   "intro": "Sous-anneaux, inversibles, anneaux intègres et corps, morphismes d'anneaux, calculs avec ou sans commutation.",
+   "duree": 8,
+   "parties": [
+    "Anneaux et corps"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un sous-anneau",
+     "partie": "Anneaux et corps",
+     "enonce": "Lequel de ces ensembles est un sous-anneau de $\\mathbb{R}$ ?",
+     "choix": [
+      "$\\{a + b\\sqrt{3} \\mid a, b \\in \\mathbb{Z}\\}$",
+      "$\\left\\{\\dfrac{a}{3} \\mid a \\in \\mathbb{Z}\\right\\}$",
+      "$3\\mathbb{Z}$",
+      "$\\mathbb{R}_+$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les conditions** : contenir $1$, être stable par différence et par produit.\n2. **L'ensemble $\\{a + b\\sqrt{3}\\}$** : $1 = 1 + 0\\sqrt{3}$ ; $(a + b\\sqrt{3}) - (c + d\\sqrt{3})$ $= (a - c) + (b - d)\\sqrt{3}$ et $(a + b\\sqrt{3})(c + d\\sqrt{3})$ $= (ac + 3bd) + (ad + bc)\\sqrt{3}$ ont des coefficients entiers (figure).\n3. **Les autres** : $\\frac{1}{3} \\times \\frac{1}{3} = \\frac{1}{9}$ ne s'écrit pas $\\frac{a}{3}$ avec $a$ entier ; $3\\mathbb{Z}$ ne contient pas $1$ ; $0 - 1 = -1 \\notin \\mathbb{R}_+$.\n\n::: resultat\n$\\{a + b\\sqrt{3} \\mid a, b \\in \\mathbb{Z}\\}$ est un sous-anneau de $\\mathbb{R}$.\n:::\n\n::: attention Erreur fréquente\nOublier l'une des trois conditions : $\\left\\{\\frac{a}{3} \\mid a \\in \\mathbb{Z}\\right\\}$ contient $1$ et est stable par différence, mais pas par produit ; ce n'est qu'un sous-groupe de $(\\mathbb{R}, +)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/c1_corrige.png",
+      "w": 343,
+      "h": 222
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un ensemble de fonctions",
+     "partie": "Anneaux et corps",
+     "enonce": "L'ensemble des fonctions $f : \\mathbb{R} \\to \\mathbb{R}$ telles que $f(0) = 0$ est un sous-anneau de $\\mathcal{F}(\\mathbb{R}, \\mathbb{R})$.",
+     "reponse": false,
+     "explication": "1. **Les stabilités** : si $f(0) = g(0) = 0$, alors $(f - g)(0) = 0$ et $(fg)(0) = 0$ : l'ensemble est stable par différence et par produit.\n2. **Le neutre** : le neutre multiplicatif de $\\mathcal{F}(\\mathbb{R}, \\mathbb{R})$ est la fonction constante égale à $1$, qui vaut $1 \\ne 0$ en $0$ : elle n'appartient pas à l'ensemble (figure).\n3. **Conclusion** : la condition « contenir $1$ » manque ; l'ensemble n'est qu'un sous-groupe de $(\\mathcal{F}(\\mathbb{R}, \\mathbb{R}), +)$, stable par produit.\n\n::: resultat\nFaux : la fonction constante $1$ ne s'annule pas en $0$.\n:::\n\n::: attention Erreur fréquente\nNe vérifier que les stabilités, comme pour un sous-groupe : un sous-anneau doit en plus contenir le neutre $1$ **de l'anneau**, ici la fonction constante égale à $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/c2_corrige.png",
+      "w": 342,
+      "h": 290
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Inverse dans un anneau",
+     "partie": "Anneaux et corps",
+     "enonce": "Dans l'anneau $\\mathbb{Z}[\\sqrt{7}] = \\{a + b\\sqrt{7} \\mid a, b \\in \\mathbb{Z}\\}$, l'élément $8 + 3\\sqrt{7}$ est inversible, d'inverse $a + b\\sqrt{7}$ avec $a$ et $b$ entiers. Que vaut $b$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-3"
+     ],
+     "tolerance": 0,
+     "placeholder": "b",
+     "explication": "1. **Multiplier par le conjugué** : $(8 + 3\\sqrt{7})(8 - 3\\sqrt{7})$ $= 64 - 9 \\times 7 = 64 - 63 = 1$ (figure).\n2. **L'inverse** : donc $(8 + 3\\sqrt{7})^{-1} = 8 - 3\\sqrt{7}$, qui appartient bien à $\\mathbb{Z}[\\sqrt{7}]$ ; l'anneau étant commutatif, un seul produit suffit.\n3. **Unicité de l'écriture** : $\\sqrt{7}$ est irrationnel, donc $a + b\\sqrt{7} = a' + b'\\sqrt{7}$, avec des entiers, impose $a = a'$ et $b = b'$ : ici $a = 8$ et $b = -3$.\n\n::: resultat\n$b = -3$ : $(8 + 3\\sqrt{7})^{-1} = 8 - 3\\sqrt{7}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire l'inverse $\\frac{1}{8} + \\frac{1}{3\\sqrt{7}}$ : l'inverse d'une somme n'est pas la somme des inverses ; c'est le conjugué qui fait apparaître le produit entier $a^2 - 7b^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/c3_corrige.png",
+      "w": 328,
+      "h": 148
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Un anneau intègre fini",
+     "partie": "Anneaux et corps",
+     "enonce": "Soit $A$ un anneau intègre **fini**. Remettre dans l'ordre les étapes de la preuve : $A$ est un corps.",
+     "etapes": [
+      "Soit $a \\in A$ non nul ; on considère l'application $\\varphi : x \\mapsto ax$, de $A$ dans $A.$",
+      "Si $ax = ay$, alors $a(x - y) = 0$, donc $x = y$ car $A$ est intègre : $\\varphi$ est injective.",
+      "$A$ est fini, donc l'injection $\\varphi$ de $A$ dans $A$ est une bijection.",
+      "$1$ a un antécédent $b$ : $ab = ba = 1$ ($A$ est commutatif), donc $a$ est inversible et $A$ est un corps."
+     ],
+     "explication": "1. **L'outil** : la multiplication par $a$, $\\varphi : x \\mapsto ax$ ; il s'agit de montrer que $1$ est dans son image.\n2. **Injectivité, puis bijectivité** : l'intégrité donne l'injectivité ; pour un ensemble **fini**, une application injective de l'ensemble dans lui-même est bijective (figure).\n3. **L'inverse** : $1 = \\varphi(b) = ab$, et $ba = 1$ car un anneau intègre est commutatif : tout $a \\ne 0$ est inversible.\n\n::: resultat\nUn anneau intègre fini est un corps.\n:::\n\n::: attention Erreur fréquente\nOublier l'hypothèse de finitude : $\\mathbb{Z}$ est intègre et $x \\mapsto 2x$ y est injective, mais pas surjective ($1$ n'a pas d'antécédent) ; $\\mathbb{Z}$ n'est pas un corps.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/c4_corrige.png",
+      "w": 407,
+      "h": 304
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Calculs et morphismes d'anneaux",
+     "partie": "Anneaux et corps",
+     "enonce": "Dans cette question, $A$ et $B$ désignent des anneaux. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tous $a$, $b$ de $A$ : $(a + b)^2 = a^2 + 2ab + b^2$.",
+      "Si $f : A \\to B$ est un morphisme d'anneaux et si $a$ est inversible dans $A$, alors $f(a)$ est inversible dans $B$.",
+      "Un sous-anneau d'un corps est un anneau intègre.",
+      "$x \\mapsto 3x$ est un morphisme d'anneaux de $\\mathbb{Z}$ dans $\\mathbb{Z}$.",
+      "Si $a$ est inversible dans $A$ et si $ab = 0$, alors $b = 0$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Commutation** : $(a + b)^2 = a^2 + ab + ba + b^2$, qui vaut $a^2 + 2ab + b^2$ seulement si $ab = ba$ ; dans l'anneau non commutatif $\\mathcal{M}_2(\\mathbb{R})$, ce n'est pas toujours le cas (faux, figure).\n2. **Inversibles** : $f(a)\\,f\\left(a^{-1}\\right) = f\\left(aa^{-1}\\right)$ $= f(1) = 1$, et de même dans l'autre ordre : $f(a)$ est inversible (vrai) ; si $ab = 0$, alors $b = a^{-1}(ab) = a^{-1} \\times 0 = 0$ (vrai).\n3. **Intégrité et morphismes** : un produit nul dans le sous-anneau est un produit nul dans le corps, qui est intègre, et le sous-anneau est commutatif et non nul comme lui (vrai) ; $x \\mapsto 3x$ envoie $1$ sur $3 \\ne 1$, et $3 \\times (2 \\times 2)$ $= 12 \\ne (3 \\times 2)(3 \\times 2) = 36$ (faux).\n\n::: resultat\nJustes : $f(a)$ est inversible si $a$ l'est ; un sous-anneau d'un corps est intègre ; $a$ inversible et $ab = 0$ entraînent $b = 0$.\n:::\n\n::: attention Erreur fréquente\nPrendre un morphisme de groupes additifs pour un morphisme d'anneaux : $x \\mapsto 3x$ respecte l'addition, mais ni le produit ni l'élément $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/c5_corrige.png",
+      "w": 409,
+      "h": 162
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la loi x + y + xy",
+   "intro": "Une épreuve en 8 questions : une loi interne, son neutre, une équation, la structure de groupe, un isomorphisme, des puissances, des sous-groupes et un anneau obtenu par transport.",
+   "duree": 25,
+   "parties": [
+    "Lois de composition interne",
+    "Groupes",
+    "Sous-groupes",
+    "Morphismes de groupes",
+    "Anneaux et corps"
+   ],
+   "contexte": "On note $G = \\left]-1\\,;+\\infty\\right[$ et, pour $x$, $y$ dans $G$, on pose $x \\star y = x + y + xy$. On note aussi $\\varphi : G \\to \\mathbb{R}_+^*$ l'application $x \\mapsto 1 + x$.\nLe but de l'épreuve est d'étudier $(G, \\star)$ et de le relier au groupe $\\left(\\mathbb{R}_+^*, \\times\\right)$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une factorisation",
+     "partie": "Lois de composition interne",
+     "enonce": "Pour $x$, $y$ dans $G$, à quoi est égal $1 + x \\star y$ ?",
+     "choix": [
+      "$(1 + x)(1 + y)$",
+      "$(1 + x) + (1 + y)$",
+      "$1 + xy$",
+      "$(1 - x)(1 - y)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Développer** : $(1 + x)(1 + y)$ $= 1 + x + y + xy = 1 + x \\star y$ (figure).\n2. **Conséquence : la loi est interne** : si $x$, $y \\in G$, alors $1 + x \\gt 0$ et $1 + y \\gt 0$, donc $1 + x \\star y \\gt 0$, c'est-à-dire $x \\star y \\gt -1$ : $x \\star y \\in G$.\n3. **Traduction** : avec $\\varphi(x) = 1 + x$, l'égalité s'écrit $\\varphi(x \\star y) = \\varphi(x)\\,\\varphi(y)$ : $\\varphi$ transforme la loi $\\star$ en multiplication.\n\n::: resultat\n$1 + x \\star y = (1 + x)(1 + y)$ ; en particulier, $\\star$ est une loi interne sur $G$.\n:::\n\n::: attention Erreur fréquente\nOublier de vérifier que le résultat reste dans $G$ : sur $\\mathbb{R}$ tout entier, $x \\star y$ peut sortir de $G$, par exemple $(-2) \\star 0 = -2$ ; c'est la factorisation qui garantit $x \\star y \\gt -1$ sur $G$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x1_corrige.png",
+      "w": 420,
+      "h": 228
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Élément neutre",
+     "partie": "Lois de composition interne",
+     "enonce": "$0$ est élément neutre pour la loi $\\star$ sur $G$.",
+     "reponse": true,
+     "explication": "1. **La définition** : il faut $0 \\in G$ et $x \\star 0 = 0 \\star x = x$ pour tout $x \\in G$.\n2. **Le calcul** : $x \\star 0 = x + 0 + x \\times 0 = x$, et $0 \\star x = x$ de même ; enfin $0 \\gt -1$, donc $0 \\in G$.\n3. **Lecture par $\\varphi$** : $\\varphi(0) = 1$, le neutre de $\\left(\\mathbb{R}_+^*, \\times\\right)$ : le neutre de $\\star$ correspond au neutre de la multiplication (figure).\n\n::: resultat\nVrai : $0$ est l'élément neutre de $\\star$.\n:::\n\n::: attention Erreur fréquente\nRépondre $1$ par réflexe « multiplicatif » : $x \\star 1 = 2x + 1$, qui ne vaut $x$ que pour $x = -1$ ; le neutre se trouve en résolvant $x \\star e = x$ pour tout $x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x2_corrige.png",
+      "w": 353,
+      "h": 184
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Résoudre une équation",
+     "partie": "Groupes",
+     "enonce": "Quel est l'unique élément $x$ de $G$ tel que $x \\star x = 8$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "x",
+     "explication": "1. **Factoriser** : $x \\star x = 8$ équivaut à $1 + x \\star x = 9$, c'est-à-dire $(1 + x)^2 = 9$.\n2. **Résoudre dans $G$** : $1 + x = 3$ ou $1 + x = -3$ ; comme $x \\in G$, $1 + x \\gt 0$, donc $1 + x = 3$ et $x = 2$ (figure).\n3. **Vérifier** : $2 \\star 2 = 2 + 2 + 2 \\times 2 = 8$.\n\n::: resultat\n$x = 2$.\n:::\n\n::: attention Erreur fréquente\nGarder aussi $x = -4$ : c'est une solution de $(1 + x)^2 = 9$ dans $\\mathbb{R}$, mais $-4 \\notin G$ ; l'équation est posée dans $G$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x3_corrige.png",
+      "w": 428,
+      "h": 334
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Montrer que (G, ⋆) est un groupe",
+     "partie": "Groupes",
+     "enonce": "Remettre dans l'ordre les étapes de la preuve : $(G, \\star)$ est un groupe.",
+     "etapes": [
+      "Interne : $1 + x \\star y = (1 + x)(1 + y) \\gt 0$, donc $x \\star y \\in G.$",
+      "Associative : $1 + (x \\star y) \\star z$ $= (1 + x)(1 + y)(1 + z)$ $= 1 + x \\star (y \\star z).$",
+      "Neutre : $x \\star 0 = 0 \\star x = x$ pour tout $x \\in G.$",
+      "Inverse : $y = \\dfrac{1}{1 + x} - 1$ est dans $G$ et vérifie $x \\star y = y \\star x = 0.$"
+     ],
+     "explication": "1. **L'ordre de la méthode** : on vérifie que la loi est interne, puis associative, puis on trouve le neutre ; l'inverse ne se cherche qu'une fois le neutre connu.\n2. **Le ressort** : toutes les vérifications passent par $1 + x \\star y = (1 + x)(1 + y)$, qui ramène les calculs à la multiplication des réels strictement positifs (figure).\n3. **L'inverse** : $x \\star y = 0 \\iff (1 + x)(1 + y)$ $= 1 \\iff 1 + y = \\dfrac{1}{1 + x}$, qui est bien strictement positif : $y \\in G$.\n\n::: resultat\nInterne, associative, de neutre $0$, et $x$ a pour inverse $\\dfrac{1}{1 + x} - 1 = -\\dfrac{x}{1 + x}$ : $(G, \\star)$ est un groupe, commutatif.\n:::\n\n::: attention Erreur fréquente\nChercher l'inverse avant le neutre, ou oublier de vérifier qu'il est dans $G$ : c'est $\\dfrac{1}{1 + x} \\gt 0$ qui garantit $y \\gt -1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x4_corrige.png",
+      "w": 314,
+      "h": 225
+     }
+    },
+    {
+     "id": "x5",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "L'isomorphisme φ",
+     "partie": "Morphismes de groupes",
+     "enonce": "On admet que $\\varphi : (G, \\star) \\to \\left(\\mathbb{R}_+^*, \\times\\right)$, $x \\mapsto 1 + x$, est un isomorphisme de groupes. Associer chaque objet à sa valeur.",
+     "gauche": [
+      "$\\varphi(0)$",
+      "$\\varphi(x \\star y)$",
+      "$\\varphi^{-1}(t)$, pour $t \\gt 0$",
+      "$\\operatorname{Ker} \\varphi$"
+     ],
+     "droite": [
+      "$1$",
+      "$\\varphi(x)\\,\\varphi(y)$",
+      "$t - 1$",
+      "$\\{0\\}$"
+     ],
+     "explication": "1. **Neutre et loi** : un morphisme envoie le neutre sur le neutre, $\\varphi(0) = 1$ ; et $\\varphi(x \\star y) = 1 + x \\star y$ $= (1 + x)(1 + y) = \\varphi(x)\\,\\varphi(y)$.\n2. **La réciproque** : $t = 1 + x \\iff x = t - 1$, et $t - 1 \\gt -1$ pour $t \\gt 0$ : $\\varphi^{-1}(t) = t - 1$ (figure).\n3. **Le noyau** : $\\varphi(x) = 1 \\iff x = 0$ : $\\operatorname{Ker} \\varphi = \\{0\\}$, ce qui confirme l'injectivité.\n\n::: resultat\n$\\varphi(0) \\to 1$ ; $\\varphi(x \\star y) \\to \\varphi(x)\\,\\varphi(y)$ ; $\\varphi^{-1}(t) \\to t - 1$ ; $\\operatorname{Ker} \\varphi \\to \\{0\\}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\operatorname{Ker} \\varphi = \\{-1\\}$ en résolvant $\\varphi(x) = 0$ : le neutre de $\\left(\\mathbb{R}_+^*, \\times\\right)$ est $1$, et d'ailleurs $-1 \\notin G$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x5_corrige.png",
+      "w": 374,
+      "h": 326
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Puissances pour la loi ⋆",
+     "partie": "Groupes",
+     "enonce": "Pour $x \\in G$ et $n \\in \\mathbb{N}^*$, on note $x^{\\star n} = x \\star x \\star \\dots \\star x$ ($n$ termes). Que vaut $1^{\\star 5}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "31"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Transporter par $\\varphi$** : $\\varphi$ est un morphisme, donc $\\varphi\\left(x^{\\star n}\\right) = \\varphi(x)^n$, c'est-à-dire $1 + x^{\\star n} = (1 + x)^n$.\n2. **Appliquer** : $1 + 1^{\\star 5} = 2^5 = 32$, donc $1^{\\star 5} = 31$.\n3. **Contrôler pas à pas** : $1 \\star 1 = 3$, $3 \\star 1 = 7$, $7 \\star 1 = 15$, $15 \\star 1 = 31$ (figure).\n\n::: resultat\n$1^{\\star 5} = 2^5 - 1 = 31$.\n:::\n\n::: attention Erreur fréquente\nConfondre avec la puissance usuelle, $1^5 = 1$, ou s'arrêter à l'image $\\varphi(1)^5 = 32$ : il faut revenir dans $G$ en retranchant $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x6_corrige.png",
+      "w": 301,
+      "h": 139
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Sous-groupes de (G, ⋆)",
+     "partie": "Sous-groupes",
+     "enonce": "Cocher les parties $H$ qui sont des sous-groupes de $(G, \\star)$.",
+     "choix": [
+      "$H = \\left]-1\\,;0\\right]$",
+      "$H = \\{2^n - 1 \\mid n \\in \\mathbb{Z}\\}$",
+      "$H = \\mathbb{N}$",
+      "$H = \\mathbb{Q} \\cap G$",
+      "$H = \\left]-1\\,;1\\right[$"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "explication": "1. **Transporter** : $\\varphi$ est un isomorphisme, donc $H$ est un sous-groupe de $(G, \\star)$ si et seulement si $\\varphi(H)$ est un sous-groupe de $\\left(\\mathbb{R}_+^*, \\times\\right)$ (figure).\n2. **Les sous-groupes** : $\\varphi\\left(\\{2^n - 1 \\mid n \\in \\mathbb{Z}\\}\\right)$ $= \\{2^n \\mid n \\in \\mathbb{Z}\\}$ et $\\varphi(\\mathbb{Q} \\cap G) = \\mathbb{Q}_+^*$ sont des sous-groupes de $\\mathbb{R}_+^*$ (vrai pour les deux).\n3. **Les défauts** : l'inverse de $-\\frac{1}{2}$ pour $\\star$ est $1$, hors de $\\left]-1\\,;0\\right]$ ; l'inverse de $1$ est $-\\frac{1}{2}$, hors de $\\mathbb{N}$ ; $\\frac{1}{2} \\star \\frac{1}{2} = \\frac{5}{4}$ sort de $\\left]-1\\,;1\\right[$ (faux pour les trois).\n\n::: resultat\nJustes : $\\{2^n - 1 \\mid n \\in \\mathbb{Z}\\}$ ; $\\mathbb{Q} \\cap G$.\n:::\n\n::: attention Erreur fréquente\nRetenir $\\mathbb{N}$ parce qu'il contient le neutre $0$ et qu'il est stable par $\\star$ : la condition sur les inverses manque, exactement comme pour $\\mathbb{N}$ dans $(\\mathbb{Z}, +)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x7_corrige.png",
+      "w": 366,
+      "h": 250
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Un anneau obtenu par transport",
+     "partie": "Anneaux et corps",
+     "enonce": "Sur $\\mathbb{R}$ tout entier, on pose $x \\top y = x + y + 1$ et $x \\star y = x + y + xy$ (même formule que sur $G$). On admet que $(\\mathbb{R}, \\top, \\star)$ est un anneau : c'est l'image de l'anneau $(\\mathbb{R}, +, \\times)$ par la bijection $t \\mapsto t - 1$. Quels sont ses éléments inversibles ?",
+     "choix": [
+      "Tous les réels sauf $-1$.",
+      "Tous les réels sauf $0$.",
+      "Les éléments de $G = \\left]-1\\,;+\\infty\\right[$ seulement.",
+      "Tous les réels."
+     ],
+     "bonne": 0,
+     "explication": "1. **Les neutres** : la bijection $t \\mapsto t - 1$ envoie $0$ sur $-1$ et $1$ sur $0$ ; en effet $x \\top (-1) = x$ et $x \\star 0 = x$ : le « zéro » de l'anneau est $-1$, son « un » est $0$ (figure).\n2. **Les inversibles** : $x \\star y = 0 \\iff (1 + x)(1 + y) = 1$ ; il existe une solution $y = \\dfrac{1}{1 + x} - 1$ si et seulement si $x \\ne -1$.\n3. **Interprétation** : tous les éléments sauf le « zéro » $-1$ sont inversibles : comme $\\mathbb{R}$, cet anneau est un corps ; $G$ n'en est que la partie qui correspond à $\\mathbb{R}_+^*$.\n\n::: resultat\nLes inversibles sont tous les réels sauf $-1$ : $(\\mathbb{R}, \\top, \\star)$ est un corps.\n:::\n\n::: attention Erreur fréquente\nExclure $0$ par réflexe : ici $0$ est le neutre de $\\star$, c'est-à-dire l'élément « un », donc inversible ; c'est le neutre $-1$ de $\\top$ qui joue le rôle de zéro.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/465/x8_corrige.png",
+      "w": 428,
+      "h": 196
+     }
+    }
+   ]
+  }
+ ]
+}

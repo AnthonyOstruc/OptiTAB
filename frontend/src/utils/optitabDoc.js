@@ -463,9 +463,11 @@ export function renderInline(text) {
   //    (jamais de « ) » ou de « , » orphelin en début de ligne). Le navigateur
   //    peut couper juste après une formule même devant une espace insécable :
   //    « $x$ : » et « « $x$ » » sont donc aussi liés, ainsi qu'une unité écrite
-  //    après une espace insécable (« $1\,000$ L », « $12$ km/h »).
+  //    après une espace insécable (« $1\,000$ L », « $12$ km/h ») ; une unité usuelle
+  //    l'est aussi après une espace ordinaire (« $25$ m », « $3$ s », « $7$ € »,
+  //    « $0{,}9$ g/cm³ », « $16$ L/min », « $3$ kW »).
   let html = formatText(escapeHtml(plain).replace(/&lt;br\s*\/?&gt;/gi, '<br>'))
-  html = html.replace(/(«[  ]?|[([])?\u0000(\d+)\u0000([  ]?[;:!?»][),.;:!?»\]]{0,2}| [^\s<\u0000\u0001]{1,8}|[),.;:!?»\]]{1,3}|-[A-Za-zÀ-ÿ]+)?/g, (m, lead, k, trail) => {
+  html = html.replace(/(«[  ]?|[([])?\u0000(\d+)\u0000([  ]?[;:!?»][),.;:!?»\]]{0,2}| [^\s<\u0000\u0001]{1,8}| (?:g\/cm³|kg\/m³|g\/L|L\/min|L\/h|L\/s|m³\/h|m³\/s|km\/min|km\/h|m\/s|kWh|kW|Wh|W|mm|cm|dm|km|m|mg|kg|g|mL|cL|L|min|ms|s|h|€|%|°C|°|ans|an|jours|jour)[²³]?(?=[\s.,;:!?)»<]|$)|[),.;:!?»\]]{1,3}|-[A-Za-zÀ-ÿ]+)?/g, (m, lead, k, trail) => {
     const tex = maths[Number(k)]
     const math = escapeHtml(tex)
     if ((lead || trail) && !tex.startsWith('$$')) {

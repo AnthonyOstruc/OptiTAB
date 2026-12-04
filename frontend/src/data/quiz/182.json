@@ -1,0 +1,534 @@
+{
+ "notion": 182,
+ "titre": "Fonction exponentielle",
+ "parties": [
+  "Définition de la fonction exponentielle",
+  "Méthode d’Euler : approcher la courbe et le nombre $e$",
+  "Relation fonctionnelle et notation $e^x$",
+  "Signe, variations et courbe",
+  "Équations et inéquations",
+  "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+  "Modéliser une croissance ou une décroissance exponentielle",
+  "Automatismes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Définition, méthode d'Euler et calculs",
+   "intro": "Définition de l'exponentielle, méthode d'Euler, écrire une seule exponentielle, la suite $(e^{na})$, règles de calcul.",
+   "duree": 8,
+   "parties": [
+    "Définition de la fonction exponentielle",
+    "Méthode d’Euler : approcher la courbe et le nombre $e$",
+    "Relation fonctionnelle et notation $e^x$"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Définition",
+     "partie": "Définition de la fonction exponentielle",
+     "enonce": "La fonction exponentielle est la seule fonction $f$ dérivable sur $\\mathbb{R}$ qui vérifie $f' = f$.",
+     "reponse": false,
+     "explication": "1. **Un contre-exemple** : la fonction $g(x) = 3e^x$ est dérivable et $g'(x) = 3e^x = g(x)$ : elle vérifie aussi $g' = g$, mais $g(0) = 3$ (figure).\n2. **Ce qui manque** : la définition exige **deux** conditions, $f' = f$ **et** $f(0) = 1$. C'est la seconde qui rend la fonction unique.\n3. **Conclusion** : l'exponentielle est l'unique fonction dérivable telle que $f' = f$ et $f(0) = 1$.\n\n::: resultat\nFaux : il faut ajouter la condition $f(0) = 1$ ; par exemple $3e^x$ vérifie aussi $f' = f$.\n:::\n\n::: attention Erreur fréquente\nOublier la condition initiale $f(0) = 1$ : toutes les fonctions $x \\mapsto C\\,e^x$ ($C$ constante) vérifient $f' = f$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/a1_corrige.png",
+      "w": 301,
+      "h": 277
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Méthode d'Euler",
+     "partie": "Méthode d’Euler : approcher la courbe et le nombre $e$",
+     "enonce": "On applique la méthode d'Euler à l'exponentielle avec un pas $h = 0{,}4$, en partant de $y_0 = 1$ : à chaque étape, $y_{k+1} = (1 + h)\\,y_k$. Quelle valeur approchée de $e^{1{,}2}$ obtient-on ?",
+     "nature": "nombre",
+     "reponses": [
+      "2,744"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Nombre de pas** : pour aller de $0$ à $1{,}2$ avec un pas de $0{,}4$, il faut $1{,}2 \\div 0{,}4 = 3$ pas.\n2. **Calcul** : $y_1 = 1{,}4$, $y_2 = 1{,}4^2 = 1{,}96$, $y_3 = 1{,}4^3 = 2{,}744$ (figure).\n3. **Comparaison** : la calculatrice donne $e^{1{,}2} \\approx 3{,}32$ ; le pas $0{,}4$ est grand, l'approximation est grossière (elle reste en dessous de la courbe).\n\n::: resultat\nLa méthode d'Euler donne $e^{1{,}2} \\approx 1{,}4^3 = 2{,}744$.\n:::\n\n::: attention Erreur fréquente\nAjouter $1{,}4$ à chaque pas ($3 \\times 1{,}4 = 4{,}2$) au lieu de **multiplier** : la suite $(y_k)$ est géométrique de raison $1 + h$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/a2_corrige.png",
+      "w": 290,
+      "h": 270
+     }
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Une seule exponentielle",
+     "partie": "Relation fonctionnelle et notation $e^x$",
+     "enonce": "Pour tout réel $x$, associer chaque expression à son écriture sous la forme d'une seule exponentielle.",
+     "gauche": [
+      "$e^{3x} \\times e^{-x+1}$",
+      "$\\dfrac{e^{4x}}{e^{x-4}}$",
+      "$\\left(e^{-x}\\right)^4$",
+      "$\\dfrac{1}{e^{5-x}}$"
+     ],
+     "droite": [
+      "$e^{2x+1}$",
+      "$e^{3x+4}$",
+      "$e^{-4x}$",
+      "$e^{x-5}$"
+     ],
+     "explication": "1. **Produit** : on additionne les exposants : $3x + (-x + 1) = 2x + 1$, d'où $e^{2x+1}$.\n2. **Quotient** : on soustrait : $4x - (x - 4) = 3x + 4$, d'où $e^{3x+4}$.\n3. **Puissance** : on multiplie l'exposant : $4 \\times (-x) = -4x$, d'où $e^{-4x}$.\n4. **Inverse** : $\\dfrac{1}{e^{a}} = e^{-a}$ avec $a = 5 - x$, d'où $e^{-(5-x)} = e^{x-5}$.\n\n::: resultat\n$e^{3x} \\times e^{-x+1} = e^{2x+1}$ ; $\\dfrac{e^{4x}}{e^{x-4}} = e^{3x+4}$ ; $\\left(e^{-x}\\right)^4 = e^{-4x}$ ; $\\dfrac{1}{e^{5-x}} = e^{x-5}$.\n:::\n\n::: attention Erreur fréquente\nOublier les parenthèses en soustrayant : $4x - (x - 4) = 3x + 4$ et non $3x - 4$.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La suite $(e^{na})$",
+     "partie": "Relation fonctionnelle et notation $e^x$",
+     "enonce": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n = 3e^{-0{,}4n}$. Cette suite est :",
+     "choix": [
+      "géométrique de raison $e^{-0{,}4}$, et décroissante",
+      "géométrique de raison $-0{,}4$",
+      "arithmétique de raison $-0{,}4$",
+      "géométrique de raison $e^{-0{,}4}$, et croissante"
+     ],
+     "bonne": 0,
+     "explication": "1. **Quotient de deux termes consécutifs** : $u_{n+1} = 3e^{-0{,}4(n+1)}$ $= 3e^{-0{,}4n} \\times e^{-0{,}4} = e^{-0{,}4} \\times u_n$.\n2. **Nature** : la suite est géométrique, de premier terme $u_0 = 3$ et de raison $q = e^{-0{,}4} \\approx 0{,}670$ (figure).\n3. **Sens de variation** : $0 < q < 1$ et $u_0 > 0$, donc la suite est décroissante.\n\n::: resultat\n$(u_n)$ est géométrique de raison $e^{-0{,}4}$, et décroissante.\n:::\n\n::: attention Erreur fréquente\nPrendre l'exposant $-0{,}4$ pour la raison : la raison est $e^{-0{,}4}$, un nombre strictement positif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/a4_corrige.png",
+      "w": 293,
+      "h": 248
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Règles de calcul",
+     "partie": "Relation fonctionnelle et notation $e^x$",
+     "enonce": "Cocher les égalités vraies **pour tout réel** $x$.",
+     "choix": [
+      "$e^{x+1} = e \\times e^x$",
+      "$e^{2x} = 2e^x$",
+      "$\\left(e^{x}\\right)^3 = e^{3x}$",
+      "$e^{x} + e^{x} = e^{2x}$",
+      "$e^{-x} \\times e^{x+2} = e^2$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **$e^{x+1}$** : $e^{x+1} = e^x \\times e^1 = e \\times e^x$ : vraie.\n2. **$e^{2x}$** : $e^{2x} = \\left(e^x\\right)^2$ ; pour $x = 0$, $e^0 = 1$ alors que $2e^0 = 2$ : fausse.\n3. **Puissance** : $\\left(e^x\\right)^3 = e^{3x}$ : vraie.\n4. **Somme** : $e^x + e^x = 2e^x$ ; pour $x = 0$ : $2 \\neq 1$ : fausse.\n5. **Produit** : $e^{-x} \\times e^{x+2} = e^{-x + x + 2} = e^2$ : vraie.\n\n::: resultat\nÉgalités vraies : $e^{x+1} = e \\times e^x$ ; $\\left(e^{x}\\right)^3 = e^{3x}$ ; $e^{-x} \\times e^{x+2} = e^2$.\n:::\n\n::: attention Erreur fréquente\nTraiter une somme d'exponentielles comme un produit : $e^a \\times e^b = e^{a+b}$, mais $e^a + e^b$ ne se simplifie pas.\n:::"
+    }
+   ]
+  },
+  {
+   "titre": "Courbe, équations et inéquations",
+   "intro": "Position de la courbe, tangente en 0, équation, inéquation, signe d'un produit avec une exponentielle.",
+   "duree": 8,
+   "parties": [
+    "Signe, variations et courbe",
+    "Équations et inéquations"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Position de la courbe",
+     "partie": "Signe, variations et courbe",
+     "enonce": "La courbe de la fonction exponentielle coupe l'axe des abscisses en un point d'abscisse négative.",
+     "reponse": false,
+     "explication": "1. **Signe** : pour tout réel $x$, $e^x > 0$.\n2. **Conséquence** : la courbe est entièrement **au-dessus** de l'axe des abscisses ; pour $x$ très négatif, elle s'en rapproche sans jamais l'atteindre (figure).\n3. **Équation** : l'équation $e^x = 0$ n'a donc aucune solution.\n\n::: resultat\nFaux : $e^x > 0$ pour tout réel $x$, la courbe ne coupe jamais l'axe des abscisses.\n:::\n\n::: attention Erreur fréquente\nSe fier à une calculatrice qui affiche $0$ pour $e^{-30}$ : la valeur est très petite ($\\approx 9 \\times 10^{-14}$) mais strictement positive.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/b1_corrige.png",
+      "w": 292,
+      "h": 242
+     }
+    },
+    {
+     "id": "b2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Tangente en 0",
+     "partie": "Signe, variations et courbe",
+     "enonce": "Avec la tangente à la courbe de l'exponentielle au point d'abscisse $0$, quelle valeur approchée de $e^{-0{,}04}$ obtient-on ?",
+     "choix": [
+      "$0{,}96$",
+      "$1{,}04$",
+      "$1$",
+      "$-0{,}04$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Tangente en $0$** : elle a pour équation $y = x + 1$ (coefficient directeur $e^0 = 1$, point $(0\\,;1)$).\n2. **Approximation** : pour $h$ proche de $0$, $e^h \\approx 1 + h$ (figure).\n3. **Application** : avec $h = -0{,}04$, $e^{-0{,}04} \\approx 1 - 0{,}04 = 0{,}96$ ; la calculatrice donne $0{,}9608$.\n\n::: resultat\n$e^{-0{,}04} \\approx 0{,}96$.\n:::\n\n::: attention Erreur fréquente\nPerdre le signe de $h$ : $e^{-0{,}04} \\approx 1 + (-0{,}04)$, et non $1 + 0{,}04$. Une exponentielle d'un nombre négatif est inférieure à $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/b2_corrige.png",
+      "w": 269,
+      "h": 286
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Résoudre une équation",
+     "partie": "Équations et inéquations",
+     "enonce": "Résoudre dans $\\mathbb{R}$ l'équation $e^{3x+1} \\times e^{x} = e^{9}$. Donner la solution.",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Une seule exponentielle** : $e^{3x+1} \\times e^{x} = e^{3x + 1 + x} = e^{4x+1}$.\n2. **Comparer les exposants** : $e^{4x+1} = e^9 \\iff 4x + 1 = 9$, car l'exponentielle est strictement croissante.\n3. **Résoudre** : $4x = 8$, donc $x = 2$.\n\n::: resultat\n$S = \\{2\\}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $e^{x}$ en écrivant directement $3x + 1 = 9$ : on trouverait $x = \\dfrac{8}{3}$, qui ne vérifie pas l'équation.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Résoudre une inéquation",
+     "partie": "Équations et inéquations",
+     "enonce": "On résout dans $\\mathbb{R}$ l'inéquation $\\dfrac{e^{x+5}}{e^{2x}} > 1$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Écrire le membre de gauche en une seule exponentielle : $e^{x+5-2x} = e^{-x+5}$",
+      "Écrire $1$ sous la forme $e^0$ : l'inéquation devient $e^{-x+5} > e^0$",
+      "Comparer les exposants, même sens car l'exponentielle est croissante : $-x + 5 > 0$",
+      "Conclure : $x < 5$, donc $S = \\,]{-\\infty}\\,;5[$"
+     ],
+     "explication": "1. **Une seule exponentielle** : on soustrait les exposants du quotient : $(x + 5) - 2x = -x + 5$.\n2. **Le nombre $1$** : $1 = e^0$, d'où $e^{-x+5} > e^0$.\n3. **Exposants** : $e^a > e^b \\iff a > b$ (figure : $e^X > 1$ exactement quand $X > 0$), d'où $-x + 5 > 0$.\n4. **Résolution** : $-x > -5$, donc $x < 5$ (on change le sens en multipliant par $-1$).\n\n::: resultat\nOrdre : une seule exponentielle → $1 = e^0$ → comparaison des exposants → $S = \\,]{-\\infty}\\,;5[$.\n:::\n\n::: attention Erreur fréquente\nGarder le sens de l'inégalité en passant de $-x > -5$ à $x > 5$ : multiplier par un nombre négatif change le sens.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/b4_corrige.png",
+      "w": 302,
+      "h": 262
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Produit et signe",
+     "partie": "Équations et inéquations",
+     "enonce": "On considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = (3 - x)\\,e^{2x}$. Cocher les affirmations justes.",
+     "choix": [
+      "$f(x) = 0 \\iff x = 3$",
+      "$f(x) > 0 \\iff x < 3$",
+      "$f(x)$ est du signe de $e^{2x}$, donc toujours positif",
+      "$f(-1) > 0$",
+      "L'équation $e^{2x} = 0$ a pour solution $x = 0$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Le facteur exponentiel** : $e^{2x} > 0$ pour tout réel $x$ ; il ne s'annule jamais (l'équation $e^{2x} = 0$ n'a aucune solution).\n2. **Le signe vient de l'autre facteur** : $f(x)$ a le signe de $3 - x$ (figure) ; $f(x) = 0 \\iff 3 - x = 0 \\iff x = 3$.\n3. **Signe** : $3 - x > 0 \\iff x < 3$ ; donc $f(x) > 0$ pour $x < 3$ et $f(x) < 0$ pour $x > 3$.\n4. **Valeur** : $f(-1) = 4e^{-2} > 0$.\n\n::: resultat\nAffirmations justes : $f(x) = 0 \\iff x = 3$ ; $f(x) > 0 \\iff x < 3$ ; $f(-1) > 0$.\n:::\n\n::: attention Erreur fréquente\nCroire que le produit a le signe de l'exponentielle : $e^{2x}$ est toujours positif, c'est donc l'**autre** facteur qui donne le signe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/b5_corrige.png",
+      "w": 293,
+      "h": 188
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Fonctions $e^{kt}$ et modèles exponentiels",
+   "intro": "Quotient d'exponentielles, dérivée de $e^{at}$, reconnaître les courbes, taux d'évolution, décroissance exponentielle.",
+   "duree": 8,
+   "parties": [
+    "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+    "Modéliser une croissance ou une décroissance exponentielle",
+    "Automatismes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Quotient d'exponentielles",
+     "partie": "Automatismes et erreurs fréquentes",
+     "enonce": "$\\dfrac{e^{6}}{e^{2}} = e^{3}$.",
+     "reponse": false,
+     "explication": "1. **Règle** : pour un quotient, on **soustrait** les exposants : $\\dfrac{e^a}{e^b} = e^{a-b}$.\n2. **Calcul** : $\\dfrac{e^6}{e^2} = e^{6-2} = e^4$.\n3. **Contrôle** : $e^4 \\approx 54{,}6$ et $e^3 \\approx 20{,}1$ : les deux nombres sont différents.\n\n::: resultat\nFaux : $\\dfrac{e^{6}}{e^{2}} = e^{4}$.\n:::\n\n::: attention Erreur fréquente\nDiviser les exposants ($6 \\div 2 = 3$) : pour un quotient, on soustrait les exposants ; on ne les divise jamais.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Dériver $e^{at}$",
+     "partie": "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+     "enonce": "Soit $g(t) = 4e^{-0{,}5t}$. Quel est le coefficient directeur de la tangente à la courbe de $g$ au point d'abscisse $0$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Dérivée** : $\\left(e^{at}\\right)' = a\\,e^{at}$, donc $g'(t) = 4 \\times (-0{,}5)\\,e^{-0{,}5t}$ $= -2e^{-0{,}5t}$.\n2. **En $0$** : $g'(0) = -2e^{0} = -2$.\n3. **Tangente** : elle passe par $(0\\,;4)$ avec un coefficient directeur $-2$ : $y = -2t + 4$ (figure).\n\n::: resultat\nLe coefficient directeur vaut $g'(0) = -2$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $4$ (on trouverait $-0{,}5$) ou le facteur $-0{,}5$ (on trouverait $4$) : la dérivée de $4e^{-0{,}5t}$ est $4 \\times (-0{,}5)\\,e^{-0{,}5t}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/c2_corrige.png",
+      "w": 274,
+      "h": 260
+     }
+    },
+    {
+     "id": "c3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Reconnaître les courbes",
+     "partie": "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+     "enonce": "On a tracé les courbes $\\mathscr{C}_1$, $\\mathscr{C}_2$, $\\mathscr{C}_3$ et $\\mathscr{C}_4$ de quatre fonctions (figure). Associer chaque courbe à sa fonction.",
+     "figure": {
+      "src": "/quiz/182/c3_enonce.png",
+      "w": 304,
+      "h": 222
+     },
+     "gauche": [
+      "$\\mathscr{C}_1$",
+      "$\\mathscr{C}_2$",
+      "$\\mathscr{C}_3$",
+      "$\\mathscr{C}_4$"
+     ],
+     "droite": [
+      "$t \\mapsto e^{-0{,}4t}$",
+      "$t \\mapsto e^{1{,}5t}$",
+      "$t \\mapsto e^{-1{,}5t}$",
+      "$t \\mapsto e^{0{,}4t}$"
+     ],
+     "explication": "1. **Sens de variation** : pour $k > 0$, $t \\mapsto e^{kt}$ est croissante et $t \\mapsto e^{-kt}$ décroissante. Les courbes croissantes, $\\mathscr{C}_2$ et $\\mathscr{C}_4$, correspondent à $e^{1{,}5t}$ et $e^{0{,}4t}$ ; les décroissantes, $\\mathscr{C}_1$ et $\\mathscr{C}_3$, à $e^{-0{,}4t}$ et $e^{-1{,}5t}$.\n2. **Pente en $0$** : la tangente en $0$ à la courbe de $t \\mapsto e^{kt}$ a pour coefficient directeur $k$ ; plus $|k|$ est grand, plus la courbe est raide (figure).\n3. **Conclusion** : $\\mathscr{C}_2$, la plus raide des croissantes, est celle de $e^{1{,}5t}$ ; $\\mathscr{C}_3$, la plus raide des décroissantes, celle de $e^{-1{,}5t}$.\n\n::: resultat\n$\\mathscr{C}_1$ → $e^{-0{,}4t}$ ; $\\mathscr{C}_2$ → $e^{1{,}5t}$ ; $\\mathscr{C}_3$ → $e^{-1{,}5t}$ ; $\\mathscr{C}_4$ → $e^{0{,}4t}$.\n:::\n\n::: attention Erreur fréquente\nChercher le point de départ : les quatre courbes passent toutes par $(0\\,;1)$. Ce qui les distingue, c'est le sens de variation et la pente $k$ en $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/c3_corrige.png",
+      "w": 350,
+      "h": 292
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Taux d'évolution",
+     "partie": "Modéliser une croissance ou une décroissance exponentielle",
+     "enonce": "Dans un bassin, le nombre de truites est modélisé par $P(t) = 800\\,e^{0{,}15t}$, où $t$ est le temps en mois. Chaque mois, le nombre de truites augmente d'environ :",
+     "choix": [
+      "$16{,}2\\,\\%$",
+      "$15\\,\\%$",
+      "$1{,}5\\,\\%$",
+      "$116{,}2\\,\\%$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Un mois plus tard** : $P(t + 1) = 800\\,e^{0{,}15t + 0{,}15}$ $= e^{0{,}15} \\times P(t)$ : chaque mois, le nombre est multiplié par $e^{0{,}15} \\approx 1{,}162$ (figure).\n2. **Taux d'évolution** : multiplier par $1{,}162$ revient à augmenter de $1{,}162 - 1 = 0{,}162$, soit $16{,}2\\,\\%$.\n\n::: resultat\nLe nombre de truites augmente d'environ $16{,}2\\,\\%$ par mois ($e^{0{,}15} - 1 \\approx 0{,}162$).\n:::\n\n::: attention Erreur fréquente\nPrendre $k = 0{,}15$ pour le taux d'évolution : le taux est $e^{k} - 1$, ici $16{,}2\\,\\%$ et non $15\\,\\%$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/c4_corrige.png",
+      "w": 280,
+      "h": 266
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Décroissance exponentielle",
+     "partie": "Modéliser une croissance ou une décroissance exponentielle",
+     "enonce": "La valeur d'une voiture, en euros, est modélisée par $V(t) = 24\\,000\\,e^{-0{,}2t}$, où $t$ est son âge en années. Cocher les affirmations justes.",
+     "choix": [
+      "$V$ est strictement décroissante sur $[0\\,;{+\\infty}[$",
+      "Chaque année, la valeur baisse de $20\\,\\%$",
+      "$V(5) = 24\\,000\\,e^{-1} \\approx 8\\,829$ €",
+      "Pour tout $t \\geqslant 0$, $V'(t) = -0{,}2\\,V(t)$",
+      "La valeur passe sous $12\\,000$ € au cours de la troisième année"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Dérivée** : $V'(t)$ $= 24\\,000 \\times (-0{,}2)\\,e^{-0{,}2t}$ $= -0{,}2\\,V(t) < 0$ : $V$ est strictement décroissante ; deux affirmations justes.\n2. **Taux annuel** : chaque année, $V$ est multipliée par $e^{-0{,}2} \\approx 0{,}819$ : elle baisse d'environ $18{,}1\\,\\%$, pas de $20\\,\\%$.\n3. **Valeur à $5$ ans** : $V(5) = 24\\,000\\,e^{-1} \\approx 8\\,829$ € : juste.\n4. **Seuil** : $V(3) \\approx 13\\,171$ € et $V(4) \\approx 10\\,784$ € ; la valeur passe sous $12\\,000$ € entre $3$ et $4$ ans, au cours de la **quatrième** année (figure).\n\n::: resultat\nAffirmations justes : $V$ est strictement décroissante ; $V(5) \\approx 8\\,829$ € ; $V'(t) = -0{,}2\\,V(t)$.\n:::\n\n::: attention Erreur fréquente\nConfondre « au bout de $3$ ans » et « au cours de la troisième année » : la troisième année va de $t = 2$ à $t = 3$ ; ici, le passage sous $12\\,000$ € a lieu entre $t = 3$ et $t = 4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/c5_corrige.png",
+      "w": 314,
+      "h": 284
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la concentration d'un médicament",
+   "intro": "Une épreuve en 8 questions : dériver, étudier les variations, trouver le maximum, résoudre une équation, programmer un seuil et interpréter.",
+   "duree": 30,
+   "parties": [
+    "Signe, variations et courbe",
+    "Équations et inéquations",
+    "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+    "Modéliser une croissance ou une décroissance exponentielle",
+    "Automatismes et erreurs fréquentes"
+   ],
+   "contexte": "Après la prise d'un comprimé, la concentration du médicament dans le sang, en mg/L, est modélisée par\n$$C(t) = 5t\\,e^{-0{,}5t},$$\noù $t$ est le temps écoulé, en heures, avec $t \\in [0\\,;10]$ (figure). Le médicament est **efficace** lorsque sa concentration est supérieure ou égale à $2$ mg/L.",
+   "contexte_figure": {
+    "src": "/quiz/182/ex_enonce.png",
+    "w": 294,
+    "h": 220
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dériver $e^{-0{,}5t}$",
+     "partie": "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+     "enonce": "Quelle est la dérivée de la fonction $t \\mapsto e^{-0{,}5t}$ ?",
+     "choix": [
+      "$t \\mapsto -0{,}5\\,e^{-0{,}5t}$",
+      "$t \\mapsto e^{-0{,}5t}$",
+      "$t \\mapsto -0{,}5\\,e^{-1{,}5t}$",
+      "$t \\mapsto 0{,}5\\,e^{-0{,}5t}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Règle** : pour tout réel $a$, $\\left(e^{at}\\right)' = a\\,e^{at}$.\n2. **Application** : avec $a = -0{,}5$, la dérivée est $t \\mapsto -0{,}5\\,e^{-0{,}5t}$.\n3. **Contrôle** : elle est négative, ce qui correspond à une fonction décroissante ; en $0$, la tangente a pour coefficient directeur $-0{,}5$ (figure).\n\n::: resultat\n$\\left(e^{-0{,}5t}\\right)' = -0{,}5\\,e^{-0{,}5t}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $a$ et recopier $e^{-0{,}5t}$ : seule l'exponentielle $e^t$ est égale à sa dérivée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/x1_corrige.png",
+      "w": 276,
+      "h": 250
+     }
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Dérivée d'un produit",
+     "partie": "Les fonctions $t \\mapsto e^{kt}$ et $t \\mapsto e^{-kt}$",
+     "enonce": "Pour tout $t$ de $[0\\,;10]$, $C'(t)$ est égal à :",
+     "choix": [
+      "$(5 - 2{,}5t)\\,e^{-0{,}5t}$",
+      "$5\\,e^{-0{,}5t}$",
+      "$-2{,}5\\,e^{-0{,}5t}$",
+      "$(5 + 2{,}5t)\\,e^{-0{,}5t}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Forme produit** : $C = u \\times v$ avec $u(t) = 5t$ et $v(t) = e^{-0{,}5t}$ ; $u'(t) = 5$ et $v'(t) = -0{,}5\\,e^{-0{,}5t}$.\n2. **Formule** : $C' = u'v + uv'$, donc $C'(t)$ $= 5e^{-0{,}5t} + 5t \\times \\left(-0{,}5\\,e^{-0{,}5t}\\right)$ $= 5e^{-0{,}5t} - 2{,}5t\\,e^{-0{,}5t}$.\n3. **Factorisation par l'exponentielle** : $C'(t) = (5 - 2{,}5t)\\,e^{-0{,}5t}$.\n\n::: resultat\n$C'(t) = (5 - 2{,}5t)\\,e^{-0{,}5t}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier les dérivées ($5 \\times (-0{,}5)\\,e^{-0{,}5t} = -2{,}5\\,e^{-0{,}5t}$) : la dérivée d'un produit est $u'v + uv'$, pas $u'v'$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Variations",
+     "partie": "Signe, variations et courbe",
+     "enonce": "Remettre dans l'ordre les étapes de l'étude des variations de $C$ sur $[0\\,;10]$.",
+     "etapes": [
+      "Écrire la dérivée factorisée : $C'(t) = (5 - 2{,}5t)\\,e^{-0{,}5t}$",
+      "Comme $e^{-0{,}5t} > 0$, $C'(t)$ a le signe de $5 - 2{,}5t$",
+      "Résoudre : $5 - 2{,}5t > 0 \\iff t < 2$ ; la dérivée s'annule en $t = 2$",
+      "Conclure : $C$ est croissante sur $[0\\,;2]$ et décroissante sur $[2\\,;10]$"
+     ],
+     "explication": "1. **Dérivée** : on part de la forme factorisée par l'exponentielle (question 2).\n2. **Signe** : l'exponentielle est strictement positive ; le signe de $C'(t)$ est celui de $5 - 2{,}5t$.\n3. **Changement de signe** : $5 - 2{,}5t$ est positif pour $t < 2$, nul en $t = 2$, négatif pour $t > 2$.\n4. **Variations** : $C$ croît sur $[0\\,;2]$ puis décroît sur $[2\\,;10]$ (tableau de variations de la figure).\n\n::: resultat\nOrdre : dérivée factorisée → signe de $5 - 2{,}5t$ → annulation en $t = 2$ → croissante sur $[0\\,;2]$, décroissante sur $[2\\,;10]$.\n:::\n\n::: attention Erreur fréquente\nÉtudier le signe de $e^{-0{,}5t}$, que l'on croit négatif à cause du signe « $-$ » de l'exposant : une exponentielle est toujours strictement positive, quel que soit son exposant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/x3_corrige.png",
+      "w": 302,
+      "h": 230
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Concentration maximale",
+     "partie": "Signe, variations et courbe",
+     "enonce": "Quelle est la concentration maximale, en mg/L ? Donner la valeur arrondie au centième.",
+     "nature": "nombre",
+     "reponses": [
+      "3,68"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.005,
+     "explication": "1. **Où est le maximum ?** D'après la question 3, $C$ croît puis décroît : le maximum est atteint en $t = 2$.\n2. **Valeur exacte** : $C(2) = 5 \\times 2 \\times e^{-0{,}5 \\times 2}$ $= 10\\,e^{-1} = \\dfrac{10}{e}$.\n3. **Arrondi** : $\\dfrac{10}{e} \\approx 3{,}6788$, soit $3{,}68$ mg/L, deux heures après la prise (figure).\n\n::: resultat\nLa concentration maximale est $C(2) = \\dfrac{10}{e} \\approx 3{,}68$ mg/L.\n:::\n\n::: attention Erreur fréquente\nRépondre $2$, l'instant du maximum, au lieu de la valeur $C(2)$ ; ou oublier l'exponentielle et écrire $C(2) = 10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/x4_corrige.png",
+      "w": 294,
+      "h": 268
+     }
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Équation produit",
+     "partie": "Équations et inéquations",
+     "enonce": "L'équation $C(t) = 0$ a deux solutions dans $[0\\,;10]$.",
+     "reponse": false,
+     "explication": "1. **Produit nul** : $5t\\,e^{-0{,}5t} = 0 \\iff 5t = 0$ ou $e^{-0{,}5t} = 0$.\n2. **Le facteur exponentiel** : $e^{-0{,}5t} > 0$, il ne s'annule jamais.\n3. **Conclusion** : $C(t) = 0 \\iff t = 0$ ; il n'y a qu'une solution. Pour $t > 0$, la concentration reste strictement positive, même si elle devient très faible : $C(10) \\approx 0{,}34$ (figure).\n\n::: resultat\nFaux : l'unique solution est $t = 0$.\n:::\n\n::: attention Erreur fréquente\nCroire que la courbe finit par toucher l'axe parce que la concentration devient petite : $e^{-0{,}5t}$ n'est jamais nul, $C(t) > 0$ pour tout $t > 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/x5_corrige.png",
+      "w": 294,
+      "h": 266
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Programmer un seuil",
+     "partie": "Modéliser une croissance ou une décroissance exponentielle",
+     "enonce": "Pour savoir quand le médicament cesse d'être efficace, on exécute :\n\n```python\nfrom math import exp\n\nt = 2\nwhile 5*t*exp(-0.5*t) >= 2:\n    t = t + 0.1\nprint(round(t, 1))\n```\n\nQuelle valeur affiche ce programme ?",
+     "nature": "nombre",
+     "reponses": [
+      "5,1"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Départ** : on part de $t = 2$, l'instant du maximum ; ensuite $C$ décroît.\n2. **Boucle** : tant que $C(t) \\geqslant 2$, on avance de $0{,}1$ h. On a $C(5) \\approx 2{,}052 \\geqslant 2$, puis $C(5{,}1) \\approx 1{,}991 < 2$ : la boucle s'arrête à $t = 5{,}1$ (figure).\n3. **Interprétation** : le médicament cesse d'être efficace entre $5$ h et $5{,}1$ h après la prise.\n\n::: resultat\nLe programme affiche `5.1`.\n:::\n\n::: attention Erreur fréquente\nRépondre $5$, la dernière valeur pour laquelle le test est vrai : la boucle s'arrête à la **première** valeur qui ne vérifie plus $C(t) \\geqslant 2$, c'est-à-dire $5{,}1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/x6_corrige.png",
+      "w": 282,
+      "h": 256
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Interpréter le modèle",
+     "partie": "Modéliser une croissance ou une décroissance exponentielle",
+     "enonce": "Cocher les affirmations justes.",
+     "choix": [
+      "$C(t) > 0$ pour tout $t$ de $]0\\,;10]$",
+      "La concentration est maximale deux heures après la prise",
+      "$C(4) = C(1)$",
+      "Pour $t$ proche de $0$, $C(t) \\approx 5t$",
+      "Le médicament reste efficace pendant plus de $5$ heures"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Signe** : pour $t > 0$, $5t > 0$ et $e^{-0{,}5t} > 0$, donc $C(t) > 0$ : juste.\n2. **Maximum** : atteint en $t = 2$ (question 3) : juste.\n3. **Valeurs** : $C(1) = 5e^{-0{,}5} \\approx 3{,}03$ et $C(4) = 20e^{-2} \\approx 2{,}71$ : faux ; la courbe n'est pas symétrique.\n4. **Tangente en $0$** : $C(0) = 0$ et $C'(0) = 5$, d'où la tangente $y = 5t$ et l'approximation $C(t) \\approx 5t$ (figure) : juste.\n5. **Durée d'efficacité** : $C(t) \\geqslant 2$ pour $t$ entre environ $0{,}52$ h et $5{,}09$ h, soit environ $4{,}6$ h : faux.\n\n::: resultat\nAffirmations justes : $C(t) > 0$ sur $]0\\,;10]$ ; maximum à $2$ h ; $C(t) \\approx 5t$ pour $t$ proche de $0$.\n:::\n\n::: attention Erreur fréquente\nConfondre l'instant où le médicament cesse d'agir ($\\approx 5{,}09$ h) avec la durée d'efficacité : il ne devient efficace qu'à partir de $0{,}52$ h environ.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/182/x7_corrige.png",
+      "w": 294,
+      "h": 290
+     }
+    },
+    {
+     "id": "x8",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Valeurs exactes",
+     "partie": "Automatismes et erreurs fréquentes",
+     "enonce": "Associer chaque nombre à sa valeur exacte.",
+     "gauche": [
+      "$C(2)$",
+      "$C'(0)$",
+      "$C(4)$",
+      "$C'(4)$"
+     ],
+     "droite": [
+      "$10\\,e^{-1}$",
+      "$5$",
+      "$20\\,e^{-2}$",
+      "$-5\\,e^{-2}$"
+     ],
+     "explication": "1. **$C(2)$** : $5 \\times 2 \\times e^{-1} = 10\\,e^{-1}$.\n2. **$C'(0)$** : $(5 - 0)\\,e^{0} = 5$.\n3. **$C(4)$** : $5 \\times 4 \\times e^{-2} = 20\\,e^{-2}$.\n4. **$C'(4)$** : $(5 - 2{,}5 \\times 4)\\,e^{-2} = -5\\,e^{-2}$ ; négatif, car $C$ décroît après $t = 2$.\n\n::: resultat\n$C(2)$ → $10\\,e^{-1}$ ; $C'(0)$ → $5$ ; $C(4)$ → $20\\,e^{-2}$ ; $C'(4)$ → $-5\\,e^{-2}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $e^{-0{,}5 \\times 4} = e^{-0{,}5} \\times 4$ : on calcule d'abord l'exposant, $-0{,}5 \\times 4 = -2$, puis $e^{-2}$.\n:::"
+    }
+   ]
+  }
+ ]
+}

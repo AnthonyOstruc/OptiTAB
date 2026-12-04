@@ -1,0 +1,564 @@
+{
+ "notion": 168,
+ "titre": "Manipuler les vecteurs du plan",
+ "parties": [
+  "Vecteurs, représentants et translations",
+  "Somme de vecteurs",
+  "Produit par un réel et colinéarité",
+  "Coordonnées dans une base orthonormée",
+  "Déterminant et colinéarité",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Égalité de vecteurs et somme",
+   "intro": "Reconnaître un vecteur égal, un parallélogramme, la somme et le milieu, la relation de Chasles, un parallélogramme et son centre.",
+   "duree": 8,
+   "parties": [
+    "Vecteurs, représentants et translations",
+    "Somme de vecteurs"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un vecteur égal",
+     "partie": "Vecteurs, représentants et translations",
+     "enonce": "Sur le quadrillage, quel vecteur est égal à $\\vec{u}$ ?",
+     "figure": {
+      "src": "/quiz/168/a1_enonce.png",
+      "w": 282,
+      "h": 258
+     },
+     "choix": [
+      "$\\vec{a}$",
+      "$\\vec{b}$",
+      "$\\vec{c}$",
+      "$\\vec{d}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Lire $\\vec{u}$** : de son origine à son extrémité, on avance de $3$ carreaux vers la droite et de $2$ vers le haut : $\\vec{u}\\,(3\\,;2)$.\n2. **Lire les autres** : $\\vec{a}\\,(3\\,;2)$, $\\vec{b}\\,(-3\\,;-2)$, $\\vec{c}\\,(6\\,;4)$ et $\\vec{d}\\,(2\\,;3)$ (figure).\n3. **Comparer** : seul $\\vec{a}$ a même direction, même sens et même norme que $\\vec{u}$. $\\vec{b}$ est l'opposé de $\\vec{u}$, $\\vec{c} = 2\\vec{u}$ est deux fois plus long, $\\vec{d}$ a la même norme $\\sqrt{13}$ mais une autre direction.\n\n::: resultat\n$\\vec{a} = \\vec{u}$ : c'est un autre représentant du même vecteur.\n:::\n\n::: attention Erreur fréquente\nCroire que deux vecteurs égaux doivent avoir la même origine : un vecteur se dessine à partir de n'importe quel point. Ou choisir $\\vec{b}$, parallèle et de même longueur, mais de sens contraire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/a1_corrige.png",
+      "w": 282,
+      "h": 314
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Diagonales de même milieu",
+     "partie": "Vecteurs, représentants et translations",
+     "enonce": "Si les segments $[RT]$ et $[SU]$ ont le même milieu, alors $\\overrightarrow{RS} = \\overrightarrow{UT}$.",
+     "reponse": true,
+     "explication": "1. **Diagonales** : $[RT]$ et $[SU]$ ont le même milieu, donc $RSTU$ est un parallélogramme (éventuellement aplati).\n2. **Côtés opposés** : dans $RSTU$, les côtés $[RS]$ et $[UT]$ sont parallèles, de même longueur, et parcourus dans le même sens, de $R$ vers $S$ et de $U$ vers $T$ (figure).\n3. **Lien avec le cours** : $\\overrightarrow{AB} = \\overrightarrow{CD}$ si et seulement si $[AD]$ et $[BC]$ ont le même milieu ; ici $A = R$, $B = S$, $C = U$ et $D = T$.\n\n::: resultat\nVrai : $\\overrightarrow{RS} = \\overrightarrow{UT}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\overrightarrow{RS} = \\overrightarrow{TU}$ : ce vecteur va dans l'autre sens. Dans le parallélogramme $RSTU$, on lit $\\overrightarrow{RS} = \\overrightarrow{UT}$ et $\\overrightarrow{ST} = \\overrightarrow{RU}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/a2_corrige.png",
+      "w": 312,
+      "h": 242
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Somme et milieu",
+     "partie": "Somme de vecteurs",
+     "enonce": "Dans un triangle $ABC$, le point $I$ est le milieu de $[BC]$. On a $\\overrightarrow{AB} + \\overrightarrow{AC} = k\\,\\overrightarrow{AI}$. Quelle est la valeur du réel $k$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "valeur de k",
+     "explication": "1. **Chasles en passant par $I$** : $\\overrightarrow{AB} = \\overrightarrow{AI} + \\overrightarrow{IB}$ et $\\overrightarrow{AC} = \\overrightarrow{AI} + \\overrightarrow{IC}$.\n2. **Additionner** : $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI} + \\overrightarrow{IB} + \\overrightarrow{IC}$.\n3. **Milieu** : $I$ est le milieu de $[BC]$, donc $\\overrightarrow{IB} + \\overrightarrow{IC} = \\vec{0}$ et $\\overrightarrow{AB} + \\overrightarrow{AC} = 2\\overrightarrow{AI}$.\n4. **Lecture sur la figure** : par la règle du parallélogramme, $\\overrightarrow{AB} + \\overrightarrow{AC} = \\overrightarrow{AD}$, où $ABDC$ est un parallélogramme ; ses diagonales se coupent en leur milieu $I$, donc $AD = 2AI$ (figure).\n\n::: resultat\n$k = 2$.\n:::\n\n::: attention Erreur fréquente\nRépondre $k = 1$ en pensant que la somme « arrive » en $I$ : la diagonale du parallélogramme va jusqu'à $D$, deux fois plus loin que $I$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/a3_corrige.png",
+      "w": 302,
+      "h": 244
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Simplifier avec la relation de Chasles",
+     "partie": "Somme de vecteurs",
+     "enonce": "$E$, $F$ et $G$ sont trois points du plan. Associer chaque expression au vecteur qui lui est égal.",
+     "gauche": [
+      "$\\overrightarrow{EF} + \\overrightarrow{FG}$",
+      "$\\overrightarrow{EF} - \\overrightarrow{EG}$",
+      "$\\overrightarrow{GE} + \\overrightarrow{EF} + \\overrightarrow{FG}$",
+      "$\\overrightarrow{FE} - \\overrightarrow{GE}$"
+     ],
+     "droite": [
+      "$\\overrightarrow{EG}$",
+      "$\\overrightarrow{GF}$",
+      "$\\vec{0}$",
+      "$\\overrightarrow{FG}$"
+     ],
+     "explication": "1. **Bout à bout** : $\\overrightarrow{EF} + \\overrightarrow{FG} = \\overrightarrow{EG}$ (relation de Chasles).\n2. **Différence** : $\\overrightarrow{EF} - \\overrightarrow{EG} = \\overrightarrow{EF} + \\overrightarrow{GE} = \\overrightarrow{GE} + \\overrightarrow{EF} = \\overrightarrow{GF}$.\n3. **Tour complet** : $\\overrightarrow{GE} + \\overrightarrow{EF} + \\overrightarrow{FG} = \\overrightarrow{GF} + \\overrightarrow{FG} = \\overrightarrow{GG} = \\vec{0}$ : on revient au point de départ (figure).\n4. **Différence** : $\\overrightarrow{FE} - \\overrightarrow{GE} = \\overrightarrow{FE} + \\overrightarrow{EG} = \\overrightarrow{FG}$.\n\n::: resultat\n$\\overrightarrow{EG}$ ; $\\overrightarrow{GF}$ ; $\\vec{0}$ ; $\\overrightarrow{FG}$.\n:::\n\n::: attention Erreur fréquente\nEnchaîner des lettres qui ne se suivent pas : la relation de Chasles ne s'applique que si l'extrémité du premier vecteur est l'origine du second. On transforme d'abord $-\\overrightarrow{EG}$ en $\\overrightarrow{GE}$, puis on change l'ordre de la somme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/a4_corrige.png",
+      "w": 302,
+      "h": 235
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Égalités dans un parallélogramme",
+     "partie": "Somme de vecteurs",
+     "enonce": "$KLMN$ est un parallélogramme de centre $O$ (figure). Cocher les égalités vraies.",
+     "figure": {
+      "src": "/quiz/168/a5_enonce.png",
+      "w": 326,
+      "h": 170
+     },
+     "choix": [
+      "$\\overrightarrow{KL} = \\overrightarrow{NM}$",
+      "$\\overrightarrow{KL} + \\overrightarrow{KN} = \\overrightarrow{KM}$",
+      "$\\overrightarrow{OK} + \\overrightarrow{OM} = \\vec{0}$",
+      "$\\overrightarrow{KL} = \\overrightarrow{MN}$",
+      "$\\overrightarrow{LK} + \\overrightarrow{LM} = \\overrightarrow{KM}$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Côtés opposés** : dans le parallélogramme $KLMN$, $\\overrightarrow{KL} = \\overrightarrow{NM}$ : vrai. $\\overrightarrow{MN}$ est l'opposé de $\\overrightarrow{KL}$ : faux.\n2. **Règle du parallélogramme** : à partir de $K$, $\\overrightarrow{KL} + \\overrightarrow{KN}$ est la diagonale $\\overrightarrow{KM}$ : vrai.\n3. **Centre** : $O$ est le milieu de la diagonale $[KM]$, donc $\\overrightarrow{OK} + \\overrightarrow{OM} = \\vec{0}$ : vrai.\n4. **À partir de $L$** : $\\overrightarrow{LK} + \\overrightarrow{LM}$ est la diagonale issue de $L$, c'est-à-dire $\\overrightarrow{LN}$, et non $\\overrightarrow{KM}$ : faux (figure).\n\n::: resultat\nVraies : $\\overrightarrow{KL} = \\overrightarrow{NM}$ ; $\\overrightarrow{KL} + \\overrightarrow{KN} = \\overrightarrow{KM}$ ; $\\overrightarrow{OK} + \\overrightarrow{OM} = \\vec{0}$.\n:::\n\n::: attention Erreur fréquente\nLire un côté dans le mauvais sens : $\\overrightarrow{KL}$ et $\\overrightarrow{MN}$ sont portés par des côtés opposés et ont la même longueur, mais ils sont de sens contraires.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/a5_corrige.png",
+      "w": 356,
+      "h": 224
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Produit par un réel et coordonnées",
+   "intro": "Placer un point, sens et norme d'un multiple, décomposer un vecteur, calculer une distance, calculer avec des coordonnées.",
+   "duree": 8,
+   "parties": [
+    "Produit par un réel et colinéarité",
+    "Coordonnées dans une base orthonormée"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Placer un point avec un coefficient négatif",
+     "partie": "Produit par un réel et colinéarité",
+     "enonce": "On a $\\overrightarrow{AM} = -\\dfrac{3}{4}\\overrightarrow{AB}$. Où se trouve le point $M$ ?",
+     "choix": [
+      "Sur la droite $(AB)$, du côté opposé à $B$ par rapport à $A$, avec $AM = \\dfrac{3}{4}AB$",
+      "Sur le segment $[AB]$, avec $AM = \\dfrac{3}{4}AB$",
+      "Sur la droite $(AB)$, au-delà de $B$",
+      "En dehors de la droite $(AB)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Colinéarité** : $\\overrightarrow{AM}$ est un multiple de $\\overrightarrow{AB}$, donc $A$, $B$ et $M$ sont alignés : $M$ est sur la droite $(AB)$.\n2. **Sens** : le coefficient $-\\dfrac{3}{4}$ est négatif, donc $\\overrightarrow{AM}$ est de sens contraire à $\\overrightarrow{AB}$ : $M$ est de l'autre côté de $A$ par rapport à $B$.\n3. **Longueur** : $AM = \\left|-\\dfrac{3}{4}\\right| \\times AB = \\dfrac{3}{4}AB$ (figure).\n\n::: resultat\n$M$ est sur la droite $(AB)$, du côté opposé à $B$, à $\\dfrac{3}{4}AB$ de $A$.\n:::\n\n::: attention Erreur fréquente\nIgnorer le signe : $-\\dfrac{3}{4}$ et $\\dfrac{3}{4}$ donnent la même longueur $AM$, mais pas le même sens. Avec $\\dfrac{3}{4}$, le point $M$ serait sur le segment $[AB]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/b1_corrige.png",
+      "w": 440,
+      "h": 127
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Sens et norme d'un multiple",
+     "partie": "Produit par un réel et colinéarité",
+     "enonce": "Si $\\vec{v} = -\\dfrac{1}{2}\\vec{u}$, avec $\\vec{u} \\neq \\vec{0}$, alors $\\vec{u}$ et $\\vec{v}$ sont colinéaires, de sens contraires, et $\\|\\vec{v}\\| = \\dfrac{1}{2}\\|\\vec{u}\\|$.",
+     "reponse": true,
+     "explication": "1. **Colinéaires** : $\\vec{v} = k\\vec{u}$ avec $k = -\\dfrac{1}{2}$ : par définition, $\\vec{u}$ et $\\vec{v}$ sont colinéaires.\n2. **Sens** : $k \\lt 0$, donc $\\vec{v}$ est de sens contraire à $\\vec{u}$.\n3. **Norme** : $\\|\\vec{v}\\| = |k| \\times \\|\\vec{u}\\| = \\dfrac{1}{2}\\|\\vec{u}\\|$ (figure).\n\n::: resultat\nVrai : les trois propriétés sont justes.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\|\\vec{v}\\| = -\\dfrac{1}{2}\\|\\vec{u}\\|$ : une norme est une longueur, toujours positive. On multiplie par $|k|$, pas par $k$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/b2_corrige.png",
+      "w": 346,
+      "h": 154
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Décomposer un vecteur",
+     "partie": "Produit par un réel et colinéarité",
+     "enonce": "Dans une base orthonormée, $\\vec{u}\\,(2\\,;1)$, $\\vec{v}\\,(-1\\,;3)$ et $\\vec{w}\\,(8\\,;-3)$. On écrit $\\vec{w} = a\\vec{u} + b\\vec{v}$, avec $a$ et $b$ réels. Quelle est la valeur de $a$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "valeur de a",
+     "explication": "1. **Traduire** : $a\\vec{u} + b\\vec{v}$ a pour coordonnées $(2a - b\\,;\\,a + 3b)$, donc $2a - b = 8$ et $a + 3b = -3$.\n2. **Substituer** : la première égalité donne $b = 2a - 8$ ; alors $a + 3(2a - 8) = -3$, soit $7a - 24 = -3$, donc $a = 3$, puis $b = 2 \\times 3 - 8 = -2$.\n3. **Contrôle** : $3\\vec{u} - 2\\vec{v}$ a pour coordonnées $(6 + 2\\,;\\,3 - 6) = (8\\,;-3)$ ; sur la figure, $3\\vec{u}$ puis $-2\\vec{v}$ bout à bout mènent à l'extrémité de $\\vec{w}$.\n\n::: resultat\n$a = 3$ (et $b = -2$) : $\\vec{w} = 3\\vec{u} - 2\\vec{v}$.\n:::\n\n::: attention Erreur fréquente\nMal gérer le signe : avec $b = -2$, le terme $-b$ vaut $+2$. Autre piège : donner $b = -2$ à la place de $a$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/b3_corrige.png",
+      "w": 281,
+      "h": 253
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Calculer une distance",
+     "partie": "Coordonnées dans une base orthonormée",
+     "enonce": "Dans un repère orthonormé, $P(-3\\,;5)$ et $Q(2\\,;-7)$. Remettre dans l'ordre les étapes du calcul de la distance $PQ$.",
+     "etapes": [
+      "Calculer $\\overrightarrow{PQ}\\,(2 - (-3)\\,;\\,-7 - 5)$, soit $(5\\,;-12)$",
+      "Élever au carré : $5^{2} = 25$ et $(-12)^{2} = 144$",
+      "Additionner : $25 + 144 = 169$",
+      "Prendre la racine carrée : $PQ = \\sqrt{169} = 13$",
+      "Contrôler : le milieu $(-0{,}5\\,;-1)$ de $[PQ]$ est à $6{,}5$ de $P$"
+     ],
+     "explication": "1. **Arrivée moins départ** : $\\overrightarrow{PQ}\\,(x_Q - x_P\\,;\\,y_Q - y_P)$ $= (5\\,;-12)$.\n2. **Formule de la distance** (repère orthonormé) : $PQ = \\sqrt{5^{2} + (-12)^{2}}$ $= \\sqrt{25 + 144} = \\sqrt{169} = 13$.\n3. **Contrôle** : le milieu de $[PQ]$ est $\\left(\\dfrac{-3 + 2}{2}\\,;\\,\\dfrac{5 + (-7)}{2}\\right)$ $= (-0{,}5\\,;-1)$ ; sa distance à $P$ vaut $\\sqrt{2{,}5^{2} + 6^{2}} = \\sqrt{42{,}25} = 6{,}5$, la moitié de $13$ (figure).\n\n::: resultat\n$PQ = 13$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $-12^{2} = -144$ : c'est $(-12)^{2} = 144$, un carré est positif. Ou additionner les coordonnées avant d'élever au carré : $\\sqrt{(5 - 12)^{2}} = 7$ est faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/b4_corrige.png",
+      "w": 164,
+      "h": 307
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Calculer avec des coordonnées",
+     "partie": "Coordonnées dans une base orthonormée",
+     "enonce": "Dans une base orthonormée, $\\vec{u}\\,(6\\,;-1)$ et $\\vec{v}\\,(-2\\,;3)$. Cocher les affirmations vraies.",
+     "choix": [
+      "$\\vec{u} + \\vec{v}$ a pour coordonnées $(4\\,;2)$",
+      "$2\\vec{u} - \\vec{v}$ a pour coordonnées $(14\\,;-5)$",
+      "$\\|\\vec{u}\\| = \\sqrt{37}$",
+      "$\\|\\vec{u} + \\vec{v}\\| = \\|\\vec{u}\\| + \\|\\vec{v}\\|$",
+      "$-\\vec{v}$ a pour coordonnées $(-2\\,;-3)$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Somme** : $\\vec{u} + \\vec{v}\\,(6 + (-2)\\,;\\,-1 + 3)$ $= (4\\,;2)$ : vrai.\n2. **Combinaison** : $2\\vec{u}\\,(12\\,;-2)$, donc $2\\vec{u} - \\vec{v}\\,(12 - (-2)\\,;\\,-2 - 3)$ $= (14\\,;-5)$ : vrai.\n3. **Norme** : $\\|\\vec{u}\\| = \\sqrt{6^{2} + (-1)^{2}} = \\sqrt{37}$ : vrai.\n4. **Pas d'addition des longueurs** : $\\|\\vec{u} + \\vec{v}\\| = \\sqrt{20} \\approx 4{,}47$, alors que $\\|\\vec{u}\\| + \\|\\vec{v}\\| = \\sqrt{37} + \\sqrt{13} \\approx 9{,}69$ : faux (figure).\n5. **Opposé** : on change le signe des deux coordonnées : $-\\vec{v}\\,(2\\,;-3)$ : faux.\n\n::: resultat\nVraies : $\\vec{u} + \\vec{v}\\,(4\\,;2)$ ; $2\\vec{u} - \\vec{v}\\,(14\\,;-5)$ ; $\\|\\vec{u}\\| = \\sqrt{37}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les normes : on additionne les coordonnées, puis on calcule la norme du résultat. En général, $\\|\\vec{u} + \\vec{v}\\| \\neq \\|\\vec{u}\\| + \\|\\vec{v}\\|$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/b5_corrige.png",
+      "w": 304,
+      "h": 241
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Déterminant et réflexes",
+   "intro": "Calculer un déterminant, tester un alignement, trouver un paramètre, colinéaires et sens, les réflexes du chapitre.",
+   "duree": 8,
+   "parties": [
+    "Déterminant et colinéarité",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calculer un déterminant",
+     "partie": "Déterminant et colinéarité",
+     "enonce": "Dans une base orthonormée, $\\vec{u}\\,(5\\,;-2)$ et $\\vec{v}\\,(3\\,;4)$. Que vaut $\\det(\\vec{u}, \\vec{v})$ ?",
+     "choix": [
+      "$26$",
+      "$14$",
+      "$-26$",
+      "$7$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule** : $\\det(\\vec{u}, \\vec{v}) = xy' - x'y$, avec $x = 5$, $y = -2$, $x' = 3$ et $y' = 4$.\n2. **Produits en croix** : $xy' = 5 \\times 4 = 20$ et $x'y = 3 \\times (-2) = -6$ (figure).\n3. **Différence** : $20 - (-6) = 20 + 6 = 26$.\n\n::: resultat\n$\\det(\\vec{u}, \\vec{v}) = 26$ ; il n'est pas nul, donc $\\vec{u}$ et $\\vec{v}$ ne sont pas colinéaires.\n:::\n\n::: attention Erreur fréquente\nPerdre le signe de $-6$ ($20 - 6 = 14$) ou inverser l'ordre ($x'y - xy' = -26$). Le nombre $7 = 5 \\times 3 + (-2) \\times 4$ multiplie les coordonnées « terme à terme » : ce n'est pas le déterminant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/c1_corrige.png",
+      "w": 311,
+      "h": 119
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Des points presque alignés",
+     "partie": "Déterminant et colinéarité",
+     "enonce": "Dans un repère orthonormé, les points $R(-2\\,;-1)$, $S(1\\,;1)$ et $T(8\\,;6)$ sont alignés.",
+     "reponse": false,
+     "explication": "1. **Vecteurs** : $\\overrightarrow{RS}\\,(1 - (-2)\\,;\\,1 - (-1))$ $= (3\\,;2)$ et $\\overrightarrow{RT}\\,(10\\,;7)$.\n2. **Déterminant** : $\\det(\\overrightarrow{RS}, \\overrightarrow{RT}) = 3 \\times 7 - 10 \\times 2$ $= 21 - 20 = 1$.\n3. **Conclusion** : $1 \\neq 0$, donc ces vecteurs ne sont pas colinéaires : $R$, $S$ et $T$ ne sont pas alignés. À l'abscisse $8$, la droite $(RS)$ passe à l'ordonnée $\\dfrac{17}{3} \\approx 5{,}67$, juste sous $T$ (figure).\n\n::: resultat\nFaux : les trois points ne sont pas alignés (déterminant égal à $1$).\n:::\n\n::: attention Erreur fréquente\nConclure « à l'œil » sur un dessin : un écart d'un tiers de carreau se voit à peine. Seul le calcul du déterminant permet de trancher.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/c2_corrige.png",
+      "w": 366,
+      "h": 292
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Trouver un paramètre de colinéarité",
+     "partie": "Déterminant et colinéarité",
+     "enonce": "Dans une base orthonormée, $\\vec{u}\\,(m\\,;6)$ et $\\vec{v}\\,(2\\,;3)$. Pour quelle valeur du réel $m$ ces vecteurs sont-ils colinéaires ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "valeur de m",
+     "explication": "1. **Critère** : $\\vec{u}$ et $\\vec{v}$ sont colinéaires si et seulement si $\\det(\\vec{u}, \\vec{v}) = 0$.\n2. **Calcul** : $\\det(\\vec{u}, \\vec{v}) = m \\times 3 - 2 \\times 6 = 3m - 12$.\n3. **Équation** : $3m - 12 = 0$ donne $m = 4$ ; contrôle : $\\vec{u}\\,(4\\,;6) = 2\\vec{v}$ (figure).\n\n::: resultat\n$m = 4$.\n:::\n\n::: attention Erreur fréquente\nMal croiser les produits : $m \\times 2 - 6 \\times 3 = 0$ donne $m = 9$, mais $\\vec{u}\\,(9\\,;6)$ n'est pas colinéaire à $\\vec{v}\\,(2\\,;3)$. On multiplie l'abscisse de l'un par l'ordonnée de l'autre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/c3_corrige.png",
+      "w": 230,
+      "h": 194
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Colinéaires, et dans quel sens ?",
+     "partie": "Déterminant et colinéarité",
+     "enonce": "Dans une base orthonormée, associer chaque couple de vecteurs à sa description.",
+     "gauche": [
+      "$\\vec{u}\\,(4\\,;-6)$ et $\\vec{v}\\,(-2\\,;3)$",
+      "$\\vec{u}\\,(1\\,;2)$ et $\\vec{v}\\,(3\\,;6)$",
+      "$\\vec{u}\\,(2\\,;1)$ et $\\vec{v}\\,(-1\\,;2)$",
+      "$\\vec{u} = \\vec{0}$ et $\\vec{v}\\,(5\\,;-2)$"
+     ],
+     "droite": [
+      "colinéaires, de sens contraires",
+      "colinéaires, de même sens",
+      "non colinéaires",
+      "colinéaires, car l'un des deux est nul"
+     ],
+     "explication": "1. **$(4\\,;-6)$ et $(-2\\,;3)$** : déterminant $4 \\times 3 - (-2) \\times (-6)$ $= 12 - 12 = 0$, et $\\vec{v} = -\\dfrac{1}{2}\\vec{u}$ : coefficient négatif, sens contraires.\n2. **$(1\\,;2)$ et $(3\\,;6)$** : $1 \\times 6 - 3 \\times 2 = 0$, et $\\vec{v} = 3\\vec{u}$ : coefficient positif, même sens.\n3. **$(2\\,;1)$ et $(-1\\,;2)$** : $2 \\times 2 - (-1) \\times 1 = 5 \\neq 0$ : non colinéaires, les directions sont différentes (figure).\n4. **$\\vec{0}$ et $(5\\,;-2)$** : $\\vec{0} = 0 \\times \\vec{v}$ : le vecteur nul est colinéaire à tout vecteur.\n\n::: resultat\nSens contraires ; même sens ; non colinéaires ; colinéaires car l'un est nul.\n:::\n\n::: attention Erreur fréquente\nS'arrêter au déterminant pour le sens : $\\det = 0$ dit seulement « colinéaires ». C'est le signe du coefficient $k$ tel que $\\vec{v} = k\\vec{u}$ qui dit si le sens est le même ou contraire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/c4_corrige.png",
+      "w": 394,
+      "h": 246
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les réflexes du chapitre",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "$A$, $B$, $C$ et $D$ sont des points d'un repère orthonormé. Cocher les affirmations vraies.",
+     "choix": [
+      "Si $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ sont colinéaires, alors $A$, $B$ et $C$ sont alignés",
+      "Si $\\det(\\overrightarrow{AB}, \\overrightarrow{CD}) = 0$, alors $(AB)$ et $(CD)$ sont parallèles et distinctes",
+      "$\\overrightarrow{AB}$ a pour coordonnées $(x_A - x_B\\,;\\,y_A - y_B)$",
+      "Deux vecteurs de même norme sont égaux",
+      "Si $\\overrightarrow{AB} = \\overrightarrow{DC}$, alors $ABCD$ est un parallélogramme"
+     ],
+     "bonnes": [
+      0,
+      4
+     ],
+     "explication": "1. **Alignement** : c'est la propriété du cours : vrai.\n2. **Parallèles ou confondues** : un déterminant nul donne des droites parallèles, éventuellement confondues ; pour savoir, on teste si $C$ est sur $(AB)$ : faux.\n3. **Arrivée moins départ** : $\\overrightarrow{AB}\\,(x_B - x_A\\,;\\,y_B - y_A)$ ; la formule proposée donne $\\overrightarrow{BA}$ : faux.\n4. **La norme ne suffit pas** : $(3\\,;4)$ et $(5\\,;0)$ ont la même norme $5$, mais pas la même direction : faux.\n5. **Ordre des lettres** : $\\overrightarrow{AB} = \\overrightarrow{DC}$ : en suivant $A \\to B \\to C \\to D$, les côtés $[AB]$ et $[DC]$ sont opposés, parallèles, de même longueur et de même sens : $ABCD$ est un parallélogramme : vrai (figure).\n\n::: resultat\nVraies : la colinéarité de $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ donne l'alignement ; $\\overrightarrow{AB} = \\overrightarrow{DC}$ donne le parallélogramme $ABCD$.\n:::\n\n::: attention Erreur fréquente\nOublier le cas « confondues » : deux droites dont le déterminant est nul peuvent être une seule et même droite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/c5_corrige.png",
+      "w": 380,
+      "h": 304
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le drone de livraison",
+   "intro": "Une épreuve en 8 questions : coordonnées, distance, somme de déplacements, parallélogramme, point aux trois quarts, alignement, parallélisme, raisonnements.",
+   "duree": 30,
+   "parties": [
+    "Vecteurs, représentants et translations",
+    "Somme de vecteurs",
+    "Produit par un réel et colinéarité",
+    "Coordonnées dans une base orthonormée",
+    "Déterminant et colinéarité",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Dans un repère orthonormé d'unité $1$ km, un drone part de l'entrepôt $E(-2\\,;1)$, livre un colis au point $L(4\\,;9)$, puis rejoint la borne de recharge $B(10\\,;1)$, en ligne droite à chaque étape (figure).",
+   "contexte_figure": {
+    "src": "/quiz/168/ex_enonce.png",
+    "w": 311,
+    "h": 251
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le vecteur déplacement",
+     "partie": "Coordonnées dans une base orthonormée",
+     "enonce": "Quelles sont les coordonnées du vecteur déplacement $\\overrightarrow{EL}$ ?",
+     "choix": [
+      "$(6\\,;8)$",
+      "$(-6\\,;-8)$",
+      "$(2\\,;10)$",
+      "$(8\\,;6)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Arrivée moins départ** : $\\overrightarrow{EL}\\,(x_L - x_E\\,;\\,y_L - y_E)$.\n2. **Calcul** : $(4 - (-2)\\,;\\,9 - 1) = (6\\,;8)$.\n3. **Lecture** : sur le quadrillage, le drone se décale de $6$ vers la droite et de $8$ vers le haut (figure).\n\n::: resultat\n$\\overrightarrow{EL}\\,(6\\,;8)$.\n:::\n\n::: attention Erreur fréquente\nCalculer « départ moins arrivée » : $(-6\\,;-8)$ est $\\overrightarrow{LE}$, le trajet retour. Quant à $(2\\,;10)$, il vient d'une addition des coordonnées de $E$ et de $L$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x1_corrige.png",
+      "w": 311,
+      "h": 282
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La longueur de la première étape",
+     "partie": "Coordonnées dans une base orthonormée",
+     "enonce": "Le trajet de $E$ à $L$ mesure $10$ km.",
+     "reponse": true,
+     "explication": "1. **Norme** : $EL = \\|\\overrightarrow{EL}\\| = \\sqrt{6^{2} + 8^{2}}$ (repère orthonormé).\n2. **Calcul** : $\\sqrt{36 + 64} = \\sqrt{100} = 10$.\n3. **Lecture** : c'est l'hypoténuse d'un triangle rectangle de côtés $6$ et $8$ (figure).\n\n::: resultat\nVrai : $EL = 10$ km.\n:::\n\n::: attention Erreur fréquente\nÉcrire $EL = 6 + 8 = 14$ : on n'additionne pas le décalage horizontal et le décalage vertical ; le trajet en ligne droite est l'hypoténuse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x2_corrige.png",
+      "w": 230,
+      "h": 280
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Somme des deux déplacements",
+     "partie": "Somme de vecteurs",
+     "enonce": "Quelle distance, en km, sépare l'entrepôt $E$ de la borne $B$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "tolerance": 0,
+     "unite": "km",
+     "placeholder": "distance EB",
+     "explication": "1. **Relation de Chasles** : $\\overrightarrow{EL} + \\overrightarrow{LB} = \\overrightarrow{EB}$ : les deux étapes équivalent au déplacement direct de $E$ à $B$.\n2. **Coordonnées** : $\\overrightarrow{LB}\\,(10 - 4\\,;\\,1 - 9) = (6\\,;-8)$, donc $\\overrightarrow{EB}\\,(6 + 6\\,;\\,8 + (-8)) = (12\\,;0)$.\n3. **Distance** : $EB = \\sqrt{12^{2} + 0^{2}} = 12$ km, alors que le trajet $E \\to L \\to B$ mesure $10 + 10 = 20$ km (figure).\n\n::: resultat\n$EB = 12$ km.\n:::\n\n::: attention Erreur fréquente\nAdditionner les longueurs : $20$ km est la longueur du trajet en deux étapes, pas la distance $EB$. En général, $\\|\\overrightarrow{EL} + \\overrightarrow{LB}\\| \\neq EL + LB$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x3_corrige.png",
+      "w": 311,
+      "h": 299
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Compléter un parallélogramme",
+     "partie": "Vecteurs, représentants et translations",
+     "enonce": "On place un point $D$ tel que $\\overrightarrow{EL} = \\overrightarrow{DB}$. Quelles sont ses coordonnées ?",
+     "choix": [
+      "$D(4\\,;-7)$",
+      "$D(16\\,;9)$",
+      "$D(-8\\,;9)$",
+      "$D(4\\,;7)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Traduire** : $\\overrightarrow{DB}\\,(x_B - x_D\\,;\\,y_B - y_D)$ doit valoir $(6\\,;8)$, donc $10 - x_D = 6$ et $1 - y_D = 8$.\n2. **Résoudre** : $x_D = 10 - 6 = 4$ et $y_D = 1 - 8 = -7$.\n3. **Contrôle** : $\\overrightarrow{EL} = \\overrightarrow{DB}$, donc $ELBD$ est un parallélogramme ; ses diagonales $[EB]$ et $[LD]$ ont bien le même milieu $(4\\,;1)$ (figure).\n\n::: resultat\n$D(4\\,;-7)$.\n:::\n\n::: attention Erreur fréquente\nInverser les lettres et résoudre $\\overrightarrow{BD} = \\overrightarrow{EL}$, ce qui donne $D(16\\,;9)$. Dans $\\overrightarrow{DB}$, $D$ est le départ et $B$ l'arrivée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x4_corrige.png",
+      "w": 360,
+      "h": 370
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Arrêt aux trois quarts",
+     "partie": "Produit par un réel et colinéarité",
+     "enonce": "Batterie faible : sur le trajet de $E$ vers $L$, le drone s'arrête au point $M$ tel que $\\overrightarrow{EM} = \\dfrac{3}{4}\\overrightarrow{EL}$. Quelles sont les coordonnées de $M$ ?",
+     "choix": [
+      "$M(2{,}5\\,;7)$",
+      "$M(4{,}5\\,;6)$",
+      "$M(3\\,;6{,}75)$",
+      "$M(1\\,;5)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Produit par un réel** : $\\dfrac{3}{4}\\overrightarrow{EL}$ a pour coordonnées $\\left(\\dfrac{3}{4} \\times 6\\,;\\,\\dfrac{3}{4} \\times 8\\right) = (4{,}5\\,;6)$.\n2. **Partir de $E$** : $x_M = -2 + 4{,}5 = 2{,}5$ et $y_M = 1 + 6 = 7$.\n3. **Contrôle** : $0 \\lt \\dfrac{3}{4} \\lt 1$, donc $M$ est sur le segment $[EL]$, aux trois quarts du trajet (figure).\n\n::: resultat\n$M(2{,}5\\,;7)$.\n:::\n\n::: attention Erreur fréquente\nDonner les coordonnées du vecteur $\\overrightarrow{EM}\\,(4{,}5\\,;6)$ comme celles du point $M$ : il faut partir de $E$. Autre piège : prendre les trois quarts des coordonnées de $L$, soit $(3\\,;6{,}75)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x5_corrige.png",
+      "w": 293,
+      "h": 286
+     }
+    },
+    {
+     "id": "x6",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Le pylône",
+     "partie": "Déterminant et colinéarité",
+     "enonce": "Un pylône est situé au point $Q(7\\,;13)$. Pendant le trajet de $E$ à $L$, le drone passe au-dessus de ce pylône.",
+     "reponse": false,
+     "explication": "1. **Colinéarité** : $\\overrightarrow{EQ}\\,(9\\,;12)$ et $\\det(\\overrightarrow{EL}, \\overrightarrow{EQ}) = 6 \\times 12 - 9 \\times 8$ $= 72 - 72 = 0$ : $E$, $L$ et $Q$ sont alignés.\n2. **Position** : $\\overrightarrow{EQ} = \\dfrac{3}{2}\\overrightarrow{EL}$, avec $\\dfrac{3}{2} \\gt 1$ : $Q$ est sur la droite $(EL)$, mais au-delà de $L$.\n3. **Conclusion** : le trajet $[EL]$ s'arrête en $L$ ; le drone ne survole pas $Q$ (figure).\n\n::: resultat\nFaux : $Q$ est aligné avec $E$ et $L$, mais en dehors du segment $[EL]$.\n:::\n\n::: attention Erreur fréquente\nConfondre « aligné avec $E$ et $L$ » et « sur le segment $[EL]$ » : un déterminant nul place $Q$ sur la droite ; c'est le coefficient $k$ tel que $\\overrightarrow{EQ} = k\\overrightarrow{EL}$, compris ou non entre $0$ et $1$, qui dit s'il est sur le segment.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x6_corrige.png",
+      "w": 267,
+      "h": 298
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une route et le trajet",
+     "partie": "Déterminant et colinéarité",
+     "enonce": "Une route rectiligne passe par $R(2\\,;-1)$ et $S(-1\\,;-5)$. Quelle est la position de la droite $(RS)$ par rapport à la droite $(EL)$ ?",
+     "choix": [
+      "Parallèle à $(EL)$ et distincte",
+      "Confondue avec $(EL)$",
+      "Sécante à $(EL)$",
+      "On ne peut pas conclure sans figure"
+     ],
+     "bonne": 0,
+     "explication": "1. **Directions** : $\\overrightarrow{RS}\\,(-3\\,;-4)$ et $\\det(\\overrightarrow{EL}, \\overrightarrow{RS})$ $= 6 \\times (-4) - (-3) \\times 8$ $= -24 + 24 = 0$ : les droites sont parallèles.\n2. **Confondues ?** : $\\overrightarrow{ER}\\,(4\\,;-2)$ et $\\det(\\overrightarrow{EL}, \\overrightarrow{ER}) = 6 \\times (-2) - 4 \\times 8$ $= -44 \\neq 0$ : $R$ n'est pas sur $(EL)$.\n3. **Conclusion** : $(RS)$ est parallèle à $(EL)$ et distincte ; d'ailleurs $\\overrightarrow{EL} = -2\\overrightarrow{RS}$ (figure).\n\n::: resultat\n$(RS)$ est parallèle à $(EL)$ et distincte.\n:::\n\n::: attention Erreur fréquente\nS'arrêter au premier déterminant : il prouve le parallélisme, mais deux droites parallèles peuvent être confondues. Un second test, avec un point, est nécessaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x7_corrige.png",
+      "w": 234,
+      "h": 326
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Trier les arguments",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Des élèves ont rédigé ces arguments sur le trajet du drone. Cocher ceux qui sont corrects.",
+     "choix": [
+      "Le trajet $E \\to L \\to B$ mesure $20$ km, donc $EB = 20$ km",
+      "$\\overrightarrow{EL}\\,(4 - (-2)\\,;\\,9 - 1)$, car on calcule « arrivée moins départ »",
+      "$\\det(\\overrightarrow{EL}, \\overrightarrow{EQ}) = 0$, donc $Q$ est sur le segment $[EL]$",
+      "$\\overrightarrow{EL} = \\overrightarrow{DB}$, donc $ELBD$ est un parallélogramme",
+      "$\\overrightarrow{EL}\\,(6\\,;8)$ et $\\overrightarrow{LB}\\,(6\\,;-8)$ ont la même norme, donc ils sont égaux"
+     ],
+     "bonnes": [
+      1,
+      3
+     ],
+     "explication": "1. **Longueurs** : $EB = 12$ km (question 3) ; $20$ km est la longueur du trajet en deux étapes : incorrect.\n2. **Coordonnées** : « arrivée moins départ » est la bonne règle : correct.\n3. **Droite ou segment** : $\\overrightarrow{EQ} = \\dfrac{3}{2}\\overrightarrow{EL}$, donc $Q$ est au-delà de $L$ : incorrect.\n4. **Parallélogramme** : en suivant $E \\to L \\to B \\to D$, les côtés $[EL]$ et $[DB]$ sont opposés, parallèles, de même longueur et de même sens : $ELBD$ est un parallélogramme : correct.\n5. **Norme seule** : $(6\\,;8)$ et $(6\\,;-8)$ ont la même norme $10$, mais pas la même direction : incorrect (figure).\n\n::: resultat\nCorrects : $\\overrightarrow{EL}\\,(4 - (-2)\\,;\\,9 - 1)$ ; $\\overrightarrow{EL} = \\overrightarrow{DB}$ donne le parallélogramme $ELBD$.\n:::\n\n::: attention Erreur fréquente\nJuger un vecteur par sa seule longueur : un vecteur, c'est une direction, un sens et une norme ; deux vecteurs ne sont égaux que si les trois coïncident.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/168/x8_corrige.png",
+      "w": 394,
+      "h": 290
+     }
+    }
+   ]
+  }
+ ]
+}

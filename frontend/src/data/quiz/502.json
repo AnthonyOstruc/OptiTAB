@@ -1,0 +1,573 @@
+{
+ "notion": 502,
+ "titre": "Vers des entités plus stables",
+ "parties": [
+  "La stabilité des gaz nobles",
+  "Les ions monoatomiques",
+  "Les molécules",
+  "L’énergie de liaison",
+  "Liaisons et doublets avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Gaz nobles et ions monoatomiques",
+   "intro": "Duet et octet, charge et composition d'un ion, formule d'un solide ionique.",
+   "duree": 7,
+   "parties": [
+    "La stabilité des gaz nobles",
+    "Les ions monoatomiques"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une couche externe saturée",
+     "partie": "La stabilité des gaz nobles",
+     "enonce": "Un atome a pour configuration électronique $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6$. Que peut-on dire de lui ?",
+     "choix": [
+      "Sa couche externe porte $8$ électrons : il est chimiquement stable, comme les gaz nobles.",
+      "Il doit gagner $2$ électrons pour devenir stable.",
+      "Il doit perdre ses $8$ électrons externes pour devenir stable.",
+      "Il forme $2$ liaisons covalentes pour compléter sa couche externe."
+     ],
+     "bonne": 0,
+     "explication": "1. **La couche externe** : c'est la couche $n = 3$, qui regroupe $3s^2$ et $3p^6$ : $2 + 6 = 8$ électrons (figure).\n2. **Comparer à l'octet** : $8$ électrons sur la couche externe, c'est l'octet ; les sous-couches $3s$ et $3p$ sont pleines.\n3. **Conclure** : l'atome n'a rien à gagner, à perdre ni à partager ; il a $2 + 8 + 8 = 18$ électrons : c'est l'argon, un gaz noble.\n\n::: resultat\nSa couche externe est saturée ($8$ électrons) : il est chimiquement stable.\n:::\n\n::: attention Erreur fréquente\nNe regarder que la dernière sous-couche, $3p^6$ : la couche externe comprend aussi $3s^2$ ; elle porte bien $8$ électrons, et non $6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/a1_corrige.png",
+      "w": 380,
+      "h": 128
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le duet de l'hélium",
+     "partie": "La stabilité des gaz nobles",
+     "enonce": "L'hélium n'a que $2$ électrons sur sa couche externe : il ne respecte pas l'octet, il est donc chimiquement instable.",
+     "reponse": false,
+     "explication": "1. **La configuration** : l'hélium ($Z = 2$) a pour configuration $1s^2$ ; sa seule couche, $n = 1$, ne peut contenir que $2$ électrons.\n2. **Une couche pleine** : avec $2$ électrons, la couche $n = 1$ est saturée : c'est le **duet** (figure).\n3. **Conclure** : comme le néon et l'argon (octet), l'hélium a une couche externe pleine ; il est stable et ne forme ni ion ni molécule.\n\n::: resultat\nFaux : l'hélium respecte le duet ; sa couche externe est pleine, il est stable.\n:::\n\n::: attention Erreur fréquente\nCroire qu'il faut toujours $8$ électrons : la couche $n = 1$ n'a que $2$ places ; pour elle, la saturation, c'est le duet.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/a2_corrige.png",
+      "w": 364,
+      "h": 172
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Composition d'un ion",
+     "partie": "Les ions monoatomiques",
+     "enonce": "Combien d'électrons possède l'ion béryllium $^{9}_{4}\\text{Be}^{2+}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "électrons",
+     "explication": "1. **L'atome** : $Z = 4$, donc $4$ protons et, pour l'atome neutre, $4$ électrons ($1s^2\\,2s^2$).\n2. **La charge $2+$** : l'atome a perdu $2$ électrons ; il lui en reste $4 - 2 = 2$ (figure).\n3. **Vérifier** : charge $(4 - 2) \\times e = +2e$ ; configuration $1s^2$, celle de l'hélium, le gaz noble le plus proche ($Z = 2$).\n\n::: resultat\nL'ion $\\text{Be}^{2+}$ possède $2$ électrons.\n:::\n\n::: attention Erreur fréquente\nAjouter $2$ électrons à cause du signe « $2+$ » : un ion positif a **perdu** des électrons ; on trouverait $6$ au lieu de $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/a3_corrige.png",
+      "w": 292,
+      "h": 155
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Prévoir la charge d'un ion",
+     "partie": "Les ions monoatomiques",
+     "enonce": "Associer chaque atome, repéré par son numéro atomique, à l'ion monoatomique qu'il forme.",
+     "gauche": [
+      "$Z = 12$",
+      "$Z = 11$",
+      "$Z = 8$",
+      "$Z = 17$"
+     ],
+     "droite": [
+      "cation de charge $+2e$",
+      "cation de charge $+e$",
+      "anion de charge $-2e$",
+      "anion de charge $-e$"
+     ],
+     "explication": "1. **Le gaz noble le plus proche** : le néon ($Z = 10$) pour $Z = 12$, $11$ et $8$ ; l'argon ($Z = 18$) pour $Z = 17$ (figure).\n2. **L'écart** : $12 - 10 = 2$ et $11 - 10 = 1$ électrons à perdre ; $10 - 8 = 2$ et $18 - 17 = 1$ électrons à gagner.\n3. **Écrire les ions** : $\\text{Mg}^{2+}$ ($+2e$), $\\text{Na}^{+}$ ($+e$), $\\text{O}^{2-}$ ($-2e$) et $\\text{Cl}^{-}$ ($-e$).\n\n::: resultat\n$Z = 12$ → $+2e$ ; $Z = 11$ → $+e$ ; $Z = 8$ → $-2e$ ; $Z = 17$ → $-e$.\n:::\n\n::: attention Erreur fréquente\nPour $Z = 17$, viser le néon et perdre $7$ électrons : l'argon est bien plus proche ; il suffit d'en gagner $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/a4_corrige.png",
+      "w": 338,
+      "h": 168
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un antiacide",
+     "partie": "Les ions monoatomiques",
+     "enonce": "Certains médicaments contre les brûlures d'estomac contiennent de l'hydroxyde d'aluminium, un solide ionique formé d'ions aluminium $\\text{Al}^{3+}$ et d'ions hydroxyde $\\text{HO}^{-}$. Cocher les affirmations vraies.",
+     "choix": [
+      "Sa formule est $\\text{Al(OH)}_3$.",
+      "Il faut deux ions hydroxyde pour un ion aluminium.",
+      "Dans $\\text{Al(OH)}_3$, la charge totale vaut $+3e + 3 \\times (-e) = 0$.",
+      "L'ion $\\text{Al}^{3+}$ possède $13$ électrons.",
+      "Le nitrate d'aluminium, formé d'ions $\\text{Al}^{3+}$ et $\\text{NO}_3^{-}$, a pour formule $\\text{Al(NO}_3)_3$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **L'électroneutralité** : un ion $\\text{Al}^{3+}$ ($+3e$) est compensé par trois ions $\\text{HO}^{-}$ ($3 \\times (-e)$) : $+3 - 3 = 0$ (vrai) ; deux ions hydroxyde ne suffiraient pas (faux) (figure).\n2. **La formule** : cation en premier ; l'ion hydroxyde est répété trois fois, entre parenthèses : $\\text{Al(OH)}_3$ (vrai). De même, trois ions nitrate $\\text{NO}_3^{-}$ compensent un $\\text{Al}^{3+}$ : $\\text{Al(NO}_3)_3$ (vrai).\n3. **L'ion aluminium** : l'atome ($Z = 13$) a perdu $3$ électrons ; il lui en reste $13 - 3 = 10$, et non $13$ (faux).\n\n::: resultat\nVraies : la formule $\\text{Al(OH)}_3$ ; la charge totale $+3e + 3 \\times (-e) = 0$ ; la formule $\\text{Al(NO}_3)_3$ du nitrate d'aluminium.\n:::\n\n::: attention Erreur fréquente\nOublier les parenthèses : $\\text{AlOH}_3$ signifierait un seul oxygène et trois hydrogènes ; c'est le groupe $\\text{OH}$ entier qui est répété trois fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/a5_corrige.png",
+      "w": 216,
+      "h": 200
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Solides ioniques et molécules",
+   "intro": "Ions polyatomiques, électroneutralité, liaison covalente et schémas de Lewis.",
+   "duree": 7,
+   "parties": [
+    "Les ions monoatomiques",
+    "Les molécules"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Ion polyatomique",
+     "partie": "Les ions monoatomiques",
+     "enonce": "Lequel de ces ions est un ion polyatomique ?",
+     "choix": [
+      "$\\text{NO}_3^{-}$",
+      "$\\text{F}^{-}$",
+      "$\\text{Mg}^{2+}$",
+      "$\\text{O}^{2-}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La définition** : un ion polyatomique est un groupe de **plusieurs atomes** liés qui porte une charge.\n2. **Compter les atomes** : $\\text{NO}_3^{-}$ contient $1$ atome d'azote et $3$ atomes d'oxygène, soit $4$ atomes ; les trois autres ions ne contiennent qu'un atome (figure).\n3. **Nommer** : $\\text{NO}_3^{-}$ est l'ion nitrate ; $\\text{F}^{-}$, $\\text{Mg}^{2+}$ et $\\text{O}^{2-}$ sont des ions monoatomiques.\n\n::: resultat\nL'ion nitrate $\\text{NO}_3^{-}$ est polyatomique.\n:::\n\n::: attention Erreur fréquente\nPrendre l'exposant « $2-$ » ou « $2+$ » pour un nombre d'atomes : il indique la charge ; seuls les indices et les symboles disent combien d'atomes forment l'ion.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/b1_corrige.png",
+      "w": 361,
+      "h": 168
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La liaison covalente",
+     "partie": "Les molécules",
+     "enonce": "Dans une liaison covalente, les deux électrons du doublet liant sont apportés par le même atome.",
+     "reponse": false,
+     "explication": "1. **La définition** : une liaison covalente est la mise en commun de deux électrons, **un apporté par chaque atome**.\n2. **Un exemple** : dans $\\text{HF}$, l'hydrogène apporte son unique électron et le fluor un de ses $7$ électrons de valence (figure).\n3. **Le résultat** : le doublet liant appartient aux deux atomes : l'hydrogène obtient le duet et le fluor l'octet.\n\n::: resultat\nFaux : chaque atome apporte un électron au doublet liant.\n:::\n\n::: attention Erreur fréquente\nConfondre liaison covalente et formation d'un ion : il n'y a ici ni électron gagné ni électron perdu, mais deux électrons partagés.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/b2_corrige.png",
+      "w": 332,
+      "h": 126
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Électroneutralité",
+     "partie": "Les ions monoatomiques",
+     "enonce": "Le sulfate d'aluminium, utilisé pour clarifier l'eau des piscines, est formé d'ions $\\text{Al}^{3+}$ et $\\text{SO}_4^{2-}$. Combien d'ions sulfate faut-il associer à deux ions aluminium pour que le solide soit électriquement neutre ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "ions sulfate",
+     "explication": "1. **Les charges positives** : deux ions $\\text{Al}^{3+}$ apportent $2 \\times (+3e) = +6e$.\n2. **Les compenser** : chaque ion sulfate apporte $-2e$ ; il en faut $6 \\div 2 = 3$ pour obtenir $-6e$ (figure).\n3. **La formule** : $\\text{Al}_2(\\text{SO}_4)_3$ ; charge totale $+6e - 6e = 0$.\n\n::: resultat\nIl faut $3$ ions sulfate : $\\text{Al}_2(\\text{SO}_4)_3$.\n:::\n\n::: attention Erreur fréquente\nAssocier autant d'anions que de cations ($2$) : il faut égaler les **charges**, et non les nombres d'ions.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/b3_corrige.png",
+      "w": 248,
+      "h": 174
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Méthode de Lewis",
+     "partie": "Les molécules",
+     "enonce": "Remettre dans l'ordre les étapes qui permettent d'établir le schéma de Lewis du chlorométhane $\\text{CH}_3\\text{Cl}$.",
+     "etapes": [
+      "Compter les électrons de valence : C $4$, H $1$, Cl $7$",
+      "En déduire les liaisons de chaque atome : C $4$, H $1$, Cl $1$",
+      "Placer le carbone au centre et le relier aux trois H et au Cl",
+      "Ajouter $3$ doublets non liants sur l'atome de chlore",
+      "Vérifier : $8$ électrons autour de C et de Cl, $2$ autour de chaque H"
+     ],
+     "explication": "1. **Compter, puis déduire** : avec $4$, $1$ et $7$ électrons de valence, il manque $4$ électrons au carbone, $1$ à l'hydrogène et $1$ au chlore pour le duet ou l'octet : ils forment $4$, $1$ et $1$ liaisons.\n2. **Relier** : seul le carbone forme $4$ liaisons ; il se place au centre, lié aux trois hydrogènes et au chlore (figure).\n3. **Compléter et vérifier** : le chlore garde $7 - 1 = 6$ électrons, soit $3$ doublets non liants ; on contrôle enfin $8$ électrons autour de C et de Cl et $2$ autour de chaque H.\n\n::: resultat\nCompter, déduire les liaisons, relier autour du carbone, ajouter les doublets non liants, vérifier.\n:::\n\n::: attention Erreur fréquente\nOublier les doublets non liants du chlore : il n'aurait alors que $2$ électrons autour de lui, loin de l'octet.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/b4_corrige.png",
+      "w": 284,
+      "h": 172
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "L'eau oxygénée",
+     "partie": "Les molécules",
+     "enonce": "L'eau oxygénée, utilisée pour désinfecter les plaies, contient des molécules de peroxyde d'hydrogène $\\text{H}_2\\text{O}_2$, dont les atomes sont enchaînés dans l'ordre H–O–O–H. Cocher les affirmations vraies.",
+     "choix": [
+      "La molécule compte $3$ doublets liants.",
+      "Chaque atome d'oxygène porte $2$ doublets non liants.",
+      "Les deux atomes d'oxygène sont unis par une liaison double.",
+      "Le schéma de Lewis compte $7$ doublets en tout.",
+      "Chaque atome d'hydrogène est entouré de $8$ électrons."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Les liaisons** : chaque oxygène ($6$ électrons de valence) forme $2$ liaisons : une avec un hydrogène, une avec l'autre oxygène. D'où $3$ liaisons simples, H–O, O–O et O–H (vrai), et pas de liaison double (faux) (figure).\n2. **Les doublets non liants** : chaque oxygène garde $6 - 2 = 4$ électrons, soit $2$ doublets non liants (vrai) ; en tout, $3 + 4 = 7$ doublets (vrai), soit $14$ électrons $= 2 \\times 1 + 2 \\times 6$.\n3. **Vérifier** : $8$ électrons autour de chaque oxygène ; un hydrogène n'a qu'une liaison, donc $2$ électrons (duet), et non $8$ (faux).\n\n::: resultat\nVraies : $3$ doublets liants ; $2$ doublets non liants sur chaque oxygène ; $7$ doublets en tout.\n:::\n\n::: attention Erreur fréquente\nAppliquer l'octet à l'hydrogène : sa couche externe, $n = 1$, est pleine avec $2$ électrons (duet).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/b5_corrige.png",
+      "w": 289,
+      "h": 186
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Énergie de liaison et Python",
+   "intro": "Rompre ou former une liaison, électronvolts et joules, un programme qui compte les liaisons.",
+   "duree": 7,
+   "parties": [
+    "L’énergie de liaison",
+    "Liaisons et doublets avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Énergie de liaison",
+     "partie": "L’énergie de liaison",
+     "enonce": "L'énergie de la liaison $\\text{C–O}$ vaut environ $3{,}7$ eV. Qu'est-ce que cela signifie ?",
+     "choix": [
+      "Il faut fournir $3{,}7$ eV pour séparer les deux atomes liés.",
+      "La rupture de cette liaison libère $3{,}7$ eV.",
+      "Cette liaison met en commun $3{,}7$ électrons.",
+      "Il faut fournir $3{,}7$ eV pour former cette liaison."
+     ],
+     "bonne": 0,
+     "explication": "1. **La définition** : l'énergie de liaison est l'énergie qu'il faut **fournir** pour rompre la liaison, c'est-à-dire séparer les deux atomes (figure).\n2. **Le sens inverse** : quand la liaison se forme, la même énergie, $3{,}7$ eV, est **libérée**.\n3. **Écarter les autres** : une liaison simple met en commun $2$ électrons ; l'électronvolt est une unité d'énergie, pas un nombre d'électrons.\n\n::: resultat\nIl faut fournir $3{,}7$ eV pour rompre la liaison $\\text{C–O}$.\n:::\n\n::: attention Erreur fréquente\nInverser les deux sens : rompre une liaison **demande** de l'énergie ; la former en **libère**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/c1_corrige.png",
+      "w": 306,
+      "h": 152
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Simple ou triple",
+     "partie": "L’énergie de liaison",
+     "enonce": "Entre un atome de carbone et un atome d'azote, une liaison triple $\\text{C}\\equiv\\text{N}$ est plus facile à rompre qu'une liaison simple $\\text{C–N}$.",
+     "reponse": false,
+     "explication": "1. **La règle** : entre deux mêmes atomes, une liaison double est plus solide qu'une simple, et une triple encore plus.\n2. **Les valeurs** : environ $3{,}2$ eV pour $\\text{C–N}$ et $9{,}2$ eV pour $\\text{C}\\equiv\\text{N}$ (figure).\n3. **Conclure** : il faut près de trois fois plus d'énergie pour rompre la liaison triple ; elle est plus **difficile** à rompre.\n\n::: resultat\nFaux : la liaison triple $\\text{C}\\equiv\\text{N}$ ($9{,}2$ eV) est bien plus difficile à rompre que $\\text{C–N}$ ($3{,}2$ eV).\n:::\n\n::: attention Erreur fréquente\nCroire qu'une liaison avec plus de traits est plus fragile : chaque trait est un doublet partagé de plus, qui renforce la liaison.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/c2_corrige.png",
+      "w": 309,
+      "h": 128
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Séparer tous les atomes",
+     "partie": "L’énergie de liaison",
+     "enonce": "Le schéma de Lewis du dioxyde de carbone est représenté ci-dessous. L'énergie d'une liaison double $\\text{C=O}$ vaut $8{,}3$ eV. Calculer, en eV, l'énergie à fournir pour séparer les trois atomes d'une molécule de $\\text{CO}_2$.",
+     "figure": {
+      "src": "/quiz/502/c3_enonce.png",
+      "w": 180,
+      "h": 90
+     },
+     "nature": "nombre",
+     "reponses": [
+      "16,6"
+     ],
+     "tolerance": 0.05,
+     "unite": "eV",
+     "placeholder": "énergie",
+     "explication": "1. **Repérer les liaisons** : le schéma $\\text{O=C=O}$ compte **deux** liaisons doubles $\\text{C=O}$ (figure).\n2. **Additionner** : chaque liaison double se rompt avec $8{,}3$ eV ; pour les deux : $2 \\times 8{,}3 = 16{,}6$ eV.\n3. **Contrôler** : l'énergie d'une liaison double est donnée pour toute la liaison ; on ne la compte pas une fois par trait.\n\n::: resultat\nIl faut fournir $16{,}6$ eV pour séparer les trois atomes.\n:::\n\n::: attention Erreur fréquente\nCompter quatre liaisons parce que le schéma montre quatre traits entre les atomes : on trouverait $33{,}2$ eV ; une liaison double est une seule liaison.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/c3_corrige.png",
+      "w": 330,
+      "h": 136
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Électronvolts et joules",
+     "partie": "L’énergie de liaison",
+     "enonce": "Sachant que $1$ eV $= 1{,}60 \\times 10^{-19}$ J, associer chaque énergie à sa valeur en joules.",
+     "gauche": [
+      "$2{,}0$ eV",
+      "$5{,}0$ eV",
+      "$0{,}50$ eV",
+      "$10$ eV"
+     ],
+     "droite": [
+      "$3{,}2 \\times 10^{-19}$ J",
+      "$8{,}0 \\times 10^{-19}$ J",
+      "$8{,}0 \\times 10^{-20}$ J",
+      "$1{,}6 \\times 10^{-18}$ J"
+     ],
+     "explication": "1. **La méthode** : pour passer des eV aux joules, on multiplie par $1{,}60 \\times 10^{-19}$ (figure).\n2. **Les calculs** : $2{,}0 \\times 1{,}60 = 3{,}2$ ; $5{,}0 \\times 1{,}60 = 8{,}0$ ; $0{,}50 \\times 1{,}60 = 0{,}80$ ; $10 \\times 1{,}60 = 16$.\n3. **Écrire en notation scientifique** : $0{,}80 \\times 10^{-19} = 8{,}0 \\times 10^{-20}$ J et $16 \\times 10^{-19} = 1{,}6 \\times 10^{-18}$ J.\n\n::: resultat\n$2{,}0$ eV → $3{,}2 \\times 10^{-19}$ J ; $5{,}0$ eV → $8{,}0 \\times 10^{-19}$ J ; $0{,}50$ eV → $8{,}0 \\times 10^{-20}$ J ; $10$ eV → $1{,}6 \\times 10^{-18}$ J.\n:::\n\n::: attention Erreur fréquente\nConfondre $5{,}0$ eV et $0{,}50$ eV, qui donnent tous deux « $8{,}0$ » : seule la puissance de dix les distingue, $10^{-19}$ ou $10^{-20}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/c4_corrige.png",
+      "w": 280,
+      "h": 169
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le duet dans le programme",
+     "partie": "Liaisons et doublets avec Python",
+     "enonce": "On complète le programme du cours pour traiter aussi l'hydrogène.\n\n```python\natomes = {\"H\": 1, \"C\": 4, \"N\": 5,\n          \"O\": 6, \"Cl\": 7}\nfor nom in atomes:\n    v = atomes[nom]\n    if nom == \"H\":\n        cible = 2\n    else:\n        cible = 8\n    liaisons = cible - v\n    doublets = (v - liaisons) // 2\n    print(nom, liaisons, doublets)\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Le programme affiche cinq lignes.",
+      "Pour l'hydrogène, il affiche `H 1 0`.",
+      "Sans le test `if`, avec toujours `cible = 8`, la ligne de l'hydrogène serait `H 7 -3`.",
+      "La dernière ligne affichée est `Cl 7 3`.",
+      "La variable `doublets` compte les doublets liants de l'atome."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Suivre la boucle** : cinq atomes, cinq lignes (vrai) : `H 1 0`, `C 4 0`, `N 3 1`, `O 2 2` et `Cl 1 3` (figure). Pour l'hydrogène, `cible = 2` : `2 - 1 = 1` liaison et `(1 - 1) // 2 = 0` doublet (vrai).\n2. **Sans le test** : `liaisons = 8 - 1 = 7` et `doublets = (1 - 7) // 2 = -6 // 2 = -3` : la ligne serait `H 7 -3` (vrai), absurde : c'est pourquoi l'hydrogène suit la règle du duet.\n3. **Les autres affirmations** : pour le chlore, `liaisons = 8 - 7 = 1`, la ligne est `Cl 1 3`, et non `Cl 7 3` (faux) ; `doublets` regroupe par deux les électrons qui ne servent pas aux liaisons : ce sont les doublets **non liants** (faux).\n\n::: resultat\nVraies : cinq lignes affichées ; la ligne `H 1 0` ; la ligne `H 7 -3` sans le test.\n:::\n\n::: attention Erreur fréquente\nConfondre `liaisons` et le nombre d'électrons de valence `v` : le chlore a $7$ électrons de valence, mais ne forme qu'$1$ liaison.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/c5_corrige.png",
+      "w": 334,
+      "h": 202
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le fluor du dentifrice",
+   "intro": "Une épreuve en 8 questions : gaz nobles, ions, solides ioniques, schéma de Lewis, énergie de liaison et un programme Python.",
+   "duree": 25,
+   "parties": [
+    "La stabilité des gaz nobles",
+    "Les ions monoatomiques",
+    "Les molécules",
+    "L’énergie de liaison",
+    "Liaisons et doublets avec Python"
+   ],
+   "contexte": "Pour renforcer l'émail des dents, beaucoup de dentifrices contiennent du fluorure de sodium, un solide ionique formé d'ions sodium $\\text{Na}^{+}$ et d'ions fluorure. Dans la nature, le fluor se trouve surtout dans un minéral, la fluorine, formé d'ions calcium $\\text{Ca}^{2+}$ et d'ions fluorure. À l'état de corps simple, il forme le difluor $\\text{F}_2$, un gaz jaune pâle extrêmement réactif (figure).\n\nDonnées : fluor $Z = 9$ ; néon $Z = 10$ ; sodium $Z = 11$ ; énergie de la liaison $\\text{F–F}$ : $1{,}6$ eV ; $1$ eV $= 1{,}60 \\times 10^{-19}$ J.",
+   "contexte_figure": {
+    "src": "/quiz/502/ex_enonce.png",
+    "w": 312,
+    "h": 106
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le gaz noble le plus proche",
+     "partie": "La stabilité des gaz nobles",
+     "enonce": "Quel est le gaz noble le plus proche du fluor dans le tableau périodique ?",
+     "choix": [
+      "le néon ($Z = 10$)",
+      "l'hélium ($Z = 2$)",
+      "l'argon ($Z = 18$)",
+      "le chlore ($Z = 17$)"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les gaz nobles** : ce sont les éléments de la colonne $18$, l'hélium ($Z = 2$), le néon ($Z = 10$) et l'argon ($Z = 18$).\n2. **Les écarts** : le fluor a $Z = 9$ ; il est à $1$ case du néon, à $7$ de l'hélium et à $9$ de l'argon (figure).\n3. **Conclure** : le néon est le plus proche ; le fluor cherche à obtenir sa configuration, $1s^2\\,2s^2\\,2p^6$.\n\n::: resultat\nLe gaz noble le plus proche du fluor est le néon.\n:::\n\n::: attention Erreur fréquente\nChoisir le chlore parce qu'il est juste sous le fluor : il est dans la même colonne, la $17$, mais ce n'est pas un gaz noble.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x1_corrige.png",
+      "w": 290,
+      "h": 132
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Cation ou anion",
+     "partie": "Les ions monoatomiques",
+     "enonce": "En gagnant un électron, l'atome de fluor devient un cation.",
+     "reponse": false,
+     "explication": "1. **Gagner un électron** : l'atome de fluor ($9$ protons, $9$ électrons) passe à $10$ électrons, comme le néon.\n2. **La charge** : $9$ charges $+e$ et $10$ charges $-e$, soit $(9 - 10) \\times e = -e$ (figure).\n3. **Le nom** : un ion chargé négativement est un **anion** : c'est l'ion fluorure $\\text{F}^{-}$.\n\n::: resultat\nFaux : en gagnant un électron, le fluor devient l'anion $\\text{F}^{-}$.\n:::\n\n::: attention Erreur fréquente\nAssocier « gagner » à « positif » : un électron porte une charge négative ; en gagner rend l'ion négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x2_corrige.png",
+      "w": 294,
+      "h": 130
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Formule d'un solide ionique",
+     "partie": "Les ions monoatomiques",
+     "enonce": "Quelle est la formule de la fluorine, formée d'ions calcium $\\text{Ca}^{2+}$ et d'ions fluorure ?",
+     "choix": [
+      "$\\text{CaF}_2$",
+      "$\\text{Ca}_2\\text{F}$",
+      "$\\text{CaF}$",
+      "$\\text{F}_2\\text{Ca}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les ions** : $\\text{Ca}^{2+}$ porte $+2e$ ; l'ion fluorure $\\text{F}^{-}$ porte $-e$.\n2. **L'électroneutralité** : il faut deux ions $\\text{F}^{-}$ pour compenser un ion $\\text{Ca}^{2+}$ : $+2 - 1 - 1 = 0$ (figure).\n3. **Écrire la formule** : le cation en premier, le nombre d'ions fluorure en indice : $\\text{CaF}_2$.\n\n::: resultat\nLa fluorine a pour formule $\\text{CaF}_2$.\n:::\n\n::: attention Erreur fréquente\nRecopier les charges à l'envers ($\\text{Ca}_2\\text{F}$) ou écrire l'anion en premier ($\\text{F}_2\\text{Ca}$) : on cherche les nombres d'ions qui annulent la charge, et le cation s'écrit d'abord.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x3_corrige.png",
+      "w": 234,
+      "h": 151
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Schéma de Lewis du difluor",
+     "partie": "Les molécules",
+     "enonce": "On établit le schéma de Lewis de la molécule de difluor $\\text{F}_2$. Associer chaque grandeur à sa valeur.",
+     "gauche": [
+      "le nombre de doublets liants",
+      "le nombre de doublets non liants",
+      "le nombre d'électrons autour de chaque atome de fluor",
+      "le nombre d'électrons de valence des deux atomes"
+     ],
+     "droite": [
+      "$1$",
+      "$6$",
+      "$8$",
+      "$14$"
+     ],
+     "explication": "1. **Les électrons de valence** : le fluor, $1s^2\\,2s^2\\,2p^5$, en a $7$ ; il lui en manque $1$ pour l'octet : il forme $1$ liaison. Pour deux atomes : $7 + 7 = 14$ électrons.\n2. **Le schéma** : une liaison simple $\\text{F–F}$ ($1$ doublet liant) ; chaque fluor garde $7 - 1 = 6$ électrons, soit $3$ doublets non liants : $6$ en tout (figure).\n3. **Vérifier** : autour de chaque fluor, $3$ doublets non liants et $1$ liant, soit $8$ électrons ; au total, $(1 + 6) \\times 2 = 14$ électrons.\n\n::: resultat\n$1$ doublet liant ; $6$ doublets non liants ; $8$ électrons autour de chaque fluor ; $14$ électrons de valence.\n:::\n\n::: attention Erreur fréquente\nOublier le doublet liant en comptant l'octet : il appartient aux deux atomes à la fois et compte pour chacun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x4_corrige.png",
+      "w": 320,
+      "h": 148
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Énergie de liaison en joules",
+     "partie": "L’énergie de liaison",
+     "enonce": "Convertir en joules l'énergie de la liaison $\\text{F–F}$. Écrire le résultat sous la forme $E = \\ldots \\times 10^{-19}$ J et saisir le nombre qui précède $\\times 10^{-19}$.",
+     "nature": "nombre",
+     "reponses": [
+      "2,56"
+     ],
+     "tolerance": 0.04,
+     "unite": "× 10⁻¹⁹ J",
+     "placeholder": "nombre",
+     "explication": "1. **La conversion** : $1$ eV $= 1{,}60 \\times 10^{-19}$ J ; pour passer des eV aux joules, on multiplie (figure).\n2. **Le calcul** : $E = 1{,}6 \\times 1{,}60 \\times 10^{-19}$ $= 2{,}56 \\times 10^{-19}$ J.\n3. **Contrôler l'ordre de grandeur** : une énergie de liaison de quelques eV vaut quelques $10^{-19}$ J : c'est cohérent.\n\n::: resultat\n$E \\approx 2{,}56 \\times 10^{-19}$ J.\n:::\n\n::: attention Erreur fréquente\nDiviser par $1{,}60 \\times 10^{-19}$ au lieu de multiplier : on trouverait un nombre immense, sans rapport avec l'énergie d'une seule liaison.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x5_corrige.png",
+      "w": 193,
+      "h": 138
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une liaison fragile",
+     "partie": "L’énergie de liaison",
+     "enonce": "Le difluor réagit avec presque toutes les espèces chimiques. Quelle explication l'énergie de sa liaison apporte-t-elle ?",
+     "choix": [
+      "Sa liaison $\\text{F–F}$ est peu solide ($1{,}6$ eV, contre $4{,}5$ eV pour $\\text{H–H}$) : il faut peu d'énergie pour séparer ses atomes.",
+      "Sa liaison $\\text{F–F}$ est une liaison triple, donc très difficile à rompre.",
+      "Rompre la liaison $\\text{F–F}$ libère beaucoup d'énergie, ce qui déclenche les réactions.",
+      "Le fluor est un gaz noble : sa couche externe est déjà pleine."
+     ],
+     "bonne": 0,
+     "explication": "1. **Comparer** : $1{,}6$ eV pour $\\text{F–F}$, contre $4{,}5$ eV pour $\\text{H–H}$ et $3{,}6$ eV pour $\\text{C–C}$ : la liaison $\\text{F–F}$ est la plus faible (figure).\n2. **Interpréter** : plus l'énergie de liaison est petite, plus la liaison est facile à rompre ; les molécules $\\text{F}_2$ se cassent donc très facilement et leurs atomes réagissent.\n3. **Écarter les autres** : la liaison est simple (le fluor ne forme qu'une liaison) ; rompre une liaison **demande** de l'énergie ; le fluor est dans la colonne $17$, pas $18$.\n\n::: resultat\nLa liaison $\\text{F–F}$, de $1{,}6$ eV seulement, se rompt facilement : le difluor est très réactif.\n:::\n\n::: attention Erreur fréquente\nCroire que rompre une liaison libère de l'énergie : il faut toujours en **fournir** ; c'est la formation des nouvelles liaisons qui en libère.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x6_corrige.png",
+      "w": 343,
+      "h": 128
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Ions et molécule",
+     "partie": "Les ions monoatomiques",
+     "enonce": "On compare le fluorure de sodium du dentifrice et le difluor. Cocher les affirmations vraies.",
+     "choix": [
+      "Le fluorure de sodium a pour formule $\\text{NaF}$ : un ion $\\text{Na}^{+}$ pour un ion $\\text{F}^{-}$.",
+      "Dans la molécule $\\text{F}_2$, chaque atome de fluor a gagné un électron.",
+      "Les ions $\\text{Na}^{+}$ et $\\text{F}^{-}$ ont la même configuration électronique, $1s^2\\,2s^2\\,2p^6$.",
+      "L'ion sodium possède $11$ électrons.",
+      "Dans $\\text{F}_2$, les deux atomes mettent en commun deux électrons, un chacun."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Le solide ionique** : $\\text{Na}^{+}$ ($+e$) et $\\text{F}^{-}$ ($-e$) se compensent un pour un : $\\text{NaF}$ (vrai) (figure).\n2. **Les ions** : le sodium ($Z = 11$) perd $1$ électron et garde $10$ électrons (l'affirmation « $11$ électrons » est fausse) ; le fluor ($Z = 9$) en gagne $1$ et en a $10$ : tous deux ont la configuration du néon, $1s^2\\,2s^2\\,2p^6$ (vrai).\n3. **La molécule** : dans $\\text{F}_2$, aucun atome ne gagne d'électron (faux) ; chacun apporte un électron au doublet liant, mis en commun (vrai).\n\n::: resultat\nVraies : la formule $\\text{NaF}$ ; la même configuration $1s^2\\,2s^2\\,2p^6$ pour $\\text{Na}^{+}$ et $\\text{F}^{-}$ ; la mise en commun de deux électrons, un par atome, dans $\\text{F}_2$.\n:::\n\n::: attention Erreur fréquente\nConfondre ion et molécule : dans un ion, l'atome a perdu ou gagné des électrons ; dans une molécule, les atomes restent neutres et **partagent** des électrons.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x7_corrige.png",
+      "w": 313,
+      "h": 150
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Des ions à 10 électrons",
+     "partie": "Liaisons et doublets avec Python",
+     "enonce": "On écrit le programme suivant pour des atomes proches du néon.\n\n```python\nions = {\"Na\": 11, \"F\": 9,\n        \"Mg\": 12, \"O\": 8}\nfor nom in ions:\n    Z = ions[nom]\n    charge = Z - 10\n    print(nom, charge, Z - charge)\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Le programme affiche quatre lignes, et le dernier nombre de chaque ligne vaut `10`.",
+      "Pour le fluor, il affiche `F -1 10` : l'ion fluorure porte la charge $-e$.",
+      "Une charge négative affichée correspond à un cation.",
+      "Le dernier nombre de chaque ligne est le nombre de protons de l'ion.",
+      "Pour le chlore ($Z = 17$), ce programme donnerait une charge fausse."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Suivre la boucle** : quatre atomes, donc quatre lignes : `Na 1 10`, `F -1 10`, `Mg 2 10` et `O -2 10` (figure).\n2. **Lire les nombres** : `charge = Z - 10` est la charge de l'ion, en $e$ ; `Z - charge` vaut toujours $10$ : c'est le nombre d'**électrons** de l'ion, pas de protons (faux) ; une charge négative correspond à un **anion** (faux).\n3. **La limite** : le programme vise toujours le néon ; pour le chlore, il afficherait `7`, alors que le gaz noble le plus proche est l'argon ($Z = 18$) et que l'ion est $\\text{Cl}^{-}$ (vrai).\n\n::: resultat\nVraies : quatre lignes terminées par `10` ; la ligne `F -1 10` ; une charge fausse pour le chlore.\n:::\n\n::: attention Erreur fréquente\nLire `Z - charge` comme un nombre de protons : le noyau ne change pas ($Z$ protons) ; c'est le nombre d'électrons qui devient $10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/502/x8_corrige.png",
+      "w": 355,
+      "h": 188
+     }
+    }
+   ]
+  }
+ ]
+}

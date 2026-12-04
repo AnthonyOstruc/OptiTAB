@@ -1,0 +1,578 @@
+{
+ "notion": 498,
+ "titre": "Mesures et incertitudes",
+ "parties": [
+  "Pourquoi une mesure varie",
+  "Exploiter une série de mesures",
+  "L’incertitude-type",
+  "Écrire un résultat de mesure",
+  "Comparer à une valeur de référence",
+  "Exploiter une série avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Erreurs et séries de mesures",
+   "intro": "Une règle cassée, un GPS de randonnée, la tension d'une pile, l'histogramme d'une résistance, deux méthodes pour une vitesse.",
+   "duree": 8,
+   "parties": [
+    "Pourquoi une mesure varie",
+    "Exploiter une série de mesures"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une règle cassée",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "Le bout d'une règle est cassé : la règle commence maintenant à la graduation $3$ mm. Pour mesurer des objets, un élève place le bout cassé contre une extrémité de l'objet et lit la graduation en face de l'autre extrémité. Quelle erreur commet-il ?",
+     "choix": [
+      "Une erreur aléatoire, qui disperse ses mesures",
+      "Une erreur systématique, qui décale toutes ses mesures",
+      "Aucune erreur, car la règle est graduée en millimètres",
+      "Une valeur aberrante, qu'il suffit de supprimer"
+     ],
+     "bonne": 1,
+     "explication": "1. **Ce qui se passe** : l'objet commence en face de la graduation $3$ mm et non du zéro ; un objet de $45$ mm se termine en face de la graduation $48$ mm (figure).\n2. **Effet sur chaque mesure** : toutes les longueurs lues sont trop grandes de $3$ mm, toujours dans le même sens.\n3. **Nature de l'erreur** : une erreur qui décale toutes les mesures dans le même sens est une erreur systématique ; la méthode n'est pas juste.\n\n::: resultat\nUne erreur systématique : chaque longueur lue est trop grande de $3$ mm.\n:::\n\n::: attention Erreur fréquente\nCroire que refaire plusieurs fois la mesure corrige le problème : répéter réduit l'effet des erreurs aléatoires, jamais celui d'un décalage ; il faut retrancher $3$ mm ou partir d'une graduation entière.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/a1_corrige.png",
+      "w": 382,
+      "h": 180
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un GPS de randonnée",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "Pour un même point d'un sentier, un GPS de randonnée donne cinq positions très proches les unes des autres, mais toutes situées à environ $40$ m au nord de la position exacte. Ce GPS est fidèle mais pas juste.",
+     "reponse": true,
+     "explication": "1. **Dispersion** : les cinq positions sont groupées : les erreurs aléatoires sont faibles, la méthode est **fidèle** (figure).\n2. **Décalage** : toutes les positions sont décalées dans la même direction, de $40$ m environ : il y a une erreur systématique, la méthode n'est **pas juste**.\n3. **Conclusion** : fidèle (peu de dispersion) mais pas juste (décalage moyen important).\n\n::: resultat\nVrai : le GPS est fidèle mais pas juste.\n:::\n\n::: attention Erreur fréquente\nPenser qu'un appareil qui donne toujours presque la même valeur est forcément juste : la fidélité concerne la dispersion, la justesse le décalage par rapport à la valeur de référence.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/a2_corrige.png",
+      "w": 324,
+      "h": 210
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La tension d'une pile",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Cinq mesures de la tension aux bornes d'une pile donnent, en volts : $1{,}52$ ; $1{,}55$ ; $1{,}53$ ; $1{,}56$ ; $1{,}54$. Calculer l'écart-type expérimental $\\sigma$ de cette série, en volts. Donnée : $\\sigma = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^{2}}{n - 1}}$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,016"
+     ],
+     "tolerance": 0.0006,
+     "unite": "V",
+     "placeholder": "écart-type",
+     "explication": "1. **Moyenne** : $\\bar{U}$ $= \\dfrac{1{,}52 + 1{,}55 + 1{,}53 + 1{,}56 + 1{,}54}{5}$ $= 1{,}54$ V.\n2. **Écarts au carré** : $(-0{,}02)^{2} + 0{,}01^{2} + (-0{,}01)^{2} + 0{,}02^{2} + 0^{2}$ $= 0{,}0010$ V$^{2}$ (figure).\n3. **Écart-type** : on divise par $n - 1 = 4$, puis on prend la racine : $\\sigma = \\sqrt{\\dfrac{0{,}0010}{4}} = 0{,}016$ V ; c'est la ligne $s_x$ de la calculatrice.\n\n::: resultat\n$\\sigma \\approx 0{,}016$ V.\n:::\n\n::: attention Erreur fréquente\nDiviser par $n = 5$ au lieu de $n - 1 = 4$ : on obtient $0{,}014$ V (ligne $\\sigma_x$ de la calculatrice), qui n'est pas l'écart-type expérimental du cours.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/a3_corrige.png",
+      "w": 361,
+      "h": 242
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "L'histogramme d'une résistance",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Des élèves ont mesuré $40$ fois la résistance d'un même conducteur ohmique, avec plusieurs ohmmètres. La figure donne l'histogramme de leurs résultats. Associer chaque question à sa réponse.",
+     "figure": {
+      "src": "/quiz/498/a4_enonce.png",
+      "w": 314,
+      "h": 216
+     },
+     "gauche": [
+      "Nombre total de mesures",
+      "Effectif de la classe la plus fréquente",
+      "Nombre de mesures inférieures à $47{,}0$ $\\Omega$",
+      "Nombre de mesures supérieures ou égales à $47{,}2$ $\\Omega$"
+     ],
+     "droite": [
+      "$40$",
+      "$13$",
+      "$7$",
+      "$9$"
+     ],
+     "explication": "1. **Effectifs** : on lit la hauteur de chaque rectangle : $2$, $5$, $11$, $13$, $7$ et $2$ mesures (figure).\n2. **Total** : $2 + 5 + 11 + 13 + 7 + 2 = 40$ ; la classe la plus fréquente, de $47{,}1$ à $47{,}2$ $\\Omega$, contient $13$ mesures.\n3. **Sous $47{,}0$ $\\Omega$** : les deux premières classes, $2 + 5 = 7$ mesures ; **à partir de $47{,}2$ $\\Omega$** : les deux dernières, $7 + 2 = 9$ mesures.\n\n::: resultat\nTotal : $40$ ; classe la plus fréquente : $13$ ; sous $47{,}0$ $\\Omega$ : $7$ ; à partir de $47{,}2$ $\\Omega$ : $9$.\n:::\n\n::: attention Erreur fréquente\nLire l'effectif sur l'axe horizontal ou compter les rectangles : l'effectif d'une classe est la **hauteur** de son rectangle, lue sur l'axe vertical.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/a4_corrige.png",
+      "w": 314,
+      "h": 274
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Deux méthodes pour la vitesse d'un chariot",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "On mesure $12$ fois la vitesse d'un même chariot avec deux méthodes ; chaque point de la figure est un résultat. La valeur de référence, $1{,}50\\ \\text{m}\\cdot\\text{s}^{-1}$, a été obtenue avec un capteur beaucoup plus précis. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/498/a5_enonce.png",
+      "w": 401,
+      "h": 205
+     },
+     "choix": [
+      "La méthode 1 est plus fidèle que la méthode 2",
+      "La méthode 1 est juste",
+      "Les résultats de la méthode 2 ont un écart-type plus grand que ceux de la méthode 1",
+      "Faire plus de mesures avec la méthode 1 la rendrait juste",
+      "La méthode 1 présente une erreur systématique"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Méthode 1** : points serrés, donc peu de dispersion : elle est fidèle ; mais ils sont tous autour de $1{,}42\\ \\text{m}\\cdot\\text{s}^{-1}$, décalés de la référence : erreur systématique, méthode pas juste (figure).\n2. **Méthode 2** : points étalés de part et d'autre de $1{,}50\\ \\text{m}\\cdot\\text{s}^{-1}$ : juste en moyenne mais peu fidèle ; sa dispersion, donc son écart-type, est plus grande.\n3. **Répéter les mesures** : cela diminue l'effet des erreurs aléatoires, pas le décalage de la méthode 1 : elle resterait fausse en moyenne.\n\n::: resultat\nJustes : méthode 1 plus fidèle, écart-type plus grand pour la méthode 2, erreur systématique pour la méthode 1.\n:::\n\n::: attention Erreur fréquente\nChoisir la méthode 1 parce que ses résultats « se ressemblent » : des résultats très groupés peuvent être tous faux de la même quantité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/a5_corrige.png",
+      "w": 420,
+      "h": 253
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Incertitude-type et écriture d'un résultat",
+   "intro": "Une balance de cuisine, une hausse de température, la vidange d'une bouteille, l'huile d'olive, cinq comptes rendus.",
+   "duree": 8,
+   "parties": [
+    "L’incertitude-type",
+    "Écrire un résultat de mesure"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une balance de cuisine",
+     "partie": "L’incertitude-type",
+     "enonce": "Une balance de cuisine à aiguille est graduée de $5$ g en $5$ g. On pèse une seule fois un paquet de farine. Quelle est l'incertitude-type de lecture ? Donnée : lecture sur une échelle graduée : $u = \\dfrac{\\text{une graduation}}{\\sqrt{12}}$.",
+     "choix": [
+      "$5$ g",
+      "$1{,}4$ g",
+      "$2{,}9$ g",
+      "$0{,}42$ g"
+     ],
+     "bonne": 1,
+     "explication": "1. **Type d'évaluation** : une seule mesure, donc évaluation de type B, avec la formule fournie.\n2. **Calcul** : une graduation vaut $5$ g : $u = \\dfrac{5}{\\sqrt{12}} = 1{,}4$ g (figure).\n3. **Contrôle** : l'incertitude-type est plus petite qu'une graduation, ce qui est cohérent avec une lecture « à la graduation la plus proche ».\n\n::: resultat\n$u \\approx 1{,}4$ g.\n:::\n\n::: attention Erreur fréquente\nPrendre la graduation entière ($5$ g) comme incertitude-type, ou diviser par $12$ au lieu de $\\sqrt{12}$ ($0{,}42$ g).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/b1_corrige.png",
+      "w": 340,
+      "h": 153
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La hausse de température d'une eau",
+     "partie": "L’incertitude-type",
+     "enonce": "On chauffe de l'eau : la température passe de $\\theta_1 = 18{,}0$ °C à $\\theta_2 = 43{,}0$ °C, chaque lecture ayant une incertitude-type de $0{,}3$ °C. L'incertitude-type sur la hausse $\\Delta\\theta = \\theta_2 - \\theta_1$ vaut $0{,}6$ °C. Donnée : pour une différence, $u(\\Delta\\theta) = \\sqrt{u(\\theta_1)^{2} + u(\\theta_2)^{2}}$.",
+     "reponse": false,
+     "explication": "1. **Formule fournie** : pour une différence, ce sont les **carrés** des incertitudes-types qui s'ajoutent.\n2. **Calcul** : $u(\\Delta\\theta) = \\sqrt{0{,}3^{2} + 0{,}3^{2}} = \\sqrt{0{,}18}$ $= 0{,}42$ °C, arrondie à $0{,}4$ °C (figure).\n3. **Comparaison** : $0{,}6$ °C serait la simple somme $0{,}3 + 0{,}3$ ; le vrai résultat est plus petit, car il est peu probable que les deux erreurs aillent dans le même sens.\n\n::: resultat\nFaux : $u(\\Delta\\theta) \\approx 0{,}4$ °C, pas $0{,}6$ °C.\n:::\n\n::: attention Erreur fréquente\nAdditionner les incertitudes-types : la formule ajoute leurs carrés, puis prend la racine.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/b2_corrige.png",
+      "w": 380,
+      "h": 207
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La vidange d'une bouteille",
+     "partie": "L’incertitude-type",
+     "enonce": "Neuf mesures de la durée de vidange d'une bouteille percée donnent une moyenne de $38{,}6$ s et un écart-type $\\sigma = 0{,}27$ s. Quelle est l'incertitude-type sur la durée moyenne, en secondes ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,09"
+     ],
+     "tolerance": 0.004,
+     "unite": "s",
+     "placeholder": "incertitude-type",
+     "explication": "1. **Type A** : la durée est la moyenne de $n = 9$ mesures indépendantes : $u(\\bar{t}) = \\dfrac{\\sigma}{\\sqrt{n}}$.\n2. **Calcul** : $u(\\bar{t}) = \\dfrac{0{,}27}{\\sqrt{9}} = \\dfrac{0{,}27}{3} = 0{,}09$ s (figure).\n3. **Interprétation** : la moyenne de neuf mesures est trois fois plus précise qu'une mesure isolée ; on écrit $t = 38{,}60 \\pm 0{,}09$ s.\n\n::: resultat\n$u(\\bar{t}) = 0{,}09$ s.\n:::\n\n::: attention Erreur fréquente\nDiviser par $n = 9$ au lieu de $\\sqrt{9} = 3$ : on trouve $0{,}03$ s, une incertitude trois fois trop petite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/b3_corrige.png",
+      "w": 433,
+      "h": 184
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La masse volumique de l'huile d'olive",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "Huit mesures de la masse volumique d'une huile d'olive ont été faites. Remettre dans l'ordre les étapes qui mènent à l'écriture du résultat.",
+     "etapes": [
+      "Calculer la moyenne et l'écart-type des huit valeurs : $0{,}9137$ et $0{,}0119$ g/mL",
+      "Diviser l'écart-type par $\\sqrt{8}$ : $u = 0{,}00421$ g/mL",
+      "Garder un seul chiffre significatif pour l'incertitude : $u = 0{,}004$ g/mL",
+      "Arrondir la moyenne au millième, comme l'incertitude : $0{,}914$ g/mL",
+      "Écrire $\\rho = 0{,}914 \\pm 0{,}004$ g/mL"
+     ],
+     "explication": "1. **Exploiter la série** : moyenne et écart-type, à la calculatrice ou au tableur.\n2. **Incertitude-type de type A** : $u = \\dfrac{0{,}0119}{\\sqrt{8}} = 0{,}00421$ g/mL.\n3. **Arrondis** : un chiffre significatif pour $u$ ($0{,}004$, chiffre des millièmes), puis la valeur à la même position : $0{,}914$ (figure).\n4. **Écriture** : valeur, incertitude et unité : $\\rho = 0{,}914 \\pm 0{,}004$ g/mL.\n\n::: resultat\nMoyenne et écart-type, $u = \\dfrac{\\sigma}{\\sqrt{n}}$, arrondi de $u$, arrondi de la valeur, écriture avec l'unité.\n:::\n\n::: attention Erreur fréquente\nArrondir la valeur avant de connaître l'incertitude : c'est la position du chiffre de $u$ qui fixe le nombre de décimales de la valeur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/b4_corrige.png",
+      "w": 390,
+      "h": 230
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Cinq comptes rendus de TP",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "Voici cinq résultats relevés dans des comptes rendus de travaux pratiques. Cocher ceux qui sont écrits correctement.",
+     "choix": [
+      "$v = 12{,}4 \\pm 0{,}3\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$m = 250{,}0 \\pm 0{,}2$ g",
+      "$v = 12{,}43 \\pm 0{,}3\\ \\text{m}\\cdot\\text{s}^{-1}$",
+      "$d = (1{,}52 \\pm 0{,}04) \\times 10^{3}$ m",
+      "$U = 4{,}51 \\pm 0{,}12$ V"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Règle** : l'incertitude a **un** chiffre significatif et la valeur s'arrête à la même position décimale, avec l'unité.\n2. **Correctes** : $12{,}4 \\pm 0{,}3$ (dixièmes et dixièmes), $250{,}0 \\pm 0{,}2$ (le zéro des dixièmes est utile), $(1{,}52 \\pm 0{,}04) \\times 10^{3}$ (centièmes et centièmes, puissance de dix en facteur commun) (figure).\n3. **Incorrectes** : $12{,}43 \\pm 0{,}3$ garde un chiffre noyé dans l'incertitude ; $4{,}51 \\pm 0{,}12$ donne deux chiffres significatifs à l'incertitude ($4{,}5 \\pm 0{,}1$ V).\n\n::: resultat\nCorrectes : $v = 12{,}4 \\pm 0{,}3\\ \\text{m}\\cdot\\text{s}^{-1}$, $m = 250{,}0 \\pm 0{,}2$ g et $d = (1{,}52 \\pm 0{,}04) \\times 10^{3}$ m.\n:::\n\n::: attention Erreur fréquente\nSupprimer le zéro de $250{,}0$ : il indique que la valeur est connue au dixième près, comme l'incertitude.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/b5_corrige.png",
+      "w": 408,
+      "h": 197
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Comparer et programmer",
+   "intro": "La masse volumique de l'eau, deux groupes et une référence, la focale d'une lentille, des expressions Python, quatre groupes et le cuivre.",
+   "duree": 8,
+   "parties": [
+    "Comparer à une valeur de référence",
+    "Exploiter une série avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La masse volumique de l'eau",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Un élève mesure la masse volumique de l'eau à $20$ °C : $\\rho = 1{,}012$ g/mL avec $u(\\rho) = 0{,}006$ g/mL. La valeur de référence est $0{,}998$ g/mL. Que conclure ? Donnée : écart normalisé $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$ ; le résultat est compatible avec la référence si $z \\leq 2$.",
+     "choix": [
+      "$z \\approx 0{,}43$ : le résultat est compatible avec la référence",
+      "$z \\approx 2{,}3$ : le résultat est compatible avec la référence",
+      "$z \\approx 2{,}3$ : le résultat n'est pas compatible avec la référence",
+      "$z \\approx 0{,}014$ : le résultat est compatible avec la référence"
+     ],
+     "bonne": 2,
+     "explication": "1. **Écart** : $|1{,}012 - 0{,}998| = 0{,}014$ g/mL, toujours positif.\n2. **Écart normalisé** : $z = \\dfrac{0{,}014}{0{,}006} = 2{,}3$, sans unité (figure).\n3. **Conclusion** : $z > 2$ : le résultat n'est pas compatible ; il faut chercher une erreur systématique (balance mal tarée, lecture du volume…).\n\n::: resultat\n$z \\approx 2{,}3 > 2$ : résultat non compatible avec la référence.\n:::\n\n::: attention Erreur fréquente\nJuger sur l'écart seul ($0{,}014$, « très petit ») ou inverser la fraction ($\\dfrac{0{,}006}{0{,}014} = 0{,}43$) : on divise toujours l'écart par l'incertitude-type.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/c1_corrige.png",
+      "w": 352,
+      "h": 201
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La capacité thermique massique de l'eau",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Deux groupes mesurent la capacité thermique massique de l'eau, dont la valeur de référence est $4{,}18\\ \\text{kJ}\\cdot\\text{kg}^{-1}\\cdot\\text{°C}^{-1}$. Groupe A : $4{,}05 \\pm 0{,}08$ ; groupe B : $4{,}12 \\pm 0{,}02$ (même unité). Le résultat du groupe B, plus proche de la référence, est compatible avec elle, contrairement à celui du groupe A. Donnée : écart normalisé $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$ ; le résultat est compatible avec la référence si $z \\leq 2$.",
+     "reponse": false,
+     "explication": "1. **Groupe A** : $z_A = \\dfrac{|4{,}05 - 4{,}18|}{0{,}08} = \\dfrac{0{,}13}{0{,}08}$ $= 1{,}6 \\leq 2$ : compatible.\n2. **Groupe B** : $z_B = \\dfrac{|4{,}12 - 4{,}18|}{0{,}02} = \\dfrac{0{,}06}{0{,}02}$ $= 3{,}0 > 2$ : non compatible (figure).\n3. **Conclusion** : c'est l'inverse de l'affirmation ; le groupe B est précis, mais un décalage subsiste, signe probable d'une erreur systématique (pertes thermiques…).\n\n::: resultat\nFaux : le groupe A est compatible ($z = 1{,}6$), le groupe B ne l'est pas ($z = 3{,}0$).\n:::\n\n::: attention Erreur fréquente\nComparer les écarts sans tenir compte des incertitudes : un écart de $0{,}06$ peut être trop grand pour une mesure très précise.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/c2_corrige.png",
+      "w": 366,
+      "h": 220
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La distance focale d'une lentille",
+     "partie": "Exploiter une série avec Python",
+     "enonce": "Huit mesures de la distance focale d'une lentille, en centimètres, sont exploitées par ce programme. Quel nombre affiche-t-il ?\n\n```python\nfrom math import sqrt\nf = [25.3, 25.1, 25.6, 25.2,\n     25.4, 25.5, 25.2, 25.3]\nn = len(f)\nm = sum(f) / n\ns = 0\nfor x in f:\n    s = s + (x - m)**2\nsigma = sqrt(s / (n - 1))\nprint(round(sigma / sqrt(n), 2))\n```",
+     "nature": "nombre",
+     "reponses": [
+      "0,06"
+     ],
+     "tolerance": 0.004,
+     "unite": "",
+     "placeholder": "nombre affiché",
+     "explication": "1. **Moyenne** : `m` $= \\dfrac{202{,}6}{8} = 25{,}325$ cm.\n2. **Écart-type** : la boucle additionne les carrés des écarts ($0{,}195$) ; `sigma` $= \\sqrt{\\dfrac{0{,}195}{7}} = 0{,}167$ cm (figure).\n3. **Affichage** : `sigma / sqrt(n)` est l'incertitude-type de type A : $\\dfrac{0{,}167}{\\sqrt{8}} = 0{,}059$, arrondie par `round` à $0{,}06$.\n\n::: resultat\nLe programme affiche $0{,}06$ (incertitude-type sur la moyenne, en cm).\n:::\n\n::: attention Erreur fréquente\nS'arrêter à l'écart-type ($0{,}17$) : la dernière ligne le divise encore par $\\sqrt{n}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/c3_corrige.png",
+      "w": 352,
+      "h": 174
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire des expressions Python",
+     "partie": "Exploiter une série avec Python",
+     "enonce": "Dans un programme, `L` est la liste des $n$ mesures, `m` leur moyenne, `s` la somme des carrés des écarts à la moyenne, `sigma` l'écart-type, `u` l'incertitude-type et `ref` la valeur de référence. Associer chaque expression à ce qu'elle calcule.",
+     "gauche": [
+      "`sum(L) / len(L)`",
+      "`sqrt(s / (n - 1))`",
+      "`sigma / sqrt(n)`",
+      "`abs(m - ref) / u`"
+     ],
+     "droite": [
+      "La moyenne de la série",
+      "L'écart-type $\\sigma$",
+      "L'incertitude-type de type A",
+      "L'écart normalisé $z$"
+     ],
+     "explication": "1. **Moyenne** : `sum(L)` additionne les mesures et `len(L)` les compte.\n2. **Écart-type** : on divise la somme des carrés des écarts par $n - 1$, puis on prend la racine (figure).\n3. **Incertitude-type** : `sigma / sqrt(n)` applique $u(\\bar{x}) = \\dfrac{\\sigma}{\\sqrt{n}}$.\n4. **Écart normalisé** : `abs` donne la valeur absolue de l'écart, que l'on divise par `u`.\n\n::: resultat\nMoyenne : `sum(L) / len(L)` ; écart-type : `sqrt(s / (n - 1))` ; incertitude-type : `sigma / sqrt(n)` ; écart normalisé : `abs(m - ref) / u`.\n:::\n\n::: attention Erreur fréquente\nConfondre `sqrt(s / (n - 1))` et `sigma / sqrt(n)` : la première mesure la dispersion des mesures, la seconde la précision de leur moyenne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/c4_corrige.png",
+      "w": 408,
+      "h": 168
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Quatre groupes et le cuivre",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Quatre groupes ont mesuré la masse volumique du cuivre (référence : $8{,}96$ g/cm³). Chaque couple contient un résultat et son incertitude-type.\n\n```python\nref = 8.96\nres = [(8.90, 0.04), (9.12, 0.05),\n       (8.95, 0.01), (8.70, 0.20)]\nfor m, u in res:\n    z = abs(m - ref) / u\n    print(round(z, 1), z <= 2)\n```\n\nIl affiche `1.5 True`, `3.2 False`, `1.0 True` et `1.3 True`. Cocher les affirmations justes.",
+     "choix": [
+      "Trois groupes sur quatre ont un résultat compatible avec la référence",
+      "Le groupe 4, le plus éloigné de la référence, a un résultat non compatible",
+      "Le groupe 2 doit chercher une erreur systématique dans son protocole",
+      "La variable z n'a pas d'unité",
+      "Le programme affiche True quand l'écart dépasse deux incertitudes-types"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le test** : `z <= 2` vaut `True` quand l'écart est **au plus** deux incertitudes-types, c'est-à-dire quand le résultat est compatible : l'affirmation « `True` quand l'écart dépasse deux incertitudes-types » est fausse.\n2. **Bilan** : `True` pour les groupes 1, 3 et 4 : trois résultats compatibles ; le groupe 2 ($z = 3{,}2$) doit examiner son protocole (figure).\n3. **Groupe 4** : il est le plus loin ($0{,}26$ g/cm³), mais son incertitude est grande : $z = 1{,}3$, compatible.\n4. **Unité** : $z$ est le quotient de deux grandeurs de même unité : il n'en a pas.\n\n::: resultat\nJustes : trois groupes compatibles, erreur systématique à chercher pour le groupe 2, $z$ sans unité.\n:::\n\n::: attention Erreur fréquente\nPenser que le résultat le plus éloigné est forcément le « plus faux » : c'est $z$, l'écart rapporté à l'incertitude, qui décide.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/c5_corrige.png",
+      "w": 422,
+      "h": 195
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une statuette en argent massif ?",
+   "intro": "Une épreuve en 8 questions : erreur systématique, moyenne, incertitudes de type A et B, incertitude composée, écriture du résultat, comparaison à deux références, programme Python.",
+   "duree": 30,
+   "parties": [
+    "Pourquoi une mesure varie",
+    "Exploiter une série de mesures",
+    "L’incertitude-type",
+    "Écrire un résultat de mesure",
+    "Comparer à une valeur de référence",
+    "Exploiter une série avec Python"
+   ],
+   "contexte": "Un antiquaire veut savoir si une petite statuette est en argent massif. Six groupes d'élèves la pèsent, chacun avec une balance différente ; ils trouvent, en grammes : $125{,}3$ ; $125{,}6$ ; $125{,}4$ ; $125{,}8$ ; $125{,}5$ ; $125{,}4$. Pour mesurer son volume, on la plonge dans une éprouvette graduée de $0{,}5$ mL en $0{,}5$ mL, contenant de l'eau : le niveau passe de $V_1 = 50{,}0$ mL à $V_2 = 62{,}0$ mL (figure). La masse volumique de la statuette est $\\rho = \\dfrac{m}{V}$.\n\nDonnées : $1$ mL $= 1$ cm³ ; masses volumiques de référence : argent $10{,}5$ g/cm³, maillechort (alliage d'imitation) $8{,}7$ g/cm³.\nFormules : lecture d'une graduation : $u = \\dfrac{\\text{graduation}}{\\sqrt{12}}$ ; différence : $u(V) = \\sqrt{u(V_1)^{2} + u(V_2)^{2}}$ ; quotient : $\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\dfrac{u(m)}{m}\\right)^{2} + \\left(\\dfrac{u(V)}{V}\\right)^{2}}$ ; écart normalisé $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$, compatible si $z \\leq 2$.",
+   "contexte_figure": {
+    "src": "/quiz/498/ex_enonce.png",
+    "w": 310,
+    "h": 385
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une bulle d'air",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "Lors de la mesure du volume, une bulle d'air reste accrochée sous la statuette. Quel est l'effet de cette bulle ?",
+     "choix": [
+      "Une erreur aléatoire : la masse volumique trouvée est plus dispersée",
+      "Une erreur systématique : le volume lu est trop grand, la masse volumique trouvée trop petite",
+      "Une erreur systématique : le volume lu est trop petit, la masse volumique trouvée trop grande",
+      "Aucun effet, car l'air est très léger"
+     ],
+     "bonne": 1,
+     "explication": "1. **Effet sur le niveau** : la bulle occupe un volume sous l'eau ; le niveau monte de la statuette **plus** la bulle : $V_2$ est trop grand (figure).\n2. **Effet sur $\\rho$** : $\\rho = \\dfrac{m}{V}$ ; avec un volume trop grand, la masse volumique calculée est trop petite.\n3. **Nature de l'erreur** : si la bulle reste à chaque mesure, toutes les mesures sont décalées dans le même sens : erreur systématique.\n\n::: resultat\nErreur systématique : volume trop grand, masse volumique sous-estimée.\n:::\n\n::: attention Erreur fréquente\nPenser que la légèreté de l'air rend la bulle sans effet : ce n'est pas sa masse qui compte ici, mais le volume d'eau qu'elle déplace.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x1_corrige.png",
+      "w": 370,
+      "h": 388
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "La masse moyenne",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Calculer, en grammes, la moyenne $\\bar{m}$ des six pesées.",
+     "nature": "nombre",
+     "reponses": [
+      "125,5"
+     ],
+     "tolerance": 0.02,
+     "unite": "g",
+     "placeholder": "masse moyenne",
+     "explication": "1. **Somme** : $125{,}3 + 125{,}6 + 125{,}4 + 125{,}8 + 125{,}5 + 125{,}4$ $= 753{,}0$ g.\n2. **Division** par le nombre de pesées, $n = 6$ : $\\bar{m} = \\dfrac{753{,}0}{6} = 125{,}5$ g (figure).\n3. **Contrôle** : la moyenne est bien au milieu des valeurs, entre $125{,}3$ et $125{,}8$ g.\n\n::: resultat\n$\\bar{m} = 125{,}5$ g.\n:::\n\n::: attention Erreur fréquente\nDiviser par $5$ (on trouve $150{,}6$ g, hors de la série) ou prendre le milieu des deux valeurs extrêmes ($125{,}55$ g).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x2_corrige.png",
+      "w": 304,
+      "h": 162
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "L'incertitude-type sur la masse",
+     "partie": "L’incertitude-type",
+     "enonce": "La calculatrice donne, pour les six pesées, un écart-type $\\sigma = 0{,}18$ g. Quelle est l'incertitude-type $u(m)$ sur la masse moyenne ?",
+     "choix": [
+      "$0{,}18$ g",
+      "$0{,}07$ g",
+      "$0{,}03$ g",
+      "$0{,}05$ g"
+     ],
+     "bonne": 1,
+     "explication": "1. **Type A** : la masse retenue est la moyenne de $n = 6$ pesées indépendantes : $u(\\bar{m}) = \\dfrac{\\sigma}{\\sqrt{n}}$.\n2. **Calcul** : $u(m) = \\dfrac{0{,}18}{\\sqrt{6}} = 0{,}073$ g, soit $0{,}07$ g avec un chiffre significatif (figure).\n3. **Les autres valeurs** : $0{,}18$ g est l'écart-type lui-même ; $0{,}03$ g vient d'une division par $6$ ; $0{,}05$ g de la formule de lecture d'une graduation, qui ne s'applique pas à une série.\n\n::: resultat\n$u(m) \\approx 0{,}07$ g.\n:::\n\n::: attention Erreur fréquente\nPrendre l'écart-type pour l'incertitude sur la moyenne : $\\sigma$ décrit la dispersion d'une pesée isolée, la moyenne de six pesées est plus précise.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x3_corrige.png",
+      "w": 371,
+      "h": 148
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'incertitude-type sur le volume",
+     "partie": "L’incertitude-type",
+     "enonce": "Le volume de la statuette est $V = V_2 - V_1 = 12{,}0$ mL. Calculer, en millilitres, son incertitude-type $u(V)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,2"
+     ],
+     "tolerance": 0.01,
+     "unite": "mL",
+     "placeholder": "incertitude-type",
+     "explication": "1. **Chaque lecture (type B)** : une graduation vaut $0{,}5$ mL : $u(V_1) = u(V_2) = \\dfrac{0{,}5}{\\sqrt{12}} = 0{,}144$ mL.\n2. **Différence** : $u(V) = \\sqrt{0{,}144^{2} + 0{,}144^{2}} = 0{,}204$ mL (figure).\n3. **Arrondi** : un chiffre significatif : $u(V) = 0{,}2$ mL.\n\n::: resultat\n$u(V) \\approx 0{,}2$ mL.\n:::\n\n::: attention Erreur fréquente\nAdditionner les deux incertitudes ($0{,}29$ mL) ou n'en compter qu'une ($0{,}14$ mL) : le volume vient de **deux** lectures, dont on ajoute les carrés.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x4_corrige.png",
+      "w": 333,
+      "h": 150
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Incertitudes relatives",
+     "partie": "L’incertitude-type",
+     "enonce": "On retient $m = 125{,}5$ g avec $u(m) = 0{,}07$ g, et $V = 12{,}0$ mL avec $u(V) = 0{,}2$ mL ; d'où $\\rho = 10{,}46$ g/cm³. Cocher les affirmations justes.",
+     "choix": [
+      "L'incertitude relative sur la masse vaut environ $0{,}06\\ \\%$",
+      "L'incertitude relative sur le volume vaut environ $1{,}7\\ \\%$",
+      "Pour mesurer la masse volumique plus précisément, il faut d'abord une balance plus précise",
+      "L'incertitude-type $u(\\rho)$ vaut environ $0{,}2$ g/cm³",
+      "$\\dfrac{u(\\rho)}{\\rho}$ s'obtient en additionnant les deux incertitudes relatives"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Incertitudes relatives** : $\\dfrac{0{,}07}{125{,}5} = 0{,}056\\ \\%$ pour la masse ; $\\dfrac{0{,}2}{12{,}0} = 1{,}7\\ \\%$ pour le volume (figure).\n2. **Quotient** : on ajoute les **carrés** : $\\dfrac{u(\\rho)}{\\rho} = \\sqrt{0{,}00056^{2} + 0{,}017^{2}}$ $= 1{,}7\\ \\%$, d'où $u(\\rho) = 0{,}017 \\times 10{,}46 = 0{,}18$ g/cm³, environ $0{,}2$ g/cm³.\n3. **Ce qui limite la précision** : c'est le volume, trente fois moins précis que la masse ; une meilleure balance ne changerait presque rien, une éprouvette plus fine, si.\n\n::: resultat\nJustes : $0{,}06\\ \\%$ sur la masse, $1{,}7\\ \\%$ sur le volume, $u(\\rho) \\approx 0{,}2$ g/cm³.\n:::\n\n::: attention Erreur fréquente\nAdditionner les incertitudes relatives : la formule fournie ajoute leurs carrés ; et le terme le plus grand impose presque seul le résultat.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x5_corrige.png",
+      "w": 386,
+      "h": 175
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Écrire la masse volumique",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "La calculatrice affiche $\\rho = 10{,}458333$ g/cm³ et $u(\\rho) = 0{,}1780$ g/cm³. Quelle écriture du résultat est correcte ?",
+     "choix": [
+      "$\\rho = 10{,}458333 \\pm 0{,}1780$ g/cm³",
+      "$\\rho = 10{,}5 \\pm 0{,}2$ g/cm³",
+      "$\\rho = 10{,}46 \\pm 0{,}2$ g/cm³",
+      "$\\rho = 10 \\pm 0{,}2$ g/cm³"
+     ],
+     "bonne": 1,
+     "explication": "1. **Incertitude** : un chiffre significatif : $0{,}1780 \\to 0{,}2$ g/cm³, chiffre des dixièmes.\n2. **Valeur** : arrondie au dixième, comme l'incertitude : $10{,}458333 \\to 10{,}5$ g/cm³ (figure).\n3. **Écriture** : $\\rho = 10{,}5 \\pm 0{,}2$ g/cm³ ; les autres écritures gardent trop de chiffres ($10{,}46$, $10{,}458333$) ou en perdent ($10$).\n\n::: resultat\n$\\rho = 10{,}5 \\pm 0{,}2$ g/cm³.\n:::\n\n::: attention Erreur fréquente\nRecopier tous les chiffres de la calculatrice : au-delà du dixième, ils sont noyés dans l'incertitude et n'ont aucun sens.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x6_corrige.png",
+      "w": 380,
+      "h": 130
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Argent ou imitation ?",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "On compare le résultat aux masses volumiques de l'argent ($10{,}5$ g/cm³) et du maillechort ($8{,}7$ g/cm³). Que conclure ?",
+     "choix": [
+      "Compatible avec l'argent ($z < 1$), pas avec le maillechort ($z > 2$)",
+      "Compatible avec l'argent et avec le maillechort",
+      "Compatible avec le maillechort seulement",
+      "Compatible avec aucun des deux : un écart non nul suffit pour conclure"
+     ],
+     "bonne": 0,
+     "explication": "1. **Argent** : $z = \\dfrac{|10{,}46 - 10{,}5|}{0{,}18} = 0{,}2$ : bien inférieur à $2$, compatible.\n2. **Maillechort** : $z = \\dfrac{|10{,}46 - 8{,}7|}{0{,}18} = 9{,}8$ : très supérieur à $2$, non compatible (figure).\n3. **Conclusion** : la mesure est en accord avec une statuette en argent massif et écarte le maillechort ; avec les valeurs arrondies ($10{,}5 \\pm 0{,}2$), on trouve $z = 0$ et $z = 9$ : même conclusion.\n\n::: resultat\nCompatible avec l'argent, pas avec le maillechort.\n:::\n\n::: attention Erreur fréquente\nExiger une égalité parfaite avec la référence : une mesure n'est jamais exacte, on juge l'écart en le comparant à l'incertitude-type.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x7_corrige.png",
+      "w": 361,
+      "h": 254
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une septième pesée",
+     "partie": "Exploiter une série avec Python",
+     "enonce": "Un septième groupe pèse la statuette sur une balance mal tarée et trouve $127{,}5$ g. On exploite la série avec et sans cette valeur.\n\n```python\nfrom math import sqrt\ndef bilan(L):\n    n = len(L)\n    m = sum(L) / n\n    s = 0\n    for x in L:\n        s = s + (x - m)**2\n    u = sqrt(s / (n - 1)) / sqrt(n)\n    print(round(m, 2), round(u, 2))\nM = [125.3, 125.6, 125.4,\n     125.8, 125.5, 125.4]\nbilan(M)\nbilan(M + [127.5])\n```\n\nIl affiche `125.5 0.07` puis `125.79 0.29`. Quelle conclusion est juste ?",
+     "choix": [
+      "La valeur aberrante ne change rien, car la moyenne varie de moins de 1 g",
+      "La valeur aberrante déplace un peu la moyenne et multiplie l'incertitude-type par 4 environ",
+      "Ajouter une mesure diminue toujours l'incertitude-type",
+      "Le programme affiche l'écart-type de la série, pas l'incertitude-type"
+     ],
+     "bonne": 1,
+     "explication": "1. **Le programme** : `sqrt(s / (n - 1))` est l'écart-type, divisé ensuite par `sqrt(n)` : `u` est bien l'incertitude-type de type A.\n2. **Effet de $127{,}5$ g** : la moyenne passe de $125{,}5$ à $125{,}79$ g, et l'incertitude-type de $0{,}07$ à $0{,}29$ g, environ $4$ fois plus (figure).\n3. **Que faire** : on ne supprime pas cette valeur sans raison ; ici la cause est connue (balance mal tarée), on peut l'écarter ou refaire la pesée.\n\n::: resultat\nLa valeur aberrante déplace la moyenne et multiplie l'incertitude-type par $4$ environ.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une mesure de plus améliore toujours le résultat : une seule valeur aberrante augmente fortement l'écart-type, donc l'incertitude.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/498/x8_corrige.png",
+      "w": 428,
+      "h": 169
+     }
+    }
+   ]
+  }
+ ]
+}

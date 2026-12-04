@@ -1,0 +1,547 @@
+{
+ "notion": 457,
+ "titre": "Circuit RC et capteurs capacitifs",
+ "parties": [
+  "Intensité d’un courant variable",
+  "Le condensateur",
+  "Le circuit RC série",
+  "Les capteurs capacitifs"
+ ],
+ "quiz": [
+  {
+   "titre": "Intensité et condensateur",
+   "intro": "Charge transportée, intensité lue sur une courbe, capacité d'un condensateur plan, charges des armatures et relation i = C du/dt.",
+   "duree": 8,
+   "parties": [
+    "Intensité d’un courant variable",
+    "Le condensateur"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Charge transportée par un courant",
+     "partie": "Intensité d’un courant variable",
+     "enonce": "Un courant d'intensité constante $I = 25\\ \\mathrm{mA}$ circule pendant $2{,}0\\ \\mathrm{min}$. Il transporte une charge électrique de $50\\ \\mathrm{mC}$.",
+     "reponse": false,
+     "explication": "1. **Relation** : à intensité constante, la charge transportée vaut $q = I\\,\\Delta t$, avec $I$ en ampères et $\\Delta t$ en secondes.\n2. **Conversions** : $I = 25\\ \\mathrm{mA} = 0{,}025\\ \\mathrm{A}$ et $\\Delta t = 2{,}0\\ \\mathrm{min} = 120\\ \\mathrm{s}$.\n3. **Calcul** : $q = 0{,}025 \\times 120 = 3{,}0\\ \\mathrm{C}$ (figure : $q$ croît linéairement avec $t$).\n4. **Origine de l'erreur** : $50\\ \\mathrm{mC}$ correspond à $0{,}025 \\times 2{,}0$, c'est-à-dire à une durée laissée en minutes.\n\n::: resultat\nFaux : $q = I\\,\\Delta t = 0{,}025 \\times 120 = 3{,}0\\ \\mathrm{C}$.\n:::\n\n::: attention Erreur fréquente\nLaisser la durée en minutes : dans $q = I\\,\\Delta t$, la charge est en coulombs si $I$ est en ampères et $\\Delta t$ en **secondes**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/a1_corrige.png",
+      "w": 348,
+      "h": 214
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Lire une intensité sur q(t)",
+     "partie": "Intensité d’un courant variable",
+     "enonce": "La courbe donne la charge $q$ portée par l'armature positive d'un condensateur au cours du temps (figure). Déterminer l'intensité du courant entre $t = 0$ et $t = 3{,}0\\ \\mathrm{s}$, en milliampères.",
+     "figure": {
+      "src": "/quiz/457/a2_enonce.png",
+      "w": 348,
+      "h": 214
+     },
+     "nature": "nombre",
+     "reponses": [
+      "1.5"
+     ],
+     "placeholder": "en mA",
+     "tolerance": 0.05,
+     "explication": "1. **Relation** : $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t}$ ; sur une portion rectiligne, l'intensité est la pente $\\dfrac{\\Delta q}{\\Delta t}$.\n2. **Lecture** : entre $0$ et $3{,}0\\ \\mathrm{s}$, $q$ passe de $0$ à $4{,}5\\ \\mathrm{mC}$, soit $\\Delta q = 4{,}5 \\times 10^{-3}\\ \\mathrm{C}$ (figure).\n3. **Calcul** : $i = \\dfrac{4{,}5 \\times 10^{-3}}{3{,}0} = 1{,}5 \\times 10^{-3}\\ \\mathrm{A}$, soit $1{,}5\\ \\mathrm{mA}$.\n4. **Après $3{,}0\\ \\mathrm{s}$** : $q$ reste constante, la pente est nulle : plus aucun courant ne circule.\n\n::: resultat\n$i = 1{,}5\\ \\mathrm{mA}$ entre $0$ et $3{,}0\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $4{,}5$ (la charge lue, pas l'intensité) ou inverser le rapport ($\\dfrac{\\Delta t}{\\Delta q}$) : l'intensité est un **débit** de charges, en coulombs par seconde.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/a2_corrige.png",
+      "w": 350,
+      "h": 214
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Capacité d'un condensateur plan",
+     "partie": "Le condensateur",
+     "enonce": "Un condensateur plan est formé de deux armatures de surface $S = 4{,}0\\ \\mathrm{cm^2}$, séparées par une épaisseur $e = 0{,}050\\ \\mathrm{mm}$ d'air (figure). Sa capacité vaut $C = \\dfrac{\\varepsilon_0\\,S}{e}$, avec $\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\mathrm{F\\cdot m^{-1}}$. Quelle est sa capacité ?",
+     "figure": {
+      "src": "/quiz/457/a3_enonce.png",
+      "w": 342,
+      "h": 121
+     },
+     "choix": [
+      "$71\\ \\mathrm{pF}$",
+      "$0{,}71\\ \\mu\\mathrm{F}$",
+      "$0{,}071\\ \\mathrm{pF}$",
+      "$1{,}1\\ \\mathrm{pF}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Conversions** : $S = 4{,}0\\ \\mathrm{cm^2} = 4{,}0 \\times 10^{-4}\\ \\mathrm{m^2}$ ($1\\ \\mathrm{cm^2} = 10^{-4}\\ \\mathrm{m^2}$) et $e = 0{,}050\\ \\mathrm{mm} = 5{,}0 \\times 10^{-5}\\ \\mathrm{m}$.\n2. **Calcul** : $C$ $= \\dfrac{8{,}85 \\times 10^{-12} \\times 4{,}0 \\times 10^{-4}}{5{,}0 \\times 10^{-5}}$ $\\approx 7{,}1 \\times 10^{-11}\\ \\mathrm{F}$.\n3. **Avec un préfixe** : $7{,}1 \\times 10^{-11}\\ \\mathrm{F} = 71\\ \\mathrm{pF}$, un ordre de grandeur typique des petits condensateurs.\n4. **Les autres valeurs** : $0{,}71\\ \\mu\\mathrm{F}$ vient de $S$ laissée en $\\mathrm{cm^2}$, $0{,}071\\ \\mathrm{pF}$ de $e$ laissée en millimètres, $1{,}1\\ \\mathrm{pF}$ du rapport inversé $\\dfrac{\\varepsilon_0\\,e}{S}$.\n\n::: resultat\n$C \\approx 7{,}1 \\times 10^{-11}\\ \\mathrm{F} = 71\\ \\mathrm{pF}$.\n:::\n\n::: attention Erreur fréquente\nConvertir les $\\mathrm{cm^2}$ comme des $\\mathrm{cm}$ : $1\\ \\mathrm{cm^2} = 10^{-4}\\ \\mathrm{m^2}$, et non $10^{-2}$. La capacité augmente avec la surface et **diminue** quand l'épaisseur augmente.\n:::"
+    },
+    {
+     "id": "a4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Le condensateur en charge",
+     "partie": "Le condensateur",
+     "enonce": "Parmi les affirmations suivantes sur un condensateur, lesquelles sont exactes ?",
+     "choix": [
+      "Pendant la charge, des électrons traversent l'isolant d'une armature à l'autre.",
+      "Les deux armatures portent des charges opposées, $q$ et $-q$.",
+      "La tension aux bornes d'un condensateur peut passer brutalement d'une valeur à une autre.",
+      "Sous une tension constante, un condensateur chargé n'est traversé par aucun courant.",
+      "Doubler la tension aux bornes d'un condensateur double la charge qu'il stocke."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Isolant** : faux ; aucun électron ne traverse l'isolant. Pendant la charge, des électrons quittent l'armature reliée au pôle $+$ et s'accumulent sur l'autre, en passant par le circuit extérieur (figure).\n2. **Charges opposées** : exact ; une armature porte $q$, l'autre $-q$.\n3. **Continuité** : faux ; $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ : un saut de tension exigerait une intensité infinie.\n4. **Régime permanent** : exact ; si $u$ est constante, $\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} = 0$ donc $i = 0$.\n5. **Proportionnalité** : exact ; $q = C\\,u$ : si $u$ double, $q$ double.\n\n::: resultat\nAffirmations exactes : charges $q$ et $-q$ ; aucun courant sous tension constante ; $q$ proportionnelle à $u$.\n:::\n\n::: attention Erreur fréquente\nImaginer un courant qui « traverse » le condensateur. Le courant circule dans les fils ; les charges s'**accumulent** sur les armatures, de part et d'autre de l'isolant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/a4_corrige.png",
+      "w": 390,
+      "h": 190
+     }
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Intensité et pente de u(t)",
+     "partie": "Le condensateur",
+     "enonce": "La tension aux bornes d'un condensateur de capacité $C = 82\\ \\mu\\mathrm{F}$, en convention récepteur, évolue comme sur la figure. Calculer l'intensité du courant qui le traverse entre $t = 0$ et $t = 1{,}2\\ \\mathrm{s}$, en microampères.",
+     "figure": {
+      "src": "/quiz/457/a5_enonce.png",
+      "w": 348,
+      "h": 216
+     },
+     "nature": "nombre",
+     "reponses": [
+      "328"
+     ],
+     "placeholder": "en µA",
+     "tolerance": 4,
+     "explication": "1. **Relation** : $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ ; sur la portion rectiligne, $\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ est la pente de la droite.\n2. **Pente** : $\\dfrac{\\Delta u}{\\Delta t} = \\dfrac{4{,}8 - 0}{1{,}2 - 0} = 4{,}0\\ \\mathrm{V\\cdot s^{-1}}$ (figure).\n3. **Intensité** : $i = 82 \\times 10^{-6} \\times 4{,}0$ $= 3{,}28 \\times 10^{-4}\\ \\mathrm{A}$, soit $328\\ \\mu\\mathrm{A}$.\n4. **Ensuite** : la tension reste égale à $4{,}8\\ \\mathrm{V}$ ; la pente est nulle, donc $i = 0$.\n\n::: resultat\n$i \\approx 328\\ \\mu\\mathrm{A}$ (soit $0{,}33\\ \\mathrm{mA}$) entre $0$ et $1{,}2\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier la capacité par la **tension** ($C\\,u = 394\\ \\mu\\mathrm{C}$, une charge) au lieu de la **pente** $\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ : l'intensité dépend de la rapidité de variation de $u$, pas de sa valeur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/a5_corrige.png",
+      "w": 348,
+      "h": 216
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Le circuit RC série",
+   "intro": "Temps caractéristique, équation de la charge, calcul en Python, lecture d'une décharge et τ à partir d'un seul point.",
+   "duree": 8,
+   "parties": [
+    "Le circuit RC série"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Charge à t = τ",
+     "partie": "Le circuit RC série",
+     "enonce": "Un condensateur de $47\\ \\mu\\mathrm{F}$, initialement déchargé, se charge sous $E = 24\\ \\mathrm{V}$ à travers une résistance de $33\\ \\mathrm{k\\Omega}$. Au bout d'une durée égale à $\\tau = RC \\approx 1{,}55\\ \\mathrm{s}$, la tension à ses bornes vaut $24\\ \\mathrm{V}$ : il est complètement chargé.",
+     "reponse": false,
+     "explication": "1. **Temps caractéristique** : $\\tau = RC$ $= 33 \\times 10^{3} \\times 47 \\times 10^{-6}$ $\\approx 1{,}55\\ \\mathrm{s}$.\n2. **Tension à $t = \\tau$** : $u(\\tau) = E\\left(1 - \\mathrm{e}^{-1}\\right) \\approx 0{,}63\\,E$ $= 0{,}63 \\times 24 \\approx 15{,}2\\ \\mathrm{V}$ (figure).\n3. **Fin de la charge** : $u$ tend vers $E$ sans jamais l'atteindre exactement ; on considère la charge terminée vers $5\\,\\tau \\approx 7{,}8\\ \\mathrm{s}$.\n\n::: resultat\nFaux : à $t = \\tau$, $u \\approx 15{,}2\\ \\mathrm{V}$, soit $63\\ \\%$ de $E$ ; la charge est pratiquement terminée vers $5\\,\\tau \\approx 7{,}8\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nCroire que $\\tau$ est la durée de la charge. C'est le temps pour atteindre $63\\ \\%$ de la valeur finale ; il faut environ $5\\,\\tau$ pour une charge complète.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/b1_corrige.png",
+      "w": 363,
+      "h": 232
+     }
+    },
+    {
+     "id": "b2",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Établir et résoudre l'équation",
+     "partie": "Le circuit RC série",
+     "enonce": "On ferme l'interrupteur $K$ à $t = 0$ ; le condensateur est initialement déchargé (figure). Remettre dans l'ordre les étapes qui conduisent à l'expression de $u(t)$.",
+     "figure": {
+      "src": "/quiz/457/b2_enonce.png",
+      "w": 321,
+      "h": 168
+     },
+     "etapes": [
+      "Écrire la loi des mailles : $E = u_R + u$",
+      "Dans cette relation, remplacer $u_R$ par $R\\,i$ (loi d'Ohm)",
+      "Remplacer ensuite $i$ par $C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$, relation du condensateur",
+      "Obtenir l'équation $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$, du type $y' = a\\,y + b$",
+      "Résoudre avec la condition initiale $u(0) = 0$ : $u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$, où $\\tau = RC$"
+     ],
+     "explication": "1. **Loi des mailles** : la tension $E$ du générateur se partage entre la résistance et le condensateur, $E = u_R + u$ (figure).\n2. **Loi d'Ohm** : en convention récepteur, $u_R = R\\,i$.\n3. **Condensateur** : $i = \\dfrac{\\mathrm{d}q}{\\mathrm{d}t} = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$, donc $u_R = RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$.\n4. **Équation différentielle** : $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$, soit $\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} = -\\dfrac{1}{RC}\\,u + \\dfrac{E}{RC}$.\n5. **Résolution** : $u(t) = K\\,\\mathrm{e}^{-t/\\tau} + E$ ; $u(0) = 0$ impose $K = -E$, d'où $u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$.\n\n::: resultat\nLoi des mailles → loi d'Ohm → $i = C\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t}$ → $RC\\,\\dfrac{\\mathrm{d}u}{\\mathrm{d}t} + u = E$ → $u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$.\n:::\n\n::: attention Erreur fréquente\nOublier la condition initiale et garder une constante $K$ inconnue, ou écrire $K = E$ : à $t = 0$, $u(0) = K + E = 0$ impose $K = -E$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/b2_corrige.png",
+      "w": 321,
+      "h": 265
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Calculer u(t) en Python",
+     "partie": "Le circuit RC série",
+     "enonce": "Le programme calcule la tension aux bornes d'un condensateur qui se charge à travers une résistance, aux instants $\\tau$, $2\\tau$ et $3\\tau$. Quelle est la dernière ligne affichée ?\n\n```python\nfrom math import exp\nE, R, C = 4.5, 68e3, 22e-6\ntau = R * C\nfor k in [1, 2, 3]:\n    t = k * tau\n    u = E * (1 - exp(-t / tau))\n    print(round(t, 2), round(u, 1))\n```",
+     "choix": [
+      "`4.49 4.3`",
+      "`4.49 0.2`",
+      "`3 4.3`",
+      "`4.49 4.5`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Temps caractéristique** : `tau = 68e3 * 22e-6`, soit $\\tau = 1{,}496\\ \\mathrm{s}$.\n2. **Dernier passage** : `k = 3`, donc `t = 3 * tau` $= 4{,}488$, arrondi à `4.49`.\n3. **Tension** : $u = 4{,}5\\left(1 - \\mathrm{e}^{-3}\\right)$ $= 4{,}5 \\times 0{,}950 \\approx 4{,}28$, arrondi à `4.3`.\n4. **Affichage complet** : `1.5 2.8`, puis `2.99 3.9`, puis `4.49 4.3` : $63\\ \\%$, $86\\ \\%$ puis $95\\ \\%$ de $E$.\n\n::: resultat\n`4.49 4.3`\n:::\n\n::: attention Erreur fréquente\nUtiliser la formule de la décharge, $E\\,\\mathrm{e}^{-t/\\tau}$ (`0.2`), ou croire le condensateur chargé à $100\\ \\%$ à $3\\,\\tau$ (`4.5`) : il n'en est qu'à $95\\ \\%$. La boucle affiche `t`, pas `k`.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Exploiter une courbe de décharge",
+     "partie": "Le circuit RC série",
+     "enonce": "Un condensateur de capacité $C = 1{,}5\\ \\mu\\mathrm{F}$, chargé sous $U_0 = 10\\ \\mathrm{V}$, se décharge à partir de $t = 0$ dans une résistance $R$ inconnue (figure). Déterminer graphiquement le temps caractéristique, puis en déduire $R$, en kilohms.",
+     "figure": {
+      "src": "/quiz/457/b4_enonce.png",
+      "w": 367,
+      "h": 232
+     },
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "placeholder": "en kΩ",
+     "tolerance": 0.7,
+     "explication": "1. **Méthode des 37 %** : pendant la décharge, à $t = \\tau$, $u = U_0\\,\\mathrm{e}^{-1} \\approx 0{,}37 \\times 10 = 3{,}7\\ \\mathrm{V}$.\n2. **Lecture** : la courbe passe par $3{,}7\\ \\mathrm{V}$ à $t \\approx 18\\ \\mathrm{ms}$ ; la tangente à l'origine coupe l'axe des temps au même instant (figure). Donc $\\tau \\approx 18\\ \\mathrm{ms}$.\n3. **Résistance** : $\\tau = RC$ donne $R = \\dfrac{\\tau}{C} = \\dfrac{18 \\times 10^{-3}}{1{,}5 \\times 10^{-6}} = 1{,}2 \\times 10^{4}\\ \\Omega$, soit $12\\ \\mathrm{k\\Omega}$.\n\n::: resultat\n$\\tau \\approx 18\\ \\mathrm{ms}$ et $R \\approx 12\\ \\mathrm{k\\Omega}$.\n:::\n\n::: attention Erreur fréquente\nChercher $0{,}63\\,U_0$ sur une courbe de **décharge** : à $t = \\tau$, il **reste** $37\\ \\%$ de la tension initiale. Ne pas oublier de convertir les millisecondes et les microfarads.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/b4_corrige.png",
+      "w": 367,
+      "h": 232
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "τ à partir d'un seul point",
+     "partie": "Le circuit RC série",
+     "enonce": "Sous $E = 7{,}2\\ \\mathrm{V}$, un condensateur initialement déchargé atteint $u = 5{,}4\\ \\mathrm{V}$ à l'instant $t = 2{,}1\\ \\mathrm{s}$. En utilisant $u(t) = E\\left(1 - \\mathrm{e}^{-t/\\tau}\\right)$, calculer le temps caractéristique $\\tau$, en secondes.",
+     "nature": "nombre",
+     "reponses": [
+      "1.51"
+     ],
+     "placeholder": "en s",
+     "tolerance": 0.02,
+     "explication": "1. **Isoler l'exponentielle** : $1 - \\mathrm{e}^{-t/\\tau} = \\dfrac{u}{E} = \\dfrac{5{,}4}{7{,}2} = 0{,}75$, donc $\\mathrm{e}^{-t/\\tau} = 0{,}25$.\n2. **Logarithme** : $\\dfrac{t}{\\tau} = -\\ln 0{,}25 = \\ln 4 \\approx 1{,}386$.\n3. **Calcul** : $\\tau = \\dfrac{2{,}1}{1{,}386} \\approx 1{,}51\\ \\mathrm{s}$.\n4. **Contrôle** : à $t = \\tau$, $u = 0{,}63 \\times 7{,}2 \\approx 4{,}55\\ \\mathrm{V} < 5{,}4\\ \\mathrm{V}$ ; la mesure, prise plus tard ($2{,}1\\ \\mathrm{s} \\approx 1{,}4\\,\\tau$), est cohérente (figure).\n\n::: resultat\n$\\tau \\approx 1{,}51\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\mathrm{e}^{-t/\\tau} = 0{,}75$ au lieu de $0{,}25$ ($\\tau \\approx 7{,}3\\ \\mathrm{s}$, impossible puisque $u$ dépasse déjà $63\\ \\%$ de $E$), ou multiplier par $\\ln 4$ au lieu de diviser.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/b5_corrige.png",
+      "w": 346,
+      "h": 223
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Intensité de charge et capteurs capacitifs",
+   "intro": "Saut d'intensité à la fermeture, influence de R et de C, principe des capteurs capacitifs, étalonnage et mesure d'un déplacement.",
+   "duree": 8,
+   "parties": [
+    "Le circuit RC série",
+    "Les capteurs capacitifs"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'intensité à la fermeture",
+     "partie": "Le circuit RC série",
+     "enonce": "Un condensateur déchargé est relié, à $t = 0$, à une source $E = 4{,}5\\ \\mathrm{V}$ à travers une résistance $R = 1{,}5\\ \\mathrm{k\\Omega}$. Juste après la fermeture, l'intensité du courant vaut $3{,}0\\ \\mathrm{mA}$, alors que la tension aux bornes du condensateur est encore nulle.",
+     "reponse": true,
+     "explication": "1. **Tension continue** : la tension aux bornes d'un condensateur ne peut pas sauter ; juste après la fermeture, $u = 0$.\n2. **Loi des mailles** : $E = R\\,i + u$ avec $u = 0$, donc $i = \\dfrac{E}{R} = \\dfrac{4{,}5}{1{,}5 \\times 10^{3}} = 3{,}0 \\times 10^{-3}\\ \\mathrm{A}$.\n3. **Saut d'intensité** : $i$ passe brutalement de $0$ à $3{,}0\\ \\mathrm{mA}$, puis décroît comme $\\dfrac{E}{R}\\,\\mathrm{e}^{-t/\\tau}$ (figure).\n4. **Interprétation** : le condensateur déchargé se comporte d'abord comme un fil, puis, chargé, comme un interrupteur ouvert.\n\n::: resultat\nVrai : $i(0) = \\dfrac{E}{R} = 3{,}0\\ \\mathrm{mA}$ et $u(0) = 0$.\n:::\n\n::: attention Erreur fréquente\nCroire que l'intensité part de zéro comme la tension. C'est l'inverse : la tension est continue, l'intensité peut sauter ; elle est **maximale** à la fermeture.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/c1_corrige.png",
+      "w": 446,
+      "h": 176
+     }
+    },
+    {
+     "id": "c2",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Ce qui varie dans un capteur",
+     "partie": "Les capteurs capacitifs",
+     "enonce": "Dans un condensateur plan, $C = \\dfrac{\\varepsilon\\,S}{e}$. Associer chaque capteur (ou étape de mesure) à la grandeur qui varie ou qui est mesurée.",
+     "gauche": [
+      "Accéléromètre : une armature mobile, montée sur ressorts, face à une armature fixe",
+      "Capteur d'humidité : un isolant en polymère qui absorbe la vapeur d'eau",
+      "Capteur de déplacement : une armature glisse parallèlement à l'autre",
+      "Électronique de mesure, à travers une résistance $R$ connue"
+     ],
+     "droite": [
+      "La distance $e$ entre les armatures",
+      "La permittivité $\\varepsilon$ de l'isolant",
+      "La surface $S$ des armatures en regard",
+      "Le temps caractéristique $\\tau$, d'où $C = \\dfrac{\\tau}{R}$"
+     ],
+     "explication": "1. **Accéléromètre** : par inertie, l'armature mobile se rapproche ou s'éloigne : $e$ varie (figure).\n2. **Humidité** : le polymère absorbe la vapeur d'eau, ce qui modifie son $\\varepsilon$.\n3. **Déplacement** : quand une armature glisse, la partie des armatures face à face, donc $S$, change.\n4. **Mesure** : l'électronique charge le capteur à travers $R$, mesure $\\tau = RC$ et en déduit $C = \\dfrac{\\tau}{R}$, puis la grandeur grâce à l'étalonnage.\n\n::: resultat\nAccéléromètre → $e$ ; humidité → $\\varepsilon$ ; déplacement → $S$ ; mesure → $\\tau$, puis $C = \\dfrac{\\tau}{R}$.\n:::\n\n::: attention Erreur fréquente\nPenser que le capteur mesure directement la grandeur physique. Il ne fournit qu'une capacité, qu'il faut **étalonner** pour remonter à l'accélération, à l'humidité ou à la position.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/c2_corrige.png",
+      "w": 444,
+      "h": 172
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Utiliser une loi d'étalonnage",
+     "partie": "Les capteurs capacitifs",
+     "enonce": "La capacité d'un capteur de pression varie avec la pression $P$ selon la droite d'étalonnage de la figure. Le capteur est chargé à travers une résistance $R = 2{,}0\\ \\mathrm{M\\Omega}$ ; on mesure un temps caractéristique $\\tau = 272\\ \\mu\\mathrm{s}$. Déterminer la pression, en bars.",
+     "figure": {
+      "src": "/quiz/457/c3_enonce.png",
+      "w": 381,
+      "h": 233
+     },
+     "nature": "nombre",
+     "reponses": [
+      "4.0"
+     ],
+     "placeholder": "en bar",
+     "tolerance": 0.1,
+     "explication": "1. **Capacité** : $\\tau = RC$ donne $C = \\dfrac{\\tau}{R} = \\dfrac{272 \\times 10^{-6}}{2{,}0 \\times 10^{6}}$ $= 1{,}36 \\times 10^{-10}\\ \\mathrm{F}$, soit $136\\ \\mathrm{pF}$.\n2. **Loi d'étalonnage** : la droite passe par $120\\ \\mathrm{pF}$ à $0\\ \\mathrm{bar}$ et $148\\ \\mathrm{pF}$ à $7\\ \\mathrm{bar}$ : $C = 120 + 4{,}0\\,P$ ($C$ en pF, $P$ en bar).\n3. **Pression** : $P = \\dfrac{136 - 120}{4{,}0} = 4{,}0\\ \\mathrm{bar}$, ce que confirme la lecture graphique (figure).\n\n::: resultat\n$C = 136\\ \\mathrm{pF}$, donc $P \\approx 4{,}0\\ \\mathrm{bar}$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à la capacité ($136$) ou oublier l'ordonnée à l'origine de la loi d'étalonnage ($\\dfrac{136}{4{,}0} = 34$) : la loi est **affine**, pas linéaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/c3_corrige.png",
+      "w": 381,
+      "h": 233
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Influence de R et de C",
+     "partie": "Le circuit RC série",
+     "enonce": "Dans un circuit RC qui charge un condensateur sous une tension $E$, on double la résistance et on divise la capacité par $4$. Que devient la charge du condensateur ?",
+     "choix": [
+      "Elle est deux fois plus rapide, et la tension finale reste $E$.",
+      "Elle est deux fois plus lente, et la tension finale reste $E$.",
+      "Elle est deux fois plus rapide, et la tension finale vaut $\\dfrac{E}{2}$.",
+      "Elle est huit fois plus rapide, et la tension finale reste $E$."
+     ],
+     "bonne": 0,
+     "explication": "1. **Nouveau temps caractéristique** : $\\tau' = (2R) \\times \\dfrac{C}{4} = \\dfrac{RC}{2} = \\dfrac{\\tau}{2}$.\n2. **Rapidité** : $\\tau$ est divisé par $2$ : la charge est deux fois plus rapide ($63\\ \\%$ atteints en $\\dfrac{\\tau}{2}$).\n3. **Valeur finale** : en fin de charge $i = 0$, donc $u_R = 0$ et $u = E$ : la tension finale ne dépend ni de $R$ ni de $C$ (figure).\n\n::: resultat\nDeux fois plus rapide ($\\tau' = \\dfrac{\\tau}{2}$), avec la même tension finale $E$.\n:::\n\n::: attention Erreur fréquente\nPenser que $R$ ou $C$ modifient la tension finale : ils ne fixent que la **rapidité** de la charge. Autre piège : multiplier les facteurs ($2 \\times 4 = 8$) au lieu de faire le produit $2 \\times \\dfrac{1}{4}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/c4_corrige.png",
+      "w": 409,
+      "h": 206
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Remonter à un déplacement",
+     "partie": "Les capteurs capacitifs",
+     "enonce": "Un capteur de position est un condensateur plan à air : armatures de surface $S = 2{,}0\\ \\mathrm{cm^2}$, distantes de $e = 0{,}40\\ \\mathrm{mm}$ au repos (figure). On le charge à travers une résistance $R = 4{,}0\\ \\mathrm{M\\Omega}$. L'armature mobile se déplace et le temps caractéristique mesuré devient $\\tau' = 22{,}1\\ \\mu\\mathrm{s}$. Calculer la nouvelle distance $e'$ entre les armatures, en millimètres. Donnée : $C = \\dfrac{\\varepsilon_0\\,S}{e}$ avec $\\varepsilon_0 = 8{,}85 \\times 10^{-12}\\ \\mathrm{F\\cdot m^{-1}}$.",
+     "figure": {
+      "src": "/quiz/457/c5_enonce.png",
+      "w": 318,
+      "h": 116
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0.32"
+     ],
+     "placeholder": "en mm",
+     "tolerance": 0.01,
+     "explication": "1. **Au repos** : $C$ $= \\dfrac{8{,}85 \\times 10^{-12} \\times 2{,}0 \\times 10^{-4}}{4{,}0 \\times 10^{-4}}$ $\\approx 4{,}43\\ \\mathrm{pF}$, et $\\tau = RC \\approx 17{,}7\\ \\mu\\mathrm{s}$.\n2. **Nouvelle capacité** : $C' = \\dfrac{\\tau'}{R} = \\dfrac{22{,}1 \\times 10^{-6}}{4{,}0 \\times 10^{6}}$ $\\approx 5{,}53 \\times 10^{-12}\\ \\mathrm{F}$ : la capacité a augmenté.\n3. **Nouvelle distance** : $e' = \\dfrac{\\varepsilon_0\\,S}{C'}$ $= \\dfrac{8{,}85 \\times 10^{-12} \\times 2{,}0 \\times 10^{-4}}{5{,}53 \\times 10^{-12}}$ $\\approx 3{,}2 \\times 10^{-4}\\ \\mathrm{m}$, soit $0{,}32\\ \\mathrm{mm}$.\n4. **Interprétation** : l'armature s'est rapprochée de $0{,}08\\ \\mathrm{mm}$ ; une capacité plus grande correspond à une distance plus petite (figure).\n\n::: resultat\n$e' \\approx 0{,}32\\ \\mathrm{mm}$.\n:::\n\n::: attention Erreur fréquente\nCroire que la distance augmente avec la capacité : $C$ est **inversement** proportionnelle à $e$. Ne pas répondre $0{,}08\\ \\mathrm{mm}$, qui est le déplacement et non la nouvelle distance.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/c5_corrige.png",
+      "w": 373,
+      "h": 116
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la minuterie d'escalier",
+   "intro": "Une épreuve type bac en 8 questions : charge stockée, temps caractéristique, allure de la décharge, durée d'éclairage, réglage de la durée, courant moyen, changement de seuil et de capacité.",
+   "duree": 25,
+   "parties": [
+    "Intensité d’un courant variable",
+    "Le condensateur",
+    "Le circuit RC série"
+   ],
+   "contexte": "Dans un immeuble, l'éclairage de l'escalier est commandé par une minuterie électronique (figure).\n\n- **Appui sur le bouton $K$** : le condensateur est relié directement au générateur de tension $U_0 = 15\\ \\mathrm{V}$ et se charge presque instantanément.\n- **Relâchement du bouton**, pris comme instant $t = 0$ : le condensateur, de capacité $C = 680\\ \\mu\\mathrm{F}$, se décharge dans la résistance $R = 100\\ \\mathrm{k\\Omega}$ placée à ses bornes.\n- **Module de commande** : il ne consomme aucun courant et maintient la lampe allumée tant que la tension $u$ aux bornes du condensateur reste supérieure au seuil $U_s = 3{,}0\\ \\mathrm{V}$.\n- **Décharge** : $u(t) = U_0\\,\\mathrm{e}^{-t/\\tau}$, avec $\\tau = RC$.",
+   "contexte_figure": {
+    "src": "/quiz/457/ex_enonce.png",
+    "w": 448,
+    "h": 180
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Charge stockée",
+     "partie": "Le condensateur",
+     "enonce": "Quelle charge porte l'armature positive du condensateur à la fin de l'appui sur le bouton ?",
+     "choix": [
+      "$1{,}0 \\times 10^{-2}\\ \\mathrm{C}$",
+      "$10\\ \\mathrm{C}$",
+      "$4{,}5 \\times 10^{-5}\\ \\mathrm{C}$",
+      "$2{,}2 \\times 10^{4}\\ \\mathrm{C}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Fin de l'appui** : le condensateur est chargé sous la tension du générateur, $u = U_0 = 15\\ \\mathrm{V}$.\n2. **Relation** : $q = C\\,u$, avec $C$ en farads : $C = 680\\ \\mu\\mathrm{F} = 6{,}80 \\times 10^{-4}\\ \\mathrm{F}$.\n3. **Calcul** : $q = 6{,}80 \\times 10^{-4} \\times 15$ $= 1{,}02 \\times 10^{-2}\\ \\mathrm{C}$, soit environ $10\\ \\mathrm{mC}$.\n4. **Les autres valeurs** : $10\\ \\mathrm{C}$ vient de $\\mu$ lu comme « milli », $4{,}5 \\times 10^{-5}\\ \\mathrm{C}$ de $\\dfrac{C}{U_0}$, $2{,}2 \\times 10^{4}\\ \\mathrm{C}$ de $\\dfrac{U_0}{C}$.\n\n::: resultat\n$q = C\\,U_0 \\approx 1{,}0 \\times 10^{-2}\\ \\mathrm{C}$ ; l'autre armature porte $-q$.\n:::\n\n::: attention Erreur fréquente\nConfondre micro ($10^{-6}$) et milli ($10^{-3}$) : $680\\ \\mu\\mathrm{F} = 6{,}80 \\times 10^{-4}\\ \\mathrm{F}$, et non $0{,}68\\ \\mathrm{F}$.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Temps caractéristique",
+     "partie": "Le circuit RC série",
+     "enonce": "Calculer le temps caractéristique $\\tau$ de la décharge, en secondes.",
+     "nature": "nombre",
+     "reponses": [
+      "68"
+     ],
+     "placeholder": "en s",
+     "tolerance": 0.5,
+     "explication": "1. **Relation** : $\\tau = RC$, en secondes si $R$ est en ohms et $C$ en farads.\n2. **Conversions** : $R = 100\\ \\mathrm{k\\Omega} = 1{,}00 \\times 10^{5}\\ \\Omega$ et $C = 6{,}80 \\times 10^{-4}\\ \\mathrm{F}$.\n3. **Calcul** : $\\tau = 1{,}00 \\times 10^{5} \\times 6{,}80 \\times 10^{-4}$ $= 68\\ \\mathrm{s}$.\n4. **Contrôle d'unité** : $\\Omega \\times \\mathrm{F} = \\dfrac{\\mathrm{V}}{\\mathrm{A}} \\times \\dfrac{\\mathrm{C}}{\\mathrm{V}} = \\dfrac{\\mathrm{C}}{\\mathrm{A}} = \\mathrm{s}$.\n\n::: resultat\n$\\tau = RC = 68\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nOublier les préfixes (kilo, micro) : le produit $100 \\times 680$ ne donne pas des secondes. Convertir **avant** de multiplier.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Allure de la décharge",
+     "partie": "Le circuit RC série",
+     "enonce": "Parmi les affirmations suivantes sur la décharge du condensateur après le relâchement du bouton, lesquelles sont exactes ?",
+     "choix": [
+      "La tension $u$ décroît de façon exponentielle, de $15\\ \\mathrm{V}$ vers $0$.",
+      "À $t = \\tau$, la tension vaut $63\\ \\%$ de $U_0$, soit environ $9{,}5\\ \\mathrm{V}$.",
+      "La tangente à la courbe $u(t)$ à $t = 0$ coupe l'axe des temps à $t = \\tau$.",
+      "Le condensateur est complètement déchargé au bout de $68\\ \\mathrm{s}$.",
+      "L'intensité du courant dans $R$ est maximale au début de la décharge : $0{,}15\\ \\mathrm{mA}$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Exponentielle** : exact ; $u(t) = 15\\,\\mathrm{e}^{-t/68}$ décroît de $15\\ \\mathrm{V}$ vers $0$ (figure).\n2. **Tension à $t = \\tau$** : faux ; pendant une décharge, $u(\\tau) = U_0\\,\\mathrm{e}^{-1} \\approx 0{,}37 \\times 15$ $\\approx 5{,}5\\ \\mathrm{V}$. Les $63\\ \\%$ concernent la charge.\n3. **Tangente à l'origine** : exact ; sa pente vaut $-\\dfrac{U_0}{\\tau}$, elle atteint $0$ à $t = \\tau$.\n4. **Durée de la décharge** : faux ; à $68\\ \\mathrm{s}$, il reste $37\\ \\%$ de la tension. La décharge est pratiquement terminée vers $5\\,\\tau = 340\\ \\mathrm{s}$.\n5. **Intensité** : exact ; $i = \\dfrac{u}{R}$ est maximale quand $u$ l'est : $i(0) = \\dfrac{15}{1{,}00 \\times 10^{5}}$ $= 1{,}5 \\times 10^{-4}\\ \\mathrm{A} = 0{,}15\\ \\mathrm{mA}$.\n\n::: resultat\nAffirmations exactes : décroissance exponentielle ; tangente à l'origine qui coupe l'axe en $\\tau$ ; intensité maximale de $0{,}15\\ \\mathrm{mA}$ au début.\n:::\n\n::: attention Erreur fréquente\nAppliquer les $63\\ \\%$ de la charge à une décharge : à $t = \\tau$, une décharge a **perdu** $63\\ \\%$ de la tension ; il en **reste** $37\\ \\%$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/x3_corrige.png",
+      "w": 354,
+      "h": 223
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Durée d'éclairage",
+     "partie": "Le circuit RC série",
+     "enonce": "Combien de temps la lampe reste-t-elle allumée après le relâchement du bouton ? Réponse en secondes.",
+     "nature": "nombre",
+     "reponses": [
+      "109"
+     ],
+     "placeholder": "en s",
+     "tolerance": 2,
+     "explication": "1. **Condition d'extinction** : la lampe s'éteint quand $u(t) = U_s$, soit $U_0\\,\\mathrm{e}^{-t/\\tau} = U_s$.\n2. **Isoler l'exponentielle** : $\\mathrm{e}^{-t/\\tau} = \\dfrac{U_s}{U_0} = \\dfrac{3{,}0}{15} = 0{,}20$.\n3. **Logarithme** : $-\\dfrac{t}{\\tau} = \\ln 0{,}20$, donc $t = \\tau \\ln \\dfrac{U_0}{U_s} = 68 \\ln 5$.\n4. **Calcul** : $t = 68 \\times 1{,}609 \\approx 109\\ \\mathrm{s}$, soit environ $1\\ \\mathrm{min}\\ 49\\ \\mathrm{s}$ (figure).\n\n::: resultat\nLa lampe reste allumée $t = \\tau \\ln 5 \\approx 109\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\tau = 68\\ \\mathrm{s}$ ou $5\\,\\tau = 340\\ \\mathrm{s}$ : la durée d'éclairage dépend du **seuil** de la commande ; il faut résoudre $u(t) = U_s$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/x4_corrige.png",
+      "w": 354,
+      "h": 223
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Régler la durée",
+     "partie": "Le circuit RC série",
+     "enonce": "Le syndic de l'immeuble souhaite un éclairage deux fois plus long, sans changer le condensateur, le générateur ni la commande. Quelle résistance faut-il utiliser ?",
+     "choix": [
+      "$200\\ \\mathrm{k\\Omega}$",
+      "$50\\ \\mathrm{k\\Omega}$",
+      "$141\\ \\mathrm{k\\Omega}$",
+      "$400\\ \\mathrm{k\\Omega}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Durée d'éclairage** : $t = RC \\ln \\dfrac{U_0}{U_s}$ ; avec $C$, $U_0$ et $U_s$ fixés, elle est proportionnelle à $R$.\n2. **Conséquence** : pour doubler la durée, il faut doubler $R$ : $R' = 2 \\times 100 = 200\\ \\mathrm{k\\Omega}$.\n3. **Contrôle** : $\\tau' = 2{,}00 \\times 10^{5} \\times 6{,}80 \\times 10^{-4}$ $= 136\\ \\mathrm{s}$ et $t' = 136 \\ln 5 \\approx 219\\ \\mathrm{s}$, bien le double de $109\\ \\mathrm{s}$.\n\n::: resultat\n$R' = 200\\ \\mathrm{k\\Omega}$ : la lampe reste allumée environ $219\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nDiminuer $R$ en pensant « laisser passer plus de courant pour éclairer plus longtemps » : une résistance plus **faible** vide le condensateur plus **vite**.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Courant moyen de décharge",
+     "partie": "Intensité d’un courant variable",
+     "enonce": "Pendant que la lampe est allumée, la charge du condensateur diminue. Calculer l'intensité moyenne du courant de décharge sur cette durée, en microampères.",
+     "nature": "nombre",
+     "reponses": [
+      "75"
+     ],
+     "placeholder": "en µA",
+     "tolerance": 1.5,
+     "explication": "1. **Charge perdue** : de $q_0 = C\\,U_0$ à $q_s = C\\,U_s$, donc $\\Delta q = C\\,(U_0 - U_s)$ $= 6{,}80 \\times 10^{-4} \\times 12$ $\\approx 8{,}2 \\times 10^{-3}\\ \\mathrm{C}$ (figure).\n2. **Durée** : la lampe reste allumée $\\Delta t \\approx 109\\ \\mathrm{s}$ (question précédente).\n3. **Intensité moyenne** : $i_{\\text{moy}} = \\dfrac{\\Delta q}{\\Delta t} = \\dfrac{8{,}16 \\times 10^{-3}}{109{,}4}$ $\\approx 7{,}5 \\times 10^{-5}\\ \\mathrm{A}$, soit $75\\ \\mu\\mathrm{A}$.\n4. **Cohérence** : l'intensité instantanée $\\dfrac{u}{R}$ passe de $150\\ \\mu\\mathrm{A}$ à $30\\ \\mu\\mathrm{A}$ ; la moyenne est bien entre les deux.\n\n::: resultat\n$i_{\\text{moy}} = \\dfrac{C\\,(U_0 - U_s)}{\\Delta t} \\approx 75\\ \\mu\\mathrm{A}$.\n:::\n\n::: attention Erreur fréquente\nPrendre toute la charge initiale ($\\dfrac{C\\,U_0}{\\Delta t} \\approx 93\\ \\mu\\mathrm{A}$) : à l'extinction, le condensateur n'est pas vide ; il porte encore $C\\,U_s$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/x6_corrige.png",
+      "w": 392,
+      "h": 224
+     }
+    },
+    {
+     "id": "x7",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Changer de seuil",
+     "partie": "Le circuit RC série",
+     "enonce": "On remplace la commande par un modèle dont le seuil vaut $7{,}5\\ \\mathrm{V}$, soit $2{,}5$ fois plus que $3{,}0\\ \\mathrm{V}$. La lampe reste alors allumée $2{,}5$ fois moins longtemps.",
+     "reponse": false,
+     "explication": "1. **Nouvelle durée** : $t' = \\tau \\ln \\dfrac{U_0}{U'_s} = 68 \\ln \\dfrac{15}{7{,}5}$ $= 68 \\ln 2 \\approx 47\\ \\mathrm{s}$.\n2. **Ancienne durée** : $t = 68 \\ln 5 \\approx 109\\ \\mathrm{s}$.\n3. **Rapport** : $\\dfrac{109}{47} = \\dfrac{\\ln 5}{\\ln 2} \\approx 2{,}3$, et non $2{,}5$ (figure).\n4. **Raison** : la durée dépend du **logarithme** du rapport $\\dfrac{U_0}{U_s}$, pas du seuil de façon proportionnelle.\n\n::: resultat\nFaux : la lampe reste allumée environ $47\\ \\mathrm{s}$ au lieu de $109\\ \\mathrm{s}$, soit $2{,}3$ fois moins longtemps.\n:::\n\n::: attention Erreur fréquente\nRaisonner par proportionnalité sur une loi exponentielle : seuls des rapports de **logarithmes** comparent les durées.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/x7_corrige.png",
+      "w": 354,
+      "h": 223
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Doubler la capacité",
+     "partie": "Le circuit RC série",
+     "enonce": "On remplace le condensateur par un modèle de capacité double, $1\\,360\\ \\mu\\mathrm{F}$, tout le reste étant inchangé. Quelles affirmations sont exactes ?",
+     "choix": [
+      "Le temps caractéristique double : $\\tau' = 136\\ \\mathrm{s}$.",
+      "La lampe reste allumée environ $219\\ \\mathrm{s}$.",
+      "La charge stockée à la fin de l'appui double : environ $2{,}0 \\times 10^{-2}\\ \\mathrm{C}$.",
+      "Juste après l'appui, la tension aux bornes du condensateur vaut $30\\ \\mathrm{V}$.",
+      "Au début de la décharge, l'intensité du courant dans $R$ est deux fois plus grande."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Temps caractéristique** : exact ; $\\tau' = R \\times 2C = 2\\,\\tau = 136\\ \\mathrm{s}$.\n2. **Durée d'éclairage** : exact ; $t' = 136 \\ln 5 \\approx 219\\ \\mathrm{s}$, le double de $109\\ \\mathrm{s}$ (figure).\n3. **Charge** : exact ; $q' = 2C \\times U_0$ $= 1{,}36 \\times 10^{-3} \\times 15$ $\\approx 2{,}0 \\times 10^{-2}\\ \\mathrm{C}$.\n4. **Tension initiale** : faux ; le condensateur se charge sous le générateur : $u = U_0 = 15\\ \\mathrm{V}$ quelle que soit sa capacité.\n5. **Intensité initiale** : faux ; $i(0) = \\dfrac{U_0}{R} = 0{,}15\\ \\mathrm{mA}$ ne dépend pas de $C$. Le courant dure plus longtemps, il n'est pas plus intense.\n\n::: resultat\nExactes : $\\tau' = 136\\ \\mathrm{s}$, éclairage d'environ $219\\ \\mathrm{s}$, charge doublée. Tension et intensité initiales inchangées.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un condensateur plus gros « monte plus haut » en tension : il stocke plus de **charge** sous la même tension, ce qui allonge la décharge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/457/x8_corrige.png",
+      "w": 406,
+      "h": 223
+     }
+    }
+   ]
+  }
+ ]
+}

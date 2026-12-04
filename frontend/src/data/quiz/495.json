@@ -1,0 +1,574 @@
+{
+ "notion": 495,
+ "titre": "Lentilles minces et images",
+ "parties": [
+  "La lentille mince convergente",
+  "Construire une image",
+  "Les relations de conjugaison et de grandissement",
+  "Le modèle de l’œil",
+  "Calculer des images avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "La lentille et la construction des images",
+   "intro": "Un rayon qui passe par le foyer objet, un verre de lunettes, un compte-fils, quatre objets devant une lentille, une loupe.",
+   "duree": 8,
+   "parties": [
+    "La lentille mince convergente",
+    "Construire une image"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un rayon qui passe par le foyer objet",
+     "partie": "La lentille mince convergente",
+     "enonce": "Un rayon lumineux passe par le foyer objet $F$ d'une lentille mince convergente, puis atteint la lentille. Comment ressort-il de la lentille ?",
+     "choix": [
+      "Il ressort en passant par le foyer image $F'$",
+      "Il ressort parallèlement à l'axe optique",
+      "Il traverse la lentille sans être dévié",
+      "Il ressort en repassant par le centre optique $O$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Les trois rayons particuliers** : par $O$, pas de déviation ; parallèle à l'axe, sortie par $F'$ ; par $F$, sortie parallèle à l'axe.\n2. **Ici** : le rayon incident passe par le foyer **objet** $F$, situé avant la lentille : il ressort parallèlement à l'axe optique (figure).\n3. **Retour inverse** : c'est le trajet du rayon « parallèle à l'axe → par $F'$ » parcouru dans l'autre sens, de l'autre côté de la lentille.\n\n::: resultat\nIl ressort parallèlement à l'axe optique.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux foyers : le rayon qui ressort par $F'$ est celui qui arrive **parallèlement** à l'axe, pas celui qui passe par $F$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/a1_corrige.png",
+      "w": 399,
+      "h": 232
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Vergence et distance focale",
+     "partie": "La lentille mince convergente",
+     "enonce": "Un verre de lunettes de vergence $C = +2{,}0\\ \\delta$ a une distance focale de $2{,}0$ cm.",
+     "reponse": false,
+     "explication": "1. **Relation** : $C = \\dfrac{1}{f'}$, avec $f'$ en **mètres** et $C$ en dioptries ($\\delta$) ; donc $f' = \\dfrac{1}{C}$.\n2. **Calcul** : $f' = \\dfrac{1}{2{,}0} = 0{,}50$ m, soit $50$ cm (figure).\n3. **Signe** : $C > 0$ : le verre est convergent, comme une loupe, mais bien moins puissant.\n\n::: resultat\nFaux : $f' = 0{,}50$ m $= 50$ cm, et non $2{,}0$ cm.\n:::\n\n::: attention Erreur fréquente\nCroire que la vergence et la distance focale ont la même valeur : elles sont **inverses** l'une de l'autre, la distance focale étant en mètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/a2_corrige.png",
+      "w": 292,
+      "h": 192
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La vergence d'un compte-fils",
+     "partie": "La lentille mince convergente",
+     "enonce": "Un imprimeur contrôle ses impressions avec un compte-fils, une petite loupe très puissante de distance focale $f' = 2{,}5$ cm. Quelle est la vergence de cette lentille, en dioptries ?",
+     "nature": "nombre",
+     "reponses": [
+      "40"
+     ],
+     "tolerance": 0.5,
+     "unite": "δ",
+     "placeholder": "vergence",
+     "explication": "1. **Unité** : la distance focale doit être en mètres : $f' = 2{,}5$ cm $= 0{,}025$ m.\n2. **Calcul** : $C = \\dfrac{1}{f'} = \\dfrac{1}{0{,}025} = 40\\ \\delta$ (figure).\n3. **Interprétation** : plus la distance focale est courte, plus la vergence est grande et plus la lentille fait converger fortement la lumière.\n\n::: resultat\n$C = 40\\ \\delta$.\n:::\n\n::: attention Erreur fréquente\nGarder $f'$ en centimètres : $\\dfrac{1}{2{,}5} = 0{,}40$ n'est pas une vergence en dioptries ; il faut convertir en mètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/a3_corrige.png",
+      "w": 324,
+      "h": 226
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre objets devant la même lentille",
+     "partie": "Construire une image",
+     "enonce": "Une lentille convergente a une distance focale $f' = 4{,}0$ cm. On place successivement un petit objet $AB$ en quatre positions $A_1$ à $A_4$ (figure, à l'échelle). Associer chaque position de l'objet à l'image obtenue.",
+     "figure": {
+      "src": "/quiz/495/a4_enonce.png",
+      "w": 432,
+      "h": 125
+     },
+     "gauche": [
+      "Objet en $A_1$, à $12$ cm de la lentille",
+      "Objet en $A_2$, à $8{,}0$ cm de la lentille",
+      "Objet en $A_3$, à $6{,}0$ cm de la lentille",
+      "Objet en $A_4$, à $2{,}0$ cm de la lentille"
+     ],
+     "droite": [
+      "Image réelle, renversée, plus petite que l'objet",
+      "Image réelle, renversée, de même taille que l'objet",
+      "Image réelle, renversée, plus grande que l'objet",
+      "Image virtuelle, droite, plus grande que l'objet"
+     ],
+     "explication": "1. **Repères** : $F$ est à $4{,}0$ cm avant la lentille, et le point situé à $2 f' = 8{,}0$ cm donne une image symétrique de même taille.\n2. **Objets avant $F$** : $A_1$, $A_2$ et $A_3$ donnent des images réelles et renversées ; par la conjugaison, $\\overline{OA'} = 6{,}0$ cm, $8{,}0$ cm et $12$ cm, d'où $\\gamma = -0{,}50$, $-1{,}0$ et $-2{,}0$.\n3. **Objet entre $F$ et $O$** : pour $A_4$, $\\dfrac{1}{\\overline{OA'}} = \\dfrac{1}{4{,}0} - \\dfrac{1}{2{,}0} = -\\dfrac{1}{4{,}0}$ : $\\overline{OA'} = -4{,}0$ cm, $\\gamma = +2{,}0$ : image virtuelle, droite et agrandie (figure).\n\n::: resultat\n$A_1$ : réelle réduite ; $A_2$ : réelle de même taille ; $A_3$ : réelle agrandie ; $A_4$ : virtuelle droite agrandie.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un objet plus proche de la lentille donne toujours une image plus petite : entre $2 f'$ et $F$, l'image réelle grandit quand l'objet se rapproche du foyer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/a4_corrige.png",
+      "w": 418,
+      "h": 220
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une lentille utilisée en loupe",
+     "partie": "Construire une image",
+     "enonce": "Un objet $AB$ de $1{,}5$ cm de haut est placé à $3{,}6$ cm d'une lentille convergente de distance focale $f' = 6{,}0$ cm (figure, à l'échelle). Quelles affirmations sur son image $A'B'$ sont justes ?",
+     "figure": {
+      "src": "/quiz/495/a5_enonce.png",
+      "w": 399,
+      "h": 202
+     },
+     "choix": [
+      "L'image est virtuelle",
+      "L'image est droite et plus grande que l'objet",
+      "On peut recueillir l'image sur un écran placé après la lentille",
+      "L'image se trouve du même côté de la lentille que l'objet",
+      "Les rayons qui sortent de la lentille se croisent réellement en $B'$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Position de l'objet** : $3{,}6$ cm $< 6{,}0$ cm : l'objet est entre $F$ et $O$ ; les rayons issus de $B$ ressortent en divergeant.\n2. **Construction** : seuls leurs prolongements, tracés en pointillés, se croisent en $B'$, du côté de l'objet : l'image est virtuelle, on ne peut pas la recueillir sur un écran (figure).\n3. **Calcul** : $\\dfrac{1}{\\overline{OA'}} = \\dfrac{1}{6{,}0} - \\dfrac{1}{3{,}6}$, d'où $\\overline{OA'} = -9{,}0$ cm et $\\gamma = \\dfrac{-9{,}0}{-3{,}6} = 2{,}5$ : image droite, agrandie, de $3{,}75$ cm.\n\n::: resultat\nJustes : image virtuelle, droite et agrandie, du même côté que l'objet.\n:::\n\n::: attention Erreur fréquente\nChercher l'image après la lentille comme pour un objet éloigné : quand l'objet est entre $F$ et $O$, il n'existe aucune image réelle ; c'est la situation de la loupe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/a5_corrige.png",
+      "w": 434,
+      "h": 277
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Conjugaison, grandissement et œil",
+   "intro": "La position et la taille d'une image, une mesure graphique de distance focale, une maquette d'œil à lentille réglable.",
+   "duree": 8,
+   "parties": [
+    "Les relations de conjugaison et de grandissement",
+    "Le modèle de l’œil"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Où se forme l'image ?",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "Un objet est placé à $60$ cm devant une lentille convergente de distance focale $f' = 15$ cm. Quelle est la position $\\overline{OA'}$ de son image ?",
+     "choix": [
+      "$\\overline{OA'} = 12$ cm",
+      "$\\overline{OA'} = 20$ cm",
+      "$\\overline{OA'} = -20$ cm",
+      "$\\overline{OA'} = 45$ cm"
+     ],
+     "bonne": 1,
+     "explication": "1. **Données algébriques** : $\\overline{OA} = -60$ cm (objet avant la lentille) et $f' = 15$ cm.\n2. **Conjugaison** : $\\dfrac{1}{\\overline{OA'}} = \\dfrac{1}{f'} + \\dfrac{1}{\\overline{OA}} = \\dfrac{1}{15} - \\dfrac{1}{60} = \\dfrac{3}{60}$.\n3. **Inverse** : $\\overline{OA'} = \\dfrac{60}{3} = 20$ cm : image réelle, $20$ cm après la lentille, ce que confirme la construction (figure).\n\n::: resultat\n$\\overline{OA'} = 20$ cm.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\overline{OA} = +60$ cm : on écrirait $\\dfrac{1}{15} + \\dfrac{1}{60}$ et on trouverait $12$ cm ; un objet réel a toujours $\\overline{OA} < 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/b1_corrige.png",
+      "w": 428,
+      "h": 236
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Lire un grandissement négatif",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "Un grandissement $\\gamma = -0{,}5$ correspond à une image droite, deux fois plus petite que l'objet.",
+     "reponse": false,
+     "explication": "1. **Signe** : $\\gamma < 0$ : $\\overline{A'B'}$ et $\\overline{AB}$ sont de signes contraires : l'image est **renversée**.\n2. **Valeur absolue** : $|\\gamma| = 0{,}5 < 1$ : l'image est deux fois plus petite que l'objet (figure).\n3. **Bilan** : la taille est juste, mais pas le sens.\n\n::: resultat\nFaux : l'image est renversée (et deux fois plus petite).\n:::\n\n::: attention Erreur fréquente\nNe lire que la valeur numérique de $\\gamma$ : son signe indique le sens de l'image, sa valeur absolue sa taille relative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/b2_corrige.png",
+      "w": 358,
+      "h": 216
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La hauteur de l'image d'une lettre lumineuse",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "Un objet lumineux en forme de lettre F, haut de $3{,}0$ cm, est placé à $36$ cm devant une lentille convergente de distance focale $f' = 12$ cm. On recueille son image nette sur un écran. Quelle est la hauteur de cette image, en centimètres ?",
+     "nature": "nombre",
+     "reponses": [
+      "1,5"
+     ],
+     "tolerance": 0.05,
+     "unite": "cm",
+     "placeholder": "hauteur",
+     "explication": "1. **Position de l'image** : $\\dfrac{1}{\\overline{OA'}} = \\dfrac{1}{12} - \\dfrac{1}{36} = \\dfrac{2}{36}$, donc $\\overline{OA'} = 18$ cm.\n2. **Grandissement** : $\\gamma = \\dfrac{\\overline{OA'}}{\\overline{OA}} = \\dfrac{18}{-36} = -0{,}50$.\n3. **Taille** : $\\overline{A'B'} = \\gamma \\times \\overline{AB} = -0{,}50 \\times 3{,}0$ $= -1{,}5$ cm : l'image est renversée et mesure $1{,}5$ cm (figure).\n\n::: resultat\nL'image mesure $1{,}5$ cm de haut (elle est renversée).\n:::\n\n::: attention Erreur fréquente\nInverser le rapport : $\\dfrac{\\overline{OA}}{\\overline{OA'}} = -2$ donnerait $6{,}0$ cm ; le grandissement est $\\dfrac{\\overline{OA'}}{\\overline{OA}}$, image sur objet.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/b3_corrige.png",
+      "w": 396,
+      "h": 242
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Mesurer une distance focale par un graphique",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "Pour mesurer la distance focale d'une lentille au laboratoire, on exploite la relation de conjugaison par un graphique. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Mesurer plusieurs couples $(\\overline{OA}\\ ;\\ \\overline{OA'})$ en cherchant chaque fois l'image nette sur l'écran",
+      "Calculer, en $\\mathrm{m^{-1}}$, les inverses $\\dfrac{1}{\\overline{OA}}$ et $\\dfrac{1}{\\overline{OA'}}$",
+      "Tracer $\\dfrac{1}{\\overline{OA'}}$ en fonction de $\\dfrac{1}{\\overline{OA}}$ et modéliser par une droite de coefficient directeur $1$",
+      "Lire l'ordonnée à l'origine, égale à $\\dfrac{1}{f'}$, puis en déduire $f'$"
+     ],
+     "explication": "1. **Mesures** : chaque position de l'objet donne une position d'image nette.\n2. **Inverses** : la relation $\\dfrac{1}{\\overline{OA'}} = \\dfrac{1}{\\overline{OA}} + \\dfrac{1}{f'}$ est celle d'une droite si l'on travaille avec les inverses.\n3. **Droite** : $y = x + \\dfrac{1}{f'}$ : coefficient directeur $1$, ordonnée à l'origine $\\dfrac{1}{f'}$.\n4. **Lecture** : par exemple, une ordonnée à l'origine de $4{,}0\\ \\mathrm{m^{-1}}$ donne $f' = \\dfrac{1}{4{,}0} = 0{,}25$ m (figure).\n\n::: resultat\nMesurer les couples, calculer les inverses, tracer et modéliser, lire l'ordonnée à l'origine.\n:::\n\n::: attention Erreur fréquente\nPrendre l'ordonnée à l'origine pour $f'$ elle-même : elle vaut $\\dfrac{1}{f'}$ ; il faut encore prendre l'inverse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/b4_corrige.png",
+      "w": 310,
+      "h": 354
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une maquette d'œil à lentille réglable",
+     "partie": "Le modèle de l’œil",
+     "enonce": "Une maquette d'œil comporte une lentille convergente dont on peut changer la vergence (en la remplissant plus ou moins d'eau) et un écran fixe, placé à $16$ cm de la lentille (figure). On regarde d'abord un objet très éloigné, puis un objet placé à $48$ cm. Quelles affirmations sont justes ?",
+     "figure": {
+      "src": "/quiz/495/b5_enonce.png",
+      "w": 429,
+      "h": 190
+     },
+     "choix": [
+      "Pour l'objet très éloigné, la vergence de la lentille doit valoir $6{,}25\\ \\delta$",
+      "Pour l'objet à $48$ cm, la distance focale doit passer de $16$ cm à $12$ cm",
+      "Pour l'objet à $48$ cm, on pourrait aussi éloigner l'écran, comme le fait l'œil",
+      "Pour voir net de près, il faut diminuer la vergence de la lentille",
+      "L'image formée sur l'écran est renversée"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Objet éloigné** : les rayons arrivent parallèles ; l'image se forme en $F'$, qui doit être sur l'écran : $f' = 16$ cm et $C = \\dfrac{1}{0{,}16} = 6{,}25\\ \\delta$ : juste.\n2. **Objet à $48$ cm** : $\\dfrac{1}{f'} = \\dfrac{1}{\\overline{OA'}} - \\dfrac{1}{\\overline{OA}} = \\dfrac{1}{16} + \\dfrac{1}{48} = \\dfrac{4}{48}$ : $f' = 12$ cm ($C \\approx 8{,}3\\ \\delta$) : la vergence **augmente** : juste, et « diminuer » est faux.\n3. **Écran fixe** : comme la rétine, l'écran ne bouge pas ; c'est la lentille qui change, comme le cristallin qui accommode : faux.\n4. **Sens de l'image** : objet avant $F$ : image réelle et renversée ($\\gamma = \\dfrac{16}{-48} \\approx -0{,}33$) : juste (figure).\n\n::: resultat\nJustes : $6{,}25\\ \\delta$ de loin, $f'$ de $16$ cm à $12$ cm, image renversée.\n:::\n\n::: attention Erreur fréquente\nPenser que l'œil fait sa mise au point en déplaçant la rétine ou le cristallin : la distance est fixe, c'est la distance focale qui diminue pour voir de près.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/b5_corrige.png",
+      "w": 429,
+      "h": 278
+     }
+    }
+   ]
+  },
+  {
+   "titre": "L'œil et les programmes",
+   "intro": "L'œil myope, l'accommodation devant un écran d'ordinateur, des images et des vergences calculées en Python.",
+   "duree": 8,
+   "parties": [
+    "Le modèle de l’œil",
+    "Calculer des images avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'œil myope",
+     "partie": "Le modèle de l’œil",
+     "enonce": "Un œil myope est trop convergent. Où se forme l'image d'un objet très éloigné quand cet œil n'accommode pas ?",
+     "choix": [
+      "Avant la rétine, dans l'œil",
+      "Exactement sur la rétine",
+      "Derrière la rétine",
+      "Sur le cristallin lui-même"
+     ],
+     "bonne": 0,
+     "explication": "1. **Œil normal** : au repos, le foyer image du cristallin est sur la rétine : l'image d'un objet lointain y est nette.\n2. **Œil myope** : trop convergent, il a une distance focale trop courte : les rayons parallèles convergent **avant** la rétine, puis divergent ; sur la rétine, on obtient une tache floue (figure).\n3. **Correction** : un verre **divergent** réduit la convergence totale et ramène l'image sur la rétine.\n\n::: resultat\nL'image se forme avant la rétine.\n:::\n\n::: attention Erreur fréquente\nConfondre avec l'hypermétropie : l'œil hypermétrope, pas assez convergent, forme l'image derrière la rétine et se corrige avec des verres convergents.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/c1_corrige.png",
+      "w": 405,
+      "h": 246
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Comment l'œil voit de près",
+     "partie": "Le modèle de l’œil",
+     "enonce": "Pour voir net un objet proche, l'œil rapproche son cristallin de la rétine.",
+     "reponse": false,
+     "explication": "1. **Modèle** : dans l'œil, la distance entre le cristallin et la rétine est **fixe** (environ $17$ mm).\n2. **Accommodation** : pour un objet proche, le cristallin se bombe ; sa distance focale diminue et l'image revient sur la rétine (figure).\n3. **Comparaison** : c'est l'appareil photographique qui déplace son objectif pour faire la mise au point, pas l'œil.\n\n::: resultat\nFaux : le cristallin ne se déplace pas, il se bombe et sa distance focale diminue.\n:::\n\n::: attention Erreur fréquente\nTransposer à l'œil le réglage d'un appareil photographique : l'œil change la distance focale, l'appareil change la distance objectif-capteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/c2_corrige.png",
+      "w": 362,
+      "h": 258
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Lire l'écran d'un ordinateur",
+     "partie": "Le modèle de l’œil",
+     "enonce": "On modélise l'œil par un cristallin et une rétine situés à $17$ mm l'un de l'autre. Un élève lit l'écran de son ordinateur, à $50$ cm de ses yeux. Quelle est alors la distance focale de son cristallin, en millimètres ?",
+     "nature": "nombre",
+     "reponses": [
+      "16,4"
+     ],
+     "tolerance": 0.05,
+     "unite": "mm",
+     "placeholder": "distance focale",
+     "explication": "1. **Données algébriques** : l'image est sur la rétine : $\\overline{OA'} = 17$ mm ; l'objet est devant l'œil : $\\overline{OA} = -500$ mm.\n2. **Conjugaison** : $\\dfrac{1}{f'} = \\dfrac{1}{\\overline{OA'}} - \\dfrac{1}{\\overline{OA}} = \\dfrac{1}{17} + \\dfrac{1}{500}$.\n3. **Calcul** : $f' = \\dfrac{1}{0{,}05882 + 0{,}00200} \\approx 16{,}4$ mm : un peu moins que $17$ mm, le cristallin s'est légèrement bombé (figure).\n\n::: resultat\n$f' \\approx 16{,}4$ mm.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\dfrac{1}{17} - \\dfrac{1}{500}$ en oubliant que $\\overline{OA}$ est négatif : on trouverait $17{,}6$ mm, plus que la distance de repos, ce qui est impossible pour un objet proche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/c3_corrige.png",
+      "w": 424,
+      "h": 207
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre images calculées en Python",
+     "partie": "Calculer des images avec Python",
+     "enonce": "Ce programme calcule, pour une lentille de distance focale $f' = 8{,}0$ cm, la position de l'image et le grandissement pour quatre positions de l'objet (distances en mètres).\n\n```python\nf = 0.08\nobjets = [-0.4, -0.16, -0.1, -0.05]\nfor OA in objets:\n    OAp = 1 / (1/f + 1/OA)\n    g = round(OAp / OA, 2)\n    print(OA, round(OAp, 3), g)\n```\n\nIl affiche `-0.4 0.1 -0.25`, `-0.16 0.16 -1.0`, `-0.1 0.4 -4.0` et `-0.05 -0.133 2.67`. Associer chaque ligne affichée à l'image correspondante.",
+     "gauche": [
+      "`-0.4 0.1 -0.25`",
+      "`-0.16 0.16 -1.0`",
+      "`-0.1 0.4 -4.0`",
+      "`-0.05 -0.133 2.67`"
+     ],
+     "droite": [
+      "Image réelle, renversée, réduite",
+      "Image réelle, renversée, de même taille",
+      "Image réelle, renversée, agrandie",
+      "Image virtuelle, droite, agrandie"
+     ],
+     "explication": "1. **Lecture** : chaque ligne affiche $\\overline{OA}$, $\\overline{OA'}$ puis $\\gamma$, en mètres.\n2. **Signe de `OAp`** : positif pour les trois premières lignes (image réelle, après la lentille), négatif pour la dernière (image virtuelle).\n3. **Grandissement** : $-0{,}25$ (renversée, réduite), $-1{,}0$ (renversée, même taille, objet à $2 f'$), $-4{,}0$ (renversée, agrandie), $2{,}67$ (droite, agrandie : la loupe, objet entre $F$ et $O$) (figure).\n\n::: resultat\n$-0{,}4$ : réduite ; $-0{,}16$ : même taille ; $-0{,}1$ : agrandie ; $-0{,}05$ : virtuelle, droite, agrandie.\n:::\n\n::: attention Erreur fréquente\nJuger la nature de l'image d'après le signe de `OA` : il est toujours négatif pour un objet réel ; c'est le signe de `OAp` qui distingue image réelle et image virtuelle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/c4_corrige.png",
+      "w": 442,
+      "h": 240
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "L'accommodation en Python",
+     "partie": "Calculer des images avec Python",
+     "enonce": "Ce programme modélise l'œil : `D` est la distance cristallin-rétine et `d` la distance de l'objet regardé, en mètres ; il affiche la vergence du cristallin (en dioptries) et sa distance focale (en millimètres).\n\n```python\nD = 0.017\nfor d in [20, 2.0, 0.40]:\n    C = 1/D + 1/d\n    f = round(1000 / C, 2)\n    print(d, round(C, 1), f)\n```\n\nIl affiche `20 58.9 16.99`, `2.0 59.3 16.86` et `0.4 61.3 16.31`. Quelles affirmations sont justes ?",
+     "choix": [
+      "`1/D + 1/d` est la relation de conjugaison écrite avec $\\overline{OA'} = D$ et $\\overline{OA} = -d$",
+      "La vergence du cristallin augmente quand l'objet se rapproche",
+      "Le cristallin garde la même distance focale ; c'est la rétine qui recule",
+      "Pour un objet à $0{,}40$ m, la distance focale du cristallin vaut environ $16{,}3$ mm",
+      "L'œil accommode davantage pour regarder à $20$ m que pour regarder à $2{,}0$ m"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Relation** : $\\dfrac{1}{f'} = \\dfrac{1}{\\overline{OA'}} - \\dfrac{1}{\\overline{OA}} = \\dfrac{1}{D} + \\dfrac{1}{d}$ : c'est bien la conjugaison, avec $\\overline{OA} = -d$ : juste.\n2. **Évolution** : $C$ passe de $58{,}9$ à $61{,}3\\ \\delta$ quand l'objet se rapproche : juste ; $f'$ diminue jusqu'à $16{,}31$ mm, environ $16{,}3$ mm : juste (figure).\n3. **Modèle** : `D` reste fixe dans le programme ; c'est le cristallin qui change, pas la rétine : faux.\n4. **Loin** : à $20$ m, $C = 58{,}9\\ \\delta$, presque la valeur de repos ($58{,}8\\ \\delta$) : l'œil accommode moins qu'à $2{,}0$ m : faux.\n\n::: resultat\nJustes : la relation de conjugaison, la vergence qui augmente, $f' \\approx 16{,}3$ mm à $0{,}40$ m.\n:::\n\n::: attention Erreur fréquente\nCroire que la vergence diminue quand l'objet se rapproche : pour former l'image toujours sur la rétine, le cristallin doit converger **plus**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/c5_corrige.png",
+      "w": 366,
+      "h": 229
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le projecteur de théâtre",
+   "intro": "Une épreuve en 8 questions : vergence de l'objectif, nature de l'image, position du gobo, taille de l'étoile projetée, nouveau réglage, œil d'un spectateur, programme Python.",
+   "duree": 30,
+   "parties": [
+    "La lentille mince convergente",
+    "Construire une image",
+    "Les relations de conjugaison et de grandissement",
+    "Le modèle de l’œil",
+    "Calculer des images avec Python"
+   ],
+   "contexte": "Au théâtre, un projecteur dessine une étoile lumineuse sur le mur du fond de la scène. Une lampe puissante éclaire un **gobo**, petit disque de métal de $2{,}0$ cm de diamètre découpé en forme d'étoile ; l'objectif du projecteur en forme une image nette sur le mur (figure, sans échelle).\n\nDonnées : l'objectif est modélisé par une lentille mince convergente de distance focale $f' = 15$ cm ; le mur est à $6{,}0$ m de la lentille ; le gobo est un objet réel placé avant la lentille.",
+   "contexte_figure": {
+    "src": "/quiz/495/ex_enonce.png",
+    "w": 446,
+    "h": 243
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La vergence de l'objectif",
+     "partie": "La lentille mince convergente",
+     "enonce": "Quelle est la vergence de l'objectif du projecteur ?",
+     "choix": [
+      "$0{,}067\\ \\delta$",
+      "$15\\ \\delta$",
+      "$6{,}7\\ \\delta$",
+      "$-6{,}7\\ \\delta$"
+     ],
+     "bonne": 2,
+     "explication": "1. **Relation** : $C = \\dfrac{1}{f'}$, avec $f'$ en mètres : $f' = 15$ cm $= 0{,}15$ m.\n2. **Calcul** : $C = \\dfrac{1}{0{,}15} \\approx 6{,}7\\ \\delta$ (figure).\n3. **Signe** : la lentille est convergente : $f' > 0$ et $C > 0$.\n\n::: resultat\n$C \\approx 6{,}7\\ \\delta$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{1}{15}$ avec $f'$ en centimètres : $0{,}067$ n'est pas une vergence en dioptries.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x1_corrige.png",
+      "w": 258,
+      "h": 174
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La nature de l'image",
+     "partie": "Construire une image",
+     "enonce": "L'étoile qui apparaît sur le mur est une image virtuelle du gobo.",
+     "reponse": false,
+     "explication": "1. **Critère** : une image réelle est celle où les rayons émergents se croisent **réellement** ; on peut alors la recueillir sur un écran.\n2. **Ici** : l'étoile se forme sur le mur, qui joue le rôle d'écran : la lumière y arrive vraiment (figure).\n3. **Conclusion** : l'image est réelle ; une image virtuelle, comme celle d'une loupe, ne s'observe qu'à travers la lentille.\n\n::: resultat\nFaux : l'image recueillie sur le mur est réelle.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une image « projetée » ou très agrandie est virtuelle : toute image que l'on recueille sur un écran est réelle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x2_corrige.png",
+      "w": 336,
+      "h": 197
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La position du gobo",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "À quelle distance de la lentille faut-il placer le gobo pour que l'image sur le mur soit nette ? Donner le résultat en centimètres.",
+     "nature": "nombre",
+     "reponses": [
+      "15,4"
+     ],
+     "tolerance": 0.1,
+     "unite": "cm",
+     "placeholder": "distance",
+     "explication": "1. **Données algébriques** : l'image est sur le mur : $\\overline{OA'} = +600$ cm ; $f' = 15$ cm ; on cherche $\\overline{OA}$.\n2. **Conjugaison** : $\\dfrac{1}{\\overline{OA}} = \\dfrac{1}{\\overline{OA'}} - \\dfrac{1}{f'} = \\dfrac{1}{600} - \\dfrac{1}{15}$ $= \\dfrac{1 - 40}{600} = -\\dfrac{39}{600}$.\n3. **Inverse** : $\\overline{OA} = -\\dfrac{600}{39} \\approx -15{,}4$ cm : le gobo est à $15{,}4$ cm de la lentille, juste avant le foyer objet (figure).\n\n::: resultat\nLe gobo est à environ $15{,}4$ cm de la lentille.\n:::\n\n::: attention Erreur fréquente\nAdditionner les inverses au lieu de les soustraire : $\\dfrac{1}{15} + \\dfrac{1}{600}$ donnerait $14{,}6$ cm, une position entre $F$ et $O$, où l'image serait virtuelle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x3_corrige.png",
+      "w": 394,
+      "h": 230
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La taille de l'étoile projetée",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "Quel est le diamètre de l'étoile projetée sur le mur ? Donner le résultat en centimètres.",
+     "nature": "nombre",
+     "reponses": [
+      "78"
+     ],
+     "tolerance": 0.5,
+     "unite": "cm",
+     "placeholder": "diamètre",
+     "explication": "1. **Grandissement** : $\\gamma = \\dfrac{\\overline{OA'}}{\\overline{OA}} = \\dfrac{600}{-600/39} = -39$.\n2. **Taille** : $\\overline{A'B'} = \\gamma \\times \\overline{AB} = -39 \\times 2{,}0$ $= -78$ cm (figure).\n3. **Interprétation** : l'étoile mesure $78$ cm ; le signe moins indique qu'elle est renversée.\n\n::: resultat\nL'étoile projetée mesure $78$ cm de diamètre.\n:::\n\n::: attention Erreur fréquente\nArrondir trop tôt $\\overline{OA}$ à $-15$ cm : on trouverait $\\gamma = -40$ et $80$ cm ; il faut garder la valeur exacte $-\\dfrac{600}{39}$ cm.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x4_corrige.png",
+      "w": 304,
+      "h": 170
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Les caractéristiques de l'image",
+     "partie": "Construire une image",
+     "enonce": "Quelles affirmations sur l'image du gobo sont justes ?",
+     "choix": [
+      "L'image est réelle",
+      "L'image est renversée",
+      "L'image est $39$ fois plus grande que le gobo",
+      "L'image est droite, dans le même sens que le gobo",
+      "On ne voit l'image qu'en regardant à travers la lentille"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Position de l'objet** : le gobo est avant le foyer objet ($15{,}4$ cm $> 15$ cm) : l'image est réelle, recueillie sur le mur : juste.\n2. **Sens et taille** : $\\gamma = -39$ : image renversée ($\\gamma < 0$) et $39$ fois plus grande ($|\\gamma| = 39$) : justes ; « droite » est faux (figure).\n3. **Observation** : on regarde l'image directement sur le mur, sans passer par la lentille : faux.\n\n::: resultat\nJustes : réelle, renversée, $39$ fois plus grande.\n:::\n\n::: attention Erreur fréquente\nOublier le renversement : pour qu'un texte projeté soit lisible, il faut placer le gobo tête en bas dans le projecteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x5_corrige.png",
+      "w": 444,
+      "h": 247
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Projeter plus loin",
+     "partie": "Les relations de conjugaison et de grandissement",
+     "enonce": "Pour un autre spectacle, le mur est à $9{,}0$ m de la lentille. Comment régler le projecteur pour garder une image nette, et quelle sera la taille de l'étoile ?",
+     "choix": [
+      "Rapprocher le gobo de la lentille d'environ $1{,}3$ mm ; l'étoile mesure alors environ $1{,}2$ m",
+      "Éloigner le gobo de la lentille d'environ $1{,}3$ mm ; l'étoile mesure alors environ $1{,}2$ m",
+      "Rapprocher le gobo de la lentille de $3{,}0$ m ; l'étoile garde sa taille de $78$ cm",
+      "Ne rien changer : une image réelle reste nette à toute distance"
+     ],
+     "bonne": 0,
+     "explication": "1. **Nouvelle position** : $\\dfrac{1}{\\overline{OA}} = \\dfrac{1}{900} - \\dfrac{1}{15} = -\\dfrac{59}{900}$, donc $\\overline{OA} \\approx -15{,}25$ cm.\n2. **Réglage** : le gobo passe de $15{,}38$ cm à $15{,}25$ cm de la lentille : on le rapproche d'environ $0{,}13$ cm, soit $1{,}3$ mm, vers le foyer objet.\n3. **Taille** : $\\gamma = \\dfrac{900}{-15{,}25} = -59$ ; l'étoile mesure $59 \\times 2{,}0 = 118$ cm, environ $1{,}2$ m (figure).\n\n::: resultat\nRapprocher le gobo d'environ $1{,}3$ mm ; l'étoile mesure environ $1{,}2$ m.\n:::\n\n::: attention Erreur fréquente\nDéplacer l'objet de la même distance que l'écran : quand l'image est lointaine, l'objet reste tout près du foyer et ne se déplace que de quelques millimètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x6_corrige.png",
+      "w": 352,
+      "h": 190
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "L'œil d'un spectateur",
+     "partie": "Le modèle de l’œil",
+     "enonce": "Un spectateur assis à $20$ m du mur regarde l'étoile. Son œil est modélisé par un cristallin et une rétine distants de $17$ mm. Doit-il accommoder ?",
+     "choix": [
+      "Beaucoup : la vergence de son cristallin augmente d'environ 20 dioptries",
+      "Presque pas : la vergence de son cristallin n'augmente que d'environ $0{,}05\\ \\delta$",
+      "Non : il éloigne simplement sa rétine du cristallin",
+      "Il ne peut pas voir l'étoile : une image réelle ne se voit pas à l'œil nu"
+     ],
+     "bonne": 1,
+     "explication": "1. **Au repos** : objet à l'infini : $f' = 17$ mm, soit $C_0 = \\dfrac{1}{0{,}017} \\approx 58{,}8\\ \\delta$.\n2. **À $20$ m** : $C = \\dfrac{1}{0{,}017} + \\dfrac{1}{20} \\approx 58{,}8 + 0{,}05\\ \\delta$ : la vergence n'augmente que de $0{,}05\\ \\delta$ (figure).\n3. **Conclusion** : à $20$ m, l'objet est pratiquement « à l'infini » pour l'œil ; l'étoile du mur diffuse la lumière dans toute la salle et se voit sans effort.\n\n::: resultat\nPresque pas : $+0{,}05\\ \\delta$ seulement.\n:::\n\n::: attention Erreur fréquente\nCroire que l'œil accommode fortement pour tout objet regardé : l'accommodation n'est importante que pour les objets proches, à moins de quelques mètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x7_corrige.png",
+      "w": 315,
+      "h": 180
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Les réglages calculés en Python",
+     "partie": "Calculer des images avec Python",
+     "enonce": "L'éclairagiste prépare ses réglages avec ce programme : `D` est la distance lentille-mur, en mètres.\n\n```python\nf = 0.15\nfor D in [3.0, 6.0, 12.0]:\n    OA = 1 / (1/D - 1/f)\n    g = D / OA\n    print(D, round(OA, 4), round(g))\n```\n\nIl affiche `3.0 -0.1579 -19`, `6.0 -0.1538 -39` et `12.0 -0.1519 -79`. Que montre-t-il ?",
+     "choix": [
+      "Plus le mur est loin, plus le gobo doit être proche du foyer objet, et plus l'image est grande",
+      "Plus le mur est loin, plus le gobo doit être éloigné de la lentille",
+      "Le grandissement ne dépend pas de la distance du mur",
+      "Le signe moins de `g` indique que l'image est virtuelle"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le calcul** : `1/D - 1/f` vaut $\\dfrac{1}{\\overline{OA'}} - \\dfrac{1}{f'} = \\dfrac{1}{\\overline{OA}}$ : c'est la conjugaison résolue pour l'objet ; `D / OA` est le grandissement.\n2. **Lecture** : $|\\overline{OA}|$ passe de $15{,}79$ cm à $15{,}19$ cm et se rapproche de $f' = 15$ cm, tandis que $|\\gamma|$ passe de $19$ à $79$ (figure).\n3. **Signe** : `g` est négatif : l'image est **renversée** ; elle est réelle, puisque `D` est positif.\n\n::: resultat\nPlus le mur est loin, plus le gobo s'approche du foyer objet et plus l'étoile est grande.\n:::\n\n::: attention Erreur fréquente\nInterpréter un grandissement négatif comme une image virtuelle : le signe de $\\gamma$ renseigne sur le sens de l'image ; c'est le signe de $\\overline{OA'}$ qui dit si elle est réelle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/495/x8_corrige.png",
+      "w": 282,
+      "h": 218
+     }
+    }
+   ]
+  }
+ ]
+}

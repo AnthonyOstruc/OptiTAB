@@ -1,0 +1,564 @@
+{
+ "notion": 474,
+ "titre": "Probabilités",
+ "parties": [
+  "Univers, événements, variables aléatoires",
+  "Espaces probabilisés finis",
+  "Probabilités conditionnelles",
+  "Loi d’une variable aléatoire",
+  "Indépendance",
+  "Espérance",
+  "Variance, écart type, covariance",
+  "Inégalités de concentration et loi faible des grands nombres"
+ ],
+ "quiz": [
+  {
+   "titre": "Modèle, probabilités et conditionnement",
+   "intro": "Événements et variables aléatoires, distribution de probabilités, règles de calcul, probabilités composées, formule des probabilités totales et formule de Bayes.",
+   "duree": 9,
+   "parties": [
+    "Univers, événements, variables aléatoires",
+    "Espaces probabilisés finis",
+    "Probabilités conditionnelles"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Événements et variables aléatoires",
+     "partie": "Univers, événements, variables aléatoires",
+     "enonce": "Un digicode accepte les codes de $3$ chiffres (de $0$ à $9$, répétitions permises) ; un code tapé au hasard est modélisé par l'univers $\\Omega = \\{0, 1, \\dots, 9\\}^3$. On note $Z$ le nombre de zéros du code. Combien d'issues réalisent l'événement $(Z = 1)$ ?",
+     "choix": [
+      "$243$",
+      "$81$",
+      "$300$",
+      "$271$"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'événement** : $(Z = 1)$ est la partie de $\\Omega$ formée des codes qui contiennent exactement un $0$ ; $\\Omega$ compte $10^3 = 1000$ issues.\n2. **Construire une issue** : on choisit la place du $0$ ($3$ possibilités), puis chacun des deux autres chiffres parmi les $9$ chiffres non nuls (figure).\n3. **Compter** : $3 \\times 9 \\times 9 = 243$.\n\n::: resultat\n$243$ issues réalisent l'événement $(Z = 1)$.\n:::\n\n::: attention Erreur fréquente\nOublier de choisir la place du zéro ($9^2 = 81$) ou laisser les deux autres chiffres libres ($3 \\times 10^2 = 300$) : un code comme $(0, 0, 5)$ n'a pas exactement un zéro ; et $1000 - 729 = 271$ compte les codes ayant **au moins** un zéro.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/a1_corrige.png",
+      "w": 338,
+      "h": 196
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Distribution de probabilités",
+     "partie": "Espaces probabilisés finis",
+     "enonce": "Un joueur de fléchettes atteint toujours l'une des zones numérotées de $1$ à $4$ ; la zone $k$ est atteinte avec une probabilité proportionnelle à $5 - k$. Alors la probabilité d'atteindre une zone de numéro pair vaut $\\dfrac{2}{5}$.",
+     "reponse": true,
+     "explication": "1. **La constante** : $p_k = c\\,(5 - k)$ et $p_1 + p_2 + p_3 + p_4$ $= c\\,(4 + 3 + 2 + 1) = 10c = 1$, donc $c = \\dfrac{1}{10}$.\n2. **Réunion d'issues** : l'événement « zone paire » est $\\{2, 4\\}$, de probabilité $p_2 + p_4$ (figure).\n3. **Calcul** : $\\dfrac{3}{10} + \\dfrac{1}{10} = \\dfrac{4}{10} = \\dfrac{2}{5}$.\n\n::: resultat\nVrai : la probabilité d'atteindre une zone paire vaut $\\dfrac{2}{5}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\dfrac{1}{2}$ « parce que $2$ zones sur $4$ sont paires » : les zones ne sont pas équiprobables, la formule $\\dfrac{|A|}{|\\Omega|}$ ne s'applique pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/a2_corrige.png",
+      "w": 307,
+      "h": 283
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Probabilités composées",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "Un gardien possède un trousseau de $6$ clés, dont une seule ouvre une porte. Il essaie les clés au hasard, l'une après l'autre, en mettant de côté chaque clé qui a échoué. Quelle est la probabilité que la porte s'ouvre au troisième essai exactement ?",
+     "nature": "nombre",
+     "reponses": [
+      "1/6"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **Les événements** : $E_i$ « l'essai $i$ échoue » ; on cherche $P\\big(E_1 \\cap E_2 \\cap \\overline{E_3}\\big)$, une suite d'étapes : formule des probabilités composées.\n2. **Chaque étape sachant les précédentes** : $P(E_1) = \\dfrac{5}{6}$ ; sachant $E_1$, il reste $5$ clés dont la bonne, $P(E_2 \\mid E_1) = \\dfrac{4}{5}$ ; sachant $E_1 \\cap E_2$, il en reste $4$, $P\\big(\\overline{E_3} \\mid E_1 \\cap E_2\\big) = \\dfrac{1}{4}$ (figure).\n3. **Produit** : $\\dfrac{5}{6} \\times \\dfrac{4}{5} \\times \\dfrac{1}{4} = \\dfrac{1}{6}$.\n\n::: resultat\nLa porte s'ouvre au troisième essai avec la probabilité $\\dfrac{1}{6}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\left(\\dfrac{5}{6}\\right)^2 \\times \\dfrac{1}{6} = \\dfrac{25}{216}$ : ce serait juste si chaque clé essayée revenait dans le trousseau ; ici, chaque échec change la composition.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/a3_corrige.png",
+      "w": 220,
+      "h": 310
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Règles de calcul",
+     "partie": "Espaces probabilisés finis",
+     "enonce": "Soient $A$ et $B$ deux événements tels que $P(A) = 0{,}6$, $P(B) = 0{,}5$ et $P(A \\cap B) = 0{,}2$. Associer chaque événement à sa probabilité.",
+     "gauche": [
+      "$A \\cup B$",
+      "$A \\setminus B$",
+      "$\\overline{A} \\cap \\overline{B}$",
+      "$\\overline{A} \\cup \\overline{B}$"
+     ],
+     "droite": [
+      "$0{,}9$",
+      "$0{,}4$",
+      "$0{,}1$",
+      "$0{,}8$"
+     ],
+     "explication": "1. **Réunion** : $P(A \\cup B)$ $= P(A) + P(B) - P(A \\cap B)$ $= 0{,}6 + 0{,}5 - 0{,}2 = 0{,}9$.\n2. **Différence** : $A$ est la réunion disjointe de $A \\setminus B$ et de $A \\cap B$, donc $P(A \\setminus B) = 0{,}6 - 0{,}2 = 0{,}4$ (figure).\n3. **Contraires** : $\\overline{A} \\cap \\overline{B} = \\overline{A \\cup B}$, de probabilité $1 - 0{,}9 = 0{,}1$ ; $\\overline{A} \\cup \\overline{B} = \\overline{A \\cap B}$, de probabilité $1 - 0{,}2 = 0{,}8$.\n\n::: resultat\n$A \\cup B$ : $0{,}9$ ; $A \\setminus B$ : $0{,}4$ ; $\\overline{A} \\cap \\overline{B}$ : $0{,}1$ ; $\\overline{A} \\cup \\overline{B}$ : $0{,}8$.\n:::\n\n::: attention Erreur fréquente\nConfondre $\\overline{A} \\cap \\overline{B}$ et $\\overline{A \\cap B}$ : « ni $A$ ni $B$ » ($0{,}1$) n'est pas « pas les deux à la fois » ($0{,}8$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/a4_corrige.png",
+      "w": 310,
+      "h": 236
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Probabilités totales et Bayes",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "Une étudiante prend le bus avec la probabilité $\\dfrac{3}{5}$, le vélo sinon. Elle arrive en retard avec la probabilité $\\dfrac{1}{4}$ si elle prend le bus, $\\dfrac{1}{10}$ si elle prend le vélo. On note $B$, $V$ et $R$ les événements « bus », « vélo » et « retard ». Cocher les égalités vraies.",
+     "choix": [
+      "$P(R) = \\dfrac{19}{100}$",
+      "$P(B \\mid R) = \\dfrac{15}{19}$",
+      "$P(B \\cap R) = \\dfrac{1}{4}$",
+      "$P\\big(V \\mid \\overline{R}\\big) = \\dfrac{4}{9}$",
+      "$P(B \\mid R) = P(R \\mid B)$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Probabilités totales** : $(B, V)$ est un système complet, donc $P(R) = \\dfrac{3}{5} \\times \\dfrac{1}{4} + \\dfrac{2}{5} \\times \\dfrac{1}{10}$ $= \\dfrac{15}{100} + \\dfrac{4}{100} = \\dfrac{19}{100}$ (figure).\n2. **Bayes** : $P(B \\cap R) = \\dfrac{3}{20}$, et non $\\dfrac{1}{4}$ ; $P(B \\mid R) = \\dfrac{P(B \\cap R)}{P(R)}$ $= \\dfrac{15}{100} \\times \\dfrac{100}{19} = \\dfrac{15}{19}$, bien différent de $P(R \\mid B) = \\dfrac{1}{4}$.\n3. **Sachant $\\overline{R}$** : $P\\big(V \\cap \\overline{R}\\big) = \\dfrac{2}{5} \\times \\dfrac{9}{10} = \\dfrac{36}{100}$ et $P\\big(\\overline{R}\\big) = \\dfrac{81}{100}$, d'où $P\\big(V \\mid \\overline{R}\\big) = \\dfrac{36}{81} = \\dfrac{4}{9}$.\n\n::: resultat\nJustes : $P(R) = \\dfrac{19}{100}$, $P(B \\mid R) = \\dfrac{15}{19}$ et $P\\big(V \\mid \\overline{R}\\big) = \\dfrac{4}{9}$.\n:::\n\n::: attention Erreur fréquente\nLire la branche $\\dfrac{1}{4}$ de l'arbre comme $P(B \\cap R)$ : c'est la probabilité de $R$ **sachant** $B$ ; le chemin vaut $\\dfrac{3}{5} \\times \\dfrac{1}{4} = \\dfrac{3}{20}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/a5_corrige.png",
+      "w": 244,
+      "h": 330
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Lois, couples et indépendance",
+   "intro": "Loi binomiale, loi conjointe et loi conditionnelle, incompatibilité et indépendance, couples de variables indépendantes, familles mutuellement indépendantes.",
+   "duree": 8,
+   "parties": [
+    "Loi d’une variable aléatoire",
+    "Indépendance"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Loi binomiale",
+     "partie": "Loi d’une variable aléatoire",
+     "enonce": "Soit $X$ une variable aléatoire de loi binomiale $\\mathcal{B}\\left(5, \\dfrac{1}{3}\\right)$. Que vaut $P(X = 2)$ ?",
+     "choix": [
+      "$\\dfrac{80}{243}$",
+      "$\\dfrac{8}{243}$",
+      "$\\dfrac{40}{243}$",
+      "$\\dfrac{2}{5}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La formule** : $P(X = k) = \\dbinom{5}{k}\\left(\\dfrac{1}{3}\\right)^k\\left(\\dfrac{2}{3}\\right)^{5 - k}$ : $k$ succès de probabilité $\\dfrac{1}{3}$ et $5 - k$ échecs de probabilité $\\dfrac{2}{3}$.\n2. **Pour $k = 2$** : $\\dbinom{5}{2} = 10$ choix des rangs des deux succès, chaque suite ayant la probabilité $\\left(\\dfrac{1}{3}\\right)^2\\left(\\dfrac{2}{3}\\right)^3 = \\dfrac{8}{243}$ (figure).\n3. **Produit** : $10 \\times \\dfrac{8}{243} = \\dfrac{80}{243} \\approx 0{,}33$.\n\n::: resultat\n$P(X = 2) = \\dfrac{80}{243}$.\n:::\n\n::: attention Erreur fréquente\nOublier le coefficient $\\dbinom{5}{2}$ : $\\dfrac{8}{243}$ est la probabilité d'**une** suite précise, comme deux succès puis trois échecs ; échanger les exposants donne $\\dfrac{40}{243}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/b1_corrige.png",
+      "w": 316,
+      "h": 254
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Indépendance et incompatibilité",
+     "partie": "Indépendance",
+     "enonce": "Si $A$ et $B$ sont deux événements incompatibles tels que $P(A) = 0{,}3$ et $P(B) = 0{,}4$, alors $A$ et $B$ sont indépendants.",
+     "reponse": false,
+     "explication": "1. **Incompatibles** : $A \\cap B = \\varnothing$, donc $P(A \\cap B) = 0$ (figure).\n2. **Le produit** : $P(A)\\,P(B) = 0{,}3 \\times 0{,}4 = 0{,}12$.\n3. **Comparer** : $0 \\ne 0{,}12$, donc $A$ et $B$ ne sont pas indépendants ; savoir que $A$ est réalisé rend $B$ impossible : $P(B \\mid A) = 0 \\ne P(B)$.\n\n::: resultat\nFaux : deux événements incompatibles de probabilités non nulles ne sont jamais indépendants.\n:::\n\n::: attention Erreur fréquente\nConfondre « incompatibles » (ils ne peuvent pas se produire ensemble) et « indépendants » (l'un ne renseigne pas sur l'autre) : ici, l'un exclut l'autre, c'est le contraire de l'indépendance.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/b2_corrige.png",
+      "w": 272,
+      "h": 208
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Loi conjointe et loi conditionnelle",
+     "partie": "Loi d’une variable aléatoire",
+     "enonce": "La loi conjointe d'un couple $(X, Y)$ est donnée par le tableau ci-dessous.\n\n| | $Y = 0$ | $Y = 1$ |\n|---|---|---|\n| $X = 0$ | $0{,}10$ | $0{,}20$ |\n| $X = 1$ | $0{,}25$ | $0{,}15$ |\n| $X = 2$ | $0{,}05$ | $0{,}25$ |\n\nCalculer $P(X = 1 \\mid Y = 1)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,25"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Loi marginale de $Y$** : $P(Y = 1) = 0{,}20 + 0{,}15 + 0{,}25$ $= 0{,}60$, somme de la colonne $Y = 1$ (figure).\n2. **Définition** : $P(X = 1 \\mid Y = 1)$ $= \\dfrac{P(X = 1, Y = 1)}{P(Y = 1)} = \\dfrac{0{,}15}{0{,}60}$.\n3. **Calcul** : $\\dfrac{0{,}15}{0{,}60} = 0{,}25$ ; la loi conditionnelle de $X$ sachant $(Y = 1)$ est $\\left(\\dfrac{1}{3}, \\dfrac{1}{4}, \\dfrac{5}{12}\\right)$, de somme $1$.\n\n::: resultat\n$P(X = 1 \\mid Y = 1) = 0{,}25$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $P(X = 1) = 0{,}40$ au lieu de $P(Y = 1)$ et trouver $0{,}375$ : on divise par la probabilité de l'événement **connu**, ici $(Y = 1)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/b3_corrige.png",
+      "w": 288,
+      "h": 194
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Couple de variables indépendantes",
+     "partie": "Indépendance",
+     "enonce": "Soient $X$ et $Y$ deux variables de Bernoulli indépendantes, avec $P(X = 1) = 0{,}3$ et $P(Y = 1) = 0{,}6$. Associer chaque événement à sa probabilité.",
+     "gauche": [
+      "$(X = 1, Y = 1)$",
+      "$(X = 0, Y = 0)$",
+      "$(X + Y = 1)$",
+      "$\\big(\\max(X, Y) = 1\\big)$"
+     ],
+     "droite": [
+      "$0{,}18$",
+      "$0{,}28$",
+      "$0{,}54$",
+      "$0{,}72$"
+     ],
+     "explication": "1. **Indépendance** : la loi conjointe est le produit des lois marginales, $P(X = x, Y = y)$ $= P(X = x)\\,P(Y = y)$ (figure).\n2. **Les cases** : $0{,}3 \\times 0{,}6 = 0{,}18$ ; $0{,}7 \\times 0{,}4 = 0{,}28$ ; $(X + Y = 1)$ réunit deux cases disjointes : $0{,}3 \\times 0{,}4 + 0{,}7 \\times 0{,}6$ $= 0{,}12 + 0{,}42 = 0{,}54$.\n3. **Contraire** : $\\big(\\max(X, Y) = 1\\big)$ est le contraire de $(X = 0, Y = 0)$, de probabilité $1 - 0{,}28 = 0{,}72$.\n\n::: resultat\n$(X = 1, Y = 1)$ : $0{,}18$ ; $(X = 0, Y = 0)$ : $0{,}28$ ; $(X + Y = 1)$ : $0{,}54$ ; $\\big(\\max(X, Y) = 1\\big)$ : $0{,}72$.\n:::\n\n::: attention Erreur fréquente\nAdditionner $0{,}3 + 0{,}6 = 0{,}9$ pour « au moins un $1$ » : la case $(1, 1)$ serait comptée deux fois ; on passe au contraire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/b4_corrige.png",
+      "w": 392,
+      "h": 148
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Familles indépendantes",
+     "partie": "Indépendance",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si trois événements sont indépendants deux à deux, ils sont mutuellement indépendants.",
+      "Sur $\\{1, \\dots, 8\\}$ muni de la probabilité uniforme, les événements $\\{1, 2, 3, 4\\}$, $\\{1, 2, 5, 6\\}$ et $\\{1, 3, 5, 7\\}$ sont mutuellement indépendants.",
+      "Si $X$ et $Y$ sont indépendantes et de même loi, alors $X = Y$.",
+      "Si $X$ et $Y$ sont indépendantes, alors $X^2$ et $\\mathrm{e}^Y$ sont indépendantes.",
+      "Si $X \\sim \\mathcal{B}\\left(3, \\frac{1}{4}\\right)$ et $Y \\sim \\mathcal{B}\\left(4, \\frac{1}{4}\\right)$ sont indépendantes, alors $X + Y \\sim \\mathcal{B}\\left(7, \\frac{1}{4}\\right)$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Mutuelle indépendance** : il faut la formule produit pour toute sous-famille ; pour les trois parties de $\\{1, \\dots, 8\\}$, de probabilité $\\dfrac{1}{2}$ chacune, deux d'entre elles ont toujours $2$ éléments communs ($\\dfrac{1}{4} = \\dfrac{1}{2} \\times \\dfrac{1}{2}$) et les trois ont $\\{1\\}$ en commun ($\\dfrac{1}{8} = \\left(\\dfrac{1}{2}\\right)^3$) (figure) ; l'indépendance deux à deux, elle, ne garantit pas la formule pour les trois.\n2. **Fonctions et sommes** : $X^2$ ne dépend que de $X$ et $\\mathrm{e}^Y$ que de $Y$, elles restent indépendantes ; $X + Y$ compte les succès de $3 + 4 = 7$ épreuves de Bernoulli indépendantes de paramètre $\\dfrac{1}{4}$ (lemme des coalitions), donc $X + Y \\sim \\mathcal{B}\\left(7, \\frac{1}{4}\\right)$.\n3. **Même loi n'est pas égalité** : deux variables indépendantes de loi $\\mathcal{B}\\left(\\frac{1}{2}\\right)$ sont différentes avec la probabilité $\\dfrac{1}{2}$.\n\n::: resultat\nJustes : les trois parties de $\\{1, \\dots, 8\\}$ sont mutuellement indépendantes ; $X^2$ et $\\mathrm{e}^Y$ sont indépendantes ; $X + Y \\sim \\mathcal{B}\\left(7, \\frac{1}{4}\\right)$.\n:::\n\n::: attention Erreur fréquente\nVérifier seulement les paires : sur $\\{1, 2, 3, 4\\}$ muni de la probabilité uniforme, $\\{1, 2\\}$, $\\{1, 3\\}$ et $\\{2, 3\\}$ sont indépendants deux à deux, mais leur intersection est vide, de probabilité $0 \\ne \\dfrac{1}{8}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/b5_corrige.png",
+      "w": 308,
+      "h": 243
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Espérance, variance et concentration",
+   "intro": "Espérance, formule de transfert, variance d'une transformation affine, écart type, inégalités de Markov et de Bienaymé-Tchebychev.",
+   "duree": 9,
+   "parties": [
+    "Espérance",
+    "Variance, écart type, covariance",
+    "Inégalités de concentration et loi faible des grands nombres"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Espérance",
+     "partie": "Espérance",
+     "enonce": "Une variable aléatoire $X$ prend les valeurs $-1$, $2$ et $5$ avec les probabilités $0{,}5$, $0{,}3$ et $0{,}2$. Que vaut $\\mathrm{E}(X)$ ?",
+     "choix": [
+      "$1{,}1$",
+      "$2$",
+      "$2{,}1$",
+      "$6{,}7$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : $\\mathrm{E}(X) = \\displaystyle\\sum_x x\\,P(X = x)$, moyenne des valeurs pondérée par leurs probabilités.\n2. **Les produits** : $-1 \\times 0{,}5 = -0{,}5$ ; $2 \\times 0{,}3 = 0{,}6$ ; $5 \\times 0{,}2 = 1$ (figure).\n3. **Somme** : $\\mathrm{E}(X) = -0{,}5 + 0{,}6 + 1 = 1{,}1$.\n\n::: resultat\n$\\mathrm{E}(X) = 1{,}1$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne simple des valeurs, $\\dfrac{-1 + 2 + 5}{3} = 2$ : les valeurs n'ont pas la même probabilité ; oublier le signe de $-1$ donne $2{,}1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/c1_corrige.png",
+      "w": 314,
+      "h": 129
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Variance d'une transformation affine",
+     "partie": "Variance, écart type, covariance",
+     "enonce": "Si $\\mathrm{V}(X) = 4$, alors $\\mathrm{V}(5 - 2X) = 16$.",
+     "reponse": true,
+     "explication": "1. **La formule** : $\\mathrm{V}(aX + b) = a^2\\,\\mathrm{V}(X)$ pour tous réels $a$ et $b$.\n2. **Ici** : $a = -2$ et $b = 5$ ; la constante $5$ décale les valeurs sans changer leur dispersion (figure).\n3. **Calcul** : $\\mathrm{V}(5 - 2X) = (-2)^2 \\times 4 = 16$, et $\\sigma(5 - 2X) = 2\\,\\sigma(X) = 4$.\n\n::: resultat\nVrai : $\\mathrm{V}(5 - 2X) = 16$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\mathrm{V}(5 - 2X) = 5 - 2\\,\\mathrm{V}(X)$ : une variance n'est jamais négative ; le coefficient sort au carré et la constante disparaît.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/c2_corrige.png",
+      "w": 308,
+      "h": 208
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Formule de transfert",
+     "partie": "Espérance",
+     "enonce": "Soit $X$ une variable aléatoire de loi uniforme sur $\\{0, 1, 2, 3\\}$. Calculer $\\mathrm{E}\\left(2^X\\right)$.",
+     "nature": "nombre",
+     "reponses": [
+      "15/4"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **Formule de transfert** : $\\mathrm{E}\\left(2^X\\right) = \\displaystyle\\sum_{k=0}^{3} 2^k\\,P(X = k)$ ; inutile de chercher la loi de $2^X$.\n2. **Les termes** : chaque $P(X = k)$ vaut $\\dfrac{1}{4}$, et $2^0 + 2^1 + 2^2 + 2^3$ $= 1 + 2 + 4 + 8 = 15$ (figure).\n3. **Calcul** : $\\mathrm{E}\\left(2^X\\right) = \\dfrac{15}{4} = 3{,}75$.\n\n::: resultat\n$\\mathrm{E}\\left(2^X\\right) = \\dfrac{15}{4}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $2^{\\mathrm{E}(X)} = 2^{1{,}5} \\approx 2{,}83$ : en général, $\\mathrm{E}\\big(f(X)\\big) \\ne f\\big(\\mathrm{E}(X)\\big)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/c3_corrige.png",
+      "w": 308,
+      "h": 156
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Variance et écart type",
+     "partie": "Variance, écart type, covariance",
+     "enonce": "La variable $X$ prend les valeurs $0$, $2$ et $5$ avec les probabilités $\\dfrac{1}{2}$, $\\dfrac{1}{4}$ et $\\dfrac{1}{4}$. Remettre dans l'ordre les étapes du calcul de son écart type.",
+     "etapes": [
+      "Calculer l'espérance : $\\mathrm{E}(X) = 0 \\times \\dfrac{1}{2} + 2 \\times \\dfrac{1}{4} + 5 \\times \\dfrac{1}{4}$ $= \\dfrac{7}{4}.$",
+      "Écrire les écarts à l'espérance : $-\\dfrac{7}{4}$, $\\dfrac{1}{4}$ et $\\dfrac{13}{4}.$",
+      "Faire la moyenne pondérée de leurs carrés : $\\mathrm{V}(X) = \\dfrac{49}{32} + \\dfrac{1}{64} + \\dfrac{169}{64} = \\dfrac{67}{16}.$",
+      "Prendre la racine carrée : $\\sigma(X) = \\dfrac{\\sqrt{67}}{4}.$"
+     ],
+     "explication": "1. **L'espérance d'abord** : les écarts se mesurent à partir de $\\mathrm{E}(X) = \\dfrac{7}{4}$, qu'il faut donc calculer en premier.\n2. **La variance** : $\\mathrm{V}(X) = \\mathrm{E}\\Big(\\big(X - \\mathrm{E}(X)\\big)^2\\Big)$, moyenne pondérée des carrés des écarts, vaut $\\dfrac{67}{16}$ (figure) ; la formule de König-Huygens le confirme : $\\dfrac{29}{4} - \\dfrac{49}{16} = \\dfrac{67}{16}$.\n3. **L'écart type** : $\\sigma(X) = \\sqrt{\\mathrm{V}(X)} = \\dfrac{\\sqrt{67}}{4} \\approx 2{,}05$.\n\n::: resultat\nEspérance, écarts, moyenne pondérée des carrés des écarts, racine carrée : $\\sigma(X) = \\dfrac{\\sqrt{67}}{4}$.\n:::\n\n::: attention Erreur fréquente\nOublier les carrés : la moyenne pondérée des écarts eux-mêmes vaut toujours $0$, les écarts positifs compensant les négatifs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/c4_corrige.png",
+      "w": 326,
+      "h": 220
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inégalités de concentration",
+     "partie": "Inégalités de concentration et loi faible des grands nombres",
+     "enonce": "Soit $X$ une variable aléatoire à valeurs positives, d'espérance $10$ et de variance $4$. Cocher les affirmations vraies pour toute variable de ce type.",
+     "choix": [
+      "$P(|X - 10| \\lt 5) \\le \\dfrac{4}{25}$",
+      "$P(X \\ge 40) \\le \\dfrac{1}{4}$",
+      "$P(|X - 10| \\ge 5) \\le \\dfrac{4}{25}$",
+      "$P(|X - 10| \\ge 2) \\le \\dfrac{1}{2}$",
+      "$P(6 \\lt X \\lt 14) \\ge \\dfrac{3}{4}$"
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Markov** : $X$ est positive, donc $P(X \\ge 40) \\le \\dfrac{\\mathrm{E}(X)}{40} = \\dfrac{10}{40} = \\dfrac{1}{4}$.\n2. **Bienaymé-Tchebychev** : $P(|X - 10| \\ge \\varepsilon) \\le \\dfrac{4}{\\varepsilon^2}$ ; pour $\\varepsilon = 5$, la borne vaut $\\dfrac{4}{25}$ ; pour $\\varepsilon = 4$, $P(|X - 10| \\ge 4) \\le \\dfrac{1}{4}$, donc $P(6 \\lt X \\lt 14) \\ge \\dfrac{3}{4}$ (figure).\n3. **Les fausses** : la variable qui vaut $8$ ou $12$ avec la probabilité $\\dfrac{1}{2}$ chacune est positive, d'espérance $10$ et de variance $4$ ; pour elle, $P(|X - 10| \\lt 5) = 1$ et $P(|X - 10| \\ge 2) = 1$.\n\n::: resultat\nJustes : $P(X \\ge 40) \\le \\dfrac{1}{4}$, $P(|X - 10| \\ge 5) \\le \\dfrac{4}{25}$ et $P(6 \\lt X \\lt 14) \\ge \\dfrac{3}{4}$.\n:::\n\n::: attention Erreur fréquente\nRetourner l'inégalité : Bienaymé-Tchebychev **majore** la probabilité d'un grand écart $|X - 10| \\ge \\varepsilon$ ; elle **minore** donc celle d'un petit écart.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/c5_corrige.png",
+      "w": 311,
+      "h": 192
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la roue à cinq secteurs",
+   "intro": "Une épreuve en 8 questions, une par partie du cours : issues et événements, passage au contraire, probabilité conditionnelle, loi du plus grand numéro, indépendance, espérances, variance d'une somme, inégalités de concentration et loi faible des grands nombres.",
+   "duree": 30,
+   "parties": [
+    "Univers, événements, variables aléatoires",
+    "Espaces probabilisés finis",
+    "Probabilités conditionnelles",
+    "Loi d’une variable aléatoire",
+    "Indépendance",
+    "Espérance",
+    "Variance, écart type, covariance",
+    "Inégalités de concentration et loi faible des grands nombres"
+   ],
+   "contexte": "Une roue équilibrée est partagée en $5$ secteurs de même taille, numérotés de $1$ à $5$. À chaque lancer, le numéro obtenu suit la loi uniforme sur $\\{1, 2, 3, 4, 5\\}$, et les lancers successifs sont indépendants.\n\nPour deux lancers, on note $X_1$ et $X_2$ les numéros obtenus, $\\Omega = \\{1, \\dots, 5\\}^2$ l'univers, muni de la probabilité uniforme, $S = X_1 + X_2$ et $M = \\max(X_1, X_2)$. Les questions sur $T$ portent sur $100$ lancers.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Événements",
+     "partie": "Univers, événements, variables aléatoires",
+     "enonce": "Combien d'issues de $\\Omega$ réalisent l'événement $(S = 6)$ ?",
+     "choix": [
+      "$5$",
+      "$3$",
+      "$4$",
+      "$6$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Décrire l'événement** : $(S = 6)$ est la partie de $\\Omega$ formée des couples $(a, b)$ tels que $a + b = 6$.\n2. **Lister les couples** : $(1, 5)$, $(2, 4)$, $(3, 3)$, $(4, 2)$, $(5, 1)$ ; chaque valeur de $a$ convient, et $b = 6 - a$ est alors imposé (figure).\n3. **Compter** : $5$ issues ; $(1, 5)$ et $(5, 1)$ sont deux issues distinctes, car le premier lancer n'est pas le second.\n\n::: resultat\n$5$ issues réalisent l'événement $(S = 6)$.\n:::\n\n::: attention Erreur fréquente\nCompter les paires $\\{1, 5\\}$, $\\{2, 4\\}$, $\\{3, 3\\}$ et trouver $3$ : les issues sont des couples ordonnés, et $(1, 5) \\ne (5, 1)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x1_corrige.png",
+      "w": 364,
+      "h": 188
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Passer au contraire",
+     "partie": "Espaces probabilisés finis",
+     "enonce": "La probabilité d'obtenir au moins un $5$ en deux lancers vaut $\\dfrac{2}{5}$.",
+     "reponse": false,
+     "explication": "1. **Passer au contraire** : « aucun $5$ » signifie $X_1 \\le 4$ et $X_2 \\le 4$, soit $4^2 = 16$ issues sur $25$ (figure).\n2. **Probabilité uniforme** : $P(\\text{aucun } 5) = \\dfrac{16}{25}$.\n3. **Conclure** : $P(\\text{au moins un } 5) = 1 - \\dfrac{16}{25} = \\dfrac{9}{25}$, alors que $\\dfrac{2}{5} = \\dfrac{10}{25}$.\n\n::: resultat\nFaux : la probabilité d'obtenir au moins un $5$ vaut $\\dfrac{9}{25}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner $\\dfrac{1}{5} + \\dfrac{1}{5}$ : les événements $(X_1 = 5)$ et $(X_2 = 5)$ ne sont pas incompatibles, l'issue $(5, 5)$ serait comptée deux fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x2_corrige.png",
+      "w": 346,
+      "h": 207
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Probabilité conditionnelle",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "Sachant que la somme $S$ est paire, quelle est la probabilité que les deux numéros soient impairs ? Donner une fraction irréductible.",
+     "nature": "nombre",
+     "reponses": [
+      "9/13"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **L'événement connu** : $S$ est paire si les deux numéros sont impairs ($3 \\times 3 = 9$ issues) ou tous deux pairs ($2 \\times 2 = 4$ issues), d'où $P(S \\text{ paire}) = \\dfrac{13}{25}$ (figure).\n2. **L'intersection** : « deux numéros impairs » entraîne « $S$ paire », donc l'intersection compte $9$ issues, de probabilité $\\dfrac{9}{25}$.\n3. **Définition** : $P(\\text{deux impairs} \\mid S \\text{ paire})$ $= \\dfrac{9/25}{13/25} = \\dfrac{9}{13}$.\n\n::: resultat\nLa probabilité cherchée vaut $\\dfrac{9}{13}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\dfrac{9}{25}$, probabilité de l'intersection : sachant $S$ paire, on ne garde que les $13$ issues où $S$ est paire, et l'on divise par $\\dfrac{13}{25}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x3_corrige.png",
+      "w": 308,
+      "h": 220
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Loi du plus grand numéro",
+     "partie": "Loi d’une variable aléatoire",
+     "enonce": "Associer chaque événement à sa probabilité.",
+     "gauche": [
+      "$(M = 2)$",
+      "$(M = 3)$",
+      "$(M = 4)$",
+      "$(M = 5)$"
+     ],
+     "droite": [
+      "$\\dfrac{3}{25}$",
+      "$\\dfrac{1}{5}$",
+      "$\\dfrac{7}{25}$",
+      "$\\dfrac{9}{25}$"
+     ],
+     "explication": "1. **Passer par $(M \\le k)$** : $M \\le k$ équivaut à $X_1 \\le k$ et $X_2 \\le k$, d'où $k^2$ issues et $P(M \\le k) = \\dfrac{k^2}{25}$.\n2. **Différence** : $(M = k)$ est $(M \\le k)$ privé de $(M \\le k - 1)$, donc $P(M = k) = \\dfrac{k^2 - (k - 1)^2}{25}$ $= \\dfrac{2k - 1}{25}$ (figure).\n3. **Valeurs** : $\\dfrac{3}{25}$, $\\dfrac{5}{25} = \\dfrac{1}{5}$, $\\dfrac{7}{25}$ et $\\dfrac{9}{25}$ pour $k = 2, 3, 4, 5$ ; avec $P(M = 1) = \\dfrac{1}{25}$, la somme vaut bien $1$.\n\n::: resultat\n$P(M = 2) = \\dfrac{3}{25}$ ; $P(M = 3) = \\dfrac{1}{5}$ ; $P(M = 4) = \\dfrac{7}{25}$ ; $P(M = 5) = \\dfrac{9}{25}$.\n:::\n\n::: attention Erreur fréquente\nCroire que $M$ suit la loi uniforme : le plus grand de deux numéros favorise les grandes valeurs ; $(M = 5)$ compte $9$ issues, $(M = 1)$ une seule.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x4_corrige.png",
+      "w": 290,
+      "h": 208
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Événements indépendants",
+     "partie": "Indépendance",
+     "enonce": "Lequel de ces événements est indépendant de l'événement $A = (X_1 = 1)$ ?",
+     "choix": [
+      "$(S = 6)$",
+      "$(S = 5)$",
+      "$(M = 5)$",
+      "$(S \\le 3)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le critère** : $B$ est indépendant de $A$ si $P(A \\cap B) = P(A)\\,P(B)$, avec ici $P(A) = \\dfrac{1}{5}$.\n2. **L'événement $(S = 6)$** : $P(S = 6) = \\dfrac{5}{25} = \\dfrac{1}{5}$ et $A \\cap (S = 6) = \\{(1, 5)\\}$, de probabilité $\\dfrac{1}{25} = \\dfrac{1}{5} \\times \\dfrac{1}{5}$ (figure) ; quel que soit $X_1$, un seul numéro $X_2$ complète la somme $6$.\n3. **Les autres** : $P\\big(A \\cap (S = 5)\\big) = \\dfrac{1}{25} \\ne \\dfrac{1}{5} \\times \\dfrac{4}{25}$ ; $P\\big(A \\cap (M = 5)\\big) = \\dfrac{1}{25} \\ne \\dfrac{1}{5} \\times \\dfrac{9}{25}$ ; $P\\big(A \\cap (S \\le 3)\\big) = \\dfrac{2}{25} \\ne \\dfrac{1}{5} \\times \\dfrac{3}{25}$.\n\n::: resultat\nSeul l'événement $(S = 6)$ est indépendant de $(X_1 = 1)$.\n:::\n\n::: attention Erreur fréquente\nCroire que $S$, qui « dépend » de $X_1$, ne peut donner aucun événement indépendant de $A$ : l'indépendance est une égalité de probabilités, qui se vérifie par le calcul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x5_corrige.png",
+      "w": 299,
+      "h": 220
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Calculs d'espérances",
+     "partie": "Espérance",
+     "enonce": "Cocher les égalités vraies.",
+     "choix": [
+      "$\\mathrm{E}(M) = \\dfrac{19}{5}$",
+      "$\\mathrm{E}\\left(X_1^2\\right) = \\mathrm{E}(X_1)^2 = 9$",
+      "$\\mathrm{E}\\big(\\min(X_1, X_2)\\big) = \\dfrac{11}{5}$",
+      "$\\mathrm{E}(X_1 X_2) = 9$",
+      "$\\mathrm{E}\\left(\\dfrac{1}{X_1}\\right) = \\dfrac{1}{3}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Espérance de $M$** : avec la loi de $M$, $\\mathrm{E}(M)$ $= \\dfrac{1 \\times 1 + 2 \\times 3 + 3 \\times 5 + 4 \\times 7 + 5 \\times 9}{25}$ $= \\dfrac{95}{25} = \\dfrac{19}{5}$ (figure).\n2. **Linéarité** : $\\min(X_1, X_2) + \\max(X_1, X_2)$ $= X_1 + X_2$, donc $\\mathrm{E}\\big(\\min(X_1, X_2)\\big) = 3 + 3 - \\dfrac{19}{5}$ $= \\dfrac{11}{5}$, sans chercher la loi du minimum.\n3. **Indépendance et transfert** : $X_1$ et $X_2$ sont indépendantes, d'où $\\mathrm{E}(X_1X_2) = 3 \\times 3 = 9$ ; en revanche $\\mathrm{E}\\left(X_1^2\\right) = \\dfrac{1 + 4 + 9 + 16 + 25}{5} = 11$ et $\\mathrm{E}\\left(\\dfrac{1}{X_1}\\right)$ $= \\dfrac{1}{5}\\left(1 + \\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{4} + \\dfrac{1}{5}\\right)$ $= \\dfrac{137}{300}$.\n\n::: resultat\nJustes : $\\mathrm{E}(M) = \\dfrac{19}{5}$, $\\mathrm{E}\\big(\\min(X_1, X_2)\\big) = \\dfrac{11}{5}$ et $\\mathrm{E}(X_1X_2) = 9$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\mathrm{E}\\big(f(X)\\big) = f\\big(\\mathrm{E}(X)\\big)$ : c'est faux pour le carré ($11 \\ne 9$) comme pour l'inverse ($\\dfrac{137}{300} \\ne \\dfrac{1}{3}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x6_corrige.png",
+      "w": 332,
+      "h": 258
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Variance d'une somme",
+     "partie": "Variance, écart type, covariance",
+     "enonce": "On lance la roue $100$ fois ; $X_i$ est le numéro obtenu au lancer $i$ et $T = X_1 + X_2 + \\cdots + X_{100}$. Calculer $\\mathrm{V}(T)$.",
+     "nature": "nombre",
+     "reponses": [
+      "200"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Variance d'un lancer** : par la formule de König-Huygens, $\\mathrm{V}(X_1) = \\mathrm{E}\\left(X_1^2\\right) - \\mathrm{E}(X_1)^2$ $= 11 - 9 = 2$ (figure).\n2. **Somme de variables indépendantes** : les covariances $\\mathrm{Cov}(X_i, X_j)$, pour $i \\ne j$, sont nulles, donc $\\mathrm{V}(T) = \\mathrm{V}(X_1) + \\cdots + \\mathrm{V}(X_{100})$.\n3. **Calcul** : $\\mathrm{V}(T) = 100 \\times 2 = 200$ ; de même, $\\mathrm{E}(T) = 100 \\times 3 = 300$.\n\n::: resultat\n$\\mathrm{V}(T) = 200$, et $\\sigma(T) = 10\\sqrt{2} \\approx 14{,}1$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\mathrm{V}(100X_1) = 100^2 \\times 2 = 20\\,000$ : $T$ est la somme de $100$ lancers indépendants, pas $100$ fois le même lancer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x7_corrige.png",
+      "w": 344,
+      "h": 213
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Concentration et grands nombres",
+     "partie": "Inégalités de concentration et loi faible des grands nombres",
+     "enonce": "Toujours avec $T = X_1 + \\cdots + X_{100}$, cocher les affirmations vraies.",
+     "choix": [
+      "$P(|T - 300| \\ge 40) \\le \\dfrac{1}{8}$",
+      "$P\\left(\\left|\\dfrac{T}{100} - 3\\right| \\ge 0{,}1\\right) \\le \\dfrac{1}{5}$",
+      "$P(T \\ge 400) \\le \\dfrac{3}{4}$",
+      "$P(T = 300) \\ge \\dfrac{1}{10}$",
+      "Pour tout $\\varepsilon \\gt 0$, $P\\left(\\left|\\dfrac{X_1 + \\cdots + X_n}{n} - 3\\right| \\ge \\varepsilon\\right)$ tend vers $0$ quand $n \\to +\\infty$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Bienaymé-Tchebychev** : $P(|T - 300| \\ge 40) \\le \\dfrac{\\mathrm{V}(T)}{40^2}$ $= \\dfrac{200}{1600} = \\dfrac{1}{8}$ (figure) ; pour $\\dfrac{T}{100}$, de variance $\\dfrac{200}{100^2} = 0{,}02$, la borne $\\dfrac{0{,}02}{0{,}1^2} = 2$ n'apprend rien, et le calcul exact donne $P\\left(\\left|\\dfrac{T}{100} - 3\\right| \\ge 0{,}1\\right) \\approx 0{,}50$.\n2. **Markov** : $T$ est positive, donc $P(T \\ge 400) \\le \\dfrac{\\mathrm{E}(T)}{400} = \\dfrac{300}{400} = \\dfrac{3}{4}$ ; quant à $P(T = 300)$, la loi exacte de $T$ donne environ $0{,}028$.\n3. **Loi faible des grands nombres** : les $X_i$ sont indépendantes, de même loi, d'espérance $3$ ; la moyenne des $n$ premiers numéros s'écarte de $3$ d'au moins $\\varepsilon$ avec une probabilité qui tend vers $0$.\n\n::: resultat\nJustes : la borne $\\dfrac{1}{8}$ de Bienaymé-Tchebychev, la borne $\\dfrac{3}{4}$ de Markov et la loi faible des grands nombres.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une inégalité de concentration renseigne toujours : quand $\\varepsilon^2$ est petit devant la variance, la borne $\\dfrac{\\mathrm{V}}{\\varepsilon^2}$ dépasse $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/474/x8_corrige.png",
+      "w": 330,
+      "h": 238
+     }
+    }
+   ]
+  }
+ ]
+}

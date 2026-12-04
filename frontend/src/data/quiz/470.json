@@ -1,0 +1,552 @@
+{
+ "notion": 470,
+ "titre": "Matrices",
+ "parties": [
+  "Matrice d’une application linéaire",
+  "Noyau, image et rang d’une matrice",
+  "Changements de bases",
+  "Matrices équivalentes et rang",
+  "Matrices semblables et trace"
+ ],
+ "quiz": [
+  {
+   "titre": "Matrice d'une application linéaire, noyau et rang",
+   "intro": "Matrice dans des bases, matrice d'une composée, noyau, rang, inversibilité et isomorphismes.",
+   "duree": 8,
+   "parties": [
+    "Matrice d’une application linéaire",
+    "Noyau, image et rang d’une matrice"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Matrice dans les bases canoniques",
+     "partie": "Matrice d’une application linéaire",
+     "enonce": "On définit $u : \\mathbb{R}^2 \\to \\mathbb{R}^3$ par $u(x, y) = (x + 2y,\\ 3x,\\ -y)$. Quelle est la matrice de $u$ dans les bases canoniques ?",
+     "choix": [
+      "$\\begin{pmatrix} 1 & 2 \\\\ 3 & 0 \\\\ 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 3 & 0 \\\\ 2 & 0 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\\\ -1 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 \\\\ 3 & 0 \\\\ -1 & 0 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : la colonne $j$ de la matrice contient les coordonnées de $u(e_j)$ dans la base d'arrivée.\n2. **Les images** : $u(1, 0) = (1, 3, 0)$ et $u(0, 1) = (2, 0, -1)$ ; ce sont les deux colonnes, dans cet ordre (figure).\n3. **La taille** : $u$ va de $\\mathbb{R}^2$ dans $\\mathbb{R}^3$, donc sa matrice a $3$ lignes (dimension d'arrivée) et $2$ colonnes (dimension de départ) ; une matrice $2 \\times 3$ ne convient pas.\n\n::: resultat\nLa matrice de $u$ est $\\begin{pmatrix} 1 & 2 \\\\ 3 & 0 \\\\ 0 & -1 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire les images $u(e_j)$ en lignes : on obtient la transposée, de taille $2 \\times 3$, qui ne peut pas multiplier une colonne de $\\mathbb{R}^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/a1_corrige.png",
+      "w": 348,
+      "h": 170
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Matrice d'une composée",
+     "partie": "Matrice d’une application linéaire",
+     "enonce": "Soient $u$ et $v$ deux endomorphismes de $E$, $\\mathcal{B}$ une base de $E$, $M = \\operatorname{Mat}_{\\mathcal{B}}(u)$ et $N = \\operatorname{Mat}_{\\mathcal{B}}(v)$. Alors $\\operatorname{Mat}_{\\mathcal{B}}(u \\circ v) = NM$.",
+     "reponse": false,
+     "explication": "1. **La formule** : $\\operatorname{Mat}_{\\mathcal{B}}(u \\circ v)$ $= \\operatorname{Mat}_{\\mathcal{B}}(u)\\operatorname{Mat}_{\\mathcal{B}}(v) = MN$ : les matrices sont écrites dans le même ordre que les applications.\n2. **Un contre-exemple** : $M = \\begin{pmatrix} 0 & 3 \\\\ 0 & 0 \\end{pmatrix}$ et $N = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ donnent $MN = 0$, alors que $NM = \\begin{pmatrix} 0 & 3 \\\\ 0 & 0 \\end{pmatrix}$ (figure).\n3. **Conclure** : le produit matriciel n'est pas commutatif ; $NM$ est la matrice de $v \\circ u$, en général différente de celle de $u \\circ v$.\n\n::: resultat\nFaux : $\\operatorname{Mat}_{\\mathcal{B}}(u \\circ v) = MN$.\n:::\n\n::: attention Erreur fréquente\nÉcrire d'abord la matrice de $v$ parce que $v$ agit en premier : elle se place à droite, contre la colonne $X$ sur laquelle elle agit d'abord.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/a2_corrige.png",
+      "w": 317,
+      "h": 176
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Dimension du noyau",
+     "partie": "Noyau, image et rang d’une matrice",
+     "enonce": "Quelle est la dimension du noyau de la matrice $A$ $= \\begin{pmatrix} 1 & 2 & -1 & 3 & 0 \\\\ 2 & 4 & 0 & 2 & 2 \\\\ 1 & 2 & 1 & -1 & 2 \\end{pmatrix} \\in \\mathcal{M}_{3,5}(\\mathbb{R})$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "dimension",
+     "explication": "1. **Théorème du rang** : $\\operatorname{Ker} A$ est un sous-espace de $\\mathcal{M}_{5,1}(\\mathbb{R})$, et $\\dim \\operatorname{Ker} A = 5 - \\operatorname{rg} A$ ($5$ = nombre de colonnes).\n2. **Le pivot** : $L_2 \\leftarrow L_2 - 2L_1$ et $L_3 \\leftarrow L_3 - L_1$ donnent deux fois la ligne $(0, 0, 2, -4, 2)$ ; puis $L_3 \\leftarrow L_3 - L_2$ l'annule (figure) : il reste deux pivots, $\\operatorname{rg} A = 2$.\n3. **Conclure** : $\\dim \\operatorname{Ker} A = 5 - 2 = 3$.\n\n::: resultat\n$\\dim \\operatorname{Ker} A = 3$.\n:::\n\n::: attention Erreur fréquente\nRetrancher le rang au nombre de lignes : $3 - 2 = 1$ est la dimension qui manque à l'image dans $\\mathcal{M}_{3,1}(\\mathbb{R})$, pas celle du noyau.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/a3_corrige.png",
+      "w": 412,
+      "h": 216
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Noyau d'une matrice",
+     "partie": "Noyau, image et rang d’une matrice",
+     "enonce": "Associer chaque matrice à son noyau.",
+     "gauche": [
+      "$\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & -1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 0 & -2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & 1 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & -2 & 3 \\\\ -2 & 4 & -6 \\end{pmatrix}$"
+     ],
+     "droite": [
+      "$\\operatorname{Vect}\\big((1, 1, 1)\\big)$",
+      "$\\operatorname{Vect}\\big((2, -3, 1)\\big)$",
+      "$\\{0\\}$",
+      "le plan $x - 2y + 3z = 0$"
+     ],
+     "explication": "1. **Méthode** : on résout $AX = 0$ ; la dimension du noyau vaut $3 - \\operatorname{rg} A$.\n2. **Les deux matrices de rang $2$ à deux lignes** : $x - z = 0$ et $y - z = 0$ donnent $(z, z, z)$, d'où $\\operatorname{Vect}\\big((1, 1, 1)\\big)$ ; $x + y + z = 0$ et $x - 2z = 0$ donnent $x = 2z$, $y = -3z$, d'où $\\operatorname{Vect}\\big((2, -3, 1)\\big)$ (figure).\n3. **Les deux autres** : pour la matrice carrée, $y = 0$, puis $2x + y = 0$ donne $x = 0$ et $x + z = 0$ donne $z = 0$ : le noyau est nul ; pour $\\begin{pmatrix} 1 & -2 & 3 \\\\ -2 & 4 & -6 \\end{pmatrix}$, on a $L_2 = -2L_1$, le rang vaut $1$ et le noyau est le plan $x - 2y + 3z = 0$.\n\n::: resultat\n$\\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 1 & -1 \\end{pmatrix} \\to \\operatorname{Vect}\\big((1, 1, 1)\\big)$ ; $\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 0 & -2 \\end{pmatrix} \\to \\operatorname{Vect}\\big((2, -3, 1)\\big)$ ; $\\begin{pmatrix} 2 & 1 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix} \\to \\{0\\}$ ; $\\begin{pmatrix} 1 & -2 & 3 \\\\ -2 & 4 & -6 \\end{pmatrix} \\to$ le plan $x - 2y + 3z = 0$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une matrice $2 \\times 3$ de rang $2$ a un noyau nul : son noyau est de dimension $3 - 2 = 1$, ce n'est jamais $\\{0\\}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/a4_corrige.png",
+      "w": 381,
+      "h": 348
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Rang et inversibilité",
+     "partie": "Noyau, image et rang d’une matrice",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour $A \\in \\mathcal{M}_{3,2}(\\mathbb{R})$, l'application $X \\mapsto AX$ de $\\mathcal{M}_{2,1}(\\mathbb{R})$ dans $\\mathcal{M}_{3,1}(\\mathbb{R})$ peut être surjective.",
+      "$A \\in \\mathcal{M}_n(\\mathbb{K})$ est inversible si et seulement si $AX = 0$ n'a que la solution $X = 0$.",
+      "Le rang d'une matrice est le nombre maximal de colonnes linéairement indépendantes qu'on peut y choisir.",
+      "Si $A \\in \\mathcal{M}_{2,3}(\\mathbb{R})$ et $B \\in \\mathcal{M}_{3,2}(\\mathbb{R})$ vérifient $AB = I_2$, alors $BA = I_3$.",
+      "Si $u : E \\to F$ est un isomorphisme de matrice $A$ dans les bases $\\mathcal{B}$ et $\\mathcal{C}$, alors $\\operatorname{Mat}_{\\mathcal{C},\\mathcal{B}}\\big(u^{-1}\\big) = A^{-1}$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Le rang limite tout** : le rang d'une matrice ne dépasse ni son nombre de lignes ni son nombre de colonnes. Pour $A \\in \\mathcal{M}_{3,2}(\\mathbb{R})$, $\\operatorname{rg} A \\le 2 \\lt 3$ : l'image n'est jamais $\\mathcal{M}_{3,1}(\\mathbb{R})$. De même, $\\operatorname{rg}(BA) \\le 2$, donc $BA \\ne I_3$ ; par exemple $A = \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 1 & 1 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$ donnent $AB = I_2$, mais $BA \\ne I_3$ (figure).\n2. **Matrices carrées** : le rang est la dimension de l'espace engendré par les colonnes, c'est-à-dire le nombre maximal de colonnes libres ; et $A \\in \\mathcal{M}_n(\\mathbb{K})$ est inversible si et seulement si $\\operatorname{Ker} A = \\{0\\}$, par le théorème du rang.\n3. **Isomorphisme** : $u^{-1} \\circ u = \\mathrm{id}_E$, lu dans les bases $\\mathcal{B}$, $\\mathcal{C}$, $\\mathcal{B}$, donne $\\operatorname{Mat}_{\\mathcal{C},\\mathcal{B}}\\big(u^{-1}\\big)\\,A = I_p$ : cette matrice est $A^{-1}$.\n\n::: resultat\nJustes : $A \\in \\mathcal{M}_n(\\mathbb{K})$ est inversible si et seulement si $AX = 0$ n'a que la solution nulle ; le rang est le nombre maximal de colonnes linéairement indépendantes ; $\\operatorname{Mat}_{\\mathcal{C},\\mathcal{B}}\\big(u^{-1}\\big) = A^{-1}$.\n:::\n\n::: attention Erreur fréquente\nÉtendre aux matrices rectangulaires la règle « $AB = I$ entraîne $BA = I$ » : elle n'est vraie que pour des matrices carrées.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/a5_corrige.png",
+      "w": 344,
+      "h": 216
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Changements de bases",
+   "intro": "Matrices de passage, nouvelles coordonnées d'un vecteur, nouvelle matrice d'un endomorphisme, base adaptée à une projection.",
+   "duree": 8,
+   "parties": [
+    "Changements de bases"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Matrice de passage",
+     "partie": "Changements de bases",
+     "enonce": "Dans $\\mathbb{R}^2$, muni de sa base canonique $\\mathcal{B}$, on considère la base $\\mathcal{B}' = \\big((3, 1), (5, 2)\\big)$. Quelle est la matrice de passage $P_{\\mathcal{B} \\to \\mathcal{B}'}$ ?",
+     "choix": [
+      "$\\begin{pmatrix} 3 & 5 \\\\ 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & 1 \\\\ 5 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 5 & 3 \\\\ 2 & 1 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : les colonnes de $P_{\\mathcal{B} \\to \\mathcal{B}'}$ sont les coordonnées des **nouveaux** vecteurs dans l'**ancienne** base.\n2. **Les colonnes** : $(3, 1)$ forme la première colonne et $(5, 2)$ la seconde (figure).\n3. **Les autres matrices** : vecteurs écrits en lignes, on obtient la transposée ; $\\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$ est l'inverse $P_{\\mathcal{B}' \\to \\mathcal{B}}$ ; échanger les colonnes revient à changer l'ordre des vecteurs de $\\mathcal{B}'$.\n\n::: resultat\n$P_{\\mathcal{B} \\to \\mathcal{B}'} = \\begin{pmatrix} 3 & 5 \\\\ 1 & 2 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire les nouveaux vecteurs en lignes : une matrice de passage se lit toujours par colonnes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/b1_corrige.png",
+      "w": 349,
+      "h": 143
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Nouvelles coordonnées",
+     "partie": "Changements de bases",
+     "enonce": "Dans $\\mathbb{R}^2$, le vecteur $x = (4, 1)$ a pour coordonnées $(17, 6)$ dans la base $\\mathcal{B}' = \\big((3, 1), (5, 2)\\big)$.",
+     "reponse": false,
+     "explication": "1. **Formule** : avec $P = \\begin{pmatrix} 3 & 5 \\\\ 1 & 2 \\end{pmatrix}$, on a $X = PX'$, donc $X' = P^{-1}X$ ; $ad - bc = 6 - 5 = 1$, d'où $P^{-1} = \\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$.\n2. **Calcul** : $X' = (8 - 5,\\ -4 + 3)^\\top$ $= (3, -1)^\\top$ ; contrôle : $3\\,(3, 1) - (5, 2) = (4, 1)$ (figure).\n3. **D'où vient $(17, 6)$** : c'est $PX = (12 + 5,\\ 4 + 2)^\\top$, le calcul fait dans le mauvais sens ; d'ailleurs $17\\,(3, 1) + 6\\,(5, 2)$ $= (81, 29) \\ne (4, 1)$.\n\n::: resultat\nFaux : les coordonnées de $x$ dans $\\mathcal{B}'$ sont $(3, -1)$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $P$ pour obtenir les nouvelles coordonnées : $P$ fait passer des **nouvelles** aux **anciennes** coordonnées.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/b2_corrige.png",
+      "w": 404,
+      "h": 176
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Matrice dans une nouvelle base",
+     "partie": "Changements de bases",
+     "enonce": "L'endomorphisme $u$ de $\\mathbb{R}^2$ a pour matrice $A = \\begin{pmatrix} 17 & -45 \\\\ 6 & -16 \\end{pmatrix}$ dans la base canonique. Dans la base $\\mathcal{B}' = \\big((3, 1), (5, 2)\\big)$, sa matrice $A' = P^{-1}AP$ est diagonale. Que vaut son coefficient $a'_{1,1}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de a'₁,₁",
+     "explication": "1. **Lecture par colonnes** : la colonne $1$ de $A'$ contient les coordonnées de $u(3, 1)$ dans $\\mathcal{B}'$.\n2. **Calcul** : $A\\,(3, 1)^\\top$ $= (51 - 45,\\ 18 - 16)^\\top$ $= (6, 2)^\\top = 2\\,(3, 1)^\\top$, donc $a'_{1,1} = 2$ ; de même $A\\,(5, 2)^\\top = (-5, -2)^\\top$, d'où $a'_{2,2} = -1$ (figure).\n3. **Contrôle** : $A' = \\operatorname{diag}(2, -1)$ a pour trace $1$, comme $A$ : $17 - 16 = 1$.\n\n::: resultat\n$a'_{1,1} = 2$, et $A' = \\operatorname{diag}(2, -1)$.\n:::\n\n::: attention Erreur fréquente\nSe lancer dans le produit $P^{-1}AP$ en entier : il suffit de calculer $u(3, 1)$ et de l'écrire dans $\\mathcal{B}'$, ce qui évite les erreurs de calcul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/b3_corrige.png",
+      "w": 390,
+      "h": 146
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Matrice d'une projection",
+     "partie": "Changements de bases",
+     "enonce": "On note $u$ la projection de $\\mathbb{R}^2$ sur $\\operatorname{Vect}\\big((3, 2)\\big)$ parallèlement à $\\operatorname{Vect}\\big((4, 3)\\big)$. Remettre dans l'ordre les étapes qui donnent sa matrice $A$ dans la base canonique.",
+     "etapes": [
+      "Choisir la base adaptée $\\mathcal{B}' = \\big((3, 2), (4, 3)\\big)$, où $\\operatorname{Mat}_{\\mathcal{B}'}(u) = \\operatorname{diag}(1, 0).$",
+      "Former $P = \\begin{pmatrix} 3 & 4 \\\\ 2 & 3 \\end{pmatrix}$ et $P^{-1} = \\begin{pmatrix} 3 & -4 \\\\ -2 & 3 \\end{pmatrix}.$",
+      "Calculer $A = P\\operatorname{diag}(1, 0)\\,P^{-1}$ $= \\begin{pmatrix} 9 & -12 \\\\ 6 & -8 \\end{pmatrix}.$",
+      "Vérifier : $A\\,(3, 2)^\\top = (3, 2)^\\top$ et $A\\,(4, 3)^\\top = 0.$"
+     ],
+     "explication": "1. **Base adaptée** : $u(3, 2) = (3, 2)$ et $u(4, 3) = 0$, donc la matrice de $u$ dans $\\mathcal{B}' = \\big((3, 2), (4, 3)\\big)$ est $\\operatorname{diag}(1, 0)$.\n2. **Formule** : $A' = P^{-1}AP$ donne $A = PA'P^{-1}$ ; ici $ad - bc = 9 - 8 = 1$, d'où $P^{-1} = \\begin{pmatrix} 3 & -4 \\\\ -2 & 3 \\end{pmatrix}$.\n3. **Calcul et contrôle** : $P\\operatorname{diag}(1, 0)$ $= \\begin{pmatrix} 3 & 0 \\\\ 2 & 0 \\end{pmatrix}$, puis $A = \\begin{pmatrix} 9 & -12 \\\\ 6 & -8 \\end{pmatrix}$ ; on vérifie $A\\,(3, 2)^\\top$ $= (27 - 24,\\ 18 - 16)^\\top$ $= (3, 2)^\\top$ et $A\\,(4, 3)^\\top = 0$ (figure).\n\n::: resultat\nBase adaptée, matrices $P$ et $P^{-1}$, calcul de $A$, vérification : $A = \\begin{pmatrix} 9 & -12 \\\\ 6 & -8 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $A = P^{-1}\\operatorname{diag}(1, 0)\\,P$ : on obtient $\\begin{pmatrix} 9 & 12 \\\\ -6 & -8 \\end{pmatrix}$, qui n'annule pas $(4, 3)$ ; la vérification finale détecte l'erreur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/b4_corrige.png",
+      "w": 362,
+      "h": 176
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Formules de changement de base",
+     "partie": "Changements de bases",
+     "enonce": "Soient $\\mathcal{B}$ et $\\mathcal{B}'$ deux bases de $E$, de dimension $n$, $P = P_{\\mathcal{B} \\to \\mathcal{B}'}$, $u \\in \\mathcal{L}(E)$, $A = \\operatorname{Mat}_{\\mathcal{B}}(u)$ et $A' = \\operatorname{Mat}_{\\mathcal{B}'}(u)$. Cocher les affirmations vraies.",
+     "choix": [
+      "$P_{\\mathcal{B}' \\to \\mathcal{B}} = P^{-1}$.",
+      "$A' = PAP^{-1}$.",
+      "$\\operatorname{rg} A' = \\operatorname{rg} A$.",
+      "Toute matrice inversible de $\\mathcal{M}_n(\\mathbb{K})$ est la matrice de passage de $\\mathcal{B}$ à une base de $E$.",
+      "$P = \\operatorname{Mat}_{\\mathcal{B},\\mathcal{B}'}(\\mathrm{id}_E)$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Matrice de l'identité** : $P = \\operatorname{Mat}_{\\mathcal{B}',\\mathcal{B}}(\\mathrm{id}_E)$, de la **nouvelle** base vers l'**ancienne**, et non $\\operatorname{Mat}_{\\mathcal{B},\\mathcal{B}'}(\\mathrm{id}_E)$, qui est son inverse $P_{\\mathcal{B}' \\to \\mathcal{B}}$.\n2. **Formule** : on remonte aux anciennes coordonnées avec $P$, on applique $A$, on redescend avec $P^{-1}$ : $A' = P^{-1}AP$ (figure) ; multiplier par des matrices inversibles ne change pas le rang, donc $\\operatorname{rg} A' = \\operatorname{rg} A$.\n3. **Matrices inversibles** : les colonnes d'une matrice inversible forment une base de $\\mathcal{M}_{n,1}(\\mathbb{K})$ ; les vecteurs de $E$ qui ont ces coordonnées dans $\\mathcal{B}$ forment une base $\\mathcal{B}''$, et cette matrice est $P_{\\mathcal{B} \\to \\mathcal{B}''}$.\n\n::: resultat\nJustes : $P_{\\mathcal{B}' \\to \\mathcal{B}} = P^{-1}$ ; $\\operatorname{rg} A' = \\operatorname{rg} A$ ; toute matrice inversible est une matrice de passage depuis $\\mathcal{B}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $A' = PAP^{-1}$ : on retrouve le bon ordre en suivant les coordonnées d'un vecteur de droite à gauche, en partant de $X'$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/b5_corrige.png",
+      "w": 442,
+      "h": 196
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Matrices équivalentes, semblables et trace",
+   "intro": "Rang et matrices équivalentes, opérations élémentaires, matrices semblables, trace d'un endomorphisme et d'un projecteur.",
+   "duree": 8,
+   "parties": [
+    "Matrices équivalentes et rang",
+    "Matrices semblables et trace"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Trace d'un projecteur",
+     "partie": "Matrices semblables et trace",
+     "enonce": "Soit $p$ un projecteur de $\\mathbb{R}^5$ dont l'image est de dimension $3$. Que vaut $\\operatorname{tr} p$ ?",
+     "choix": [
+      "$3$",
+      "$2$",
+      "$5$",
+      "$1$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Base adaptée** : $\\mathbb{R}^5 = \\operatorname{Im} p \\oplus \\operatorname{Ker} p$ ; dans une base formée d'une base de l'image puis d'une base du noyau, la matrice de $p$ est $\\operatorname{diag}(1, 1, 1, 0, 0)$ (figure).\n2. **Trace** : la trace d'un endomorphisme ne dépend pas de la base choisie : $\\operatorname{tr} p = 1 + 1 + 1 + 0 + 0 = 3$.\n3. **Règle générale** : la trace d'un projecteur est égale à son rang.\n\n::: resultat\n$\\operatorname{tr} p = 3$.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\dim \\operatorname{Ker} p = 2$ ou $\\dim \\mathbb{R}^5 = 5$ : seuls les vecteurs de l'image donnent des $1$ sur la diagonale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/c1_corrige.png",
+      "w": 329,
+      "h": 232
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Matrices équivalentes",
+     "partie": "Matrices équivalentes et rang",
+     "enonce": "Les matrices $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\end{pmatrix}$ et $B = \\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 5 \\end{pmatrix}$ de $\\mathcal{M}_{2,3}(\\mathbb{R})$ sont équivalentes.",
+     "reponse": true,
+     "explication": "1. **Critère** : deux matrices de même taille sont équivalentes si et seulement si elles ont le même rang.\n2. **Les rangs** : dans $A$, on a $L_2 = 2L_1$ et $A \\ne 0$ : $\\operatorname{rg} A = 1$ ; $B$ a une seule colonne non nulle : $\\operatorname{rg} B = 1$ (figure).\n3. **Conclure** : $A$ et $B$ sont toutes deux équivalentes à $J_1$, donc équivalentes entre elles.\n\n::: resultat\nVrai : $A$ et $B$ sont de rang $1$, donc équivalentes.\n:::\n\n::: attention Erreur fréquente\nComparer les coefficients des deux matrices : l'équivalence ne retient que la taille et le rang.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/c2_corrige.png",
+      "w": 388,
+      "h": 148
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Trace d'un endomorphisme",
+     "partie": "Matrices semblables et trace",
+     "enonce": "On note $u$ l'endomorphisme de $\\mathbb{R}_2[X]$ défini par $u(P) = (X + 1)P'$. Que vaut $\\operatorname{tr} u$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de la trace",
+     "explication": "1. **Images de la base $(1, X, X^2)$** : $u(1) = 0$, $u(X) = 1 + X$ et $u(X^2) = 2X(X + 1) = 2X + 2X^2$.\n2. **Matrice** : $\\begin{pmatrix} 0 & 1 & 0 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 2 \\end{pmatrix}$, de coefficients diagonaux $0$, $1$ et $2$ (figure).\n3. **Trace** : $\\operatorname{tr} u = 0 + 1 + 2 = 3$, quelle que soit la base utilisée.\n\n::: resultat\n$\\operatorname{tr} u = 3$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0$ comme pour la dérivation $P \\mapsto P'$ : le facteur $X$ de $(X + 1)P'$ envoie $X^k$ sur $kX^k + \\cdots$ et remplit la diagonale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/c3_corrige.png",
+      "w": 304,
+      "h": 171
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Rang par opérations élémentaires",
+     "partie": "Matrices équivalentes et rang",
+     "enonce": "Pour $a \\in \\mathbb{R}$, on pose $M_a$ $= \\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & 5 & 3 \\\\ 1 & 3 & a \\end{pmatrix}$. Remettre dans l'ordre les étapes du calcul de son rang.",
+     "etapes": [
+      "Faire $L_2 \\leftarrow L_2 - 2L_1$ et $L_3 \\leftarrow L_3 - L_1$ : lignes $(0, 1, 1)$ et $(0, 1, a - 1).$",
+      "Faire $L_3 \\leftarrow L_3 - L_2$ : on obtient la ligne $(0, 0, a - 2).$",
+      "Lire les pivots de la matrice échelonnée : $1$, $1$ et $a - 2.$",
+      "Conclure : $\\operatorname{rg} M_a = 3$ si $a \\ne 2$, et $\\operatorname{rg} M_2 = 2.$"
+     ],
+     "explication": "1. **Opérations élémentaires** : chacune revient à multiplier à gauche par une matrice inversible ; la matrice obtenue est équivalente à $M_a$ et a le même rang.\n2. **Échelonner** : $L_2 - 2L_1 = (0, 1, 1)$ et $L_3 - L_1 = (0, 1, a - 1)$, puis $L_3 - L_2 = (0, 0, a - 2)$ (figure).\n3. **Lire** : si $a \\ne 2$, trois pivots non nuls, $\\operatorname{rg} M_a = 3$ ; si $a = 2$, la ligne $(0, 0, 0)$ disparaît, et $\\operatorname{rg} M_2 = 2$.\n\n::: resultat\nOpérations sur $L_2$ et $L_3$, puis sur $L_3$, lecture des pivots, conclusion : $\\operatorname{rg} M_a = 3$ si $a \\ne 2$, $\\operatorname{rg} M_2 = 2$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $a - 2$ sans distinguer le cas $a = 2$ : c'est précisément la valeur où le rang chute.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/c4_corrige.png",
+      "w": 430,
+      "h": 176
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Matrices semblables",
+     "partie": "Matrices semblables et trace",
+     "enonce": "Soient $A, B \\in \\mathcal{M}_n(\\mathbb{R})$. Cocher les affirmations vraies.",
+     "choix": [
+      "Deux matrices de même trace et de même rang sont semblables.",
+      "Deux matrices semblables ont la même trace et le même rang.",
+      "$\\operatorname{tr}(AB) = \\operatorname{tr} A \\times \\operatorname{tr} B$.",
+      "$\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$.",
+      "Une matrice semblable à $\\lambda I_n$ est égale à $\\lambda I_n$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Invariants** : si $B = P^{-1}AP$, le rang ne change pas (facteurs inversibles) et $\\operatorname{tr} B = \\operatorname{tr}\\big((AP)P^{-1}\\big) = \\operatorname{tr} A$, grâce à $\\operatorname{tr}(MN) = \\operatorname{tr}(NM)$.\n2. **La réciproque est fausse** : $P^{-1}(\\lambda I_n)P = \\lambda I_n$, donc seule $\\lambda I_n$ est semblable à $\\lambda I_n$ ; ainsi $T = \\begin{pmatrix} 3 & 1 \\\\ 0 & 3 \\end{pmatrix}$ a la trace $6$ et le rang $2$ de $3I_2$, sans lui être semblable (figure).\n3. **Produit** : pour $A = B = I_2$, $\\operatorname{tr}(AB) = 2$, alors que $\\operatorname{tr} A \\times \\operatorname{tr} B = 4$.\n\n::: resultat\nJustes : deux matrices semblables ont la même trace et le même rang ; $\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$ ; une matrice semblable à $\\lambda I_n$ est égale à $\\lambda I_n$.\n:::\n\n::: attention Erreur fréquente\nUtiliser la trace et le rang pour prouver que deux matrices sont semblables : ces invariants servent seulement à prouver qu'elles ne le sont pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/c5_corrige.png",
+      "w": 449,
+      "h": 150
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : un projecteur de l'espace lu dans deux bases",
+   "intro": "Une épreuve en 8 questions : image d'un vecteur, noyau, coordonnées dans une nouvelle base, matrices dans cette base, matrice semblable, rang et matrices équivalentes, trace, système linéaire.",
+   "duree": 25,
+   "parties": [
+    "Matrice d’une application linéaire",
+    "Noyau, image et rang d’une matrice",
+    "Changements de bases",
+    "Matrices équivalentes et rang",
+    "Matrices semblables et trace"
+   ],
+   "contexte": "Dans $\\mathbb{R}^3$, muni de sa base canonique $\\mathcal{B}$, on considère l'endomorphisme $u$ de matrice\n$$A = \\begin{pmatrix} -2 & 3 & 3 \\\\ -1 & 2 & 1 \\\\ -1 & 1 & 2 \\end{pmatrix}$$\net les vecteurs $f_1 = (2, 1, 1)$, $f_2 = (0, 1, -1)$ et $f_3 = (3, 1, 1)$. La famille $\\mathcal{B}' = (f_1, f_2, f_3)$ est une base de $\\mathbb{R}^3$ ; on note $P$ la matrice dont les colonnes sont les coordonnées de $f_1$, $f_2$, $f_3$ dans $\\mathcal{B}$.\nL'épreuve calcule des images, le noyau de $A$, des coordonnées dans $\\mathcal{B}'$, puis la matrice de $u$ dans $\\mathcal{B}'$, et en tire le rang, la trace et les solutions d'un système.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Image d'un vecteur",
+     "partie": "Matrice d’une application linéaire",
+     "enonce": "Que vaut $u(1, 2, 3)$ ?",
+     "choix": [
+      "$(13, 6, 7)$",
+      "$(-7, 10, 11)$",
+      "$(1, 2, 3)$",
+      "$(-2, 4, 6)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Règle** : les coordonnées de $u(x)$ dans $\\mathcal{B}$ sont $Y = AX$, où $X$ est la colonne des coordonnées de $x$.\n2. **Calcul ligne par ligne** : $-2 \\times 1 + 3 \\times 2 + 3 \\times 3 = 13$ ; $-1 \\times 1 + 2 \\times 2 + 1 \\times 3 = 6$ ; $-1 \\times 1 + 1 \\times 2 + 2 \\times 3 = 7$ (figure).\n3. **Lecture en colonnes** : $AX = 1\\,C_1 + 2\\,C_2 + 3\\,C_3$, combinaison des colonnes de $A$, qui sont les images $u(e_1)$, $u(e_2)$, $u(e_3)$.\n\n::: resultat\n$u(1, 2, 3) = (13, 6, 7)$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par la transposée, c'est-à-dire combiner les lignes au lieu des colonnes : on trouve alors $(-7, 10, 11)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x1_corrige.png",
+      "w": 352,
+      "h": 132
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Noyau d'une matrice",
+     "partie": "Noyau, image et rang d’une matrice",
+     "enonce": "Le noyau de $A$ est la droite $\\operatorname{Ker} A = \\operatorname{Vect}\\big((3, 1, 1)\\big)$.",
+     "reponse": true,
+     "explication": "1. **Un vecteur du noyau** : $A\\,(3, 1, 1)^\\top$ $= (-6 + 3 + 3,\\ -3 + 2 + 1,\\ -3 + 1 + 2)^\\top$ $= 0$, donc $(3, 1, 1) \\in \\operatorname{Ker} A$.\n2. **Le rang** : les colonnes $C_1 = (-2, -1, -1)$ et $C_2 = (3, 2, 1)$ ne sont pas colinéaires, et $C_3 = -3C_1 - C_2$ (figure) : $\\operatorname{rg} A = 2$.\n3. **Théorème du rang** : $\\dim \\operatorname{Ker} A = 3 - 2 = 1$ ; le noyau est la droite engendrée par le vecteur non nul $(3, 1, 1)$.\n\n::: resultat\nVrai : $\\operatorname{Ker} A = \\operatorname{Vect}\\big((3, 1, 1)\\big)$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $A\\,(3, 1, 1)^\\top = 0$ : cela montre seulement que la droite est contenue dans le noyau ; c'est le rang qui donne l'égalité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x2_corrige.png",
+      "w": 366,
+      "h": 170
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Coordonnées dans une nouvelle base",
+     "partie": "Changements de bases",
+     "enonce": "Le vecteur $x = (8, 2, 4)$ a pour coordonnées $(\\alpha, \\beta, \\gamma)$ dans la base $\\mathcal{B}'$. Que vaut $\\gamma$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de γ",
+     "explication": "1. **Formule** : avec $P = P_{\\mathcal{B} \\to \\mathcal{B}'}$, les anciennes coordonnées $X$ et les nouvelles $X'$ vérifient $X = PX'$ : $2\\alpha + 3\\gamma = 8$, $\\alpha + \\beta + \\gamma = 2$, $\\alpha - \\beta + \\gamma = 4$.\n2. **Résoudre** : en ajoutant les deux dernières équations, $2\\alpha + 2\\gamma = 6$, soit $\\alpha + \\gamma = 3$ ; avec $2\\alpha + 3\\gamma = 8$, on obtient $\\gamma = 2$, puis $\\alpha = 1$ et $\\beta = 2 - 1 - 2 = -1$.\n3. **Vérifier** : $f_1 - f_2 + 2f_3$ $= (2 - 0 + 6,\\ 1 - 1 + 2,\\ 1 + 1 + 2)$ $= (8, 2, 4)$ (figure).\n\n::: resultat\n$\\gamma = 2$ : $x = f_1 - f_2 + 2f_3$, donc $X' = (1, -1, 2)^\\top$.\n:::\n\n::: attention Erreur fréquente\nCalculer $PX$ au lieu de résoudre $PX' = X$ : $P$ transforme les **nouvelles** coordonnées en **anciennes**, c'est $P^{-1}$ qui fait l'inverse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x3_corrige.png",
+      "w": 341,
+      "h": 170
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Matrices dans une base adaptée",
+     "partie": "Matrice d’une application linéaire",
+     "enonce": "Associer chaque endomorphisme à sa matrice dans la base $\\mathcal{B}'$.",
+     "gauche": [
+      "$u$",
+      "$\\mathrm{id} - u$",
+      "$2u - \\mathrm{id}$",
+      "$u - \\mathrm{id}$"
+     ],
+     "droite": [
+      "$\\operatorname{diag}(1, 1, 0)$",
+      "$\\operatorname{diag}(0, 0, 1)$",
+      "$\\operatorname{diag}(1, 1, -1)$",
+      "$\\operatorname{diag}(0, 0, -1)$"
+     ],
+     "explication": "1. **Images des vecteurs de $\\mathcal{B}'$** : $A\\,(2, 1, 1)^\\top = (2, 1, 1)^\\top$, $A\\,(0, 1, -1)^\\top = (0, 1, -1)^\\top$ et $A\\,(3, 1, 1)^\\top = 0$ : $u(f_1) = f_1$, $u(f_2) = f_2$ et $u(f_3) = 0$ (figure).\n2. **Matrice de $u$** : la colonne $j$ de $\\operatorname{Mat}_{\\mathcal{B}'}(u)$ contient les coordonnées de $u(f_j)$ dans $\\mathcal{B}'$, d'où $\\operatorname{Mat}_{\\mathcal{B}'}(u) = \\operatorname{diag}(1, 1, 0)$.\n3. **Les autres endomorphismes** : $v \\mapsto \\operatorname{Mat}_{\\mathcal{B}'}(v)$ est linéaire et $\\operatorname{Mat}_{\\mathcal{B}'}(\\mathrm{id}) = I_3$ ; donc $\\mathrm{id} - u$ a pour matrice $\\operatorname{diag}(0, 0, 1)$, $2u - \\mathrm{id}$ a pour matrice $\\operatorname{diag}(1, 1, -1)$ et $u - \\mathrm{id}$ a pour matrice $\\operatorname{diag}(0, 0, -1)$.\n\n::: resultat\n$u \\to \\operatorname{diag}(1, 1, 0)$ ; $\\mathrm{id} - u \\to \\operatorname{diag}(0, 0, 1)$ ; $2u - \\mathrm{id} \\to \\operatorname{diag}(1, 1, -1)$ ; $u - \\mathrm{id} \\to \\operatorname{diag}(0, 0, -1)$.\n:::\n\n::: attention Erreur fréquente\nÉcrire en colonne $j$ les coordonnées de $u(f_j)$ dans la base canonique : dans $\\mathcal{B}'$, $u(f_1) = f_1$ a pour coordonnées $(1, 0, 0)$, et non $(2, 1, 1)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x4_corrige.png",
+      "w": 347,
+      "h": 196
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Matrices semblables",
+     "partie": "Matrices semblables et trace",
+     "enonce": "À laquelle de ces matrices la matrice $A$ est-elle semblable ?",
+     "choix": [
+      "$\\operatorname{diag}(1, 1, 0)$",
+      "$\\operatorname{diag}(1, 0, 0)$",
+      "$I_3$",
+      "$N$ $= \\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Changement de base** : $\\mathcal{B}'$ est une base, donc $P$ est inversible et $P^{-1}AP = \\operatorname{Mat}_{\\mathcal{B}'}(u)$ $= \\operatorname{diag}(1, 1, 0)$ : $A$ est semblable à cette matrice.\n2. **Invariants** : $\\operatorname{tr} A = -2 + 2 + 2 = 2$ et $\\operatorname{rg} A = 2$ ; $\\operatorname{diag}(1, 0, 0)$ est de trace $1$ et $I_3$ de rang $3$ : elles ne sont pas semblables à $A$ (figure).\n3. **Un piège** : $N$ a aussi pour trace $2$ et pour rang $2$, mais $N^2$ $= \\begin{pmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix} \\ne N$, alors que $A^2 = A$ ; si $N = Q^{-1}AQ$, on aurait $N^2 = Q^{-1}A^2Q = N$.\n\n::: resultat\n$A$ est semblable à $\\operatorname{diag}(1, 1, 0)$.\n:::\n\n::: attention Erreur fréquente\nConclure dès que la trace et le rang coïncident : ces invariants sont nécessaires, pas suffisants ; $N$ les partage avec $A$ sans lui être semblable.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x5_corrige.png",
+      "w": 446,
+      "h": 224
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Rang et matrices équivalentes",
+     "partie": "Matrices équivalentes et rang",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$A$ est équivalente à $J_2 = \\operatorname{diag}(1, 1, 0)$.",
+      "$\\operatorname{rg}\\big(A^\\top\\big) = 2$.",
+      "$A$ est équivalente à $I_3$.",
+      "La matrice $\\begin{pmatrix} -2 & 3 \\\\ -1 & 2 \\end{pmatrix}$, extraite de $A$, est inversible.",
+      "Toute matrice de rang $2$ de $\\mathcal{M}_3(\\mathbb{R})$ est semblable à $A$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Forme normale** : deux matrices de même taille sont équivalentes si et seulement si elles ont le même rang ; $\\operatorname{rg} A = 2$, donc $A$ est équivalente à $J_2$, et non à $I_3$, qui est de rang $3$.\n2. **Transposée et matrice extraite** : $\\operatorname{rg}\\big(A^\\top\\big) = \\operatorname{rg} A = 2$ ; la matrice extraite des lignes $1$, $2$ et des colonnes $1$, $2$ vérifie $ad - bc$ $= (-2) \\times 2 - 3 \\times (-1)$ $= -1 \\ne 0$ : elle est inversible (figure).\n3. **Équivalentes ou semblables** : $\\operatorname{diag}(1, 2, 0)$ est de rang $2$, mais de trace $3 \\ne \\operatorname{tr} A$ : elle n'est pas semblable à $A$.\n\n::: resultat\nJustes : $A$ est équivalente à $J_2$ ; $\\operatorname{rg}\\big(A^\\top\\big) = 2$ ; la matrice extraite $\\begin{pmatrix} -2 & 3 \\\\ -1 & 2 \\end{pmatrix}$ est inversible.\n:::\n\n::: attention Erreur fréquente\nConfondre équivalence et similitude : le rang suffit pour l'équivalence ($B = QAP$), pas pour la similitude ($B = P^{-1}AP$, une seule matrice de passage).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x6_corrige.png",
+      "w": 384,
+      "h": 170
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Trace d'un projecteur",
+     "partie": "Matrices semblables et trace",
+     "enonce": "Que vaut $\\operatorname{tr}\\big(A + A^2 + A^3 + \\cdots + A^{10}\\big)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "20"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de la trace",
+     "explication": "1. **Puissances** : $\\operatorname{Mat}_{\\mathcal{B}'}(u) = \\operatorname{diag}(1, 1, 0)$ vérifie $D^2 = D$, donc $u \\circ u = u$ et $A^2 = A$ ; par récurrence, $A^k = A$ pour tout $k \\ge 1$.\n2. **Somme** : $A + A^2 + \\cdots + A^{10} = 10A$, et la trace est linéaire : $\\operatorname{tr}(10A) = 10\\operatorname{tr} A$.\n3. **Trace d'un projecteur** : $\\operatorname{tr} A = -2 + 2 + 2 = 2 = \\operatorname{rg} A$ (figure), d'où $10 \\times 2 = 20$.\n\n::: resultat\n$\\operatorname{tr}\\big(A + A^2 + \\cdots + A^{10}\\big) = 20$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\operatorname{tr}\\big(A^k\\big) = (\\operatorname{tr} A)^k$ : la trace n'est pas multiplicative ; ici $A^k = A$, donc $\\operatorname{tr}\\big(A^k\\big) = 2$ pour tout $k \\ge 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x7_corrige.png",
+      "w": 423,
+      "h": 204
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Systèmes linéaires",
+     "partie": "Noyau, image et rang d’une matrice",
+     "enonce": "Pour $Y = (y_1, y_2, y_3)^\\top$, on étudie le système $AX = Y$, d'inconnue $X \\in \\mathcal{M}_{3,1}(\\mathbb{R})$. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour $Y = (4, 1, 2)^\\top$, le système a une unique solution.",
+      "Pour $Y = (3, 2, 1)^\\top$, le système a une infinité de solutions.",
+      "Pour $Y = (3, 2, 1)^\\top$, les solutions forment un plan affine.",
+      "Le système est compatible si et seulement si $y_1 - y_2 - y_3 = 0$.",
+      "$X = (3, 2, 1)^\\top$ est solution de $AX = (3, 2, 1)^\\top$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Compatibilité** : le système est compatible si et seulement si $Y \\in \\operatorname{Im} A$ ; les colonnes de $A$ vérifient $x - y - z = 0$, et $\\operatorname{rg} A = 2$ : $\\operatorname{Im} A$ est le plan $y_1 - y_2 - y_3 = 0$ (figure).\n2. **Les deux seconds membres** : $4 - 1 - 2 = 1 \\ne 0$, donc $AX = (4, 1, 2)^\\top$ n'a aucune solution ; $3 - 2 - 1 = 0$, et comme $A^2 = A$, tout $Y \\in \\operatorname{Im} A$ vérifie $AY = Y$ : $X = (3, 2, 1)^\\top$ est solution.\n3. **Structure** : les solutions sont $(3, 2, 1)^\\top + \\operatorname{Ker} A$, une droite affine dirigée par $(3, 1, 1)$ : une infinité de solutions, qui ne forment pas un plan.\n\n::: resultat\nJustes : pour $Y = (3, 2, 1)^\\top$, une infinité de solutions ; compatible si et seulement si $y_1 - y_2 - y_3 = 0$ ; $X = (3, 2, 1)^\\top$ est solution.\n:::\n\n::: attention Erreur fréquente\nPenser que l'ensemble des solutions a la dimension de l'image : sa direction est $\\operatorname{Ker} A$, de dimension $3 - \\operatorname{rg} A = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/470/x8_corrige.png",
+      "w": 361,
+      "h": 150
+     }
+    }
+   ]
+  }
+ ]
+}

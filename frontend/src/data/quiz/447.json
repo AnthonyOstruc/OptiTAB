@@ -1,0 +1,573 @@
+{
+ "notion": 447,
+ "titre": "Mouvement dans un champ de gravitation",
+ "parties": [
+  "La force de gravitation",
+  "Mouvement circulaire d’un satellite",
+  "Les lois de Kepler",
+  "Le satellite géostationnaire"
+ ],
+ "quiz": [
+  {
+   "titre": "Gravitation et satellites",
+   "intro": "Champ de gravitation, vecteurs vitesse et accélération, vitesse d'un satellite, comparaison de deux orbites.",
+   "duree": 8,
+   "parties": [
+    "La force de gravitation",
+    "Mouvement circulaire d’un satellite"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le champ de gravitation en altitude",
+     "partie": "La force de gravitation",
+     "enonce": "Le point A est au sol, le point B à l'altitude $h = R_{\\mathrm{T}}$, égale au rayon de la Terre (figure). En B, le champ de gravitation terrestre vaut la moitié de sa valeur en A.",
+     "figure": {
+      "src": "/quiz/447/a1_enonce.png",
+      "w": 176,
+      "h": 202
+     },
+     "reponse": false,
+     "explication": "1. **Distances au centre** de la Terre : $r_{\\mathrm{A}} = R_{\\mathrm{T}}$ et $r_{\\mathrm{B}} = R_{\\mathrm{T}} + h = 2\\,R_{\\mathrm{T}}$.\n2. **Champ** : $g = \\dfrac{G\\,M_{\\mathrm{T}}}{r^2}$ varie comme $\\dfrac{1}{r^2}$. Doubler la distance au centre divise donc le champ par $2^2 = 4$.\n3. **Valeurs** : $g_{\\mathrm{A}} \\approx 9{,}81\\ \\mathrm{N\\cdot kg^{-1}}$ et $g_{\\mathrm{B}} \\approx 2{,}45\\ \\mathrm{N\\cdot kg^{-1}}$ (figure, vecteurs à l'échelle).\n\n::: resultat\nFaux : en B, le champ vaut le **quart** de sa valeur au sol, environ $2{,}45\\ \\mathrm{N\\cdot kg^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nRaisonner sur l'altitude au lieu de la distance au centre, ou oublier le carré : le champ n'est pas proportionnel à $\\dfrac{1}{r}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/a1_corrige.png",
+      "w": 380,
+      "h": 256
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "La pesanteur sur Mars",
+     "partie": "La force de gravitation",
+     "enonce": "Mars a pour masse $M = 6{,}42 \\times 10^{23}\\ \\mathrm{kg}$ et pour rayon $R = 3\\,390\\ \\mathrm{km}$ (figure). Calculer la valeur du champ de gravitation à sa surface, en $\\mathrm{N\\cdot kg^{-1}}$ ($G = 6{,}67 \\times 10^{-11}\\ \\mathrm{N\\cdot m^2\\cdot kg^{-2}}$).",
+     "figure": {
+      "src": "/quiz/447/a2_enonce.png",
+      "w": 241,
+      "h": 182
+     },
+     "nature": "nombre",
+     "reponses": [
+      "3.73"
+     ],
+     "placeholder": "en N/kg",
+     "tolerance": 0.03,
+     "explication": "1. **Formule** : $g = \\dfrac{G\\,M}{R^2}$, avec $R$ en mètres : $R = 3{,}39 \\times 10^{6}\\ \\mathrm{m}$.\n2. **Calcul** : $g$ $= \\dfrac{6{,}67 \\times 10^{-11} \\times 6{,}42 \\times 10^{23}}{(3{,}39 \\times 10^{6})^2}$ $= \\dfrac{4{,}28 \\times 10^{13}}{1{,}15 \\times 10^{13}}$ $\\approx 3{,}73\\ \\mathrm{N\\cdot kg^{-1}}$.\n3. **Contrôle** : c'est $2{,}6$ fois moins que sur Terre (figure) : un astronaute y pèse $2{,}6$ fois moins, alors que sa masse n'a pas changé.\n\n::: resultat\n$g \\approx 3{,}73\\ \\mathrm{N\\cdot kg^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nLaisser $R$ en kilomètres : on trouve $3{,}73 \\times 10^{6}\\ \\mathrm{N\\cdot kg^{-1}}$, absurde. Oublier le carré de $R$ donne aussi une valeur aberrante.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/a2_corrige.png",
+      "w": 314,
+      "h": 206
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Vitesse et accélération d'un satellite",
+     "partie": "Mouvement circulaire d’un satellite",
+     "enonce": "Un satellite décrit une orbite circulaire autour de la Terre (disque au centre), dans le sens direct, dans le référentiel géocentrique. Quel schéma représente correctement son vecteur vitesse $\\vec{v}$ et son vecteur accélération $\\vec{a}$ ?",
+     "choix_figures": [
+      {
+       "src": "/quiz/447/a3_a.png",
+       "w": 172,
+       "h": 204
+      },
+      {
+       "src": "/quiz/447/a3_b.png",
+       "w": 214,
+       "h": 204
+      },
+      {
+       "src": "/quiz/447/a3_c.png",
+       "w": 172,
+       "h": 194
+      },
+      {
+       "src": "/quiz/447/a3_d.png",
+       "w": 196,
+       "h": 204
+      }
+     ],
+     "bonne": 0,
+     "explication": "1. **Vitesse** : elle est toujours **tangente** à la trajectoire, donc perpendiculaire au rayon de l'orbite, dans le sens du mouvement.\n2. **Accélération** : la seule force est la gravitation, dirigée vers le centre de la Terre. D'après la deuxième loi de Newton, $\\vec{a} = \\dfrac{\\vec{F}}{m}$ a la même direction et le même sens : elle est **centripète**.\n3. **Uniforme ne veut pas dire $\\vec{a} = \\vec{0}$** : la valeur de la vitesse est constante, mais sa direction change sans cesse (figure).\n\n::: resultat\nLe schéma où $\\vec{v}$ est tangente à l'orbite et $\\vec{a}$ dirigée vers le centre de la Terre.\n:::\n\n::: attention Erreur fréquente\nCroire l'accélération nulle parce que le mouvement est uniforme, ou l'imaginer tournée vers l'extérieur (« force centrifuge ») : dans le référentiel géocentrique, seule la gravitation agit, vers le centre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/a3_corrige.png",
+      "w": 286,
+      "h": 248
+     }
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Vitesse d'un satellite",
+     "partie": "Mouvement circulaire d’un satellite",
+     "enonce": "Le satellite océanographique Jason-3 tourne autour de la Terre sur une orbite circulaire, à l'altitude $h = 1\\,336\\ \\mathrm{km}$ (figure). Calculer sa vitesse dans le référentiel géocentrique, en $\\mathrm{km\\cdot s^{-1}}$. Données : $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{N\\cdot m^2\\cdot kg^{-2}}$ ; $M_{\\mathrm{T}} = 5{,}97 \\times 10^{24}\\ \\mathrm{kg}$ ; $R_{\\mathrm{T}} = 6\\,370\\ \\mathrm{km}$.",
+     "figure": {
+      "src": "/quiz/447/a4_enonce.png",
+      "w": 330,
+      "h": 265
+     },
+     "nature": "nombre",
+     "reponses": [
+      "7.19"
+     ],
+     "placeholder": "en km/s",
+     "tolerance": 0.03,
+     "explication": "1. **Rayon de l'orbite** : $r = R_{\\mathrm{T}} + h = 6\\,370 + 1\\,336$ $= 7\\,706\\ \\mathrm{km} = 7{,}706 \\times 10^{6}\\ \\mathrm{m}$.\n2. **Deuxième loi de Newton**, composante normale dans le repère de Frenet : $\\dfrac{v^2}{r} = \\dfrac{G\\,M_{\\mathrm{T}}}{r^2}$, donc $v = \\sqrt{\\dfrac{G\\,M_{\\mathrm{T}}}{r}}$.\n3. **Calcul** : $v$ $= \\sqrt{\\dfrac{6{,}67 \\times 10^{-11} \\times 5{,}97 \\times 10^{24}}{7{,}706 \\times 10^{6}}}$ $\\approx 7{,}19 \\times 10^{3}\\ \\mathrm{m\\cdot s^{-1}}$ (figure).\n\n::: resultat\n$v \\approx 7{,}19\\ \\mathrm{km\\cdot s^{-1}}$, soit près de $26\\,000\\ \\mathrm{km\\cdot h^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $r = h$ ($17{,}3\\ \\mathrm{km\\cdot s^{-1}}$) ou $r = R_{\\mathrm{T}}$ ($7{,}91\\ \\mathrm{km\\cdot s^{-1}}$) : $r$ se mesure depuis le **centre** de la Terre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/a4_corrige.png",
+      "w": 330,
+      "h": 278
+     }
+    },
+    {
+     "id": "a5",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Comparer deux satellites",
+     "partie": "Mouvement circulaire d’un satellite",
+     "enonce": "Deux satellites A et B tournent autour de la Terre sur des orbites circulaires de rayons $r_{\\mathrm{A}} = 10\\,000\\ \\mathrm{km}$ et $r_{\\mathrm{B}} = 40\\,000\\ \\mathrm{km} = 4\\,r_{\\mathrm{A}}$ (figure). Sans calculer de valeur, comparer leurs vitesses et leurs périodes.",
+     "figure": {
+      "src": "/quiz/447/a5_enonce.png",
+      "w": 292,
+      "h": 336
+     },
+     "choix": [
+      "$v_{\\mathrm{B}} = \\dfrac{v_{\\mathrm{A}}}{2}$ et $T_{\\mathrm{B}} = 8\\,T_{\\mathrm{A}}$",
+      "$v_{\\mathrm{B}} = \\dfrac{v_{\\mathrm{A}}}{4}$ et $T_{\\mathrm{B}} = 16\\,T_{\\mathrm{A}}$",
+      "$v_{\\mathrm{B}} = \\dfrac{v_{\\mathrm{A}}}{2}$ et $T_{\\mathrm{B}} = 2\\,T_{\\mathrm{A}}$",
+      "$v_{\\mathrm{B}} = 2\\,v_{\\mathrm{A}}$ et $T_{\\mathrm{B}} = 2\\,T_{\\mathrm{A}}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Vitesses** : $v = \\sqrt{\\dfrac{G\\,M_{\\mathrm{T}}}{r}}$, donc $\\dfrac{v_{\\mathrm{B}}}{v_{\\mathrm{A}}} = \\sqrt{\\dfrac{r_{\\mathrm{A}}}{r_{\\mathrm{B}}}} = \\sqrt{\\dfrac{1}{4}} = \\dfrac{1}{2}$ : $G$ et $M_{\\mathrm{T}}$ se simplifient.\n2. **Périodes** : $T = \\dfrac{2\\pi r}{v}$. B a un tour $4$ fois plus long à parcourir, $2$ fois moins vite : $\\dfrac{T_{\\mathrm{B}}}{T_{\\mathrm{A}}} = 4 \\times 2 = 8$. La troisième loi de Kepler le confirme : $\\left(\\dfrac{T_{\\mathrm{B}}}{T_{\\mathrm{A}}}\\right)^2 = 4^3 = 64$.\n3. **Contrôle** : $v_{\\mathrm{A}} \\approx 6{,}3\\ \\mathrm{km\\cdot s^{-1}}$ et $v_{\\mathrm{B}} \\approx 3{,}2\\ \\mathrm{km\\cdot s^{-1}}$ ; $T_{\\mathrm{A}} \\approx 2{,}8\\ \\mathrm{h}$ et $T_{\\mathrm{B}} \\approx 22\\ \\mathrm{h}$ (figure).\n\n::: resultat\n$v_{\\mathrm{B}} = \\dfrac{v_{\\mathrm{A}}}{2}$ et $T_{\\mathrm{B}} = 8\\,T_{\\mathrm{A}}$ : plus loin, plus lent.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée (vitesse divisée par $4$), ou oublier que le tour de B est $4$ fois plus long (période multipliée par $2$ seulement). Croire que « plus loin » veut dire « plus vite » est l'erreur inverse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/a5_corrige.png",
+      "w": 413,
+      "h": 350
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Les lois de Kepler",
+   "intro": "Loi des orbites, loi des aires, demi-grand axe, période et vitesses d'une comète.",
+   "duree": 8,
+   "parties": [
+    "Les lois de Kepler"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La loi des orbites",
+     "partie": "Les lois de Kepler",
+     "enonce": "Dans le référentiel héliocentrique, une planète décrit une ellipse de centre O et de foyers F et F$'$ (figure, ellipse volontairement très allongée). Le Soleil occupe le centre O de cette ellipse.",
+     "figure": {
+      "src": "/quiz/447/b1_enonce.png",
+      "w": 336,
+      "h": 244
+     },
+     "reponse": false,
+     "explication": "D'après la **première loi de Kepler** (loi des orbites), le Soleil occupe **un des foyers** de l'ellipse, jamais son centre : le centre O est un point vide de l'espace (figure). La distance au Soleil varie donc au cours de l'orbite : minimale au périhélie, maximale à l'aphélie.\n\n::: resultat\nFaux : le Soleil est à un **foyer** de l'ellipse. Le cercle est le cas particulier où les deux foyers sont confondus avec le centre.\n:::\n\n::: attention Erreur fréquente\nConfondre le centre de l'ellipse et le foyer occupé par le Soleil : pour une orbite très allongée, comme celle d'une comète, ils sont très éloignés.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/b1_corrige.png",
+      "w": 406,
+      "h": 263
+     }
+    },
+    {
+     "id": "b2",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Les trois lois de Kepler",
+     "partie": "Les lois de Kepler",
+     "enonce": "Associer chaque loi ou chaque grandeur à son énoncé (planètes du Soleil, référentiel héliocentrique).",
+     "gauche": [
+      "Première loi de Kepler",
+      "Deuxième loi de Kepler",
+      "Troisième loi de Kepler",
+      "Demi-grand axe $a$"
+     ],
+     "droite": [
+      "l'orbite est une ellipse dont le Soleil occupe un foyer",
+      "le segment Soleil-planète balaie des aires égales pendant des durées égales",
+      "$\\dfrac{T^2}{a^3}$ a la même valeur pour toutes les planètes",
+      "moitié de la somme des distances au Soleil au périhélie et à l'aphélie"
+     ],
+     "explication": "- **Loi des orbites** : ellipse, Soleil à un foyer.\n- **Loi des aires** : aires égales en des durées égales ; la planète va plus vite près du Soleil.\n- **Loi des périodes** : $\\dfrac{T^2}{a^3}$ est la même constante pour toutes les planètes du Soleil ; elle ne dépend que de la masse du Soleil, $\\dfrac{4\\pi^2}{G\\,M_{\\mathrm{S}}}$.\n- **Demi-grand axe** : $d_{\\mathrm{P}} + d_{\\mathrm{A}} = 2a$, donc $a = \\dfrac{d_{\\mathrm{P}} + d_{\\mathrm{A}}}{2}$.\n\n::: resultat\nPremière loi : ellipse, Soleil à un foyer ; deuxième : aires égales ; troisième : $\\dfrac{T^2}{a^3}$ constant ; $a$ : demi-somme des distances au périhélie et à l'aphélie.\n:::\n\n::: attention Erreur fréquente\nConfondre la deuxième loi, qui décrit la vitesse variable d'**une** planète sur son orbite, et la troisième, qui compare les périodes de planètes **différentes**.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La loi des aires",
+     "partie": "Les lois de Kepler",
+     "enonce": "Une comète décrit l'orbite elliptique représentée ; le Soleil S occupe un foyer (figure). En lequel des quatre points sa vitesse est-elle la plus faible ?",
+     "figure": {
+      "src": "/quiz/447/b3_enonce.png",
+      "w": 304,
+      "h": 287
+     },
+     "choix": [
+      "en $M_1$",
+      "en $M_2$",
+      "en $M_3$",
+      "en $M_4$"
+     ],
+     "bonne": 2,
+     "explication": "1. **Loi des aires** : le segment Soleil-comète balaie des aires égales pendant des durées égales.\n2. **Loin du Soleil**, ce segment est long : pour balayer la même aire, la comète ne parcourt qu'un petit arc, elle va lentement. **Près du Soleil**, le segment est court : elle doit parcourir un grand arc, elle va vite (figure : secteurs de même aire, vitesses à l'échelle).\n3. **Conclusion** : la vitesse est minimale au point le plus éloigné de S, l'aphélie $M_3$, et maximale au périhélie $M_1$.\n\n::: resultat\nEn $M_3$, l'aphélie, le point le plus éloigné du Soleil.\n:::\n\n::: attention Erreur fréquente\nChoisir $M_1$ en pensant que la comète « ralentit » près du Soleil : c'est l'inverse, elle y va le plus vite. Le mouvement sur une ellipse n'est pas uniforme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/b3_corrige.png",
+      "w": 450,
+      "h": 287
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Période d'une comète",
+     "partie": "Les lois de Kepler",
+     "enonce": "La comète 67P/Tchourioumov-Guérassimenko, visitée par la sonde Rosetta, passe à $1{,}24\\ \\mathrm{UA}$ du Soleil au périhélie et à $5{,}68\\ \\mathrm{UA}$ à l'aphélie (figure). En prenant la Terre comme référence pour la troisième loi de Kepler ($T = 1$ an pour $a = 1\\ \\mathrm{UA}$), calculer la période de révolution de la comète, en années.",
+     "figure": {
+      "src": "/quiz/447/b4_enonce.png",
+      "w": 332,
+      "h": 302
+     },
+     "nature": "nombre",
+     "reponses": [
+      "6.44"
+     ],
+     "placeholder": "en années",
+     "tolerance": 0.04,
+     "explication": "1. **Demi-grand axe** : $2a = d_{\\mathrm{P}} + d_{\\mathrm{A}} = 1{,}24 + 5{,}68$ $= 6{,}92\\ \\mathrm{UA}$, donc $a = 3{,}46\\ \\mathrm{UA}$.\n2. **Troisième loi** pour les corps qui tournent autour du Soleil : $\\dfrac{T^2}{a^3}$ a la même valeur que pour la Terre, $1\\ \\mathrm{an^2\\cdot UA^{-3}}$. Donc $T^2 = a^3$, en années et en UA.\n3. **Calcul** : $T = a^{1{,}5} = 3{,}46^{1{,}5} \\approx 6{,}44$ ans (figure).\n\n::: resultat\n$T \\approx 6{,}44$ ans.\n:::\n\n::: attention Erreur fréquente\nUtiliser la distance à l'aphélie ($5{,}68^{1{,}5} \\approx 13{,}5$ ans) ou le grand axe $2a$ ($18{,}2$ ans) au lieu du **demi**-grand axe ; ou écrire $T = a^{2/3}$ ($2{,}29$ ans) en inversant la loi.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/b4_corrige.png",
+      "w": 273,
+      "h": 299
+     }
+    },
+    {
+     "id": "b5",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Vitesses au périhélie et à l'aphélie",
+     "partie": "Les lois de Kepler",
+     "enonce": "Au périhélie, à $d_{\\mathrm{P}} = 1{,}24\\ \\mathrm{UA}$ du Soleil, la comète 67P va à $v_{\\mathrm{P}} = 34{,}3\\ \\mathrm{km\\cdot s^{-1}}$. À l'aphélie, elle est à $d_{\\mathrm{A}} = 5{,}68\\ \\mathrm{UA}$. En ces deux points, sa vitesse est perpendiculaire au rayon Soleil-comète. Quelle est sa vitesse à l'aphélie ?",
+     "choix": [
+      "$7{,}5\\ \\mathrm{km\\cdot s^{-1}}$",
+      "$157\\ \\mathrm{km\\cdot s^{-1}}$",
+      "$34{,}3\\ \\mathrm{km\\cdot s^{-1}}$",
+      "$1{,}6\\ \\mathrm{km\\cdot s^{-1}}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Aire balayée** pendant une courte durée $\\Delta t$ au périhélie : un triangle très fin, de base $d_{\\mathrm{P}}$ et de hauteur $v_{\\mathrm{P}}\\,\\Delta t$ (la vitesse est perpendiculaire au rayon), d'aire $\\tfrac{1}{2}\\,d_{\\mathrm{P}}\\,v_{\\mathrm{P}}\\,\\Delta t$. De même à l'aphélie.\n2. **Loi des aires** : même durée, même aire, donc $d_{\\mathrm{P}}\\,v_{\\mathrm{P}} = d_{\\mathrm{A}}\\,v_{\\mathrm{A}}$.\n3. **Calcul** : $v_{\\mathrm{A}} = v_{\\mathrm{P}} \\times \\dfrac{d_{\\mathrm{P}}}{d_{\\mathrm{A}}} = 34{,}3 \\times \\dfrac{1{,}24}{5{,}68}$ $\\approx 7{,}5\\ \\mathrm{km\\cdot s^{-1}}$ (figure).\n\n::: resultat\n$v_{\\mathrm{A}} \\approx 7{,}5\\ \\mathrm{km\\cdot s^{-1}}$ : la comète va $4{,}6$ fois moins vite à l'aphélie qu'au périhélie.\n:::\n\n::: attention Erreur fréquente\nInverser le rapport ($157\\ \\mathrm{km\\cdot s^{-1}}$ : plus vite loin du Soleil, absurde), garder la même vitesse (le mouvement n'est pas uniforme) ou élever le rapport au carré ($1{,}6\\ \\mathrm{km\\cdot s^{-1}}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/b5_corrige.png",
+      "w": 430,
+      "h": 286
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Troisième loi et satellites géostationnaires",
+   "intro": "Satellite géostationnaire, masse de Saturne, programme Python, période et altitude d'une orbite.",
+   "duree": 8,
+   "parties": [
+    "Les lois de Kepler",
+    "Le satellite géostationnaire"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Immobile, mais dans quel référentiel ?",
+     "partie": "Le satellite géostationnaire",
+     "enonce": "Un satellite géostationnaire S reste à la verticale du point G de l'équateur (figure, vue depuis le pôle Nord). S est immobile dans le référentiel géocentrique.",
+     "figure": {
+      "src": "/quiz/447/c1_enonce.png",
+      "w": 346,
+      "h": 264
+     },
+     "reponse": false,
+     "explication": "Le référentiel géocentrique est lié au centre de la Terre et à des étoiles lointaines : la Terre y **tourne** sur elle-même, en $23\\ \\mathrm{h}\\ 56\\ \\mathrm{min}$. Pour rester au-dessus de G, le satellite doit tourner avec elle, à la même vitesse angulaire : il parcourt son orbite à environ $3{,}07\\ \\mathrm{km\\cdot s^{-1}}$ (figure). Il n'est immobile que dans le référentiel **terrestre**, lié au sol.\n\n::: resultat\nFaux : S est immobile par rapport au sol, mais il tourne dans le référentiel géocentrique.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un satellite géostationnaire « flotte » immobile dans l'espace : immobile, il tomberait sur la Terre. C'est sa vitesse qui le maintient sur son orbite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/c1_corrige.png",
+      "w": 444,
+      "h": 324
+     }
+    },
+    {
+     "id": "c2",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Conditions d'un satellite géostationnaire",
+     "partie": "Le satellite géostationnaire",
+     "enonce": "Parmi ces affirmations sur les satellites géostationnaires, lesquelles sont justes ?",
+     "choix": [
+      "Leur orbite est dans le plan de l'équateur.",
+      "Leur période de révolution est exactement de $24\\ \\mathrm{h}$.",
+      "Ils sont tous à la même altitude, environ $35\\,800\\ \\mathrm{km}$.",
+      "On peut en placer un à la verticale permanente de Paris."
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "explication": "1. **Plan de l'équateur** : la force de gravitation vise le centre de la Terre, donc toute orbite est centrée sur ce centre. Une orbite qui resterait au-dessus de Paris serait centrée sur l'axe des pôles, au-dessus du centre de la Terre : c'est impossible (figure). Seule l'orbite équatoriale convient.\n2. **Période** : celle de la rotation de la Terre par rapport aux étoiles, $23\\ \\mathrm{h}\\ 56\\ \\mathrm{min}$, et non $24\\ \\mathrm{h}$.\n3. **Altitude** : la troisième loi relie $T$ et $r$ ; une période imposée fixe le rayon, $r \\approx 42\\,100\\ \\mathrm{km}$, soit $h \\approx 35\\,800\\ \\mathrm{km}$ pour tous ces satellites.\n\n::: resultat\nJustes : l'orbite dans le plan de l'équateur ; la même altitude pour tous, environ $35\\,800\\ \\mathrm{km}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $T = 24\\ \\mathrm{h}$ (jour solaire) au lieu du jour sidéral, ou croire qu'un satellite peut « stationner » au-dessus de n'importe quel lieu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/c2_corrige.png",
+      "w": 358,
+      "h": 296
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "« Peser » Saturne",
+     "partie": "Les lois de Kepler",
+     "enonce": "Titan, le plus gros satellite de Saturne, décrit une orbite quasi circulaire de rayon $r = 1{,}22 \\times 10^{6}\\ \\mathrm{km}$ en $T = 15{,}9$ jours (figure). Que vaut la masse $M$ de Saturne ($G = 6{,}67 \\times 10^{-11}\\ \\mathrm{N\\cdot m^2\\cdot kg^{-2}}$) ?",
+     "figure": {
+      "src": "/quiz/447/c3_enonce.png",
+      "w": 267,
+      "h": 265
+     },
+     "choix": [
+      "$5{,}7 \\times 10^{26}\\ \\mathrm{kg}$",
+      "$1{,}4 \\times 10^{25}\\ \\mathrm{kg}$",
+      "$4{,}3 \\times 10^{36}\\ \\mathrm{kg}$",
+      "$5{,}7 \\times 10^{17}\\ \\mathrm{kg}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Troisième loi**, établie pour une orbite circulaire, dans un référentiel centré sur Saturne : $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{G\\,M}$, donc $M = \\dfrac{4\\pi^2\\,r^3}{G\\,T^2}$.\n2. **Unités SI** : $r = 1{,}22 \\times 10^{9}\\ \\mathrm{m}$ et $T = 15{,}9 \\times 86\\,400$ $\\approx 1{,}374 \\times 10^{6}\\ \\mathrm{s}$.\n3. **Calcul** : $M$ $= \\dfrac{4\\pi^2 \\times (1{,}22 \\times 10^{9})^3}{6{,}67 \\times 10^{-11} \\times (1{,}374 \\times 10^{6})^2}$ $\\approx 5{,}7 \\times 10^{26}\\ \\mathrm{kg}$, environ $95$ masses terrestres (figure).\n\n::: resultat\n$M \\approx 5{,}7 \\times 10^{26}\\ \\mathrm{kg}$.\n:::\n\n::: attention Erreur fréquente\nLaisser $T$ en jours ($4{,}3 \\times 10^{36}\\ \\mathrm{kg}$, plus que le Soleil : absurde), $r$ en kilomètres ($5{,}7 \\times 10^{17}\\ \\mathrm{kg}$) ou oublier le facteur $4\\pi^2$ ($1{,}4 \\times 10^{25}\\ \\mathrm{kg}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/c3_corrige.png",
+      "w": 304,
+      "h": 318
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Rayon d'une orbite avec Python",
+     "partie": "Le satellite géostationnaire",
+     "enonce": "Le programme suivant calcule le rayon et l'altitude, en kilomètres, de l'orbite circulaire d'un satellite terrestre de période $6{,}0\\ \\mathrm{h}$ (`R` : rayon de la Terre ; toutes les données en unités SI). Qu'affiche-t-il ?\n\n```python\nfrom math import pi\nG, M = 6.67e-11, 5.97e24\nR = 6.37e6\nT = 6.0 * 3600\nr = (G*M*T**2/(4*pi**2))**(1/3)\nprint(round(r/1e3),\n      round((r-R)/1e3))\n```",
+     "choix": [
+      "`16758 10388`",
+      "`10388 16758`",
+      "`10566 4196`",
+      "`42150 35780`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Ligne 5** : c'est la troisième loi résolue en $r$ : $r^3 = \\dfrac{G\\,M\\,T^2}{4\\pi^2}$, puis la racine cubique (puissance $\\tfrac{1}{3}$).\n2. **Calcul** : $r^3$ $= \\dfrac{6{,}67 \\times 10^{-11} \\times 5{,}97 \\times 10^{24} \\times 21\\,600^2}{4\\pi^2}$ $\\approx 4{,}71 \\times 10^{21}\\ \\mathrm{m^3}$, donc $r \\approx 1{,}676 \\times 10^{7}\\ \\mathrm{m}$.\n3. **Affichage** : le rayon en kilomètres, $16\\,758$, puis l'altitude $r - R$, $10\\,388$ (figure).\n\n::: resultat\nLe programme affiche `16758 10388`.\n:::\n\n::: attention Erreur fréquente\nCroire $r$ proportionnel à $T$ : on prendrait le quart du rayon géostationnaire (`10566`). C'est $r^3$ qui est proportionnel à $T^2$. Le rayon, compté depuis le centre de la Terre, est toujours plus grand que l'altitude.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/c4_corrige.png",
+      "w": 406,
+      "h": 350
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "L'erreur des 24 heures",
+     "partie": "Le satellite géostationnaire",
+     "enonce": "Pour calculer le rayon de l'orbite géostationnaire, un élève prend $T = 24\\ \\mathrm{h}$ au lieu de la vraie période, $23\\ \\mathrm{h}\\ 56\\ \\mathrm{min}\\ 4\\ \\mathrm{s}$, soit $86\\,164\\ \\mathrm{s}$. De combien de kilomètres son orbite est-elle trop haute ? Données : $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{N\\cdot m^2\\cdot kg^{-2}}$ ; $M_{\\mathrm{T}} = 5{,}97 \\times 10^{24}\\ \\mathrm{kg}$.",
+     "nature": "nombre",
+     "reponses": [
+      "77"
+     ],
+     "placeholder": "en km",
+     "tolerance": 1.5,
+     "explication": "1. **Rayon en fonction de la période** : $r = \\left(\\dfrac{G\\,M_{\\mathrm{T}}\\,T^2}{4\\pi^2}\\right)^{1/3}$, proportionnel à $T^{2/3}$.\n2. **Les deux rayons** : avec $T = 86\\,164\\ \\mathrm{s}$, $r \\approx 42\\,150\\ \\mathrm{km}$ ; avec $T = 86\\,400\\ \\mathrm{s}$, $r' \\approx 42\\,227\\ \\mathrm{km}$.\n3. **Écart** : $r' - r \\approx 77\\ \\mathrm{km}$. Par le rapport : $r' = r \\times \\left(\\dfrac{86\\,400}{86\\,164}\\right)^{2/3}$, soit $0{,}18\\ \\%$ de plus (figure).\n\n::: resultat\nL'orbite serait trop haute d'environ $77\\ \\mathrm{km}$ : le satellite, trop lent, prendrait du retard sur la Terre et dériverait vers l'ouest de près de $1^\\circ$ par jour.\n:::\n\n::: attention Erreur fréquente\nCroire le rayon proportionnel à la période : on trouve $115\\ \\mathrm{km}$. C'est $r^3$ qui est proportionnel à $T^2$ : l'écart relatif sur $r$ vaut les deux tiers de celui sur $T$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/c5_corrige.png",
+      "w": 328,
+      "h": 420
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : 51 Pegasi b, la première exoplanète",
+   "intro": "Une épreuve type bac en 8 questions : référentiel et force, vitesse, accélération, troisième loi, masse de l'étoile, comparaison avec Mercure.",
+   "duree": 25,
+   "parties": [
+    "La force de gravitation",
+    "Mouvement circulaire d’un satellite",
+    "Les lois de Kepler"
+   ],
+   "contexte": "En 1995, Michel Mayor et Didier Queloz découvrent la première planète tournant autour d'une étoile semblable au Soleil : 51 Pegasi b (prix Nobel de physique 2019). Elle décrit autour de son étoile, 51 Pegasi, une orbite quasi circulaire de rayon $r = 7{,}8 \\times 10^{9}\\ \\mathrm{m}$, en $T = 4{,}23$ jours (figure, sans échelle).\n\n- Masse de la planète : $m = 8{,}7 \\times 10^{26}\\ \\mathrm{kg}$, environ la moitié de celle de Jupiter.\n- $G = 6{,}67 \\times 10^{-11}\\ \\mathrm{N\\cdot m^2\\cdot kg^{-2}}$ ; masse du Soleil : $M_{\\mathrm{S}} = 1{,}99 \\times 10^{30}\\ \\mathrm{kg}$.\n- Mercure tourne autour du Soleil sur une orbite quasi circulaire de rayon $5{,}79 \\times 10^{10}\\ \\mathrm{m}$, en $88{,}0$ jours.",
+   "contexte_figure": {
+    "src": "/quiz/447/ex_enonce.png",
+    "w": 396,
+    "h": 256
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Référentiel et force",
+     "partie": "Mouvement circulaire d’un satellite",
+     "enonce": "Dans quel référentiel étudie-t-on le mouvement de 51 Pegasi b, et quelle force la planète subit-elle ?",
+     "choix": [
+      "Un référentiel centré sur l'étoile 51 Pegasi ; une seule force, la gravitation de l'étoile, dirigée vers son centre",
+      "Le référentiel héliocentrique ; la gravitation du Soleil",
+      "Un référentiel centré sur l'étoile ; sa gravitation et une force qui pousse la planète le long de l'orbite",
+      "Le référentiel géocentrique ; la gravitation de la Terre"
+     ],
+     "bonne": 0,
+     "explication": "1. **Référentiel** : on étudie les planètes du Soleil dans le référentiel héliocentrique ; de même, on étudie celles de 51 Pegasi dans un référentiel centré sur cette étoile et lié à des étoiles lointaines, supposé galiléen.\n2. **Force** : la planète n'est soumise qu'à l'attraction gravitationnelle de son étoile, dirigée vers le centre de celle-ci ; les autres astres sont bien trop loin (figure).\n\n::: resultat\nUn référentiel centré sur 51 Pegasi ; une seule force, la gravitation de l'étoile, vers son centre.\n:::\n\n::: attention Erreur fréquente\nAjouter une force « motrice » le long de l'orbite : il n'y en a pas. La force est perpendiculaire à la vitesse ; elle courbe la trajectoire sans changer la valeur de la vitesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/x1_corrige.png",
+      "w": 426,
+      "h": 310
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Vitesse sur l'orbite",
+     "partie": "Mouvement circulaire d’un satellite",
+     "enonce": "Le mouvement étant circulaire uniforme, calculer la vitesse de la planète sur son orbite, en $\\mathrm{km\\cdot s^{-1}}$.",
+     "nature": "nombre",
+     "reponses": [
+      "134"
+     ],
+     "placeholder": "en km/s",
+     "tolerance": 1.5,
+     "explication": "1. **Distance parcourue** en un tour : la circonférence, $2\\pi r$.\n2. **Durée** d'un tour en secondes : $T = 4{,}23 \\times 86\\,400$ $\\approx 3{,}655 \\times 10^{5}\\ \\mathrm{s}$.\n3. **Vitesse** : $v = \\dfrac{2\\pi r}{T} = \\dfrac{2\\pi \\times 7{,}8 \\times 10^{9}}{3{,}655 \\times 10^{5}}$ $\\approx 1{,}34 \\times 10^{5}\\ \\mathrm{m\\cdot s^{-1}}$.\n\n::: resultat\n$v \\approx 134\\ \\mathrm{km\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $2\\pi$ ($21{,}3\\ \\mathrm{km\\cdot s^{-1}}$ : on a divisé le rayon, et non la longueur du tour, par la période) ou garder $T$ en jours.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Accélération de la planète",
+     "partie": "Mouvement circulaire d’un satellite",
+     "enonce": "Que peut-on dire de l'accélération de 51 Pegasi b dans ce référentiel ?",
+     "choix": [
+      "$a \\approx 2{,}3\\ \\mathrm{m\\cdot s^{-2}}$, dirigée vers le centre de l'étoile",
+      "$a = 0$, car le mouvement est uniforme",
+      "$a \\approx 2{,}3\\ \\mathrm{m\\cdot s^{-2}}$, tangente à l'orbite, dans le sens du mouvement",
+      "$a \\approx 1{,}7 \\times 10^{-5}\\ \\mathrm{m\\cdot s^{-2}}$, dirigée vers le centre de l'étoile"
+     ],
+     "bonne": 0,
+     "explication": "1. **Repère de Frenet** : $\\vec{a} = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t}\\,\\vec{u}_t + \\dfrac{v^2}{r}\\,\\vec{u}_n$. Le mouvement est uniforme : la composante tangentielle est nulle.\n2. **Composante normale** : $a = \\dfrac{v^2}{r} = \\dfrac{(1{,}341 \\times 10^{5})^2}{7{,}8 \\times 10^{9}}$ $\\approx 2{,}3\\ \\mathrm{m\\cdot s^{-2}}$, dirigée vers le centre de l'orbite, c'est-à-dire vers l'étoile (figure).\n\n::: resultat\n$a \\approx 2{,}3\\ \\mathrm{m\\cdot s^{-2}}$, centripète.\n:::\n\n::: attention Erreur fréquente\nCroire l'accélération nulle parce que la valeur de la vitesse est constante : sa **direction** change, il y a donc une accélération. Oublier le carré de $v$ donne $1{,}7 \\times 10^{-5}\\ \\mathrm{m\\cdot s^{-2}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/x3_corrige.png",
+      "w": 396,
+      "h": 340
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Méthode pour « peser » l'étoile",
+     "partie": "Les lois de Kepler",
+     "enonce": "Pour « peser » l'étoile 51 Pegasi à partir de l'orbite de sa planète, remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Écrire la deuxième loi de Newton, composante normale : $\\dfrac{v^2}{r} = \\dfrac{G\\,M}{r^2}$",
+      "Remplacer $v$ par $\\dfrac{2\\pi r}{T}$",
+      "Obtenir la troisième loi de Kepler : $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{G\\,M}$",
+      "Isoler la masse : $M = \\dfrac{4\\pi^2\\,r^3}{G\\,T^2}$",
+      "Calculer, avec $r$ en mètres et $T$ en secondes"
+     ],
+     "explication": "On part de la loi physique, la deuxième loi de Newton ; la vitesse s'exprime avec la période ; on obtient la troisième loi de Kepler, que l'on résout en $M$ ; on ne fait l'application numérique qu'à la fin, en unités SI.\n\n::: resultat\nDeuxième loi de Newton, $v = \\dfrac{2\\pi r}{T}$, troisième loi, $M = \\dfrac{4\\pi^2 r^3}{G\\,T^2}$, calcul en unités SI.\n:::\n\n::: attention Erreur fréquente\nFaire l'application numérique trop tôt : on accumule les arrondis et l'on perd de vue la formule, qui permet de contrôler les unités.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Masse de l'étoile",
+     "partie": "Les lois de Kepler",
+     "enonce": "Calculer la masse $M$ de l'étoile 51 Pegasi.",
+     "choix": [
+      "$2{,}1 \\times 10^{30}\\ \\mathrm{kg}$",
+      "$5{,}3 \\times 10^{28}\\ \\mathrm{kg}$",
+      "$1{,}6 \\times 10^{40}\\ \\mathrm{kg}$",
+      "$8{,}7 \\times 10^{26}\\ \\mathrm{kg}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule** : $M = \\dfrac{4\\pi^2\\,r^3}{G\\,T^2}$, avec $T = 3{,}655 \\times 10^{5}\\ \\mathrm{s}$.\n2. **Calcul** : $M$ $= \\dfrac{4\\pi^2 \\times (7{,}8 \\times 10^{9})^3}{6{,}67 \\times 10^{-11} \\times (3{,}655 \\times 10^{5})^2}$ $\\approx 2{,}1 \\times 10^{30}\\ \\mathrm{kg}$.\n3. **Comparaison** : $\\dfrac{M}{M_{\\mathrm{S}}} = \\dfrac{2{,}1 \\times 10^{30}}{1{,}99 \\times 10^{30}} \\approx 1{,}06$ : 51 Pegasi a presque la masse du Soleil.\n\n::: resultat\n$M \\approx 2{,}1 \\times 10^{30}\\ \\mathrm{kg}$, environ la masse du Soleil.\n:::\n\n::: attention Erreur fréquente\nGarder $T$ en jours ($1{,}6 \\times 10^{40}\\ \\mathrm{kg}$), oublier $4\\pi^2$ ($5{,}3 \\times 10^{28}\\ \\mathrm{kg}$), ou croire que l'orbite donne la masse de la **planète** : elle se simplifie, seule la masse de l'astre central intervient.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comparaison avec Mercure",
+     "partie": "Les lois de Kepler",
+     "enonce": "On compare 51 Pegasi b à Mercure, la planète la plus proche du Soleil. Quelles affirmations sont justes ?",
+     "choix": [
+      "L'orbite de 51 Pegasi b est environ $7{,}4$ fois plus petite que celle de Mercure.",
+      "51 Pegasi b va moins vite que Mercure, car elle est beaucoup plus massive.",
+      "Le rapport $\\dfrac{T^2}{r^3}$ a presque la même valeur pour les deux planètes, car leurs étoiles ont presque la même masse.",
+      "La masse de 51 Pegasi b intervient dans le calcul de sa vitesse sur l'orbite."
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "explication": "1. **Rayons** : $\\dfrac{5{,}79 \\times 10^{10}}{7{,}8 \\times 10^{9}} \\approx 7{,}4$.\n2. **Vitesses** : $v = \\sqrt{\\dfrac{G\\,M}{r}}$ ne dépend pas de la masse de la planète. Autour d'étoiles de masses voisines, la plus proche va la plus vite : $134\\ \\mathrm{km\\cdot s^{-1}}$ contre $\\dfrac{2\\pi \\times 5{,}79 \\times 10^{10}}{88{,}0 \\times 86\\,400} \\approx 47{,}8\\ \\mathrm{km\\cdot s^{-1}}$ pour Mercure (figure).\n3. **Rapports** : $\\dfrac{T^2}{r^3} = \\dfrac{4\\pi^2}{G\\,M}$ ne dépend que de la masse de l'étoile : $2{,}81 \\times 10^{-19}\\ \\mathrm{s^2\\cdot m^{-3}}$ pour 51 Pegasi b et $2{,}98 \\times 10^{-19}\\ \\mathrm{s^2\\cdot m^{-3}}$ pour Mercure. Ils diffèrent de $6\\ \\%$, comme les masses des deux étoiles.\n\n::: resultat\nJustes : l'orbite est $7{,}4$ fois plus petite ; les rapports $\\dfrac{T^2}{r^3}$ sont presque égaux.\n:::\n\n::: attention Erreur fréquente\nPenser qu'une planète lourde tourne plus lentement : sa masse se simplifie dans la deuxième loi de Newton, comme pour un satellite. Et deux rapports $\\dfrac{T^2}{r^3}$ ne sont égaux que si les astres centraux ont la même masse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/x6_corrige.png",
+      "w": 368,
+      "h": 278
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Force de gravitation",
+     "partie": "La force de gravitation",
+     "enonce": "Calculer la valeur de la force de gravitation exercée par l'étoile sur la planète, en $10^{27}\\ \\mathrm{N}$ (prendre $M = 2{,}1 \\times 10^{30}\\ \\mathrm{kg}$).",
+     "nature": "nombre",
+     "reponses": [
+      "2.0"
+     ],
+     "placeholder": "en 10²⁷ N",
+     "tolerance": 0.05,
+     "explication": "1. **Loi de la gravitation** : $F = G\\,\\dfrac{M\\,m}{r^2}$ $= \\dfrac{6{,}67 \\times 10^{-11} \\times 2{,}1 \\times 10^{30} \\times 8{,}7 \\times 10^{26}}{(7{,}8 \\times 10^{9})^2}$.\n2. **Calcul** : numérateur $\\approx 1{,}22 \\times 10^{47}$, dénominateur $\\approx 6{,}08 \\times 10^{19}$, donc $F \\approx 2{,}0 \\times 10^{27}\\ \\mathrm{N}$.\n3. **Contrôle** par la deuxième loi de Newton : $F = m\\,a = 8{,}7 \\times 10^{26} \\times 2{,}3$ $\\approx 2{,}0 \\times 10^{27}\\ \\mathrm{N}$ : les deux calculs concordent.\n\n::: resultat\n$F \\approx 2{,}0 \\times 10^{27}\\ \\mathrm{N}$ : on saisit $2{,}0$.\n:::\n\n::: attention Erreur fréquente\nOublier le carré de la distance, ou se tromper de puissance de dix : écrire chaque nombre en notation scientifique, puis traiter à part les mantisses et les puissances de dix.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une seconde planète",
+     "partie": "Les lois de Kepler",
+     "enonce": "Une seconde planète, hypothétique, tournerait autour de 51 Pegasi sur une orbite circulaire de rayon $r' = 9\\,r$. Quelle serait sa période ?",
+     "choix": [
+      "$114$ jours",
+      "$38{,}1$ jours",
+      "$343$ jours",
+      "$12{,}7$ jours"
+     ],
+     "bonne": 0,
+     "explication": "1. **Même étoile**, donc même rapport : $\\dfrac{T'^2}{r'^3} = \\dfrac{T^2}{r^3}$.\n2. **Rapport des périodes** : $\\left(\\dfrac{T'}{T}\\right)^2 = \\left(\\dfrac{r'}{r}\\right)^3 = 9^3 = 729$, donc $\\dfrac{T'}{T} = \\sqrt{729} = 27$.\n3. **Calcul** : $T' = 27 \\times 4{,}23 \\approx 114$ jours (figure). Inutile de connaître $G$ et $M$, ni de convertir : les unités se simplifient dans le rapport.\n\n::: resultat\n$T' \\approx 114$ jours.\n:::\n\n::: attention Erreur fréquente\nCroire $T$ proportionnel à $r$ ($38{,}1$ jours), élever le rapport au carré au lieu de la puissance $1{,}5$ ($343$ jours) ou prendre sa racine carrée ($12{,}7$ jours).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/447/x8_corrige.png",
+      "w": 299,
+      "h": 339
+     }
+    }
+   ]
+  }
+ ]
+}

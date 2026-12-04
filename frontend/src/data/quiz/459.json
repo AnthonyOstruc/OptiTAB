@@ -1,0 +1,560 @@
+{
+ "notion": 459,
+ "titre": "Compléments de calcul algébrique et de trigonométrie",
+ "parties": [
+  "Sommes et produits",
+  "Petits systèmes linéaires : la méthode du pivot",
+  "Inégalités",
+  "Trigonométrie"
+ ],
+ "quiz": [
+  {
+   "titre": "Sommes et produits",
+   "intro": "Changement d'indice, factorisation de aⁿ − bⁿ, formule du binôme, sommes usuelles et télescopiques, sommes doubles.",
+   "duree": 8,
+   "parties": [
+    "Sommes et produits"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Changement d'indice",
+     "partie": "Sommes et produits",
+     "enonce": "Dans la somme $\\displaystyle\\sum_{k=0}^{n} \\frac{1}{k + 2}$, on pose $j = k + 2$. Quelle écriture obtient-on ?",
+     "choix": [
+      "$\\displaystyle\\sum_{j=2}^{n+2} \\frac{1}{j}$",
+      "$\\displaystyle\\sum_{j=0}^{n} \\frac{1}{j}$",
+      "$\\displaystyle\\sum_{j=2}^{n} \\frac{1}{j}$",
+      "$\\displaystyle\\sum_{j=-2}^{n-2} \\frac{1}{j}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le terme général** : avec $j = k + 2$, le terme $\\frac{1}{k + 2}$ devient $\\frac{1}{j}$.\n2. **Les bornes** : pour $k = 0$, $j = 2$ ; pour $k = n$, $j = n + 2$. Chaque borne est décalée de $2$, comme l'indice (figure).\n3. **Contrôle** : il y a $n + 1$ termes de part et d'autre ($k$ va de $0$ à $n$, $j$ de $2$ à $n + 2$), et pour $n = 0$ les deux sommes valent $\\frac{1}{2}$.\n\n::: resultat\n$\\displaystyle\\sum_{k=0}^{n} \\frac{1}{k + 2} = \\sum_{j=2}^{n+2} \\frac{1}{j}$.\n:::\n\n::: attention Erreur fréquente\nChanger le terme général sans changer les bornes : $\\sum_{j=0}^{n} \\frac{1}{j}$ contient même un terme $\\frac{1}{0}$ qui n'a pas de sens. Un changement d'indice décale **à la fois** le terme et les bornes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/a1_corrige.png",
+      "w": 364,
+      "h": 158
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Factorisation de aⁿ − bⁿ",
+     "partie": "Sommes et produits",
+     "enonce": "Pour tout entier $n \\ge 1$, $11$ divise $13^n + 2^n$.",
+     "reponse": false,
+     "explication": "1. **Tester un rang** : pour $n = 1$, $13 + 2 = 15$, qui n'est pas divisible par $11$ ; l'affirmation est donc fausse (figure).\n2. **Ce que dit la formule** : $a^n - b^n$ $= (a - b)\\displaystyle\\sum_{k=0}^{n-1} a^k b^{n-1-k}$ ; avec $a = 13$ et $b = 2$, $13^n - 2^n$ est un multiple de $13 - 2 = 11$, pour tout $n \\ge 1$.\n3. **Le bon énoncé** : c'est la **différence** $13^n - 2^n$ qui est divisible par $11$ ($13 - 2 = 11$, $169 - 4 = 165 = 11 \\times 15$, …), pas la somme.\n\n::: resultat\nFaux : pour $n = 1$, $13^1 + 2^1 = 15$ n'est pas divisible par $11$.\n:::\n\n::: attention Erreur fréquente\nAppliquer la factorisation de $a^n - b^n$ à une somme $a^n + b^n$ : le facteur $a - b$ n'apparaît que dans la différence.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/a2_corrige.png",
+      "w": 439,
+      "h": 208
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Formule du binôme",
+     "partie": "Sommes et produits",
+     "enonce": "Quel est le coefficient de $x^3$ dans le développement de $(2x + 1)^5$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "80"
+     ],
+     "tolerance": 0,
+     "placeholder": "coefficient",
+     "explication": "1. **La formule du binôme** : $(2x + 1)^5$ $= \\displaystyle\\sum_{k=0}^{5} \\binom{5}{k} (2x)^k \\, 1^{5-k}$.\n2. **Le bon terme** : $x^3$ provient de $k = 3$ : $\\binom{5}{3} (2x)^3 = 10 \\times 8x^3$ (figure).\n3. **Le coefficient** : $10 \\times 8 = 80$. Contrôle : la somme de tous les coefficients vaut $(2 + 1)^5 = 243$.\n\n::: resultat\nLe coefficient de $x^3$ est $80$.\n:::\n\n::: attention Erreur fréquente\nOublier d'élever le $2$ au cube : on trouve $\\binom{5}{3} \\times 2 = 20$, ou seulement $\\binom{5}{3} = 10$. C'est $(2x)^3 = 8x^3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/a3_corrige.png",
+      "w": 352,
+      "h": 192
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Sommes usuelles",
+     "partie": "Sommes et produits",
+     "enonce": "Pour un entier $n \\ge 2$, associer chaque somme à sa valeur.",
+     "gauche": [
+      "$\\displaystyle\\sum_{k=1}^{n} (4k - 1)$",
+      "$\\displaystyle\\sum_{k=1}^{n} 3^k$",
+      "$\\displaystyle\\sum_{k=0}^{n} \\binom{n}{k} 2^k$",
+      "$\\displaystyle\\sum_{k=2}^{n} \\ln\\frac{k}{k - 1}$"
+     ],
+     "droite": [
+      "$n(2n + 1)$",
+      "$\\dfrac{3^{n+1} - 3}{2}$",
+      "$3^n$",
+      "$\\ln n$"
+     ],
+     "explication": "1. **Linéarité et somme géométrique** : $\\sum (4k - 1) = 4 \\times \\frac{n(n + 1)}{2} - n$ $= n(2n + 1)$ ; $\\sum_{k=1}^{n} 3^k = 3 \\times \\frac{3^n - 1}{3 - 1} = \\frac{3^{n+1} - 3}{2}$.\n2. **Le binôme** : $\\sum_{k=0}^{n} \\binom{n}{k} 2^k \\, 1^{n-k} = (2 + 1)^n = 3^n$.\n3. **Le télescopage** : $\\ln\\frac{k}{k - 1} = \\ln k - \\ln(k - 1)$ ; les termes intermédiaires s'annulent deux à deux et il reste $\\ln n - \\ln 1 = \\ln n$ (figure).\n\n::: resultat\n$n(2n + 1)$ ; $\\dfrac{3^{n+1} - 3}{2}$ ; $3^n$ ; $\\ln n$.\n:::\n\n::: attention Erreur fréquente\nCommencer la somme géométrique à $3^0$ : $\\sum_{k=0}^{n} 3^k = \\frac{3^{n+1} - 1}{2}$ compte le terme $1$ en trop. Toujours lire la première borne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/a4_corrige.png",
+      "w": 413,
+      "h": 246
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Sommes doubles",
+     "partie": "Sommes et produits",
+     "enonce": "Soit $n \\ge 1$ un entier. Les sommes portent sur des entiers $i$ et $j$ ; la figure montre les couples $(i, j)$ de $\\{1, \\dots, n\\}^2$ pour $n = 4$. Cocher les égalités vraies pour tout $n \\ge 1$.",
+     "figure": {
+      "src": "/quiz/459/a5_enonce.png",
+      "w": 275,
+      "h": 322
+     },
+     "choix": [
+      "$\\displaystyle\\sum_{1 \\le i \\le j \\le n} 1 = \\frac{n(n + 1)}{2}$",
+      "$\\displaystyle\\sum_{i=1}^{n}\\sum_{j=1}^{n} (i + j) = n^2(n + 1)$",
+      "$\\displaystyle\\sum_{1 \\le i \\lt j \\le n} 1 = \\frac{n(n + 1)}{2}$",
+      "$\\displaystyle\\sum_{i=1}^{n}\\sum_{j=1}^{n} 2^i = n\\left(2^{n+1} - 2\\right)$",
+      "$\\displaystyle\\sum_{0 \\le i \\le j \\le n} 1 = \\frac{n(n + 1)}{2}$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Compter des couples** : pour $1 \\le i \\le j \\le n$, à $j$ fixé, $i$ prend $j$ valeurs, d'où $\\sum_{j=1}^{n} j = \\frac{n(n + 1)}{2}$ (vrai) ; avec $i \\lt j$, on retire les $n$ couples de la diagonale : $\\frac{n(n - 1)}{2}$ (faux) ; avec $0 \\le i \\le j \\le n$, on a $n + 1$ valeurs de chaque indice : $\\frac{(n + 1)(n + 2)}{2}$ (faux).\n2. **Une somme rectangulaire** : $\\sum_i \\sum_j (i + j) = n \\sum_i i + n \\sum_j j$ $= 2n \\times \\frac{n(n + 1)}{2} = n^2(n + 1)$ (vrai).\n3. **Un terme qui ne dépend pas de $j$** : $\\sum_i \\sum_j 2^i = n \\sum_{i=1}^{n} 2^i$ $= n\\left(2^{n+1} - 2\\right)$ (vrai). Pour $n = 4$, on compte $10$ couples avec $i \\le j$ et $6$ avec $i \\lt j$ (figure).\n\n::: resultat\nJustes : $\\displaystyle\\sum_{1 \\le i \\le j \\le n} 1 = \\frac{n(n + 1)}{2}$ ; $\\displaystyle\\sum_{i=1}^{n}\\sum_{j=1}^{n} (i + j) = n^2(n + 1)$ ; $\\displaystyle\\sum_{i=1}^{n}\\sum_{j=1}^{n} 2^i = n\\left(2^{n+1} - 2\\right)$.\n:::\n\n::: attention Erreur fréquente\nConfondre $i \\le j$ et $i \\lt j$ : les $n$ couples de la diagonale $(i, i)$ font toute la différence entre $\\frac{n(n + 1)}{2}$ et $\\frac{n(n - 1)}{2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/a5_corrige.png",
+      "w": 414,
+      "h": 345
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Systèmes linéaires et inégalités",
+   "intro": "Méthode du pivot sur des systèmes 2 × 2 et 3 × 3, système incompatible, inéquation rationnelle, partie entière et valeur absolue.",
+   "duree": 8,
+   "parties": [
+    "Petits systèmes linéaires : la méthode du pivot",
+    "Inégalités"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Système 2 × 2",
+     "partie": "Petits systèmes linéaires : la méthode du pivot",
+     "enonce": "Quelle est la solution $(x, y)$ du système $\\begin{cases} x + 2y = 7 \\\\ 3x - y = 7 \\end{cases}$ ?",
+     "choix": [
+      "$(3, 2)$",
+      "$(2, 3)$",
+      "$(1, 3)$",
+      "$(2, -1)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le pivot** : $L_2 \\leftarrow L_2 - 3L_1$ élimine $x$ : $-y - 6y = 7 - 21$, soit $-7y = -14$ et $y = 2$.\n2. **Remonter** : $L_1$ donne $x = 7 - 2y = 3$.\n3. **Contrôle** : $3 + 4 = 7$ et $9 - 2 = 7$. Les deux droites se coupent au point $(3, 2)$ (figure).\n\n::: resultat\n$(x, y) = (3, 2)$.\n:::\n\n::: attention Erreur fréquente\nChoisir $(1, 3)$ ou $(2, -1)$ après n'avoir vérifié qu'une équation : une solution doit vérifier **toutes** les équations du système.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/b1_corrige.png",
+      "w": 312,
+      "h": 366
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Système incompatible",
+     "partie": "Petits systèmes linéaires : la méthode du pivot",
+     "enonce": "Le système $\\begin{cases} 2x - 3y = 4 \\\\ -4x + 6y = 1 \\end{cases}$ a une infinité de solutions.",
+     "reponse": false,
+     "explication": "1. **Le pivot** : $L_2 \\leftarrow L_2 + 2L_1$ donne $0x + 0y = 1 + 8$, soit $0 = 9$ : c'est impossible.\n2. **Conclusion** : le système n'a **aucune** solution ; il est incompatible.\n3. **Lecture graphique** : les deux droites ont la même pente $\\frac{2}{3}$ mais des ordonnées à l'origine différentes ($-\\frac{4}{3}$ et $\\frac{1}{6}$) : elles sont parallèles et distinctes (figure).\n\n::: resultat\nFaux : le système n'a aucune solution (droites parallèles distinctes).\n:::\n\n::: attention Erreur fréquente\nConclure « infinité de solutions » dès que les coefficients de $x$ et $y$ sont proportionnels : il faut aussi que les seconds membres le soient. Ici, $1 \\ne -2 \\times 4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/b2_corrige.png",
+      "w": 378,
+      "h": 396
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Pivot de Gauss sur un système 3 × 3",
+     "partie": "Petits systèmes linéaires : la méthode du pivot",
+     "enonce": "Le système $\\begin{cases} x + y + z = 2 \\\\ 2x - y + z = 5 \\\\ x + 2y - z = -3 \\end{cases}$ a une unique solution $(x, y, z)$. Que vaut $z$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "z = …",
+     "explication": "1. **Éliminer $x$** avec le pivot $L_1$ : $L_2 \\leftarrow L_2 - 2L_1$ donne $-3y - z = 1$ ; $L_3 \\leftarrow L_3 - L_1$ donne $y - 2z = -5$.\n2. **Éliminer $y$** : $L_3 \\leftarrow 3L_3 + L_2$ donne $-7z = -14$, donc $z = 2$ ; le système est triangulaire (figure).\n3. **Remonter** : $y = -5 + 2z = -1$, puis $x = 2 - y - z = 1$. Contrôle : $1 - 1 + 2 = 2$, $2 + 1 + 2 = 5$, $1 - 2 - 2 = -3$.\n\n::: resultat\n$z = 2$ ; la solution est $(x, y, z) = (1, -1, 2)$.\n:::\n\n::: attention Erreur fréquente\nOublier le second membre en combinant les lignes : $L_2 - 2L_1$ donne $-3y - z = 5 - 4 = 1$, et non $-3y - z = 5$. Une opération sur les lignes porte sur **les deux membres**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/b3_corrige.png",
+      "w": 388,
+      "h": 226
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Inéquation rationnelle",
+     "partie": "Inégalités",
+     "enonce": "On résout l'inéquation $\\dfrac{x + 1}{x - 2} \\le 2$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Fixer le domaine : $x \\ne 2$",
+      "Tout passer dans un membre : $\\dfrac{x + 1}{x - 2} - 2 \\le 0$",
+      "Réduire au même dénominateur : $\\dfrac{5 - x}{x - 2} \\le 0$",
+      "Dresser le tableau de signes avec les valeurs $2$ et $5$",
+      "Conclure : $S = \\left]-\\infty\\,;2\\right[ \\cup \\left[5\\,;+\\infty\\right[$"
+     ],
+     "explication": "1. **Domaine et comparaison à $0$** : on exclut $x = 2$, puis on compare à $0$ plutôt que de multiplier par $x - 2$, dont le signe est inconnu.\n2. **Réduire** : $\\frac{x + 1}{x - 2} - 2 = \\frac{x + 1 - 2(x - 2)}{x - 2}$ $= \\frac{5 - x}{x - 2}$.\n3. **Le tableau de signes** : le quotient est négatif ou nul sur $\\left]-\\infty\\,;2\\right[$ et sur $\\left[5\\,;+\\infty\\right[$ ; la valeur $5$ est incluse (quotient nul), la valeur $2$ exclue (figure).\n\n::: resultat\n$S = \\left]-\\infty\\,;2\\right[ \\cup \\left[5\\,;+\\infty\\right[$.\n:::\n\n::: attention Erreur fréquente\nMultiplier les deux membres par $x - 2$ sans connaître son signe : on obtient $x \\ge 5$ et l'on perd tout l'intervalle $\\left]-\\infty\\,;2\\right[$, où $x - 2 \\lt 0$ renverse l'inégalité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/b4_corrige.png",
+      "w": 404,
+      "h": 223
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Partie entière, valeur absolue, bornes",
+     "partie": "Inégalités",
+     "enonce": "Cocher les affirmations vraies (les lettres $x$ et $y$ désignent des réels quelconques).",
+     "choix": [
+      "$\\lfloor x + 3 \\rfloor = \\lfloor x \\rfloor + 3$",
+      "$\\lfloor -3{,}2 \\rfloor = -3$",
+      "$|x - 4| \\le 1 \\iff x \\in [3\\,;5]$",
+      "L'intervalle $\\left]0\\,;1\\right]$ admet un plus petit élément",
+      "$|x - y| \\ge |x| - |y|$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Partie entière** : $\\lfloor x \\rfloor \\le x \\lt \\lfloor x \\rfloor + 1$ donne $\\lfloor x \\rfloor + 3 \\le x + 3 \\lt \\lfloor x \\rfloor + 4$, avec $\\lfloor x \\rfloor + 3$ entier, donc $\\lfloor x + 3 \\rfloor = \\lfloor x \\rfloor + 3$ (vrai). En revanche, $-4 \\le -3{,}2 \\lt -3$, donc $\\lfloor -3{,}2 \\rfloor = -4$ (faux ; figure).\n2. **Distance** : $|x - 4| \\le 1$ signifie que $x$ est à distance au plus $1$ de $4$, soit $3 \\le x \\le 5$ (vrai). Et $|x| = |(x - y) + y|$ $\\le |x - y| + |y|$ donne $|x - y| \\ge |x| - |y|$ (vrai).\n3. **Borne inférieure** : $\\inf\\,\\left]0\\,;1\\right] = 0$ n'appartient pas à l'intervalle ; pour tout $a$ de $\\left]0\\,;1\\right]$, $\\frac{a}{2}$ est plus petit et encore dedans : pas de plus petit élément (faux).\n\n::: resultat\nJustes : $\\lfloor x + 3 \\rfloor = \\lfloor x \\rfloor + 3$ ; $|x - 4| \\le 1 \\iff x \\in [3\\,;5]$ ; $|x - y| \\ge |x| - |y|$.\n:::\n\n::: attention Erreur fréquente\nTronquer au lieu de prendre la partie entière : pour un réel négatif non entier, $\\lfloor x \\rfloor$ est l'entier **en dessous**, donc $\\lfloor -3{,}2 \\rfloor = -4$ et non $-3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/b5_corrige.png",
+      "w": 428,
+      "h": 232
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Trigonométrie",
+   "intro": "Valeurs remarquables, angles associés, formules de duplication et d'addition, équations trigonométriques.",
+   "duree": 8,
+   "parties": [
+    "Trigonométrie"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Valeur remarquable",
+     "partie": "Trigonométrie",
+     "enonce": "Que vaut $\\cos\\dfrac{23\\pi}{6}$ ?",
+     "choix": [
+      "$\\dfrac{\\sqrt{3}}{2}$",
+      "$-\\dfrac{\\sqrt{3}}{2}$",
+      "$\\dfrac{1}{2}$",
+      "$-\\dfrac{1}{2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Retirer des tours** : $\\frac{23\\pi}{6} = \\frac{24\\pi}{6} - \\frac{\\pi}{6} = 4\\pi - \\frac{\\pi}{6}$, et $4\\pi$ représente deux tours complets.\n2. **Le point du cercle** : $M\\left(\\frac{23\\pi}{6}\\right) = M\\left(-\\frac{\\pi}{6}\\right)$, symétrique de $M\\left(\\frac{\\pi}{6}\\right)$ par rapport à l'axe des abscisses (figure).\n3. **La parité** : $\\cos\\left(-\\frac{\\pi}{6}\\right) = \\cos\\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}$.\n\n::: resultat\n$\\cos\\dfrac{23\\pi}{6} = \\dfrac{\\sqrt{3}}{2}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\frac{23\\pi}{6} = 3\\pi + \\frac{5\\pi}{6}$ puis retirer $3\\pi$ comme un nombre entier de tours : un tour vaut $2\\pi$, donc on ne retire que des multiples de $2\\pi$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/c1_corrige.png",
+      "w": 362,
+      "h": 346
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Angles associés",
+     "partie": "Trigonométrie",
+     "enonce": "Pour tout réel $x$, $\\cos(\\pi - x) = \\cos x$.",
+     "reponse": false,
+     "explication": "1. **La symétrie** : $M(\\pi - x)$ est le symétrique de $M(x)$ par rapport à l'axe des ordonnées (figure).\n2. **Les coordonnées** : cette symétrie change l'abscisse en son opposée et garde l'ordonnée : $\\cos(\\pi - x) = -\\cos x$ et $\\sin(\\pi - x) = \\sin x$.\n3. **Un contre-exemple** : pour $x = 0$, $\\cos \\pi = -1$ alors que $\\cos 0 = 1$.\n\n::: resultat\nFaux : $\\cos(\\pi - x) = -\\cos x$ (c'est le sinus qui est conservé).\n:::\n\n::: attention Erreur fréquente\nConfondre avec $\\cos(-x) = \\cos x$ : la symétrie par rapport à l'axe des abscisses conserve le cosinus, celle par rapport à l'axe des ordonnées le change en son opposé.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/c2_corrige.png",
+      "w": 324,
+      "h": 310
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Formule de duplication",
+     "partie": "Trigonométrie",
+     "enonce": "Soit $a$ un réel tel que $\\sin a = \\dfrac{1}{3}$. Calculer la valeur exacte de $\\cos(2a)$.",
+     "nature": "nombre",
+     "reponses": [
+      "7/9"
+     ],
+     "tolerance": 0.001,
+     "placeholder": "fraction, par ex. 5/8",
+     "explication": "1. **Choisir la bonne formule** : $\\cos(2a)$ s'écrit $\\cos^2 a - \\sin^2 a$, $2\\cos^2 a - 1$ ou $1 - 2\\sin^2 a$ ; seule la dernière n'utilise que $\\sin a$, qui est connu (figure).\n2. **Calculer** : $\\cos(2a) = 1 - 2 \\times \\frac{1}{9} = 1 - \\frac{2}{9} = \\frac{7}{9}$.\n3. **Contrôle** : le résultat ne dépend pas du signe de $\\cos a$, que l'énoncé ne donne pas ; et $\\frac{7}{9}$ est bien dans $[-1\\,;1]$.\n\n::: resultat\n$\\cos(2a) = \\dfrac{7}{9}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\cos(2a) = 1 - \\sin^2 a = \\frac{8}{9}$ : c'est $\\cos^2 a$, pas $\\cos(2a)$. Le facteur $2$ porte sur $\\sin^2 a$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/c3_corrige.png",
+      "w": 428,
+      "h": 282
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Équations trigonométriques",
+     "partie": "Trigonométrie",
+     "enonce": "Associer chaque équation à l'ensemble de ses solutions dans $\\left[0\\,;2\\pi\\right[$.",
+     "gauche": [
+      "$\\cos x = -\\dfrac{\\sqrt{3}}{2}$",
+      "$\\sin x = -\\dfrac{\\sqrt{2}}{2}$",
+      "$\\tan x = 1$",
+      "$\\cos(2x) = -1$"
+     ],
+     "droite": [
+      "$\\left\\{\\dfrac{5\\pi}{6}, \\dfrac{7\\pi}{6}\\right\\}$",
+      "$\\left\\{\\dfrac{5\\pi}{4}, \\dfrac{7\\pi}{4}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{4}, \\dfrac{5\\pi}{4}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{2}, \\dfrac{3\\pi}{2}\\right\\}$"
+     ],
+     "explication": "1. **Cosinus et sinus** : $\\cos x$ $= \\cos\\frac{5\\pi}{6} \\iff x \\equiv \\pm\\frac{5\\pi}{6}\\ [2\\pi]$, soit $\\frac{5\\pi}{6}$ et $2\\pi - \\frac{5\\pi}{6} = \\frac{7\\pi}{6}$ ; $\\sin x = \\sin\\left(-\\frac{\\pi}{4}\\right) \\iff x \\equiv -\\frac{\\pi}{4}$ ou $x \\equiv \\pi + \\frac{\\pi}{4}\\ [2\\pi]$, soit $\\frac{7\\pi}{4}$ et $\\frac{5\\pi}{4}$ (figure).\n2. **Tangente** : $\\tan x = \\tan\\frac{\\pi}{4} \\iff x \\equiv \\frac{\\pi}{4}\\ [\\pi]$ : la période est $\\pi$, d'où $\\frac{\\pi}{4}$ et $\\frac{5\\pi}{4}$.\n3. **Un angle double** : $\\cos(2x)$ $= -1 \\iff 2x \\equiv \\pi\\ [2\\pi] \\iff x \\equiv \\frac{\\pi}{2}\\ [\\pi]$, d'où $\\frac{\\pi}{2}$ et $\\frac{3\\pi}{2}$.\n\n::: resultat\n$\\left\\{\\frac{5\\pi}{6}, \\frac{7\\pi}{6}\\right\\}$ ; $\\left\\{\\frac{5\\pi}{4}, \\frac{7\\pi}{4}\\right\\}$ ; $\\left\\{\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right\\}$ ; $\\left\\{\\frac{\\pi}{2}, \\frac{3\\pi}{2}\\right\\}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $2$ sans diviser la période : $2x \\equiv \\pi\\ [2\\pi]$ donne $x \\equiv \\frac{\\pi}{2}\\ [\\pi]$, et l'on perd $\\frac{3\\pi}{2}$ en gardant $[2\\pi]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/c4_corrige.png",
+      "w": 360,
+      "h": 552
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Formules de trigonométrie",
+     "partie": "Trigonométrie",
+     "enonce": "Cocher les formules vraies pour tous les réels $a$, $b$ et $x$ où elles ont un sens.",
+     "choix": [
+      "$\\cos(2x) = 1 - 2\\sin^2 x$",
+      "$\\sin(a + b) = \\sin a + \\sin b$",
+      "$2\\sin a\\cos b$ $= \\sin(a + b) + \\sin(a - b)$",
+      "$\\tan(x + \\pi) = \\tan x$",
+      "$\\cos\\left(x - \\dfrac{\\pi}{2}\\right) = -\\sin x$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Addition et duplication** : $\\cos(2x) = \\cos^2 x - \\sin^2 x$ $= 1 - 2\\sin^2 x$ (vrai) ; $\\sin(a + b)$ $= \\sin a\\cos b + \\cos a\\sin b$, et $a = b = \\frac{\\pi}{2}$ donne $0 \\ne 2$ (faux).\n2. **Produit en somme** : en ajoutant $\\sin(a + b)$ $= \\sin a\\cos b + \\cos a\\sin b$ et $\\sin(a - b)$ $= \\sin a\\cos b - \\cos a\\sin b$, on obtient $2\\sin a\\cos b$ (vrai).\n3. **Angles associés** : $\\tan$ est $\\pi$-périodique (vrai) ; $\\cos\\left(x - \\frac{\\pi}{2}\\right)$ $= \\cos x\\cos\\frac{\\pi}{2} + \\sin x\\sin\\frac{\\pi}{2}$ $= \\sin x$, et non $-\\sin x$ (faux ; figure).\n\n::: resultat\nJustes : $\\cos(2x) = 1 - 2\\sin^2 x$ ; $2\\sin a\\cos b$ $= \\sin(a + b) + \\sin(a - b)$ ; $\\tan(x + \\pi) = \\tan x$.\n:::\n\n::: attention Erreur fréquente\nCroire que $\\sin$ est « linéaire » : $\\sin(a + b)$ n'est presque jamais égal à $\\sin a + \\sin b$ ; toujours passer par la formule d'addition.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/c5_corrige.png",
+      "w": 430,
+      "h": 257
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une fonction a cos x + b sin x",
+   "intro": "Une épreuve en 8 questions : un système par le pivot, la forme R cos(x + φ), maximum, équations et inéquation trigonométriques, une majoration et une somme.",
+   "duree": 25,
+   "parties": [
+    "Sommes et produits",
+    "Petits systèmes linéaires : la méthode du pivot",
+    "Inégalités",
+    "Trigonométrie"
+   ],
+   "contexte": "Soient $a$ et $b$ deux réels. On définit la fonction $f : \\mathbb{R} \\to \\mathbb{R}$ par $f(x) = a\\cos x + b\\sin x$, et l'on impose\n$$f\\left(\\frac{\\pi}{4}\\right) = 0 \\quad \\text{et} \\quad f\\left(\\frac{3\\pi}{4}\\right) = -\\sqrt{2}.$$\nLa figure rappelle les points $M\\left(\\frac{\\pi}{4}\\right)$ et $M\\left(\\frac{3\\pi}{4}\\right)$ du cercle trigonométrique.",
+   "contexte_figure": {
+    "src": "/quiz/459/ex_enonce.png",
+    "w": 364,
+    "h": 234
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un système de deux équations",
+     "partie": "Petits systèmes linéaires : la méthode du pivot",
+     "enonce": "Les deux conditions forment un système d'inconnues $a$ et $b$. Quelle est sa solution $(a, b)$ ?",
+     "choix": [
+      "$(1, -1)$",
+      "$(-1, 1)$",
+      "$\\left(\\dfrac{\\sqrt{2}}{2}, -\\dfrac{\\sqrt{2}}{2}\\right)$",
+      "$(1, 1)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le système** : $\\cos\\frac{\\pi}{4} = \\sin\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}$, $\\cos\\frac{3\\pi}{4} = -\\frac{\\sqrt{2}}{2}$ et $\\sin\\frac{3\\pi}{4} = \\frac{\\sqrt{2}}{2}$ ; en divisant chaque condition par $\\frac{\\sqrt{2}}{2}$ : $a + b = 0$ $(L_1)$ et $-a + b = -2$ $(L_2)$.\n2. **Le pivot** : $L_2 \\leftarrow L_2 + L_1$ donne $2b = -2$, soit $b = -1$ ; puis $L_1$ donne $a = 1$. Les deux droites se coupent en un seul point (figure).\n3. **Contrôle** : $f\\left(\\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2} = 0$ et $f\\left(\\frac{3\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2} - \\frac{\\sqrt{2}}{2} = -\\sqrt{2}$.\n\n::: resultat\n$(a, b) = (1, -1)$ : $f(x) = \\cos x - \\sin x$.\n:::\n\n::: attention Erreur fréquente\nDiviser le premier membre par $\\frac{\\sqrt{2}}{2}$ sans diviser le second : on écrit $-a + b = -\\sqrt{2}$ et l'on trouve $\\left(\\frac{\\sqrt{2}}{2}, -\\frac{\\sqrt{2}}{2}\\right)$, qui donne $f\\left(\\frac{3\\pi}{4}\\right) = -1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x1_corrige.png",
+      "w": 327,
+      "h": 332
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Écrire f(x) sous la forme R cos(x + φ)",
+     "partie": "Trigonométrie",
+     "enonce": "Avec ces valeurs, $f(x) = \\cos x - \\sin x$. Pour tout réel $x$, $f(x) = \\sqrt{2}\\cos\\left(x + \\dfrac{\\pi}{4}\\right)$.",
+     "reponse": true,
+     "explication": "1. **Factoriser par $\\sqrt{a^2 + b^2}$** : $\\sqrt{1 + 1} = \\sqrt{2}$, donc $f(x) = \\sqrt{2}\\left(\\frac{\\sqrt{2}}{2}\\cos x - \\frac{\\sqrt{2}}{2}\\sin x\\right)$.\n2. **Reconnaître un angle** : $\\frac{\\sqrt{2}}{2} = \\cos\\frac{\\pi}{4} = \\sin\\frac{\\pi}{4}$ ; le vecteur $(1, -1)$ a pour longueur $\\sqrt{2}$ et fait l'angle $-\\frac{\\pi}{4}$ avec l'axe des abscisses (figure).\n3. **Formule d'addition** : $\\cos x\\cos\\frac{\\pi}{4} - \\sin x\\sin\\frac{\\pi}{4}$ $= \\cos\\left(x + \\frac{\\pi}{4}\\right)$, d'où $f(x) = \\sqrt{2}\\cos\\left(x + \\frac{\\pi}{4}\\right)$.\n\n::: resultat\nVrai : $f(x) = \\sqrt{2}\\cos\\left(x + \\dfrac{\\pi}{4}\\right)$ pour tout réel $x$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\sqrt{2}\\cos\\left(x - \\frac{\\pi}{4}\\right)$ : $\\cos(x - \\varphi)$ $= \\cos x\\cos\\varphi + \\sin x\\sin\\varphi$ donnerait un signe $+$ devant $\\sin x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x2_corrige.png",
+      "w": 370,
+      "h": 356
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Majorant et maximum",
+     "partie": "Inégalités",
+     "enonce": "L'inégalité triangulaire donne $|f(x)| \\le |\\cos x| + |\\sin x| \\le 2$ pour tout réel $x$. Quelle est la plus grande valeur prise par $f$ sur $\\mathbb{R}$ ? (Valeur exacte : la touche √ écrit une racine.)",
+     "nature": "nombre",
+     "reponses": [
+      "sqrt(2)"
+     ],
+     "tolerance": 0.01,
+     "placeholder": "valeur exacte",
+     "explication": "1. **La bonne écriture** : $f(x) = \\sqrt{2}\\cos\\left(x + \\frac{\\pi}{4}\\right)$ (question 2) et $\\cos$ prend ses valeurs dans $[-1\\,;1]$, donc $f(x) \\le \\sqrt{2}$ pour tout réel $x$.\n2. **La valeur est atteinte** : $f\\left(\\frac{7\\pi}{4}\\right) = \\sqrt{2}\\cos 2\\pi = \\sqrt{2}$ ; $\\sqrt{2}$ est donc le maximum de $f$ (figure).\n3. **La borne grossière** : $2$ n'est jamais atteint, car il faudrait $|\\cos x| = 1$ et $|\\sin x| = 1$ en même temps, ce qu'interdit $\\cos^2 x + \\sin^2 x = 1$.\n\n::: resultat\nLe maximum de $f$ sur $\\mathbb{R}$ est $\\sqrt{2} \\approx 1{,}41$, atteint en $\\dfrac{7\\pi}{4}$ (à $2\\pi$ près).\n:::\n\n::: attention Erreur fréquente\nPrendre le majorant $2$ pour le maximum : un majorant n'est le maximum que s'il est **atteint**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x3_corrige.png",
+      "w": 393,
+      "h": 358
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Équations trigonométriques",
+     "partie": "Trigonométrie",
+     "enonce": "Associer chaque équation à l'ensemble de ses solutions dans $\\left[0\\,;2\\pi\\right[$.",
+     "gauche": [
+      "$f(x) = \\sqrt{2}$",
+      "$f(x) = 1$",
+      "$f(x) = 0$",
+      "$f(x) = -1$"
+     ],
+     "droite": [
+      "$\\left\\{\\dfrac{7\\pi}{4}\\right\\}$",
+      "$\\left\\{0, \\dfrac{3\\pi}{2}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{4}, \\dfrac{5\\pi}{4}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{2}, \\pi\\right\\}$"
+     ],
+     "explication": "1. **Se ramener à $\\cos X = c$** : avec $X = x + \\frac{\\pi}{4}$, l'équation $f(x) = k$ équivaut à $\\cos X = \\frac{k}{\\sqrt{2}}$.\n2. **Résoudre en $X$** : $\\cos X = 1 \\iff X \\equiv 0\\ [2\\pi]$ ; $\\cos X = \\frac{\\sqrt{2}}{2} \\iff X \\equiv \\pm\\frac{\\pi}{4}\\ [2\\pi]$ ; $\\cos X = 0 \\iff X \\equiv \\frac{\\pi}{2}\\ [\\pi]$ ; $\\cos X = -\\frac{\\sqrt{2}}{2} \\iff X \\equiv \\pm\\frac{3\\pi}{4}\\ [2\\pi]$.\n3. **Revenir à $x = X - \\frac{\\pi}{4}$ dans $\\left[0\\,;2\\pi\\right[$** : $\\left\\{\\frac{7\\pi}{4}\\right\\}$, $\\left\\{0, \\frac{3\\pi}{2}\\right\\}$, $\\left\\{\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right\\}$ et $\\left\\{\\frac{\\pi}{2}, \\pi\\right\\}$ ; ce sont les abscisses des points où la courbe coupe les droites horizontales (figure).\n\n::: resultat\n$f(x) = \\sqrt{2}$ : $\\left\\{\\frac{7\\pi}{4}\\right\\}$ ; $f(x) = 1$ : $\\left\\{0, \\frac{3\\pi}{2}\\right\\}$ ; $f(x) = 0$ : $\\left\\{\\frac{\\pi}{4}, \\frac{5\\pi}{4}\\right\\}$ ; $f(x) = -1$ : $\\left\\{\\frac{\\pi}{2}, \\pi\\right\\}$.\n:::\n\n::: attention Erreur fréquente\nOublier de ramener les solutions dans $\\left[0\\,;2\\pi\\right[$ : $X = 0$ donne $x = -\\frac{\\pi}{4}$, qu'il faut remplacer par $-\\frac{\\pi}{4} + 2\\pi = \\frac{7\\pi}{4}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x4_corrige.png",
+      "w": 420,
+      "h": 323
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Inéquation trigonométrique",
+     "partie": "Trigonométrie",
+     "enonce": "Quel est l'ensemble des solutions de l'inéquation $f(x) \\ge 1$ dans $\\left[0\\,;2\\pi\\right[$ ?",
+     "choix": [
+      "$\\{0\\} \\cup \\left[\\dfrac{3\\pi}{2}\\,;2\\pi\\right[$",
+      "$\\left[\\dfrac{3\\pi}{2}\\,;2\\pi\\right[$",
+      "$\\left[0\\,;\\dfrac{3\\pi}{2}\\right]$",
+      "$\\left[-\\dfrac{\\pi}{2}\\,;0\\right]$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Sur le cercle** : $f(x) \\ge 1 \\iff \\cos X \\ge \\frac{\\sqrt{2}}{2}$ avec $X = x + \\frac{\\pi}{4}$, soit $X \\in \\left[-\\frac{\\pi}{4}\\,;\\frac{\\pi}{4}\\right]$ modulo $2\\pi$.\n2. **Revenir à $x$** : $x \\in \\left[-\\frac{\\pi}{2}\\,;0\\right]$ modulo $2\\pi$ : l'arc va de $M\\left(-\\frac{\\pi}{2}\\right) = M\\left(\\frac{3\\pi}{2}\\right)$ à $M(0)$ (figure).\n3. **Dans $\\left[0\\,;2\\pi\\right[$** : la borne $x = 0$ est une solution isolée au début de l'intervalle, et le reste de l'arc donne $\\left[2\\pi - \\frac{\\pi}{2}\\,;2\\pi\\right[ = \\left[\\frac{3\\pi}{2}\\,;2\\pi\\right[$.\n\n::: resultat\n$S = \\{0\\} \\cup \\left[\\dfrac{3\\pi}{2}\\,;2\\pi\\right[$.\n:::\n\n::: attention Erreur fréquente\nOublier la solution $x = 0$ : l'arc se termine en $M(0) = M(2\\pi)$, et seul $0$ représente ce point dans $\\left[0\\,;2\\pi\\right[$. Répondre $\\left[-\\frac{\\pi}{2}\\,;0\\right]$ sort de l'intervalle demandé.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x5_corrige.png",
+      "w": 359,
+      "h": 390
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Une majoration de |f(x) − f(y)|",
+     "partie": "Inégalités",
+     "enonce": "On veut démontrer que, pour tous réels $x$ et $y$, $|f(x) - f(y)| \\le \\sqrt{2}\\,|x - y|$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Poser $X = x + \\dfrac{\\pi}{4}$ et $Y = y + \\dfrac{\\pi}{4}$ : $f(x) - f(y) = \\sqrt{2}\\,(\\cos X - \\cos Y)$",
+      "Transformer la différence : $\\cos X - \\cos Y$ $= -2\\sin\\dfrac{X + Y}{2}\\sin\\dfrac{X - Y}{2}$",
+      "Majorer : $\\left|\\sin\\dfrac{X + Y}{2}\\right| \\le 1$ et $\\left|\\sin\\dfrac{X - Y}{2}\\right| \\le \\dfrac{|X - Y|}{2}$",
+      "Conclure : $|f(x) - f(y)| \\le \\sqrt{2}\\,|X - Y|$ $= \\sqrt{2}\\,|x - y|$"
+     ],
+     "explication": "1. **Se ramener au cosinus** : d'après la question 2, $f(x) - f(y) = \\sqrt{2}\\,(\\cos X - \\cos Y)$, et $X - Y = x - y$.\n2. **Une différence en produit** : la formule $2\\sin p\\sin q$ $= \\cos(p - q) - \\cos(p + q)$, avec $p = \\frac{X + Y}{2}$ et $q = \\frac{X - Y}{2}$ (donc $p - q = Y$ et $p + q = X$), donne $\\cos X - \\cos Y$ $= -2\\sin\\frac{X + Y}{2}\\sin\\frac{X - Y}{2}$.\n3. **Majorer le produit** : $|\\sin u| \\le 1$ et $|\\sin u| \\le |u|$ pour tout réel $u$ ; d'où $|f(x) - f(y)|$ $\\le \\sqrt{2} \\times 2 \\times 1 \\times \\frac{|X - Y|}{2}$ $= \\sqrt{2}\\,|x - y|$. La courbe reste entre les droites de pentes $\\sqrt{2}$ et $-\\sqrt{2}$ issues de chacun de ses points (figure).\n\n::: resultat\nOrdre : poser $X$ et $Y$ ; transformer $\\cos X - \\cos Y$ en produit ; majorer chaque sinus ; conclure.\n:::\n\n::: attention Erreur fréquente\nMajorer $|\\cos X - \\cos Y|$ par $|\\cos X| + |\\cos Y| \\le 2$ : on obtient $|f(x) - f(y)| \\le 2\\sqrt{2}$, une borne vraie mais qui ne fait pas intervenir $|x - y|$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x6_corrige.png",
+      "w": 412,
+      "h": 366
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Une somme regroupée par paquets",
+     "partie": "Sommes et produits",
+     "enonce": "Calculer $S = \\displaystyle\\sum_{k=0}^{42} \\left(f\\left(\\frac{k\\pi}{4}\\right)\\right)^2$.",
+     "nature": "nombre",
+     "reponses": [
+      "42"
+     ],
+     "tolerance": 0,
+     "placeholder": "S = …",
+     "explication": "1. **Les premiers termes** : $f\\left(\\frac{k\\pi}{4}\\right) = \\sqrt{2}\\cos\\frac{(k + 1)\\pi}{4}$ ; pour $k = 0, 1, \\dots, 7$, on trouve $1, 0, -1, -\\sqrt{2}, -1, 0, 1, \\sqrt{2}$, de carrés $1, 0, 1, 2, 1, 0, 1, 2$, dont la somme vaut $8$ (figure).\n2. **La périodicité** : $f$ est $2\\pi$-périodique, donc le terme d'indice $k + 8$ est égal au terme d'indice $k$.\n3. **Regrouper par paquets de huit** (relation de Chasles) : les indices de $0$ à $39$ forment $5$ paquets complets, soit $5 \\times 8 = 40$ ; les indices $40$, $41$ et $42$ reprennent les trois premiers carrés $1$, $0$ et $1$. Donc $S = 40 + 2 = 42$.\n\n::: resultat\n$S = 42$.\n:::\n\n::: attention Erreur fréquente\nCompter $43$ termes « valant $1$ en moyenne » et répondre $43$ : la moyenne $1$ ne vaut que sur des paquets complets ; les trois derniers termes valent $1$, $0$ et $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x7_corrige.png",
+      "w": 444,
+      "h": 165
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan de l'épreuve",
+     "partie": "Petits systèmes linéaires : la méthode du pivot",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Le système de la question 1 a une unique solution : ses deux droites sont sécantes",
+      "Le majorant $2$ de $|f|$ donné par l'inégalité triangulaire est atteint",
+      "Le maximum $\\sqrt{2}$ de $f$ est atteint en $\\dfrac{7\\pi}{4}$",
+      "Pour tous réels $x$ et $y$, $|f(x) - f(y)| \\le \\sqrt{2}\\,|x - y|$",
+      "Pour tout réel $x$, $f(x + \\pi) = f(x)$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le système** : les coefficients $(1, 1)$ et $(-1, 1)$ ne sont pas proportionnels, car $1 \\times 1 - 1 \\times (-1) = 2 \\ne 0$ : droites sécantes, solution unique (vrai ; figure).\n2. **Majorant et maximum** : $2$ majore $|f|$ sans être atteint (faux) ; $f\\left(\\frac{7\\pi}{4}\\right) = \\sqrt{2}$ est le maximum (vrai) ; la majoration de la question 6 est démontrée (vrai).\n3. **La période** : $f(x + \\pi) = \\sqrt{2}\\cos\\left(x + \\frac{\\pi}{4} + \\pi\\right)$ $= -f(x)$ ; $f$ est $2\\pi$-périodique, pas $\\pi$-périodique (faux).\n\n::: resultat\nJustes : le système de la question 1 a une unique solution ; le maximum $\\sqrt{2}$ de $f$ est atteint en $\\dfrac{7\\pi}{4}$ ; pour tous réels $x$ et $y$, $|f(x) - f(y)| \\le \\sqrt{2}\\,|x - y|$.\n:::\n\n::: attention Erreur fréquente\nCroire $f$ de période $\\pi$, comme la tangente : $\\cos(X + \\pi) = -\\cos X$, donc $f(x + \\pi) = -f(x)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/459/x8_corrige.png",
+      "w": 422,
+      "h": 220
+     }
+    }
+   ]
+  }
+ ]
+}

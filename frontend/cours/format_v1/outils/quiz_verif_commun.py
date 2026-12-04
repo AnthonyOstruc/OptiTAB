@@ -125,10 +125,19 @@ class Verif:
 
     def structure(self):
         tous = self.QUIZ["quiz"]
-        blocs, exo = tous[:3], tous[3] if len(tous) > 3 else None
+        # 3 quiz de cours, ou 2 de la 6e au CE1 (même règle que construire_quiz.py)
+        # … suivis de l'épreuve de synthèse, sauf du CM2 au CE1 (consigne du 2026-12-04)
+        from construire_quiz import avec_epreuve, nb_quiz_cours
+        nb = nb_quiz_cours(self.QUIZ, self.ici.parent)
+        epreuve = avec_epreuve(self.QUIZ, self.ici.parent)
+        blocs, exo = tous[:nb], tous[nb] if len(tous) > nb else None
         qs = self.QUESTIONS
         types = {q["type"] for q in qs}
-        self.ok(len(tous) == 4 and all(len(b["questions"]) == 5 for b in blocs), "3 quiz de 5 questions + 1 exercice complet")
+        if epreuve:
+            self.ok(len(tous) == nb + 1 and all(len(b["questions"]) == 5 for b in blocs), f"{nb} quiz de 5 questions + 1 exercice complet")
+        else:
+            self.ok(len(tous) == nb and all(len(b["questions"]) == 5 and not b.get("exercice") for b in blocs),
+                    f"{nb} quiz de 5 questions, sans épreuve de synthèse (CM2 → CE1)")
         if exo:
             self.ok(exo.get("exercice") is True and 6 <= len(exo["questions"]) <= 10 and 0 < exo.get("duree", 0) <= 30
                     and bool(exo.get("contexte")), f"exercice complet : {len(exo['questions'])} questions, {exo.get('duree')} min, contexte")
@@ -144,11 +153,19 @@ class Verif:
             self.ok(all(q.get("partie") in bloc["parties"] for q in bloc["questions"]), f"quiz {b} : parties des questions dans celles du quiz")
             self.ok(all(any(q.get("partie") == p for q in bloc["questions"]) for p in bloc["parties"]), f"quiz {b} : chaque partie a une question")
         couvertes = {p for bloc in blocs for p in bloc["parties"]}
-        self.ok(couvertes == set(self.QUIZ["parties"]), "les 3 quiz couvrent toutes les parties du cours")
+        self.ok(couvertes == set(self.QUIZ["parties"]), f"les {nb} quiz couvrent toutes les parties du cours")
         self.ok(len({q["id"] for q in qs}) == len(qs), "identifiants uniques")
         for q in qs:
             e = q.get("explication", "")
             self.ok("::: resultat" in e, f"{q['id']} : explication avec résultat")
+            if q["type"] in ("qcm", "multi"):
+                # l'affichage mélange les choix : jamais « la 2e », « la dernière affirmation », « réponse B »…
+                renvoi = re.search(r"(première|deuxième|troisième|quatrième|cinquième|dernière) (affirmation|proposition|réponse)"
+                                   r"|affirmations? n?°? ?[1-5]\b|propositions? [1-5A-E]\b|(choix|réponse) [A-E]\b"
+                                   r"|(vraies?|fausses?|justes?|bonnes?) (sont|est) la (1re|2e|3e|4e|5e)\b"
+                                   r"|la (1re|2e|3e|4e|5e) (affirmation|proposition|réponse)", e)
+                self.ok(not renvoi, f"{q['id']} : la correction cite les choix par leur contenu, pas par leur place"
+                        + (f" (« {renvoi.group(0)} »)" if renvoi else ""))
             if q["type"] == "ordre":
                 self.ok(3 <= len(q["etapes"]) <= 6, f"{q['id']} : 3 à 6 étapes")
             if q["type"] == "associer":

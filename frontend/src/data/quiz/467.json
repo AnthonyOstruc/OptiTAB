@@ -1,0 +1,562 @@
+{
+ "notion": 467,
+ "titre": "Polynômes et fractions rationnelles",
+ "parties": [
+  "L’anneau $\\mathbb{K}[X]$",
+  "Divisibilité et division euclidienne",
+  "Fonctions polynomiales et racines",
+  "Dérivation",
+  "Arithmétique dans $\\mathbb{K}[X]$",
+  "Polynômes irréductibles de $\\mathbb{C}[X]$ et de $\\mathbb{R}[X]$",
+  "Interpolation de Lagrange",
+  "Fractions rationnelles",
+  "Décomposition en éléments simples"
+ ],
+ "quiz": [
+  {
+   "titre": "Polynômes, division euclidienne et racines",
+   "intro": "Degré d'une somme et d'un produit, division euclidienne, restes, formules de Viète, nombre de racines et disque de Cauchy.",
+   "duree": 9,
+   "parties": [
+    "L’anneau $\\mathbb{K}[X]$",
+    "Divisibilité et division euclidienne",
+    "Fonctions polynomiales et racines"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Degré d'une somme et d'un produit",
+     "partie": "L’anneau $\\mathbb{K}[X]$",
+     "enonce": "Soient $P = 2X^3 - X + 4$ et $Q = -2X^3 + 5X^2$. Quels sont les degrés de $P + Q$ et de $PQ$ ?",
+     "choix": [
+      "$\\deg(P + Q) = 2$ et $\\deg(PQ) = 6$",
+      "$\\deg(P + Q) = 3$ et $\\deg(PQ) = 6$",
+      "$\\deg(P + Q) = 3$ et $\\deg(PQ) = 9$",
+      "$\\deg(P + Q) = 2$ et $\\deg(PQ) = 9$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La somme** : les termes en $X^3$ s'annulent, $2X^3 - 2X^3 = 0$ ; il reste $P + Q = 5X^2 - X + 4$, de degré $2$ (figure).\n2. **Le produit** : $\\mathbb{K}$ est intègre, donc $\\deg(PQ) = \\deg P + \\deg Q = 3 + 3 = 6$ ; le coefficient dominant de $PQ$ est $2 \\times (-2) = -4 \\ne 0$.\n3. **Bilan** : $\\deg(P + Q) \\le \\max(\\deg P, \\deg Q)$ n'est qu'une inégalité ; ici, elle est stricte.\n\n::: resultat\n$\\deg(P + Q) = 2$ et $\\deg(PQ) = 6$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\deg(P + Q) = \\max(\\deg P, \\deg Q)$ : c'est faux quand les coefficients dominants sont opposés.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/a1_corrige.png",
+      "w": 397,
+      "h": 172
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Reste d'une division euclidienne",
+     "partie": "Divisibilité et division euclidienne",
+     "enonce": "Le reste de la division euclidienne de $X^4 + 7$ par $X^2 + 2$ est $11$.",
+     "reponse": true,
+     "explication": "1. **Premier terme du quotient** : $X^4 = X^2 \\times X^2$ ; on retranche $X^2(X^2 + 2) = X^4 + 2X^2$, il reste $-2X^2 + 7$ (figure).\n2. **Deuxième terme** : $-2X^2 = -2 \\times X^2$ ; on retranche $-2(X^2 + 2) = -2X^2 - 4$, il reste $11$.\n3. **Arrêt** : $\\deg 11 = 0 \\lt 2$, donc $X^4 + 7 = (X^2 + 2)(X^2 - 2) + 11$ est bien la division euclidienne.\n\n::: resultat\nVrai : $X^4 + 7 = (X^2 + 2)(X^2 - 2) + 11$, le reste est $11$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter quand le reste a encore le degré du diviseur : on continue tant que $\\deg R \\ge \\deg B$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/a2_corrige.png",
+      "w": 314,
+      "h": 214
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Formules de Viète",
+     "partie": "Fonctions polynomiales et racines",
+     "enonce": "Soit $P = 2X^3 - 6X^2 + X + 5$, de racines complexes $x_1$, $x_2$, $x_3$ (comptées avec multiplicité). Que vaut $x_1^2 + x_2^2 + x_3^2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Viète** : $\\sigma_1 = -\\dfrac{-6}{2} = 3$ et $\\sigma_2 = \\dfrac{1}{2}$, en divisant par le coefficient dominant $2$ (figure).\n2. **L'identité** : $x_1^2 + x_2^2 + x_3^2 = \\sigma_1^2 - 2\\sigma_2$, car $\\sigma_1^2$ contient chaque double produit $2x_ix_j$.\n3. **Le calcul** : $3^2 - 2 \\times \\dfrac{1}{2} = 9 - 1 = 8$.\n\n::: resultat\n$x_1^2 + x_2^2 + x_3^2 = 8$.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par le coefficient dominant : avec $\\sigma_1 = 6$ et $\\sigma_2 = 1$, on trouverait $34$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/a3_corrige.png",
+      "w": 359,
+      "h": 216
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Restes de divisions euclidiennes",
+     "partie": "Divisibilité et division euclidienne",
+     "enonce": "Associer chaque diviseur au reste de la division euclidienne de $X^3 + 4$ par ce diviseur.",
+     "gauche": [
+      "$X - 2$",
+      "$X^2$",
+      "$X^2 + 1$",
+      "$X^2 - X$"
+     ],
+     "droite": [
+      "$12$",
+      "$4$",
+      "$-X + 4$",
+      "$X + 4$"
+     ],
+     "explication": "1. **Diviseur de degré $1$** : le reste de la division par $X - 2$ est la constante $P(2) = 8 + 4 = 12$ (figure).\n2. **Diviseurs de degré $2$** : le reste est de degré au plus $1$ ; $X^3 + 4 = X \\times X^2 + 4$ donne le reste $4$, et $X^3 + 4 = X(X^2 + 1) - X + 4$ donne $-X + 4$.\n3. **Le diviseur $X^2 - X$** : $(X^2 - X)(X + 1) = X^3 - X$, donc $X^3 + 4 = (X^2 - X)(X + 1) + X + 4$.\n\n::: resultat\n$X - 2 \\to 12$ ; $X^2 \\to 4$ ; $X^2 + 1 \\to -X + 4$ ; $X^2 - X \\to X + 4$.\n:::\n\n::: attention Erreur fréquente\nGarder un reste de degré trop grand : le reste de la division par un polynôme de degré $2$ est de degré au plus $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/a4_corrige.png",
+      "w": 374,
+      "h": 196
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Racines, Viète et disque de Cauchy",
+     "partie": "Fonctions polynomiales et racines",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $P \\in \\mathbb{K}[X]$ s'annule en $2$ et en $5$, alors $(X - 2)(X - 5)$ divise $P$.",
+      "Tout polynôme de $\\mathbb{C}[X]$ de degré $3$ a exactement trois racines distinctes.",
+      "Un polynôme de $\\mathbb{K}_4[X]$ qui s'annule en cinq points distincts est nul.",
+      "Le produit des racines complexes de $3X^4 - X + 6$, comptées avec multiplicité, vaut $-2$.",
+      "Toute racine complexe $z$ de $X^3 - 2X^2 + 4$ vérifie $|z| \\le 5$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Racines et divisibilité** : $2$ et $5$ sont des racines distinctes, donc $(X - 2)(X - 5)$ divise $P$ ; un polynôme de degré au plus $4$ a au plus $4$ racines, sauf s'il est nul.\n2. **Multiplicités et Viète** : $X^3$ n'a qu'une racine, $0$, triple ; le produit des racines de $3X^4 - X + 6$ vaut $(-1)^4\\,\\dfrac{6}{3} = 2$, et non $-2$.\n3. **Disque de Cauchy** : $X^3 - 2X^2 + 4$ est unitaire et $M = \\max(2, 0, 4) = 4$, donc $|z| \\le 1 + 4 = 5$ ; ses racines, $-1{,}13$ environ et deux conjuguées de module $1{,}88$ environ, sont bien dans ce disque (figure).\n\n::: resultat\nJustes : la divisibilité par $(X - 2)(X - 5)$ ; la nullité d'un polynôme de $\\mathbb{K}_4[X]$ qui a cinq racines ; la borne $|z| \\le 5$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe $(-1)^n$ dans le produit des racines : en degré $4$, il vaut $+1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/a5_corrige.png",
+      "w": 387,
+      "h": 313
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Dérivation, arithmétique et factorisation",
+   "intro": "Multiplicité par les dérivées, polynômes premiers entre eux, algorithme d'Euclide, factorisation dans ℝ[X] et dans ℂ[X].",
+   "duree": 9,
+   "parties": [
+    "Dérivation",
+    "Arithmétique dans $\\mathbb{K}[X]$",
+    "Polynômes irréductibles de $\\mathbb{C}[X]$ et de $\\mathbb{R}[X]$"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Multiplicité par les dérivées",
+     "partie": "Dérivation",
+     "enonce": "Soit $P \\in \\mathbb{R}[X]$ tel que $P(1) = P'(1) = 0$ et $P''(1) = 4$. Que peut-on dire de la racine $1$ ?",
+     "choix": [
+      "$1$ est racine double de $P$.",
+      "$1$ est racine simple de $P$.",
+      "$1$ est racine triple de $P$.",
+      "$1$ est racine de multiplicité au moins $3$ de $P$."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le critère** : $a$ est racine de multiplicité $m$ de $P$ si et seulement si $P(a) = \\dots = P^{(m-1)}(a) = 0$ et $P^{(m)}(a) \\ne 0$.\n2. **Ici** : la première dérivée qui ne s'annule pas en $1$ est $P''$ ; donc $m = 2$ (figure).\n3. **Avec Taylor** : $P = \\dfrac{4}{2}(X - 1)^2 + \\dots = 2(X - 1)^2 + \\dots$, les termes suivants étant multiples de $(X - 1)^3$.\n\n::: resultat\n$1$ est racine double de $P$.\n:::\n\n::: attention Erreur fréquente\nConclure « triple » parce que trois conditions sont écrites : c'est l'ordre de la première dérivée **non nulle** en $1$ qui donne la multiplicité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/b1_corrige.png",
+      "w": 312,
+      "h": 122
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Polynômes premiers entre eux",
+     "partie": "Arithmétique dans $\\mathbb{K}[X]$",
+     "enonce": "Les polynômes $X^3 + 1$ et $X^2 + 3X + 2$ sont premiers entre eux.",
+     "reponse": false,
+     "explication": "1. **Une racine commune** : $-1$ annule les deux, car $(-1)^3 + 1 = 0$ et $1 - 3 + 2 = 0$.\n2. **Un diviseur commun** : $X + 1$ divise donc les deux : $X^3 + 1 = (X + 1)(X^2 - X + 1)$ et $X^2 + 3X + 2 = (X + 1)(X + 2)$ (figure).\n3. **Conclusion** : leur PGCD est $X + 1$, et non $1$ : ils ne sont pas premiers entre eux.\n\n::: resultat\nFaux : $(X^3 + 1) \\wedge (X^2 + 3X + 2) = X + 1$.\n:::\n\n::: attention Erreur fréquente\nComparer les degrés ou les coefficients au lieu de chercher un facteur commun : seule une racine commune, ici $-1$, décide.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/b2_corrige.png",
+      "w": 380,
+      "h": 150
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Factoriser X⁸ − 1 dans ℝ[X]",
+     "partie": "Polynômes irréductibles de $\\mathbb{C}[X]$ et de $\\mathbb{R}[X]$",
+     "enonce": "Combien de facteurs irréductibles unitaires distincts compte la décomposition de $X^8 - 1$ dans $\\mathbb{R}[X]$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "5"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre de facteurs",
+     "explication": "1. **Dans $\\mathbb{C}[X]$** : $X^8 - 1 = \\prod_{k=0}^{7} \\left(X - \\mathrm{e}^{\\mathrm{i}k\\pi/4}\\right)$ : huit racines simples, sur le cercle unité (figure).\n2. **Les racines réelles** : $1$ et $-1$ donnent $X - 1$ et $X + 1$.\n3. **Les paires conjuguées** : $\\mathrm{i}$ et $-\\mathrm{i}$ donnent $X^2 + 1$ ; $\\mathrm{e}^{\\pm\\mathrm{i}\\pi/4}$ donnent $X^2 - \\sqrt{2}X + 1$ ; $\\mathrm{e}^{\\pm 3\\mathrm{i}\\pi/4}$ donnent $X^2 + \\sqrt{2}X + 1$.\n\n::: resultat\n$X^8 - 1$ $= (X - 1)(X + 1)(X^2 + 1)(X^2 - \\sqrt{2}X + 1)(X^2 + \\sqrt{2}X + 1)$ : $5$ facteurs.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $(X - 1)(X + 1)(X^2 + 1)(X^4 + 1)$ : sans racine réelle, $X^4 + 1$ n'est pas pour autant irréductible dans $\\mathbb{R}[X]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/b3_corrige.png",
+      "w": 420,
+      "h": 452
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "PGCD par l'algorithme d'Euclide",
+     "partie": "Arithmétique dans $\\mathbb{K}[X]$",
+     "enonce": "Soient $P = X^3 - 2X^2 + X - 2$ et $Q = X^3 + 2X^2 + X + 2$. Remettre dans l'ordre les étapes du calcul de $P \\wedge Q$.",
+     "etapes": [
+      "$P = Q + R_1$, avec $R_1 = -4X^2 - 4$ : premier reste.",
+      "$Q = \\left(-\\frac{1}{4}X - \\frac{1}{2}\\right)R_1$ : le reste suivant est nul.",
+      "Le dernier reste non nul est $R_1 = -4(X^2 + 1)$.",
+      "On le rend unitaire : $P \\wedge Q = X^2 + 1$."
+     ],
+     "explication": "1. **Première division** : $P$ et $Q$ ont le même degré et le même coefficient dominant ; le quotient est $1$ et le reste $R_1 = P - Q = -4X^2 - 4$ (figure).\n2. **Deuxième division** : $Q = \\left(-\\frac{1}{4}X - \\frac{1}{2}\\right)(-4X^2 - 4)$ exactement ; le reste est nul et l'algorithme s'arrête.\n3. **Normalisation** : le PGCD est le dernier reste non nul rendu unitaire, $-\\frac{1}{4}R_1 = X^2 + 1$. Contrôle : $P = (X - 2)(X^2 + 1)$ et $Q = (X + 2)(X^2 + 1)$.\n\n::: resultat\n$P \\wedge Q = X^2 + 1$.\n:::\n\n::: attention Erreur fréquente\nDonner $-4X^2 - 4$ comme PGCD : par convention, le PGCD de deux polynômes non tous deux nuls est **unitaire**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/b4_corrige.png",
+      "w": 316,
+      "h": 169
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Irréductibles de ℂ[X] et de ℝ[X]",
+     "partie": "Polynômes irréductibles de $\\mathbb{C}[X]$ et de $\\mathbb{R}[X]$",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Tout polynôme de $\\mathbb{R}[X]$ de degré impair a au moins une racine réelle.",
+      "Si $1 + 2\\mathrm{i}$ est racine de $P \\in \\mathbb{R}[X]$, alors $X^2 - 2X + 5$ divise $P$.",
+      "Le polynôme $X^4 + 64$, qui n'a pas de racine réelle, est irréductible dans $\\mathbb{R}[X]$.",
+      "Le polynôme $X^2 + 2X + 3$, qui n'a pas de racine réelle, est irréductible dans $\\mathbb{C}[X]$.",
+      "Dans $\\mathbb{C}[X]$, deux polynômes non nuls sont premiers entre eux si et seulement s'ils n'ont aucune racine commune."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Degré impair et conjugués** : les racines non réelles d'un polynôme réel vont par paires conjuguées ; en degré impair, il en reste au moins une réelle. Avec $1 \\pm 2\\mathrm{i}$ : $(X - 1 - 2\\mathrm{i})(X - 1 + 2\\mathrm{i})$ $= (X - 1)^2 + 4 = X^2 - 2X + 5$.\n2. **Sans racine réelle ne veut pas dire irréductible** : $X^4 + 64 = (X^2 + 8)^2 - 16X^2$ $= (X^2 - 4X + 8)(X^2 + 4X + 8)$ (figure) ; dans $\\mathbb{C}[X]$, seuls les polynômes de degré $1$ sont irréductibles, et $X^2 + 2X + 3$ $= (X + 1 - \\mathrm{i}\\sqrt{2})(X + 1 + \\mathrm{i}\\sqrt{2})$.\n3. **Premiers entre eux dans $\\mathbb{C}[X]$** : un diviseur commun non constant aurait une racine (d'Alembert-Gauss), commune aux deux ; réciproquement, une racine commune $a$ donne le diviseur commun $X - a$.\n\n::: resultat\nJustes : une racine réelle en degré impair ; la divisibilité par $X^2 - 2X + 5$ ; premiers entre eux dans $\\mathbb{C}[X]$ si et seulement si aucune racine commune.\n:::\n\n::: attention Erreur fréquente\n« Pas de racine réelle, donc irréductible dans $\\mathbb{R}[X]$ » n'est vrai qu'en degré $2$ ou $3$ : $X^4 + 64$ se factorise en deux trinômes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/b5_corrige.png",
+      "w": 434,
+      "h": 288
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Interpolation et fractions rationnelles",
+   "intro": "Polynôme interpolateur, zéros et pôles, partie entière, coefficients des pôles simples, éléments simples et primitives.",
+   "duree": 9,
+   "parties": [
+    "Interpolation de Lagrange",
+    "Fractions rationnelles",
+    "Décomposition en éléments simples"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Polynôme interpolateur",
+     "partie": "Interpolation de Lagrange",
+     "enonce": "Quel est l'unique polynôme $P \\in \\mathbb{R}_2[X]$ tel que $P(0) = 2$, $P(1) = 3$ et $P(2) = 6$ ?",
+     "choix": [
+      "$X^2 + 2$",
+      "$X + 2$",
+      "$2X^2 - X + 2$",
+      "$X^2 + 2X$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Unicité** : trois abscisses distinctes déterminent un unique polynôme de $\\mathbb{R}_2[X]$ (Lagrange) ; il suffit de reconnaître celui qui convient.\n2. **Vérification** : $X^2 + 2$ vaut $2$, $3$ et $6$ en $0$, $1$ et $2$ (figure).\n3. **Les autres** : $X + 2$ vaut $4$ en $2$ ; $2X^2 - X + 2$ vaut $8$ en $2$ ; $X^2 + 2X$ vaut $0$ en $0$.\n\n::: resultat\n$P = X^2 + 2$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à deux conditions : $X + 2$ passe par les deux premiers points, mais pas par le troisième.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/c1_corrige.png",
+      "w": 308,
+      "h": 310
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Zéros et pôles",
+     "partie": "Fractions rationnelles",
+     "enonce": "Les pôles de la fraction rationnelle $F = \\dfrac{X^2 - 9}{X^2 - 5X + 6}$ sont $2$ et $3$.",
+     "reponse": false,
+     "explication": "1. **Factoriser** : $X^2 - 9 = (X - 3)(X + 3)$ et $X^2 - 5X + 6 = (X - 2)(X - 3)$.\n2. **Forme irréductible** : on simplifie par $X - 3$ : $F = \\dfrac{X + 3}{X - 2}$ (figure).\n3. **Lecture** : le seul pôle est $2$, le seul zéro est $-3$ ; $3$ n'est ni un pôle ni un zéro.\n\n::: resultat\nFaux : $F$ a un seul pôle, $2$.\n:::\n\n::: attention Erreur fréquente\nLire les pôles sur une écriture non simplifiée : il faut d'abord mettre $F$ sous forme irréductible.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/c2_corrige.png",
+      "w": 296,
+      "h": 180
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Coefficient d'un pôle simple",
+     "partie": "Décomposition en éléments simples",
+     "enonce": "On décompose $F = \\dfrac{3X^2 + 4}{(X - 1)(X + 2)(X - 2)}$ en éléments simples. Quel est le coefficient de $\\dfrac{1}{X - 2}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "placeholder": "coefficient",
+     "explication": "1. **Pôle simple** : $2$ est un pôle simple de $F$ ; son coefficient est la valeur de $(X - 2)F$ en $2$ (figure).\n2. **Le calcul** : $(X - 2)F = \\dfrac{3X^2 + 4}{(X - 1)(X + 2)}$, qui vaut en $2$ : $\\dfrac{16}{1 \\times 4} = 4$.\n3. **Contrôle** : les deux autres coefficients valent $-\\dfrac{7}{3}$ (pôle $1$) et $\\dfrac{4}{3}$ (pôle $-2$) ; avec $4$, leur somme est $3$, la limite de $xF(x)$ en $+\\infty$.\n\n::: resultat\nLe coefficient de $\\dfrac{1}{X - 2}$ vaut $4$.\n:::\n\n::: attention Erreur fréquente\nÉvaluer le numérateur seul, $3 \\times 4 + 4 = 16$, en oubliant de diviser par la valeur en $2$ des autres facteurs du dénominateur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/c3_corrige.png",
+      "w": 390,
+      "h": 243
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Partie entière",
+     "partie": "Fractions rationnelles",
+     "enonce": "Associer chaque fraction rationnelle à sa partie entière.",
+     "gauche": [
+      "$\\dfrac{X^3 + 2}{X^2 + 1}$",
+      "$\\dfrac{2X^2 + 1}{X^2 - 3}$",
+      "$\\dfrac{X + 5}{X^2 + 4}$",
+      "$\\dfrac{X^4 + 1}{X^2 + X}$"
+     ],
+     "droite": [
+      "$X$",
+      "$2$",
+      "$0$",
+      "$X^2 - X + 1$"
+     ],
+     "explication": "1. **Degré négatif** : $\\deg \\dfrac{X + 5}{X^2 + 4} = 1 - 2 \\lt 0$ : la partie entière est nulle.\n2. **Deux quotients** : $X^3 + 2 = X(X^2 + 1) - X + 2$ et $2X^2 + 1 = 2(X^2 - 3) + 7$ donnent les parties entières $X$ et $2$ (figure).\n3. **La fraction $\\dfrac{X^4 + 1}{X^2 + X}$** : $X^4 + 1$ $= (X^2 + X)(X^2 - X + 1) - X + 1$, d'où la partie entière $X^2 - X + 1$.\n\n::: resultat\n$\\dfrac{X^3 + 2}{X^2 + 1} \\to X$ ; $\\dfrac{2X^2 + 1}{X^2 - 3} \\to 2$ ; $\\dfrac{X + 5}{X^2 + 4} \\to 0$ ; $\\dfrac{X^4 + 1}{X^2 + X} \\to X^2 - X + 1$.\n:::\n\n::: attention Erreur fréquente\nNe garder que le quotient des termes dominants ($X^2$ pour $\\dfrac{X^4 + 1}{X^2 + X}$) : la partie entière est le quotient **complet** de la division euclidienne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/c4_corrige.png",
+      "w": 393,
+      "h": 300
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Décompositions et primitives",
+     "partie": "Décomposition en éléments simples",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $\\lambda$ est un pôle simple de $F = \\dfrac{P}{Q}$ (forme irréductible), le coefficient de $\\dfrac{1}{X - \\lambda}$ vaut $\\dfrac{P(\\lambda)}{Q'(\\lambda)}$.",
+      "Pour $P = (X - 2)^3(X + 1)$, on a $\\dfrac{P'}{P} = \\dfrac{3}{X - 2} + \\dfrac{1}{X + 1}$.",
+      "La décomposition en éléments simples de $\\dfrac{1}{X^2(X + 1)}$ ne contient aucun terme en $\\dfrac{1}{X}$.",
+      "Dans $\\mathbb{R}(X)$, $\\dfrac{1}{X^3 + X} = \\dfrac{1}{X} - \\dfrac{X}{X^2 + 1}$.",
+      "Une primitive de $x \\mapsto \\dfrac{1}{(x - 1)^2}$ sur $\\left]1\\,;+\\infty\\right[$ est $x \\mapsto \\ln\\left((x - 1)^2\\right)$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Pôle simple et dérivée logarithmique** : la formule $\\dfrac{P(\\lambda)}{Q'(\\lambda)}$ est celle du cours ; pour $P = (X - 2)^3(X + 1)$, les pôles de $\\dfrac{P'}{P}$ sont les racines de $P$, avec leurs multiplicités $3$ et $1$ pour coefficients.\n2. **Deux décompositions** : $\\dfrac{1}{X^2(X + 1)} = \\dfrac{1}{X^2} - \\dfrac{1}{X} + \\dfrac{1}{X + 1}$, avec un terme en $\\dfrac{1}{X}$ de coefficient $-1$ (figure) ; et $\\dfrac{1}{X} - \\dfrac{X}{X^2 + 1} = \\dfrac{X^2 + 1 - X^2}{X(X^2 + 1)} = \\dfrac{1}{X^3 + X}$.\n3. **La primitive** : $x \\mapsto \\dfrac{1}{(x - 1)^2}$ a pour primitive $x \\mapsto -\\dfrac{1}{x - 1}$ ; la dérivée de $\\ln\\left((x - 1)^2\\right)$ est $\\dfrac{2}{x - 1}$.\n\n::: resultat\nJustes : le coefficient $\\dfrac{P(\\lambda)}{Q'(\\lambda)}$ ; la décomposition de $\\dfrac{P'}{P}$ ; la décomposition de $\\dfrac{1}{X^3 + X}$.\n:::\n\n::: attention Erreur fréquente\nOublier les puissances intermédiaires d'un pôle multiple : pour le pôle double $0$, il faut **les deux** termes $\\dfrac{a}{X}$ et $\\dfrac{b}{X^2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/c5_corrige.png",
+      "w": 310,
+      "h": 252
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : étude complète d'un polynôme de degré 4",
+   "intro": "Une épreuve en 8 questions : racines et multiplicités, degré d'un composé, factorisation dans ℝ[X] et ℂ[X], PGCD, dérivée logarithmique, fractions rationnelles et interpolation de Lagrange.",
+   "duree": 25,
+   "parties": [
+    "L’anneau $\\mathbb{K}[X]$",
+    "Fonctions polynomiales et racines",
+    "Dérivation",
+    "Arithmétique dans $\\mathbb{K}[X]$",
+    "Polynômes irréductibles de $\\mathbb{C}[X]$ et de $\\mathbb{R}[X]$",
+    "Interpolation de Lagrange",
+    "Fractions rationnelles",
+    "Décomposition en éléments simples"
+   ],
+   "contexte": "On considère le polynôme $P = X^4 - 2X^3 + 2X^2 - 2X + 1$ de $\\mathbb{R}[X]$.\nL'épreuve étudie ses racines et leurs multiplicités, sa factorisation, ses PGCD avec d'autres polynômes, puis des fractions rationnelles construites à partir de $P$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une racine évidente",
+     "partie": "Fonctions polynomiales et racines",
+     "enonce": "Lequel de ces nombres est racine de $P$ ?",
+     "choix": [
+      "$1$",
+      "$-1$",
+      "$2$",
+      "$0$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode de Horner en $1$** : avec les coefficients $1$, $-2$, $2$, $-2$, $1$, on obtient successivement $1$, $-1$, $1$, $-1$ et enfin $0$ (figure).\n2. **Les autres valeurs** : $P(-1) = 1 + 2 + 2 + 2 + 1 = 8$, $P(2) = 16 - 16 + 8 - 4 + 1 = 5$ et $P(0) = 1$.\n3. **Conséquence** : $P(1) = 0$, donc $X - 1$ divise $P$ ; le tableau de Horner donne aussi le quotient, $X^3 - X^2 + X - 1$.\n\n::: resultat\n$1$ est racine de $P$.\n:::\n\n::: attention Erreur fréquente\nCalculer $P(-1)$ sans changer le signe des termes de degré impair : on retrouverait la somme des coefficients, $0$, et l'on croirait à tort que $-1$ est racine.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x1_corrige.png",
+      "w": 398,
+      "h": 170
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une racine multiple",
+     "partie": "Dérivation",
+     "enonce": "$P'(1) = 0$ ; la racine $1$ de $P$ est donc une racine multiple.",
+     "reponse": true,
+     "explication": "1. **Le polynôme dérivé** : $P' = 4X^3 - 6X^2 + 4X - 2$, donc $P'(1) = 4 - 6 + 4 - 2 = 0$.\n2. **Le critère** : $a$ est racine multiple de $P$ si et seulement si $P(a) = P'(a) = 0$ ; ici $P(1) = 0$ et $P'(1) = 0$.\n3. **Graphiquement** : la courbe de $P$ touche l'axe des abscisses en $1$ sans le traverser (figure) ; comme $P''(1) = 12 - 12 + 4 = 4 \\ne 0$, la racine est exactement double.\n\n::: resultat\nVrai : $P(1) = P'(1) = 0$, donc $1$ est racine multiple de $P$ (double, car $P''(1) = 4$).\n:::\n\n::: attention Erreur fréquente\nConclure avec $P'(1) = 0$ seul : il faut aussi $P(1) = 0$, car un point où $P'$ s'annule n'est pas forcément une racine de $P$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x2_corrige.png",
+      "w": 370,
+      "h": 260
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Degré d'un composé",
+     "partie": "L’anneau $\\mathbb{K}[X]$",
+     "enonce": "Quel est le degré du polynôme $P(X^2) - P^2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "7"
+     ],
+     "tolerance": 0,
+     "placeholder": "degré",
+     "explication": "1. **Les termes de plus haut degré** : $P(X^2) = X^8 - 2X^6 + \\dots$, composé de degré $4 \\times 2 = 8$, et $P^2 = X^8 - 4X^7 + \\dots$, produit de degré $4 + 4 = 8$ (figure).\n2. **La compensation** : les termes en $X^8$ s'annulent ; $P(X^2)$ n'a pas de terme en $X^7$, celui de $P^2$ vaut $2 \\times 1 \\times (-2) = -4$.\n3. **Conclusion** : $P(X^2) - P^2 = 4X^7 + \\dots$, de degré $7$.\n\n::: resultat\n$\\deg\\left(P(X^2) - P^2\\right) = 7$.\n:::\n\n::: attention Erreur fréquente\nRépondre $8$ sans voir que les termes dominants se compensent, ou confondre $P(X^2)$, le composé, avec $P^2$, le produit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x3_corrige.png",
+      "w": 352,
+      "h": 171
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Factorisation dans ℝ[X] et dans ℂ[X]",
+     "partie": "Polynômes irréductibles de $\\mathbb{C}[X]$ et de $\\mathbb{R}[X]$",
+     "enonce": "Remettre dans l'ordre les étapes de la factorisation de $P$.",
+     "etapes": [
+      "$P(1) = P'(1) = 0$ et $P''(1) = 4 \\ne 0$ : $1$ est racine double.",
+      "Division par $(X - 1)^2$ : $P = (X - 1)^2(X^2 + 1)$.",
+      "$X^2 + 1$, de discriminant $-4$, est irréductible dans $\\mathbb{R}[X]$.",
+      "Dans $\\mathbb{C}[X]$ : $P = (X - 1)^2(X - \\mathrm{i})(X + \\mathrm{i})$."
+     ],
+     "explication": "1. **La racine double** : on a vu $P(1) = P'(1) = 0$, et $P''(1) = 4 \\ne 0$.\n2. **Le quotient** : $(X - 1)^2 = X^2 - 2X + 1$ et $P = (X^2 - 2X + 1)(X^2 + 1)$ ; le trinôme $X^2 + 1$ a un discriminant négatif, c'est donc la décomposition dans $\\mathbb{R}[X]$ (figure).\n3. **Dans $\\mathbb{C}[X]$** : $X^2 + 1 = (X - \\mathrm{i})(X + \\mathrm{i})$ ; les racines de $P$ sont $1$ (double), $\\mathrm{i}$ et $-\\mathrm{i}$ (simples).\n\n::: resultat\n$P = (X - 1)^2(X^2 + 1)$ dans $\\mathbb{R}[X]$, et $P = (X - 1)^2(X - \\mathrm{i})(X + \\mathrm{i})$ dans $\\mathbb{C}[X]$.\n:::\n\n::: attention Erreur fréquente\nGarder le facteur $X^2 + 1$ dans la décomposition de $\\mathbb{C}[X]$ : il y est réductible, car seuls les polynômes de degré $1$ sont irréductibles dans $\\mathbb{C}[X]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x4_corrige.png",
+      "w": 418,
+      "h": 236
+     }
+    },
+    {
+     "id": "x5",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "PGCD avec P",
+     "partie": "Arithmétique dans $\\mathbb{K}[X]$",
+     "enonce": "Associer chaque polynôme $Q$ au PGCD $P \\wedge Q$.",
+     "gauche": [
+      "$P'$",
+      "$X^3 + X$",
+      "$X + 1$",
+      "$(X - 1)^3$"
+     ],
+     "droite": [
+      "$X - 1$",
+      "$X^2 + 1$",
+      "$1$",
+      "$(X - 1)^2$"
+     ],
+     "explication": "1. **La méthode** : avec $P = (X - 1)^2(X^2 + 1)$, le PGCD est le produit des facteurs irréductibles communs, chacun à la plus petite de ses deux puissances (figure).\n2. **Trois calculs directs** : $X^3 + X = X(X^2 + 1)$ donne $X^2 + 1$ ; $X + 1$ ne divise pas $P$, car $P(-1) = 8$, d'où le PGCD $1$ ; $(X - 1)^3$ partage avec $P$ le facteur $(X - 1)^2$.\n3. **Le cas de $P'$** : $P' = 2(X - 1)(2X^2 - X + 1)$, et $2X^2 - X + 1$ ne s'annule ni en $\\mathrm{i}$ ni en $-\\mathrm{i}$ : $P \\wedge P' = X - 1$. La racine double de $P$ est simple pour $P'$.\n\n::: resultat\n$P' \\to X - 1$ ; $X^3 + X \\to X^2 + 1$ ; $X + 1 \\to 1$ ; $(X - 1)^3 \\to (X - 1)^2$.\n:::\n\n::: attention Erreur fréquente\nPrendre la plus grande puissance commune : avec $(X - 1)^3$, le PGCD est $(X - 1)^2$, et non $(X - 1)^3$, qui ne divise pas $P$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x5_corrige.png",
+      "w": 370,
+      "h": 208
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Dérivée logarithmique",
+     "partie": "Décomposition en éléments simples",
+     "enonce": "On note $z_1$, $z_2$, $z_3$, $z_4$ les racines complexes de $P$, comptées avec multiplicité. Que vaut $\\sum_{k=1}^{4} \\dfrac{1}{2 - z_k}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "14/5"
+     ],
+     "placeholder": "valeur exacte",
+     "explication": "1. **La dérivée logarithmique** : $\\dfrac{P'}{P} = \\dfrac{2}{X - 1} + \\dfrac{1}{X - \\mathrm{i}} + \\dfrac{1}{X + \\mathrm{i}}$ $= \\sum_{k=1}^{4} \\dfrac{1}{X - z_k}$, la racine double comptant deux fois (figure).\n2. **En $2$** : la somme cherchée vaut $\\dfrac{P'(2)}{P(2)}$, avec $P'(2) = 32 - 24 + 8 - 2 = 14$ et $P(2) = 5$.\n3. **Contrôle direct** : $2 \\times \\dfrac{1}{2 - 1} + \\dfrac{1}{2 - \\mathrm{i}} + \\dfrac{1}{2 + \\mathrm{i}}$ $= 2 + \\dfrac{4}{5} = \\dfrac{14}{5}$.\n\n::: resultat\n$\\sum_{k=1}^{4} \\dfrac{1}{2 - z_k} = \\dfrac{14}{5}$.\n:::\n\n::: attention Erreur fréquente\nCompter la racine double une seule fois : on trouverait $1 + \\dfrac{4}{5} = \\dfrac{9}{5}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x6_corrige.png",
+      "w": 380,
+      "h": 281
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une fraction de dénominateur P",
+     "partie": "Fractions rationnelles",
+     "enonce": "On pose $F = \\dfrac{X^2 - 1}{P}$. Cocher les affirmations vraies.",
+     "choix": [
+      "La forme irréductible de $F$ est $\\dfrac{X + 1}{(X - 1)(X^2 + 1)}$.",
+      "$1$ est un pôle double de $F$.",
+      "$-1$ est un zéro de $F$.",
+      "$\\deg F = -2$.",
+      "La partie entière de $\\dfrac{X^5}{P}$ est $X - 2$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Simplifier** : $X^2 - 1 = (X - 1)(X + 1)$ et $P = (X - 1)^2(X^2 + 1)$ ; après simplification par $X - 1$, $F = \\dfrac{X + 1}{(X - 1)(X^2 + 1)}$, forme irréductible, car $-1$ n'annule pas le dénominateur (figure).\n2. **Zéro, pôle, degré** : le zéro est $-1$ ; le seul pôle réel, $1$, est **simple** après simplification ; $\\deg F = 2 - 4 = -2$.\n3. **Partie entière** : $X^5 = (X + 2)P + 2X^3 - 2X^2 + 3X - 2$, avec un reste de degré $3 \\lt 4$ ; la partie entière de $\\dfrac{X^5}{P}$ est donc $X + 2$.\n\n::: resultat\nJustes : la forme irréductible $\\dfrac{X + 1}{(X - 1)(X^2 + 1)}$ ; le zéro $-1$ ; $\\deg F = -2$.\n:::\n\n::: attention Erreur fréquente\nLire la multiplicité du pôle $1$ sur $P$, avant simplification : $F$ n'a en $1$ qu'un pôle simple.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x7_corrige.png",
+      "w": 293,
+      "h": 182
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Reste et interpolation de Lagrange",
+     "partie": "Interpolation de Lagrange",
+     "enonce": "Quel est le reste de la division euclidienne de $P$ par $X(X - 1)(X - 2)$ ?",
+     "choix": [
+      "$3X^2 - 4X + 1$",
+      "$X^2 - 2X + 1$",
+      "$5X^2 - 6X + 1$",
+      "$2X^2 - 3X + 1$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le reste interpole $P$** : $P = X(X - 1)(X - 2)S + R$ avec $\\deg R \\le 2$ ; en $0$, $1$ et $2$, le premier terme s'annule, donc $R(0) = P(0) = 1$, $R(1) = P(1) = 0$ et $R(2) = P(2) = 5$.\n2. **Lagrange** : $R$ est l'unique polynôme de $\\mathbb{R}_2[X]$ qui prend ces valeurs : $R$ $= 1 \\times \\dfrac{(X - 1)(X - 2)}{2} + 5 \\times \\dfrac{X(X - 1)}{2}$ $= 3X^2 - 4X + 1$ (figure).\n3. **Contrôle** : $P - R = X(X - 1)(X - 2)(X + 1)$, qui s'annule bien en $0$, $1$ et $2$.\n\n::: resultat\nLe reste est $3X^2 - 4X + 1$.\n:::\n\n::: attention Erreur fréquente\nVérifier seulement deux des trois conditions : plusieurs trinômes valent $1$ en $0$ et $0$ en $1$ ; seul $3X^2 - 4X + 1$ vaut aussi $5$ en $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/467/x8_corrige.png",
+      "w": 384,
+      "h": 202
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,565 @@
+{
+ "notion": 462,
+ "titre": "Nombres réels et suites numériques",
+ "parties": [
+  "Les nombres réels",
+  "La propriété de la borne supérieure",
+  "Approximations décimales et densité",
+  "Suites réelles : généralités",
+  "Limite d’une suite réelle",
+  "Suites monotones",
+  "Suites extraites",
+  "Traduction séquentielle",
+  "Suites complexes",
+  "Suites particulières"
+ ],
+ "quiz": [
+  {
+   "titre": "Nombres réels, borne supérieure, densité",
+   "intro": "Irrationnels, borne supérieure et plus grand élément, valeur décimale approchée, bornes supérieures usuelles, densité.",
+   "duree": 8,
+   "parties": [
+    "Les nombres réels",
+    "La propriété de la borne supérieure",
+    "Approximations décimales et densité"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Rationnel ou irrationnel",
+     "partie": "Les nombres réels",
+     "enonce": "Lequel de ces réels est irrationnel ?",
+     "choix": [
+      "$\\dfrac{2}{9} + \\sqrt{3}$",
+      "$\\sqrt{48} - 4\\sqrt{3}$",
+      "$\\dfrac{\\sqrt{45}}{\\sqrt{20}}$",
+      "$\\left(2 + \\sqrt{7}\\right)\\left(2 - \\sqrt{7}\\right)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Simplifier les trois autres** : $\\sqrt{48} = 4\\sqrt{3}$, donc $\\sqrt{48} - 4\\sqrt{3} = 0$ ; $\\dfrac{\\sqrt{45}}{\\sqrt{20}} = \\sqrt{\\dfrac{9}{4}} = \\dfrac{3}{2}$ ; $\\left(2 + \\sqrt{7}\\right)\\left(2 - \\sqrt{7}\\right) = 4 - 7 = -3$.\n2. **Rationnel plus irrationnel** : si $\\frac{2}{9} + \\sqrt{3} = r$ était rationnel, alors $\\sqrt{3} = r - \\frac{2}{9}$ le serait aussi ; or $\\sqrt{3}$ est irrationnel, comme $\\sqrt{p}$ pour tout nombre premier $p$.\n3. **Ranger les nombres** : $0 \\in \\mathbb{N}$, $-3 \\in \\mathbb{Z}$, $\\frac{3}{2} \\in \\mathbb{D}$, et $\\frac{2}{9} + \\sqrt{3} \\in \\mathbb{R} \\setminus \\mathbb{Q}$ (figure).\n\n::: resultat\n$\\dfrac{2}{9} + \\sqrt{3}$ est irrationnel ; les trois autres valent $0$, $\\dfrac{3}{2}$ et $-3$.\n:::\n\n::: attention Erreur fréquente\nJuger sur l'écriture : une expression qui contient des radicaux peut être rationnelle, comme $\\sqrt{48} - 4\\sqrt{3} = 0$. On simplifie avant de conclure.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/a1_corrige.png",
+      "w": 357,
+      "h": 224
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Borne supérieure et plus grand élément",
+     "partie": "La propriété de la borne supérieure",
+     "enonce": "La partie $A = \\left\\{\\dfrac{3n}{n + 4},\\ n \\in \\mathbb{N}\\right\\}$ de $\\mathbb{R}$ admet un plus grand élément.",
+     "reponse": false,
+     "explication": "1. **Un majorant** : $\\dfrac{3n}{n + 4} = 3 - \\dfrac{12}{n + 4} \\lt 3$ pour tout $n$ : $3$ majore $A$, sans appartenir à $A$.\n2. **Le plus petit des majorants** : si $M \\lt 3$, alors $3 - \\frac{12}{n + 4} \\gt M$ dès que $n + 4 \\gt \\frac{12}{3 - M}$, ce qui arrive (propriété d'Archimède) : $M$ ne majore pas $A$. Donc $\\sup A = 3$.\n3. **Pas de maximum** : un plus grand élément serait égal à $\\sup A = 3$, qui n'est pas dans $A$ ; les points montent vers la droite $y = 3$ sans jamais l'atteindre (figure).\n\n::: resultat\nFaux : $\\sup A = 3$, mais $3 \\notin A$, donc $A$ n'a pas de plus grand élément.\n:::\n\n::: attention Erreur fréquente\nConfondre borne supérieure et plus grand élément : toute partie non vide et majorée de $\\mathbb{R}$ a une borne supérieure, mais celle-ci n'est un maximum que si elle appartient à la partie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/a2_corrige.png",
+      "w": 350,
+      "h": 306
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Valeur décimale approchée",
+     "partie": "Approximations décimales et densité",
+     "enonce": "Quelle est la valeur décimale approchée par défaut de $\\dfrac{5}{13}$ à $10^{-3}$ près ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,384"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur par défaut",
+     "explication": "1. **La définition** : la valeur approchée par défaut à $10^{-3}$ près de $x$ est $d_3 = \\dfrac{\\lfloor 10^3 x \\rfloor}{10^3}$ ; elle vérifie $d_3 \\le x \\lt d_3 + 10^{-3}$.\n2. **Le calcul** : $10^3 \\times \\dfrac{5}{13} = \\dfrac{5\\,000}{13} = 384 + \\dfrac{8}{13}$, car $13 \\times 384 = 4\\,992$ ; donc $\\lfloor 10^3 x \\rfloor = 384$.\n3. **Conclure** : $0{,}384 \\le \\frac{5}{13} \\lt 0{,}385$ ; le réel $\\frac{5}{13} \\approx 0{,}384\\,6$ est dans l'intervalle $[0{,}384\\,;0{,}385[$ (figure).\n\n::: resultat\n$d_3 = 0{,}384$ (la valeur par excès est $0{,}385$).\n:::\n\n::: attention Erreur fréquente\nArrondir au plus proche : $0{,}384\\,6$ s'arrondit à $0{,}385$, qui est la valeur par **excès**. La valeur par défaut tronque : elle ne dépasse jamais le réel.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/a3_corrige.png",
+      "w": 324,
+      "h": 142
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Calculer des bornes supérieures",
+     "partie": "La propriété de la borne supérieure",
+     "enonce": "Associer chaque partie de $\\mathbb{R}$ à sa borne supérieure.",
+     "gauche": [
+      "$\\left\\{x \\in \\mathbb{Q},\\ x^2 \\lt 6\\right\\}$",
+      "$\\left\\{\\dfrac{(-1)^n}{n},\\ n \\in \\mathbb{N}^*\\right\\}$",
+      "$\\mathbb{Z} \\cap \\left]-\\infty\\,;\\dfrac{5}{2}\\right[$",
+      "$\\left\\{1 - 3^{-n},\\ n \\in \\mathbb{N}\\right\\}$"
+     ],
+     "droite": [
+      "$\\sqrt{6}$",
+      "$\\dfrac{1}{2}$",
+      "$2$",
+      "$1$"
+     ],
+     "explication": "1. **Deux maximums** : $\\frac{(-1)^n}{n}$ est négatif pour $n$ impair et vaut au plus $\\frac{1}{2}$ pour $n$ pair, valeur atteinte en $n = 2$ ; les entiers strictement inférieurs à $\\frac{5}{2}$ sont $\\dots, 0, 1, 2$ : le plus grand est $2$.\n2. **Deux bornes non atteintes** : $1 - 3^{-n} \\lt 1$ et $3^{-n} \\to 0$, donc la borne supérieure vaut $1$ ; les rationnels de $\\left]-\\sqrt{6}\\,;\\sqrt{6}\\right[$ s'approchent de $\\sqrt{6}$ par densité, donc la borne supérieure vaut $\\sqrt{6}$, qui n'est pas rationnel.\n3. **Sur la figure** : un point vert plein marque une borne supérieure atteinte (un maximum), un cercle vert une borne non atteinte (figure).\n\n::: resultat\n$\\sqrt{6}$ ; $\\dfrac{1}{2}$ ; $2$ ; $1$.\n:::\n\n::: attention Erreur fréquente\nRépondre $1$ pour $\\left\\{\\frac{(-1)^n}{n}\\right\\}$, en regardant le premier terme : pour $n = 1$, $\\frac{(-1)^1}{1} = -1$. Le plus grand terme est obtenu pour le plus petit $n$ **pair**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/a4_corrige.png",
+      "w": 352,
+      "h": 293
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Densité et irrationnels",
+     "partie": "Approximations décimales et densité",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Entre deux réels distincts, il existe une infinité de nombres rationnels.",
+      "L'ensemble $\\mathbb{D}$ des nombres décimaux est dense dans $\\mathbb{R}$.",
+      "La somme de deux irrationnels est toujours irrationnelle.",
+      "Le produit d'un rationnel non nul et d'un irrationnel est irrationnel.",
+      "L'intervalle $\\left]0{,}001\\,;0{,}002\\right[$ ne contient aucun irrationnel."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Densité** : tout intervalle ouvert non vide contient un décimal, donc un rationnel : $\\mathbb{D}$ est dense (vrai). Entre $a \\lt b$, on trouve un rationnel $c$, puis un autre dans $]a\\,;c[$, et ainsi de suite : il y en a une infinité (vrai).\n2. **Opérations** : si $r \\ne 0$ est rationnel et si $rx = s$ était rationnel, alors $x = \\frac{s}{r}$ le serait ; donc $rx$ est irrationnel dès que $x$ l'est (vrai). En revanche, $\\sqrt{3}$ et $1 - \\sqrt{3}$ sont irrationnels et leur somme vaut $1$ (faux).\n3. **Un petit intervalle** : $0{,}001 + \\frac{\\sqrt{2}}{10\\,000} \\approx 0{,}001\\,141$ est irrationnel et appartient à $\\left]0{,}001\\,;0{,}002\\right[$ (faux), qui contient aussi le décimal $0{,}001\\,5$ (figure).\n\n::: resultat\nJustes : entre deux réels distincts, il y a une infinité de rationnels ; $\\mathbb{D}$ est dense dans $\\mathbb{R}$ ; le produit d'un rationnel non nul et d'un irrationnel est irrationnel.\n:::\n\n::: attention Erreur fréquente\nCroire que « irrationnel $+$ irrationnel $=$ irrationnel » : seul le cas « rationnel $+$ irrationnel » est sûr ; les parties irrationnelles de deux nombres peuvent se compenser.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/a5_corrige.png",
+      "w": 442,
+      "h": 171
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Suites, limites et monotonie",
+   "intro": "Monotonie, définition de la limite, rang explicite, formes indéterminées, suites adjacentes.",
+   "duree": 8,
+   "parties": [
+    "Suites réelles : généralités",
+    "Limite d’une suite réelle",
+    "Suites monotones"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Monotonie par le quotient",
+     "partie": "Suites réelles : généralités",
+     "enonce": "On pose $u_n = \\dfrac{3^n}{n!}$ pour $n \\in \\mathbb{N}$. Quel est le plus petit entier $n_0$ tel que $u_{n+1} \\le u_n$ pour tout $n \\ge n_0$ ?",
+     "choix": [
+      "$n_0 = 2$",
+      "$n_0 = 3$",
+      "$n_0 = 0$",
+      "Un tel entier n'existe pas."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le quotient** (les termes sont strictement positifs) : $\\dfrac{u_{n+1}}{u_n} = \\dfrac{3^{n+1}}{(n + 1)!} \\times \\dfrac{n!}{3^n} = \\dfrac{3}{n + 1}$.\n2. **Le comparer à $1$** : $\\frac{3}{n + 1} \\le 1$ équivaut à $n \\ge 2$ ; pour $n = 1$, le quotient vaut $\\frac{3}{2} \\gt 1$, donc $u_2 \\gt u_1$.\n3. **Conclure** : $u_3 = u_2 = \\frac{9}{2}$, puis la suite décroît : $n_0 = 2$ (figure).\n\n::: resultat\n$n_0 = 2$ : la suite $(u_n)$ est décroissante à partir du rang $2$.\n:::\n\n::: attention Erreur fréquente\nRépondre $n_0 = 3$ en exigeant une décroissance stricte : l'inégalité demandée, $u_{n+1} \\le u_n$, est **large**, et elle est vraie pour $n = 2$ puisque $u_3 = u_2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/b1_corrige.png",
+      "w": 344,
+      "h": 308
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Définition de la limite",
+     "partie": "Limite d’une suite réelle",
+     "enonce": "Si la suite $(u_n)$ converge vers $3$, alors $u_n \\gt 2{,}9$ à partir d'un certain rang.",
+     "reponse": true,
+     "explication": "1. **La définition avec $\\varepsilon = 0{,}05$** : il existe un rang $N$ tel que, pour tout $n \\ge N$, $|u_n - 3| \\le 0{,}05$.\n2. **En déduire l'inégalité** : $|u_n - 3| \\le 0{,}05$ donne $u_n \\ge 3 - 0{,}05 = 2{,}95 \\gt 2{,}9$ pour tout $n \\ge N$.\n3. **Sur la figure** : à partir du rang $N$, tous les termes restent dans la bande verte autour de $3$, au-dessus de la droite $y = 2{,}9$ ; les premiers termes, eux, peuvent être plus petits (figure).\n\n::: resultat\nVrai : à partir d'un certain rang, $u_n \\ge 2{,}95 \\gt 2{,}9$.\n:::\n\n::: attention Erreur fréquente\nCroire que **tous** les termes vérifient $u_n \\gt 2{,}9$ : la limite ne dit rien des premiers termes, elle ne contrôle la suite qu'à partir d'un certain rang.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/b2_corrige.png",
+      "w": 370,
+      "h": 304
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un rang explicite",
+     "partie": "Limite d’une suite réelle",
+     "enonce": "On pose $u_n = \\dfrac{4n - 1}{n + 2}$ ; cette suite tend vers $4$. Quel est le plus petit entier $N$ tel que $|u_n - 4| \\le 10^{-1}$ pour tout $n \\ge N$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "88"
+     ],
+     "tolerance": 0,
+     "placeholder": "N",
+     "explication": "1. **Calculer l'écart** : $u_n - 4 = \\dfrac{4n - 1 - 4(n + 2)}{n + 2}$ $= -\\dfrac{9}{n + 2}$, donc $|u_n - 4| = \\dfrac{9}{n + 2}$, qui décroît quand $n$ augmente.\n2. **Résoudre** : $\\dfrac{9}{n + 2} \\le \\dfrac{1}{10}$ équivaut à $n + 2 \\ge 90$, soit $n \\ge 88$.\n3. **Le plus petit rang** : $|u_{87} - 4| = \\frac{9}{89} \\gt 0{,}1$ et $|u_{88} - 4| = \\frac{9}{90} = 0{,}1$ ; comme l'écart décroît, l'inégalité vaut pour tout $n \\ge 88$ (figure).\n\n::: resultat\n$N = 88$.\n:::\n\n::: attention Erreur fréquente\nRépondre $90$ : on a obtenu $n + 2 \\ge 90$, il reste à retrancher $2$. Exiger une inégalité stricte, $\\frac{9}{n + 2} \\lt 0{,}1$, conduirait à $89$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/b3_corrige.png",
+      "w": 343,
+      "h": 259
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lever une forme indéterminée",
+     "partie": "Limite d’une suite réelle",
+     "enonce": "Associer chaque suite à sa limite.",
+     "gauche": [
+      "$\\sqrt{4n^2 + n} - 2n$",
+      "$\\left(1 + \\dfrac{2}{n}\\right)^n$",
+      "$\\dfrac{\\lfloor n\\sqrt{3}\\rfloor}{n}$",
+      "$\\dfrac{n^2 + 2^n}{3^n}$"
+     ],
+     "droite": [
+      "$\\dfrac{1}{4}$",
+      "$\\mathrm{e}^2$",
+      "$\\sqrt{3}$",
+      "$0$"
+     ],
+     "explication": "1. **Quantité conjuguée et terme dominant** : $\\sqrt{4n^2 + n} - 2n$ $= \\dfrac{n}{\\sqrt{4n^2 + n} + 2n}$ $= \\dfrac{1}{\\sqrt{4 + \\frac{1}{n}} + 2} \\to \\dfrac{1}{4}$ ; $\\dfrac{n^2 + 2^n}{3^n} = \\dfrac{n^2}{3^n} + \\left(\\dfrac{2}{3}\\right)^n \\to 0$.\n2. **La forme $1^\\infty$** : $\\left(1 + \\frac{2}{n}\\right)^n = \\exp\\left(n\\ln\\left(1 + \\frac{2}{n}\\right)\\right)$, et $n\\ln\\left(1 + \\frac{2}{n}\\right) = 2 \\times \\dfrac{\\ln(1 + h)}{h}$ avec $h = \\frac{2}{n} \\to 0$ : l'exposant tend vers $2$.\n3. **Encadrement** : $n\\sqrt{3} - 1 \\lt \\lfloor n\\sqrt{3}\\rfloor \\le n\\sqrt{3}$ donne $\\sqrt{3} - \\frac{1}{n} \\lt \\frac{\\lfloor n\\sqrt{3}\\rfloor}{n} \\le \\sqrt{3}$ ; le tableau résume les quatre méthodes (figure).\n\n::: resultat\n$\\dfrac{1}{4}$ ; $\\mathrm{e}^2$ ; $\\sqrt{3}$ ; $0$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\left(1 + \\frac{2}{n}\\right)^n \\to 1$ parce que $1 + \\frac{2}{n} \\to 1$ : $1^\\infty$ est une forme indéterminée ; on passe par l'exponentielle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/b4_corrige.png",
+      "w": 361,
+      "h": 291
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Suites adjacentes",
+     "partie": "Suites monotones",
+     "enonce": "On pose, pour $n \\ge 1$, $a_n = \\displaystyle\\sum_{k=1}^{n} \\dfrac{1}{k^3}$ et $b_n = a_n + \\dfrac{1}{2n^2}$. Cocher les affirmations vraies.",
+     "choix": [
+      "La suite $(a_n)$ est croissante.",
+      "La suite $(b_n)$ est croissante.",
+      "Les deux suites convergent vers une même limite $\\ell$, et $a_n \\le \\ell \\le b_n$ pour tout $n \\ge 1$.",
+      "$\\dfrac{9}{8} \\le \\ell \\le \\dfrac{5}{4}$.",
+      "$\\ell = \\dfrac{3}{2}$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Monotonie** : $a_{n+1} - a_n = \\frac{1}{(n + 1)^3} \\gt 0$ (vrai) ; au dénominateur commun, $b_{n+1} - b_n$ $= \\dfrac{1}{(n + 1)^3} + \\dfrac{1}{2(n + 1)^2} - \\dfrac{1}{2n^2}$ $= -\\dfrac{3n + 1}{2n^2(n + 1)^3} \\lt 0$ : $(b_n)$ est décroissante (faux).\n2. **Suites adjacentes** : $(a_n)$ croît, $(b_n)$ décroît et $b_n - a_n = \\frac{1}{2n^2} \\to 0$ : elles convergent vers une même limite $\\ell$, avec $a_n \\le \\ell \\le b_n$ pour tout $n$ (vrai).\n3. **Encadrer $\\ell$** : $a_2 = 1 + \\frac{1}{8} = \\frac{9}{8}$ et $b_2 = \\frac{9}{8} + \\frac{1}{8} = \\frac{5}{4}$ (vrai) ; donc $\\ell \\le \\frac{5}{4} \\lt \\frac{3}{2}$ (faux) ; en fait $\\ell \\approx 1{,}202$ (figure).\n\n::: resultat\nJustes : $(a_n)$ est croissante ; les deux suites convergent vers une même limite $\\ell$, avec $a_n \\le \\ell \\le b_n$ ; $\\dfrac{9}{8} \\le \\ell \\le \\dfrac{5}{4}$.\n:::\n\n::: attention Erreur fréquente\nPrendre pour limite l'un des termes, ici $b_1 = \\frac{3}{2}$ : $(b_n)$ décroît strictement, donc $\\ell \\lt b_n$ pour tout $n$ ; la limite d'une suite strictement monotone n'est jamais l'un de ses termes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/b5_corrige.png",
+      "w": 356,
+      "h": 276
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Suites extraites, complexes et récurrentes",
+   "intro": "Suites extraites, caractérisation séquentielle, suite arithmético-géométrique, récurrence linéaire d'ordre 2, suite géométrique complexe.",
+   "duree": 9,
+   "parties": [
+    "Suites extraites",
+    "Traduction séquentielle",
+    "Suites complexes",
+    "Suites particulières"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Suites extraites",
+     "partie": "Suites extraites",
+     "enonce": "Que peut-on dire de la suite définie par $u_n = \\sin\\dfrac{n\\pi}{2} + \\dfrac{1}{n + 1}$ ?",
+     "choix": [
+      "Elle n'a pas de limite.",
+      "Elle converge vers $0$.",
+      "Elle converge vers $1$.",
+      "Elle converge, car elle est bornée."
+     ],
+     "bonne": 0,
+     "explication": "1. **Des suites extraites** : $\\sin\\frac{n\\pi}{2}$ vaut $0$, $1$, $0$, $-1$ selon le reste de la division de $n$ par $4$ ; donc $u_{2n} = \\frac{1}{2n + 1} \\to 0$, $u_{4n+1} = 1 + \\frac{1}{4n + 2} \\to 1$ et $u_{4n+3} = -1 + \\frac{1}{4n + 4} \\to -1$.\n2. **Des limites différentes** : si $(u_n)$ avait une limite, toutes ses suites extraites auraient cette même limite ; ici, elles tendent vers $0$, $1$ et $-1$.\n3. **Conclure** : la suite n'a pas de limite ; ses termes s'accumulent près de trois droites horizontales, d'équations $y = 1$, $y = 0$ et $y = -1$ (figure).\n\n::: resultat\nLa suite $(u_n)$ n'a pas de limite.\n:::\n\n::: attention Erreur fréquente\nConclure $u_n \\to 0$ parce que $\\frac{1}{n + 1} \\to 0$ : il reste le terme $\\sin\\frac{n\\pi}{2}$, qui n'a pas de limite. Et une suite bornée ne converge pas forcément : Bolzano-Weierstrass donne seulement **une suite extraite** convergente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/c1_corrige.png",
+      "w": 364,
+      "h": 277
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Densité et continuité",
+     "partie": "Traduction séquentielle",
+     "enonce": "Si $f : \\mathbb{R} \\to \\mathbb{R}$ est continue et vérifie $f(r) = 0$ pour tout rationnel $r$, alors $f$ est la fonction nulle.",
+     "reponse": true,
+     "explication": "1. **Approcher par des rationnels** : $\\mathbb{Q}$ est dense dans $\\mathbb{R}$, donc tout réel $x$ est limite d'une suite de rationnels, par exemple $r_n = \\dfrac{\\lfloor 10^n x\\rfloor}{10^n}$.\n2. **Caractérisation séquentielle** : $f$ est continue en $x$ et $r_n \\to x$, donc $f(r_n) \\to f(x)$.\n3. **Conclure** : $f(r_n) = 0$ pour tout $n$, donc $f(x) = 0$ ; pour $x = \\sqrt{3}$, par exemple, les rationnels $1$ ; $1{,}7$ ; $1{,}73$ ; $1{,}732$… tendent vers $\\sqrt{3}$ (figure).\n\n::: resultat\nVrai : pour tout réel $x$, $f(x) = \\lim f(r_n) = 0$.\n:::\n\n::: attention Erreur fréquente\nOublier le rôle de la continuité : sans elle, c'est faux ; la fonction qui vaut $0$ sur $\\mathbb{Q}$ et $1$ ailleurs est nulle en tout rationnel sans être la fonction nulle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/c2_corrige.png",
+      "w": 380,
+      "h": 296
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Suite arithmético-géométrique",
+     "partie": "Suites particulières",
+     "enonce": "On pose $u_0 = 5$ et $u_{n+1} = \\dfrac{2}{3}u_n + 1$ pour tout $n \\in \\mathbb{N}$. Quel est le plus petit entier $n$ tel que $|u_n - 3| \\le 10^{-2}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "14"
+     ],
+     "tolerance": 0,
+     "placeholder": "n",
+     "explication": "1. **Le point fixe** : $\\omega = \\frac{2}{3}\\omega + 1$ donne $\\omega = 3$ ; la suite $v_n = u_n - 3$ vérifie $v_{n+1} = \\frac{2}{3}v_n$ : elle est géométrique de raison $\\frac{2}{3}$.\n2. **La forme explicite** : $u_n = 3 + 2\\left(\\frac{2}{3}\\right)^n$, donc $|u_n - 3| = 2\\left(\\frac{2}{3}\\right)^n$, qui décroît.\n3. **Résoudre** : $2\\left(\\frac{2}{3}\\right)^n \\le 10^{-2}$ équivaut à $n \\ge \\dfrac{\\ln 200}{\\ln(3/2)} \\approx 13{,}07$ ; en effet $2\\left(\\frac{2}{3}\\right)^{13} \\approx 0{,}0103$ et $2\\left(\\frac{2}{3}\\right)^{14} \\approx 0{,}0069$ ; l'escalier se resserre vers $3$ (figure).\n\n::: resultat\n$n = 14$.\n:::\n\n::: attention Erreur fréquente\nArrondir $13{,}07$ au plus proche : $n$ doit être **au moins** égal à $13{,}07$, on prend donc $14$. Attention aussi au signe : en divisant par $\\ln\\frac{2}{3} \\lt 0$, l'inégalité change de sens.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/c3_corrige.png",
+      "w": 330,
+      "h": 388
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Récurrence linéaire d'ordre 2",
+     "partie": "Suites particulières",
+     "enonce": "On pose $u_0 = 2$, $u_1 = 7$ et $u_{n+2} = 5u_{n+1} - 6u_n$ pour tout $n \\in \\mathbb{N}$. Remettre dans l'ordre les étapes du calcul de $u_n$.",
+     "etapes": [
+      "Écrire l'équation caractéristique : $r^2 - 5r + 6 = 0.$",
+      "Ses racines sont $2$ et $3$ : il existe deux réels $\\lambda$ et $\\mu$ tels que $u_n = \\lambda\\,2^n + \\mu\\,3^n.$",
+      "Traduire $u_0 = 2$ et $u_1 = 7$ : $\\lambda + \\mu = 2$ et $2\\lambda + 3\\mu = 7.$",
+      "Résoudre : $\\mu = 3$ et $\\lambda = -1$, donc $u_n = 3^{n+1} - 2^n.$",
+      "Contrôler : $u_2 = 5 \\times 7 - 6 \\times 2 = 23$, et $3^3 - 2^2 = 23.$"
+     ],
+     "explication": "1. **L'équation caractéristique** : on cherche des solutions de la forme $r^n$ ; $r^{n+2} = 5r^{n+1} - 6r^n$ donne $r^2 - 5r + 6 = (r - 2)(r - 3) = 0$.\n2. **Les constantes à la fin** : $\\lambda + \\mu = 2$ et $2\\lambda + 3\\mu = 7$ ; en retranchant le double de la première équation, $\\mu = 3$, puis $\\lambda = -1$.\n3. **Contrôle** : la formule $3^{n+1} - 2^n$ redonne $2$, $7$, $23$, $73$, $227$, exactement les termes calculés par la relation de récurrence (figure).\n\n::: resultat\n$u_n = 3^{n+1} - 2^n$ pour tout $n \\in \\mathbb{N}$.\n:::\n\n::: attention Erreur fréquente\nPrendre les racines de $r^2 + 5r + 6$, c'est-à-dire $-2$ et $-3$ : l'équation caractéristique de $u_{n+2} = au_{n+1} + bu_n$ est $r^2 = ar + b$, soit ici $r^2 - 5r + 6 = 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/c4_corrige.png",
+      "w": 354,
+      "h": 155
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Suite géométrique complexe",
+     "partie": "Suites complexes",
+     "enonce": "On pose $q = \\dfrac{1 + \\mathrm{i}}{3}$ et, pour tout $n \\in \\mathbb{N}$, $z_n = q^n$. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout $n$, $|z_n| = \\left(\\dfrac{\\sqrt{2}}{3}\\right)^n$.",
+      "$z_4 = \\dfrac{4}{81}$.",
+      "$\\displaystyle\\sum_{k=0}^{n} z_k$ tend vers $\\dfrac{6 + 3\\mathrm{i}}{5}$ quand $n$ tend vers $+\\infty$.",
+      "La suite $\\big(\\operatorname{Re} z_n\\big)$ est monotone.",
+      "La suite $(z_n)$ converge vers $0$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Module** : $|q| = \\frac{|1 + \\mathrm{i}|}{3} = \\frac{\\sqrt{2}}{3} \\lt 1$, donc $|z_n| = \\left(\\frac{\\sqrt{2}}{3}\\right)^n$ (vrai) ; comme $|z_n - 0| \\to 0$, $z_n \\to 0$ (vrai).\n2. **Forme exponentielle** : $q = \\frac{\\sqrt{2}}{3}\\,\\mathrm{e}^{\\mathrm{i}\\pi/4}$, donc $z_4 = \\frac{4}{81}\\,\\mathrm{e}^{\\mathrm{i}\\pi} = -\\frac{4}{81}$ (faux) ; $\\operatorname{Re} z_n = \\left(\\frac{\\sqrt{2}}{3}\\right)^n\\cos\\frac{n\\pi}{4}$ vaut $1$, $\\frac{1}{3}$, $0$, $-\\frac{2}{27}$, $-\\frac{4}{81}$… : elle décroît puis croît (faux).\n3. **Somme géométrique** : $\\displaystyle\\sum_{k=0}^{n} q^k$ $= \\frac{1 - q^{n+1}}{1 - q} \\to \\frac{1}{1 - q} = \\frac{3}{2 - \\mathrm{i}}$ $= \\frac{3(2 + \\mathrm{i})}{5} = \\frac{6 + 3\\mathrm{i}}{5}$ (vrai) : la ligne brisée verte des sommes s'enroule autour de ce point (figure).\n\n::: resultat\nJustes : $|z_n| = \\left(\\dfrac{\\sqrt{2}}{3}\\right)^n$ ; $\\displaystyle\\sum_{k=0}^{n} z_k$ tend vers $\\dfrac{6 + 3\\mathrm{i}}{5}$ ; $(z_n)$ converge vers $0$.\n:::\n\n::: attention Erreur fréquente\nCalculer $q^2$ en oubliant d'élever le dénominateur au carré : $q^2 = \\frac{(1 + \\mathrm{i})^2}{9} = \\frac{2\\mathrm{i}}{9}$, puis $q^4 = \\left(\\frac{2\\mathrm{i}}{9}\\right)^2 = -\\frac{4}{81}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/c5_corrige.png",
+      "w": 359,
+      "h": 284
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : approcher √11",
+   "intro": "Une épreuve en 8 questions : un point fixe, un intervalle stable, les premiers termes, la convergence, la vitesse, une borne inférieure dans ℚ et une valeur décimale approchée.",
+   "duree": 25,
+   "parties": [
+    "La propriété de la borne supérieure",
+    "Approximations décimales et densité",
+    "Suites réelles : généralités",
+    "Limite d’une suite réelle",
+    "Suites monotones",
+    "Suites particulières"
+   ],
+   "contexte": "On considère la fonction $f$ définie sur $\\left]0\\,;+\\infty\\right[$ par\n$$f(x) = \\dfrac{1}{2}\\left(x + \\dfrac{11}{x}\\right),$$\net la suite $(u_n)$ définie par $u_0 = 3$ et, pour tout $n \\in \\mathbb{N}$, $u_{n+1} = f(u_n)$. On admet que tous les termes sont bien définis et strictement positifs.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Point fixe",
+     "partie": "Suites particulières",
+     "enonce": "Quel est l'unique point fixe de $f$ sur $\\left]0\\,;+\\infty\\right[$, c'est-à-dire l'unique réel $x \\gt 0$ tel que $f(x) = x$ ?",
+     "choix": [
+      "$\\sqrt{11}$",
+      "$\\dfrac{11}{2}$",
+      "$11$",
+      "$\\dfrac{\\sqrt{11}}{2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Écrire l'équation** : $f(x) = x$ équivaut à $x + \\dfrac{11}{x} = 2x$, c'est-à-dire $\\dfrac{11}{x} = x$.\n2. **La résoudre** : pour $x \\gt 0$, cela donne $x^2 = 11$, donc $x = \\sqrt{11}$ ; la solution $-\\sqrt{11}$ est exclue, car $f$ n'est définie que sur $\\left]0\\,;+\\infty\\right[$.\n3. **Lecture graphique** : le point fixe est l'abscisse du point où la courbe de $f$ coupe la droite d'équation $y = x$ (figure).\n\n::: resultat\nL'unique point fixe de $f$ est $\\sqrt{11} \\approx 3{,}317$.\n:::\n\n::: attention Erreur fréquente\nRésoudre $f(x) = 0$ au lieu de $f(x) = x$ : un point fixe est un réel que $f$ **laisse en place**, et c'est la seule limite possible de la suite si elle converge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x1_corrige.png",
+      "w": 326,
+      "h": 350
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Intervalle stable",
+     "partie": "Suites particulières",
+     "enonce": "Pour tout réel $x \\gt 0$, $f(x) \\ge \\sqrt{11}$.",
+     "reponse": true,
+     "explication": "1. **Calculer l'écart** : $f(x) - \\sqrt{11}$ $= \\dfrac{x^2 - 2\\sqrt{11}\\,x + 11}{2x}$ $= \\dfrac{\\left(x - \\sqrt{11}\\right)^2}{2x}$.\n2. **Son signe** : un carré divisé par $2x \\gt 0$ est positif, donc $f(x) \\ge \\sqrt{11}$, avec égalité seulement en $x = \\sqrt{11}$ : la courbe de $f$ reste au-dessus de la droite $y = \\sqrt{11}$ et la touche en son minimum (figure).\n3. **Conséquence** : $\\left[\\sqrt{11}\\,;+\\infty\\right[$ est stable par $f$, et $u_n = f(u_{n-1}) \\ge \\sqrt{11}$ pour tout $n \\ge 1$, même si $u_0 = 3 \\lt \\sqrt{11}$.\n\n::: resultat\nVrai : $f(x) - \\sqrt{11} = \\dfrac{\\left(x - \\sqrt{11}\\right)^2}{2x} \\ge 0$.\n:::\n\n::: attention Erreur fréquente\nConclure que $u_n \\ge \\sqrt{11}$ pour **tout** $n$ : c'est faux pour $n = 0$, puisque $u_0 = 3$. L'inégalité vaut à partir du rang $1$, car chaque terme $u_n$ avec $n \\ge 1$ est une image par $f$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x2_corrige.png",
+      "w": 374,
+      "h": 373
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Premiers termes",
+     "partie": "Suites réelles : généralités",
+     "enonce": "Que vaut $u_2$ ? (Fraction, ou valeur approchée à $10^{-6}$ près.)",
+     "nature": "nombre",
+     "reponses": [
+      "199/60"
+     ],
+     "tolerance": 1e-06,
+     "placeholder": "u₂",
+     "explication": "1. **Le premier terme** : $u_1 = f(3) = \\dfrac{1}{2}\\left(3 + \\dfrac{11}{3}\\right)$ $= \\dfrac{1}{2} \\times \\dfrac{20}{3} = \\dfrac{10}{3}$.\n2. **Le deuxième** : $u_2 = f\\left(\\dfrac{10}{3}\\right) = \\dfrac{1}{2}\\left(\\dfrac{10}{3} + \\dfrac{33}{10}\\right)$ $= \\dfrac{1}{2} \\times \\dfrac{100 + 99}{30} = \\dfrac{199}{60}$.\n3. **Contrôle** : $u_2 \\approx 3{,}316\\,667$, alors que $\\sqrt{11} \\approx 3{,}316\\,625$ ; l'écart, environ $4{,}2 \\times 10^{-5}$, est déjà très petit (figure).\n\n::: resultat\n$u_2 = \\dfrac{199}{60} \\approx 3{,}316\\,667$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $f\\left(\\frac{10}{3}\\right) = \\frac{1}{2}\\left(\\frac{10}{3} + \\frac{11}{3}\\right)$ : on divise $11$ par $x = \\frac{10}{3}$, ce qui donne $11 \\times \\frac{3}{10} = \\frac{33}{10}$, et non $\\frac{11}{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x3_corrige.png",
+      "w": 304,
+      "h": 236
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Expressions utiles",
+     "partie": "Suites particulières",
+     "enonce": "Associer chaque expression (pour $x \\gt 0$) à une forme simplifiée.",
+     "gauche": [
+      "$f(x) - x$",
+      "$f(x) - \\sqrt{11}$",
+      "$f'(x)$",
+      "$f\\left(\\dfrac{11}{x}\\right)$"
+     ],
+     "droite": [
+      "$\\dfrac{11 - x^2}{2x}$",
+      "$\\dfrac{\\left(x - \\sqrt{11}\\right)^2}{2x}$",
+      "$\\dfrac{x^2 - 11}{2x^2}$",
+      "$f(x)$"
+     ],
+     "explication": "1. **Les deux écarts** : $f(x) - x = \\dfrac{11}{2x} - \\dfrac{x}{2} = \\dfrac{11 - x^2}{2x}$ (signe de la monotonie) ; $f(x) - \\sqrt{11} = \\dfrac{\\left(x - \\sqrt{11}\\right)^2}{2x}$ (position par rapport à la limite).\n2. **La dérivée** : $f'(x) = \\dfrac{1}{2}\\left(1 - \\dfrac{11}{x^2}\\right) = \\dfrac{x^2 - 11}{2x^2}$, nulle en $\\sqrt{11}$ : la tangente y est horizontale, d'où une convergence très rapide.\n3. **Une symétrie** : $f\\left(\\dfrac{11}{x}\\right) = \\dfrac{1}{2}\\left(\\dfrac{11}{x} + x\\right) = f(x)$ ; par exemple $f(2) = f(5{,}5) = 3{,}75$ (figure).\n\n::: resultat\n$\\dfrac{11 - x^2}{2x}$ ; $\\dfrac{\\left(x - \\sqrt{11}\\right)^2}{2x}$ ; $\\dfrac{x^2 - 11}{2x^2}$ ; $f(x)$.\n:::\n\n::: attention Erreur fréquente\nConfondre $f(x) - x$ et $f(x) - \\sqrt{11}$ : le premier donne le **sens de variation** de $(u_n)$, puisque $u_{n+1} - u_n = f(u_n) - u_n$ ; le second donne l'**écart à la limite**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x4_corrige.png",
+      "w": 327,
+      "h": 370
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Convergence",
+     "partie": "Suites monotones",
+     "enonce": "Remettre dans l'ordre les étapes de la preuve de la convergence de $(u_n)$ vers $\\sqrt{11}$.",
+     "etapes": [
+      "Pour tout $n \\ge 1$, $u_n = f(u_{n-1}) \\ge \\sqrt{11}$ : la suite est minorée à partir du rang $1$.",
+      "Pour tout $n \\ge 1$, $u_{n+1} - u_n = \\frac{11 - u_n^2}{2u_n} \\le 0$ : la suite décroît à partir du rang $1$.",
+      "Décroissante et minorée, la suite converge vers un réel $\\ell \\ge \\sqrt{11}.$",
+      "$f$ est continue en $\\ell \\gt 0$ ; en passant à la limite dans $u_{n+1} = f(u_n)$, on obtient $f(\\ell) = \\ell.$",
+      "Donc $\\ell^2 = 11$ avec $\\ell \\gt 0$, soit $\\ell = \\sqrt{11}.$"
+     ],
+     "explication": "1. **Qualitatif d'abord** : la minoration (question 2) puis le signe de $f(u_n) - u_n = \\frac{11 - u_n^2}{2u_n}$, négatif dès que $u_n \\ge \\sqrt{11}$ ; sur la figure, l'escalier descend vers le point fixe à partir de $u_1$.\n2. **Le théorème de la limite monotone** : une suite décroissante et minorée converge ; la limite vérifie $\\ell \\ge \\sqrt{11}$ par passage à la limite dans une inégalité **large** (figure).\n3. **Identifier la limite** : $(u_{n+1})$ tend aussi vers $\\ell$, et $f(u_n) \\to f(\\ell)$ par continuité ; l'unique point fixe de $f$ sur $\\left]0\\,;+\\infty\\right[$ est $\\sqrt{11}$.\n\n::: resultat\n$(u_n)$ décroît à partir du rang $1$, est minorée par $\\sqrt{11}$ et converge vers $\\sqrt{11}$.\n:::\n\n::: attention Erreur fréquente\nCommencer par résoudre $f(\\ell) = \\ell$ : cette équation donne seulement la **seule limite possible** ; il faut d'abord démontrer que la suite converge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x5_corrige.png",
+      "w": 362,
+      "h": 388
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Vitesse de convergence",
+     "partie": "Limite d’une suite réelle",
+     "enonce": "On pose $e_n = u_n - \\sqrt{11}$. Pour $n \\ge 1$, $e_{n+1} = \\dfrac{e_n^2}{2u_n}$, et $2u_n \\ge 2\\sqrt{11} \\gt 6$, donc $0 \\le e_{n+1} \\le \\dfrac{e_n^2}{6}$. On admet que $0 \\le e_2 \\le 10^{-4}$. Quel est le plus grand entier $k$ pour lequel ces inégalités garantissent $e_4 \\le 10^{-k}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "18"
+     ],
+     "tolerance": 0,
+     "placeholder": "k",
+     "explication": "1. **Un premier pas** : $e_3 \\le \\dfrac{e_2^2}{6} \\le \\dfrac{10^{-8}}{6} \\approx 1{,}7 \\times 10^{-9}$.\n2. **Un second pas** : $e_4 \\le \\dfrac{e_3^2}{6} \\le \\dfrac{1}{6}\\left(\\dfrac{10^{-8}}{6}\\right)^2$ $= \\dfrac{10^{-16}}{216} \\approx 4{,}6 \\times 10^{-19}$.\n3. **Lire $k$** : $4{,}6 \\times 10^{-19} \\le 10^{-18}$, mais $4{,}6 \\times 10^{-19} \\gt 10^{-19}$ : on garantit $e_4 \\le 10^{-18}$, pas mieux. À chaque étape, le nombre de décimales exactes double à peu près : c'est une convergence **quadratique** (figure).\n\n::: resultat\n$k = 18$ : $e_4 \\le \\dfrac{10^{-16}}{216} \\lt 10^{-18}$.\n:::\n\n::: attention Erreur fréquente\nOublier les divisions par $6$ et écrire $e_4 \\le e_2^4 \\le 10^{-16}$ : c'est vrai, mais trop faible ; les deux facteurs $\\frac{1}{6}$ font gagner plus de deux puissances de $10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x6_corrige.png",
+      "w": 380,
+      "h": 206
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une borne inférieure hors de ℚ",
+     "partie": "La propriété de la borne supérieure",
+     "enonce": "On note $A = \\{u_n,\\ n \\ge 1\\}$. Cocher les affirmations vraies.",
+     "choix": [
+      "Tous les termes $u_n$ sont des nombres rationnels.",
+      "$A$ admet une borne inférieure dans $\\mathbb{R}$, égale à $\\sqrt{11}$.",
+      "$A$ admet un plus petit élément.",
+      "Parmi les minorants rationnels de $A$, il y en a un plus grand que tous les autres.",
+      "Pour tout $\\varepsilon \\gt 0$, il existe $n \\ge 1$ tel que $u_n \\lt \\sqrt{11} + \\varepsilon$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Des rationnels** : $u_0 = 3$, et si $u_n$ est un rationnel non nul, $u_{n+1} = \\frac{1}{2}\\left(u_n + \\frac{11}{u_n}\\right)$ l'est aussi (récurrence) : vrai. Comme $\\sqrt{11}$ est irrationnel, aucun $u_n$ ne vaut $\\sqrt{11}$.\n2. **Borne inférieure** : $\\sqrt{11}$ minore $A$, et $u_n \\to \\sqrt{11}$ ; d'où, pour tout $\\varepsilon \\gt 0$, un $u_n \\lt \\sqrt{11} + \\varepsilon$ (vrai), et $\\inf A = \\sqrt{11}$ (vrai). Elle n'appartient pas à $A$ : pas de plus petit élément (faux) (figure).\n3. **Dans $\\mathbb{Q}$** : un minorant rationnel $r$ vérifie $r \\le \\sqrt{11}$, donc $r \\lt \\sqrt{11}$ ; par densité, il existe un rationnel $s$ avec $r \\lt s \\lt \\sqrt{11}$, qui minore aussi $A$ et dépasse $r$ : aucun n'est le plus grand (faux). $\\mathbb{Q}$ n'a pas la propriété de la borne inférieure.\n\n::: resultat\nJustes : tous les termes $u_n$ sont rationnels ; $A$ a pour borne inférieure $\\sqrt{11}$ ; pour tout $\\varepsilon \\gt 0$, il existe $n \\ge 1$ tel que $u_n \\lt \\sqrt{11} + \\varepsilon$.\n:::\n\n::: attention Erreur fréquente\nConfondre borne inférieure et plus petit élément : $\\inf A = \\sqrt{11}$ existe dans $\\mathbb{R}$, mais n'est pas atteinte ; une suite de rationnels peut converger vers un irrationnel.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x7_corrige.png",
+      "w": 366,
+      "h": 309
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Valeur décimale approchée",
+     "partie": "Approximations décimales et densité",
+     "enonce": "On calcule $u_3 = \\dfrac{79\\,201}{23\\,880} \\approx 3{,}316\\,624\\,79$, et l'on sait que $0 \\le u_3 - \\sqrt{11} \\le 2 \\times 10^{-9}$. Quelle est la valeur décimale approchée par défaut de $\\sqrt{11}$ à $10^{-6}$ près ?",
+     "choix": [
+      "$3{,}316\\,624$",
+      "$3{,}316\\,625$",
+      "$3{,}316\\,623$",
+      "$3{,}316\\,62$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Un encadrement** : $u_3 - 2 \\times 10^{-9} \\le \\sqrt{11} \\le u_3$, soit $3{,}316\\,624\\,788 \\le \\sqrt{11}$ $\\le 3{,}316\\,624\\,791$ (en arrondissant vers l'extérieur).\n2. **La définition** : la valeur approchée par défaut à $10^{-6}$ près est $d_6 = \\dfrac{\\lfloor 10^6\\sqrt{11}\\rfloor}{10^6}$, l'unique décimal à six chiffres après la virgule tel que $d_6 \\le \\sqrt{11} \\lt d_6 + 10^{-6}$.\n3. **Conclure** : tout l'encadrement est dans $[3{,}316\\,624\\,;3{,}316\\,625[$, donc $d_6 = 3{,}316\\,624$ (figure).\n\n::: resultat\n$\\sqrt{11} \\approx 3{,}316\\,624$ par défaut à $10^{-6}$ près.\n:::\n\n::: attention Erreur fréquente\nArrondir $u_3$ au plus proche, ou donner la valeur par excès $3{,}316\\,625$ : la valeur **par défaut** est toujours inférieure ou égale au réel, et l'on doit vérifier que tout l'encadrement tombe dans le même intervalle $[d_6\\,;d_6 + 10^{-6}[$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/462/x8_corrige.png",
+      "w": 328,
+      "h": 154
+     }
+    }
+   ]
+  }
+ ]
+}

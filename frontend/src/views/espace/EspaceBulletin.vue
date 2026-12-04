@@ -102,7 +102,7 @@
                 <div class="bu-ligne bu-ligne--tete" role="row">
                   <span role="columnheader">Chapitre</span>
                   <span role="columnheader">Moyenne</span>
-                  <span role="columnheader">Quiz 1, 2, 3 et épreuve</span>
+                  <span role="columnheader">{{ enteteQuiz(t.chapitres) }}</span>
                   <span role="columnheader">Bilan</span>
                 </div>
                 <div v-for="c in t.chapitres" :key="c.id" class="bu-ligne" role="row">
@@ -117,8 +117,8 @@
                       <strong>{{ virgule(c.quiz.derniere) }}</strong><small>/20</small>
                     </span>
                     <span role="cell" class="bu-quizs">
-                      <span v-for="num in [1, 2, 3, 4]" :key="num" :class="['bu-q', notesQuiz(c)[num] !== null ? `bu-q--${ton(notesQuiz(c)[num])}` : 'bu-q--vide']" :title="num === 4 ? 'Épreuve de synthèse' : `Quiz ${num}`">
-                        <small>{{ num === 4 ? 'Ép.' : `Q${num}` }}</small>{{ notesQuiz(c)[num] !== null ? virgule(notesQuiz(c)[num]) : '—' }}
+                      <span v-for="num in numerosQuiz(c.id)" :key="num" :class="['bu-q', notesQuiz(c)[num] !== null ? `bu-q--${ton(notesQuiz(c)[num])}` : 'bu-q--vide']" :title="num === EPREUVE_NUMERO ? 'Épreuve de synthèse' : `Quiz ${num}`">
+                        <small>{{ num === EPREUVE_NUMERO ? 'Ép.' : `Q${num}` }}</small>{{ notesQuiz(c)[num] !== null ? virgule(notesQuiz(c)[num]) : '—' }}
                       </span>
                     </span>
                     <span role="cell" class="bu-cell bu-cell--bilan">
@@ -142,7 +142,7 @@
 
           <p v-if="m.disponibles.length && m.aVenir" class="bu-note-bas">
             {{ pluriel(m.aVenir, 'autre chapitre') }} de {{ m.nomMinuscule }} {{ m.aVenir > 1 ? 'auront' : 'aura' }} bientôt {{ m.aVenir > 1 ? 'leur' : 'son' }} quiz.
-            Chaque chapitre a 3 quiz de 5 questions et une épreuve de synthèse ; le premier passage de chacun rapporte des XP.
+            Chaque chapitre a {{ m.nbQuizCourts }} quiz de 5 questions{{ m.avecEpreuve ? ' et une épreuve de synthèse' : '' }} ; le premier passage de chacun rapporte des XP.
           </p>
         </section>
       </template>
@@ -160,7 +160,7 @@ import { getChildOverview, getChildProgression } from '@/api/progression'
 import { useMatiereActive } from '@/composables/useMatiereActive'
 import { useProgression } from '@/composables/useProgression'
 import { useUserStore } from '@/stores/user'
-import { aUnQuiz } from '@/data/quiz'
+import { EPREUVE_NUMERO, aUnQuiz, aUneEpreuve, numerosQuiz } from '@/data/quiz'
 import { chapitreLink, ESPACE_ROUTES } from '@/config/espace'
 import { depuis, pluriel } from '@/utils/espaceFormat'
 import { indexThemes, visuelTheme } from '@/utils/espaceTheme'
@@ -242,6 +242,10 @@ const blocs = computed(() => {
       acquis: faits.filter((c) => c.quiz.derniere >= 14),
       moyenne: moyenneDe(faits) ?? 0,
       aVenir: tous.length - dispo.length,
+      // quiz de cours par chapitre : 3, ou 2 de la 6e au CE1 (la classe n'a qu'un des deux formats) ;
+      // épreuve de synthèse partout sauf du CM2 au CE1
+      nbQuizCourts: numerosQuiz((dispo[0] || tous[0])?.id).filter((n) => n !== EPREUVE_NUMERO).length,
+      avecEpreuve: aUneEpreuve((dispo[0] || tous[0])?.id),
       themes: [...parTheme.values()].map((t) => ({ ...t, moyenne: moyenneDe(t.chapitres) })),
       appreciation: appreciationDe(faits, dispo)
     }
@@ -274,7 +278,13 @@ const ton = (n) => (n >= 14 ? 'ok' : n >= 10 ? 'moyen' : 'faible')
 // Dernière note de chaque quiz du chapitre (null si pas encore passé)
 const notesQuiz = (c) => {
   const pq = c?.quiz?.par_quiz || {}
-  return { 1: pq['1']?.derniere ?? null, 2: pq['2']?.derniere ?? null, 3: pq['3']?.derniere ?? null, 4: pq['4']?.derniere ?? null }
+  return Object.fromEntries(numerosQuiz(c?.id).map((n) => [n, pq[String(n)]?.derniere ?? null]))
+}
+// En-tête de colonne : « Quiz 1, 2, 3 et épreuve », « Quiz 1, 2 et épreuve » (6e) ou « Quiz 1 et 2 » (CM2 → CE1)
+const enteteQuiz = (liste) => {
+  const id = liste?.[0]?.id
+  const cours = numerosQuiz(id).filter((n) => n !== EPREUVE_NUMERO)
+  return aUneEpreuve(id) ? `Quiz ${cours.join(', ')} et épreuve` : `Quiz ${cours.slice(0, -1).join(', ')} et ${cours[cours.length - 1]}`
 }
 const etat = (n) => (n >= 14
   ? { label: 'Acquis', pill: 'es-pill--done' }

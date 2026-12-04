@@ -1,0 +1,571 @@
+{
+ "notion": 176,
+ "titre": "Échantillonnage",
+ "parties": [
+  "Échantillon et fréquence",
+  "Loi des grands nombres",
+  "Écart entre fréquence et probabilité",
+  "Estimer une proportion inconnue",
+  "Simuler en Python",
+  "Choisir la taille d’un échantillon",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Échantillon, fréquence et loi des grands nombres",
+   "intro": "Calculer une fréquence, distinguer fréquence observée et probabilité, utiliser la loi des grands nombres pour estimer.",
+   "duree": 8,
+   "parties": [
+    "Échantillon et fréquence",
+    "Loi des grands nombres"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calculer une fréquence",
+     "partie": "Échantillon et fréquence",
+     "enonce": "Dans un club de sport, on interroge $75$ adhérents choisis au hasard : $24$ d'entre eux pratiquent la natation. Quelle est la fréquence des nageurs dans cet échantillon ?",
+     "choix": [
+      "$0{,}32$",
+      "$0{,}47$",
+      "$0{,}24$",
+      "$3{,}125$"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'échantillon** : sa taille est $n = 75$ et le nombre de succès (« pratique la natation ») est $k = 24$.\n2. **La formule** : $f = \\dfrac{k}{n}$, le nombre de succès divisé par le nombre **total** d'observations.\n3. **Le calcul** : $f = \\dfrac{24}{75} = 0{,}32$, soit $32\\,\\%$ (figure).\n\n::: resultat\n$f = \\dfrac{24}{75} = 0{,}32$.\n:::\n\n::: attention Erreur fréquente\nDiviser par le nombre d'échecs ($\\dfrac{24}{51} \\approx 0{,}47$) ou inverser la fraction ($\\dfrac{75}{24} = 3{,}125$) : une fréquence est toujours comprise entre $0$ et $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/a1_corrige.png",
+      "w": 352,
+      "h": 153
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Des lancers indépendants",
+     "partie": "Loi des grands nombres",
+     "enonce": "Une pièce équilibrée vient de tomber six fois de suite sur « pile ». Au septième lancer, « face » a plus de chances de sortir que « pile ».",
+     "reponse": false,
+     "explication": "1. **Indépendance** : la pièce n'a pas de mémoire ; chaque lancer se fait dans les mêmes conditions que les précédents.\n2. **Le septième lancer** : « pile » et « face » ont toujours chacun la probabilité $0{,}5$ (figure).\n3. **La loi des grands nombres** décrit ce qui se passe quand le nombre de lancers devient grand ; elle ne « compense » pas les résultats passés.\n\n::: resultat\nFaux : au septième lancer, $P(\\text{face}) = P(\\text{pile}) = 0{,}5$.\n:::\n\n::: attention Erreur fréquente\nCroire que la loi des grands nombres « rattrape » les écarts : les résultats déjà obtenus ne changent pas les probabilités du lancer suivant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/a2_corrige.png",
+      "w": 379,
+      "h": 142
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Estimer une probabilité inconnue",
+     "partie": "Loi des grands nombres",
+     "enonce": "On lance un gobelet en plastique et l'on note s'il retombe sur le côté. Le tableau (figure) donne le nombre $k$ de « côté » obtenus au fil de $n$ lancers. Quelle estimation de la probabilité de retomber sur le côté est la plus fiable ? Arrondir au centième.",
+     "figure": {
+      "src": "/quiz/176/a3_enonce.png",
+      "w": 229,
+      "h": 162
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0,69"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité estimée",
+     "explication": "1. **Les fréquences** : $\\dfrac{19}{30} \\approx 0{,}63$ ; $\\dfrac{213}{300} = 0{,}71$ ; $\\dfrac{2\\,103}{3\\,000} \\approx 0{,}70$ ; $\\dfrac{8\\,280}{12\\,000} = 0{,}69$ (figure).\n2. **La loi des grands nombres** : plus $n$ est grand, plus la fréquence est proche de la probabilité ; on retient donc la fréquence du plus grand nombre de lancers.\n3. **L'estimation** : $p \\approx 0{,}69$.\n\n::: resultat\nLa probabilité de retomber sur le côté est estimée à $0{,}69$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne des fréquences ($\\approx 0{,}68$) : les petits échantillons, qui fluctuent beaucoup, pèseraient autant que le grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/a3_corrige.png",
+      "w": 336,
+      "h": 208
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Fréquence observée et probabilité",
+     "partie": "Échantillon et fréquence",
+     "enonce": "Un fabricant annonce que $4\\,\\%$ de ses bouchons sont défectueux. On contrôle $250$ bouchons pris au hasard : $13$ sont défectueux. Associer chaque grandeur à sa valeur.",
+     "gauche": [
+      "Taille $n$ de l'échantillon",
+      "Nombre $k$ de succès",
+      "Fréquence observée $f$",
+      "Probabilité $p$ du modèle"
+     ],
+     "droite": [
+      "$250$",
+      "$13$",
+      "$0{,}052$",
+      "$0{,}04$"
+     ],
+     "explication": "1. **L'échantillon** : $n = 250$ bouchons contrôlés ; le succès est « défectueux », obtenu $k = 13$ fois.\n2. **La fréquence observée** : $f = \\dfrac{13}{250} = 0{,}052$ ; elle changerait avec un autre échantillon (figure).\n3. **La probabilité du modèle** : c'est la proportion annoncée par le fabricant, $p = 4\\,\\% = 0{,}04$ ; elle est fixe.\n\n::: resultat\n$n = 250$ ; $k = 13$ ; $f = 0{,}052$ ; $p = 0{,}04$.\n:::\n\n::: attention Erreur fréquente\nConfondre $f$ et $p$ : la fréquence est **observée** sur l'échantillon, la probabilité est **théorique** (ici, annoncée).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/a4_corrige.png",
+      "w": 343,
+      "h": 232
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Fluctuation et loi des grands nombres",
+     "partie": "Loi des grands nombres",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Quand la taille de l'échantillon augmente, la fréquence se rapproche de la probabilité",
+      "Sur $10\\,000$ lancers d'une pièce équilibrée, on obtient exactement $5\\,000$ « pile »",
+      "Deux échantillons de même taille peuvent donner des fréquences différentes",
+      "Après une série de « face », la loi des grands nombres rend « pile » plus probable",
+      "Pour estimer la probabilité qu'un dé truqué donne $6$, on peut le lancer un grand nombre de fois"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Loi des grands nombres** : la fréquence se rapproche de la probabilité quand $n$ grandit : vrai ; mais elle n'est pas forcément égale à $0{,}5$, donc pas exactement $5\\,000$ « pile » : faux (figure).\n2. **Fluctuation** : deux échantillons de même taille donnent en général des fréquences différentes : vrai ; les lancers étant indépendants, une série de « face » ne rend pas « pile » plus probable : faux.\n3. **Estimer** : quand la probabilité est inconnue, la fréquence observée sur un grand nombre de lancers en donne une estimation : vrai.\n\n::: resultat\nVraies : la fréquence se rapproche de la probabilité ; deux échantillons peuvent différer ; on estime une probabilité inconnue par une fréquence sur un grand nombre d'essais.\n:::\n\n::: attention Erreur fréquente\nLire « se rapproche » comme « devient égale » : même sur $10\\,000$ lancers, la fréquence fluctue un peu autour de la probabilité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/a5_corrige.png",
+      "w": 399,
+      "h": 307
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Juger un modèle, estimer une proportion",
+   "intro": "Utiliser l'écart 1/√n, juger si une fréquence est compatible avec un modèle, construire un intervalle d'estimation.",
+   "duree": 8,
+   "parties": [
+    "Écart entre fréquence et probabilité",
+    "Estimer une proportion inconnue"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'écart entre fréquence et probabilité",
+     "partie": "Écart entre fréquence et probabilité",
+     "enonce": "On lance $64$ fois une pièce équilibrée. Dans au moins $95\\,\\%$ des cas environ, entre quelles valeurs se trouve la fréquence de « pile » ?",
+     "choix": [
+      "$[0{,}375\\,;0{,}625]$",
+      "$[0{,}484\\,;0{,}516]$",
+      "$[0{,}42\\,;0{,}58]$",
+      "$[0{,}5\\,;0{,}625]$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le modèle** : la pièce est équilibrée, donc $p = 0{,}5$ ; la taille de l'échantillon est $n = 64$.\n2. **L'écart** : $\\sqrt{64} = 8$, donc $\\dfrac{1}{\\sqrt{64}} = \\dfrac{1}{8} = 0{,}125$.\n3. **L'intervalle** : de $0{,}5 - 0{,}125 = 0{,}375$ à $0{,}5 + 0{,}125 = 0{,}625$ (figure).\n\n::: resultat\nDans au moins $95\\,\\%$ des cas environ, la fréquence est dans $[0{,}375\\,;0{,}625]$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $\\dfrac{1}{n} = \\dfrac{1}{64} \\approx 0{,}016$ au lieu de $\\dfrac{1}{\\sqrt{n}}$, ou ne prendre l'écart que d'un côté de $p$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/b1_corrige.png",
+      "w": 322,
+      "h": 140
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un intervalle d'estimation",
+     "partie": "Estimer une proportion inconnue",
+     "enonce": "Sur $256$ habitants d'une ville interrogés au hasard, $96$ vont au travail à vélo. L'intervalle d'estimation de la proportion $p$ de cyclistes dans la ville est $[0{,}3125\\,;0{,}4375]$.",
+     "reponse": true,
+     "explication": "1. **La fréquence** : $f = \\dfrac{96}{256} = 0{,}375$.\n2. **L'écart** : $\\sqrt{256} = 16$, donc $\\dfrac{1}{\\sqrt{256}} = \\dfrac{1}{16} = 0{,}0625$.\n3. **L'intervalle, centré sur $f$** : de $0{,}375 - 0{,}0625 = 0{,}3125$ à $0{,}375 + 0{,}0625 = 0{,}4375$ (figure).\n\n::: resultat\nVrai : l'intervalle d'estimation est $[0{,}3125\\,;0{,}4375]$.\n:::\n\n::: attention Erreur fréquente\nCentrer l'intervalle sur $0{,}5$ : la proportion $p$ est inconnue, on centre l'intervalle d'estimation sur la fréquence observée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/b2_corrige.png",
+      "w": 422,
+      "h": 124
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'intervalle autour de p",
+     "partie": "Écart entre fréquence et probabilité",
+     "enonce": "Une enseigne annonce que $30\\,\\%$ de ses clients ont sa carte de fidélité. On interroge $625$ clients choisis au hasard. Dans au moins $95\\,\\%$ des cas environ, la fréquence des clients qui ont la carte est dans l'intervalle $\\left[p - \\dfrac{1}{\\sqrt{n}}\\,;\\,p + \\dfrac{1}{\\sqrt{n}}\\right]$. Donner la borne inférieure de cet intervalle.",
+     "nature": "nombre",
+     "reponses": [
+      "0,26"
+     ],
+     "tolerance": 0,
+     "placeholder": "borne inférieure",
+     "explication": "1. **Les données** : $p = 0{,}3$ (annoncé) et $n = 625$.\n2. **L'écart** : $\\sqrt{625} = 25$, donc $\\dfrac{1}{\\sqrt{625}} = \\dfrac{1}{25} = 0{,}04$.\n3. **Les bornes** : $0{,}3 - 0{,}04 = 0{,}26$ et $0{,}3 + 0{,}04 = 0{,}34$ (figure).\n\n::: resultat\nLa borne inférieure est $0{,}26$ ; l'intervalle est $[0{,}26\\,;0{,}34]$.\n:::\n\n::: attention Erreur fréquente\nRetrancher $\\dfrac{1}{625} = 0{,}0016$ (borne $0{,}2984$) : l'écart est $\\dfrac{1}{\\sqrt{n}}$, avec la racine carrée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/b3_corrige.png",
+      "w": 359,
+      "h": 126
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Construire un intervalle d'estimation",
+     "partie": "Estimer une proportion inconnue",
+     "enonce": "Sur $6\\,400$ pièces prélevées au hasard dans une production, $448$ sont défectueuses. Remettre dans l'ordre les étapes de l'estimation de la proportion $p$ de pièces défectueuses.",
+     "etapes": [
+      "$f = \\dfrac{448}{6\\,400} = 0{,}07$",
+      "$\\dfrac{1}{\\sqrt{6\\,400}} = \\dfrac{1}{80} = 0{,}0125$",
+      "$0{,}07 - 0{,}0125 = 0{,}0575$ et $0{,}07 + 0{,}0125 = 0{,}0825$",
+      "Intervalle d'estimation : $[0{,}0575\\,;0{,}0825]$",
+      "Dans au moins $95\\,\\%$ des cas environ, $p$ est entre $5{,}75\\,\\%$ et $8{,}25\\,\\%$"
+     ],
+     "explication": "1. **La fréquence observée** : $f = \\dfrac{448}{6\\,400} = 0{,}07$.\n2. **L'écart et les bornes** : $\\sqrt{6\\,400} = 80$, donc l'écart vaut $\\dfrac{1}{80} = 0{,}0125$ ; bornes $0{,}0575$ et $0{,}0825$ (figure).\n3. **Conclure** : dans au moins $95\\,\\%$ des cas environ, la proportion de pièces défectueuses est entre $5{,}75\\,\\%$ et $8{,}25\\,\\%$.\n\n::: resultat\nIntervalle d'estimation : $[0{,}0575\\,;0{,}0825]$.\n:::\n\n::: attention Erreur fréquente\nConclure « $p = 0{,}07$ » : la fréquence observée n'est qu'une estimation ; on donne un intervalle, avec son niveau de confiance.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/b4_corrige.png",
+      "w": 340,
+      "h": 124
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Juger une annonce",
+     "partie": "Écart entre fréquence et probabilité",
+     "enonce": "Dans la situation de l'enseigne ($p = 0{,}3$ annoncé, $625$ clients interrogés), $160$ clients ont la carte de fidélité. Cocher les affirmations vraies.",
+     "choix": [
+      "La fréquence observée est $0{,}256$",
+      "L'écart $|f - p|$ est inférieur à $\\dfrac{1}{\\sqrt{625}}$",
+      "On peut douter de l'annonce de l'enseigne, avec un risque d'erreur d'environ $5\\,\\%$",
+      "Il est prouvé que l'enseigne a menti",
+      "Avec $6\\,400$ clients interrogés et la même fréquence, l'écart dépasserait encore plus nettement $\\dfrac{1}{\\sqrt{n}}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **La fréquence et l'écart** : $f = \\dfrac{160}{625} = 0{,}256$ (vrai) et $|f - p| = 0{,}044 \\gt 0{,}04$ : l'écart n'est pas inférieur (faux).\n2. **Conclusion** : $0{,}256$ est hors de $[0{,}26\\,;0{,}34]$ ; on peut douter de l'annonce (vrai), sans certitude : rien n'est prouvé (faux, figure).\n3. **Un échantillon plus grand** : avec $n = 6\\,400$, l'écart du cours tombe à $\\dfrac{1}{80} = 0{,}0125$, bien moins que $0{,}044$ : le doute serait encore plus net (vrai).\n\n::: resultat\nVraies : $f = 0{,}256$ ; on peut douter de l'annonce ; avec $6\\,400$ clients, l'écart dépasserait encore plus nettement $\\dfrac{1}{\\sqrt{n}}$.\n:::\n\n::: attention Erreur fréquente\nPrésenter la conclusion comme une preuve : même si l'annonce est juste, environ $5\\,\\%$ des échantillons tombent hors de l'intervalle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/b5_corrige.png",
+      "w": 446,
+      "h": 175
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Simulation, taille d'un échantillon et réflexes",
+   "intro": "Lire une simulation en Python, choisir la taille d'un échantillon, distinguer juger et estimer, éviter les pièges.",
+   "duree": 8,
+   "parties": [
+    "Simuler en Python",
+    "Choisir la taille d’un échantillon",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Simuler un succès",
+     "partie": "Simuler en Python",
+     "enonce": "On considère la fonction suivante, où `random()` renvoie un nombre au hasard dans $[0\\,;1[$.\n\n```python\nfrom random import random\n\ndef essai(p):\n    if random() < p:\n        return 1\n    return 0\n```\n\nQue renvoie l'appel `essai(0.2)` ?",
+     "choix": [
+      "$1$ avec la probabilité $0{,}2$, et $0$ sinon",
+      "Toujours $0{,}2$",
+      "$1$ avec la probabilité $0{,}8$, et $0$ sinon",
+      "Un nombre au hasard entre $0$ et $1$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le tirage** : `random()` donne un nombre au hasard dans $[0\\,;1[$, toutes les positions étant équiprobables.\n2. **Le test** : `random() < 0.2` est vrai quand le nombre tombe dans $[0\\,;0{,}2[$, une partie de longueur $0{,}2$ (figure).\n3. **Ce qui est renvoyé** : $1$ (un succès) avec la probabilité $0{,}2$, et $0$ sinon, avec la probabilité $0{,}8$.\n\n::: resultat\n`essai(0.2)` renvoie $1$ avec la probabilité $0{,}2$, et $0$ sinon.\n:::\n\n::: attention Erreur fréquente\nPenser que la fonction renvoie `p` : elle renvoie $0$ ou $1$, et c'est la **fréquence** des $1$ sur beaucoup d'appels qui est proche de $0{,}2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/c1_corrige.png",
+      "w": 417,
+      "h": 132
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le prix de la précision",
+     "partie": "Choisir la taille d’un échantillon",
+     "enonce": "Pour diviser l'écart $\\dfrac{1}{\\sqrt{n}}$ par $3$, il faut multiplier la taille de l'échantillon par $9$.",
+     "reponse": true,
+     "explication": "1. **La racine carrée** : $\\sqrt{9n} = \\sqrt{9} \\times \\sqrt{n} = 3\\sqrt{n}$.\n2. **L'écart** : $\\dfrac{1}{\\sqrt{9n}} = \\dfrac{1}{3\\sqrt{n}}$, c'est l'écart de départ divisé par $3$.\n3. **Exemple** : $n = 64$ donne $0{,}125$ ; $n = 576$ donne $\\dfrac{1}{24} \\approx 0{,}042$, trois fois moins (figure).\n\n::: resultat\nVrai : multiplier $n$ par $9$ divise l'écart $\\dfrac{1}{\\sqrt{n}}$ par $3$.\n:::\n\n::: attention Erreur fréquente\nMultiplier $n$ par $3$ : l'écart n'est alors divisé que par $\\sqrt{3} \\approx 1{,}7$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/c2_corrige.png",
+      "w": 302,
+      "h": 152
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Choisir la taille d'un échantillon",
+     "partie": "Choisir la taille d’un échantillon",
+     "enonce": "Un institut veut que l'écart $\\dfrac{1}{\\sqrt{n}}$ soit au plus égal à $0{,}035$. Quelle est la plus petite taille d'échantillon $n$ qui convient ?",
+     "nature": "nombre",
+     "reponses": [
+      "817"
+     ],
+     "tolerance": 0,
+     "placeholder": "taille de l'échantillon",
+     "explication": "1. **L'inéquation** : $\\dfrac{1}{\\sqrt{n}} \\le 0{,}035$ équivaut à $n \\ge \\dfrac{1}{0{,}035^2}$.\n2. **Le calcul** : $\\dfrac{1}{0{,}001\\,225} \\approx 816{,}3$ ; $n$ est entier, donc $n \\ge 817$.\n3. **Contrôle** : $\\dfrac{1}{\\sqrt{816}} \\approx 0{,}035\\,01 \\gt 0{,}035$ et $\\dfrac{1}{\\sqrt{817}} \\approx 0{,}034\\,99 \\le 0{,}035$ (figure).\n\n::: resultat\nLa plus petite taille qui convient est $n = 817$.\n:::\n\n::: attention Erreur fréquente\nOublier le carré ($\\dfrac{1}{0{,}035} \\approx 29$) ou arrondir $816{,}3$ à $816$ : une taille trop petite ne donne pas la précision voulue.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/c3_corrige.png",
+      "w": 356,
+      "h": 156
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Juger ou estimer",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Associer chaque situation à sa conclusion.",
+     "gauche": [
+      "$p = 0{,}5$ annoncé ; $n = 64$ ; $f = 0{,}6$",
+      "$p = 0{,}5$ annoncé ; $n = 6\\,400$ ; $f = 0{,}53$",
+      "$p$ inconnue ; $n = 64$ ; $f = 0{,}25$",
+      "$p$ inconnue ; $n = 6\\,400$ ; $f = 0{,}25$"
+     ],
+     "droite": [
+      "Compatible avec le modèle",
+      "On peut douter du modèle",
+      "$p \\in [0{,}125\\,;0{,}375]$",
+      "$p \\in [0{,}2375\\,;0{,}2625]$"
+     ],
+     "explication": "1. **$p$ connue : on juge** : pour $n = 64$, $|0{,}6 - 0{,}5| = 0{,}1 \\le 0{,}125$ : compatible ; pour $n = 6\\,400$, $|0{,}53 - 0{,}5| = 0{,}03 \\gt 0{,}0125$ : on peut douter (figure).\n2. **$p$ inconnue : on estime** : l'intervalle est centré sur $f = 0{,}25$ ; avec $n = 64$, $0{,}25 \\pm 0{,}125$ donne $[0{,}125\\,;0{,}375]$.\n3. **Taille et précision** : avec $n = 6\\,400$, $0{,}25 \\pm 0{,}0125$ donne $[0{,}2375\\,;0{,}2625]$, dix fois plus étroit… mais un écart de $0{,}03$ suffit alors à faire douter d'un modèle.\n\n::: resultat\n$n = 64$, $f = 0{,}6$ : compatible ; $n = 6\\,400$, $f = 0{,}53$ : on peut douter ; estimations $[0{,}125\\,;0{,}375]$ et $[0{,}2375\\,;0{,}2625]$.\n:::\n\n::: attention Erreur fréquente\nJuger un écart sans tenir compte de la taille de l'échantillon : $0{,}1$ est normal sur $64$ lancers, $0{,}03$ ne l'est plus sur $6\\,400$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/c4_corrige.png",
+      "w": 413,
+      "h": 229
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les réflexes du chapitre",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $|f - p| \\le \\dfrac{1}{\\sqrt{n}}$, le modèle est prouvé",
+      "Avec $n = 64$, l'intervalle d'estimation a une amplitude de $0{,}25$",
+      "Avec $n = 64$ et $f = 0{,}085$, l'intervalle calculé $[-0{,}04\\,;0{,}21]$ se ramène à $[0\\,;0{,}21]$",
+      "Si l'on quadruple la taille de l'échantillon, l'amplitude de l'intervalle est divisée par $4$",
+      "Obtenir $42$ « pile » sur $64$ lancers permet de douter que la pièce soit équilibrée"
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Compatible n'est pas prouvé** : faux ; **amplitude** : $\\dfrac{2}{\\sqrt{64}} = \\dfrac{2}{8} = 0{,}25$ : vrai ; $4n$ donne $\\dfrac{2}{\\sqrt{4n}} = \\dfrac{1}{\\sqrt{n}}$, l'amplitude est divisée par $2$, pas par $4$ : faux.\n2. **Une proportion est entre $0$ et $1$** : $0{,}085 - 0{,}125 = -0{,}04$ et $0{,}085 + 0{,}125 = 0{,}21$ ; on ramène l'intervalle à $[0\\,;0{,}21]$ : vrai.\n3. **$42$ « pile » sur $64$** : $f = \\dfrac{42}{64} \\approx 0{,}656$ et $|f - 0{,}5| \\approx 0{,}156 \\gt 0{,}125$ : on peut douter : vrai (figure).\n\n::: resultat\nVraies : l'amplitude $0{,}25$ pour $n = 64$ ; l'intervalle ramené à $[0\\,;0{,}21]$ ; le doute sur la pièce avec $42$ « pile » sur $64$.\n:::\n\n::: attention Erreur fréquente\nGarder une borne négative ou supérieure à $1$, ou croire que l'amplitude est proportionnelle à $\\dfrac{1}{n}$ : elle l'est à $\\dfrac{1}{\\sqrt{n}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/c5_corrige.png",
+      "w": 394,
+      "h": 274
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les graines du semencier",
+   "intro": "Une épreuve en 8 questions : fréquence, loi des grands nombres, écart entre fréquence et probabilité, juger une annonce, estimer une proportion, simuler en Python, choisir la taille d'un échantillon, bilan.",
+   "duree": 30,
+   "parties": [
+    "Échantillon et fréquence",
+    "Loi des grands nombres",
+    "Écart entre fréquence et probabilité",
+    "Estimer une proportion inconnue",
+    "Simuler en Python",
+    "Choisir la taille d’un échantillon",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Un semencier annonce que $85\\,\\%$ de ses graines de tomate germent. Pour le vérifier, une association de jardiniers sème deux lots de graines prises au hasard (figure) : un premier lot de $324$ graines, dont $261$ germent, puis un second lot de $3\\,600$ graines, dont $2\\,952$ germent. On note $p = 0{,}85$ la proportion annoncée et $f$ la fréquence de germination observée dans un lot. Les résultats sont arrondis au millième.",
+   "contexte_figure": {
+    "src": "/quiz/176/ex_enonce.png",
+    "w": 416,
+    "h": 148
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La fréquence d'un échantillon",
+     "partie": "Échantillon et fréquence",
+     "enonce": "Quelle est la fréquence de germination $f$ du premier lot ?",
+     "choix": [
+      "$0{,}806$",
+      "$0{,}194$",
+      "$0{,}85$",
+      "$1{,}241$"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'échantillon** : le premier lot compte $n = 324$ graines, dont $k = 261$ germent (figure).\n2. **La formule** : $f = \\dfrac{k}{n}$, le nombre de succès divisé par la taille de l'échantillon.\n3. **Le calcul** : $f = \\dfrac{261}{324} \\approx 0{,}806$.\n\n::: resultat\n$f = \\dfrac{261}{324} \\approx 0{,}806$.\n:::\n\n::: attention Erreur fréquente\nDiviser par le nombre de graines qui n'ont pas germé, ou répondre $0{,}85$ : $0{,}85$ est la proportion **annoncée**, pas la fréquence **observée**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x1_corrige.png",
+      "w": 384,
+      "h": 155
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La loi des grands nombres",
+     "partie": "Loi des grands nombres",
+     "enonce": "Si l'on semait un très grand nombre de ces graines, la fréquence de germination observée se rapprocherait de la proportion réelle de graines qui germent.",
+     "reponse": true,
+     "explication": "1. **La loi des grands nombres** : quand la taille $n$ de l'échantillon devient grande, la fréquence se rapproche de la probabilité.\n2. **L'écart typique** : il est de l'ordre de $\\dfrac{1}{\\sqrt{n}}$ : $\\approx 0{,}056$ pour $324$ graines, $\\approx 0{,}017$ pour $3\\,600$ et $0{,}005$ pour $40\\,000$ (figure).\n3. **Conclusion** : plus le lot est grand, plus la fréquence observée est proche de la proportion réelle.\n\n::: resultat\nVrai : c'est la loi des grands nombres.\n:::\n\n::: attention Erreur fréquente\nCroire que la fréquence devient **égale** à la proportion réelle : elle s'en rapproche et fluctue de moins en moins, sans l'atteindre forcément.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x2_corrige.png",
+      "w": 369,
+      "h": 198
+     }
+    },
+    {
+     "id": "x3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Juger le premier lot",
+     "partie": "Écart entre fréquence et probabilité",
+     "enonce": "Pour le premier lot ($n = 324$), associer chaque grandeur à sa valeur.",
+     "gauche": [
+      "$\\dfrac{1}{\\sqrt{n}}$",
+      "$|f - p|$",
+      "Intervalle $\\left[p - \\dfrac{1}{\\sqrt{n}}\\,;\\,p + \\dfrac{1}{\\sqrt{n}}\\right]$",
+      "Conclusion"
+     ],
+     "droite": [
+      "$\\approx 0{,}056$",
+      "$\\approx 0{,}044$",
+      "$[0{,}794\\,;0{,}906]$",
+      "Compatible avec l'annonce"
+     ],
+     "explication": "1. **L'écart du cours** : $\\sqrt{324} = 18$, donc $\\dfrac{1}{\\sqrt{324}} = \\dfrac{1}{18} \\approx 0{,}056$.\n2. **L'écart observé** : $|f - p| = \\left|\\dfrac{261}{324} - 0{,}85\\right| \\approx 0{,}044$ ; l'intervalle autour de $p$ va de $0{,}85 - \\dfrac{1}{18} \\approx 0{,}794$ à $0{,}85 + \\dfrac{1}{18} \\approx 0{,}906$ (figure).\n3. **Conclusion** : $0{,}044 \\le 0{,}056$, la fréquence $0{,}806$ est dans l'intervalle : le premier lot est compatible avec l'annonce.\n\n::: resultat\n$\\dfrac{1}{\\sqrt{n}} \\approx 0{,}056$ ; $|f - p| \\approx 0{,}044$ ; intervalle $[0{,}794\\,;0{,}906]$ ; compatible avec l'annonce.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée : $\\dfrac{1}{324} \\approx 0{,}003$ donnerait un intervalle beaucoup trop étroit et une conclusion fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x3_corrige.png",
+      "w": 312,
+      "h": 142
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Juger le second lot",
+     "partie": "Écart entre fréquence et probabilité",
+     "enonce": "Que peut-on conclure du second lot ?",
+     "choix": [
+      "L'écart $0{,}03$ dépasse $\\dfrac{1}{\\sqrt{3\\,600}} \\approx 0{,}017$ : on peut douter de l'annonce, avec un risque d'erreur d'environ $5\\,\\%$",
+      "L'écart $0{,}03$ est inférieur à $0{,}05$ : le résultat est compatible avec l'annonce",
+      "Il est prouvé que l'annonce du semencier est fausse",
+      "On ne peut rien conclure, car le premier lot était compatible avec l'annonce"
+     ],
+     "bonne": 0,
+     "explication": "1. **La fréquence** : $f = \\dfrac{2\\,952}{3\\,600} = 0{,}82$, donc $|f - p| = |0{,}82 - 0{,}85| = 0{,}03$.\n2. **L'écart du cours** : $\\sqrt{3\\,600} = 60$, donc $\\dfrac{1}{\\sqrt{3\\,600}} = \\dfrac{1}{60} \\approx 0{,}017$ ; l'intervalle autour de $p$ est environ $[0{,}833\\,;0{,}867]$ (figure).\n3. **Conclusion** : $0{,}03 \\gt 0{,}017$, la fréquence $0{,}82$ est hors de l'intervalle : on peut douter de l'annonce, sans certitude (risque d'erreur d'environ $5\\,\\%$).\n\n::: resultat\nOn peut douter de l'annonce du semencier, avec un risque d'erreur d'environ $5\\,\\%$.\n:::\n\n::: attention Erreur fréquente\nGarder l'écart d'un autre échantillon : l'écart $\\dfrac{1}{\\sqrt{n}}$ dépend de la taille du lot ; ici $n = 3\\,600$, pas $324$ ni $400$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x4_corrige.png",
+      "w": 411,
+      "h": 142
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Estimer la proportion",
+     "partie": "Estimer une proportion inconnue",
+     "enonce": "À partir du second lot, on estime la proportion inconnue de graines qui germent. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "$f = \\dfrac{2\\,952}{3\\,600} = 0{,}82$",
+      "$\\dfrac{1}{\\sqrt{3\\,600}} = \\dfrac{1}{60} \\approx 0{,}0167$",
+      "Bornes : $0{,}82 - \\dfrac{1}{60} \\approx 0{,}8033$ et $0{,}82 + \\dfrac{1}{60} \\approx 0{,}8367$",
+      "Intervalle d'estimation : $[0{,}803\\,;0{,}837]$",
+      "$0{,}85$ n'appartient pas à l'intervalle : l'annonce est peu plausible"
+     ],
+     "explication": "1. **La fréquence et l'écart** : $f = 0{,}82$ et $\\dfrac{1}{\\sqrt{3\\,600}} = \\dfrac{1}{60} \\approx 0{,}0167$.\n2. **L'intervalle, centré sur $f$** : de $0{,}82 - \\dfrac{1}{60} \\approx 0{,}8033$ à $0{,}82 + \\dfrac{1}{60} \\approx 0{,}8367$ ; on arrondit la borne de gauche par défaut et celle de droite par excès : $[0{,}803\\,;0{,}837]$ (figure).\n3. **Conclusion** : dans au moins $95\\,\\%$ des cas environ, la proportion réelle est dans cet intervalle ; $0{,}85$ n'y est pas, l'annonce est peu plausible.\n\n::: resultat\nIntervalle d'estimation : $[0{,}803\\,;0{,}837]$ ; l'annonce de $85\\,\\%$ est peu plausible.\n:::\n\n::: attention Erreur fréquente\nCentrer l'intervalle d'estimation sur $p = 0{,}85$ : pour **estimer** une proportion inconnue, on le centre sur la fréquence observée $f$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x5_corrige.png",
+      "w": 411,
+      "h": 128
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Choisir la taille d'un lot",
+     "partie": "Choisir la taille d’un échantillon",
+     "enonce": "Le semencier veut estimer la proportion de graines qui germent à $0{,}015$ près, c'est-à-dire avec $\\dfrac{1}{\\sqrt{n}} \\le 0{,}015$. Combien de graines doit-il semer au minimum ?",
+     "nature": "nombre",
+     "reponses": [
+      "4445"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre de graines",
+     "explication": "1. **L'inéquation** : $\\dfrac{1}{\\sqrt{n}} \\le 0{,}015$ équivaut à $\\sqrt{n} \\ge \\dfrac{1}{0{,}015}$, puis à $n \\ge \\dfrac{1}{0{,}015^2}$.\n2. **Le calcul** : $\\dfrac{1}{0{,}000\\,225} \\approx 4\\,444{,}4$ ; $n$ est un entier, on prend l'entier suivant.\n3. **Contrôle** : $\\dfrac{1}{\\sqrt{4\\,444}} \\approx 0{,}015\\,001 \\gt 0{,}015$ mais $\\dfrac{1}{\\sqrt{4\\,445}} \\approx 0{,}014\\,999 \\le 0{,}015$ (figure).\n\n::: resultat\nIl faut semer au moins $4\\,445$ graines.\n:::\n\n::: attention Erreur fréquente\nOublier le carré ($\\dfrac{1}{0{,}015} \\approx 67$) ou arrondir $4\\,444{,}4$ à l'entier inférieur : $4\\,444$ graines ne suffisent pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x6_corrige.png",
+      "w": 340,
+      "h": 156
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Lire une simulation",
+     "partie": "Simuler en Python",
+     "enonce": "On simule des lots de $324$ graines sous l'hypothèse $p = 0{,}85$.\n\n```python\nfrom random import random\n\ndef lot(n):\n    g = 0\n    for i in range(n):\n        if random() < 0.85:\n            g = g + 1\n    return g / n\n\ndef proportion(N):\n    c = 0\n    for j in range(N):\n        f = lot(324)\n        if abs(f - 0.85) <= 1/18:\n            c = c + 1\n    return c / N\n```\n\nUn appel `proportion(1000)` a renvoyé `0.994`. Que signifie ce résultat ?",
+     "choix": [
+      "Sur $1\\,000$ lots simulés de $324$ graines, $994$ ont une fréquence à au plus $\\dfrac{1}{18}$ de $0{,}85$",
+      "La probabilité qu'une graine germe vaut $0{,}994$",
+      "$994$ graines ont germé sur $1\\,000$",
+      "Le modèle est faux, car $0{,}994 \\ne 0{,}95$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La fonction `lot`** : `random() < 0.85` est vrai avec la probabilité $0{,}85$ ; `g` compte les graines qui germent et `lot(324)` renvoie la fréquence d'un lot de $324$ graines.\n2. **La fonction `proportion`** : la boucle simule `N` lots ; `c` compte ceux pour lesquels $|f - 0{,}85| \\le \\dfrac{1}{18}$, et la fonction renvoie la proportion `c / N` (figure).\n3. **Interprétation** : $0{,}994 \\times 1\\,000 = 994$ lots sur $1\\,000$ sont dans l'intervalle : c'est bien « au moins $95\\,\\%$ », comme le dit le cours (ici nettement plus, car $0{,}85$ est assez loin de $0{,}5$) ; ce n'est pas une probabilité de germination.\n\n::: resultat\nSur $1\\,000$ lots simulés, $994$ ont une fréquence à au plus $\\dfrac{1}{18}$ de $0{,}85$.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux boucles : `proportion` compte des **lots** (des échantillons), pas des graines.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x7_corrige.png",
+      "w": 440,
+      "h": 259
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur les deux lots",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Le premier lot est compatible avec l'annonce, mais cela ne prouve pas que $85\\,\\%$ des graines germent",
+      "Le second lot prouve avec certitude que l'annonce est fausse",
+      "Le second lot, plus grand, donne une estimation plus précise que le premier",
+      "Pour estimer la proportion inconnue, on centre l'intervalle sur $p = 0{,}85$",
+      "Avec le premier lot, l'intervalle d'estimation aurait une amplitude d'environ $0{,}111$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Compatible n'est pas prouvé** : le premier lot ne contredit pas l'annonce, sans la démontrer : vrai ; le second permet seulement de douter, avec un risque d'erreur : faux.\n2. **Précision** : l'amplitude de l'intervalle d'estimation vaut $\\dfrac{2}{\\sqrt{n}}$ : $\\dfrac{2}{18} \\approx 0{,}111$ pour $324$ graines (vrai), $\\dfrac{2}{60} \\approx 0{,}033$ pour $3\\,600$ : le second lot est plus précis (vrai, figure).\n3. **Centre de l'intervalle** : pour estimer une proportion inconnue, on centre l'intervalle sur la fréquence observée $f$, pas sur $p$ : faux.\n\n::: resultat\nVraies : le premier lot est compatible sans rien prouver ; le second est plus précis ; l'amplitude vaut environ $0{,}111$ avec $324$ graines.\n:::\n\n::: attention Erreur fréquente\nPrésenter une conclusion comme certaine : un échantillon permet de juger un modèle ou d'estimer une proportion, toujours avec un risque d'erreur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/176/x8_corrige.png",
+      "w": 385,
+      "h": 283
+     }
+    }
+   ]
+  }
+ ]
+}

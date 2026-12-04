@@ -1,0 +1,554 @@
+{
+ "notion": 164,
+ "titre": "Notion de liste",
+ "parties": [
+  "Qu’est-ce qu’une liste ?",
+  "Éléments et indices",
+  "Générer une liste",
+  "Parcourir une liste",
+  "Les listes en mathématiques",
+  "Erreurs fréquentes",
+  "Lire un programme qui manipule une liste"
+ ],
+ "quiz": [
+  {
+   "titre": "Éléments et indices",
+   "intro": "Longueur d'une liste, indices positifs et négatifs, erreur IndexError, suppression d'éléments, indices et rangs d'une suite.",
+   "duree": 8,
+   "parties": [
+    "Qu’est-ce qu’une liste ?",
+    "Éléments et indices"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Longueur d'une liste",
+     "partie": "Qu’est-ce qu’une liste ?",
+     "enonce": "La liste `[8, 3, 8, 5]` contient $3$ éléments, car la valeur $8$ n'y est comptée qu'une fois.",
+     "reponse": false,
+     "explication": "1. **Définition** : une liste est une suite finie et **ordonnée** de valeurs ; une même valeur peut y figurer plusieurs fois, à des places différentes.\n2. **Comptage** : les éléments sont $8$ (indice $0$), $3$ (indice $1$), $8$ (indice $2$) et $5$ (indice $3$) (figure).\n3. **Longueur** : `len([8, 3, 8, 5])` renvoie donc $4$.\n\n::: resultat\nFaux : la liste contient $4$ éléments ; les deux $8$ comptent chacun.\n:::\n\n::: attention Erreur fréquente\nConfondre une liste avec un ensemble de valeurs : dans une liste, chaque place compte, même si la valeur se répète. `len` compte les places, pas les valeurs différentes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/a1_corrige.png",
+      "w": 328,
+      "h": 160
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Lire un élément",
+     "partie": "Éléments et indices",
+     "enonce": "Les scores d'un joueur sont rangés dans une liste :\n\n```python\nS = [21, 34, 18, 27, 40, 25]\n```\n\nQue vaut `S[2] + S[-2]` ?",
+     "nature": "nombre",
+     "reponses": [
+      "58"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Indices positifs** : le premier élément a l'indice $0$, donc `S[2]` est le **troisième** élément : $18$.\n2. **Indices négatifs** : `S[-1]` est le dernier élément et `S[-2]` l'avant-dernier : $40$ (figure).\n3. **Somme** : $18 + 40 = 58$.\n\n::: resultat\n`S[2] + S[-2]` vaut $58$.\n:::\n\n::: attention Erreur fréquente\nCompter les indices à partir de $1$ : on prendrait pour `S[2]` le deuxième élément, $34$, et l'on trouverait $34 + 40 = 74$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/a2_corrige.png",
+      "w": 339,
+      "h": 129
+     }
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Indices positifs et négatifs",
+     "partie": "Éléments et indices",
+     "enonce": "On considère la liste `V = [6, 2, 9, 4, 7]`. Associer chaque écriture à ce qu'elle donne.",
+     "gauche": [
+      "`V[1]`",
+      "`V[-1]`",
+      "`V[len(V) - 2]`",
+      "`V[5]`"
+     ],
+     "droite": [
+      "$2$",
+      "$7$",
+      "$4$",
+      "une erreur `IndexError`"
+     ],
+     "explication": "1. **Indices** : $5$ éléments, donc des indices de $0$ à $4$, ou de $-5$ à $-1$ (figure).\n2. **`V[1]` et `V[-1]`** : le deuxième élément, $2$, et le dernier, $7$.\n3. **`V[len(V) - 2]`** : `len(V)` vaut $5$, c'est donc `V[3]`, soit $4$ (l'avant-dernier élément, comme `V[-2]`).\n4. **`V[5]`** : l'indice $5$ n'existe pas ; le programme s'arrête sur l'erreur `IndexError`.\n\n::: resultat\n`V[1]` → $2$ ; `V[-1]` → $7$ ; `V[len(V) - 2]` → $4$ ; `V[5]` → erreur `IndexError`.\n:::\n\n::: attention Erreur fréquente\nPrendre `V[5]` pour le dernier élément parce que la liste a $5$ éléments : le dernier indice est `len(V) - 1`, c'est-à-dire $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/a3_corrige.png",
+      "w": 348,
+      "h": 174
+     }
+    },
+    {
+     "id": "a4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Supprimer un élément",
+     "partie": "Éléments et indices",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nL = [6, 3, 9, 3, 1]\nL.remove(3)\nx = L.pop(1)\nL[0] = x\nprint(L)\n```",
+     "choix": [
+      "`[9, 3, 1]`",
+      "`[3, 9, 1]`",
+      "`[9, 1]`",
+      "`[9, 9, 3, 1]`"
+     ],
+     "bonne": 0,
+     "explication": "1. **`L.remove(3)`** : supprime la **première** valeur égale à $3$ ; `L` devient `[6, 9, 3, 1]` et les éléments suivants reculent d'un rang (figure).\n2. **`x = L.pop(1)`** : supprime l'élément d'**indice** $1$, c'est-à-dire $9$, et le renvoie : `x` vaut $9$ et `L` devient `[6, 3, 1]`.\n3. **`L[0] = x`** : remplace le premier élément par $9$ ; `L` vaut `[9, 3, 1]`.\n\n::: resultat\nLe programme affiche `[9, 3, 1]`.\n:::\n\n::: attention Erreur fréquente\nLire `L.remove(3)` comme « supprimer l'élément d'indice $3$ » : `remove` prend une **valeur**, alors que `pop` et `del` prennent un **indice**. Cette confusion conduit à `[3, 9, 1]`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/a4_corrige.png",
+      "w": 302,
+      "h": 316
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Indices et rangs d'une suite",
+     "partie": "Éléments et indices",
+     "enonce": "La liste `w` contient, dans l'ordre, les huit premiers termes $w_1$, $w_2$, …, $w_8$ de la suite définie pour $n \\geqslant 1$ par $w_n = 3n + 1$ :\n\n```python\nw = [4, 7, 10, 13, 16, 19, 22, 25]\n```\n\nCocher les affirmations justes.",
+     "choix": [
+      "`w[0]` est le terme $w_1$",
+      "`w[5]` vaut $19$ : c'est le terme $w_6$",
+      "Pour tout $n$, le terme $w_n$ est `w[n]`",
+      "Le terme $w_8$ s'obtient par `w[-1]`",
+      "`w[8]` vaut $w_8 = 25$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Décalage** : la suite commence au rang $1$, donc `w[0]` est $w_1$, `w[1]` est $w_2$… et, plus généralement, `w[n - 1]` est $w_n$ (figure). L'affirmation « $w_n$ est `w[n]` » est fausse.\n2. **`w[5]`** : c'est $w_6 = 3 \\times 6 + 1 = 19$ : juste.\n3. **Dernier terme** : `w[-1]` est le dernier élément, $w_8 = 25$ : juste.\n4. **`w[8]`** : $8$ éléments, donc des indices de $0$ à $7$ ; `w[8]` provoque une erreur `IndexError`.\n\n::: resultat\nAffirmations justes : `w[0]` est $w_1$ ; `w[5]` vaut $19$, c'est $w_6$ ; $w_8$ s'obtient par `w[-1]`.\n:::\n\n::: attention Erreur fréquente\nOublier le décalage quand la suite commence au rang $1$ : l'indice est égal au rang seulement si la liste commence par $u_0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/a5_corrige.png",
+      "w": 366,
+      "h": 178
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Générer et parcourir une liste",
+   "intro": "Liste en compréhension, ajouts successifs avec append, filtre, indice du plus petit élément, parcours par les éléments ou par les indices.",
+   "duree": 8,
+   "parties": [
+    "Générer une liste",
+    "Parcourir une liste"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Liste en compréhension",
+     "partie": "Générer une liste",
+     "enonce": "La liste `[3 * k for k in range(1, 5)]` vaut `[3, 6, 9, 12]`.",
+     "reponse": true,
+     "explication": "1. **Valeurs de `k`** : `range(1, 5)` donne $1$, $2$, $3$, $4$ ; la borne $5$ est exclue.\n2. **Expression** : pour chaque valeur de `k`, on calcule `3 * k` : $3$, $6$, $9$, $12$ (figure).\n\n::: resultat\nVrai : la liste vaut `[3, 6, 9, 12]`.\n:::\n\n::: attention Erreur fréquente\nAjouter une valeur pour `k = 5` (`[3, 6, 9, 12, 15]`) ou commencer à `k = 0` (`[0, 3, 6, 9]`) : `range(1, 5)` commence à $1$ et s'arrête à $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/b1_corrige.png",
+      "w": 284,
+      "h": 166
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Ajouts successifs",
+     "partie": "Générer une liste",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nv = [100]\nfor k in range(4):\n    v.append(v[-1] / 2 + 10)\nprint(v[-1])\n```",
+     "nature": "nombre",
+     "reponses": [
+      "25"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Départ** : `v = [100]`, la liste contient un seul élément.\n2. **Quatre tours** : à chaque tour, on ajoute à la fin `v[-1] / 2 + 10`, calculé à partir du **dernier** élément : $100 \\to 60 \\to 40 \\to 30 \\to 25$ (figure).\n3. **Longueur** : $1 + 4 = 5$ éléments ; `v[-1]` est le dernier, $25$.\n\n::: resultat\nLe programme affiche `25.0`, c'est-à-dire $25$ (la division `/` donne un nombre décimal).\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $30$ en croyant que la liste finale contient $4$ éléments : partir de `[100]` et faire $4$ ajouts donne $5$ éléments.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/b2_corrige.png",
+      "w": 323,
+      "h": 155
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Compréhension avec un filtre",
+     "partie": "Générer une liste",
+     "enonce": "On considère la liste `N = [7, 12, 5, 20, 9, 16]`. Que vaut la liste suivante ?\n\n```python\n[x - 5 for x in N if x > 8]\n```",
+     "choix": [
+      "`[7, 15, 4, 11]`",
+      "`[12, 20, 9, 16]`",
+      "`[2, 7, 0, 15, 4, 11]`",
+      "`[15, 11]`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Filtre** : on ne garde que les éléments `x` de `N` qui vérifient `x > 8` : $12$, $20$, $9$, $16$ ; $7$ et $5$ sont écartés (figure).\n2. **Expression** : on calcule `x - 5` pour chacun, dans l'ordre : $7$, $15$, $4$, $11$.\n\n::: resultat\nLa liste vaut `[7, 15, 4, 11]`.\n:::\n\n::: attention Erreur fréquente\nAppliquer le filtre au résultat `x - 5` au lieu de l'élément `x` : le test `x > 8` porte sur l'élément de `N`, avant le calcul. Sinon, on obtiendrait `[15, 11]`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/b3_corrige.png",
+      "w": 316,
+      "h": 144
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Indice du plus petit élément",
+     "partie": "Parcourir une liste",
+     "enonce": "Remettre dans l'ordre les lignes du programme qui affiche l'indice du plus petit élément d'une liste `L` non vide, puis cet élément.",
+     "etapes": [
+      "`imin = 0`",
+      "`for i in range(len(L)):`",
+      "`if L[i] < L[imin]:`",
+      "`imin = i`",
+      "`print(imin, L[imin])`"
+     ],
+     "explication": "1. **Initialisation** : avant la boucle, on suppose que le plus petit élément est le premier : `imin = 0`.\n2. **Parcours par les indices** : la position compte, d'où `for i in range(len(L)):`.\n3. **Comparaison** : si `L[i] < L[imin]`, on a trouvé plus petit, donc `imin = i`.\n4. **Affichage** : après la boucle (sans retrait), `print(imin, L[imin])`.\n\n```python\nimin = 0\nfor i in range(len(L)):\n    if L[i] < L[imin]:\n        imin = i\nprint(imin, L[imin])\n```\n\nAvec `L = [7, 4, 9, 2, 5]`, `imin` vaut successivement $0$, $1$, $1$, $3$, $3$ : le programme affiche `3 2` (figure).\n\n::: resultat\nOrdre : `imin = 0` ; `for i in range(len(L)):` ; `if L[i] < L[imin]:` ; `imin = i` ; `print(imin, L[imin])`.\n:::\n\n::: attention Erreur fréquente\nPlacer `imin = 0` dans la boucle : `imin` serait remis à $0$ à chaque tour. De même, un `print` placé dans la boucle afficherait un résultat à chaque tour au lieu du résultat final.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/b4_corrige.png",
+      "w": 345,
+      "h": 158
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Deux parcours",
+     "partie": "Parcourir une liste",
+     "enonce": "On considère la liste `L = [5, 9, 2, 9, 4]`. Cocher les affirmations justes.",
+     "choix": [
+      "Avec `for x in L:`, la variable `x` prend successivement les valeurs $5$, $9$, $2$, $9$, $4$",
+      "Avec `for i in range(len(L)):`, la variable `i` prend les valeurs de $0$ à $5$",
+      "Le programme du plus grand élément (test `L[i] > L[imax]`) trouve l'indice $1$",
+      "`sum(L) / len(L)` vaut $5{,}8$",
+      "Pour compter les éléments égaux à $9$, un parcours par les indices est obligatoire"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Parcours par les éléments** : `x` prend les valeurs de `L`, dans l'ordre : juste.\n2. **Parcours par les indices** : `len(L)` vaut $5$ et `range(5)` donne $0$ à $4$ : faux.\n3. **Plus grand élément** : le maximum $9$ est aux indices $1$ et $3$ ; avec le test strict `>`, `imax` passe à $1$, puis ne change plus au second $9$ : juste (figure).\n4. **Moyenne** : $\\dfrac{5 + 9 + 2 + 9 + 4}{5} = \\dfrac{29}{5} = 5{,}8$ : juste.\n5. **Compter** : seules les valeurs comptent, `for x in L:` suffit : faux.\n\n::: resultat\nAffirmations justes : `x` prend les valeurs $5$, $9$, $2$, $9$, $4$ ; l'indice trouvé pour le plus grand élément est $1$ ; la moyenne vaut $5{,}8$.\n:::\n\n::: attention Erreur fréquente\nCroire que `range(len(L))` va jusqu'à `len(L)` : la borne est exclue, le dernier indice est `len(L) - 1`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/b5_corrige.png",
+      "w": 270,
+      "h": 172
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Les listes en mathématiques",
+   "intro": "Le piège de append, tableau de valeurs, effectifs d'une simulation, coefficients directeurs de sécantes, tableau de suivi.",
+   "duree": 8,
+   "parties": [
+    "Les listes en mathématiques",
+    "Erreurs fréquentes",
+    "Lire un programme qui manipule une liste"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "append ne renvoie rien",
+     "partie": "Erreurs fréquentes",
+     "enonce": "Après les instructions suivantes, la variable `L` contient la liste `[1, 2, 3]`.\n\n```python\nL = [1, 2]\nL = L.append(3)\n```",
+     "reponse": false,
+     "explication": "1. **Effet de `append`** : `L.append(3)` ajoute bien $3$ à la fin de la liste, qui devient `[1, 2, 3]`.\n2. **Valeur renvoyée** : `append` modifie la liste mais ne **renvoie rien** : l'expression `L.append(3)` vaut `None` (figure).\n3. **Affectation** : `L = …` range ce `None` dans `L` ; la liste est perdue.\n\n::: resultat\nFaux : `L` vaut `None`. Il fallait écrire `L.append(3)` seul sur sa ligne.\n:::\n\n::: attention Erreur fréquente\nÉcrire `L = L.append(x)` par analogie avec `s = s + x` : un accumulateur numérique se réaffecte, alors qu'une liste se modifie par `append`, sans affectation.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/c1_corrige.png",
+      "w": 243,
+      "h": 260
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Tableau de valeurs",
+     "partie": "Les listes en mathématiques",
+     "enonce": "On tabule la fonction $g(x) = -x^2 + 3x + 2$ avec deux listes.\n\n```python\ndef g(x):\n    return -x**2 + 3*x + 2\n\nX = [-1 + 0.5*k for k in range(7)]\nY = [g(x) for x in X]\n```\n\nQue vaut `Y[3]` ?",
+     "nature": "nombre",
+     "reponses": [
+      "3,25"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Liste des abscisses** : `X[k]` vaut $-1 + 0{,}5k$, donc `X = [-1, -0.5, 0, 0.5, 1, 1.5, 2]` : les abscisses de $-1$ à $2$ avec un pas de $0{,}5$.\n2. **Correspondance** : `Y[i]` est l'image de `X[i]` ; or `X[3]` vaut $-1 + 0{,}5 \\times 3 = 0{,}5$ (figure).\n3. **Calcul** : $g(0{,}5) = -0{,}25 + 1{,}5 + 2 = 3{,}25$.\n\n::: resultat\n`Y[3]` vaut $3{,}25$ : c'est l'image de $0{,}5$.\n:::\n\n::: attention Erreur fréquente\nConfondre l'indice et l'abscisse : `Y[3]` n'est pas $g(3)$ (qui vaut $2$), c'est l'image de l'abscisse rangée à l'indice $3$, c'est-à-dire $0{,}5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/c2_corrige.png",
+      "w": 216,
+      "h": 272
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Effectifs d'une simulation",
+     "partie": "Les listes en mathématiques",
+     "enonce": "Une roue est partagée en $5$ secteurs identiques, numérotés de $1$ à $5$ (figure). On simule $300$ lancers :\n\n```python\nfrom random import randint\nR = []\nfor k in range(300):\n    R.append(randint(1, 5))\nE = [0, 0, 0, 0, 0]\nfor x in R:\n    E[x - 1] = E[x - 1] + 1\n```\n\nÀ une exécution, on obtient `E = [58, 63, 61, 52, 66]`. Que représente `E[2] / len(R)` ?",
+     "figure": {
+      "src": "/quiz/164/c3_enonce.png",
+      "w": 160,
+      "h": 172
+     },
+     "choix": [
+      "la fréquence du secteur $3$, environ $0{,}203$",
+      "la fréquence du secteur $2$, soit $0{,}21$",
+      "l'effectif du secteur $3$, soit $61$",
+      "la fréquence du troisième lancer"
+     ],
+     "bonne": 0,
+     "explication": "1. **Liste `R`** : elle contient les $300$ résultats, donc `len(R)` vaut $300$.\n2. **Liste `E`** : le secteur `x` est compté à l'indice `x - 1` ; `E[2]` est donc l'effectif du secteur $3$ : $61$ (figure).\n3. **Fréquence** : effectif divisé par le nombre de lancers : $\\dfrac{61}{300} \\approx 0{,}203$, proche de $\\dfrac{1}{5} = 0{,}2$.\n\n::: resultat\n`E[2] / len(R)` est la fréquence du secteur $3$ : environ $0{,}203$.\n:::\n\n::: attention Erreur fréquente\nLire `E[2]` comme l'effectif du secteur $2$ : avec `E[x - 1]`, l'indice est décalé d'un rang ; le secteur $2$ est compté à l'indice $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/c3_corrige.png",
+      "w": 342,
+      "h": 284
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Coefficients directeurs des sécantes",
+     "partie": "Les listes en mathématiques",
+     "enonce": "Soit $f(x) = x^3$, $A$ le point de sa courbe d'abscisse $1$ et $M$ celui d'abscisse $1 + h$. On calcule :\n\n```python\ndef taux(h):\n    return ((1 + h)**3 - 1) / h\n\nH = [1, 0.5, 0.1, 0.01]\nP = [taux(h) for h in H]\n```\n\nAssocier chaque valeur de `h` au coefficient directeur de la sécante $(AM)$.",
+     "gauche": [
+      "`h = 1`",
+      "`h = 0.5`",
+      "`h = 0.1`",
+      "`h = 0.01`"
+     ],
+     "droite": [
+      "$7$",
+      "$4{,}75$",
+      "environ $3{,}31$",
+      "environ $3{,}03$"
+     ],
+     "explication": "1. **Développement** : $(1 + h)^3 = 1 + 3h + 3h^2 + h^3$, donc, pour $h \\neq 0$, $\\dfrac{(1 + h)^3 - 1}{h} = 3 + 3h + h^2$.\n2. **Valeurs** : $h = 1$ donne $7$ ; $h = 0{,}5$ donne $3 + 1{,}5 + 0{,}25 = 4{,}75$ ; $h = 0{,}1$ donne $3{,}31$ ; $h = 0{,}01$ donne $3{,}0301$.\n3. **Interprétation** : quand $h$ se rapproche de $0$, les coefficients directeurs se rapprochent de $3$ : la sécante $(AM)$ se rapproche de la tangente en $A$, et $f'(1) = 3$ (figure).\n\n::: resultat\n`h = 1` → $7$ ; `h = 0.5` → $4{,}75$ ; `h = 0.1` → environ $3{,}31$ ; `h = 0.01` → environ $3{,}03$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{f(1 + h)}{h}$ en oubliant de retrancher $f(1)$ : le coefficient directeur de $(AM)$ est le taux de variation $\\dfrac{f(1 + h) - f(1)}{h}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/c4_corrige.png",
+      "w": 311,
+      "h": 348
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Tableau de suivi",
+     "partie": "Lire un programme qui manipule une liste",
+     "enonce": "On exécute le programme suivant.\n\n```python\nL = [1]\nfor k in range(1, 5):\n    L.append(L[-1] * k + 1)\n```\n\nCocher les affirmations justes.",
+     "choix": [
+      "La boucle fait $4$ tours",
+      "À la fin, `len(L)` vaut $4$",
+      "À la fin, `L[3]` vaut $16$",
+      "Au premier tour, `k` vaut $0$",
+      "À la fin, `L[-1]` vaut $65$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Tours** : `range(1, 5)` donne `k` égal à $1$, $2$, $3$, $4$ : $4$ tours, et au premier tour `k` vaut $1$, pas $0$.\n2. **Tableau de suivi** (figure) : pour `k = 1`, on ajoute $1 \\times 1 + 1 = 2$ ; pour `k = 2`, $2 \\times 2 + 1 = 5$ ; pour `k = 3`, $5 \\times 3 + 1 = 16$ ; pour `k = 4`, $16 \\times 4 + 1 = 65$.\n3. **Liste finale** : `L = [1, 2, 5, 16, 65]`, soit $1 + 4 = 5$ éléments ; `L[3]` vaut $16$ et `L[-1]` vaut $65$.\n\n::: resultat\nAffirmations justes : la boucle fait $4$ tours ; `L[3]` vaut $16$ ; `L[-1]` vaut $65$.\n:::\n\n::: attention Erreur fréquente\nOublier l'élément de départ : $4$ ajouts à une liste de longueur $1$ donnent une liste de longueur $1 + 4 = 5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/c5_corrige.png",
+      "w": 342,
+      "h": 212
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les rebonds d'une balle",
+   "intro": "Une épreuve en 8 questions : construire la liste des hauteurs, lire ses éléments, l'écrire en compréhension, calculer une distance, filtrer et étudier les quotients.",
+   "duree": 30,
+   "parties": [
+    "Éléments et indices",
+    "Générer une liste",
+    "Parcourir une liste",
+    "Les listes en mathématiques",
+    "Lire un programme qui manipule une liste"
+   ],
+   "contexte": "Une balle est lâchée d'une hauteur de $200$ cm au-dessus d'un sol horizontal. Après chaque rebond, elle remonte à $80\\,\\%$ de la hauteur précédente (figure : hauteur de la balle au cours du temps).\n\nOn note $h_0 = 200$ et $h_n$ la hauteur, en cm, atteinte après le $n$-ième rebond : pour tout entier naturel $n$, $h_{n+1} = 0{,}8\\,h_n$. On range ces hauteurs, dans l'ordre, dans une liste `H` qui commence par $h_0$.",
+   "contexte_figure": {
+    "src": "/quiz/164/ex_enonce.png",
+    "w": 377,
+    "h": 220
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Construire la liste",
+     "partie": "Générer une liste",
+     "enonce": "On complète le programme suivant pour que `H` contienne $h_0$, $h_1$, …, $h_5$.\n\n```python\nH = [200]\nfor k in range(5):\n    ...\n```\n\nQuelle instruction faut-il écrire à la place des points de suspension ?",
+     "choix": [
+      "`H.append(0.8 * H[-1])`",
+      "`H.append(0.8 * H[0])`",
+      "`H = H.append(0.8 * H[-1])`",
+      "`H.append(0.2 * H[-1])`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Relation de récurrence** : $h_{n+1} = 0{,}8\\,h_n$ ; chaque hauteur se calcule à partir de la **précédente**.\n2. **Dernier élément** : la hauteur précédente est le dernier élément ajouté, `H[-1]` ; avec `H[0]`, on repartirait toujours de $200$ (figure).\n3. **Ajout** : `H.append(0.8 * H[-1])` ajoute la nouvelle hauteur à la fin de la liste, sans affectation.\n\n::: resultat\nIl faut écrire `H.append(0.8 * H[-1])`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `H = H.append(…)` : `append` ne renvoie rien, `H` vaudrait `None` dès le premier tour et le tour suivant provoquerait une erreur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/x1_corrige.png",
+      "w": 364,
+      "h": 162
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dernier élément",
+     "partie": "Éléments et indices",
+     "enonce": "Une fois le programme de la question 1 exécuté, le dernier élément de la liste `H` s'écrit `H[6]`.",
+     "reponse": false,
+     "explication": "1. **Longueur** : `H` contient $h_0$, $h_1$, …, $h_5$, soit $1 + 5 = 6$ éléments.\n2. **Indices** : ils vont de $0$ à $5$ ; le dernier élément est `H[5]`, ou `H[-1]` (figure).\n3. **`H[6]`** : cet indice n'existe pas ; `print(H[6])` provoquerait une erreur `IndexError`.\n\n::: resultat\nFaux : le dernier élément est `H[5]`, c'est-à-dire `H[-1]` ; `H[6]` n'existe pas.\n:::\n\n::: attention Erreur fréquente\nCroire que le dernier indice est égal au nombre d'éléments : avec $6$ éléments, le dernier indice est $6 - 1 = 5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/x2_corrige.png",
+      "w": 350,
+      "h": 148
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Suivre la liste tour par tour",
+     "partie": "Lire un programme qui manipule une liste",
+     "enonce": "Après le programme de la question 1, que vaut `H[3]` ? Donner la valeur exacte, en cm.",
+     "nature": "nombre",
+     "reponses": [
+      "102,4"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Départ** : `H = [200]`, donc `H[0]` vaut $h_0 = 200$.\n2. **Tableau de suivi** : chaque tour ajoute $0{,}8$ fois le dernier élément : $160$ (indice $1$), puis $128$ (indice $2$), puis $102{,}4$ (indice $3$) (figure).\n3. **Indice et rang** : la liste commence par $h_0$, donc `H[3]` est $h_3 = 200 \\times 0{,}8^3 = 102{,}4$.\n\n::: resultat\n`H[3]` vaut $102{,}4$ cm : c'est la hauteur atteinte après le troisième rebond.\n:::\n\n::: attention Erreur fréquente\nPrendre pour `H[3]` le troisième élément, $128$ : le premier élément a l'indice $0$ ; `H[3]` est le **quatrième** élément.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/x3_corrige.png",
+      "w": 262,
+      "h": 237
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Écrire la liste en compréhension",
+     "partie": "Générer une liste",
+     "enonce": "Pour tout entier naturel $n$, $h_n = 200 \\times 0{,}8^n$. Quelle écriture en compréhension donne la même liste `H` que le programme de la question 1 ?",
+     "choix": [
+      "`[200 * 0.8**n for n in range(6)]`",
+      "`[200 * 0.8**n for n in range(5)]`",
+      "`[200 * 0.8 * n for n in range(6)]`",
+      "`[0.8 * 200**n for n in range(6)]`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule explicite** : $h_n = 200 \\times 0{,}8^n$ se calcule directement à partir de $n$ : l'écriture en compréhension convient.\n2. **Nombre de termes** : il faut $h_0$ à $h_5$, soit $6$ valeurs de `n` : `range(6)`.\n3. **Puissance** : en Python, $0{,}8^n$ s'écrit `0.8**n` ; `0.8 * n` serait un produit.\n\n::: resultat\n`[200 * 0.8**n for n in range(6)]` donne la même liste.\n:::\n\n::: attention Erreur fréquente\nÉcrire `range(5)` parce que la boucle de la question 1 fait $5$ tours : cette boucle part de `[200]` et ajoute $5$ termes, alors que la compréhension doit produire les $6$ termes.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Distance parcourue",
+     "partie": "Parcourir une liste",
+     "enonce": "On calcule la distance totale, en cm, parcourue par la balle depuis le lâcher jusqu'à ce qu'elle touche le sol pour la sixième fois.\n\n```python\nd = H[0]\nfor i in range(1, len(H)):\n    d = d + 2 * H[i]\nprint(round(d, 1))\n```\n\nQuelle valeur affiche ce programme ?",
+     "nature": "nombre",
+     "reponses": [
+      "1275,7"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.05,
+     "explication": "1. **Trajet** : la balle descend de $h_0 = 200$ cm jusqu'au premier contact ; ensuite, pour chaque rebond $i$ de $1$ à $5$, elle monte de $h_i$ puis redescend de $h_i$, soit $2h_i$, jusqu'au contact suivant (figure).\n2. **Accumulateur** : `d` part de `H[0]` ; la boucle par les indices de $1$ à $5$ ajoute `2 * H[i]`.\n3. **Calcul** : $200 + 2 \\times (160 + 128 + 102{,}4 + 81{,}92 + 65{,}536)$ $= 200 + 2 \\times 537{,}856$ $= 1\\,275{,}712$.\n\n::: resultat\nLe programme affiche `1275.7` : la balle parcourt environ $1\\,275{,}7$ cm.\n:::\n\n::: attention Erreur fréquente\nOublier que chaque rebond compte deux fois (montée et descente) : on trouverait $200 + 537{,}856 \\approx 737{,}9$ cm. À l'inverse, doubler aussi $h_0$ donne $1\\,475{,}7$ cm : la balle est lâchée, elle ne monte pas d'abord à $200$ cm.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/x5_corrige.png",
+      "w": 377,
+      "h": 330
+     }
+    },
+    {
+     "id": "x6",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire la liste",
+     "partie": "Éléments et indices",
+     "enonce": "On reprend la liste `H` de la question 1 (six éléments). Associer chaque écriture à sa valeur.",
+     "gauche": [
+      "`len(H)`",
+      "`H[-2]`",
+      "`min(H)`",
+      "`sum(H) / len(H)`"
+     ],
+     "droite": [
+      "$6$",
+      "$81{,}92$",
+      "$65{,}536$",
+      "environ $122{,}98$"
+     ],
+     "explication": "1. **`len(H)`** : $h_0$ à $h_5$, soit $6$ éléments.\n2. **`H[-2]`** : l'avant-dernier élément, $h_4 = 200 \\times 0{,}8^4 = 81{,}92$.\n3. **`min(H)`** : les hauteurs diminuent, donc le plus petit élément est le dernier, $h_5 = 65{,}536$.\n4. **Moyenne** : la somme vaut $737{,}856$, donc $\\dfrac{737{,}856}{6} = 122{,}976 \\approx 122{,}98$.\n\nPython affiche par exemple `81.92000000000002` pour `H[-2]` : les calculs sur les nombres décimaux sont approchés.\n\n::: resultat\n`len(H)` → $6$ ; `H[-2]` → $81{,}92$ ; `min(H)` → $65{,}536$ ; `sum(H) / len(H)` → environ $122{,}98$.\n:::\n\n::: attention Erreur fréquente\nPrendre `H[-2]` pour le deuxième élément ($160$) : les indices négatifs comptent à partir de la fin ; `H[-1]` est le dernier élément et `H[-2]` l'avant-dernier.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Filtrer la liste",
+     "partie": "Générer une liste",
+     "enonce": "On prolonge la liste jusqu'à $h_{10}$ en remplaçant `range(5)` par `range(10)` dans le programme de la question 1, puis on exécute :\n\n```python\nG = [x for x in H if x > 50]\nprint(len(G))\n```\n\nQu'affiche ce programme ?",
+     "choix": [
+      "$7$",
+      "$6$",
+      "$8$",
+      "$11$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Liste prolongée** : `H` contient $h_0$ à $h_{10}$, soit $11$ éléments, de $200$ à environ $21{,}5$.\n2. **Filtre** : on garde les hauteurs strictement supérieures à $50$ : $200$ ; $160$ ; $128$ ; $102{,}4$ ; $81{,}92$ ; $65{,}536$ ; $52{,}4288$. Ensuite, $h_7 \\approx 41{,}9$ est inférieure à $50$, et les suivantes aussi (figure).\n3. **Longueur** : `G` contient $7$ éléments.\n\n::: resultat\nLe programme affiche `7`.\n:::\n\n::: attention Erreur fréquente\nRépondre $6$ en ne comptant que les rebonds : la liste `H` contient aussi la hauteur du lâcher, $h_0 = 200$, qui passe le filtre. Six rebonds dépassent $50$ cm, mais `G` contient $7$ éléments.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/x7_corrige.png",
+      "w": 332,
+      "h": 277
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Étudier les quotients",
+     "partie": "Les listes en mathématiques",
+     "enonce": "Pour étudier la liste `H` de la question 1 (six éléments), on calcule :\n\n```python\nn = len(H)\nQ = [H[i + 1] / H[i]\n     for i in range(n - 1)]\n```\n\nCocher les affirmations justes.",
+     "choix": [
+      "Chaque élément de `Q` vaut $0{,}8$, aux arrondis de calcul près",
+      "`Q` contient autant d'éléments que `H`",
+      "Avec `range(n)` à la place de `range(n - 1)`, le programme s'arrêterait sur une erreur `IndexError`",
+      "Les points de coordonnées $(n\\,;h_n)$ sont alignés",
+      "Les hauteurs diminuent et semblent se rapprocher de $0$ : la liste permet de le conjecturer, pas de le démontrer"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Quotients** : `Q[i]` vaut $\\dfrac{h_{i+1}}{h_i} = 0{,}8$ pour chaque `i` ; Python affiche par exemple `0.8000000000000002` pour l'un d'eux, car les calculs sur les décimaux sont approchés : juste.\n2. **Longueur** : `i` va de $0$ à $n - 2 = 4$, donc `Q` contient $5$ éléments, un de moins que `H` : faux.\n3. **Borne** : avec `range(n)`, le dernier tour calcule `H[6]`, qui n'existe pas : erreur `IndexError`, juste.\n4. **Nuage** : les écarts $h_{n+1} - h_n$ valent $-40$, $-32$, $-25{,}6$… et ne sont pas constants ; les points ne sont pas alignés (figure). C'est le **quotient** qui est constant : la suite est géométrique.\n5. **Conjecture** : les termes calculés diminuent vers $0$ ; une liste finie de valeurs permet de conjecturer, elle ne démontre rien : juste.\n\n::: resultat\nAffirmations justes : chaque quotient vaut $0{,}8$ ; `range(n)` provoquerait une erreur `IndexError` ; la liste permet de conjecturer que les hauteurs se rapprochent de $0$.\n:::\n\n::: attention Erreur fréquente\nConfondre suite arithmétique et suite géométrique : des points alignés correspondent à une différence constante ; ici, c'est le quotient de deux termes consécutifs qui est constant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/164/x8_corrige.png",
+      "w": 396,
+      "h": 302
+     }
+    }
+   ]
+  }
+ ]
+}

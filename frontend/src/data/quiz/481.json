@@ -1,0 +1,570 @@
+{
+ "notion": 481,
+ "titre": "Avancement et bilan de matière",
+ "parties": [
+  "Décrire l’évolution d’un système",
+  "L’avancement d’une réaction",
+  "Avancement maximal et réactif limitant",
+  "Avancement final : transformation totale ou non totale",
+  "Prévoir l’état final avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "État initial, état final et avancement",
+   "intro": "Des molécules qui réagissent, les ions spectateurs, quantités consommées et formées, un tableau d'avancement en millimoles.",
+   "duree": 8,
+   "parties": [
+    "Décrire l’évolution d’un système",
+    "L’avancement d’une réaction"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Des molécules qui réagissent",
+     "partie": "Décrire l’évolution d’un système",
+     "enonce": "Dans un moteur de fusée, le dihydrogène brûle dans le dioxygène : $\\ce{2 H2 + O2 -> 2 H2O}$. Un système initial contient $6$ molécules de dihydrogène et $2$ molécules de dioxygène (figure). Que contient-il dans l'état final ?",
+     "figure": {
+      "src": "/quiz/481/a1_enonce.png",
+      "w": 232,
+      "h": 141
+     },
+     "choix": [
+      "$2$ molécules de dihydrogène et $4$ molécules d'eau",
+      "$4$ molécules d'eau seulement",
+      "$4$ molécules de dihydrogène et $2$ molécules d'eau",
+      "$2$ molécules de dioxygène et $6$ molécules d'eau"
+     ],
+     "bonne": 0,
+     "explication": "1. **Proportions** : l'équation indique qu'une molécule de dioxygène réagit avec **deux** molécules de dihydrogène.\n2. **Le dioxygène s'épuise** : les $2$ molécules de dioxygène consomment $2 \\times 2 = 4$ molécules de dihydrogène ; il en reste $6 - 4 = 2$.\n3. **Produit** : chaque molécule de dioxygène donne deux molécules d'eau : $2 \\times 2 = 4$ molécules d'eau (figure).\n4. **Contrôle** : $12$ atomes d'hydrogène et $4$ atomes d'oxygène avant comme après.\n\n::: resultat\nÉtat final : $2$ molécules de dihydrogène et $4$ molécules d'eau ; il ne reste plus de dioxygène.\n:::\n\n::: attention Erreur fréquente\nFaire réagir les molécules « une pour une » : ce sont les nombres stœchiométriques qui fixent les proportions, ici deux $\\ce{H2}$ pour un $\\ce{O2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/a1_corrige.png",
+      "w": 326,
+      "h": 226
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Ions spectateurs",
+     "partie": "Décrire l’évolution d’un système",
+     "enonce": "On mélange une solution de chlorure de baryum ($\\ce{Ba^2+}$, $\\ce{Cl-}$) et une solution de sulfate de sodium ($\\ce{Na+}$, $\\ce{SO4^2-}$). Un précipité blanc de sulfate de baryum se forme : $\\ce{Ba^2+ + SO4^2- -> BaSO4}$. Les ions chlorure et les ions sodium sont des réactifs de cette transformation.",
+     "reponse": false,
+     "explication": "1. **Équation** : seuls $\\ce{Ba^2+}$ et $\\ce{SO4^2-}$ y figurent ; ce sont les réactifs.\n2. **Ions chlorure et sodium** : ils sont présents avant et après, en même quantité (figure) : ils ne réagissent pas.\n3. **Nom** : ce sont des espèces **spectatrices** ; elles n'apparaissent pas dans l'équation.\n\n::: resultat\nFaux : $\\ce{Cl-}$ et $\\ce{Na+}$ sont des ions **spectateurs** ; ils ne sont pas consommés.\n:::\n\n::: attention Erreur fréquente\nPenser que toutes les espèces versées réagissent : on ne garde dans l'équation que celles dont la quantité change.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/a2_corrige.png",
+      "w": 370,
+      "h": 190
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Quantité consommée",
+     "partie": "L’avancement d’une réaction",
+     "enonce": "Dans une serre, la photosynthèse transforme le dioxyde de carbone : $\\ce{6 CO2 + 6 H2O -> C6H12O6 + 6 O2}$. Quelle quantité de dioxyde de carbone a été consommée quand l'avancement vaut $x = 0{,}050\\ \\mathrm{mol}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,30"
+     ],
+     "tolerance": 0.005,
+     "unite": "mol",
+     "placeholder": "quantité de CO2",
+     "explication": "1. **Définition** : quand l'avancement vaut $x$, il a disparu $a\\,x$ mole d'un réactif de nombre stœchiométrique $a$.\n2. **Nombre stœchiométrique** : $a = 6$ pour $\\ce{CO2}$.\n3. **Calcul** : $6\\,x = 6 \\times 0{,}050 = 0{,}30\\ \\mathrm{mol}$ (figure).\n\n::: resultat\n$0{,}30\\ \\mathrm{mol}$ de dioxyde de carbone ont été consommées.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}050\\ \\mathrm{mol}$ : l'avancement n'est égal à la quantité consommée que pour un nombre stœchiométrique égal à $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/a3_corrige.png",
+      "w": 375,
+      "h": 129
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quantités en cours de transformation",
+     "partie": "L’avancement d’une réaction",
+     "enonce": "Pour fabriquer l'acide nitrique, on oxyde l'ammoniac : $\\ce{4 NH3 + 5 O2 -> 4 NO + 6 H2O}$. On part de $2{,}0\\ \\mathrm{mol}$ d'ammoniac et de $3{,}0\\ \\mathrm{mol}$ de dioxygène, sans produit. Associer chaque espèce à sa quantité de matière (en mol) quand l'avancement vaut $x$.",
+     "gauche": [
+      "$\\ce{NH3}$",
+      "$\\ce{O2}$",
+      "$\\ce{NO}$",
+      "$\\ce{H2O}$"
+     ],
+     "droite": [
+      "$2{,}0 - 4x$",
+      "$3{,}0 - 5x$",
+      "$4x$",
+      "$6x$"
+     ],
+     "explication": "1. **Réactifs** : on retire $a\\,x$ à la quantité initiale : $n(\\ce{NH3}) = 2{,}0 - 4x$ et $n(\\ce{O2}) = 3{,}0 - 5x$.\n2. **Produits** : absents au départ, on ajoute $c\\,x$ : $n(\\ce{NO}) = 4x$ et $n(\\ce{H2O}) = 6x$.\n3. **Tableau** : une ligne par espèce, la colonne « en cours » regroupe ces expressions (figure).\n\n::: resultat\n$\\ce{NH3}$ : $2{,}0 - 4x$ ; $\\ce{O2}$ : $3{,}0 - 5x$ ; $\\ce{NO}$ : $4x$ ; $\\ce{H2O}$ : $6x$.\n:::\n\n::: attention Erreur fréquente\nOublier le nombre stœchiométrique devant $x$ et écrire $3{,}0 - x$ : le dioxygène disparaît cinq fois plus vite que l'avancement ne progresse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/a4_corrige.png",
+      "w": 382,
+      "h": 164
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un tableau en millimoles",
+     "partie": "L’avancement d’une réaction",
+     "enonce": "On verse $10{,}0\\ \\mathrm{mL}$ de soude ($\\ce{HO-}$ à $0{,}50\\ \\mathrm{mol\\cdot L^{-1}}$) dans $15{,}0\\ \\mathrm{mL}$ de sulfate de cuivre ($\\ce{Cu^2+}$ à $0{,}20\\ \\mathrm{mol\\cdot L^{-1}}$). Un précipité bleu se forme : $\\ce{Cu^2+ + 2 HO- -> Cu(OH)2}$. Quelles affirmations sont justes ?",
+     "choix": [
+      "$n_0(\\ce{Cu^2+}) = 3{,}0\\ \\mathrm{mmol}$",
+      "Quand $x = 1{,}0\\ \\mathrm{mmol}$, il reste $3{,}0\\ \\mathrm{mmol}$ d'ions hydroxyde",
+      "En cours de transformation, $n(\\ce{HO-}) = 5{,}0 - x$ (en mmol)",
+      "Quand $x = 2{,}0\\ \\mathrm{mmol}$, il s'est formé $2{,}0\\ \\mathrm{mmol}$ d'hydroxyde de cuivre",
+      "Avec $c$ en $\\mathrm{mol\\cdot L^{-1}}$ et $V$ en $\\mathrm{mL}$, le produit $c \\times V$ donne $n$ en moles"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Ions cuivre(II)** : $0{,}20 \\times 15{,}0 = 3{,}0\\ \\mathrm{mmol}$ : juste.\n2. **Ions hydroxyde à $x = 1{,}0$** : $n_0 = 0{,}50 \\times 10{,}0 = 5{,}0\\ \\mathrm{mmol}$, puis $5{,}0 - 2 \\times 1{,}0 = 3{,}0\\ \\mathrm{mmol}$ : juste.\n3. **Expression** : le nombre stœchiométrique de $\\ce{HO-}$ vaut $2$ : $n(\\ce{HO-}) = 5{,}0 - 2x$, pas $5{,}0 - x$ : faux.\n4. **Produit** : $n(\\ce{Cu(OH)2}) = x = 2{,}0\\ \\mathrm{mmol}$ : juste (tableau en figure).\n5. **Unités** : $\\mathrm{mol\\cdot L^{-1}} \\times \\mathrm{mL}$ donne des **millimoles** : faux.\n\n::: resultat\nJustes : $n_0(\\ce{Cu^2+}) = 3{,}0\\ \\mathrm{mmol}$ ; il reste $3{,}0\\ \\mathrm{mmol}$ de $\\ce{HO-}$ à $x = 1{,}0\\ \\mathrm{mmol}$ ; $2{,}0\\ \\mathrm{mmol}$ de précipité à $x = 2{,}0\\ \\mathrm{mmol}$.\n:::\n\n::: attention Erreur fréquente\nMélanger moles et millimoles dans un même tableau : on choisit une unité, ici la millimole, et on la garde pour toutes les espèces.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/a5_corrige.png",
+      "w": 337,
+      "h": 142
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Réactif limitant et état final",
+   "intro": "Trouver le réactif limitant, reconnaître un mélange stœchiométrique, masse de précipité, la méthode pas à pas, la cartouche de butane.",
+   "duree": 8,
+   "parties": [
+    "L’avancement d’une réaction",
+    "Avancement maximal et réactif limitant"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Trouver le réactif limitant",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "L'aluminium brûle dans le dioxygène : $\\ce{4 Al + 3 O2 -> 2 Al2O3}$. On part de $0{,}60\\ \\mathrm{mol}$ d'aluminium et de $0{,}60\\ \\mathrm{mol}$ de dioxygène ; la transformation est totale. Réactif limitant et avancement maximal :",
+     "choix": [
+      "l'aluminium ; $x_{\\max} = 0{,}15\\ \\mathrm{mol}$",
+      "le dioxygène ; $x_{\\max} = 0{,}20\\ \\mathrm{mol}$",
+      "aucun : les quantités sont égales, le mélange est stœchiométrique",
+      "l'aluminium ; $x_{\\max} = 0{,}60\\ \\mathrm{mol}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Aluminium** : $0{,}60 - 4x = 0$ donne $x = 0{,}15\\ \\mathrm{mol}$.\n2. **Dioxygène** : $0{,}60 - 3x = 0$ donne $x = 0{,}20\\ \\mathrm{mol}$.\n3. **Comparaison** : la plus petite valeur est $0{,}15\\ \\mathrm{mol}$ ; l'aluminium s'épuise le premier (figure).\n\n::: resultat\nL'aluminium est limitant : $x_{\\max} = 0{,}15\\ \\mathrm{mol}$ ; il reste $0{,}60 - 3 \\times 0{,}15 = 0{,}15\\ \\mathrm{mol}$ de dioxygène.\n:::\n\n::: attention Erreur fréquente\nConclure à un mélange stœchiométrique parce que les quantités sont égales : il faut comparer $\\dfrac{n_0}{a}$, ici $\\dfrac{0{,}60}{4}$ et $\\dfrac{0{,}60}{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/b1_corrige.png",
+      "w": 292,
+      "h": 160
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Mélange stœchiométrique",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "Le cuivre chauffé à l'air noircit : $\\ce{2 Cu + O2 -> 2 CuO}$. On chauffe $0{,}40\\ \\mathrm{mol}$ de cuivre avec $0{,}20\\ \\mathrm{mol}$ de dioxygène ; la transformation est totale. Le cuivre, deux fois plus abondant, est en excès dans l'état final.",
+     "reponse": false,
+     "explication": "1. **Cuivre** : $0{,}40 - 2x = 0$ donne $x = 0{,}20\\ \\mathrm{mol}$.\n2. **Dioxygène** : $0{,}20 - x = 0$ donne aussi $x = 0{,}20\\ \\mathrm{mol}$.\n3. **Conclusion** : $\\dfrac{0{,}40}{2} = \\dfrac{0{,}20}{1}$ : les deux réactifs disparaissent en même temps ; il ne reste que $0{,}40\\ \\mathrm{mol}$ d'oxyde de cuivre (figure).\n\n::: resultat\nFaux : le mélange est **stœchiométrique** ; aucun réactif n'est en excès.\n:::\n\n::: attention Erreur fréquente\nCroire que le réactif le plus abondant est forcément en excès : l'équation demande justement deux atomes de cuivre pour une molécule de dioxygène.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/b2_corrige.png",
+      "w": 318,
+      "h": 169
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Masse de précipité",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "On mélange $25{,}0\\ \\mathrm{mL}$ de chlorure de baryum ($\\ce{Ba^2+}$ à $0{,}10\\ \\mathrm{mol\\cdot L^{-1}}$) et $10{,}0\\ \\mathrm{mL}$ de sulfate de sodium ($\\ce{SO4^2-}$ à $0{,}20\\ \\mathrm{mol\\cdot L^{-1}}$). La précipitation $\\ce{Ba^2+ + SO4^2- -> BaSO4}$ est totale. Quelle masse de sulfate de baryum obtient-on ? Donnée : $M(\\ce{BaSO4}) = 233{,}4\\ \\mathrm{g\\cdot mol^{-1}}$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,467"
+     ],
+     "tolerance": 0.004,
+     "unite": "g",
+     "placeholder": "masse de précipité",
+     "explication": "1. **Quantités initiales** (en mmol) : $n_0(\\ce{Ba^2+}) = 0{,}10 \\times 25{,}0 = 2{,}5$ et $n_0(\\ce{SO4^2-}) = 0{,}20 \\times 10{,}0 = 2{,}0$.\n2. **Hypothèses** : $2{,}5 - x = 0$ donne $2{,}5$ ; $2{,}0 - x = 0$ donne $2{,}0$ : $x_{\\max} = 2{,}0\\ \\mathrm{mmol}$, les ions sulfate sont limitants.\n3. **Précipité** : $n(\\ce{BaSO4}) = x_{\\max}$ $= 2{,}0 \\times 10^{-3}\\ \\mathrm{mol}$ (figure).\n4. **Masse** : $m = n \\times M$ $= 2{,}0 \\times 10^{-3} \\times 233{,}4$ $\\approx 0{,}467\\ \\mathrm{g}$.\n\n::: resultat\nOn obtient environ $0{,}467\\ \\mathrm{g}$ de sulfate de baryum.\n:::\n\n::: attention Erreur fréquente\nPrendre la quantité d'ions baryum, $2{,}5\\ \\mathrm{mmol}$ (et trouver $0{,}584\\ \\mathrm{g}$) : la masse de précipité est fixée par le réactif **limitant**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/b3_corrige.png",
+      "w": 286,
+      "h": 156
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Prévoir l'état final pas à pas",
+     "partie": "L’avancement d’une réaction",
+     "enonce": "On veut prévoir l'état final de la combustion du butane d'une cartouche de gaz. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Écrire l'équation ajustée : $\\ce{2 C4H10 + 13 O2}$ $\\ce{-> 8 CO2 + 10 H2O}$",
+      "Calculer les quantités initiales des réactifs",
+      "Dresser le tableau : $n_0 - a\\,x$ pour un réactif, $c\\,x$ pour un produit",
+      "Résoudre $n_0 - a\\,x = 0$ pour chaque réactif et garder la plus petite valeur : $x_{\\max}$",
+      "Remplacer $x$ par $x_{\\max}$ dans chaque ligne du tableau"
+     ],
+     "explication": "1. **Équation** : sans équation ajustée, on ne connaît pas les proportions.\n2. **Quantités initiales** : à partir des masses, des volumes ou des concentrations.\n3. **Tableau** : il exprime chaque quantité en fonction de $x$.\n4. **Avancement maximal** : la plus petite des valeurs $\\dfrac{n_0}{a}$ (figure).\n5. **État final** : on remplace $x$ par $x_{\\max}$.\n\n::: resultat\nOrdre : équation, quantités initiales, tableau, $x_{\\max}$, état final.\n:::\n\n::: attention Erreur fréquente\nChercher le réactif limitant avant d'avoir ajusté l'équation : avec de mauvais nombres stœchiométriques, les rapports $\\dfrac{n_0}{a}$ sont faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/b4_corrige.png",
+      "w": 286,
+      "h": 200
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La cartouche de butane",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "Une cartouche de gaz contient du butane. On brûle $m = 5{,}8\\ \\mathrm{g}$ de butane $\\ce{C4H10}$ ($M = 58{,}0\\ \\mathrm{g\\cdot mol^{-1}}$) avec $0{,}78\\ \\mathrm{mol}$ de dioxygène : $\\ce{2 C4H10 + 13 O2}$ $\\ce{-> 8 CO2 + 10 H2O}$. La transformation est totale. Quelles affirmations sont justes ?",
+     "choix": [
+      "Le dioxygène est limitant, car $\\dfrac{0{,}78}{13} \\lt 0{,}10$",
+      "$n_0(\\ce{C4H10}) = 0{,}10\\ \\mathrm{mol}$",
+      "$x_{\\max} = 0{,}050\\ \\mathrm{mol}$",
+      "Il se forme $0{,}050\\ \\mathrm{mol}$ de dioxyde de carbone",
+      "Il reste $0{,}13\\ \\mathrm{mol}$ de dioxygène dans l'état final"
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Comparaison** : il faut comparer $\\dfrac{0{,}78}{13} = 0{,}060$ à $\\dfrac{0{,}10}{2} = 0{,}050$, pas à $0{,}10$ : le dioxygène n'est pas limitant : faux.\n2. **Butane** : $n_0 = \\dfrac{5{,}8}{58{,}0} = 0{,}10\\ \\mathrm{mol}$ : juste.\n3. **Avancement maximal** : la plus petite valeur, $0{,}050\\ \\mathrm{mol}$ ; le butane est limitant : juste.\n4. **Dioxyde de carbone** : $8\\,x_{\\max} = 0{,}40\\ \\mathrm{mol}$, pas $0{,}050$ : faux.\n5. **Dioxygène restant** : $0{,}78 - 13 \\times 0{,}050 = 0{,}13\\ \\mathrm{mol}$ : juste (état final en figure).\n\n::: resultat\nJustes : $n_0(\\ce{C4H10}) = 0{,}10\\ \\mathrm{mol}$ ; $x_{\\max} = 0{,}050\\ \\mathrm{mol}$ ; il reste $0{,}13\\ \\mathrm{mol}$ de dioxygène.\n:::\n\n::: attention Erreur fréquente\nComparer $\\dfrac{n_0}{a}$ pour un réactif à $n_0$ pour l'autre : on divise **chaque** quantité initiale par **son** nombre stœchiométrique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/b5_corrige.png",
+      "w": 276,
+      "h": 193
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Avancement final et programme Python",
+   "intro": "Transformation totale ou non totale, avancement final à partir d'une mesure, lire et comprendre un programme Python.",
+   "duree": 8,
+   "parties": [
+    "Avancement final : transformation totale ou non totale",
+    "Prévoir l’état final avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Totale ou non totale ?",
+     "partie": "Avancement final : transformation totale ou non totale",
+     "enonce": "À haute température, $\\ce{H2 + I2 -> 2 HI}$. On part de $1{,}0\\ \\mathrm{mol}$ de dihydrogène et de $1{,}0\\ \\mathrm{mol}$ de diiode : $x_{\\max} = 1{,}0\\ \\mathrm{mol}$. Dans l'état final, on mesure $n(\\ce{HI}) = 1{,}56\\ \\mathrm{mol}$. Conclusion :",
+     "choix": [
+      "$x_{\\mathrm{f}} = 0{,}78\\ \\mathrm{mol} \\lt x_{\\max}$ : la transformation est non totale",
+      "$x_{\\mathrm{f}} = 1{,}56\\ \\mathrm{mol} \\gt x_{\\max}$ : la transformation est totale",
+      "$x_{\\mathrm{f}} = 0{,}78\\ \\mathrm{mol}$ : la transformation est totale",
+      "$x_{\\mathrm{f}} = 0{,}22\\ \\mathrm{mol}$ : la transformation est non totale"
+     ],
+     "bonne": 0,
+     "explication": "1. **Relation** : le tableau donne $n_{\\mathrm{f}}(\\ce{HI}) = 2\\,x_{\\mathrm{f}}$.\n2. **Avancement final** : $x_{\\mathrm{f}} = \\dfrac{1{,}56}{2} = 0{,}78\\ \\mathrm{mol}$.\n3. **Comparaison** : $0{,}78 \\lt 1{,}0$ : il reste $1{,}0 - 0{,}78 = 0{,}22\\ \\mathrm{mol}$ de chaque réactif (figure).\n\n::: resultat\n$x_{\\mathrm{f}} = 0{,}78\\ \\mathrm{mol} \\lt x_{\\max}$ : la transformation est **non totale**.\n:::\n\n::: attention Erreur fréquente\nPrendre $x_{\\mathrm{f}} = n(\\ce{HI})$ en oubliant le nombre stœchiométrique $2$ : on trouverait un avancement supérieur à $x_{\\max}$, ce qui est impossible.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/c1_corrige.png",
+      "w": 340,
+      "h": 128
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Avancement final et volume de gaz",
+     "partie": "Avancement final : transformation totale ou non totale",
+     "enonce": "On plonge $1{,}5\\ \\mathrm{mmol}$ de fer en poudre dans de l'acide chlorhydrique en excès : $\\ce{Fe + 2 H+ -> Fe^2+ + H2}$. On recueille $36\\ \\mathrm{mL}$ de dihydrogène (figure). Avec $V_{\\mathrm{m}} = 24{,}0\\ \\mathrm{L\\cdot mol^{-1}}$, quel est l'avancement final ?",
+     "figure": {
+      "src": "/quiz/481/c2_enonce.png",
+      "w": 335,
+      "h": 192
+     },
+     "nature": "nombre",
+     "reponses": [
+      "1,5"
+     ],
+     "tolerance": 0.05,
+     "unite": "mmol",
+     "placeholder": "avancement final",
+     "explication": "1. **Quantité de gaz** : $n(\\ce{H2}) = \\dfrac{V}{V_{\\mathrm{m}}} = \\dfrac{0{,}036}{24{,}0}$ $= 1{,}5 \\times 10^{-3}\\ \\mathrm{mol}$ $= 1{,}5\\ \\mathrm{mmol}$.\n2. **Relation** : le dihydrogène a pour nombre stœchiométrique $1$ : $n_{\\mathrm{f}}(\\ce{H2}) = x_{\\mathrm{f}}$.\n3. **Comparaison** : le fer est limitant, $x_{\\max} = 1{,}5\\ \\mathrm{mmol}$ ; donc $x_{\\mathrm{f}} = x_{\\max}$ (figure).\n\n::: resultat\n$x_{\\mathrm{f}} = 1{,}5\\ \\mathrm{mmol}$ : c'est $x_{\\max}$, la transformation est totale.\n:::\n\n::: attention Erreur fréquente\nDiviser $36$ par $24{,}0$ sans convertir et croire obtenir des moles : $36\\ \\mathrm{mL} = 0{,}036\\ \\mathrm{L}$, ce qui donne $1{,}5 \\times 10^{-3}\\ \\mathrm{mol}$, soit $1{,}5$ millimole.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/c2_corrige.png",
+      "w": 301,
+      "h": 186
+     }
+    },
+    {
+     "id": "c3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Lire un programme",
+     "partie": "Prévoir l’état final avec Python",
+     "enonce": "On reprend la combustion de l'aluminium, $\\ce{4 Al + 3 O2 -> 2 Al2O3}$, avec le programme suivant.\n\n```python\nnA, nB = 0.60, 0.60   # Al, O2\na, b = 4, 3\nxmax = min(nA / a, nB / b)\nprint(round(xmax, 2))\n```\n\nCe programme affiche `0.2`.",
+     "reponse": false,
+     "explication": "1. **Rapports** : `nA / a` vaut $\\dfrac{0{,}60}{4} = 0{,}15$ et `nB / b` vaut $\\dfrac{0{,}60}{3} = 0{,}20$.\n2. **Fonction `min`** : elle renvoie la plus petite des deux valeurs, $0{,}15$ (figure).\n3. **Affichage** : `round(xmax, 2)` arrondit à deux décimales : le programme affiche `0.15`.\n\n::: resultat\nFaux : le programme affiche `0.15`, l'avancement maximal ; `0.2` serait la valeur donnée par `max`.\n:::\n\n::: attention Erreur fréquente\nRetenir la plus grande valeur : le premier réactif épuisé arrête la réaction, c'est donc la **plus petite** qui compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/c3_corrige.png",
+      "w": 310,
+      "h": 139
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Le rôle de chaque ligne",
+     "partie": "Prévoir l’état final avec Python",
+     "enonce": "Dans un programme qui prévoit l'état final de $\\ce{4 Al + 3 O2 -> 2 Al2O3}$, `nA` est la quantité initiale d'aluminium et `a` son nombre stœchiométrique. Associer chaque expression à ce qu'elle calcule.",
+     "gauche": [
+      "`min(nA / a, nB / b)`",
+      "`nA - a * xmax`",
+      "`2 * xmax`",
+      "`round(r, 2)`"
+     ],
+     "droite": [
+      "l'avancement maximal",
+      "l'aluminium restant dans l'état final",
+      "l'oxyde d'aluminium formé",
+      "la valeur de r arrondie à deux décimales"
+     ],
+     "explication": "1. **`min(nA / a, nB / b)`** : la plus petite des valeurs $\\dfrac{n_0}{a}$, c'est-à-dire $x_{\\max}$.\n2. **`nA - a * xmax`** : l'expression $n_0 - a\\,x$ du tableau, évaluée à $x_{\\max}$ : le réactif restant.\n3. **`2 * xmax`** : un produit de nombre stœchiométrique $2$, absent au départ : $2\\,x_{\\max}$ d'oxyde formé.\n4. **`round(r, 2)`** : arrondit à deux décimales pour éviter un affichage comme `0.15000000000000002` (figure).\n\n::: resultat\n`min` : avancement maximal ; `nA - a * xmax` : aluminium restant ; `2 * xmax` : oxyde formé ; `round` : arrondi.\n:::\n\n::: attention Erreur fréquente\nÉcrire `nA - xmax` pour le réactif restant : comme dans le tableau, il faut multiplier l'avancement par le nombre stœchiométrique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/c4_corrige.png",
+      "w": 328,
+      "h": 164
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une seringue de gaz roux",
+     "partie": "Avancement final : transformation totale ou non totale",
+     "enonce": "Dans une seringue fermée, le tétraoxyde de diazote, incolore, donne du dioxyde d'azote, roux : $\\ce{N2O4 -> 2 NO2}$. On part de $0{,}50\\ \\mathrm{mmol}$ de $\\ce{N2O4}$ ; dans l'état final, une mesure de la couleur donne $n(\\ce{NO2}) = 0{,}40\\ \\mathrm{mmol}$. Quelles affirmations sont justes ?",
+     "choix": [
+      "$x_{\\max} = 0{,}50\\ \\mathrm{mmol}$",
+      "$x_{\\mathrm{f}} = 0{,}40\\ \\mathrm{mmol}$",
+      "La transformation est non totale",
+      "Il reste $0{,}30\\ \\mathrm{mmol}$ de $\\ce{N2O4}$ dans l'état final",
+      "Dans l'état final, il ne reste plus de $\\ce{N2O4}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Avancement maximal** : $0{,}50 - x = 0$ donne $x_{\\max} = 0{,}50\\ \\mathrm{mmol}$ : juste.\n2. **Avancement final** : $n_{\\mathrm{f}}(\\ce{NO2}) = 2\\,x_{\\mathrm{f}}$, donc $x_{\\mathrm{f}} = \\dfrac{0{,}40}{2} = 0{,}20\\ \\mathrm{mmol}$, pas $0{,}40$ : faux.\n3. **Conclusion** : $0{,}20 \\lt 0{,}50$ : la transformation est non totale : juste.\n4. **Réactif restant** : $0{,}50 - 0{,}20 = 0{,}30\\ \\mathrm{mmol}$ de $\\ce{N2O4}$ : juste (figure).\n5. **Réactif épuisé ?** Non : dans une transformation non totale, le réactif est encore présent : faux.\n\n::: resultat\nJustes : $x_{\\max} = 0{,}50\\ \\mathrm{mmol}$ ; transformation non totale ; il reste $0{,}30\\ \\mathrm{mmol}$ de $\\ce{N2O4}$.\n:::\n\n::: attention Erreur fréquente\nConfondre la quantité de produit mesurée et l'avancement : on passe de l'une à l'autre en divisant par le nombre stœchiométrique du produit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/c5_corrige.png",
+      "w": 290,
+      "h": 174
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la pluie d'or",
+   "intro": "Une épreuve en 8 questions : ions spectateurs, quantités initiales, tableau d'avancement, réactif limitant, masse de précipité, bilan et programme Python.",
+   "duree": 30,
+   "parties": [
+    "Décrire l’évolution d’un système",
+    "L’avancement d’une réaction",
+    "Avancement maximal et réactif limitant",
+    "Avancement final : transformation totale ou non totale",
+    "Prévoir l’état final avec Python"
+   ],
+   "contexte": "La **pluie d'or** est une expérience spectaculaire : de fines paillettes jaunes d'iodure de plomb $\\ce{PbI2}$ apparaissent dans un tube et retombent lentement, comme de la poudre d'or.\n\nOn verse $V_2 = 30{,}0\\ \\mathrm{mL}$ d'une solution d'iodure de potassium ($\\ce{K+}$, $\\ce{I-}$) de concentration $c_2 = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$ dans $V_1 = 20{,}0\\ \\mathrm{mL}$ d'une solution de nitrate de plomb ($\\ce{Pb^2+}$, $\\ce{NO3-}$) de concentration $c_1 = 0{,}100\\ \\mathrm{mol\\cdot L^{-1}}$ (figure). Un précipité jaune se forme :\n\n$$\\ce{Pb^2+ + 2 I- -> PbI2}$$\n\n- Le précipité est filtré, rincé et séché, puis pesé : $m = 0{,}69\\ \\mathrm{g}$.\n- Le filtrat contient encore des ions plomb : il donne un nouveau précipité jaune si l'on y ajoute de l'iodure de potassium.\n\nDonnée : $M(\\ce{PbI2}) = 461{,}0\\ \\mathrm{g\\cdot mol^{-1}}$.",
+   "contexte_figure": {
+    "src": "/quiz/481/ex_enonce.png",
+    "w": 318,
+    "h": 148
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les ions spectateurs",
+     "partie": "Décrire l’évolution d’un système",
+     "enonce": "Les ions potassium $\\ce{K+}$ et nitrate $\\ce{NO3-}$ sont :",
+     "choix": [
+      "des ions spectateurs : ils ne réagissent pas",
+      "des réactifs, consommés avec les ions plomb",
+      "des produits de la réaction",
+      "des réactifs limitants"
+     ],
+     "bonne": 0,
+     "explication": "1. **Équation** : seuls $\\ce{Pb^2+}$ et $\\ce{I-}$ réagissent pour former $\\ce{PbI2}$.\n2. **Ions $\\ce{K+}$ et $\\ce{NO3-}$** : apportés avec les réactifs, ils restent en solution, en même quantité avant et après (figure).\n3. **Nom** : des espèces présentes qui ne réagissent pas sont dites **spectatrices**.\n\n::: resultat\n$\\ce{K+}$ et $\\ce{NO3-}$ sont des ions **spectateurs** ; ils ne figurent pas dans l'équation.\n:::\n\n::: attention Erreur fréquente\nÉcrire l'équation avec les solutions entières ($\\ce{Pb(NO3)2}$, $\\ce{KI}$) : on n'y fait figurer que les espèces qui réagissent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x1_corrige.png",
+      "w": 314,
+      "h": 96
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Quantité initiale d'ions iodure",
+     "partie": "L’avancement d’une réaction",
+     "enonce": "Quelle est la quantité initiale d'ions iodure $n_0(\\ce{I-})$, en millimoles ?",
+     "nature": "nombre",
+     "reponses": [
+      "3,00"
+     ],
+     "tolerance": 0.02,
+     "unite": "mmol",
+     "placeholder": "quantité initiale",
+     "explication": "1. **Formule** : $n = c \\times V$.\n2. **Millimoles** : avec $c$ en $\\mathrm{mol\\cdot L^{-1}}$ et $V$ en $\\mathrm{mL}$, le produit donne directement des millimoles.\n3. **Calcul** : $n_0(\\ce{I-}) = 0{,}100 \\times 30{,}0$ $= 3{,}00\\ \\mathrm{mmol}$ ; de même $n_0(\\ce{Pb^2+}) = 0{,}100 \\times 20{,}0$ $= 2{,}00\\ \\mathrm{mmol}$ (figure).\n\n::: resultat\n$n_0(\\ce{I-}) = 3{,}00\\ \\mathrm{mmol}$.\n:::\n\n::: attention Erreur fréquente\nPrendre le volume de l'autre solution ($20{,}0\\ \\mathrm{mL}$) : chaque ion est apporté par **sa** solution, avec **son** volume.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x2_corrige.png",
+      "w": 264,
+      "h": 150
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Tableau d'avancement",
+     "partie": "L’avancement d’une réaction",
+     "enonce": "En cours de transformation, la quantité d'ions iodure s'écrit (en mmol) :",
+     "choix": [
+      "$3{,}00 - 2x$",
+      "$3{,}00 - x$",
+      "$3{,}00 + 2x$",
+      "$2{,}00 - 2x$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Réactif** : sa quantité diminue de $a\\,x$, où $a$ est son nombre stœchiométrique.\n2. **Ions iodure** : $a = 2$ et $n_0 = 3{,}00\\ \\mathrm{mmol}$, donc $n(\\ce{I-}) = 3{,}00 - 2x$.\n3. **Tableau complet** : $n(\\ce{Pb^2+}) = 2{,}00 - x$ et $n(\\ce{PbI2}) = x$ (figure).\n\n::: resultat\n$n(\\ce{I-}) = 3{,}00 - 2x$.\n:::\n\n::: attention Erreur fréquente\nOublier le $2$ devant $x$ : chaque fois qu'un ion plomb réagit, **deux** ions iodure disparaissent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x3_corrige.png",
+      "w": 266,
+      "h": 140
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Réactif limitant",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "Réactif limitant et avancement maximal :",
+     "choix": [
+      "les ions iodure ; $x_{\\max} = 1{,}50\\ \\mathrm{mmol}$",
+      "les ions plomb ; $x_{\\max} = 2{,}00\\ \\mathrm{mmol}$",
+      "les ions iodure ; $x_{\\max} = 3{,}00\\ \\mathrm{mmol}$",
+      "aucun : le mélange est stœchiométrique"
+     ],
+     "bonne": 0,
+     "explication": "1. **Ions plomb** : $2{,}00 - x = 0$ donne $x = 2{,}00\\ \\mathrm{mmol}$.\n2. **Ions iodure** : $3{,}00 - 2x = 0$ donne $x = 1{,}50\\ \\mathrm{mmol}$.\n3. **Comparaison** : la plus petite valeur est $1{,}50\\ \\mathrm{mmol}$ (figure) ; il reste $2{,}00 - 1{,}50 = 0{,}50\\ \\mathrm{mmol}$ d'ions plomb, ce que confirme le test du filtrat.\n\n::: resultat\nLes ions iodure sont limitants : $x_{\\max} = 1{,}50\\ \\mathrm{mmol}$.\n:::\n\n::: attention Erreur fréquente\nDésigner les ions plomb parce qu'ils sont moins nombreux : il faut comparer $\\dfrac{2{,}00}{1}$ et $\\dfrac{3{,}00}{2}$, pas $2{,}00$ et $3{,}00$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x4_corrige.png",
+      "w": 422,
+      "h": 286
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Masse de précipité attendue",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "Quelle masse d'iodure de plomb attend-on si la transformation est totale ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,692"
+     ],
+     "tolerance": 0.004,
+     "unite": "g",
+     "placeholder": "masse",
+     "explication": "1. **Quantité formée** : $n(\\ce{PbI2}) = x_{\\max} = 1{,}50\\ \\mathrm{mmol}$ $= 1{,}50 \\times 10^{-3}\\ \\mathrm{mol}$.\n2. **Masse** : $m = n \\times M$ $= 1{,}50 \\times 10^{-3} \\times 461{,}0$ $\\approx 0{,}692\\ \\mathrm{g}$ (figure).\n\n::: resultat\nOn attend environ $0{,}692\\ \\mathrm{g}$ d'iodure de plomb.\n:::\n\n::: attention Erreur fréquente\nCalculer avec $2{,}00\\ \\mathrm{mmol}$ (et trouver $0{,}922\\ \\mathrm{g}$) : le précipité est limité par les ions iodure, pas par les ions plomb.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x5_corrige.png",
+      "w": 233,
+      "h": 129
+     }
+    },
+    {
+     "id": "x6",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Totale ou non ?",
+     "partie": "Avancement final : transformation totale ou non totale",
+     "enonce": "La masse pesée, $m = 0{,}69\\ \\mathrm{g}$, montre que la transformation est totale.",
+     "reponse": true,
+     "explication": "1. **Quantité pesée** : $n = \\dfrac{m}{M} = \\dfrac{0{,}69}{461{,}0}$ $\\approx 1{,}50 \\times 10^{-3}\\ \\mathrm{mol}$.\n2. **Avancement final** : $n_{\\mathrm{f}}(\\ce{PbI2}) = x_{\\mathrm{f}}$, donc $x_{\\mathrm{f}} \\approx 1{,}50\\ \\mathrm{mmol}$.\n3. **Comparaison** : $x_{\\mathrm{f}} = x_{\\max}$ (figure) : le réactif limitant a entièrement disparu.\n\n::: resultat\nVrai : $x_{\\mathrm{f}} = x_{\\max} = 1{,}50\\ \\mathrm{mmol}$, la transformation est **totale**.\n:::\n\n::: attention Erreur fréquente\nConclure « non totale » parce qu'il reste des ions plomb : c'est normal, ils sont en excès ; une transformation est totale quand le réactif **limitant** a disparu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x6_corrige.png",
+      "w": 308,
+      "h": 129
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Mélange stœchiométrique",
+     "partie": "Avancement maximal et réactif limitant",
+     "enonce": "Quel volume de solution d'iodure de potassium aurait-il fallu verser, dans les $20{,}0\\ \\mathrm{mL}$ de nitrate de plomb, pour obtenir un mélange stœchiométrique ?",
+     "choix": [
+      "$40{,}0\\ \\mathrm{mL}$",
+      "$20{,}0\\ \\mathrm{mL}$",
+      "$10{,}0\\ \\mathrm{mL}$",
+      "$60{,}0\\ \\mathrm{mL}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Condition** : $\\dfrac{n_0(\\ce{Pb^2+})}{1} = \\dfrac{n_0(\\ce{I-})}{2}$, donc $n_0(\\ce{I-}) = 2 \\times 2{,}00 = 4{,}00\\ \\mathrm{mmol}$.\n2. **Volume** : $V = \\dfrac{n}{c} = \\dfrac{4{,}00}{0{,}100} = 40{,}0\\ \\mathrm{mL}$ (figure).\n\n::: resultat\nIl aurait fallu $40{,}0\\ \\mathrm{mL}$ de solution d'iodure de potassium.\n:::\n\n::: attention Erreur fréquente\nVerser le même volume des deux solutions ($20{,}0\\ \\mathrm{mL}$) : à concentrations égales, il faut **deux fois** plus d'ions iodure que d'ions plomb.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x7_corrige.png",
+      "w": 248,
+      "h": 152
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le programme de bilan",
+     "partie": "Prévoir l’état final avec Python",
+     "enonce": "Un élève vérifie son bilan avec ce programme (quantités en millimoles). Quelles affirmations sont justes ?\n\n```python\nn1, n2 = 2.00, 3.00   # Pb2+, I-\na, b = 1, 2\nxmax = min(n1 / a, n2 / b)\nr1 = n1 - a * xmax   # restant\nr2 = n2 - b * xmax\nprint(xmax, r1, r2)\n```",
+     "choix": [
+      "Le programme affiche `1.5 0.5 0.0`",
+      "Remplacer `min` par `max` donnerait le même résultat",
+      "Il reste $0{,}50\\ \\mathrm{mmol}$ d'ions plomb dans l'état final",
+      "Avec `n2 = 4.00`, il afficherait `2.0 0.0 0.0` : mélange stœchiométrique",
+      "Le programme affiche aussi les ions nitrate restants"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Affichage** : `n1 / a` vaut $2{,}0$, `n2 / b` vaut $1{,}5$ ; `min` donne $1{,}5$, puis $2{,}00 - 1{,}5 = 0{,}5$ et $3{,}00 - 2 \\times 1{,}5 = 0{,}0$ : juste.\n2. **`max`** : on obtiendrait $x = 2{,}0$ et $3{,}00 - 2 \\times 2{,}0 = -1{,}0$ : une quantité négative, impossible : faux.\n3. **Ions plomb** : la deuxième valeur affichée, $0{,}5\\ \\mathrm{mmol}$ : juste.\n4. **`n2 = 4.00`** : `n2 / b` vaut $2{,}0$, égal à `n1 / a` : les deux réactifs s'épuisent ensemble : juste (figure).\n5. **Ions nitrate** : spectateurs, le programme ne les calcule pas : faux.\n\n::: resultat\nJustes : le programme affiche `1.5 0.5 0.0` ; il reste $0{,}50\\ \\mathrm{mmol}$ d'ions plomb ; avec `n2 = 4.00`, mélange stœchiométrique.\n:::\n\n::: attention Erreur fréquente\nUtiliser `max` : l'avancement maximal est fixé par le premier réactif épuisé, donc par la **plus petite** des valeurs $\\dfrac{n_0}{a}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/481/x8_corrige.png",
+      "w": 332,
+      "h": 196
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,569 @@
+{
+ "notion": 496,
+ "titre": "Couleurs et vision",
+ "parties": [
+  "La perception des couleurs",
+  "La synthèse additive",
+  "La synthèse soustractive",
+  "La couleur des objets",
+  "Couleurs et programmation"
+ ],
+ "quiz": [
+  {
+   "titre": "La vision et la synthèse additive",
+   "intro": "Un vidéoprojecteur, une ampoule connectée, un projecteur de scène, quatre observations de la vision, le mode nuit d'un téléphone.",
+   "duree": 8,
+   "parties": [
+    "La perception des couleurs",
+    "La synthèse additive"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Pourquoi trois lumières suffisent",
+     "partie": "La perception des couleurs",
+     "enonce": "Un vidéoprojecteur ne fabrique que trois lumières, rouge, verte et bleue, et pourtant il reproduit presque toutes les couleurs d'un film. Pourquoi trois lumières suffisent-elles pour l'œil humain ?",
+     "choix": [
+      "Parce que les trois lumières contiennent toutes les longueurs d'onde du spectre visible",
+      "Parce que la rétine ne possède que trois types de cônes : doser trois lumières suffit à reproduire leur stimulation",
+      "Parce que les bâtonnets de la rétine complètent les couleurs qui manquent",
+      "Parce que l'œil ne perçoit que le rouge, le vert et le bleu, et jamais le jaune"
+     ],
+     "bonne": 1,
+     "explication": "1. **La vision des couleurs** : la rétine contient trois types de cônes, sensibles surtout au bleu, au vert et au rouge ; c'est la trichromie.\n2. **La sensation** : la couleur perçue dépend seulement de la façon dont chacun des trois types de cônes est stimulé (figure).\n3. **Le vidéoprojecteur** : en dosant ses trois lumières, il stimule les trois types de cônes comme le ferait la couleur à reproduire, sans émettre toutes les longueurs d'onde.\n\n::: resultat\nTrois lumières suffisent parce que l'œil n'a que trois types de cônes.\n:::\n\n::: attention Erreur fréquente\nCroire que l'écran émet toutes les couleurs du spectre : un jaune affiché est fait de rouge et de vert ; c'est l'œil qui le perçoit comme du jaune.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/a1_corrige.png",
+      "w": 439,
+      "h": 148
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une ampoule connectée",
+     "partie": "La synthèse additive",
+     "enonce": "Une ampoule connectée contient trois diodes, rouge, verte et bleue. Dans l'application, on allume la rouge et la bleue au maximum et l'on éteint la verte : l'ampoule éclaire alors en magenta.",
+     "reponse": true,
+     "explication": "1. **Le modèle** : les lumières des trois diodes se superposent : c'est la synthèse additive, de couleurs primaires rouge, vert et bleu.\n2. **La règle** : rouge $+$ bleu $=$ magenta (figure).\n3. **Vérification** : la couleur complémentaire du magenta est le vert, justement éteint ; en le rallumant, on obtiendrait du blanc.\n\n::: resultat\nVrai : rouge $+$ bleu donne une lumière magenta.\n:::\n\n::: attention Erreur fréquente\nRaisonner comme avec des peintures et annoncer du violet foncé ou du marron : pour des lumières, rouge $+$ bleu donne un magenta lumineux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/a2_corrige.png",
+      "w": 320,
+      "h": 185
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Les réglages d'un projecteur de scène",
+     "partie": "La synthèse additive",
+     "enonce": "Un projecteur de scène possède une diode rouge, une verte et une bleue. Chaque diode se règle indépendamment sur $5$ positions : éteinte, $25\\ \\%$, $50\\ \\%$, $75\\ \\%$ ou $100\\ \\%$. Combien de réglages différents du projecteur existe-t-il, extinction totale comprise ?",
+     "nature": "nombre",
+     "reponses": [
+      "125"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "nombre de réglages",
+     "explication": "1. **Indépendance** : chacune des trois diodes a $5$ positions, quelles que soient celles des deux autres.\n2. **Dénombrement** : pour chaque position de la rouge, $5$ positions de la verte, et pour chacune, $5$ positions de la bleue : $5 \\times 5 \\times 5 = 5^3 = 125$ (figure).\n3. **Lien avec la synthèse additive** : chaque réglage dose différemment les trois lumières primaires ; c'est ainsi qu'un projecteur, comme un écran, fabrique de nombreuses nuances.\n\n::: resultat\n$125$ réglages différents.\n:::\n\n::: attention Erreur fréquente\nAdditionner ou multiplier par $3$ ($5 \\times 3 = 15$) : les positions des trois diodes se combinent, il faut multiplier les possibilités : $5^3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/a3_corrige.png",
+      "w": 323,
+      "h": 206
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre observations de la vision",
+     "partie": "La perception des couleurs",
+     "enonce": "Associer chaque observation à son explication par le fonctionnement de la rétine.",
+     "gauche": [
+      "Au clair de lune, un jardin paraît presque en noir et blanc",
+      "Une diode jaune et un mélange de lumières rouge et verte paraissent du même jaune",
+      "Un garçon confond certaines nuances de rouge et de vert",
+      "Le magenta d'une fleur n'apparaît dans aucun arc-en-ciel"
+     ],
+     "droite": [
+      "En lumière faible, seuls les bâtonnets, insensibles aux couleurs, fonctionnent",
+      "Les deux lumières stimulent les trois types de cônes de la même façon",
+      "Un type de cônes, sensible au rouge ou au vert, manque ou fonctionne mal",
+      "Le cerveau crée cette sensation quand les cônes du rouge et du bleu sont stimulés sans ceux du vert"
+     ],
+     "explication": "1. **Lumière faible** : les cônes ne répondent plus ; les bâtonnets, très sensibles mais incapables de distinguer les couleurs, donnent une vision en nuances de gris.\n2. **Même sensation** : la couleur perçue ne dépend que de la stimulation des trois types de cônes ; deux lumières de spectres différents peuvent donner la même (figure).\n3. **Daltonisme** : il manque un type de cônes, le plus souvent celui du rouge ou du vert, d'où la confusion.\n4. **Magenta** : aucune radiation monochromatique n'est magenta ; c'est une sensation créée par le cerveau.\n\n::: resultat\nJardin : bâtonnets ; deux jaunes : même stimulation des cônes ; confusion rouge-vert : cônes manquants ; magenta : sensation du cerveau.\n:::\n\n::: attention Erreur fréquente\nCroire qu'à chaque couleur perçue correspond une seule longueur d'onde : le jaune peut venir d'une radiation de $580$ nm ou d'un mélange de rouge et de vert, et le magenta n'a aucune longueur d'onde.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/a4_corrige.png",
+      "w": 390,
+      "h": 222
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le mode nuit d'un téléphone",
+     "partie": "La synthèse additive",
+     "enonce": "Le soir, le « mode nuit » d'un téléphone diminue fortement la lumière émise par tous les sous-pixels bleus, sans changer les rouges ni les verts (figure). Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/496/a5_enonce.png",
+      "w": 350,
+      "h": 201
+     },
+     "choix": [
+      "Les zones blanches de l'écran prennent une teinte jaunâtre",
+      "Le mode nuit allume des sous-pixels jaunes supplémentaires",
+      "Un texte bleu sur fond noir devient plus sombre",
+      "Une zone rouge ne change pas de couleur",
+      "Une zone cyan devient magenta"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le modèle** : chaque pixel superpose les lumières de ses sous-pixels rouge, vert et bleu : synthèse additive. Le mode nuit diminue seulement la composante bleue (figure).\n2. **Blanc** : R $+$ V $+$ B avec peu de bleu : on se rapproche de R $+$ V $=$ jaune : blanc jaunâtre : juste. Aucun sous-pixel jaune n'existe : faux.\n3. **Bleu** : un texte bleu n'est fait que de bleu ; diminuer le bleu l'assombrit : juste. **Rouge** : pas de bleu, donc aucun changement : juste.\n4. **Cyan** : V $+$ B devient surtout du vert, un vert-cyan ; il ne contient pas de rouge et ne peut pas devenir magenta : faux.\n\n::: resultat\nJustes : le blanc jaunâtre, le texte bleu plus sombre, la zone rouge inchangée.\n:::\n\n::: attention Erreur fréquente\nPenser qu'on « ajoute » du jaune à l'écran : on retire une partie du bleu, et R $+$ V restants donnent la teinte jaunâtre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/a5_corrige.png",
+      "w": 409,
+      "h": 203
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Filtres et couleur des objets",
+   "intro": "Le filtre d'un photographe, une étiquette en chambre noire, deux filtres superposés, un pull sous un spot, des lunettes 3D.",
+   "duree": 8,
+   "parties": [
+    "La synthèse soustractive",
+    "La couleur des objets"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le filtre du photographe",
+     "partie": "La synthèse soustractive",
+     "enonce": "Sous certains tubes fluorescents, les photos prennent une teinte verdâtre : la lumière contient trop de vert. Le photographe visse devant son objectif un filtre magenta pâle. Quel est le rôle de ce filtre ?",
+     "choix": [
+      "Il ajoute du rouge et du bleu à la lumière qui le traverse",
+      "Il absorbe le rouge et le bleu, et ne laisse passer que le vert",
+      "Il absorbe une partie du vert, en excès, et transmet le rouge et le bleu",
+      "Il transforme le vert en magenta"
+     ],
+     "bonne": 2,
+     "explication": "1. **Effet d'un filtre** : il transmet les composantes de sa couleur et absorbe les autres ; il ne peut rien ajouter.\n2. **Filtre magenta** : magenta $=$ rouge $+$ bleu : il transmet le rouge et le bleu et absorbe le vert ; « pâle », il n'en absorbe qu'une partie (figure).\n3. **Résultat** : l'excès de vert est retiré, les trois composantes s'équilibrent et la photo retrouve des couleurs naturelles.\n\n::: resultat\nLe filtre absorbe une partie du vert en excès et transmet le rouge et le bleu.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un filtre ajoute sa couleur à la lumière : il ne fait que retirer des composantes déjà présentes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/b1_corrige.png",
+      "w": 375,
+      "h": 126
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'étiquette dans la chambre noire",
+     "partie": "La couleur des objets",
+     "enonce": "Dans la chambre noire d'un photographe, la seule lumière est rouge. Sur un flacon, le mot « FIXATEUR » est écrit à l'encre rouge sur une étiquette blanche. Sous cette lumière, l'inscription reste bien lisible.",
+     "reponse": false,
+     "explication": "1. **Méthode** : la couleur perçue est celle des composantes à la fois présentes dans l'éclairage et diffusées par l'objet.\n2. **L'étiquette blanche** diffuse toutes les composantes ; éclairée en rouge, elle renvoie du rouge : elle paraît rouge.\n3. **L'encre rouge** diffuse le rouge : elle paraît rouge elle aussi. Lettres et fond ont la même couleur : le mot disparaît (figure).\n\n::: resultat\nFaux : sous la lumière rouge, l'encre rouge et l'étiquette blanche paraissent toutes deux rouges ; l'inscription devient illisible.\n:::\n\n::: attention Erreur fréquente\nPenser qu'un objet garde « sa » couleur quel que soit l'éclairage : le blanc prend la couleur de la lumière qui l'éclaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/b2_corrige.png",
+      "w": 390,
+      "h": 152
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La lumière qui traverse deux filtres",
+     "partie": "La synthèse soustractive",
+     "enonce": "Une lampe émet $4{,}5$ W de lumière blanche, que l'on modélise par trois composantes, rouge, verte et bleue, de même puissance. Cette lumière traverse un filtre cyan puis un filtre magenta, supposés parfaits. Quelle puissance lumineuse sort du second filtre, en watts ?",
+     "nature": "nombre",
+     "reponses": [
+      "1,5"
+     ],
+     "tolerance": 0.05,
+     "unite": "W",
+     "placeholder": "puissance",
+     "explication": "1. **Composantes** : chaque composante transporte $\\dfrac{4{,}5}{3} = 1{,}5$ W.\n2. **Filtre cyan** : cyan $=$ vert $+$ bleu ; il absorbe le rouge : il sort $3{,}0$ W (vert et bleu).\n3. **Filtre magenta** : magenta $=$ rouge $+$ bleu ; il absorbe le vert : il ne reste que le bleu, $1{,}5$ W (figure).\n4. **Bilan** : les $3{,}0$ W absorbés ne disparaissent pas : ils sont convertis, surtout en énergie thermique dans les filtres.\n\n::: resultat\nIl sort $1{,}5$ W de lumière bleue.\n:::\n\n::: attention Erreur fréquente\nRetirer à chaque filtre une fraction de ce qu'il reçoit ($4{,}5 \\times \\frac{2}{3} \\times \\frac{2}{3} = 2{,}0$ W) : chaque filtre retire une composante entière, ici $1{,}5$ W de rouge puis $1{,}5$ W de vert.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/b3_corrige.png",
+      "w": 400,
+      "h": 178
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Un pull magenta en lumière jaune",
+     "partie": "La couleur des objets",
+     "enonce": "Dans une boutique, un pull magenta est éclairé par un spot de lumière jaune. Remettre dans l'ordre le raisonnement qui permet de prévoir sa couleur.",
+     "etapes": [
+      "Décomposer la lumière jaune du spot : rouge et vert",
+      "Repérer ce que diffuse le pull magenta : le rouge et le bleu ; il absorbe le vert",
+      "Garder les composantes à la fois présentes dans l'éclairage et diffusées : le rouge seul",
+      "Conclure : sous le spot jaune, le pull paraît rouge"
+     ],
+     "explication": "1. **Éclairage** : jaune $=$ rouge $+$ vert ; le spot n'envoie pas de bleu.\n2. **Objet** : en lumière blanche, le pull paraît magenta $=$ rouge $+$ bleu : il diffuse ces deux composantes et absorbe le vert.\n3. **Sélection** : le rouge est présent et diffusé ; le vert est présent mais absorbé ; le bleu serait diffusé mais il est absent (figure).\n4. **Conclusion** : seul le rouge revient vers l'œil : le pull paraît rouge.\n\n::: resultat\nDécomposer l'éclairage, repérer ce que diffuse l'objet, garder les composantes communes, conclure : le pull paraît rouge.\n:::\n\n::: attention Erreur fréquente\nMélanger les couleurs comme des peintures (« magenta et jaune donnent orange ») : il faut raisonner composante par composante.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/b4_corrige.png",
+      "w": 442,
+      "h": 236
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les lunettes 3D rouge et cyan",
+     "partie": "La synthèse soustractive",
+     "enonce": "Une image en relief est imprimée sur un papier blanc : un dessin à l'encre rouge et le même dessin, légèrement décalé, à l'encre cyan. On la regarde, en lumière blanche, avec des lunettes dont un verre est un filtre rouge et l'autre un filtre cyan (figure). Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/496/b5_enonce.png",
+      "w": 397,
+      "h": 166
+     },
+     "choix": [
+      "À travers le verre rouge, le papier blanc paraît rouge",
+      "À travers le verre rouge, le dessin cyan paraît cyan",
+      "À travers le verre rouge, le dessin rouge se confond avec le fond",
+      "À travers le verre cyan, le dessin rouge paraît noir",
+      "Chaque œil voit les deux dessins, l'un rouge et l'autre cyan"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Ce que renvoie le papier** : le fond blanc diffuse R, V, B ; l'encre rouge diffuse R ; l'encre cyan diffuse V et B.\n2. **Verre rouge** (il ne transmet que R) : le fond paraît rouge ; le dessin rouge, rouge aussi, se confond avec lui ; le dessin cyan n'envoie aucun rouge : il paraît noir (figure).\n3. **Verre cyan** (il transmet V et B) : le fond paraît cyan ; le dessin cyan disparaît ; le dessin rouge n'envoie ni vert ni bleu : il paraît noir.\n4. **Relief** : chaque œil ne voit qu'un des deux dessins, en noir ; le cerveau assemble ces deux vues décalées en une image en relief.\n\n::: resultat\nJustes : le papier rouge à travers le verre rouge, le dessin rouge confondu avec le fond, le dessin rouge noir à travers le verre cyan.\n:::\n\n::: attention Erreur fréquente\nPenser qu'à travers un filtre on voit encore la couleur de l'encre : seules passent les composantes à la fois diffusées par le papier et transmises par le filtre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/b5_corrige.png",
+      "w": 388,
+      "h": 183
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Éclairages et couleurs numériques",
+   "intro": "Un tee-shirt en discothèque, des gris codés en RVB, une photo passée en noir et blanc, une écharpe sous quatre lampes, le négatif d'une image.",
+   "duree": 8,
+   "parties": [
+    "La couleur des objets",
+    "Couleurs et programmation"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un tee-shirt cyan en lumière bleue",
+     "partie": "La couleur des objets",
+     "enonce": "Dans une discothèque éclairée uniquement en lumière bleue, comment paraît un tee-shirt qui est cyan en lumière blanche ?",
+     "choix": [
+      "Cyan",
+      "Noir",
+      "Bleu",
+      "Vert"
+     ],
+     "bonne": 2,
+     "explication": "1. **Objet** : cyan $=$ vert $+$ bleu : le tee-shirt diffuse le vert et le bleu, il absorbe le rouge.\n2. **Éclairage** : la lumière bleue ne contient que du bleu.\n3. **Composantes communes** : le bleu est à la fois reçu et diffusé : le tee-shirt renvoie du bleu (figure).\n\n::: resultat\nLe tee-shirt paraît bleu.\n:::\n\n::: attention Erreur fréquente\nRépondre « cyan » en croyant que la couleur d'un objet ne dépend pas de l'éclairage : sans vert dans la lumière, il ne peut pas en renvoyer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/c1_corrige.png",
+      "w": 441,
+      "h": 236
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Deux gris codés en RVB",
+     "partie": "Couleurs et programmation",
+     "enonce": "Dans une image numérique, les codes $(200, 200, 200)$ et $(100, 100, 100)$ désignent deux gris, et le premier est le plus clair des deux.",
+     "reponse": true,
+     "explication": "1. **Le codage** : $(R, V, B)$ donne l'intensité du rouge, du vert et du bleu, de $0$ (éteint) à $255$ (maximum).\n2. **Gris** : trois composantes égales donnent une nuance de gris, du noir $(0, 0, 0)$ au blanc $(255, 255, 255)$.\n3. **Comparaison** : $200 > 100$ : le premier pixel émet plus de lumière, il est plus clair (figure).\n\n::: resultat\nVrai : ce sont deux gris, et $(200, 200, 200)$ est le plus clair.\n:::\n\n::: attention Erreur fréquente\nPenser qu'un grand nombre donne une couleur plus foncée, comme davantage d'encre : un écran émet de la lumière, plus le nombre est grand, plus la composante est lumineuse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/c2_corrige.png",
+      "w": 401,
+      "h": 158
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Passer une photo en noir et blanc",
+     "partie": "Couleurs et programmation",
+     "enonce": "Pour passer une photo en noir et blanc, un logiciel remplace chaque pixel par un gris. Il donne plus de poids au vert, car l'œil y est plus sensible. Quel nombre affiche ce programme ?\n\n```python\nR, V, B = 250, 120, 40\ng = 0.30*R + 0.59*V + 0.11*B\nprint(round(g))\n```",
+     "nature": "nombre",
+     "reponses": [
+      "150"
+     ],
+     "tolerance": 0.4,
+     "unite": "",
+     "placeholder": "nombre affiché",
+     "explication": "1. **Les produits** : $0{,}30 \\times 250 = 75$ ; $0{,}59 \\times 120 = 70{,}8$ ; $0{,}11 \\times 40 = 4{,}4$.\n2. **La somme** : $g = 75 + 70{,}8 + 4{,}4 = 150{,}2$ ; `round` l'arrondit à l'entier le plus proche : $150$ (figure).\n3. **Le gris obtenu** : le pixel orangé $(250, 120, 40)$ devient le gris $(150, 150, 150)$ ; les coefficients, de somme $1$, gardent $g$ entre $0$ et $255$.\n\n::: resultat\nLe programme affiche $150$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne simple $\\dfrac{250 + 120 + 40}{3} \\approx 137$ : le programme pondère chaque composante, et le vert compte le plus.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/c3_corrige.png",
+      "w": 398,
+      "h": 111
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Une écharpe sous quatre lampes",
+     "partie": "Couleurs et programmation",
+     "enonce": "Une écharpe magenta est codée par la liste `o` ($1$ : composante diffusée, $0$ : absorbée) ; chaque lampe est codée par ses composantes rouge, verte et bleue. Associer chaque lampe à ce qu'affiche le programme.\n\n```python\no = [1, 0, 1]\nlampes = {\"blanche\": [1, 1, 1],\n          \"jaune\": [1, 1, 0],\n          \"cyan\": [0, 1, 1],\n          \"verte\": [0, 1, 0]}\nfor nom, L in lampes.items():\n    vu = [a*b for a, b in zip(L, o)]\n    print(nom, vu)\n```",
+     "gauche": [
+      "Lampe blanche",
+      "Lampe jaune",
+      "Lampe cyan",
+      "Lampe verte"
+     ],
+     "droite": [
+      "`[1, 0, 1]` : l'écharpe paraît magenta",
+      "`[1, 0, 0]` : l'écharpe paraît rouge",
+      "`[0, 0, 1]` : l'écharpe paraît bleue",
+      "`[0, 0, 0]` : l'écharpe paraît noire"
+     ],
+     "explication": "1. **Le produit** : `a*b` vaut $1$ seulement si la composante est à la fois dans la lumière (`a`) et diffusée par l'écharpe (`b`) : c'est la méthode de la couleur perçue.\n2. **Blanche** $[1, 1, 1]$ : reste $[1, 0, 1]$, magenta. **Jaune** $[1, 1, 0]$ : reste $[1, 0, 0]$, rouge (figure).\n3. **Cyan** $[0, 1, 1]$ : reste $[0, 0, 1]$, bleu. **Verte** $[0, 1, 0]$ : reste $[0, 0, 0]$ : rien n'est renvoyé, noir.\n\n::: resultat\nBlanche : magenta ; jaune : rouge ; cyan : bleue ; verte : noire.\n:::\n\n::: attention Erreur fréquente\nAdditionner les listes au lieu de les multiplier : un objet ne renvoie jamais une composante absente de la lumière qui l'éclaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/c4_corrige.png",
+      "w": 399,
+      "h": 168
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le négatif d'une image",
+     "partie": "Couleurs et programmation",
+     "enonce": "Pour obtenir le « négatif » d'une image, un logiciel remplace chaque composante $x$ par $255 - x$. Il traite ici quatre pixels.\n\n```python\nimg = [(230, 0, 0), (0, 200, 0),\n       (240, 240, 0), (60, 60, 60)]\nfor R, V, B in img:\n    print(255-R, 255-V, 255-B)\n```\n\nIl affiche `25 255 255`, `255 55 255`, `15 15 255` et `195 195 195`. Cocher les affirmations justes.",
+     "choix": [
+      "Le négatif d'un pixel rouge est un pixel cyan, sa couleur complémentaire",
+      "Le négatif d'un pixel vert est un vert plus clair",
+      "Le négatif du jaune $(240, 240, 0)$ est un bleu",
+      "Le négatif d'un gris foncé est un gris clair",
+      "Le négatif d'un pixel garde toujours la même couleur, seule la luminosité change"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Rouge** $(230, 0, 0)$ → $(25, 255, 255)$ : presque uniquement vert et bleu : cyan, complémentaire du rouge : juste.\n2. **Vert** $(0, 200, 0)$ → $(255, 55, 255)$ : surtout rouge et bleu : un magenta, complémentaire du vert : faux (figure).\n3. **Jaune** $(240, 240, 0)$ → $(15, 15, 255)$ : un bleu, complémentaire du jaune : juste.\n4. **Gris** $(60, 60, 60)$ → $(195, 195, 195)$ : trois composantes égales et grandes : gris clair : juste. La couleur change donc bien : l'affirmation « le négatif garde toujours la même couleur » est fausse.\n\n::: resultat\nJustes : rouge → cyan, jaune → bleu, gris foncé → gris clair.\n:::\n\n::: attention Erreur fréquente\nCroire que le négatif garde la même teinte en l'assombrissant : il donne la couleur complémentaire, car $255 - x$ allume ce qui était éteint.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/c5_corrige.png",
+      "w": 413,
+      "h": 168
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la vitrine du fleuriste",
+   "intro": "Une épreuve en 8 questions : vision des couleurs, éclairage par un projecteur à trois diodes, filtres, couleur des fleurs selon l'éclairage, programme Python.",
+   "duree": 30,
+   "parties": [
+    "La perception des couleurs",
+    "La synthèse additive",
+    "La synthèse soustractive",
+    "La couleur des objets",
+    "Couleurs et programmation"
+   ],
+   "contexte": "Un fleuriste éclaire sa vitrine avec un projecteur à trois diodes, rouge, verte et bleue, que l'on peut allumer séparément. Dans la vitrine : des roses rouges, des tulipes jaunes, des iris bleus, des lys blancs et du feuillage vert (figure, couleurs en lumière blanche).\n\nModèle : en lumière blanche, chaque végétal diffuse les composantes de sa couleur et absorbe les autres (rouge : R ; jaune : R et V ; bleu : B ; blanc : R, V et B ; vert : V).",
+   "contexte_figure": {
+    "src": "/quiz/496/ex_enonce.png",
+    "w": 391,
+    "h": 207
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les cellules de la vision des couleurs",
+     "partie": "La perception des couleurs",
+     "enonce": "Grâce à quelles cellules de la rétine un passant distingue-t-il les couleurs des fleurs ?",
+     "choix": [
+      "Les bâtonnets, très sensibles à la lumière",
+      "Les cônes, de trois types, sensibles surtout au bleu, au vert et au rouge",
+      "Un seul type de cônes, sensible à toutes les couleurs",
+      "Les cellules du cristallin"
+     ],
+     "bonne": 1,
+     "explication": "1. **Les cellules sensibles** : la rétine contient des bâtonnets et des cônes ; le cristallin n'est qu'une lentille, il ne perçoit rien.\n2. **Les couleurs** : les bâtonnets ne distinguent pas les couleurs ; ce sont les cônes, de trois types, sensibles surtout au bleu, au vert et au rouge (figure).\n3. **La trichromie** : la couleur perçue dépend de la stimulation de chacun des trois types.\n\n::: resultat\nLes cônes, de trois types.\n:::\n\n::: attention Erreur fréquente\nAttribuer la vision des couleurs aux bâtonnets : ils assurent la vision en lumière faible, en nuances de gris.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x1_corrige.png",
+      "w": 427,
+      "h": 335
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un éclairage jaune",
+     "partie": "La synthèse additive",
+     "enonce": "Avec les diodes rouge et verte allumées et la diode bleue éteinte, le projecteur éclaire la vitrine en lumière jaune.",
+     "reponse": true,
+     "explication": "1. **Le modèle** : les lumières des diodes se superposent : synthèse additive.\n2. **La règle** : rouge $+$ vert $=$ jaune (figure).\n3. **Vérification** : le jaune est complémentaire du bleu, la seule diode éteinte.\n\n::: resultat\nVrai : rouge $+$ vert donne une lumière jaune.\n:::\n\n::: attention Erreur fréquente\nAppliquer les règles de la peinture et annoncer du marron : pour des lumières, rouge et vert donnent du jaune.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x2_corrige.png",
+      "w": 308,
+      "h": 185
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Les végétaux en lumière jaune",
+     "partie": "La couleur des objets",
+     "enonce": "La vitrine est éclairée en lumière jaune. Parmi les cinq sortes de végétaux (roses, tulipes, iris, lys, feuillage), combien gardent la couleur qu'ils ont en lumière blanche ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "nombre de végétaux",
+     "explication": "1. **Méthode** : la lumière jaune contient R et V ; un végétal renvoie les composantes à la fois reçues et diffusées.\n2. **Inchangés** : roses (R → rouge), tulipes (R et V → jaune), feuillage (V → vert) (figure).\n3. **Changés** : iris (B absent de l'éclairage → noir) ; lys (R et V → jaune au lieu de blanc).\n\n::: resultat\n$3$ végétaux gardent leur couleur : les roses, les tulipes et le feuillage.\n:::\n\n::: attention Erreur fréquente\nCompter les lys : ils diffusent tout ce qu'ils reçoivent, donc ils prennent la couleur de l'éclairage et paraissent jaunes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x3_corrige.png",
+      "w": 446,
+      "h": 204
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Un fond bleu avec deux gélatines",
+     "partie": "La synthèse soustractive",
+     "enonce": "Pour le fond de la vitrine, le fleuriste veut une lumière bleue. Il ne dispose que d'un spot blanc et de gélatines (filtres) cyan, magenta et jaune. Quelles gélatines doit-il superposer devant le spot ?",
+     "choix": [
+      "Cyan et jaune",
+      "Cyan et magenta",
+      "Magenta et jaune",
+      "Les trois gélatines"
+     ],
+     "bonne": 1,
+     "explication": "1. **But** : ne garder que B, donc retirer R et V.\n2. **Rôle des gélatines** : le cyan absorbe le rouge, le magenta absorbe le vert, le jaune absorbe le bleu.\n3. **Choix** : cyan puis magenta retirent R puis V : il ne reste que le bleu (figure). Cyan et jaune donnent du vert, magenta et jaune du rouge, les trois du noir.\n\n::: resultat\nIl superpose les gélatines cyan et magenta.\n:::\n\n::: attention Erreur fréquente\nChercher une gélatine « qui contient du bleu » en raisonnant comme en peinture : il faut retirer, l'une après l'autre, les composantes à éliminer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x4_corrige.png",
+      "w": 366,
+      "h": 113
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Les végétaux en lumière bleue",
+     "partie": "La couleur des objets",
+     "enonce": "Le soir, seule la diode bleue reste allumée. Cocher les affirmations justes.",
+     "choix": [
+      "Les iris paraissent bleus",
+      "Les roses paraissent noires",
+      "Les lys paraissent blancs",
+      "Les tulipes paraissent vertes",
+      "Le feuillage paraît noir"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Méthode** : l'éclairage ne contient que B ; un végétal paraît bleu s'il diffuse le bleu, noir sinon.\n2. **Bleus** : les iris (B) et les lys, qui diffusent tout : les lys paraissent bleus, pas blancs (figure).\n3. **Noirs** : les roses (R seul), les tulipes (R et V) et le feuillage (V) ne diffusent pas le bleu.\n\n::: resultat\nJustes : les iris bleus, les roses noires, le feuillage noir.\n:::\n\n::: attention Erreur fréquente\nMélanger le jaune des tulipes et le bleu de l'éclairage comme deux peintures (« vert ») : les tulipes absorbent le bleu, elles paraissent noires.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x5_corrige.png",
+      "w": 354,
+      "h": 204
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Des lys magenta",
+     "partie": "La couleur des objets",
+     "enonce": "Pour une fête, le fleuriste veut que les lys paraissent magenta, tout en gardant les roses rouges et les iris bleus. Quelles diodes doit-il allumer ?",
+     "choix": [
+      "La rouge et la verte",
+      "La verte et la bleue",
+      "La rouge et la bleue",
+      "Les trois diodes"
+     ],
+     "bonne": 2,
+     "explication": "1. **Lys magenta** : les lys renvoient tout ce qu'ils reçoivent ; pour qu'ils paraissent magenta, la lumière doit être magenta $=$ rouge $+$ bleu.\n2. **Contrôle** : sous rouge $+$ bleu, les roses renvoient R (rouges) et les iris renvoient B (bleus) : les conditions sont remplies (figure).\n3. **Conséquences** : les tulipes ne renvoient que R et paraissent rouges ; le feuillage, qui ne diffuse que V, paraît noir.\n\n::: resultat\nIl allume les diodes rouge et bleue.\n:::\n\n::: attention Erreur fréquente\nAllumer les trois diodes « pour garder toutes les couleurs » : en lumière blanche, les lys restent blancs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x6_corrige.png",
+      "w": 354,
+      "h": 204
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Le film jaune sur la vitre",
+     "partie": "La synthèse soustractive",
+     "enonce": "Pour protéger les fleurs du soleil, le fleuriste colle sur la vitre un film jaune, qui se comporte comme un filtre jaune. La vitrine est éclairée en lumière blanche. Vus de la rue, à travers la vitre, comment paraissent les lys et les iris ?",
+     "choix": [
+      "Lys blancs et iris verts",
+      "Lys jaunes et iris bleus",
+      "Lys blancs et iris noirs",
+      "Lys jaunes et iris noirs"
+     ],
+     "bonne": 3,
+     "explication": "1. **Le film** : jaune $=$ rouge $+$ vert : il transmet R et V et absorbe B.\n2. **Lys** : ils renvoient R, V et B ; le film ne laisse passer que R et V : ils paraissent jaunes (figure).\n3. **Iris** : ils ne renvoient que B, absorbé par le film : rien ne traverse, ils paraissent noirs.\n\n::: resultat\nLes lys paraissent jaunes et les iris noirs.\n:::\n\n::: attention Erreur fréquente\n« Mélanger » le bleu des iris et le jaune du film pour obtenir du vert : un filtre retire des composantes, il n'en ajoute pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x7_corrige.png",
+      "w": 328,
+      "h": 195
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Modéliser le projecteur en Python",
+     "partie": "Couleurs et programmation",
+     "enonce": "On modélise le projecteur et une gélatine verte placée devant lui. Chaque lumière est une liste $[R, V, B]$ de $0$ et de $1$.\n\n```python\ndef ajoute(L1, L2):\n    return [max(a, b) for a, b\n            in zip(L1, L2)]\n\ndef filtre(L, f):\n    return [a*b for a, b\n            in zip(L, f)]\n\nrouge = [1, 0, 0]\nvert = [0, 1, 0]\nL = ajoute(rouge, vert)\nprint(L, filtre(L, vert))\n```\n\nIl affiche `[1, 1, 0] [0, 1, 0]`. Quelle interprétation est juste ?",
+     "choix": [
+      "`ajoute` modélise un filtre et `filtre` la superposition de deux lumières",
+      "La gélatine verte ajoute du vert à la lumière jaune, qui devient plus verte",
+      "`ajoute` modélise la synthèse additive : les diodes rouge et verte donnent du jaune ; la gélatine verte ne laisse passer que le vert",
+      "Un filtre vert transmet toute la lumière jaune, puisque le jaune contient du vert"
+     ],
+     "bonne": 2,
+     "explication": "1. **`ajoute`** : une composante est présente si elle l'est dans l'une **ou** l'autre lumière (`max`) : c'est la superposition de lumières, la synthèse additive. `ajoute(rouge, vert)` donne `[1, 1, 0]`, du jaune.\n2. **`filtre`** : une composante sort si elle est présente **et** transmise (produit) : c'est la synthèse soustractive (figure).\n3. **Affichage** : la gélatine verte `[0, 1, 0]` retire le rouge de la lumière jaune : il reste `[0, 1, 0]`, du vert.\n\n::: resultat\n`ajoute` modélise la synthèse additive (jaune), `filtre` la synthèse soustractive : il sort du vert.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un filtre vert laisse passer le jaune « parce qu'il contient du vert » : il ne transmet que la composante verte, le rouge est absorbé.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/496/x8_corrige.png",
+      "w": 333,
+      "h": 158
+     }
+    }
+   ]
+  }
+ ]
+}

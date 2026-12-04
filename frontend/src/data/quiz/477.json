@@ -1,0 +1,551 @@
+{
+ "notion": 477,
+ "titre": "Fonctions de deux variables",
+ "parties": [
+  "Le plan $\\mathbb{R}^2$, fonctions de deux variables",
+  "Dérivées partielles, développement limité, plan tangent",
+  "Dérivée selon un vecteur, règle de la chaîne",
+  "Extremums"
+ ],
+ "quiz": [
+  {
+   "titre": "Ouverts, continuité et dérivées partielles",
+   "intro": "Parties ouvertes, continuité en un point, dérivées partielles, développement limité à l'ordre 1, plan tangent, classe C¹.",
+   "duree": 8,
+   "parties": [
+    "Le plan $\\mathbb{R}^2$, fonctions de deux variables",
+    "Dérivées partielles, développement limité, plan tangent"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Parties ouvertes",
+     "partie": "Le plan $\\mathbb{R}^2$, fonctions de deux variables",
+     "enonce": "Laquelle de ces parties de $\\mathbb{R}^2$ est un ouvert ?",
+     "choix": [
+      "$\\{(x, y) \\mid x^2 + 4y^2 \\lt 4\\}$",
+      "$\\{(x, y) \\mid 0 \\lt x \\le 1\\}$",
+      "$\\{(x, y) \\mid y = 2x + 1\\}$",
+      "$\\{(x, y) \\mid x^2 + y^2 \\le 1\\} \\setminus \\{(0, 0)\\}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Une inégalité stricte** : $\\{x^2 + 4y^2 \\lt 4\\} = \\{g \\gt 0\\}$ avec $g(x, y) = 4 - x^2 - 4y^2$, continue car polynomiale : c'est un ouvert ; autour de chaque point de l'intérieur de l'ellipse tient une boule ouverte (figure).\n2. **La bande** : elle contient $(1, 0)$, mais toute boule $B\\big((1, 0), r\\big)$ contient le point $\\left(1 + \\dfrac{r}{2}, 0\\right)$, d'abscisse strictement supérieure à $1$ : elle n'est pas ouverte.\n3. **La droite et le disque privé de l'origine** : une boule centrée sur la droite en déborde ; le disque fermé privé de $(0, 0)$ contient toujours $(1, 0)$, et le même argument que pour la bande s'applique.\n\n::: resultat\nSeule $\\{(x, y) \\mid x^2 + 4y^2 \\lt 4\\}$ est un ouvert.\n:::\n\n::: attention Erreur fréquente\nCroire qu'enlever un point rend une partie ouverte : ce sont les points du bord, ici ceux du cercle $x^2 + y^2 = 1$, qui empêchent le disque fermé d'être ouvert, et ils y sont toujours.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/a1_corrige.png",
+      "w": 382,
+      "h": 313
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Continuité en un point",
+     "partie": "Le plan $\\mathbb{R}^2$, fonctions de deux variables",
+     "enonce": "La fonction $f$ définie par $f(x, y) = \\dfrac{x^2 + 2y^2}{x^2 + y^2}$ si $(x, y) \\ne (0, 0)$, et $f(0, 0) = 1$, est continue en $(0, 0)$.",
+     "reponse": false,
+     "explication": "1. **Le long de l'axe des abscisses** : $f(t, 0) = 1$ pour $t \\ne 0$, qui tend vers $1 = f(0, 0)$ : ce chemin ne contredit rien.\n2. **Le long de l'axe des ordonnées** : $f(0, t) = \\dfrac{2t^2}{t^2} = 2$ pour $t \\ne 0$ ; quand $t \\to 0$, $(0, t) \\to (0, 0)$ mais $f(0, t)$ ne tend pas vers $f(0, 0) = 1$.\n3. **En polaires** : $f(r\\cos\\theta, r\\sin\\theta) = 1 + \\sin^2\\theta$ ; $f$ est constante sur chaque demi-droite issue de l'origine, avec une valeur comprise entre $1$ et $2$ qui dépend de la direction (figure).\n\n::: resultat\nFaux : $f(0, t) = 2$ pour tout $t \\ne 0$, qui ne tend pas vers $f(0, 0) = 1$.\n:::\n\n::: attention Erreur fréquente\nConclure à la continuité parce que la limite le long d'un axe est la bonne : il faut la même limite par tous les chemins, et un seul chemin qui donne une autre limite suffit à nier la continuité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/a2_corrige.png",
+      "w": 374,
+      "h": 373
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Développement limité à l'ordre 1",
+     "partie": "Dérivées partielles, développement limité, plan tangent",
+     "enonce": "À l'aide du développement limité à l'ordre $1$ de $f(x, y) = \\sqrt{x^2 + y^2}$ au point $(3, 4)$, donner une valeur approchée de $\\sqrt{3{,}02^2 + 3{,}97^2}$.",
+     "nature": "nombre",
+     "reponses": [
+      "4,988"
+     ],
+     "placeholder": "nombre décimal",
+     "explication": "1. **Les valeurs en $(3, 4)$** : $f(3, 4) = 5$ ; $\\dfrac{\\partial f}{\\partial x} = \\dfrac{x}{\\sqrt{x^2 + y^2}}$ et $\\dfrac{\\partial f}{\\partial y} = \\dfrac{y}{\\sqrt{x^2 + y^2}}$ valent $\\dfrac{3}{5}$ et $\\dfrac{4}{5}$ ; $f$ est de classe $\\mathcal{C}^1$ hors de l'origine.\n2. **Les accroissements** : $h = 3{,}02 - 3 = 0{,}02$ et $k = 3{,}97 - 4 = -0{,}03$.\n3. **L'approximation affine** : $5 + \\dfrac{3}{5} \\times 0{,}02 + \\dfrac{4}{5} \\times (-0{,}03)$ $= 5 + 0{,}012 - 0{,}024 = 4{,}988$ ; la calculatrice donne $4{,}98811\\ldots$ (figure).\n\n::: resultat\n$\\sqrt{3{,}02^2 + 3{,}97^2} \\approx 4{,}988$.\n:::\n\n::: attention Erreur fréquente\nPrendre $k = +0{,}03$ (on trouve $5{,}036$) ou échanger les deux dérivées partielles ($4{,}998$) : $k = 3{,}97 - 4$ est négatif, et $\\dfrac{3}{5}$ multiplie l'accroissement de $x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/a3_corrige.png",
+      "w": 299,
+      "h": 260
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Plan tangent",
+     "partie": "Dérivées partielles, développement limité, plan tangent",
+     "enonce": "Associer chaque fonction à l'équation du plan tangent à sa surface représentative au-dessus du point $(1, 1)$.",
+     "gauche": [
+      "$x^2y$",
+      "$xy^2$",
+      "$\\mathrm{e}^{x - y}$",
+      "$\\sqrt{xy}$"
+     ],
+     "droite": [
+      "$z = 2x + y - 2$",
+      "$z = x + 2y - 2$",
+      "$z = x - y + 1$",
+      "$z = \\dfrac{x + y}{2}$"
+     ],
+     "explication": "1. **La formule** : $z$ $= f(1, 1) + \\dfrac{\\partial f}{\\partial x}(1, 1)\\,(x - 1) + \\dfrac{\\partial f}{\\partial y}(1, 1)\\,(y - 1)$ ; les quatre fonctions valent $1$ en $(1, 1)$.\n2. **Les dérivées partielles en $(1, 1)$** : $(2xy, x^2)$ donne $(2, 1)$ ; $(y^2, 2xy)$ donne $(1, 2)$ ; $(\\mathrm{e}^{x - y}, -\\mathrm{e}^{x - y})$ donne $(1, -1)$ ; $\\left(\\dfrac{y}{2\\sqrt{xy}}, \\dfrac{x}{2\\sqrt{xy}}\\right)$ donne $\\left(\\dfrac{1}{2}, \\dfrac{1}{2}\\right)$ (figure).\n3. **Les plans** : $z = 1 + 2(x - 1) + (y - 1)$ $= 2x + y - 2$ ; de même $z = x + 2y - 2$, $z = x - y + 1$ et $z = \\dfrac{x + y}{2}$.\n\n::: resultat\n$x^2y$ : $z = 2x + y - 2$ ; $xy^2$ : $z = x + 2y - 2$ ; $\\mathrm{e}^{x - y}$ : $z = x - y + 1$ ; $\\sqrt{xy}$ : $z = \\dfrac{x + y}{2}$.\n:::\n\n::: attention Erreur fréquente\nÉchanger les plans de $x^2y$ et de $xy^2$ en dérivant par rapport à la mauvaise variable : pour $\\dfrac{\\partial}{\\partial x}$, c'est $y$ qui est gelé, donc $\\dfrac{\\partial}{\\partial x}\\big(x^2y\\big) = 2xy$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/a4_corrige.png",
+      "w": 292,
+      "h": 220
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Dérivées partielles, continuité, classe C¹",
+     "partie": "Dérivées partielles, développement limité, plan tangent",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $f$ admet des dérivées partielles en $(0, 0)$, alors $f$ est continue en $(0, 0)$.",
+      "La fonction $(x, y) \\mapsto |x| + y$ n'admet pas de dérivée partielle par rapport à $x$ en $(0, 0)$.",
+      "Si $f$ est de classe $\\mathcal{C}^1$ sur $\\mathbb{R}^2$, alors $f$ admet un développement limité à l'ordre $1$ en $(0, 0)$.",
+      "Si $f$ est continue en $(0, 0)$ et y admet des dérivées partielles, alors $f$ admet un développement limité à l'ordre $1$ en $(0, 0)$.",
+      "Le gradient de $(x, y) \\mapsto x^2y + 3y$ au point $(1, 2)$ est $(4, 4)$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Des dérivées partielles sans continuité** : soit $f(x, y) = 1$ si $xy \\ne 0$ et $f(x, y) = 0$ sinon ; $f$ est nulle sur les deux axes, donc ses dérivées partielles en $(0, 0)$ existent et sont nulles, mais $f(t, t) = 1$ ne tend pas vers $f(0, 0) = 0$.\n2. **Continue, des dérivées partielles, pas de développement limité** : $g(x, y) = \\sqrt{|xy|}$ est continue et nulle sur les axes, donc ses dérivées partielles en $(0, 0)$ sont nulles ; un développement limité s'écrirait $g(h, k) = o\\big(\\|(h, k)\\|\\big)$, mais $g(t, t) = |t|$ alors que $\\|(t, t)\\| = \\sqrt{2}\\,|t|$ (figure).\n3. **Les trois affirmations justes** : le taux $\\dfrac{|h|}{h}$ vaut $1$ ou $-1$ et n'a pas de limite ; la classe $\\mathcal{C}^1$ donne le développement limité $f(h, k)$ $= f(0, 0) + \\dfrac{\\partial f}{\\partial x}(0, 0)\\,h + \\dfrac{\\partial f}{\\partial y}(0, 0)\\,k + o\\big(\\|(h, k)\\|\\big)$ (théorème du cours) ; $\\nabla\\big(x^2y + 3y\\big) = \\big(2xy, x^2 + 3\\big)$ vaut $(4, 4)$ en $(1, 2)$.\n\n::: resultat\nJustes : pas de dérivée partielle de $|x| + y$ par rapport à $x$ en $(0, 0)$ ; le développement limité d'une fonction de classe $\\mathcal{C}^1$ ; le gradient $(4, 4)$.\n:::\n\n::: attention Erreur fréquente\nCroire que continuité et dérivées partielles suffisent pour le développement limité : c'est la **continuité des dérivées partielles** (classe $\\mathcal{C}^1$) qui le garantit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/a5_corrige.png",
+      "w": 430,
+      "h": 286
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Dérivée selon un vecteur et règle de la chaîne",
+   "intro": "Dérivée selon un vecteur, gradient et lignes de niveau, plus forte pente, règle de la chaîne, équation aux dérivées partielles, coordonnées polaires.",
+   "duree": 8,
+   "parties": [
+    "Dérivée selon un vecteur, règle de la chaîne"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dérivée selon un vecteur",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "Soit $f(x, y) = x^2 - xy + 2y^2$. Que vaut la dérivée de $f$ au point $a = (1, 1)$ selon le vecteur $v = (2, -1)$ ?",
+     "choix": [
+      "$-1$",
+      "$5$",
+      "$-\\dfrac{1}{\\sqrt{5}}$",
+      "$\\sqrt{10}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le gradient** : $\\dfrac{\\partial f}{\\partial x} = 2x - y$ et $\\dfrac{\\partial f}{\\partial y} = -x + 4y$, donc $\\nabla f(1, 1) = (1, 3)$ ; $f$ est polynomiale, donc de classe $\\mathcal{C}^1$.\n2. **La formule** : $D_v f(a) = \\langle \\nabla f(a), v \\rangle$ $= 1 \\times 2 + 3 \\times (-1) = -1$ (figure).\n3. **Contrôle direct** : $\\varphi(t) = f(1 + 2t, 1 - t)$ $= 2 - t + 8t^2$, et $\\varphi'(0) = -1$.\n\n::: resultat\n$D_v f(1, 1) = -1$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $\\|v\\| = \\sqrt{5}$ : la dérivée selon $v$ se calcule avec $v$ lui-même ; $-\\dfrac{1}{\\sqrt{5}}$ est la dérivée selon le vecteur unitaire $\\dfrac{v}{\\|v\\|}$, et $\\sqrt{10} = \\|\\nabla f(a)\\|$ est la plus forte pente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/b1_corrige.png",
+      "w": 384,
+      "h": 400
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Gradient et lignes de niveau",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "Pour $f(x, y) = x^2 + 4y^2$, la tangente au point $(2, 1)$ à la ligne de niveau $8$ de $f$ a pour équation $x + 2y = 4$.",
+     "reponse": true,
+     "explication": "1. **Le point** : $f(2, 1) = 4 + 4 = 8$ ; le point $(2, 1)$ est bien sur la ligne de niveau $8$, une ellipse.\n2. **Le gradient** : $\\nabla f(x, y) = (2x, 8y)$, donc $\\nabla f(2, 1) = (4, 8)$, non nul ; il est orthogonal à la ligne de niveau (figure).\n3. **La tangente** : $\\big\\langle (4, 8), (x - 2, y - 1) \\big\\rangle = 0$, soit $4x + 8y - 16 = 0$, c'est-à-dire $x + 2y = 4$.\n\n::: resultat\nVrai : la tangente a pour équation $x + 2y = 4$ ; elle est orthogonale à $\\nabla f(2, 1) = (4, 8)$.\n:::\n\n::: attention Erreur fréquente\nPrendre le gradient pour un vecteur directeur de la tangente : c'en est un vecteur **normal** ; un vecteur directeur est $(2, -1)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/b2_corrige.png",
+      "w": 416,
+      "h": 326
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Règle de la chaîne",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "Soient $f(x, y) = x^2 - 3xy + y^3$ et $\\gamma(t) = (2t + 1, t^2 - 1)$. Calculer $(f \\circ \\gamma)'(1)$.",
+     "nature": "nombre",
+     "reponses": [
+      "-6"
+     ],
+     "placeholder": "entier",
+     "explication": "1. **Le point et la vitesse** : $\\gamma(1) = (3, 0)$ et $\\gamma'(t) = (2, 2t)$, donc $\\gamma'(1) = (2, 2)$.\n2. **Le gradient au bon point** : $\\nabla f(x, y) = \\big(2x - 3y, -3x + 3y^2\\big)$, évalué en $\\gamma(1) = (3, 0)$ : $(6, -9)$.\n3. **La règle de la chaîne** : $(f \\circ \\gamma)'(1)$ $= \\big\\langle \\nabla f(3, 0), \\gamma'(1) \\big\\rangle$ $= 12 - 18 = -6$ : c'est la pente de la tangente en $t = 1$ au graphe de $f \\circ \\gamma$ (figure).\n\n::: resultat\n$(f \\circ \\gamma)'(1) = -6$.\n:::\n\n::: attention Erreur fréquente\nÉvaluer les dérivées partielles en $(1, 1)$, c'est-à-dire en $t$, au lieu de $\\gamma(1) = (3, 0)$ : on trouverait $-2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/b3_corrige.png",
+      "w": 352,
+      "h": 379
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Équation aux dérivées partielles",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "Remettre dans l'ordre la résolution, sur $\\mathbb{R}^2$, de l'équation $2\\dfrac{\\partial f}{\\partial x} - \\dfrac{\\partial f}{\\partial y} = 0$, d'inconnue $f$ de classe $\\mathcal{C}^1$.",
+     "etapes": [
+      "Poser $u = x$ et $v = x + 2y$ : bijection de $\\mathbb{R}^2$ sur $\\mathbb{R}^2$, de réciproque $x = u$, $y = \\dfrac{v - u}{2}.$",
+      "Définir $g(u, v) = f\\left(u, \\dfrac{v - u}{2}\\right)$, de classe $\\mathcal{C}^1$, de sorte que $f(x, y) = g(x, x + 2y).$",
+      "Règle de la chaîne : $\\dfrac{\\partial g}{\\partial u} = \\dfrac{\\partial f}{\\partial x} - \\dfrac{1}{2}\\,\\dfrac{\\partial f}{\\partial y}$ $= \\dfrac{1}{2}\\left(2\\dfrac{\\partial f}{\\partial x} - \\dfrac{\\partial f}{\\partial y}\\right).$",
+      "L'équation équivaut à $\\dfrac{\\partial g}{\\partial u} = 0$, donc $g(u, v) = \\varphi(v)$ avec $\\varphi$ de classe $\\mathcal{C}^1$ sur $\\mathbb{R}.$",
+      "Conclure : les solutions sont les fonctions $f(x, y) = \\varphi(x + 2y).$"
+     ],
+     "explication": "1. **Changer de variables** : $v = x + 2y$ est constant le long des droites dirigées par $(2, -1)$, la direction selon laquelle l'équation dit que $f$ ne varie pas, car $D_{(2, -1)}f = 2\\dfrac{\\partial f}{\\partial x} - \\dfrac{\\partial f}{\\partial y} = 0$ (figure).\n2. **Dériver la composée** : avec $x = u$ et $y = \\dfrac{v - u}{2}$, la règle de la chaîne donne $\\dfrac{\\partial g}{\\partial u} = \\dfrac{\\partial f}{\\partial x} - \\dfrac{1}{2}\\,\\dfrac{\\partial f}{\\partial y}$, les dérivées de $f$ étant prises au point $\\left(u, \\dfrac{v - u}{2}\\right)$.\n3. **Intégrer, puis vérifier** : sur $\\mathbb{R}^2$, $\\dfrac{\\partial g}{\\partial u} = 0$ donne $g(u, v) = \\varphi(v)$ ; réciproquement, $f(x, y) = \\varphi(x + 2y)$ vérifie $2\\varphi'(x + 2y) - 2\\varphi'(x + 2y) = 0$.\n\n::: resultat\nChangement de variables, composée, règle de la chaîne, intégration en $u$ : les solutions sont les $f(x, y) = \\varphi(x + 2y)$, avec $\\varphi$ de classe $\\mathcal{C}^1$.\n:::\n\n::: attention Erreur fréquente\nConclure que $g$ est constante : $\\dfrac{\\partial g}{\\partial u} = 0$ dit seulement que $g$ ne dépend pas de $u$ ; elle peut dépendre de $v$ de façon quelconque, pourvu que $\\varphi$ soit de classe $\\mathcal{C}^1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/b4_corrige.png",
+      "w": 352,
+      "h": 360
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Plus forte pente et coordonnées polaires",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "Soient $f(x, y) = x\\,\\mathrm{e}^{y}$ et $a = (2, 0)$. Cocher les affirmations vraies.",
+     "choix": [
+      "La plus forte pente de $f$ en $a$ vaut $\\sqrt{5}$ ; elle est obtenue dans la direction du vecteur unitaire $\\dfrac{1}{\\sqrt{5}}(1, 2)$.",
+      "Pour tout vecteur unitaire $u$, $D_u f(a) \\ge -\\sqrt{5}$.",
+      "La dérivée de $f$ en $a$ selon le vecteur $(2, -1)$ est nulle.",
+      "Si $g(r, \\theta) = f(r\\cos\\theta, r\\sin\\theta)$, alors $\\dfrac{\\partial g}{\\partial \\theta}(r, \\theta) = \\dfrac{\\partial f}{\\partial y}(r\\cos\\theta, r\\sin\\theta)$.",
+      "La dérivée de $f$ en $a$ selon le vecteur $(3, 4)$ vaut $\\dfrac{11}{5}$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Le gradient** : $\\nabla f(x, y) = \\big(\\mathrm{e}^y, x\\,\\mathrm{e}^y\\big)$, donc $\\nabla f(2, 0) = (1, 2)$, de norme $\\sqrt{5}$ ; par Cauchy-Schwarz, $-\\sqrt{5} \\le D_u f(a) \\le \\sqrt{5}$ pour tout $u$ unitaire, la valeur $\\sqrt{5}$ étant atteinte pour $u = \\dfrac{1}{\\sqrt{5}}(1, 2)$.\n2. **Deux directions** : $\\langle (1, 2), (2, -1) \\rangle = 0$ : $(2, -1)$ dirige la tangente en $a$ à la ligne de niveau $2$ (figure) ; $\\langle (1, 2), (3, 4) \\rangle = 11$, et $\\dfrac{11}{5}$ serait la dérivée selon le vecteur unitaire $\\dfrac{1}{5}(3, 4)$.\n3. **Les polaires** : $\\dfrac{\\partial g}{\\partial \\theta} = -r\\sin\\theta\\,\\dfrac{\\partial f}{\\partial x} + r\\cos\\theta\\,\\dfrac{\\partial f}{\\partial y}$ ; en $(r, \\theta) = (2, 0)$, cela vaut $2 \\times 2 = 4$, alors que $\\dfrac{\\partial f}{\\partial y}(2, 0) = 2$.\n\n::: resultat\nJustes : la plus forte pente $\\sqrt{5}$ dans la direction $\\dfrac{1}{\\sqrt{5}}(1, 2)$ ; la minoration $D_u f(a) \\ge -\\sqrt{5}$ ; la dérivée nulle selon $(2, -1)$.\n:::\n\n::: attention Erreur fréquente\nConfondre $g(r, \\theta)$ et $f(x, y)$ : dériver par rapport à $\\theta$ fait intervenir les deux dérivées partielles de $f$, multipliées par $-r\\sin\\theta$ et $r\\cos\\theta$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/b5_corrige.png",
+      "w": 419,
+      "h": 361
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Extremums",
+   "intro": "Points critiques, nature d'un point critique, col, minimum strict ou non, extremums sur une partie fermée et bornée.",
+   "duree": 8,
+   "parties": [
+    "Extremums"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Points critiques",
+     "partie": "Extremums",
+     "enonce": "Quel est l'unique point critique de $f(x, y) = x^2 + xy + y^2 - 3x$ ?",
+     "choix": [
+      "$(2, -1)$",
+      "$(-1, 2)$",
+      "$\\left(\\dfrac{3}{2}, 0\\right)$",
+      "$(1, 1)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les dérivées partielles** : $\\dfrac{\\partial f}{\\partial x} = 2x + y - 3$ et $\\dfrac{\\partial f}{\\partial y} = x + 2y$.\n2. **Le système** : $x + 2y = 0$ donne $x = -2y$ ; puis $-4y + y - 3 = 0$, soit $y = -1$ et $x = 2$.\n3. **Contrôle** : $\\nabla f(2, -1)$ $= (4 - 1 - 3, 2 - 2) = (0, 0)$ ; les lignes de niveau sont des ellipses centrées en ce point, où $f$ vaut $-3$ (figure).\n\n::: resultat\nL'unique point critique de $f$ est $(2, -1)$.\n:::\n\n::: attention Erreur fréquente\nOublier le terme $xy$ en dérivant (on trouverait $2x - 3 = 0$, puis $\\left(\\dfrac{3}{2}, 0\\right)$) : $xy$ apporte $y$ à la dérivée par rapport à $x$, et $x$ à la dérivée par rapport à $y$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/c1_corrige.png",
+      "w": 336,
+      "h": 408
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un point critique n'est qu'un candidat",
+     "partie": "Extremums",
+     "enonce": "La fonction $f(x, y) = y^2 - x^3$ admet un minimum local en $(0, 0)$, son unique point critique.",
+     "reponse": false,
+     "explication": "1. **Le point critique** : $\\nabla f(x, y) = \\big(-3x^2, 2y\\big)$ ne s'annule qu'en $(0, 0)$, où $f$ vaut $0$.\n2. **Deux coupes** : $f(0, t) = t^2 \\ge 0$, mais $f(t, 0) = -t^3 \\lt 0$ pour $t \\gt 0$ (figure).\n3. **Conclusion** : dans toute boule centrée en $(0, 0)$, $f$ prend des valeurs strictement négatives (aux points $(t, 0)$, $t \\gt 0$) et strictement positives : ce n'est ni un minimum ni un maximum local.\n\n::: resultat\nFaux : $f(t, 0) = -t^3 \\lt 0 = f(0, 0)$ pour $t \\gt 0$ aussi petit que l'on veut.\n:::\n\n::: attention Erreur fréquente\nConclure à un minimum parce que $\\nabla f(0, 0) = (0, 0)$, ou parce que la coupe $t \\mapsto t^2$ en présente un : un point critique n'est qu'un candidat, et c'est le signe de $f(h, k) - f(0, 0)$ dans toutes les directions qui décide.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/c2_corrige.png",
+      "w": 322,
+      "h": 380
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Extremums sur une partie fermée bornée",
+     "partie": "Extremums",
+     "enonce": "Quel est le maximum de $f(x, y) = x^2 - xy + y^2 - x$ sur le carré fermé $K = [0\\,;1]^2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "placeholder": "nombre",
+     "explication": "1. **Existence** : $f$ est continue sur $K$, fermé et borné : elle y atteint son maximum.\n2. **L'intérieur** : $\\nabla f = (2x - y - 1, -x + 2y)$ s'annule seulement en $\\left(\\dfrac{2}{3}, \\dfrac{1}{3}\\right)$, où $f = -\\dfrac{1}{3}$ : ce point critique donne le minimum, pas le maximum.\n3. **Le bord, côté par côté** : $x = 0$ : $y^2 \\in [0\\,;1]$ ; $x = 1$ : $y^2 - y \\in \\left[-\\dfrac{1}{4}\\,;0\\right]$ ; $y = 0$ : $x^2 - x \\in \\left[-\\dfrac{1}{4}\\,;0\\right]$ ; $y = 1$ : $(x - 1)^2 \\in [0\\,;1]$. Le maximum vaut $1$, atteint en $(0, 1)$ (figure).\n\n::: resultat\nLe maximum de $f$ sur $K$ vaut $1$, atteint au point $(0, 1)$ du bord.\n:::\n\n::: attention Erreur fréquente\nNe chercher que les points critiques : le seul est intérieur et donne le minimum $-\\dfrac{1}{3}$ ; le maximum est sur le bord, où le gradient n'a aucune raison d'être nul ($\\nabla f(0, 1) = (-2, 2)$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/c3_corrige.png",
+      "w": 334,
+      "h": 392
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Nature d'un point critique",
+     "partie": "Extremums",
+     "enonce": "Pour chaque fonction, $(0, 0)$ est un point critique. Associer chaque fonction à la nature de ce point critique.",
+     "gauche": [
+      "$(x + y)^2 + y^4$",
+      "$-x^2 - xy - y^2$",
+      "$x^2 - 3xy + y^2$",
+      "$(x - 2y)^2$"
+     ],
+     "droite": [
+      "minimum local strict",
+      "maximum local strict",
+      "col : ni minimum ni maximum",
+      "minimum local, non strict"
+     ],
+     "explication": "1. **Des sommes de carrés** : $(x + y)^2 + y^4 \\gt 0$ hors de $(0, 0)$, car il faudrait $y = 0$ puis $x = -y = 0$ : minimum strict ; $(x - 2y)^2 \\ge 0$ s'annule sur toute la droite $x = 2y$ : minimum non strict.\n2. **Une forme canonique** : $-x^2 - xy - y^2$ $= -\\left(x + \\dfrac{y}{2}\\right)^2 - \\dfrac{3}{4}\\,y^2 \\lt 0$ hors de $(0, 0)$ : maximum strict.\n3. **Deux directions de signes contraires** : pour $x^2 - 3xy + y^2$, $f(t, 0) = t^2 \\gt 0$ et $f(t, t) = -t^2 \\lt 0$ pour $t \\ne 0$ : c'est un col (figure).\n\n::: resultat\n$(x + y)^2 + y^4$ : minimum strict ; $-x^2 - xy - y^2$ : maximum strict ; $x^2 - 3xy + y^2$ : col ; $(x - 2y)^2$ : minimum non strict.\n:::\n\n::: attention Erreur fréquente\nVoir un minimum dans $x^2 - 3xy + y^2$ parce que les termes carrés sont positifs : le terme $-3xy$ l'emporte dans la direction $(1, 1)$ ; c'est le signe de $f(h, k) - f(0, 0)$ dans **toutes** les directions qui décide.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/c4_corrige.png",
+      "w": 446,
+      "h": 389
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Condition nécessaire et bornes atteintes",
+     "partie": "Extremums",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $f$ est de classe $\\mathcal{C}^1$ sur un ouvert $U$ et admet un extremum local en $a \\in U$, alors $\\nabla f(a) = (0, 0)$.",
+      "Sur le disque fermé $\\{x^2 + y^2 \\le 1\\}$, la fonction $(x, y) \\mapsto x$ atteint son maximum en $(1, 0)$, où son gradient n'est pas nul.",
+      "La fonction $(x, y) \\mapsto \\mathrm{e}^{x^2 + y^2}$ admet un maximum global sur $\\mathbb{R}^2$.",
+      "Tout point critique d'une fonction de classe $\\mathcal{C}^1$ sur $\\mathbb{R}^2$ est un extremum local.",
+      "La fonction $(x, y) \\mapsto \\big(x^2 + y^2\\big)\\,\\mathrm{e}^{-(x^2 + y^2)}$ atteint son maximum global, $\\dfrac{1}{\\mathrm{e}}$, en chaque point du cercle de centre $O$ et de rayon $1$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **La condition nécessaire** : sur un ouvert, en un extremum local, les deux fonctions partielles ont un extremum local, donc des dérivées nulles ; sur le disque fermé, le maximum de $x$ est au point $(1, 0)$ du **bord**, où le gradient vaut $(1, 0)$ : la condition ne vaut qu'à l'intérieur.\n2. **Une fonction radiale** : avec $s = x^2 + y^2$, la fonction vaut $s\\,\\mathrm{e}^{-s}$, de dérivée $(1 - s)\\,\\mathrm{e}^{-s}$ : maximum $\\dfrac{1}{\\mathrm{e}}$ pour $s = 1$, c'est-à-dire sur tout le cercle unité (figure) ; en revanche, $\\mathrm{e}^{x^2 + y^2} \\ge \\mathrm{e}^{x^2}$ n'est pas majorée.\n3. **Un point critique sans extremum** : $(x, y) \\mapsto xy$ a pour point critique $(0, 0)$, mais elle prend les deux signes près de l'origine ($t^2$ en $(t, t)$, $-t^2$ en $(t, -t)$) : c'est un col.\n\n::: resultat\nJustes : gradient nul en un extremum local intérieur à un ouvert ; le maximum de $x$ au bord du disque, gradient non nul ; le maximum $\\dfrac{1}{\\mathrm{e}}$ sur le cercle unité.\n:::\n\n::: attention Erreur fréquente\nAppliquer « extremum local, donc point critique » sur une partie fermée : au bord, la condition tombe ; il faut étudier le bord à part, paramétré.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/c5_corrige.png",
+      "w": 370,
+      "h": 345
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : un col et une cuvette",
+   "intro": "Une épreuve en 8 questions autour d'une seule fonction polynomiale : coupe, gradient, plan tangent, dérivées selon des vecteurs, règle de la chaîne, points critiques, col, minimum local, minimum sur un carré fermé.",
+   "duree": 30,
+   "parties": [
+    "Le plan $\\mathbb{R}^2$, fonctions de deux variables",
+    "Dérivées partielles, développement limité, plan tangent",
+    "Dérivée selon un vecteur, règle de la chaîne",
+    "Extremums"
+   ],
+   "contexte": "Dans toute l'épreuve, $f$ est la fonction définie sur $\\mathbb{R}^2$ par\n$$f(x, y) = 2x^3 + 6xy + 3y^2.$$\nElle est polynomiale, donc de classe $\\mathcal{C}^1$ sur $\\mathbb{R}^2$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Fonction partielle et coupe",
+     "partie": "Le plan $\\mathbb{R}^2$, fonctions de deux variables",
+     "enonce": "Quelle est la fonction partielle $x \\mapsto f(x, -1)$ ?",
+     "choix": [
+      "$x \\mapsto 2x^3 - 6x + 3$",
+      "$x \\mapsto 2x^3 + 6x + 3$",
+      "$x \\mapsto 2x^3 - 6x - 3$",
+      "$x \\mapsto 6x^2 - 6$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Geler $y$** : on remplace $y$ par $-1$ ; alors $6xy = -6x$ et $3y^2 = 3 \\times (-1)^2 = 3$.\n2. **La fonction partielle** : $x \\mapsto 2x^3 - 6x + 3$ ; son graphe est la coupe de la surface $z = f(x, y)$ par le plan $y = -1$ (figure).\n3. **Lecture de la coupe** : sa dérivée $6x^2 - 6$ s'annule en $x = -1$ et en $x = 1$ ; en $x = 1$, la coupe a un minimum local, de valeur $f(1, -1) = -1$ : ce point reviendra.\n\n::: resultat\n$f(x, -1) = 2x^3 - 6x + 3$.\n:::\n\n::: attention Erreur fréquente\nOublier que $(-1)^2 = 1$ est positif (on trouverait $2x^3 - 6x - 3$), ou donner la dérivée $6x^2 - 6$ au lieu de la fonction partielle elle-même.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x1_corrige.png",
+      "w": 387,
+      "h": 374
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dérivées partielles et gradient",
+     "partie": "Dérivées partielles, développement limité, plan tangent",
+     "enonce": "Le gradient de $f$ au point $(1, 1)$ est $(12, 12)$.",
+     "reponse": true,
+     "explication": "1. **Par rapport à $x$** ($y$ gelé) : $\\dfrac{\\partial f}{\\partial x}(x, y) = 6x^2 + 6y$.\n2. **Par rapport à $y$** ($x$ gelé) : $\\dfrac{\\partial f}{\\partial y}(x, y) = 6x + 6y$.\n3. **Au point $(1, 1)$** : $\\nabla f(1, 1) = (6 + 6, 6 + 6)$ $= (12, 12)$ (figure).\n\n::: resultat\nVrai : $\\nabla f(1, 1) = (12, 12)$.\n:::\n\n::: attention Erreur fréquente\nDériver $6xy$ en $6$, comme si les deux variables bougeaient : par rapport à $x$, $6xy$ donne $6y$ ; par rapport à $y$, il donne $6x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x2_corrige.png",
+      "w": 342,
+      "h": 187
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Plan tangent",
+     "partie": "Dérivées partielles, développement limité, plan tangent",
+     "enonce": "Le plan tangent à la surface d'équation $z = f(x, y)$ au point $(1, 1, 11)$ a une équation de la forme $z = 12x + 12y + c$. Que vaut $c$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-13"
+     ],
+     "placeholder": "entier",
+     "explication": "1. **La formule** : $z$ $= f(1, 1) + \\dfrac{\\partial f}{\\partial x}(1, 1)\\,(x - 1) + \\dfrac{\\partial f}{\\partial y}(1, 1)\\,(y - 1)$, avec $f(1, 1) = 2 + 6 + 3 = 11$.\n2. **Développer** : $z$ $= 11 + 12(x - 1) + 12(y - 1)$ $= 12x + 12y - 13$.\n3. **Contrôle sur une coupe** : dans le plan $y = 1$, la surface donne $z = 2x^3 + 6x + 3$ et le plan donne $z = 12x - 1$ ; ils se touchent en $x = 1$ avec la même pente $12$ (figure).\n\n::: resultat\n$c = -13$ : le plan tangent a pour équation $z = 12x + 12y - 13$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $z = 11 + 12x + 12y$, sans les décalages $x - 1$ et $y - 1$ : le plan tangent doit passer par le point $(1, 1, 11)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x3_corrige.png",
+      "w": 442,
+      "h": 386
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Dérivées selon un vecteur, règle de la chaîne",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "Associer chaque quantité, calculée au point $a = (1, 1)$, à sa valeur.",
+     "gauche": [
+      "$D_{(1, 0)}f(a)$",
+      "$D_{(1, -1)}f(a)$",
+      "$D_{(1, 1)}f(a)$",
+      "$(f \\circ \\gamma)'(0)$, où $\\gamma(t) = (\\mathrm{e}^t, 1 + 2t)$"
+     ],
+     "droite": [
+      "$12$",
+      "$0$",
+      "$24$",
+      "$36$"
+     ],
+     "explication": "1. **Une seule formule** : $f$ est de classe $\\mathcal{C}^1$, donc $D_v f(a) = \\langle \\nabla f(a), v \\rangle$, avec $\\nabla f(a) = (12, 12)$.\n2. **Les trois vecteurs** : $\\langle (12, 12), (1, 0) \\rangle = 12$ (c'est $\\dfrac{\\partial f}{\\partial x}(a)$) ; $\\langle (12, 12), (1, -1) \\rangle = 0$ ($(1, -1)$ est tangent à la ligne de niveau) ; $\\langle (12, 12), (1, 1) \\rangle = 24$ (figure).\n3. **La règle de la chaîne** : $\\gamma(0) = (1, 1) = a$ et $\\gamma'(0) = (1, 2)$, donc $(f \\circ \\gamma)'(0)$ $= \\big\\langle \\nabla f(a), \\gamma'(0) \\big\\rangle = 12 + 24$ $= 36$.\n\n::: resultat\n$D_{(1, 0)}f(a) = 12$ ; $D_{(1, -1)}f(a) = 0$ ; $D_{(1, 1)}f(a) = 24$ ; $(f \\circ \\gamma)'(0) = 36$.\n:::\n\n::: attention Erreur fréquente\nRendre les vecteurs unitaires avant de calculer (on trouverait $12\\sqrt{2}$ pour $(1, 1)$) : $D_v f(a)$ se calcule avec le vecteur $v$ tel qu'il est donné.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x4_corrige.png",
+      "w": 256,
+      "h": 192
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Points critiques",
+     "partie": "Extremums",
+     "enonce": "Quels sont les points critiques de $f$ ?",
+     "choix": [
+      "$(0, 0)$ et $(1, -1)$",
+      "$(0, 0)$ seulement",
+      "$(1, -1)$ seulement",
+      "$(0, 0)$ et $(-1, 1)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le système** : $\\nabla f(x, y) = (0, 0)$ s'écrit $6x^2 + 6y = 0$ et $6x + 6y = 0$.\n2. **Résoudre** : l'équation $6x + 6y = 0$ donne $y = -x$ ; en reportant, $6x^2 - 6x = 6x(x - 1) = 0$, donc $x = 0$ ou $x = 1$.\n3. **Les points** : $(0, 0)$ et $(1, -1)$, tous deux sur la droite $y = -x$, le long de laquelle $f(t, -t) = 2t^3 - 3t^2$ a pour dérivée $6t^2 - 6t$, nulle en $t = 0$ et en $t = 1$ (figure).\n\n::: resultat\nLes points critiques de $f$ sont $(0, 0)$ et $(1, -1)$.\n:::\n\n::: attention Erreur fréquente\nDiviser $6x^2 - 6x = 0$ par $x$ et perdre la solution $x = 0$ : on factorise, $6x(x - 1) = 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x5_corrige.png",
+      "w": 325,
+      "h": 380
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Nature des points critiques",
+     "partie": "Extremums",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$f$ admet un minimum local en $(0, 0)$.",
+      "$f$ admet un minimum local strict en $(1, -1)$.",
+      "$f$ admet en $(1, -1)$ un minimum global sur $\\mathbb{R}^2$.",
+      "Pour tous réels $h$ et $k$, $f(1 + h, -1 + k) + 1$ $= 3(h + k)^2 + 3h^2 + 2h^3$.",
+      "$f$ n'admet aucun maximum local sur $\\mathbb{R}^2$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **En $(0, 0)$** : $f(0, t) = 3t^2 \\gt 0$, mais $f(t, -t) = 2t^3 - 3t^2$ $= t^2(2t - 3) \\lt 0$ pour $0 \\lt |t| \\lt \\dfrac{3}{2}$ : deux directions de signes contraires, c'est un col.\n2. **En $(1, -1)$** : en développant, $f(1 + h, -1 + k) + 1$ $= 3(h + k)^2 + h^2(3 + 2h)$, strictement positif dès que $0 \\lt \\|(h, k)\\| \\lt \\dfrac{3}{2}$ : minimum local strict, de valeur $-1$ (figure).\n3. **Rien de global, aucun maximum** : $f(x, 0) = 2x^3 \\longrightarrow -\\infty$ quand $x \\to -\\infty$, donc $-1$ n'est pas un minimum global ; un maximum local sur l'ouvert $\\mathbb{R}^2$ serait un point critique, or le col et le minimum local n'en sont pas.\n\n::: resultat\nJustes : le minimum local strict en $(1, -1)$ ; l'écriture $3(h + k)^2 + 3h^2 + 2h^3$ ; aucun maximum local.\n:::\n\n::: attention Erreur fréquente\nPrendre le minimum local en $(1, -1)$ pour un minimum global : il faudrait une inégalité valable sur tout $\\mathbb{R}^2$, et $f(-2, 0) = -16 \\lt -1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x6_corrige.png",
+      "w": 380,
+      "h": 470
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Extremums sur une partie fermée bornée",
+     "partie": "Extremums",
+     "enonce": "Quel est le minimum de $f$ sur le carré fermé $K = [-1\\,;1]^2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-5"
+     ],
+     "placeholder": "entier",
+     "explication": "1. **Existence et intérieur** : $f$ est continue sur $K$, fermé et borné, donc le minimum est atteint ; dans l'intérieur $]-1\\,;1[^2$, le seul point critique est le col $(0, 0)$, où $f = 0$ ; le point $(1, -1)$ est un coin de $K$.\n2. **Le bord, côté par côté** : $x = -1$ : $3y^2 - 6y - 2$, décroissante de $7$ à $-5$ ; $y = 1$ : $2x^3 + 6x + 3$, croissante de $-5$ à $11$ ; $x = 1$ : $3y^2 + 6y + 2$, croissante de $-1$ à $11$ ; $y = -1$ : $2x^3 - 6x + 3$, décroissante de $7$ à $-1$ (figure).\n3. **Comparer** : le plus petit candidat est $f(-1, 1) = -2 - 6 + 3 = -5$.\n\n::: resultat\nLe minimum de $f$ sur $K$ vaut $-5$, atteint au coin $(-1, 1)$.\n:::\n\n::: attention Erreur fréquente\nRépondre $-1$, la valeur du minimum local en $(1, -1)$ : un minimum local n'est pas le minimum sur $K$ ; il faut le comparer à toutes les valeurs prises sur le bord.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x7_corrige.png",
+      "w": 394,
+      "h": 393
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Gradient, ligne de niveau, coordonnées polaires",
+     "partie": "Dérivée selon un vecteur, règle de la chaîne",
+     "enonce": "On note $a = (1, 1)$. Cocher les affirmations vraies.",
+     "choix": [
+      "La plus forte pente de $f$ en $a$ vaut $12\\sqrt{2}$, dans la direction du vecteur $(1, 1)$.",
+      "La tangente en $a$ à la ligne de niveau $11$ de $f$ a pour équation $x + y = 2$.",
+      "Si $g(t) = f(t, t)$, alors $g'(1) = 12$.",
+      "Si $h(r, \\theta) = f(r\\cos\\theta, r\\sin\\theta)$, alors $\\dfrac{\\partial h}{\\partial \\theta}\\left(\\sqrt{2}, \\dfrac{\\pi}{4}\\right) = 0$.",
+      "Pour tout vecteur unitaire $u$, $D_u f(a) \\le 12$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Le gradient** : $\\nabla f(a) = (12, 12)$, de norme $12\\sqrt{2}$ : c'est la plus forte pente, atteinte pour $u = \\dfrac{1}{\\sqrt{2}}(1, 1)$ ; pour ce vecteur unitaire, $D_u f(a) = 12\\sqrt{2} \\gt 12$.\n2. **La ligne de niveau** : $f(a) = 11$, et le gradient est orthogonal à la ligne de niveau : $12(x - 1) + 12(y - 1) = 0$, soit $x + y = 2$ (figure).\n3. **La règle de la chaîne** : $g'(1) = \\langle (12, 12), (1, 1) \\rangle = 24$ ; en polaires, $\\left(\\sqrt{2}\\cos\\dfrac{\\pi}{4}, \\sqrt{2}\\sin\\dfrac{\\pi}{4}\\right) = (1, 1)$ et $\\dfrac{\\partial h}{\\partial \\theta}$ $= -r\\sin\\theta\\,\\dfrac{\\partial f}{\\partial x} + r\\cos\\theta\\,\\dfrac{\\partial f}{\\partial y}$ $= -12 + 12 = 0$.\n\n::: resultat\nJustes : la plus forte pente $12\\sqrt{2}$ dans la direction $(1, 1)$ ; la tangente $x + y = 2$ ; $\\dfrac{\\partial h}{\\partial \\theta} = 0$ en $\\left(\\sqrt{2}, \\dfrac{\\pi}{4}\\right)$.\n:::\n\n::: attention Erreur fréquente\nCalculer $g'(1)$ avec une seule dérivée partielle (on trouverait $12$) : le long de $t \\mapsto (t, t)$, les deux variables bougent, et $g'(t) = \\dfrac{\\partial f}{\\partial x}(t, t) + \\dfrac{\\partial f}{\\partial y}(t, t)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/477/x8_corrige.png",
+      "w": 344,
+      "h": 446
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+{
+ "notion": 471,
+ "titre": "Groupe symétrique et déterminants",
+ "parties": [
+  "Le groupe symétrique",
+  "Transpositions et signature",
+  "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+  "Déterminant d’un endomorphisme, d’une matrice carrée",
+  "Calcul des déterminants",
+  "La comatrice"
+ ],
+ "quiz": [
+  {
+   "titre": "Groupe symétrique, transpositions et signature",
+   "intro": "Composée de deux permutations, produits de cycles, ordre d'une permutation, décomposition en transpositions et signature.",
+   "duree": 8,
+   "parties": [
+    "Le groupe symétrique",
+    "Transpositions et signature"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Composée de deux permutations",
+     "partie": "Le groupe symétrique",
+     "enonce": "Dans $S_5$, on pose $\\sigma$ $= \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 1 & 4 & 2 & 5 & 3 \\end{pmatrix}$ et $\\tau$ $= \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 2 & 5 & 4 & 1 & 3 \\end{pmatrix}$. Quelle est la permutation $\\sigma\\tau = \\sigma \\circ \\tau$ ?",
+     "choix": [
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 4 & 3 & 5 & 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 2 & 1 & 5 & 3 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 4 & 5 & 2 & 1 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 2 & 1 & 4 & 5 & 3 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Ordre de lecture** : $\\sigma\\tau(i) = \\sigma\\big(\\tau(i)\\big)$ : on applique d'abord $\\tau$, puis $\\sigma$.\n2. **Image de chaque entier** : $1 \\mapsto 2 \\mapsto 4$ ; $2 \\mapsto 5 \\mapsto 3$ ; $3 \\mapsto 4 \\mapsto 5$ ; $4 \\mapsto 1 \\mapsto 1$ ; $5 \\mapsto 3 \\mapsto 2$ (figure).\n3. **Contrôle** : la ligne du bas $4, 3, 5, 1, 2$ contient chaque entier de $1$ à $5$ une seule fois : c'est bien une permutation.\n\n::: resultat\n$\\sigma\\tau$ $= \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 4 & 3 & 5 & 1 & 2 \\end{pmatrix}$.\n:::\n\n::: attention Erreur fréquente\nAppliquer $\\sigma$ en premier : on obtient $\\tau\\sigma$ $= \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 2 & 1 & 5 & 3 & 4 \\end{pmatrix}$, différente, car $S_5$ n'est pas commutatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/a1_corrige.png",
+      "w": 283,
+      "h": 153
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Produit de deux cycles",
+     "partie": "Le groupe symétrique",
+     "enonce": "Dans $S_4$, on a $(1\\ 2\\ 3)(1\\ 4) = (1\\ 4)(1\\ 2\\ 3)$.",
+     "reponse": false,
+     "explication": "1. **Le produit $(1\\ 2\\ 3)(1\\ 4)$** applique d'abord $(1\\ 4)$ : $1 \\mapsto 4 \\mapsto 4$, $4 \\mapsto 1 \\mapsto 2$, $2 \\mapsto 2 \\mapsto 3$, $3 \\mapsto 3 \\mapsto 1$ : c'est le cycle $(1\\ 4\\ 2\\ 3)$.\n2. **Le produit $(1\\ 4)(1\\ 2\\ 3)$** applique d'abord $(1\\ 2\\ 3)$ : $1 \\mapsto 2$, $2 \\mapsto 3$, $3 \\mapsto 1 \\mapsto 4$, $4 \\mapsto 4 \\mapsto 1$ : c'est le cycle $(1\\ 2\\ 3\\ 4)$ (figure).\n3. **Conclure** : l'entier $1$ a pour image $4$ par le produit $(1\\ 2\\ 3)(1\\ 4)$ et $2$ par l'autre : les deux permutations diffèrent.\n\n::: resultat\nFaux : $(1\\ 2\\ 3)(1\\ 4) = (1\\ 4\\ 2\\ 3)$, alors que $(1\\ 4)(1\\ 2\\ 3) = (1\\ 2\\ 3\\ 4)$.\n:::\n\n::: attention Erreur fréquente\nCroire que deux cycles commutent toujours : c'est vrai pour des cycles à supports **disjoints** ; ici les supports $\\{1, 2, 3\\}$ et $\\{1, 4\\}$ ont l'entier $1$ en commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/a2_corrige.png",
+      "w": 440,
+      "h": 151
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Ordre d'une permutation",
+     "partie": "Le groupe symétrique",
+     "enonce": "Dans $S_8$, on pose $\\sigma$ $= \\begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ 4 & 6 & 8 & 7 & 2 & 3 & 1 & 5 \\end{pmatrix}$. Quel est le plus petit entier $k \\ge 1$ tel que $\\sigma^k = \\mathrm{id}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "15"
+     ],
+     "tolerance": 0,
+     "placeholder": "entier k",
+     "explication": "1. **Décomposition en cycles** : $1 \\mapsto 4 \\mapsto 7 \\mapsto 1$ donne $(1\\ 4\\ 7)$ ; $2 \\mapsto 6 \\mapsto 3 \\mapsto 8 \\mapsto 5 \\mapsto 2$ donne $(2\\ 6\\ 3\\ 8\\ 5)$ ; ainsi $\\sigma = (1\\ 4\\ 7)(2\\ 6\\ 3\\ 8\\ 5)$ (figure).\n2. **Puissances** : ces deux cycles sont à supports disjoints, donc ils commutent et $\\sigma^k = (1\\ 4\\ 7)^k(2\\ 6\\ 3\\ 8\\ 5)^k$ ; un cycle $c$ de longueur $p$ vérifie $c^k = \\mathrm{id}$ si et seulement si $p$ divise $k$.\n3. **Conclure** : il faut que $3$ et $5$ divisent $k$, c'est-à-dire que $15$ divise $k$ ; le plus petit entier convenable est $15$.\n\n::: resultat\n$k = 15$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les longueurs des cycles : $3 + 5 = 8$, mais $\\sigma^8 = (1\\ 4\\ 7)^2(2\\ 6\\ 3\\ 8\\ 5)^3 \\ne \\mathrm{id}$ ; c'est le PPCM des longueurs qui compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/a3_corrige.png",
+      "w": 379,
+      "h": 225
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Décomposition en transpositions",
+     "partie": "Transpositions et signature",
+     "enonce": "Associer chaque permutation de $S_5$ à une décomposition en produit de transpositions et à sa signature.",
+     "gauche": [
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 3 & 1 & 2 & 5 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 3 & 4 & 5 & 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 1 & 2 & 5 & 4 & 3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 & 4 & 5 \\\\ 4 & 2 & 5 & 1 & 3 \\end{pmatrix}$"
+     ],
+     "droite": [
+      "$(1\\ 3)(3\\ 2)(4\\ 5)$, $\\varepsilon = -1$",
+      "$(1\\ 3)(3\\ 5)(5\\ 2)(2\\ 4)$, $\\varepsilon = 1$",
+      "$(3\\ 5)$, $\\varepsilon = -1$",
+      "$(1\\ 4)(3\\ 5)$, $\\varepsilon = 1$"
+     ],
+     "explication": "1. **Cycles disjoints d'abord** : les quatre permutations s'écrivent $(1\\ 3\\ 2)(4\\ 5)$, $(1\\ 3\\ 5\\ 2\\ 4)$, $(3\\ 5)$ et $(1\\ 4)(3\\ 5)$.\n2. **Un cycle en transpositions** : $(a_1\\ a_2\\ \\cdots\\ a_p)$ $= (a_1\\ a_2)(a_2\\ a_3)\\cdots(a_{p-1}\\ a_p)$, produit de $p - 1$ transpositions ; ainsi $(1\\ 3\\ 2) = (1\\ 3)(3\\ 2)$ et $(1\\ 3\\ 5\\ 2\\ 4)$ $= (1\\ 3)(3\\ 5)(5\\ 2)(2\\ 4)$ (figure).\n3. **Signature** : $\\varepsilon = (-1)^k$, où $k$ est le nombre de transpositions : $(-1)^3 = -1$, $(-1)^4 = 1$, $(-1)^1 = -1$ et $(-1)^2 = 1$.\n\n::: resultat\n$(1\\ 3\\ 2)(4\\ 5) \\to (1\\ 3)(3\\ 2)(4\\ 5)$, $\\varepsilon = -1$ ; $(1\\ 3\\ 5\\ 2\\ 4) \\to (1\\ 3)(3\\ 5)(5\\ 2)(2\\ 4)$, $\\varepsilon = 1$ ; $(3\\ 5) \\to (3\\ 5)$, $\\varepsilon = -1$ ; $(1\\ 4)(3\\ 5) \\to (1\\ 4)(3\\ 5)$, $\\varepsilon = 1$.\n:::\n\n::: attention Erreur fréquente\nComposer de gauche à droite : $(1\\ 3)(3\\ 2)$ applique d'abord $(3\\ 2)$ ; lu dans l'autre sens, on obtiendrait $(1\\ 2\\ 3)$ au lieu de $(1\\ 3\\ 2)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/a4_corrige.png",
+      "w": 426,
+      "h": 208
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Signature",
+     "partie": "Transpositions et signature",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Un cycle de longueur $4$ est une permutation paire.",
+      "Pour tout $\\sigma \\in S_n$, $\\varepsilon\\big(\\sigma^{-1}\\big) = \\varepsilon(\\sigma)$.",
+      "$S_4$ contient exactement $12$ permutations paires.",
+      "Deux décompositions d'une même permutation en produit de transpositions ont toujours le même nombre de facteurs.",
+      "Pour tous $\\sigma, \\tau \\in S_n$, $\\varepsilon\\big(\\sigma\\tau\\sigma^{-1}\\big) = \\varepsilon(\\tau)$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Morphisme** : $\\varepsilon(\\sigma)\\,\\varepsilon\\big(\\sigma^{-1}\\big) = \\varepsilon(\\mathrm{id}) = 1$ et $\\varepsilon(\\sigma) = \\pm 1$, donc $\\varepsilon\\big(\\sigma^{-1}\\big) = \\varepsilon(\\sigma)$ ; de même, $\\varepsilon\\big(\\sigma\\tau\\sigma^{-1}\\big) = \\varepsilon(\\sigma)\\,\\varepsilon(\\tau)\\,\\varepsilon(\\sigma)$ $= \\varepsilon(\\tau)$.\n2. **Comptage** : pour une transposition $t$, l'application $\\sigma \\mapsto t\\sigma$ échange les permutations paires et impaires : elles sont aussi nombreuses, soit $\\frac{4!}{2} = 12$ permutations paires dans $S_4$ (figure).\n3. **Contre-exemples** : un cycle de longueur $4$ a pour signature $(-1)^{4-1} = -1$ ; et $(1\\ 2) = (1\\ 3)(2\\ 3)(1\\ 3)$ s'écrit avec $1$ ou avec $3$ transpositions : seule la **parité** du nombre de facteurs est fixée.\n\n::: resultat\nJustes : $\\varepsilon\\big(\\sigma^{-1}\\big) = \\varepsilon(\\sigma)$ ; $S_4$ contient $12$ permutations paires ; $\\varepsilon\\big(\\sigma\\tau\\sigma^{-1}\\big) = \\varepsilon(\\tau)$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un cycle de longueur paire est une permutation paire : un cycle de longueur $p$ est un produit de $p - 1$ transpositions, sa signature vaut $(-1)^{p-1}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/a5_corrige.png",
+      "w": 387,
+      "h": 230
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Formes alternées et déterminant d'un endomorphisme",
+   "intro": "Déterminant de deux vecteurs, formes trilinéaires alternées, caractérisation des bases, déterminant d'un produit, d'un inverse et d'une symétrie.",
+   "duree": 8,
+   "parties": [
+    "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+    "Déterminant d’un endomorphisme, d’une matrice carrée"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Déterminant de deux vecteurs",
+     "partie": "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+     "enonce": "Dans $\\mathbb{R}^2$, muni de sa base canonique $\\mathcal{B}$, on pose $u = (3, -2)$ et $v = (4, 3)$. Que vaut $\\operatorname{det}_{\\mathcal{B}}(u, v)$ ?",
+     "choix": [
+      "$17$",
+      "$-17$",
+      "$1$",
+      "$6$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule** : les coordonnées de $u$ et de $v$ s'écrivent en colonnes, et $\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc$.\n2. **Calcul** : $\\operatorname{det}_{\\mathcal{B}}(u, v)$ $= \\begin{vmatrix} 3 & 4 \\\\ -2 & 3 \\end{vmatrix}$ $= 3 \\times 3 - 4 \\times (-2) = 9 + 8$ $= 17$.\n3. **Lecture géométrique** : $17$ est l'aire du parallélogramme construit sur $u$ et $v$ ; le signe $+$ indique qu'on tourne de $u$ vers $v$ dans le sens direct (figure).\n\n::: resultat\n$\\operatorname{det}_{\\mathcal{B}}(u, v) = 17$.\n:::\n\n::: attention Erreur fréquente\nPerdre le signe de la coordonnée $-2$ : on écrit $9 - 8 = 1$, alors que $-4 \\times (-2) = +8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/b1_corrige.png",
+      "w": 410,
+      "h": 287
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Forme trilinéaire alternée",
+     "partie": "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+     "enonce": "Soient $f$ une forme trilinéaire alternée sur un espace vectoriel $E$ et $x, y, z \\in E$ tels que $f(x, y, z) = 4$. Alors $f(y, z, x) = 4$.",
+     "reponse": true,
+     "explication": "1. **Règle** : pour une forme $n$-linéaire alternée, échanger deux vecteurs change le signe ; plus généralement, $f\\big(x_{\\sigma(1)}, \\dots, x_{\\sigma(n)}\\big)$ $= \\varepsilon(\\sigma)\\,f(x_1, \\dots, x_n)$.\n2. **Deux échanges** : $(x, y, z) \\to (y, x, z) \\to (y, z, x)$ ; chaque échange change le signe (figure).\n3. **Conclure** : $f(y, z, x)$ $= (-1)^2 f(x, y, z) = 4$ ; la permutation circulaire des trois vecteurs est un cycle de longueur $3$, de signature $1$.\n\n::: resultat\nVrai : $f(y, z, x) = 4$.\n:::\n\n::: attention Erreur fréquente\nCroire que tout changement d'ordre change le signe : c'est vrai pour l'échange de deux vecteurs, pas pour une permutation circulaire de trois vecteurs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/b2_corrige.png",
+      "w": 426,
+      "h": 245
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Caractérisation des bases",
+     "partie": "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+     "enonce": "Pour quelle valeur du réel $a$ la famille $\\big((1, 2, 1), (2, a, 0), (0, 1, 2)\\big)$ n'est-elle pas une base de $\\mathbb{R}^3$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de a",
+     "explication": "1. **Critère** : trois vecteurs de $\\mathbb{R}^3$ forment une base si et seulement si leur déterminant dans la base canonique est non nul.\n2. **Calcul** : vecteurs en colonnes, développement selon la ligne $1$ : $\\begin{vmatrix} 1 & 2 & 0 \\\\ 2 & a & 1 \\\\ 1 & 0 & 2 \\end{vmatrix}$ $= 1 \\times (2a - 0) - 2 \\times (4 - 1) + 0$ $= 2a - 6$ (figure).\n3. **Conclure** : $2a - 6 = 0$ si et seulement si $a = 3$ ; pour $a = 3$, on a bien $(2, 3, 0) = 2\\,(1, 2, 1) - (0, 1, 2)$ : la famille est liée.\n\n::: resultat\n$a = 3$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe $-$ du cofacteur d'indice $(1, 2)$ : on trouve $2a + 6$, et la valeur fausse $a = -3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/b3_corrige.png",
+      "w": 306,
+      "h": 203
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Déterminant d'un produit",
+     "partie": "Déterminant d’un endomorphisme, d’une matrice carrée",
+     "enonce": "Soient $A, B \\in \\mathcal{M}_3(\\mathbb{R})$ telles que $\\det A = 4$ et $\\det B = 6$. Remettre dans l'ordre les étapes du calcul de $\\det\\bigl(-2A^{-1}B\\bigr)$.",
+     "etapes": [
+      "Sortir le scalaire, la matrice étant d'ordre $3$ : $\\det\\bigl(-2A^{-1}B\\bigr)$ $= (-2)^3\\det\\bigl(A^{-1}B\\bigr).$",
+      "Utiliser le produit : $(-2)^3\\det\\bigl(A^{-1}B\\bigr)$ $= -8\\det\\bigl(A^{-1}\\bigr)\\det B.$",
+      "Remplacer, avec $\\det\\bigl(A^{-1}\\bigr) = \\dfrac{1}{4}$ : on obtient $-8 \\times \\dfrac{1}{4} \\times 6.$",
+      "Conclure : $\\det\\bigl(-2A^{-1}B\\bigr) = -12.$"
+     ],
+     "explication": "1. **Le scalaire** : $-2A^{-1}B$ est d'ordre $3$ ; chacune de ses colonnes est multipliée par $-2$, donc $\\det(-2M) = (-2)^3\\det M = -8\\det M$.\n2. **Produit et inverse** : $\\det\\bigl(A^{-1}B\\bigr) = \\det\\bigl(A^{-1}\\bigr)\\det B$ et $\\det\\bigl(A^{-1}\\bigr) = \\frac{1}{\\det A} = \\frac{1}{4}$ (figure).\n3. **Calcul** : $-8 \\times \\frac{1}{4} \\times 6 = -12$ ; chaque étape reprend l'expression obtenue à l'étape précédente.\n\n::: resultat\nScalaire, produit, remplacement, conclusion : $\\det\\bigl(-2A^{-1}B\\bigr) = -12$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\det(-2M) = -2\\det M$ : on trouverait $-3$ ; en dimension $3$, le facteur est $(-2)^3 = -8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/b4_corrige.png",
+      "w": 388,
+      "h": 346
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Propriétés du déterminant",
+     "partie": "Déterminant d’un endomorphisme, d’une matrice carrée",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour $A, B \\in \\mathcal{M}_n(\\mathbb{K})$, $\\det(A + B) = \\det A + \\det B$.",
+      "Pour $A, B \\in \\mathcal{M}_n(\\mathbb{K})$, $\\det(AB) = \\det(BA)$.",
+      "Un endomorphisme $u$ d'un espace de dimension finie est bijectif si et seulement si $\\det u = 1$.",
+      "Si $A \\in \\mathcal{M}_n(\\mathbb{R})$ vérifie $A^\\top A = I_n$, alors $\\det A \\in \\{-1, 1\\}$.",
+      "Une symétrie $s$ de $\\mathbb{R}^3$ par rapport à un plan, parallèlement à une droite, vérifie $\\det s = -1$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Produits** : $\\det(AB) = \\det A \\det B = \\det B \\det A = \\det(BA)$ ; et $\\det\\bigl(A^\\top A\\bigr) = (\\det A)^2 = 1$ donne $\\det A = \\pm 1$.\n2. **Symétrie** : dans une base formée de deux vecteurs du plan et d'un vecteur de la droite, la matrice de $s$ est $\\operatorname{diag}(1, 1, -1)$, de déterminant $-1$ (figure).\n3. **Contre-exemples** : $\\det(I_2 + I_2) = \\det(2I_2) = 4 \\ne 1 + 1$ ; un endomorphisme est bijectif si et seulement si $\\det u \\ne 0$ : $2\\,\\mathrm{id}_{\\mathbb{R}^3}$ est bijectif, de déterminant $8$.\n\n::: resultat\nJustes : $\\det(AB) = \\det(BA)$ ; $A^\\top A = I_n$ entraîne $\\det A \\in \\{-1, 1\\}$ ; la symétrie $s$ vérifie $\\det s = -1$.\n:::\n\n::: attention Erreur fréquente\nCroire le déterminant additif : il est multiplicatif, et seulement linéaire par rapport à **chaque colonne** prise séparément.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/b5_corrige.png",
+      "w": 398,
+      "h": 230
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Calcul des déterminants et comatrice",
+   "intro": "Matrices triangulaires, opérations sur les lignes, déterminant de Vandermonde, développement selon une colonne, comatrice et inverse.",
+   "duree": 8,
+   "parties": [
+    "Calcul des déterminants",
+    "La comatrice"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Matrice triangulaire",
+     "partie": "Calcul des déterminants",
+     "enonce": "Que vaut le déterminant $\\begin{vmatrix} 2 & 5 & -1 \\\\ 0 & -3 & 4 \\\\ 0 & 0 & 2 \\end{vmatrix}$ ?",
+     "choix": [
+      "$-12$",
+      "$12$",
+      "$1$",
+      "$-6$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Forme** : la matrice est triangulaire supérieure, avec des zéros sous la diagonale.\n2. **Règle** : le déterminant d'une matrice triangulaire est le produit de ses coefficients diagonaux ; les coefficients au-dessus de la diagonale n'interviennent pas (figure).\n3. **Calcul** : $2 \\times (-3) \\times 2 = -12$.\n\n::: resultat\nLe déterminant vaut $-12$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les coefficients diagonaux : $2 - 3 + 2 = 1$ est la trace de la matrice, pas son déterminant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/c1_corrige.png",
+      "w": 351,
+      "h": 152
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Opérations sur les lignes",
+     "partie": "Calcul des déterminants",
+     "enonce": "Pour toute matrice $A \\in \\mathcal{M}_3(\\mathbb{R})$, l'opération $L_2 \\leftarrow 3L_2 - 4L_1$ ne change pas le déterminant.",
+     "reponse": false,
+     "explication": "1. **Décomposer** : $L_2 \\leftarrow 3L_2 - 4L_1$ revient à faire $L_2 \\leftarrow 3L_2$, puis $L_2 \\leftarrow L_2 - 4L_1$.\n2. **Effet de chaque opération** : multiplier une ligne par $3$ multiplie le déterminant par $3$ ; ajouter à une ligne un multiple d'une autre ligne ne le change pas (figure).\n3. **Conclure** : le déterminant est multiplié par $3$ ; pour $A = I_3$, on obtient les lignes $(1, 0, 0)$, $(-4, 3, 0)$, $(0, 0, 1)$, de déterminant $3 \\ne 1$.\n\n::: resultat\nFaux : l'opération multiplie le déterminant par $3$.\n:::\n\n::: attention Erreur fréquente\nPenser que toute combinaison de lignes est sans effet : seule $L_i \\leftarrow L_i + \\lambda L_j$, avec $j \\ne i$ et le coefficient $1$ devant $L_i$, conserve le déterminant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/c2_corrige.png",
+      "w": 400,
+      "h": 180
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Déterminant de Vandermonde",
+     "partie": "Calcul des déterminants",
+     "enonce": "Calculer le déterminant $\\begin{vmatrix} 1 & 1 & 1 \\\\ -1 & 2 & 3 \\\\ 1 & 4 & 9 \\end{vmatrix}$.",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Reconnaître** : les colonnes sont $(1, a, a^2)$ pour $a = -1$, $2$ et $3$ : c'est le déterminant de Vandermonde $V(-1, 2, 3)$.\n2. **Formule** : $V(a_1, a_2, a_3) = \\prod_{i \\lt j}(a_j - a_i)$ $= (a_2 - a_1)(a_3 - a_1)(a_3 - a_2)$ (figure).\n3. **Calcul** : $(2 + 1)(3 + 1)(3 - 2)$ $= 3 \\times 4 \\times 1 = 12$.\n\n::: resultat\nLe déterminant vaut $12$.\n:::\n\n::: attention Erreur fréquente\nÉcrire les différences dans l'autre sens, $a_i - a_j$ : on change le signe des trois facteurs et l'on trouve $-12$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/c3_corrige.png",
+      "w": 285,
+      "h": 204
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Développement selon une colonne",
+     "partie": "Calcul des déterminants",
+     "enonce": "Remettre dans l'ordre les étapes du calcul de $\\Delta$ $= \\begin{vmatrix} 1 & 0 & 2 & 1 \\\\ 3 & 0 & 1 & 0 \\\\ 2 & 5 & 1 & 3 \\\\ 1 & 0 & 0 & 2 \\end{vmatrix}$.",
+     "etapes": [
+      "Choisir la colonne $2$, dont le seul coefficient non nul est $a_{3,2} = 5.$",
+      "Développer selon cette colonne : $\\Delta = (-1)^{3+2} \\times 5 \\times \\Delta_{3,2}$ $= -5\\,\\Delta_{3,2}.$",
+      "Calculer le mineur : $\\Delta_{3,2}$ $= \\begin{vmatrix} 1 & 2 & 1 \\\\ 3 & 1 & 0 \\\\ 1 & 0 & 2 \\end{vmatrix}$ $= -11.$",
+      "Conclure : $\\Delta = -5 \\times (-11) = 55.$"
+     ],
+     "explication": "1. **Choix de la colonne** : la colonne $2$ ne contient qu'un coefficient non nul, $a_{3,2} = 5$ ; le développement selon cette colonne n'a qu'un terme.\n2. **Signe** : la place $(3, 2)$ porte le signe $(-1)^{3+2} = -1$ (figure).\n3. **Le mineur** : on supprime la ligne $3$ et la colonne $2$ ; $\\Delta_{3,2}$ $= 1 \\times (2 - 0) - 2 \\times (6 - 0) + 1 \\times (0 - 1)$ $= -11$, d'où $\\Delta = 55$.\n\n::: resultat\nColonne, développement, mineur, conclusion : $\\Delta = 55$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe $(-1)^{3+2}$ : on trouverait $\\Delta = -55$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/c4_corrige.png",
+      "w": 429,
+      "h": 152
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comatrice",
+     "partie": "La comatrice",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour toute $A \\in \\mathcal{M}_n(\\mathbb{K})$, $A\\operatorname{Com}(A)^\\top = \\det(A)\\,I_n$.",
+      "Si $A$ est inversible, $A^{-1} = \\dfrac{1}{\\det A}\\operatorname{Com}(A)$.",
+      "Si $\\det A = 0$, alors $\\operatorname{Com}(A) = 0$.",
+      "$\\operatorname{Com}\\begin{pmatrix} 4 & 7 \\\\ 1 & 2 \\end{pmatrix}$ $= \\begin{pmatrix} 2 & -1 \\\\ -7 & 4 \\end{pmatrix}$.",
+      "Si $A \\in \\mathcal{M}_n(\\mathbb{Z})$ et $\\det A \\in \\{-1, 1\\}$, alors $A^{-1} \\in \\mathcal{M}_n(\\mathbb{Z})$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Formule** : $A\\operatorname{Com}(A)^\\top = \\det(A)\\,I_n$ pour toute $A$ ; si $\\det A \\ne 0$, $A^{-1} = \\frac{1}{\\det A}\\operatorname{Com}(A)^\\top$, avec la **transposée** : la matrice $\\begin{pmatrix} 4 & 7 \\\\ 1 & 2 \\end{pmatrix}$, de déterminant $1$, a pour inverse $\\begin{pmatrix} 2 & -7 \\\\ -1 & 4 \\end{pmatrix}$, et non sa comatrice.\n2. **Ordre 2** : les cofacteurs de $\\begin{pmatrix} 4 & 7 \\\\ 1 & 2 \\end{pmatrix}$ sont $2$, $-1$, $-7$ et $4$ (figure) ; et $\\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$, de déterminant nul, a pour comatrice $\\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix} \\ne 0$.\n3. **Coefficients entiers** : les cofacteurs d'une matrice à coefficients entiers sont des entiers ; si $\\det A = \\pm 1$, alors $A^{-1} = \\pm\\operatorname{Com}(A)^\\top$ est à coefficients entiers.\n\n::: resultat\nJustes : $A\\operatorname{Com}(A)^\\top = \\det(A)\\,I_n$ ; $\\operatorname{Com}\\begin{pmatrix} 4 & 7 \\\\ 1 & 2 \\end{pmatrix}$ $= \\begin{pmatrix} 2 & -1 \\\\ -7 & 4 \\end{pmatrix}$ ; si $\\det A = \\pm 1$, l'inverse est à coefficients entiers.\n:::\n\n::: attention Erreur fréquente\nOublier la transposition dans la formule de l'inverse : l'oubli ne se voit pas sur une matrice symétrique, mais change le résultat dès que la comatrice n'est pas symétrique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/c5_corrige.png",
+      "w": 351,
+      "h": 171
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une matrice et ses colonnes permutées",
+   "intro": "Une épreuve en 8 questions : composée de transpositions, parité, inversibilité selon un paramètre, propriétés du déterminant, colonnes permutées, comatrice et inverse, déterminant d'ordre 4, signature et déterminant.",
+   "duree": 25,
+   "parties": [
+    "Le groupe symétrique",
+    "Transpositions et signature",
+    "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+    "Déterminant d’un endomorphisme, d’une matrice carrée",
+    "Calcul des déterminants",
+    "La comatrice"
+   ],
+   "contexte": "Pour $m \\in \\mathbb{R}$, on pose\n$$A_m = \\begin{pmatrix} 1 & 2 & 1 \\\\ 3 & m & 0 \\\\ 1 & 1 & 2 \\end{pmatrix}$$\nOn note $A = A_{11}$ la matrice obtenue pour $m = 11$, $C_1$, $C_2$, $C_3$ ses colonnes et $\\mathcal{B}$ la base canonique de $\\mathcal{M}_{3,1}(\\mathbb{R})$. On considère la permutation $\\sigma = (1\\ 3) \\circ (2\\ 3)$ de $S_3$ et, pour $\\tau \\in S_3$, la matrice $M_\\tau$ dont les colonnes sont, dans l'ordre, $C_{\\tau(1)}$, $C_{\\tau(2)}$, $C_{\\tau(3)}$.\nL'épreuve relie le groupe symétrique au déterminant : permutation et signature, inversibilité de $A_m$, propriétés du déterminant, colonnes permutées, comatrice et inverse de $A$, déterminant d'ordre $4$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Composée de deux transpositions",
+     "partie": "Le groupe symétrique",
+     "enonce": "Quelle est la permutation $\\sigma = (1\\ 3) \\circ (2\\ 3)$, écrite sur deux lignes ?",
+     "choix": [
+      "$\\begin{pmatrix} 1 & 2 & 3 \\\\ 3 & 1 & 2 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 3 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 \\\\ 3 & 2 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 & 3 \\\\ 1 & 3 & 2 \\end{pmatrix}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Ordre de lecture** : $\\sigma = (1\\ 3) \\circ (2\\ 3)$ applique d'abord $(2\\ 3)$, puis $(1\\ 3)$ : on lit de droite à gauche.\n2. **Image de chaque entier** : $1 \\mapsto 1 \\mapsto 3$ ; $2 \\mapsto 3 \\mapsto 1$ ; $3 \\mapsto 2 \\mapsto 2$ (figure).\n3. **Lecture** : $\\sigma(1) = 3$, $\\sigma(2) = 1$, $\\sigma(3) = 2$ ; c'est le cycle $(1\\ 3\\ 2)$, de longueur $3$.\n\n::: resultat\n$\\sigma = \\begin{pmatrix} 1 & 2 & 3 \\\\ 3 & 1 & 2 \\end{pmatrix}$ $= (1\\ 3\\ 2)$.\n:::\n\n::: attention Erreur fréquente\nAppliquer d'abord $(1\\ 3)$ : on obtient $(2\\ 3) \\circ (1\\ 3)$ $= \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 3 & 1 \\end{pmatrix}$, qui est l'inverse de $\\sigma$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x1_corrige.png",
+      "w": 301,
+      "h": 151
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Parité d'une permutation",
+     "partie": "Transpositions et signature",
+     "enonce": "La permutation $\\sigma$ est paire.",
+     "reponse": true,
+     "explication": "1. **Signature d'un produit** : $\\varepsilon$ est un morphisme de groupes, donc $\\varepsilon(\\sigma) = \\varepsilon\\big((1\\ 3)\\big)\\,\\varepsilon\\big((2\\ 3)\\big)$.\n2. **Transpositions** : chacune a pour signature $-1$, d'où $\\varepsilon(\\sigma) = (-1)^2 = 1$.\n3. **Contrôle par le cycle** : $\\sigma = (1\\ 3\\ 2)$ est un cycle de longueur $3$, de signature $(-1)^{3-1} = 1$ (figure).\n\n::: resultat\nVrai : $\\varepsilon(\\sigma) = 1$, la permutation $\\sigma$ est paire.\n:::\n\n::: attention Erreur fréquente\nConfondre la longueur du cycle et sa parité : un cycle de longueur $3$, nombre impair, est une permutation **paire**, car sa signature vaut $(-1)^{3-1}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x2_corrige.png",
+      "w": 356,
+      "h": 150
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Inversibilité selon un paramètre",
+     "partie": "Calcul des déterminants",
+     "enonce": "Pour quelle valeur de $m$ la matrice $A_m$ n'est-elle pas inversible ?",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de m",
+     "explication": "1. **Critère** : $A_m$ est inversible si et seulement si $\\det A_m \\ne 0$.\n2. **Développement selon la colonne $3$**, qui contient un zéro : les places $(1, 3)$ et $(3, 3)$ portent le signe $+$, donc $\\det A_m$ $= 1 \\times \\begin{vmatrix} 3 & m \\\\ 1 & 1 \\end{vmatrix} + 2 \\times \\begin{vmatrix} 1 & 2 \\\\ 3 & m \\end{vmatrix}$ $= (3 - m) + 2(m - 6) = m - 9$ (figure).\n3. **Conclure** : $\\det A_m = 0$ si et seulement si $m = 9$.\n\n::: resultat\n$A_m$ n'est pas inversible pour $m = 9$, et seulement pour cette valeur.\n:::\n\n::: attention Erreur fréquente\nDévelopper selon la ligne $2$ sans les signes $(-1)^{i+j}$ : on trouve $9 + m$, et la valeur fausse $m = -9$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x3_corrige.png",
+      "w": 318,
+      "h": 203
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Propriétés du déterminant",
+     "partie": "Déterminant d’un endomorphisme, d’une matrice carrée",
+     "enonce": "On admet que $\\det A = 2$. Associer chaque déterminant à sa valeur.",
+     "gauche": [
+      "$\\det(2A)$",
+      "$\\det\\bigl(A^{-1}\\bigr)$",
+      "$\\det\\bigl(A^\\top A\\bigr)$",
+      "$\\det(-A)$"
+     ],
+     "droite": [
+      "$16$",
+      "$\\dfrac{1}{2}$",
+      "$4$",
+      "$-2$"
+     ],
+     "explication": "1. **Le point de départ** : $A$ est d'ordre $n = 3$ et $\\det A = 2$.\n2. **Les règles** : $\\det(\\lambda A) = \\lambda^3 \\det A$ ; $\\det(AB) = \\det A \\det B$ ; $\\det\\bigl(A^\\top\\bigr) = \\det A$ ; $\\det\\bigl(A^{-1}\\bigr) = \\frac{1}{\\det A}$ (figure).\n3. **Les calculs** : $\\det(2A) = 8 \\times 2 = 16$ ; $\\det\\bigl(A^{-1}\\bigr) = \\frac{1}{2}$ ; $\\det\\bigl(A^\\top A\\bigr) = 2 \\times 2 = 4$ ; $\\det(-A) = (-1)^3 \\times 2 = -2$.\n\n::: resultat\n$\\det(2A) \\to 16$ ; $\\det\\bigl(A^{-1}\\bigr) \\to \\frac{1}{2}$ ; $\\det\\bigl(A^\\top A\\bigr) \\to 4$ ; $\\det(-A) \\to -2$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\det(2A) = 2\\det A = 4$ : chacune des $3$ colonnes est multipliée par $2$, d'où le facteur $2^3 = 8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x4_corrige.png",
+      "w": 319,
+      "h": 206
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Colonnes permutées",
+     "partie": "Formes $n$-linéaires alternées, déterminant d’une famille de vecteurs",
+     "enonce": "Que vaut $\\operatorname{det}_{\\mathcal{B}}(C_3, C_1, C_2)$ ?",
+     "choix": [
+      "$2$",
+      "$-2$",
+      "$0$",
+      "$\\dfrac{1}{2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Lien avec $\\sigma$** : $(C_3, C_1, C_2) = \\big(C_{\\sigma(1)}, C_{\\sigma(2)}, C_{\\sigma(3)}\\big)$, avec $\\sigma = (1\\ 3\\ 2)$.\n2. **Forme alternée** : $\\operatorname{det}_{\\mathcal{B}}$ est trilinéaire alternée, donc $\\operatorname{det}_{\\mathcal{B}}\\bigl(C_{\\sigma(1)}, C_{\\sigma(2)}, C_{\\sigma(3)}\\bigr)$ $= \\varepsilon(\\sigma)\\operatorname{det}_{\\mathcal{B}}(C_1, C_2, C_3)$ ; deux échanges de colonnes suffisent (figure).\n3. **Conclure** : $\\varepsilon(\\sigma) = 1$ et $\\operatorname{det}_{\\mathcal{B}}(C_1, C_2, C_3) = \\det A = 2$.\n\n::: resultat\n$\\operatorname{det}_{\\mathcal{B}}(C_3, C_1, C_2) = 2$.\n:::\n\n::: attention Erreur fréquente\nChanger le signe dès que l'ordre des colonnes change : une permutation circulaire de trois colonnes demande deux échanges, et le signe change deux fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x5_corrige.png",
+      "w": 391,
+      "h": 245
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comatrice et inverse",
+     "partie": "La comatrice",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$A^{-1} = \\dfrac{1}{2}\\operatorname{Com}(A)$.",
+      "Le cofacteur d'indice $(1, 1)$ de $A$ vaut $22$.",
+      "Le coefficient d'indice $(1, 2)$ de $A^{-1}$ vaut $-\\dfrac{3}{2}$.",
+      "$A\\operatorname{Com}(A)^\\top = 2I_3$.",
+      "$A^{-1}$ est à coefficients entiers."
+     ],
+     "bonnes": [
+      1,
+      2,
+      3
+     ],
+     "explication": "1. **Les cofacteurs** : $(-1)^{i+j}\\Delta_{i,j}$ ; par exemple $\\Delta_{1,1} = \\begin{vmatrix} 11 & 0 \\\\ 1 & 2 \\end{vmatrix}$ $= 22$ et $(-1)^{2+1}\\Delta_{2,1}$ $= -\\begin{vmatrix} 2 & 1 \\\\ 1 & 2 \\end{vmatrix}$ $= -3$ ; en tout, $\\operatorname{Com}(A)$ $= \\begin{pmatrix} 22 & -6 & -8 \\\\ -3 & 1 & 1 \\\\ -11 & 3 & 5 \\end{pmatrix}$ (figure).\n2. **La formule** : $A\\operatorname{Com}(A)^\\top = \\det(A)\\,I_3 = 2I_3$, donc $A^{-1} = \\frac{1}{2}\\operatorname{Com}(A)^\\top$ : c'est la **transposée** de la comatrice qui intervient.\n3. **Le coefficient $(1, 2)$** : $\\big[A^{-1}\\big]_{1,2} = \\frac{1}{2}\\big[\\operatorname{Com}(A)\\big]_{2,1} = -\\frac{3}{2}$, qui n'est pas entier.\n\n::: resultat\nJustes : le cofacteur d'indice $(1, 1)$ vaut $22$ ; $\\big[A^{-1}\\big]_{1,2} = -\\frac{3}{2}$ ; $A\\operatorname{Com}(A)^\\top = 2I_3$.\n:::\n\n::: attention Erreur fréquente\nOublier la transposition : $\\frac{1}{2}\\operatorname{Com}(A)$ n'est pas l'inverse de $A$ ; son coefficient d'indice $(1, 2)$ vaut $-3$, et non $-\\frac{3}{2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x6_corrige.png",
+      "w": 436,
+      "h": 227
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Déterminant d'ordre 4",
+     "partie": "Calcul des déterminants",
+     "enonce": "Calculer $\\Delta$ $= \\begin{vmatrix} 2 & 4 & 2 & 0 \\\\ 3 & 11 & 0 & 0 \\\\ 1 & 1 & 2 & 0 \\\\ 7 & -2 & 5 & -1 \\end{vmatrix}$.",
+     "nature": "nombre",
+     "reponses": [
+      "-4"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de Δ",
+     "explication": "1. **La colonne $4$** : son seul coefficient non nul est $a_{4,4} = -1$ ; on développe selon cette colonne : $\\Delta = (-1)^{4+4} \\times (-1) \\times \\Delta_{4,4}$ $= -\\Delta_{4,4}$.\n2. **Le mineur** : $\\Delta_{4,4}$ $= \\begin{vmatrix} 2 & 4 & 2 \\\\ 3 & 11 & 0 \\\\ 1 & 1 & 2 \\end{vmatrix}$ a les lignes de $A$, la ligne $1$ étant doublée ; par linéarité par rapport à cette ligne, $\\Delta_{4,4} = 2\\det A = 4$ (figure).\n3. **Conclure** : $\\Delta = -4$.\n\n::: resultat\n$\\Delta = -4$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $2^3$ parce qu'un $2$ apparaît : une seule ligne est doublée, le facteur est $2$ ; avec $2^3$, on trouverait $-16$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x7_corrige.png",
+      "w": 436,
+      "h": 154
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Signature et déterminant",
+     "partie": "Transpositions et signature",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout $\\tau \\in S_3$, $\\det M_\\tau = \\varepsilon(\\tau)\\det A$.",
+      "La somme des six déterminants $\\det M_\\tau$, pour $\\tau \\in S_3$, vaut $6\\det A$.",
+      "Exactement trois des six matrices $M_\\tau$ ont pour déterminant $2$.",
+      "Pour tous $\\tau, \\tau' \\in S_3$, $\\det M_{\\tau\\tau'} = \\det M_\\tau \\times \\det M_{\\tau'}$.",
+      "Pour tout $\\tau \\in S_3$, $\\det M_{\\tau^{-1}} = \\det M_\\tau$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **La règle** : $\\det M_\\tau$ $= \\operatorname{det}_{\\mathcal{B}}\\bigl(C_{\\tau(1)}, C_{\\tau(2)}, C_{\\tau(3)}\\bigr)$ $= \\varepsilon(\\tau)\\det A = 2\\varepsilon(\\tau)$.\n2. **Les six valeurs** : $S_3$ contient trois permutations paires ($\\mathrm{id}$ et les deux cycles de longueur $3$) et trois impaires (les transpositions) : trois déterminants valent $2$, trois valent $-2$, et leur somme est nulle (figure).\n3. **Produit et inverse** : $\\det M_{\\tau\\tau'} = 2\\varepsilon(\\tau)\\varepsilon(\\tau')$, alors que $\\det M_\\tau \\det M_{\\tau'} = 4\\varepsilon(\\tau)\\varepsilon(\\tau')$ ; et $\\varepsilon\\big(\\tau^{-1}\\big) = \\varepsilon(\\tau)$ donne $\\det M_{\\tau^{-1}} = \\det M_\\tau$.\n\n::: resultat\nJustes : $\\det M_\\tau = \\varepsilon(\\tau)\\det A$ ; exactement trois des $M_\\tau$ ont pour déterminant $2$ ; $\\det M_{\\tau^{-1}} = \\det M_\\tau$.\n:::\n\n::: attention Erreur fréquente\nCroire que $\\tau \\mapsto \\det M_\\tau$ est multiplicative, comme $\\varepsilon$ : elle vaut $\\varepsilon(\\tau)\\det A$, et $\\det A = 2 \\ne 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/471/x8_corrige.png",
+      "w": 356,
+      "h": 250
+     }
+    }
+   ]
+  }
+ ]
+}

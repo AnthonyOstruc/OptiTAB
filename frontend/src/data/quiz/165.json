@@ -1,0 +1,565 @@
+{
+ "notion": 165,
+ "titre": "Manipuler les nombres réels",
+ "parties": [
+  "Les ensembles de nombres",
+  "Les intervalles",
+  "Valeur absolue et distance",
+  "Encadrer et arrondir",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Ensembles de nombres et intervalles",
+   "intro": "Nature d'une fraction, un décimal caché, une écriture périodique, intersections et réunions, lire un intervalle.",
+   "duree": 8,
+   "parties": [
+    "Les ensembles de nombres",
+    "Les intervalles"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La nature de 21/28",
+     "partie": "Les ensembles de nombres",
+     "enonce": "Quel est le plus petit des ensembles $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{D}$, $\\mathbb{Q}$ qui contient le nombre $\\dfrac{21}{28}$ ?",
+     "choix": [
+      "$\\mathbb{Z}$",
+      "$\\mathbb{D}$",
+      "$\\mathbb{Q}$, car ce n'est pas un décimal",
+      "Aucun : c'est un irrationnel"
+     ],
+     "bonne": 1,
+     "explication": "1. **Simplifier** : $21 = 7 \\times 3$ et $28 = 7 \\times 4$, donc $\\dfrac{21}{28} = \\dfrac{3}{4}$, fraction irréductible.\n2. **Dénominateur** : $4 = 2^{2}$ n'a pas d'autre facteur premier que $2$ : la fraction est décimale ; en effet $\\dfrac{3}{4} = 0{,}75$.\n3. **Plus petit ensemble** : $0{,}75$ n'est pas entier, il est décimal : il est dans $\\mathbb{D}$ mais pas dans $\\mathbb{Z}$ (figure).\n\n::: resultat\n$\\dfrac{21}{28} = 0{,}75 \\in \\mathbb{D}$.\n:::\n\n::: attention Erreur fréquente\nConclure sur $28 = 2^{2} \\times 7$ sans simplifier : le facteur $7$ disparaît avec le numérateur ; on regarde le dénominateur de la fraction **irréductible**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/a1_corrige.png",
+      "w": 390,
+      "h": 182
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une fraction décimale",
+     "partie": "Les ensembles de nombres",
+     "enonce": "Le nombre $\\dfrac{9}{40}$ est un nombre décimal.",
+     "reponse": true,
+     "explication": "1. **Fraction irréductible** : $9 = 3^{2}$ et $40 = 2^{3} \\times 5$ n'ont aucun facteur commun.\n2. **Critère** : le dénominateur $40$ n'a que $2$ et $5$ comme facteurs premiers : la fraction est décimale.\n3. **Vérification** : on complète le dénominateur en $1\\,000$ : $\\dfrac{9}{40} = \\dfrac{9 \\times 25}{40 \\times 25} = \\dfrac{225}{1\\,000} = 0{,}225$ (figure).\n\n::: resultat\nVrai : $\\dfrac{9}{40} = 0{,}225$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fraction dont le dénominateur n'est pas $10$, $100$ ou $1\\,000$ ne peut pas être décimale : il suffit qu'on puisse l'y ramener, ce qui est possible quand seuls $2$ et $5$ divisent le dénominateur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/a2_corrige.png",
+      "w": 324,
+      "h": 160
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une écriture périodique",
+     "partie": "Les ensembles de nombres",
+     "enonce": "On pose $x = 0{,}135\\,135\\,135\\ldots$ (le bloc $135$ se répète indéfiniment). On écrit $x$ sous forme de fraction irréductible $\\dfrac{p}{q}$. Quelle est la valeur de $q$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "37"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "dénominateur q",
+     "explication": "1. **Décaler la période** : le bloc a $3$ chiffres, on multiplie par $1\\,000$ : $1\\,000x = 135{,}135\\,135\\ldots$\n2. **Soustraire** : $1\\,000x - x = 135$, donc $999x = 135$ et $x = \\dfrac{135}{999}$ (figure).\n3. **Simplifier** : $135 = 27 \\times 5$ et $999 = 27 \\times 37$, donc $x = \\dfrac{5}{37}$.\n\n::: resultat\n$x = \\dfrac{5}{37}$ : $q = 37$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $10$ ou $100$ : il faut décaler d'une période entière ($3$ chiffres, donc $\\times 1\\,000$) pour que les parties décimales s'annulent ; et ne pas oublier de simplifier $\\dfrac{135}{999}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/a3_corrige.png",
+      "w": 324,
+      "h": 167
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Intersections et réunions",
+     "partie": "Les intervalles",
+     "enonce": "Associer chaque ensemble à son écriture simplifiée.",
+     "gauche": [
+      "$[-2\\,;3] \\cap {]0\\,;5[}$",
+      "$[-2\\,;3] \\cup {]0\\,;5[}$",
+      "${]{-\\infty}\\,;1[} \\cap [1\\,;4]$",
+      "${]{-\\infty}\\,;1]} \\cup [1\\,;4]$"
+     ],
+     "droite": [
+      "${]0\\,;3]}$",
+      "${[-2\\,;5[}$",
+      "$\\varnothing$",
+      "${]{-\\infty}\\,;4]}$"
+     ],
+     "explication": "1. **Intersection** (« et ») : on garde les réels communs aux deux intervalles ; $[-2\\,;3] \\cap {]0\\,;5[} = {]0\\,;3]}$ : $0$ est exclu par le second, $3$ est inclus dans les deux (figure).\n2. **Réunion** (« ou ») : on garde les réels d'au moins un intervalle ; $[-2\\,;3] \\cup {]0\\,;5[} = {[-2\\,;5[}$.\n3. **Aucun point commun** : ${]{-\\infty}\\,;1[}$ exclut $1$ et $[1\\,;4]$ commence à $1$ : l'intersection est vide.\n4. **Recollement** : ${]{-\\infty}\\,;1]}$ et $[1\\,;4]$ se touchent en $1$ : leur réunion est ${]{-\\infty}\\,;4]}$.\n\n::: resultat\n${]0\\,;3]}$ ; ${[-2\\,;5[}$ ; $\\varnothing$ ; ${]{-\\infty}\\,;4]}$.\n:::\n\n::: attention Erreur fréquente\nConfondre « et » et « ou » : l'intersection est la partie **commune** (plus petite que chaque intervalle), la réunion **tout ce qui est couvert** (plus grande).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/a4_corrige.png",
+      "w": 404,
+      "h": 363
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Lire un intervalle sur une droite",
+     "partie": "Les intervalles",
+     "enonce": "La figure représente un intervalle $I$ sur une droite graduée. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/165/a5_enonce.png",
+      "w": 365,
+      "h": 76
+     },
+     "choix": [
+      "$-2$ appartient à $I$",
+      "$I = {]{-2}\\,;3{,}5]}$",
+      "$\\sqrt{10}$ appartient à $I$",
+      "$I$ contient exactement $6$ entiers relatifs",
+      "$\\dfrac{7}{2}$ appartient à $I$"
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Lecture des crochets** : en $-2$ le crochet est tourné vers l'extérieur, la borne est exclue ; en $3{,}5$ il est tourné vers la partie coloriée, la borne est incluse : $I = {]{-2}\\,;3{,}5]}$, et $-2 \\notin I$.\n2. **Réels particuliers** : $3^{2} = 9 \\lt 10 \\lt 12{,}25 = 3{,}5^{2}$, donc $3 \\lt \\sqrt{10} \\lt 3{,}5$ : $\\sqrt{10} \\in I$ ; $\\dfrac{7}{2} = 3{,}5$ est la borne incluse : $\\dfrac{7}{2} \\in I$ (figure).\n3. **Entiers** : $-1$, $0$, $1$, $2$ et $3$, soit $5$ entiers, car $-2$ est exclu et $4 \\gt 3{,}5$.\n\n::: resultat\nJustes : $I = {]{-2}\\,;3{,}5]}$, $\\sqrt{10} \\in I$ et $\\dfrac{7}{2} \\in I$.\n:::\n\n::: attention Erreur fréquente\nCompter la borne exclue $-2$ parmi les entiers de l'intervalle : un crochet tourné vers l'extérieur signifie que la borne n'appartient pas à l'intervalle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/a5_corrige.png",
+      "w": 423,
+      "h": 138
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Valeur absolue et encadrement",
+   "intro": "Une distance, une équation impossible, des entiers proches de −3, une inéquation avec valeur absolue, encadrer √7.",
+   "duree": 8,
+   "parties": [
+    "Valeur absolue et distance",
+    "Encadrer et arrondir"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Distance entre deux réels",
+     "partie": "Valeur absolue et distance",
+     "enonce": "Quelle est la distance entre les réels $-2{,}5$ et $4$ ?",
+     "choix": [
+      "$1{,}5$",
+      "$6{,}5$",
+      "$-6{,}5$",
+      "$4$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Formule** : la distance entre $a$ et $b$ est $|b - a|$.\n2. **Calcul** : $|4 - (-2{,}5)| = |4 + 2{,}5|$ $= |6{,}5| = 6{,}5$ (figure).\n3. **Contrôle sur la droite** : de $-2{,}5$ à $0$ il y a $2{,}5$ unités, de $0$ à $4$ il y en a $4$ : au total $6{,}5$.\n\n::: resultat\nLa distance vaut $6{,}5$.\n:::\n\n::: attention Erreur fréquente\nCalculer $4 - 2{,}5 = 1{,}5$ en oubliant le signe de $-2{,}5$, ou donner $-6{,}5$ : une distance n'est jamais négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/b1_corrige.png",
+      "w": 365,
+      "h": 137
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une équation impossible",
+     "partie": "Valeur absolue et distance",
+     "enonce": "Il existe un réel $x$ tel que $|x + 4| = -2$.",
+     "reponse": false,
+     "explication": "1. **Traduction** : $|x + 4| = |x - (-4)|$ est la distance entre $x$ et $-4$.\n2. **Signe** : une distance est toujours positive ou nulle : $|x + 4| \\ge 0$ pour tout réel $x$ (figure).\n3. **Conclusion** : $|x + 4|$ ne peut pas valoir $-2$ : l'équation n'a aucune solution.\n\n::: resultat\nFaux : l'équation $|x + 4| = -2$ n'a pas de solution.\n:::\n\n::: attention Erreur fréquente\nRésoudre « mécaniquement » $x + 4 = -2$ ou $x + 4 = 2$ : avant toute chose, une valeur absolue égale à un nombre négatif est impossible.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/b2_corrige.png",
+      "w": 445,
+      "h": 136
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Entiers proches de −3",
+     "partie": "Valeur absolue et distance",
+     "enonce": "Combien d'entiers relatifs $x$ vérifient $|x + 3| \\lt 2{,}5$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "5"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "nombre d'entiers",
+     "explication": "1. **Distance** : $|x + 3| = |x - (-3)|$ est la distance entre $x$ et $-3$ ; elle doit être strictement inférieure à $2{,}5$.\n2. **Intervalle** : $-3 - 2{,}5 = -5{,}5$ et $-3 + 2{,}5 = -0{,}5$, donc $x \\in {]{-5{,}5}\\,;-0{,}5[}$ (figure).\n3. **Entiers** : $-5$, $-4$, $-3$, $-2$ et $-1$ ; $-6$ et $0$ sont trop loin de $-3$.\n\n::: resultat\n$5$ entiers : $-5$, $-4$, $-3$, $-2$, $-1$.\n:::\n\n::: attention Erreur fréquente\nLire $|x + 3|$ comme la distance à $3$ : $x + 3 = x - (-3)$, le centre est $-3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/b3_corrige.png",
+      "w": 330,
+      "h": 165
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Résoudre une inéquation avec une valeur absolue",
+     "partie": "Valeur absolue et distance",
+     "enonce": "Remettre dans l'ordre les étapes de la résolution de $|x + 2{,}5| \\ge 1{,}5$.",
+     "etapes": [
+      "Écrire $|x + 2{,}5| = |x - (-2{,}5)|$",
+      "Traduire : la distance entre $x$ et $-2{,}5$ est supérieure ou égale à $1{,}5$",
+      "Calculer $-2{,}5 - 1{,}5 = -4$ et $-2{,}5 + 1{,}5 = -1$",
+      "Garder les réels situés à gauche de $-4$ ou à droite de $-1$, bornes comprises",
+      "Conclure : $x \\in {]{-\\infty}\\,;-4]} \\cup {[-1\\,;+\\infty[}$"
+     ],
+     "explication": "1. **Faire apparaître une différence** : $x + 2{,}5 = x - (-2{,}5)$, donc $|x + 2{,}5|$ est la distance entre $x$ et $-2{,}5$.\n2. **Repères** : les réels à distance exactement $1{,}5$ de $-2{,}5$ sont $-4$ et $-1$.\n3. **Sens de l'inégalité** : « au moins $1{,}5$ » : on s'éloigne du centre, des deux côtés (figure).\n4. **Écriture** : réunion de deux intervalles, crochets fermés en $-4$ et $-1$ (inégalité large).\n\n::: resultat\n$x \\in {]{-\\infty}\\,;-4]} \\cup {[-1\\,;+\\infty[}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $[-4\\,;-1]$ : cet intervalle contient les réels **proches** de $-2{,}5$, c'est la solution de $|x + 2{,}5| \\le 1{,}5$, l'inégalité contraire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/b4_corrige.png",
+      "w": 354,
+      "h": 148
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Encadrer et arrondir √7",
+     "partie": "Encadrer et arrondir",
+     "enonce": "La calculatrice affiche $\\sqrt{7} \\approx 2{,}645\\,751\\,311$. Cocher les affirmations justes.",
+     "choix": [
+      "L'arrondi de $\\sqrt{7}$ au centième est $2{,}65$",
+      "La troncature de $\\sqrt{7}$ au centième est $2{,}65$",
+      "$2{,}645 \\le \\sqrt{7} \\le 2{,}646$ est un encadrement d'amplitude $10^{-3}$",
+      "Arrondi à deux chiffres significatifs, $\\sqrt{7}$ vaut $2{,}6$",
+      "$2{,}645\\,751\\,311$ est la valeur exacte de $\\sqrt{7}$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Arrondi et troncature au centième** : la décimale suivante est $5$ : l'arrondi monte à $2{,}65$ ; la troncature garde $2{,}64$ sans rien changer (figure).\n2. **Encadrement** : $2{,}645^{2} = 6{,}996\\,025 \\lt 7$ et $2{,}646^{2} = 7{,}001\\,316 \\gt 7$, donc $2{,}645 \\le \\sqrt{7} \\le 2{,}646$, d'amplitude $0{,}001 = 10^{-3}$.\n3. **Deux chiffres significatifs** : on garde $2{,}6$, car le chiffre suivant, $4$, ne fait pas monter.\n4. **Valeur exacte** : $\\sqrt{7}$ est irrationnel, son écriture décimale est illimitée ; l'écran n'en montre qu'une valeur approchée.\n\n::: resultat\nJustes : arrondi au centième $2{,}65$, encadrement d'amplitude $10^{-3}$, $2{,}6$ à deux chiffres significatifs.\n:::\n\n::: attention Erreur fréquente\nConfondre troncature et arrondi : la troncature coupe sans regarder la suite ($2{,}64$), l'arrondi tient compte de la décimale suivante ($2{,}65$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/b5_corrige.png",
+      "w": 379,
+      "h": 144
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Arrondir sans se tromper",
+   "intro": "Chiffres significatifs, rationnel ou décimal, la vitesse d'un randonneur, troncatures et arrondis, un programme Python.",
+   "duree": 8,
+   "parties": [
+    "Encadrer et arrondir",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Compter les chiffres significatifs",
+     "partie": "Encadrer et arrondir",
+     "enonce": "Combien de chiffres significatifs le nombre $0{,}030\\,40$ comporte-t-il ?",
+     "choix": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Point de départ** : on compte à partir du premier chiffre non nul, ici le $3$ ; les zéros de tête ($0{,}0$) ne comptent pas.\n2. **Comptage** : $3$, $0$, $4$, $0$ : le zéro entre $3$ et $4$ compte, et le zéro final aussi, car il indique la précision (figure).\n3. **Total** : $4$ chiffres significatifs.\n\n::: resultat\n$0{,}030\\,40$ a $4$ chiffres significatifs.\n:::\n\n::: attention Erreur fréquente\nCompter les zéros de tête ($6$) ou oublier le zéro final ($3$) : un zéro écrit à la fin d'un nombre décimal indique une précision, il est significatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/c1_corrige.png",
+      "w": 324,
+      "h": 116
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Rationnel et décimal",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Tout nombre rationnel est un nombre décimal.",
+     "reponse": false,
+     "explication": "1. **Inclusion** : $\\mathbb{D} \\subset \\mathbb{Q}$ : tout décimal est rationnel, car $\\dfrac{k}{10^{n}}$ est un quotient d'entiers.\n2. **Contre-exemple** : $\\dfrac{1}{3}$ est rationnel, mais pas décimal : son écriture décimale $0{,}333\\ldots$ est illimitée (figure).\n3. **Conclusion** : la réciproque de l'inclusion est fausse ; un seul contre-exemple suffit à le prouver.\n\n::: resultat\nFaux : $\\dfrac{1}{3}$ est rationnel mais pas décimal.\n:::\n\n::: attention Erreur fréquente\nRetourner une inclusion : « tout décimal est rationnel » est vrai, « tout rationnel est décimal » est faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/c2_corrige.png",
+      "w": 390,
+      "h": 182
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La vitesse d'un randonneur",
+     "partie": "Encadrer et arrondir",
+     "enonce": "Un randonneur parcourt $12{,}4$ km en $3$ h $10$ min. Calculer sa vitesse moyenne en km/h, en donnant le résultat avec trois chiffres significatifs, comme la distance.",
+     "nature": "nombre",
+     "reponses": [
+      "3,92"
+     ],
+     "tolerance": 0.004,
+     "unite": "km/h",
+     "placeholder": "vitesse moyenne",
+     "explication": "1. **Durée en heures** : $10$ min $= \\dfrac{10}{60}$ h $= \\dfrac{1}{6}$ h, donc $3$ h $10$ min $= \\dfrac{19}{6}$ h, et non $3{,}10$ h.\n2. **Vitesse** : $v = 12{,}4 \\div \\dfrac{19}{6} = \\dfrac{12{,}4 \\times 6}{19}$ $= \\dfrac{74{,}4}{19} \\approx 3{,}915\\,8$ km/h (figure).\n3. **Arrondi** : trois chiffres significatifs ; le chiffre suivant, $5$, fait monter : $3{,}92$ km/h.\n\n::: resultat\n$v \\approx 3{,}92$ km/h.\n:::\n\n::: attention Erreur fréquente\nÉcrire $3$ h $10$ min $= 3{,}10$ h : une heure compte $60$ minutes, pas $100$ ; on trouverait $4{,}00$ km/h.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/c3_corrige.png",
+      "w": 333,
+      "h": 167
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Troncatures et arrondis de 2/7",
+     "partie": "Encadrer et arrondir",
+     "enonce": "On a $\\dfrac{2}{7} = 0{,}285\\,714\\,2\\ldots$ Associer chaque demande à son résultat.",
+     "gauche": [
+      "Troncature de $\\dfrac{2}{7}$ au centième",
+      "Arrondi de $\\dfrac{2}{7}$ au centième",
+      "Arrondi de $\\dfrac{2}{7}$ au millième",
+      "Troncature de $\\dfrac{2}{7}$ au millième"
+     ],
+     "droite": [
+      "$0{,}28$",
+      "$0{,}29$",
+      "$0{,}286$",
+      "$0{,}285$"
+     ],
+     "explication": "1. **Troncatures** : on coupe sans rien changer : $0{,}28$ au centième, $0{,}285$ au millième.\n2. **Arrondi au centième** : la décimale suivante est $5$ : on monte : $0{,}29$ (figure).\n3. **Arrondi au millième** : la décimale suivante est $7$ : on monte : $0{,}286$.\n\n::: resultat\nTroncatures : $0{,}28$ et $0{,}285$ ; arrondis : $0{,}29$ et $0{,}286$.\n:::\n\n::: attention Erreur fréquente\nArrondir en deux temps ($0{,}2857 \\to 0{,}286 \\to 0{,}29$) : ici le résultat est le même, mais en général on arrondit directement à partir de la valeur complète.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/c4_corrige.png",
+      "w": 434,
+      "h": 273
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Troncature et arrondi en Python",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "On exécute ce programme.\n\n```python\nx = 5 / 3\nt = int(x * 100) / 100\na = round(x, 2)\nprint(t, a)\n```\n\nIl affiche `1.66 1.67`. Cocher les affirmations justes.",
+     "choix": [
+      "`t` est la troncature de $\\dfrac{5}{3}$ au centième",
+      "`a` est l'arrondi de $\\dfrac{5}{3}$ au centième",
+      "Le programme prouve que $\\dfrac{5}{3}$ est un nombre décimal",
+      "$t \\le \\dfrac{5}{3} \\lt t + 0{,}01$",
+      "Pour tout nombre `x`, `a` est strictement plus grand que `t`"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Troncature** : `x * 100` vaut $166{,}66\\ldots$ ; `int` garde la partie entière, $166$, puis on divise par $100$ : `t` $= 1{,}66$, la troncature au centième.\n2. **Arrondi** : `round(x, 2)` donne le nombre à deux décimales le plus proche : $1{,}67$ (figure).\n3. **Encadrement** : la troncature vérifie $1{,}66 \\le \\dfrac{5}{3} \\lt 1{,}67$ : juste. L'affichage ne prouve rien sur la nature : $\\dfrac{5}{3} = 1{,}666\\ldots$ n'est pas décimal ($3$ au dénominateur).\n4. **Cas d'égalité** : pour `x = 1.234`, troncature et arrondi au centième valent tous deux $1{,}23$ : l'affirmation « `a` est toujours strictement plus grand que `t` » est fausse.\n\n::: resultat\nJustes : `t` troncature, `a` arrondi au centième, $t \\le \\dfrac{5}{3} \\lt t + 0{,}01$.\n:::\n\n::: attention Erreur fréquente\nPrendre l'affichage d'un ordinateur pour une valeur exacte : un programme travaille avec des valeurs approchées, il ne montre jamais toutes les décimales d'un nombre comme $\\dfrac{5}{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/c5_corrige.png",
+      "w": 394,
+      "h": 158
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la chambre froide",
+   "intro": "Une épreuve en 8 questions : valeur absolue et intervalle, bornes, distance, nature d'un nombre, arrondi, intersection, programme Python.",
+   "duree": 30,
+   "parties": [
+    "Les ensembles de nombres",
+    "Les intervalles",
+    "Valeur absolue et distance",
+    "Encadrer et arrondir",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Une chambre froide doit être maintenue à $-18$ °C, à $2{,}5$ °C près : la température $\\theta$, en degrés Celsius, est **conforme** si $|\\theta + 18| \\le 2{,}5$. Un capteur relève la température toutes les heures pendant la nuit ; la figure donne les six relevés.",
+   "contexte_figure": {
+    "src": "/quiz/165/ex_enonce.png",
+    "w": 361,
+    "h": 78
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'intervalle des températures conformes",
+     "partie": "Valeur absolue et distance",
+     "enonce": "Quel intervalle décrit les températures conformes ?",
+     "choix": [
+      "$[-20{,}5\\,;-15{,}5]$",
+      "$[15{,}5\\,;20{,}5]$",
+      "$[-18\\,;2{,}5]$",
+      "${]{-20{,}5}\\,;-15{,}5[}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Distance** : $|\\theta + 18| = |\\theta - (-18)|$ est la distance entre $\\theta$ et $-18$.\n2. **Intervalle centré** : distance au plus $2{,}5$ : centre $-18$, rayon $2{,}5$ ; $-18 - 2{,}5 = -20{,}5$ et $-18 + 2{,}5 = -15{,}5$ (figure).\n3. **Crochets** : l'inégalité est large ($\\le$) : les bornes sont incluses.\n\n::: resultat\n$\\theta \\in [-20{,}5\\,;-15{,}5]$.\n:::\n\n::: attention Erreur fréquente\nPrendre $18$ pour centre (on obtient $[15{,}5\\,;20{,}5]$) : $\\theta + 18 = \\theta - (-18)$, le centre est $-18$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x1_corrige.png",
+      "w": 352,
+      "h": 126
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le relevé de 4 h",
+     "partie": "Les intervalles",
+     "enonce": "Le relevé de $4$ h, $-15{,}5$ °C, est conforme.",
+     "reponse": true,
+     "explication": "1. **Calcul** : $|-15{,}5 + 18| = |2{,}5| = 2{,}5$.\n2. **Comparaison** : $2{,}5 \\le 2{,}5$ est vrai : l'inégalité large accepte l'égalité.\n3. **Sur la droite** : $-15{,}5$ est la borne de droite de $[-20{,}5\\,;-15{,}5]$, crochet fermé : elle appartient à l'intervalle (figure).\n\n::: resultat\nVrai : $-15{,}5$ °C est conforme (borne incluse).\n:::\n\n::: attention Erreur fréquente\nExclure une borne d'un intervalle fermé : avec $\\le$, la valeur limite est conforme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x2_corrige.png",
+      "w": 333,
+      "h": 128
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Les relevés conformes",
+     "partie": "Les intervalles",
+     "enonce": "Combien des six relevés de la nuit sont conformes ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "nombre de relevés",
+     "explication": "1. **Critère** : un relevé est conforme s'il est dans $[-20{,}5\\,;-15{,}5]$.\n2. **Un par un** : $-19{,}6$, $-17{,}2$, $-15{,}5$ (borne incluse) et $-16{,}9$ sont dans l'intervalle ; $-20{,}8$ et $-21{,}0$ sont plus froids que $-20{,}5$ (figure).\n3. **Total** : $4$ relevés conformes sur $6$.\n\n::: resultat\n$4$ relevés conformes.\n:::\n\n::: attention Erreur fréquente\nComparer les nombres négatifs comme s'ils étaient positifs : $-20{,}8 \\lt -20{,}5$, ce relevé est en dehors de l'intervalle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x3_corrige.png",
+      "w": 382,
+      "h": 216
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Le relevé de 3 h",
+     "partie": "Valeur absolue et distance",
+     "enonce": "Pour le relevé de $3$ h, $-20{,}8$ °C, que vaut l'écart à $-18$ °C et que conclure ?",
+     "choix": [
+      "L'écart vaut $2{,}8$ °C : non conforme",
+      "L'écart vaut $-2{,}8$ °C : conforme, car $-2{,}8 \\le 2{,}5$",
+      "L'écart vaut $38{,}8$ °C : non conforme",
+      "L'écart vaut $2{,}8$ °C : conforme"
+     ],
+     "bonne": 0,
+     "explication": "1. **Écart** : $|-20{,}8 + 18| = |-2{,}8| = 2{,}8$ °C : c'est la distance entre $-20{,}8$ et $-18$ (figure).\n2. **Comparaison** : $2{,}8 \\gt 2{,}5$ : le relevé s'écarte trop de $-18$ °C.\n3. **Conclusion** : non conforme.\n\n::: resultat\nÉcart de $2{,}8$ °C : relevé non conforme.\n:::\n\n::: attention Erreur fréquente\nOublier la valeur absolue et comparer $-2{,}8$ à $2{,}5$ : un écart est une distance, toujours positive.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x4_corrige.png",
+      "w": 333,
+      "h": 143
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "La température moyenne",
+     "partie": "Les ensembles de nombres",
+     "enonce": "La veille au soir, la moyenne de trois relevés valait $m' = -\\dfrac{53}{3}$ °C. Cocher les affirmations justes.",
+     "choix": [
+      "$m'$ est un nombre rationnel",
+      "$m'$ est un nombre décimal",
+      "$m'$ correspond à une température conforme",
+      "$m'$ appartient à $\\mathbb{Z}$",
+      "L'écriture décimale de $m'$ est illimitée et périodique"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Rationnel** : $m' = -\\dfrac{53}{3}$ est un quotient d'entiers : $m' \\in \\mathbb{Q}$.\n2. **Pas décimal** : la fraction est irréductible ($53$ est premier) et son dénominateur $3$ n'est ni $2$ ni $5$ : $m' = -17{,}666\\ldots$, écriture illimitée et périodique ; $m'$ n'est donc pas un entier non plus.\n3. **Conformité** : $|-17{,}666\\ldots + 18| = 0{,}333\\ldots$ $\\le 2{,}5$ : la température $m'$ est conforme (figure).\n\n::: resultat\nJustes : $m'$ est rationnel, conforme, et son écriture décimale est illimitée et périodique.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un nombre affiché $-17{,}67$ par la calculatrice est décimal : c'est une valeur approchée de $-\\dfrac{53}{3}$, qui n'est pas décimal.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x5_corrige.png",
+      "w": 380,
+      "h": 148
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Afficher la moyenne",
+     "partie": "Encadrer et arrondir",
+     "enonce": "L'écran de la chambre froide affiche les températures arrondies au dixième. Qu'affiche-t-il pour $m' = -\\dfrac{53}{3}$ ?",
+     "choix": [
+      "$-17{,}6$",
+      "$-17{,}7$",
+      "$-17{,}67$",
+      "$-18$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Écriture décimale** : $\\dfrac{53}{3} = 17{,}666\\ldots$, donc $m' = -17{,}666\\ldots$\n2. **Valeur la plus proche à un chiffre après la virgule** : $m'$ est entre $-17{,}7$ et $-17{,}6$ ; sa distance à $-17{,}7$ vaut $0{,}033\\ldots$, sa distance à $-17{,}6$ vaut $0{,}066\\ldots$ (figure).\n3. **Conclusion** : l'arrondi au dixième est $-17{,}7$.\n\n::: resultat\nL'écran affiche $-17{,}7$ °C.\n:::\n\n::: attention Erreur fréquente\nCouper après le premier chiffre ($-17{,}6$) : c'est une troncature, pas un arrondi ; la décimale suivante, $6$, fait passer au dixième voisin.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x6_corrige.png",
+      "w": 348,
+      "h": 164
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une consigne pour la nuit",
+     "partie": "Les intervalles",
+     "enonce": "La nuit, le gérant exige en plus que $\\theta \\le -17$. Quelles températures respectent à la fois la conformité et cette consigne ?",
+     "choix": [
+      "$[-20{,}5\\,;-17]$",
+      "$[-17\\,;-15{,}5]$",
+      "${]{-\\infty}\\,;-15{,}5]}$",
+      "$[-20{,}5\\,;-15{,}5]$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Deux conditions** : « conforme **et** $\\theta \\le -17$ » : on cherche l'intersection $[-20{,}5\\,;-15{,}5] \\cap {]{-\\infty}\\,;-17]}$.\n2. **Sur la droite** : la partie commune va de $-20{,}5$ à $-17$, les deux bornes étant incluses (figure).\n3. **Résultat** : $[-20{,}5\\,;-17]$.\n\n::: resultat\n$\\theta \\in [-20{,}5\\,;-17]$.\n:::\n\n::: attention Erreur fréquente\nFaire la réunion (${]{-\\infty}\\,;-15{,}5]}$) : « à la fois » correspond à l'intersection.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x7_corrige.png",
+      "w": 339,
+      "h": 134
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Un programme qui se trompe",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Un technicien compte les relevés conformes avec ce programme.\n\n```python\nR = [-19.6, -17.2, -20.8,\n     -15.5, -16.9, -21.0]\nn = 0\nfor t in R:\n    if abs(t + 18) < 2.5:\n        n = n + 1\nprint(n)\n```\n\nIl affiche `3`. Pourquoi ne trouve-t-il pas le bon nombre ?",
+     "choix": [
+      "Il exclut $-15{,}5$, situé sur la borne : il faudrait `<=` au lieu de `<`",
+      "Il compte $-20{,}8$ par erreur",
+      "`abs` donne parfois un résultat négatif",
+      "Il faudrait écrire `abs(t - 18)`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le test** : `abs(t + 18) < 2.5` traduit $|\\theta + 18| \\lt 2{,}5$, avec une inégalité **stricte**.\n2. **Le relevé limite** : pour $-15{,}5$, `abs(t + 18)` vaut exactement $2{,}5$ : `2.5 < 2.5` est faux, ce relevé n'est pas compté (figure).\n3. **Correction** : avec `<=`, le programme compte aussi $-15{,}5$ et affiche $4$.\n\n::: resultat\nLe test strict exclut la borne $-15{,}5$ : il faut écrire `abs(t + 18) <= 2.5`.\n:::\n\n::: attention Erreur fréquente\nNégliger la différence entre $\\lt$ et $\\le$ : elle change le résultat dès qu'une valeur tombe exactement sur une borne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/165/x8_corrige.png",
+      "w": 405,
+      "h": 218
+     }
+    }
+   ]
+  }
+ ]
+}

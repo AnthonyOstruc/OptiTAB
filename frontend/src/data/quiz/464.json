@@ -1,0 +1,553 @@
+{
+ "notion": 464,
+ "titre": "Arithmétique dans l'ensemble des entiers relatifs",
+ "parties": [
+  "Divisibilité et division euclidienne",
+  "PGCD et algorithme d’Euclide",
+  "Entiers premiers entre eux",
+  "Nombres premiers",
+  "Congruences"
+ ],
+ "quiz": [
+  {
+   "titre": "Divisibilité, division euclidienne et PGCD",
+   "intro": "Division euclidienne d'un entier négatif, PGCD par l'algorithme d'Euclide et par les facteurs premiers, PPCM, divisibilité.",
+   "duree": 8,
+   "parties": [
+    "Divisibilité et division euclidienne",
+    "PGCD et algorithme d’Euclide"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Division euclidienne d'un négatif",
+     "partie": "Divisibilité et division euclidienne",
+     "enonce": "Quels sont le quotient $q$ et le reste $r$ de la division euclidienne de $-47$ par $6$ ?",
+     "choix": [
+      "$q = -8$ et $r = 1$",
+      "$q = -7$ et $r = -5$",
+      "$q = -7$ et $r = 5$",
+      "$q = 8$ et $r = 1$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition sur le reste** : on cherche $-47 = 6q + r$ avec $0 \\le r \\lt 6$ ; le reste n'est jamais négatif.\n2. **Encadrer par des multiples de $6$** : $6 \\times (-8) = -48$ $\\le -47 \\lt -42 = 6 \\times (-7)$ ; le quotient est le multiple **juste en dessous**, $q = -8$ (figure).\n3. **Le reste** : $r = -47 - (-48) = 1$, et $0 \\le 1 \\lt 6$ : $-47 = 6 \\times (-8) + 1$.\n\n::: resultat\n$q = -8$ et $r = 1$ : $-47 = 6 \\times (-8) + 1$.\n:::\n\n::: attention Erreur fréquente\nDiviser $47$ par $6$ ($47 = 6 \\times 7 + 5$) puis changer les signes : $-47 = 6 \\times (-7) - 5$ a un reste négatif, ce n'est **pas** la division euclidienne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/a1_corrige.png",
+      "w": 348,
+      "h": 158
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un PGCD",
+     "partie": "PGCD et algorithme d’Euclide",
+     "enonce": "$84 \\wedge 126 = 42$.",
+     "reponse": true,
+     "explication": "1. **Algorithme d'Euclide** : $126 = 1 \\times 84 + 42$, puis $84 = 2 \\times 42 + 0$ ; le dernier reste non nul est $42$.\n2. **Contrôle par les facteurs premiers** : $84 = 2^2 \\times 3 \\times 7$ et $126 = 2 \\times 3^2 \\times 7$ ; on garde chaque facteur commun avec le plus petit exposant : $2 \\times 3 \\times 7 = 42$.\n3. **Interprétation** : $84 = 2 \\times 42$ et $126 = 3 \\times 42$, avec $2 \\wedge 3 = 1$ : on ne peut pas trouver de diviseur commun plus grand (figure).\n\n::: resultat\nVrai : $84 \\wedge 126 = 42$.\n:::\n\n::: attention Erreur fréquente\nPrendre le plus grand exposant de chaque facteur : on obtient alors le PPCM, $2^2 \\times 3^2 \\times 7 = 252$, et non le PGCD.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/a2_corrige.png",
+      "w": 349,
+      "h": 128
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Algorithme d'Euclide",
+     "partie": "PGCD et algorithme d’Euclide",
+     "enonce": "Calculer $943 \\wedge 667$ par l'algorithme d'Euclide.",
+     "nature": "nombre",
+     "reponses": [
+      "23"
+     ],
+     "tolerance": 0,
+     "placeholder": "PGCD",
+     "explication": "1. **Le lemme clé** : si $a = bq + r$, alors $a \\wedge b = b \\wedge r$ ; on remplace le couple par un couple plus petit, jusqu'à un reste nul.\n2. **Les divisions** : $943 = 1 \\times 667 + 276$ ; $667 = 2 \\times 276 + 115$ ; $276 = 2 \\times 115 + 46$ ; $115 = 2 \\times 46 + 23$ ; $46 = 2 \\times 23 + 0$ (figure).\n3. **Conclure et contrôler** : le dernier reste non nul est $23$ ; en effet $943 = 23 \\times 41$ et $667 = 23 \\times 29$, avec $41 \\wedge 29 = 1$.\n\n::: resultat\n$943 \\wedge 667 = 23$.\n:::\n\n::: attention Erreur fréquente\nRépondre le dernier reste, $0$, ou l'avant-dernier diviseur, $46$ : le PGCD est le **dernier reste non nul**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/a3_corrige.png",
+      "w": 394,
+      "h": 205
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "PGCD et PPCM",
+     "partie": "PGCD et algorithme d’Euclide",
+     "enonce": "Associer chaque expression à sa valeur ($k$ désigne un entier naturel non nul).",
+     "gauche": [
+      "$24 \\wedge 36$",
+      "$24 \\vee 36$",
+      "$(-24) \\wedge 0$",
+      "$7k \\wedge 5k$"
+     ],
+     "droite": [
+      "$12$",
+      "$72$",
+      "$24$",
+      "$k$"
+     ],
+     "explication": "1. **Par les valuations** : $24 = 2^3 \\times 3$ et $36 = 2^2 \\times 3^2$ ; le PGCD prend les plus petits exposants, $2^2 \\times 3 = 12$, le PPCM les plus grands, $2^3 \\times 3^2 = 72$ ; contrôle : $12 \\times 72 = 864 = 24 \\times 36$ (figure).\n2. **Avec $0$** : tout entier divise $0$, donc les diviseurs communs de $-24$ et $0$ sont ceux de $-24$ ; le plus grand est $|-24| = 24$.\n3. **Facteur commun** : $7k \\wedge 5k = k\\,(7 \\wedge 5) = k \\times 1 = k$.\n\n::: resultat\n$24 \\wedge 36 = 12$ ; $24 \\vee 36 = 72$ ; $(-24) \\wedge 0 = 24$ ; $7k \\wedge 5k = k$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $(-24) \\wedge 0 = 0$ ou $-24$ : le PGCD est toujours positif, et $0$ n'est pas un « diviseur commun » de $-24$ et $0$ ($0$ ne divise que $0$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/a4_corrige.png",
+      "w": 423,
+      "h": 182
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Divisibilité",
+     "partie": "Divisibilité et division euclidienne",
+     "enonce": "Les lettres $a$, $b$, $c$ et $n$ désignent des entiers relatifs. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout $n$, $6$ divise $n^3 - n$.",
+      "Si $a \\mid b$ et $a \\mid c$, alors $a \\mid 3b - 2c$.",
+      "Si $a \\mid bc$, alors $a \\mid b$ ou $a \\mid c$.",
+      "Si $a \\mid b$ et $b \\mid a$, alors $a = b$.",
+      "Pour tout $n$, le reste de la division euclidienne de $n^2$ par $4$ vaut $0$ ou $1$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Produits d'entiers consécutifs** : $n^3 - n = (n - 1)n(n + 1)$ contient un multiple de $2$ et un multiple de $3$, donc est divisible par $6$ (vrai) ; si $b = ak$ et $c = a\\ell$, alors $3b - 2c = a(3k - 2\\ell)$ (vrai).\n2. **Contre-exemples** : $6 \\mid 2 \\times 3$, mais $6 \\nmid 2$ et $6 \\nmid 3$ (faux) ; $2 \\mid -2$ et $-2 \\mid 2$, mais $2 \\ne -2$ : $a$ et $b$ sont seulement **associés**, $a = \\pm b$ (faux).\n3. **Selon la parité** : si $n = 2m$, $n^2 = 4m^2$ ; si $n = 2m + 1$, $n^2 = 4(m^2 + m) + 1$ ; le reste vaut $0$ ou $1$, jamais $2$ ni $3$ (vrai, figure).\n\n::: resultat\nJustes : $6$ divise $n^3 - n$ ; $a \\mid b$ et $a \\mid c$ entraînent $a \\mid 3b - 2c$ ; $n^2$ a pour reste $0$ ou $1$ modulo $4$.\n:::\n\n::: attention Erreur fréquente\nUtiliser « $a \\mid bc \\Rightarrow a \\mid b$ ou $a \\mid c$ » pour un $a$ quelconque : c'est vrai seulement si $a$ est **premier** (lemme d'Euclide).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/a5_corrige.png",
+      "w": 338,
+      "h": 200
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Premiers entre eux et nombres premiers",
+   "intro": "Nombre de diviseurs, lemme de Gauss, équation diophantienne, entiers premiers entre eux, valuations.",
+   "duree": 8,
+   "parties": [
+    "Entiers premiers entre eux",
+    "Nombres premiers"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Nombre de diviseurs",
+     "partie": "Nombres premiers",
+     "enonce": "Combien l'entier $360$ a-t-il de diviseurs positifs ?",
+     "choix": [
+      "$24$",
+      "$6$",
+      "$9$",
+      "$12$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Décomposer** : $360 = 2^3 \\times 3^2 \\times 5$.\n2. **Décrire les diviseurs** : ce sont les $2^i \\times 3^j \\times 5^k$ avec $0 \\le i \\le 3$, $0 \\le j \\le 2$ et $0 \\le k \\le 1$ : $4$ choix pour $i$, $3$ pour $j$, $2$ pour $k$ (figure).\n3. **Compter** : $(3 + 1)(2 + 1)(1 + 1)$ $= 4 \\times 3 \\times 2 = 24$.\n\n::: resultat\n$360$ a $24$ diviseurs positifs.\n:::\n\n::: attention Erreur fréquente\nMultiplier les exposants ($3 \\times 2 \\times 1 = 6$) ou les additionner : on oublie l'exposant $0$, qui donne un choix de plus pour chaque facteur premier.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/b1_corrige.png",
+      "w": 330,
+      "h": 184
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Lemme de Gauss",
+     "partie": "Entiers premiers entre eux",
+     "enonce": "Si $a$, $b$, $c$ sont des entiers tels que $a \\mid bc$ et $a \\wedge b = 1$, alors $a \\mid c$.",
+     "reponse": true,
+     "explication": "1. **Bézout** : $a \\wedge b = 1$ donne des entiers $u$, $v$ tels que $au + bv = 1$.\n2. **Multiplier par $c$** : $c = acu + bcv$ ; or $a \\mid acu$ et $a \\mid bc$, donc $a$ divise la somme, c'est-à-dire $c$.\n3. **Exemple** : $9 \\mid 4c$ et $9 \\wedge 4 = 1$ imposent $9 \\mid c$ ; sans l'hypothèse, $6 \\mid 4 \\times 3$ mais $6 \\nmid 3$ (figure).\n\n::: resultat\nVrai : c'est le lemme de Gauss.\n:::\n\n::: attention Erreur fréquente\nOublier l'hypothèse $a \\wedge b = 1$ : sans elle, la conclusion est fausse, comme le montre $6 \\mid 4 \\times 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/b2_corrige.png",
+      "w": 366,
+      "h": 148
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Équation diophantienne",
+     "partie": "Entiers premiers entre eux",
+     "enonce": "Les solutions entières de $9x + 14y = 1$ sont les couples $(x_0 + 14k,\\ y_0 - 9k)$, $k \\in \\mathbb{Z}$, où $(x_0, y_0)$ est la solution telle que $0 \\le x_0 \\le 13$. Que vaut $x_0$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "tolerance": 0,
+     "placeholder": "x₀",
+     "explication": "1. **Ramener à une congruence** : $9x + 14y = 1$ impose $9x \\equiv 1\\ [14]$ ; on cherche $x$ entre $0$ et $13$.\n2. **Essayer** : $9 \\times 11 = 99 = 7 \\times 14 + 1$, donc $x_0 = 11$ convient, et $y_0 = \\dfrac{1 - 99}{14} = -7$ ; on vérifie $9 \\times 11 + 14 \\times (-7) = 99 - 98 = 1$.\n3. **Toutes les solutions** : par le lemme de Gauss ($9 \\wedge 14 = 1$), elles sont les $(11 + 14k,\\ -7 - 9k)$ : des points de la droite régulièrement espacés (figure).\n\n::: resultat\n$x_0 = 11$ (et $y_0 = -7$).\n:::\n\n::: attention Erreur fréquente\nRépondre $-3$ : le couple $(-3, 2)$ est bien une solution, mais elle correspond à $k = -1$ ; la question demande celle dont l'abscisse est entre $0$ et $13$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/b3_corrige.png",
+      "w": 472,
+      "h": 298
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Prouver que deux entiers sont premiers entre eux",
+     "partie": "Entiers premiers entre eux",
+     "enonce": "Soit $n \\in \\mathbb{N}$. Remettre dans l'ordre les étapes de la preuve : $n^2 + n$ et $2n + 1$ sont premiers entre eux.",
+     "etapes": [
+      "Soit $d$ un diviseur commun positif de $n^2 + n$ et de $2n + 1.$",
+      "$d$ divise $2\\left(n^2 + n\\right) - n(2n + 1) = n.$",
+      "$d$ divise alors $(2n + 1) - 2n = 1.$",
+      "Donc $d = 1$ : $\\left(n^2 + n\\right) \\wedge (2n + 1) = 1.$"
+     ],
+     "explication": "1. **Un diviseur commun** : on part d'un diviseur commun quelconque, pour montrer qu'il vaut $1$.\n2. **Éliminer $n^2$** : une combinaison à coefficients entiers des deux nombres est encore divisible par $d$ ; $2(n^2 + n) - n(2n + 1) = n$ fait disparaître le terme de plus haut degré (figure).\n3. **Éliminer $n$** : $(2n + 1) - 2 \\times n = 1$ ; un diviseur positif de $1$ vaut $1$.\n\n::: resultat\n$\\left(n^2 + n\\right) \\wedge (2n + 1) = 1$ pour tout $n \\in \\mathbb{N}$.\n:::\n\n::: attention Erreur fréquente\nVérifier sur quelques valeurs de $n$ et conclure : des exemples ne prouvent rien pour **tout** $n$ ; il faut un argument valable pour $n$ quelconque.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/b4_corrige.png",
+      "w": 341,
+      "h": 208
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Valuations",
+     "partie": "Nombres premiers",
+     "enonce": "On a $720 = 2^4 \\times 3^2 \\times 5$ et $378 = 2 \\times 3^3 \\times 7$. Cocher les affirmations vraies.",
+     "choix": [
+      "$720 \\wedge 378 = 18$.",
+      "$720 \\vee 378 = 15\\,120$.",
+      "$v_3(720 \\times 378) = 5$.",
+      "$720$ divise $378^2$.",
+      "Le plus petit entier $k \\ge 1$ tel que $720k$ soit le carré d'un entier est $20$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **PGCD et PPCM** : plus petits exposants, $2^1 \\times 3^2 = 18$ (vrai) ; plus grands exposants, $2^4 \\times 3^3 \\times 5 \\times 7 = 15\\,120$ (vrai) ; contrôle : $18 \\times 15\\,120 = 272\\,160$ $= 720 \\times 378$ (figure).\n2. **Valuations** : $v_3(720 \\times 378)$ $= v_3(720) + v_3(378) = 2 + 3$ $= 5$ (vrai) ; $378^2 = 2^2 \\times 3^6 \\times 7^2$ et $v_2(720) = 4 \\gt 2$ : $720 \\nmid 378^2$ (faux).\n3. **Carré** : $720k$ est un carré si et seulement si toutes ses valuations sont paires ; seule $v_5(720) = 1$ est impaire, donc $k = 5$ suffit : $3\\,600 = 60^2$ (faux pour $20$).\n\n::: resultat\nJustes : $720 \\wedge 378 = 18$ ; $720 \\vee 378 = 15\\,120$ ; $v_3(720 \\times 378) = 5$.\n:::\n\n::: attention Erreur fréquente\nPour rendre $720k$ carré, rendre carrés tous les facteurs « à vue » ($k = 4 \\times 5$) : $2^4$ et $3^2$ sont déjà des carrés ; seul l'exposant impair du $5$ doit être corrigé.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/b5_corrige.png",
+      "w": 400,
+      "h": 227
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Congruences",
+   "intro": "Restes de puissances, congruence d'un négatif, inverse modulo n, petit théorème de Fermat.",
+   "duree": 8,
+   "parties": [
+    "Congruences"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reste d'une puissance",
+     "partie": "Congruences",
+     "enonce": "Quel est le reste de la division euclidienne de $3^{40}$ par $8$ ?",
+     "choix": [
+      "$1$",
+      "$3$",
+      "$0$",
+      "$7$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Chercher une puissance simple** : $3^2 = 9 = 8 + 1$, donc $3^2 \\equiv 1\\ [8]$.\n2. **Élever à la puissance** : la congruence est compatible avec le produit, donc $3^{40} = \\left(3^2\\right)^{20} \\equiv 1^{20} = 1\\ [8]$ (figure).\n3. **Le reste** : $1$ est entre $0$ et $7$ : c'est le reste ; les puissances de $3$ modulo $8$ alternent entre $1$ et $3$ (exposant pair, impair).\n\n::: resultat\nLe reste est $1$.\n:::\n\n::: attention Erreur fréquente\nCalculer $3^{40}$ en entier : c'est un nombre de $20$ chiffres ; on réduit modulo $8$ à chaque étape.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/c1_corrige.png",
+      "w": 444,
+      "h": 142
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Congruence d'un négatif",
+     "partie": "Congruences",
+     "enonce": "$-23 \\equiv 5\\ [7]$.",
+     "reponse": true,
+     "explication": "1. **La définition** : $a \\equiv b\\ [n]$ signifie que $n$ divise $a - b$.\n2. **Le calcul** : $-23 - 5 = -28 = 7 \\times (-4)$, divisible par $7$.\n3. **Avec la division euclidienne** : $-23 = 7 \\times (-4) + 5$, avec $0 \\le 5 \\lt 7$ : $5$ est le reste de $-23$ ; sur l'horloge modulo $7$, $-23$ et $5$ tombent au même endroit (figure).\n\n::: resultat\nVrai : $7$ divise $-23 - 5 = -28$.\n:::\n\n::: attention Erreur fréquente\nRéduire $23$ puis changer le signe : $23 \\equiv 2\\ [7]$ donne $-23 \\equiv -2 \\equiv 5\\ [7]$ ; s'arrêter à « $-23 \\equiv 2$ » est faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/c2_corrige.png",
+      "w": 340,
+      "h": 241
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Inverse modulo n",
+     "partie": "Congruences",
+     "enonce": "Déterminer l'unique entier $u$ tel que $0 \\le u \\le 24$ et $7u \\equiv 1\\ [25]$.",
+     "nature": "nombre",
+     "reponses": [
+      "18"
+     ],
+     "tolerance": 0,
+     "placeholder": "u",
+     "explication": "1. **Existence** : $7 \\wedge 25 = 1$, donc $7$ a un inverse modulo $25$, unique entre $0$ et $24$.\n2. **Euclide étendu** : $25 = 3 \\times 7 + 4$, $7 = 1 \\times 4 + 3$, $4 = 1 \\times 3 + 1$ ; en remontant, $1 = 4 - 3 = 2 \\times 4 - 7$ $= 2 \\times 25 - 7 \\times 7$ (figure).\n3. **L'inverse** : $7 \\times (-7) \\equiv 1\\ [25]$, et $-7 \\equiv 18\\ [25]$ ; contrôle : $7 \\times 18 = 126 = 5 \\times 25 + 1$.\n\n::: resultat\n$u = 18$.\n:::\n\n::: attention Erreur fréquente\nRépondre $-7$ : c'est un inverse, mais la question demande le représentant entre $0$ et $24$ ; on ajoute $25$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/c3_corrige.png",
+      "w": 268,
+      "h": 208
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Puissances de 2 modulo 11",
+     "partie": "Congruences",
+     "enonce": "Associer chaque puissance de $2$ au reste de sa division euclidienne par $11$.",
+     "gauche": [
+      "$2^{20}$",
+      "$2^{21}$",
+      "$2^{25}$",
+      "$2^{28}$"
+     ],
+     "droite": [
+      "$1$",
+      "$2$",
+      "$10$",
+      "$3$"
+     ],
+     "explication": "1. **Fermat** : $11$ est premier et ne divise pas $2$, donc $2^{10} \\equiv 1\\ [11]$ ; on réduit l'exposant modulo $10$.\n2. **Réduire** : $2^{20} = \\left(2^{10}\\right)^2 \\equiv 1$ ; $2^{21} \\equiv 2$ ; $2^{25} \\equiv 2^5 = 32$ $= 2 \\times 11 + 10 \\equiv 10$ ; $2^{28} \\equiv 2^8 = 256$ $= 23 \\times 11 + 3 \\equiv 3$.\n3. **Le cycle** : les restes de $2^0, 2^1, \\dots, 2^9$ sont $1, 2, 4, 8, 5, 10, 9, 7, 3, 6$, puis tout recommence : le reste de $2^k$ ne dépend que du reste de $k$ modulo $10$ (figure).\n\n::: resultat\n$2^{20} \\to 1$ ; $2^{21} \\to 2$ ; $2^{25} \\to 10$ ; $2^{28} \\to 3$.\n:::\n\n::: attention Erreur fréquente\nRéduire l'exposant modulo $11$ au lieu de $11 - 1 = 10$ : c'est $p - 1$ qui intervient dans le petit théorème de Fermat.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/c4_corrige.png",
+      "w": 338,
+      "h": 288
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inverses et petit théorème de Fermat",
+     "partie": "Congruences",
+     "enonce": "Les lettres $a$, $b$, $c$ et $n$ désignent des entiers. Cocher les affirmations vraies.",
+     "choix": [
+      "Si $a \\wedge n = 1$, alors $a$ a un inverse modulo $n$.",
+      "$6$ a un inverse modulo $15$.",
+      "Si $n \\ge 2$, $ac \\equiv bc\\ [n]$ et $c \\not\\equiv 0\\ [n]$, alors $a \\equiv b\\ [n]$.",
+      "Pour tout entier $n$, $n^7 - n$ est divisible par $7$.",
+      "Pour tout entier $n$, $n^2 + 1$ n'est pas divisible par $3$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Inverses** : si $a \\wedge n = 1$, Bézout donne $au + nv = 1$, donc $au \\equiv 1\\ [n]$ (vrai) ; mais $6 \\wedge 15 = 3 \\ne 1$, et $6u \\equiv 1\\ [15]$ forcerait $3 \\mid 1$ (faux, figure).\n2. **Simplifier** : $2 \\times 3 \\equiv 4 \\times 3\\ [6]$, car $6 \\mid 6$, alors que $2 \\not\\equiv 4\\ [6]$ (faux) : on ne simplifie par $c$ que si $c \\wedge n = 1$.\n3. **Fermat et carrés** : $7$ est premier, donc $n^7 \\equiv n\\ [7]$ pour tout $n$ (vrai) ; modulo $3$, $n^2 \\equiv 0$ ou $1$, donc $n^2 + 1 \\equiv 1$ ou $2$, jamais $0$ (vrai).\n\n::: resultat\nJustes : si $a \\wedge n = 1$, $a$ a un inverse modulo $n$ ; $7$ divise $n^7 - n$ ; $3$ ne divise jamais $n^2 + 1$.\n:::\n\n::: attention Erreur fréquente\n« Simplifier par $c$ » dans une congruence comme dans une égalité : c'est faux en général ; cela revient à multiplier par un inverse de $c$, qui existe seulement si $c \\wedge n = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/c5_corrige.png",
+      "w": 397,
+      "h": 160
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : l'inverse de 12 modulo 29",
+   "intro": "Une épreuve en 8 questions : un test de primalité, une division euclidienne, l'algorithme d'Euclide étendu, une équation diophantienne, un inverse modulaire, le petit théorème de Fermat et une congruence à résoudre.",
+   "duree": 25,
+   "parties": [
+    "Divisibilité et division euclidienne",
+    "PGCD et algorithme d’Euclide",
+    "Entiers premiers entre eux",
+    "Nombres premiers",
+    "Congruences"
+   ],
+   "contexte": "On considère les entiers $p = 29$ et $a = 12$.\nLe but de l'épreuve est de résoudre la congruence $12x \\equiv 5\\ [29]$ et de calculer le reste de grandes puissances de $12$ dans la division par $29$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Tester la primalité",
+     "partie": "Nombres premiers",
+     "enonce": "Pour démontrer que $29$ est premier, on cherche un diviseur premier $d$ de $29$ tel que $d^2 \\le 29$. Quels nombres premiers faut-il tester ?",
+     "choix": [
+      "$2$, $3$ et $5$",
+      "$2$, $3$, $5$ et $7$",
+      "$2$, $3$, $5$, $7$, $11$ et $13$",
+      "$3$ et $5$ seulement"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le principe** : si $n \\ge 2$ n'est pas premier, son plus petit diviseur $d \\ge 2$ est premier et vérifie $d^2 \\le n$ ; il suffit donc de tester les nombres premiers dont le carré est au plus $n$.\n2. **La liste** : $2^2 = 4$, $3^2 = 9$ et $5^2 = 25$ sont au plus $29$, mais $7^2 = 49 \\gt 29$ : on teste $2$, $3$ et $5$ (figure).\n3. **Le test** : $29$ est impair, $2 + 9 = 11$ n'est pas multiple de $3$, et $29$ ne se termine ni par $0$ ni par $5$ : aucun ne divise $29$, qui est donc premier.\n\n::: resultat\nOn teste $2$, $3$ et $5$ : aucun ne divise $29$, donc $29$ est premier.\n:::\n\n::: attention Erreur fréquente\nTester tous les entiers jusqu'à $28$, ou jusqu'à $\\frac{29}{2}$ : c'est juste mais inutilement long ; la borne est $\\sqrt{29} \\approx 5{,}4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x1_corrige.png",
+      "w": 414,
+      "h": 190
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Division euclidienne",
+     "partie": "Divisibilité et division euclidienne",
+     "enonce": "Dans la division euclidienne de $29$ par $12$, le quotient vaut $2$ et le reste vaut $5$.",
+     "reponse": true,
+     "explication": "1. **Encadrer par des multiples de $12$** : $24 = 12 \\times 2 \\le 29 \\lt 12 \\times 3 = 36$, donc le quotient est $q = 2$.\n2. **Le reste** : $r = 29 - 24 = 5$, et l'on a bien $0 \\le 5 \\lt 12$ (figure).\n3. **Écrire l'égalité** : $29 = 12 \\times 2 + 5$ ; c'est l'étape qui ouvre l'algorithme d'Euclide appliqué à $29$ et $12$.\n\n::: resultat\nVrai : $29 = 12 \\times 2 + 5$, avec $0 \\le 5 \\lt 12$.\n:::\n\n::: attention Erreur fréquente\nOublier la condition $0 \\le r \\lt b$ : l'égalité $29 = 12 \\times 3 - 7$ est vraie, mais ce n'est **pas** la division euclidienne, car $-7 \\lt 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x2_corrige.png",
+      "w": 343,
+      "h": 139
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Relation de Bézout",
+     "partie": "PGCD et algorithme d’Euclide",
+     "enonce": "L'algorithme d'Euclide étendu fournit des entiers $u$ et $v$ tels que $29u + 12v = 1$, avec $u = 5$. Que vaut $v$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-12"
+     ],
+     "tolerance": 0,
+     "placeholder": "v",
+     "explication": "1. **Isoler $v$** : $12v = 1 - 29 \\times 5 = 1 - 145$ $= -144$.\n2. **Diviser** : $v = \\dfrac{-144}{12} = -12$ ; la division tombe juste, ce qui confirme $u = 5$.\n3. **Vérifier** : $29 \\times 5 + 12 \\times (-12)$ $= 145 - 144 = 1$ ; le tableau de l'algorithme étendu donne les mêmes coefficients (figure).\n\n::: resultat\n$v = -12$ : $5 \\times 29 - 12 \\times 12 = 1$.\n:::\n\n::: attention Erreur fréquente\nPerdre le signe : un des deux coefficients de Bézout est négatif dès que $a$ et $b$ sont positifs ; $v = 12$ donnerait $145 + 144 = 289 \\ne 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x3_corrige.png",
+      "w": 258,
+      "h": 208
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Algorithme d'Euclide étendu",
+     "partie": "PGCD et algorithme d’Euclide",
+     "enonce": "Remettre dans l'ordre les étapes qui conduisent à la relation $5 \\times 29 - 12 \\times 12 = 1$.",
+     "etapes": [
+      "Division : $29 = 2 \\times 12 + 5.$",
+      "Division : $12 = 2 \\times 5 + 2.$",
+      "Division : $5 = 2 \\times 2 + 1$ ; le dernier reste non nul est $1.$",
+      "Remontée : $1 = 5 - 2 \\times 2 = 5 \\times 5 - 2 \\times 12.$",
+      "Remontée : $1 = 5 \\times (29 - 2 \\times 12) - 2 \\times 12$ $= 5 \\times 29 - 12 \\times 12.$"
+     ],
+     "explication": "1. **Descendre** : on divise $29$ par $12$, puis $12$ par le reste $5$, puis $5$ par le reste $2$ ; le dernier reste non nul, $1$, est le PGCD : $29 \\wedge 12 = 1$.\n2. **Remonter** : on écrit $1$ à l'aide de la dernière division, puis on remplace $2$ par $12 - 2 \\times 5$, puis $5$ par $29 - 2 \\times 12$ (figure).\n3. **Regrouper** : à chaque remplacement, on regroupe selon les deux nombres de l'étape précédente, jusqu'à n'avoir plus que $29$ et $12$.\n\n::: resultat\n$29 = 2 \\times 12 + 5$, $12 = 2 \\times 5 + 2$, $5 = 2 \\times 2 + 1$, puis $1 = 5 \\times 5 - 2 \\times 12$ $= 5 \\times 29 - 12 \\times 12$.\n:::\n\n::: attention Erreur fréquente\nDévelopper complètement à chaque remontée : on perd la trace de $29$ et de $12$. On garde les restes comme « inconnues » et l'on ne regroupe que selon les deux nombres de l'étape.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x4_corrige.png",
+      "w": 322,
+      "h": 189
+     }
+    },
+    {
+     "id": "x5",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Conséquences de la relation de Bézout",
+     "partie": "Entiers premiers entre eux",
+     "enonce": "Associer chaque objet à sa valeur.",
+     "gauche": [
+      "$29 \\wedge 12$",
+      "$29 \\vee 12$",
+      "les couples $(x, y) \\in \\mathbb{Z}^2$ tels que $29x + 12y = 1$",
+      "les entiers $y$ tels que $12y \\equiv 1\\ [29]$"
+     ],
+     "droite": [
+      "$1$",
+      "$348$",
+      "$(5 + 12k,\\ -12 - 29k)$, $k \\in \\mathbb{Z}$",
+      "$y = 17 + 29k$, $k \\in \\mathbb{Z}$"
+     ],
+     "explication": "1. **PGCD et PPCM** : la relation $5 \\times 29 - 12 \\times 12 = 1$ montre que $29 \\wedge 12 = 1$ (Bézout) ; donc $29 \\vee 12 = 29 \\times 12 = 348$.\n2. **L'équation** : si $29x + 12y = 1$, en retranchant $29 \\times 5 + 12 \\times (-12) = 1$, on obtient $29(x - 5) = 12(-12 - y)$ ; $29$ est premier avec $12$, donc divise $-12 - y$ (lemme de Gauss) : $y = -12 - 29k$, puis $x = 5 + 12k$ (figure).\n3. **L'inverse** : $12 \\times (-12)$ $= 1 - 5 \\times 29 \\equiv 1\\ [29]$, donc $-12$, c'est-à-dire $17$, est un inverse de $12$ modulo $29$ ; tous les inverses sont les $17 + 29k$.\n\n::: resultat\n$29 \\wedge 12 = 1$ ; $29 \\vee 12 = 348$ ; $(x, y) = (5 + 12k,\\ -12 - 29k)$ ; $y = 17 + 29k$.\n:::\n\n::: attention Erreur fréquente\nÉcrire les solutions $(5 + k,\\ -12 - k)$ : les pas $12$ et $29$ viennent du lemme de Gauss ; on contrôle en reportant dans $29x + 12y$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x5_corrige.png",
+      "w": 384,
+      "h": 166
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Une grande puissance",
+     "partie": "Congruences",
+     "enonce": "Quel est le reste de la division euclidienne de $12^{2027}$ par $29$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "17"
+     ],
+     "tolerance": 0,
+     "placeholder": "reste",
+     "explication": "1. **Fermat** : $29$ est premier et ne divise pas $12$, donc $12^{28} \\equiv 1\\ [29]$ ; on réduit l'exposant modulo $28$ : $2027 = 28 \\times 72 + 11$, donc $12^{2027} \\equiv 12^{11}\\ [29]$.\n2. **Un raccourci** : $12^2 = 144 = 4 \\times 29 + 28$, donc $12^2 \\equiv -1\\ [29]$, et $12^{11}$ $= \\left(12^2\\right)^5 \\times 12 \\equiv (-1)^5 \\times 12$ $= -12\\ [29]$ (figure).\n3. **Le reste** : $-12 \\equiv -12 + 29 = 17\\ [29]$, et $0 \\le 17 \\lt 29$.\n\n::: resultat\nLe reste est $17$ : $12^{2027} \\equiv 17\\ [29]$.\n:::\n\n::: attention Erreur fréquente\nRépondre $-12$ : c'est un entier congru, pas le reste ; le reste est toujours entre $0$ et $28$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x6_corrige.png",
+      "w": 423,
+      "h": 152
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Petit théorème de Fermat",
+     "partie": "Congruences",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$12^{28} \\equiv 1\\ [29]$.",
+      "$12^2 \\equiv -1\\ [29]$.",
+      "$12$ est son propre inverse modulo $29$.",
+      "Pour tout entier $n$, $n^{29} \\equiv n\\ [29]$.",
+      "$12^{14} \\equiv 1\\ [29]$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Fermat** : $29$ est premier et $29 \\nmid 12$, donc $12^{28} \\equiv 1\\ [29]$ (vrai) ; la forme $n^{29} \\equiv n\\ [29]$ vaut pour **tout** entier $n$, même multiple de $29$ (vrai).\n2. **Le calcul** : $12^2 = 144 = 145 - 1 \\equiv -1\\ [29]$ (vrai) ; donc $12 \\times 12 \\not\\equiv 1$ : $12$ n'est pas son propre inverse (faux), c'est $17$.\n3. **Les puissances** : $12^4 \\equiv 1$ et $12^{14} = \\left(12^4\\right)^3 \\times 12^2 \\equiv -1\\ [29]$ (faux) : les puissances de $12$ tournent sur un cycle de longueur $4$, qui divise $28$ (figure).\n\n::: resultat\nJustes : $12^{28} \\equiv 1\\ [29]$ ; $12^2 \\equiv -1\\ [29]$ ; $n^{29} \\equiv n\\ [29]$ pour tout entier $n$.\n:::\n\n::: attention Erreur fréquente\nCroire que $p - 1 = 28$ est le **plus petit** exposant $k \\ge 1$ tel que $12^k \\equiv 1$ : Fermat donne un exposant qui convient, pas forcément le plus petit ; ici c'est $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x7_corrige.png",
+      "w": 381,
+      "h": 236
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Résoudre une congruence",
+     "partie": "Congruences",
+     "enonce": "Quelles sont les solutions entières de $12x \\equiv 5\\ [29]$ ?",
+     "choix": [
+      "Les entiers $x \\equiv 27\\ [29]$.",
+      "Les entiers $x \\equiv 17\\ [29]$.",
+      "Les entiers $x \\equiv 5\\ [29]$.",
+      "Il n'y en a pas, car $12$ ne divise pas $5$."
+     ],
+     "bonne": 0,
+     "explication": "1. **Multiplier par l'inverse** : $17 \\times 12 \\equiv 1\\ [29]$ ; si $12x \\equiv 5$, alors $x \\equiv 17 \\times 12x \\equiv 17 \\times 5$ $= 85\\ [29]$.\n2. **Réduire** : $85 = 2 \\times 29 + 27$, donc $x \\equiv 27\\ [29]$ ; réciproquement, $12 \\times 27 = 324 = 11 \\times 29 + 5$ : ces entiers conviennent (figure).\n3. **L'équivalence** : multiplier par $17$ puis par $12$ ramène à la congruence de départ, car $12 \\times 17 \\equiv 1$ : les solutions sont exactement les $27 + 29k$.\n\n::: resultat\nLes solutions sont les entiers $x \\equiv 27\\ [29]$, c'est-à-dire $x = 27 + 29k$, $k \\in \\mathbb{Z}$.\n:::\n\n::: attention Erreur fréquente\n« Diviser par $12$ » : il n'y a pas de division dans les congruences ; on multiplie par un **inverse**, qui existe parce que $12 \\wedge 29 = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/464/x8_corrige.png",
+      "w": 290,
+      "h": 208
+     }
+    }
+   ]
+  }
+ ]
+}

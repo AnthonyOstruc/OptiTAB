@@ -1,0 +1,586 @@
+{
+ "notion": 444,
+ "titre": "Décrire un mouvement",
+ "parties": [
+  "Le vecteur position",
+  "Le vecteur vitesse",
+  "Le vecteur accélération",
+  "Mouvements rectilignes",
+  "Mouvement circulaire : le repère de Frenet"
+ ],
+ "quiz": [
+  {
+   "titre": "Position et vitesse",
+   "intro": "Référentiel, trajectoire, équations horaires, vitesse dérivée de la position, vitesse sur une chronophotographie.",
+   "duree": 8,
+   "parties": [
+    "Le vecteur position",
+    "Le vecteur vitesse"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le mouvement dépend du référentiel",
+     "partie": "Le vecteur position",
+     "enonce": "Un caillou est coincé dans le pneu d'un vélo qui roule en ligne droite (figure). Dans le référentiel du vélo, sa trajectoire est un cercle ; dans le référentiel terrestre, c'est aussi un cercle.",
+     "figure": {
+      "src": "/quiz/444/a1_enonce.png",
+      "w": 278,
+      "h": 99
+     },
+     "reponse": false,
+     "explication": "Dans le référentiel du vélo, le caillou tourne autour du moyeu : sa trajectoire est le cercle de la roue. Dans le référentiel terrestre, il tourne **et** avance avec le vélo : sa trajectoire est une suite d'arches (une cycloïde), et il revient toucher le sol à chaque tour.\n\n::: resultat\nFaux : la trajectoire dépend du référentiel.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/a1_corrige.png",
+      "w": 416,
+      "h": 139
+     }
+    },
+    {
+     "id": "a2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Équations horaires et trajectoire",
+     "partie": "Le vecteur position",
+     "enonce": "Dans un repère $(O\\,;\\vec{i},\\vec{j})$, les équations horaires d'un point $M$ sont $x(t) = 2{,}0\\,t$ et $y(t) = 4{,}0 - 1{,}0\\,t$ (en mètres, $t$ en secondes, pour $0 \\le t \\le 4{,}0\\ \\mathrm{s}$). Quelle est sa trajectoire ?",
+     "choix": [
+      "une portion de droite : le mouvement est rectiligne",
+      "une portion de parabole, car $t$ apparaît dans les deux coordonnées",
+      "un arc de cercle de rayon $4{,}0\\ \\mathrm{m}$",
+      "un point : $M$ reste immobile"
+     ],
+     "bonne": 0,
+     "explication": "On élimine le temps : $t = \\dfrac{x}{2{,}0}$, donc\n$$y = 4{,}0 - 0{,}50\\,x$$\nC'est l'équation d'une droite : les positions à $t = 0$, $1$, $2$, $3$ et $4\\ \\mathrm{s}$ sont alignées (figure).\n\n::: resultat\nUne portion de droite : le mouvement est rectiligne.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un mouvement dont les deux coordonnées varient est forcément courbe : pour connaître la trajectoire, on exprime $y$ en fonction de $x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/a2_corrige.png",
+      "w": 351,
+      "h": 207
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Norme de la vitesse",
+     "partie": "Le vecteur vitesse",
+     "enonce": "Les équations horaires d'un point $M$ sont $x(t) = 6{,}0\\,t + 3{,}0$ et $y(t) = -2{,}5\\,t^2 + 10\\,t$ (en mètres, $t$ en secondes). Calculer la valeur de sa vitesse à $t = 0{,}40\\ \\mathrm{s}$, en $\\mathrm{m\\cdot s^{-1}}$.",
+     "nature": "nombre",
+     "reponses": [
+      "10"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.1,
+     "explication": "1. **Dériver chaque coordonnée** : $v_x = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 6{,}0$ (la constante $3{,}0$ disparaît) et $v_y = \\dfrac{\\mathrm{d}y}{\\mathrm{d}t} = -5{,}0\\,t + 10$.\n2. **Remplacer $t$** : à $t = 0{,}40\\ \\mathrm{s}$, $v_x = 6{,}0\\ \\mathrm{m\\cdot s^{-1}}$ et $v_y = -2{,}0 + 10 = 8{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n3. **Norme** :\n$$v = \\sqrt{6{,}0^2 + 8{,}0^2} = \\sqrt{100}$$\n\n::: resultat\n$v = 10\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les coordonnées ($6{,}0 + 8{,}0 = 14$) : la norme d'un vecteur se calcule avec le théorème de Pythagore.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/a3_corrige.png",
+      "w": 337,
+      "h": 251
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "La vitesse, dérivée de la position",
+     "partie": "Le vecteur vitesse",
+     "enonce": "Sur un axe $Ox$, associer chaque équation horaire (en mètres, $t$ en secondes) à la vitesse correspondante.",
+     "gauche": [
+      "$x(t) = 4{,}0\\,t + 2{,}0$",
+      "$x(t) = 2{,}0\\,t^2 + 4{,}0$",
+      "$x(t) = -2{,}0\\,t^2 + 4{,}0\\,t$",
+      "$x(t) = 4{,}0$"
+     ],
+     "droite": [
+      "$v = 4{,}0$ (constante)",
+      "$v(t) = 4{,}0\\,t$",
+      "$v(t) = -4{,}0\\,t + 4{,}0$",
+      "$v = 0$ (immobile)"
+     ],
+     "explication": "On dérive par rapport au temps, terme à terme :\n- $(4{,}0\\,t + 2{,}0)' = 4{,}0$ : vitesse constante, mouvement uniforme ;\n- $(2{,}0\\,t^2 + 4{,}0)' = 4{,}0\\,t$ : la vitesse augmente ;\n- $(-2{,}0\\,t^2 + 4{,}0\\,t)' = -4{,}0\\,t + 4{,}0$ : la vitesse s'annule à $t = 1{,}0\\ \\mathrm{s}$, puis change de signe ;\n- $(4{,}0)' = 0$ : le point reste à $x = 4{,}0\\ \\mathrm{m}$.\n\n::: resultat\n$4{,}0\\,t + 2{,}0 \\to 4{,}0$ ; $2{,}0\\,t^2 + 4{,}0 \\to 4{,}0\\,t$ ; $-2{,}0\\,t^2 + 4{,}0\\,t \\to -4{,}0\\,t + 4{,}0$ ; $4{,}0 \\to 0$.\n:::\n\n::: attention Erreur fréquente\nGarder la constante en dérivant : la dérivée de $2{,}0$ ou de $4{,}0$ est nulle, la position de départ n'influe pas sur la vitesse.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vitesse sur une chronophotographie",
+     "partie": "Le vecteur vitesse",
+     "enonce": "Un autoporteur, relié par un fil à un point fixe $O$, glisse sur une table horizontale. Ses positions sont enregistrées toutes les $\\tau = 0{,}10\\ \\mathrm{s}$ (figure) ; on mesure, en vraie grandeur, $M_2M_4 = 9{,}6\\ \\mathrm{cm}$. Cocher les affirmations **vraies**.",
+     "figure": {
+      "src": "/quiz/444/a5_enonce.png",
+      "w": 356,
+      "h": 236
+     },
+     "choix": [
+      "$v_3 \\approx \\dfrac{M_2M_4}{2\\tau} \\approx 0{,}48\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$v_3 \\approx \\dfrac{M_2M_4}{\\tau} \\approx 0{,}96\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$\\vec{v}_3$ est tangent à la trajectoire en $M_3$ : il est parallèle à $(M_2M_4)$, dans le sens du mouvement.",
+      "$\\vec{v}_3$ est porté par le fil, c'est-à-dire par la droite $(OM_3)$.",
+      "Les points sont régulièrement espacés : le vecteur vitesse est donc constant."
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "explication": "- Entre $M_2$ et $M_4$, il s'écoule $2\\tau = 0{,}20\\ \\mathrm{s}$ : $v_3 \\approx \\dfrac{0{,}096}{0{,}20} \\approx 0{,}48\\ \\mathrm{m\\cdot s^{-1}}$.\n- Faux : $M_2$ et $M_4$ sont séparés de **deux** intervalles de temps.\n- La corde $M_2M_4$ est parallèle à la tangente en $M_3$ (figure).\n- Faux : le fil est perpendiculaire à la trajectoire, alors que la vitesse lui est tangente.\n- Faux : la **valeur** de la vitesse est constante, mais sa **direction** tourne avec le fil.\n\n::: resultat\nVraies : $v_3 \\approx 0{,}48\\ \\mathrm{m\\cdot s^{-1}}$ et $\\vec{v}_3$ tangent en $M_3$.\n:::\n\n::: attention Erreur fréquente\nConfondre « vitesse de valeur constante » et « vecteur vitesse constant » : sur un cercle, la direction de $\\vec{v}$ change sans cesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/a5_corrige.png",
+      "w": 316,
+      "h": 286
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Accélération et mouvements rectilignes",
+   "intro": "Accélération dans un virage, chronophotographie, aire sous v(t), mouvement uniformément accéléré, accéléré ou ralenti.",
+   "duree": 8,
+   "parties": [
+    "Le vecteur accélération",
+    "Mouvements rectilignes"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Accélération dans un virage",
+     "partie": "Le vecteur accélération",
+     "enonce": "Une voiture prend un virage circulaire, compteur bloqué sur $50\\ \\mathrm{km\\cdot h^{-1}}$ (figure). Son accélération est nulle, puisque sa vitesse ne change pas.",
+     "figure": {
+      "src": "/quiz/444/b1_enonce.png",
+      "w": 278,
+      "h": 200
+     },
+     "reponse": false,
+     "explication": "La valeur de la vitesse est constante, mais sa direction change : en $P_1$ et en $P_2$, les vecteurs $\\vec{v}_1$ et $\\vec{v}_2$ ont la même longueur et des directions différentes. Leur différence $\\Delta\\vec{v} = \\vec{v}_2 - \\vec{v}_1$ n'est pas nulle : elle pointe vers le centre du virage, comme l'accélération.\n\n::: resultat\nFaux : une voiture qui tourne à vitesse constante accélère.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/b1_corrige.png",
+      "w": 312,
+      "h": 208
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Accélération sur une chronophotographie",
+     "partie": "Le vecteur accélération",
+     "enonce": "Un palet glisse sur une table et ralentit. Ses positions sont enregistrées toutes les $\\tau = 0{,}10\\ \\mathrm{s}$ (figure, distances en vraie grandeur). Calculer la valeur de l'accélération au point $M_3$, en $\\mathrm{m\\cdot s^{-2}}$.",
+     "figure": {
+      "src": "/quiz/444/b2_enonce.png",
+      "w": 340,
+      "h": 171
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0.5"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.02,
+     "explication": "1. **Vitesse en $M_2$** : $v_2 = \\dfrac{M_1M_3}{2\\tau} = \\dfrac{9{,}0 \\times 10^{-2}}{0{,}20}$ $= 0{,}45\\ \\mathrm{m\\cdot s^{-1}}$.\n2. **Vitesse en $M_4$** : $v_4 = \\dfrac{M_3M_5}{2\\tau} = \\dfrac{7{,}0 \\times 10^{-2}}{0{,}20}$ $= 0{,}35\\ \\mathrm{m\\cdot s^{-1}}$.\n3. **Accélération en $M_3$** : les deux vitesses ont la même direction, donc\n$$a_3 = \\dfrac{v_2 - v_4}{2\\tau} = \\dfrac{0{,}10}{0{,}20}$$\n$\\vec{a}_3$ est de sens opposé au mouvement : le palet ralentit (figure).\n\n::: resultat\n$a_3 = 0{,}50\\ \\mathrm{m\\cdot s^{-2}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser la variation de vitesse par $\\tau$ ($1{,}0\\ \\mathrm{m\\cdot s^{-2}}$) : les vitesses $v_2$ et $v_4$ sont séparées de $2\\tau$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/b2_corrige.png",
+      "w": 432,
+      "h": 152
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Distance et aire sous la courbe v(t)",
+     "partie": "Mouvements rectilignes",
+     "enonce": "Le graphique donne la vitesse d'un ascenseur qui monte, sans s'arrêter, d'un étage à un autre. De quelle hauteur est-il monté ?",
+     "figure": {
+      "src": "/quiz/444/b3_enonce.png",
+      "w": 398,
+      "h": 274
+     },
+     "choix": [
+      "$24\\ \\mathrm{m}$",
+      "$30\\ \\mathrm{m}$",
+      "$18\\ \\mathrm{m}$",
+      "$21\\ \\mathrm{m}$"
+     ],
+     "bonne": 0,
+     "explication": "La distance parcourue est l'aire sous la courbe $v(t)$ (figure) :\n- démarrage (triangle) : $\\tfrac{1}{2} \\times 2 \\times 3{,}0 = 3\\ \\mathrm{m}$ ;\n- vitesse constante (rectangle) : $6 \\times 3{,}0 = 18\\ \\mathrm{m}$ ;\n- arrêt (triangle) : $\\tfrac{1}{2} \\times 2 \\times 3{,}0 = 3\\ \\mathrm{m}$.\n\n::: resultat\nL'ascenseur est monté de $3 + 18 + 3 = 24\\ \\mathrm{m}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier la vitesse maximale par la durée totale ($3{,}0 \\times 10 = 30\\ \\mathrm{m}$) : pendant le démarrage et l'arrêt, l'ascenseur va moins vite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/b3_corrige.png",
+      "w": 398,
+      "h": 274
+     }
+    },
+    {
+     "id": "b4",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Mouvement uniformément accéléré",
+     "partie": "Mouvements rectilignes",
+     "enonce": "Un avion, parti du repos, accélère sur une piste rectiligne avec une accélération constante $a = 2{,}0\\ \\mathrm{m\\cdot s^{-2}}$ ; il décolle à $80\\ \\mathrm{m\\cdot s^{-1}}$ (figure). Cocher les affirmations **vraies**.",
+     "figure": {
+      "src": "/quiz/444/b4_enonce.png",
+      "w": 414,
+      "h": 130
+     },
+     "choix": [
+      "La phase d'accélération dure $40\\ \\mathrm{s}$.",
+      "L'avion parcourt $1\\,600\\ \\mathrm{m}$ avant de décoller.",
+      "L'avion parcourt $3\\,200\\ \\mathrm{m}$ avant de décoller.",
+      "Le graphique de la position $x(t)$ est une droite.",
+      "À mi-distance, l'avion roule à $40\\ \\mathrm{m\\cdot s^{-1}}$."
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "- $v = a\\,t$, donc $t = \\dfrac{80}{2{,}0} = 40\\ \\mathrm{s}$.\n- Relation sans le temps : $d = \\dfrac{v^2}{2a} = \\dfrac{6\\,400}{4{,}0} = 1\\,600\\ \\mathrm{m}$ ; c'est l'aire du triangle sous $v(t)$ (figure).\n- Faux : $80 \\times 40$ supposerait que l'avion roule à $80\\ \\mathrm{m\\cdot s^{-1}}$ dès le départ.\n- Faux : $x = \\tfrac{1}{2}\\,a\\,t^2 = 1{,}0\\,t^2$, c'est une parabole.\n- Faux : à $800\\ \\mathrm{m}$, $v = \\sqrt{2 \\times 2{,}0 \\times 800} \\approx 57\\ \\mathrm{m\\cdot s^{-1}}$ ; la vitesse de $40\\ \\mathrm{m\\cdot s^{-1}}$ est atteinte au bout de $400\\ \\mathrm{m}$.\n\n::: resultat\nVraies : la durée de $40\\ \\mathrm{s}$ et la distance de $1\\,600\\ \\mathrm{m}$.\n:::\n\n::: attention Erreur fréquente\nCalculer la distance par « vitesse × durée » alors que la vitesse varie : on utilise $x = \\tfrac{1}{2}\\,a\\,t^2$ ou $v^2 = 2\\,a\\,d$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/b4_corrige.png",
+      "w": 388,
+      "h": 274
+     }
+    },
+    {
+     "id": "b5",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Accéléré ou ralenti",
+     "partie": "Le vecteur accélération",
+     "enonce": "Un ballon est lancé ; on a représenté ses vecteurs vitesse et accélération en trois points de sa trajectoire (figure). En quel(s) point(s) le mouvement est-il ralenti ?",
+     "figure": {
+      "src": "/quiz/444/b5_enonce.png",
+      "w": 337,
+      "h": 194
+     },
+     "choix": [
+      "en A seulement",
+      "en D seulement",
+      "en A et en S",
+      "en aucun point, puisque $\\vec{a}$ est le même partout"
+     ],
+     "bonne": 0,
+     "explication": "On regarde l'angle entre $\\vec{v}$ et $\\vec{a}$, c'est-à-dire le signe de $\\vec{v}\\cdot\\vec{a}$ (figure) :\n- en A, l'angle est obtus : $\\vec{v}\\cdot\\vec{a} < 0$, la vitesse diminue, le ballon monte en ralentissant ;\n- en S, l'angle est droit : $\\vec{v}\\cdot\\vec{a} = 0$, la vitesse est minimale à cet instant ;\n- en D, l'angle est aigu : $\\vec{v}\\cdot\\vec{a} > 0$, le ballon redescend en accélérant.\n\n::: resultat\nEn A seulement.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une accélération constante donne un mouvement toujours accéléré : c'est l'angle entre $\\vec{v}$ et $\\vec{a}$ qui décide.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/b5_corrige.png",
+      "w": 337,
+      "h": 194
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Mouvement circulaire et repère de Frenet",
+   "intro": "Accélération centripète, composantes tangentielle et normale, ordres de grandeur, programme Python.",
+   "duree": 8,
+   "parties": [
+    "Mouvement circulaire : le repère de Frenet"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Accélération du mouvement circulaire uniforme",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Le point $M$ décrit d'un mouvement circulaire **uniforme** le cercle de centre $O$, dans le sens indiqué (figure). Quelle flèche peut représenter son vecteur accélération ?",
+     "figure": {
+      "src": "/quiz/444/c1_enonce.png",
+      "w": 390,
+      "h": 268
+     },
+     "choix": [
+      "la flèche 1",
+      "la flèche 2",
+      "la flèche 3",
+      "la flèche 4"
+     ],
+     "bonne": 1,
+     "explication": "Le mouvement est uniforme : $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 0$. Il ne reste que la composante normale $a_n = \\dfrac{v^2}{R}$, dirigée vers le centre, selon $\\vec{u}_n$ (figure).\n- La flèche 1 est tangente : c'est la direction de $\\vec{v}$.\n- La flèche 3 pointe vers l'extérieur : l'accélération n'a jamais ce sens.\n- La flèche 4 penche vers l'avant : ce serait un mouvement circulaire accéléré.\n\n::: resultat\nLa flèche 2 : l'accélération est centripète.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un mouvement uniforme n'a pas d'accélération : la direction de $\\vec{v}$ change, donc $\\vec{a} \\neq \\vec{0}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/c1_corrige.png",
+      "w": 378,
+      "h": 270
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Accélération centripète",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Pendant l'essorage, le tambour d'un lave-linge, de diamètre $D = 50\\ \\mathrm{cm}$, tourne à $1\\,200$ tours par minute (figure). Calculer l'accélération d'une chaussette plaquée contre la paroi, en $\\mathrm{m\\cdot s^{-2}}$.",
+     "figure": {
+      "src": "/quiz/444/c2_enonce.png",
+      "w": 348,
+      "h": 218
+     },
+     "nature": "nombre",
+     "reponses": [
+      "3948"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 60,
+     "explication": "1. **Période** : $1\\,200$ tours en $60\\ \\mathrm{s}$, donc $T = \\dfrac{60}{1\\,200} = 0{,}050\\ \\mathrm{s}$.\n2. **Rayon** : $R = \\dfrac{D}{2} = 0{,}25\\ \\mathrm{m}$.\n3. **Vitesse** : $v = \\dfrac{2\\pi R}{T} = \\dfrac{2\\pi \\times 0{,}25}{0{,}050}$ $\\approx 31{,}4\\ \\mathrm{m\\cdot s^{-1}}$.\n4. **Accélération** (mouvement circulaire uniforme) :\n$$a = \\dfrac{v^2}{R} = \\dfrac{31{,}4^2}{0{,}25}$$\n\n::: resultat\n$a \\approx 3{,}9 \\times 10^{3}\\ \\mathrm{m\\cdot s^{-2}}$, environ $400\\,g$, dirigée vers l'axe du tambour.\n:::\n\n::: attention Erreur fréquente\nPrendre le diamètre pour le rayon : on trouverait le double, $7{,}9 \\times 10^{3}\\ \\mathrm{m\\cdot s^{-2}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/c2_corrige.png",
+      "w": 348,
+      "h": 281
+     }
+    },
+    {
+     "id": "c3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Direction du vecteur accélération",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Associer chaque mouvement au schéma qui le représente ($\\vec{v}$ en bleu, $\\vec{a}$ en orange, pointillés vers le centre du cercle).",
+     "gauche": [
+      "circulaire, de plus en plus rapide",
+      "circulaire uniforme",
+      "circulaire, de plus en plus lent",
+      "rectiligne, de plus en plus lent"
+     ],
+     "droite_figures": [
+      {
+       "src": "/quiz/444/c3_a.png",
+       "w": 131,
+       "h": 109
+      },
+      {
+       "src": "/quiz/444/c3_b.png",
+       "w": 131,
+       "h": 109
+      },
+      {
+       "src": "/quiz/444/c3_c.png",
+       "w": 131,
+       "h": 109
+      },
+      {
+       "src": "/quiz/444/c3_d.png",
+       "w": 154,
+       "h": 103
+      }
+     ],
+     "explication": "- Circulaire accéléré : $a_t > 0$, $\\vec{a}$ penche vers l'avant (angle aigu avec $\\vec{v}$).\n- Circulaire uniforme : $a_t = 0$, $\\vec{a}$ pointe vers le centre (angle droit).\n- Circulaire ralenti : $a_t < 0$, $\\vec{a}$ penche vers l'arrière (angle obtus).\n- Rectiligne ralenti : pas de composante normale ; $\\vec{a}$ est porté par la trajectoire, de sens opposé à $\\vec{v}$.\n\n::: resultat\nPlus rapide : $\\vec{a}$ vers l'avant ; uniforme : vers le centre ; plus lent : vers l'arrière ; rectiligne ralenti : opposé à $\\vec{v}$.\n:::\n\n::: attention Erreur fréquente\nOublier la composante normale : sur un cercle, $\\vec{a}$ n'est jamais tangent, il est toujours tourné vers l'intérieur du virage.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/c3_corrige.png",
+      "w": 372,
+      "h": 292
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Ordres de grandeur d'accélérations",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Ces quatre mouvements sont circulaires et uniformes. Les ranger de la plus **petite** à la plus **grande** accélération.",
+     "etapes": [
+      "une nacelle de grande roue : $R = 30\\ \\mathrm{m}$, un tour en $10\\ \\mathrm{min}$",
+      "un point de l'équateur, entraîné par la rotation de la Terre : $R = 6\\,370\\ \\mathrm{km}$, un tour en $24\\ \\mathrm{h}$",
+      "une voiture dans un rond-point : $R = 25\\ \\mathrm{m}$, à $36\\ \\mathrm{km\\cdot h^{-1}}$",
+      "le bout d'une pale de ventilateur : $R = 20\\ \\mathrm{cm}$, $1\\,500$ tours par minute"
+     ],
+     "explication": "Avec $a = \\dfrac{4\\pi^2 R}{T^2}$ ou $a = \\dfrac{v^2}{R}$, en unités SI :\n- grande roue : $\\dfrac{4\\pi^2 \\times 30}{600^2} \\approx 3{,}3 \\times 10^{-3}\\ \\mathrm{m\\cdot s^{-2}}$ ;\n- équateur : $\\dfrac{4\\pi^2 \\times 6{,}37 \\times 10^{6}}{86\\,400^2}$ $\\approx 3{,}4 \\times 10^{-2}\\ \\mathrm{m\\cdot s^{-2}}$ ;\n- rond-point : $v = 10\\ \\mathrm{m\\cdot s^{-1}}$ et $\\dfrac{10^2}{25} = 4{,}0\\ \\mathrm{m\\cdot s^{-2}}$ ;\n- ventilateur : $T = 0{,}040\\ \\mathrm{s}$ et $\\dfrac{4\\pi^2 \\times 0{,}20}{0{,}040^2} \\approx 4{,}9 \\times 10^{3}\\ \\mathrm{m\\cdot s^{-2}}$.\n\n::: resultat\nGrande roue, puis équateur, puis rond-point, puis ventilateur.\n:::\n\n::: attention Erreur fréquente\nSe fier au rayon seul : la Terre a le plus grand rayon, mais elle tourne si lentement que l'accélération reste faible ; la période intervient au carré.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/c4_corrige.png",
+      "w": 430,
+      "h": 186
+     }
+    },
+    {
+     "id": "c5",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Accélération approchée avec Python",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Qu'affiche le programme suivant ?\n\n```python\nfrom math import cos, sin, pi\nR, T, tau = 0.50, 2.0, 0.10\nx = [R*cos(2*pi*i*tau/T) for i in range(3)]\ny = [R*sin(2*pi*i*tau/T) for i in range(3)]\nax = (x[2] - 2*x[1] + x[0]) / tau**2\nay = (y[2] - 2*y[1] + y[0]) / tau**2\nprint(round((ax**2 + ay**2)**0.5, 1), round(4*pi**2*R/T**2, 1))\n```",
+     "choix": [
+      "`4.9 4.9`",
+      "`1.6 4.9`",
+      "`4.9 9.9`",
+      "`0.0 4.9`"
+     ],
+     "bonne": 0,
+     "explication": "Le programme calcule trois positions d'un point qui tourne sur un cercle ($R = 0{,}50\\ \\mathrm{m}$, $T = 2{,}0\\ \\mathrm{s}$), à $\\tau = 0{,}10\\ \\mathrm{s}$ d'intervalle, puis l'accélération approchée au point 1 : $a_x \\approx \\dfrac{x_2 - 2x_1 + x_0}{\\tau^2}$, et de même pour $a_y$. Sa norme vaut environ $4{,}9\\ \\mathrm{m\\cdot s^{-2}}$, comme la valeur exacte $\\dfrac{4\\pi^2 R}{T^2} = \\dfrac{4\\pi^2 \\times 0{,}50}{4{,}0} \\approx 4{,}9\\ \\mathrm{m\\cdot s^{-2}}$ ; le vecteur est dirigé vers $O$ (figure).\n\n::: resultat\nLe programme affiche `4.9 4.9`.\n:::\n\n::: attention Erreur fréquente\nConfondre vitesse et accélération : $\\dfrac{2\\pi R}{T} \\approx 1{,}6\\ \\mathrm{m\\cdot s^{-1}}$ est la vitesse. Oublier le carré de $T$ donnerait $9{,}9$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/c5_corrige.png",
+      "w": 268,
+      "h": 240
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : un tour de karting",
+   "intro": "Une épreuve type bac en 8 questions : équations horaires, aire sous v(t), repère de Frenet, freinage, programme Python et durée du parcours.",
+   "duree": 25,
+   "parties": [
+    "Le vecteur vitesse",
+    "Le vecteur accélération",
+    "Mouvements rectilignes",
+    "Mouvement circulaire : le repère de Frenet"
+   ],
+   "contexte": "Sur un circuit de karting (figure, vue de dessus), un pilote part arrêté du point A. On assimile le kart à un point et on étudie son mouvement dans le référentiel terrestre.\n\n- **Ligne droite AB** : l'abscisse du kart, mesurée depuis A, vaut $x(t) = 1{,}5\\,t^2$ ($x$ en mètres, $t$ en secondes) ; il atteint B à $t_{\\mathrm{B}} = 6{,}0\\ \\mathrm{s}$.\n- **Virage BC** : un demi-cercle de centre $O$ et de rayon $R = 40\\ \\mathrm{m}$, parcouru à vitesse constante.\n- **Ligne droite CD** : le kart freine avec une accélération constante de valeur $6{,}0\\ \\mathrm{m\\cdot s^{-2}}$, jusqu'à l'arrêt en D.",
+   "contexte_figure": {
+    "src": "/quiz/444/ex_enonce.png",
+    "w": 421,
+    "h": 370
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Vitesse sur la ligne droite",
+     "partie": "Le vecteur vitesse",
+     "enonce": "Quelle est l'expression de la vitesse du kart sur la ligne droite AB ?",
+     "choix": [
+      "$v(t) = 3{,}0\\,t$",
+      "$v(t) = 1{,}5\\,t$",
+      "$v(t) = 1{,}5\\,t^2$",
+      "$v(t) = 0{,}50\\,t^3$"
+     ],
+     "bonne": 0,
+     "explication": "La vitesse est la dérivée de la position : $v = \\dfrac{\\mathrm{d}x}{\\mathrm{d}t} = 2 \\times 1{,}5\\,t$.\n\n::: resultat\n$v(t) = 3{,}0\\,t$ (en $\\mathrm{m\\cdot s^{-1}}$).\n:::\n\n::: attention Erreur fréquente\nChercher une primitive ($0{,}50\\,t^3$) au lieu de dériver : on passe de la position à la vitesse en **dérivant**.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Nature du mouvement",
+     "partie": "Mouvements rectilignes",
+     "enonce": "Sur la ligne droite AB, le mouvement est rectiligne uniformément accéléré, d'accélération $3{,}0\\ \\mathrm{m\\cdot s^{-2}}$.",
+     "reponse": true,
+     "explication": "$a = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 3{,}0\\ \\mathrm{m\\cdot s^{-2}}$ : elle est constante, portée par la droite et de même sens que $\\vec{v}$. On reconnaît $x = \\tfrac{1}{2}\\,a\\,t^2$ avec $a = 3{,}0\\ \\mathrm{m\\cdot s^{-2}}$.\n\n::: resultat\nVrai.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Longueur de la ligne droite",
+     "partie": "Mouvements rectilignes",
+     "enonce": "Calculer la longueur AB de la ligne droite, en mètres.",
+     "nature": "nombre",
+     "reponses": [
+      "54"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.5,
+     "explication": "1. **Position en B** : $x(t_{\\mathrm{B}}) = 1{,}5 \\times 6{,}0^2$.\n2. **Vérification** : c'est l'aire du triangle sous la courbe $v(t)$ entre $0$ et $6{,}0\\ \\mathrm{s}$, soit $\\tfrac{1}{2} \\times 6{,}0 \\times 18$ (figure).\n\n::: resultat\n$\\mathrm{AB} = 54\\ \\mathrm{m}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $v_{\\mathrm{B}} \\times t_{\\mathrm{B}} = 18 \\times 6{,}0 = 108\\ \\mathrm{m}$ : le kart n'a pas roulé à $18\\ \\mathrm{m\\cdot s^{-1}}$ pendant toute la ligne droite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/x3_corrige.png",
+      "w": 370,
+      "h": 274
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Accélération dans le virage",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Calculer la valeur de l'accélération du kart dans le virage, en $\\mathrm{m\\cdot s^{-2}}$.",
+     "nature": "nombre",
+     "reponses": [
+      "8.1"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.06,
+     "explication": "1. **Vitesse en B** : $v_{\\mathrm{B}} = 3{,}0 \\times 6{,}0 = 18\\ \\mathrm{m\\cdot s^{-1}}$, gardée dans tout le virage.\n2. **Repère de Frenet** : la vitesse est constante, donc $a_t = 0$ ; il reste $a_n = \\dfrac{v^2}{R}$.\n$$a = \\dfrac{18^2}{40}$$\n\n::: resultat\n$a \\approx 8{,}1\\ \\mathrm{m\\cdot s^{-2}}$, dirigée vers le centre $O$ du virage.\n:::\n\n::: attention Erreur fréquente\nRépondre $0$ parce que la vitesse est constante : sa direction change, l'accélération est centripète.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/x4_corrige.png",
+      "w": 372,
+      "h": 262
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Le virage",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Dans le virage, cocher les affirmations **vraies**.",
+     "choix": [
+      "La composante tangentielle $a_t$ de l'accélération est nulle.",
+      "Le vecteur accélération est constant, puisque sa valeur ne change pas.",
+      "$\\vec{v}$ et $\\vec{a}$ sont perpendiculaires : $\\vec{v}\\cdot\\vec{a} = 0$.",
+      "À vitesse double, l'accélération serait deux fois plus grande.",
+      "Pour que l'accélération ne dépasse pas $5{,}0\\ \\mathrm{m\\cdot s^{-2}}$, il faudrait aborder le virage à $14\\ \\mathrm{m\\cdot s^{-1}}$ au plus."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "- La valeur de la vitesse ne varie pas : $a_t = \\dfrac{\\mathrm{d}v}{\\mathrm{d}t} = 0$.\n- Faux : $\\vec{a}$ garde la même valeur, mais il pointe toujours vers $O$ : sa direction tourne avec le kart.\n- $\\vec{v}$ est tangent et $\\vec{a}$ normal : ils sont perpendiculaires.\n- Faux : $a = \\dfrac{v^2}{R}$ ; à vitesse double, l'accélération est multipliée par $4$.\n- $v^2 \\le 5{,}0 \\times 40 = 200$, donc $v \\le 14{,}1\\ \\mathrm{m\\cdot s^{-1}}$.\n\n::: resultat\nVraies : $a_t = 0$, $\\vec{v}\\cdot\\vec{a} = 0$ et la vitesse limite de $14\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nPenser que l'accélération est proportionnelle à la vitesse : $a_n = \\dfrac{v^2}{R}$ varie comme son **carré**.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Distance de freinage",
+     "partie": "Mouvements rectilignes",
+     "enonce": "Quelle est la distance de freinage CD ?",
+     "choix": [
+      "$27\\ \\mathrm{m}$",
+      "$54\\ \\mathrm{m}$",
+      "$3{,}0\\ \\mathrm{m}$",
+      "$108\\ \\mathrm{m}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Axe et signes** : axe orienté dans le sens du mouvement ; $v_0 = 18\\ \\mathrm{m\\cdot s^{-1}}$ et $a = -6{,}0\\ \\mathrm{m\\cdot s^{-2}}$, car le mouvement est ralenti.\n2. **Durée** : $v = a\\,t + v_0$ s'annule pour $t = \\dfrac{18}{6{,}0} = 3{,}0\\ \\mathrm{s}$.\n3. **Distance**, avec la relation sans le temps :\n$$d = \\dfrac{0 - v_0^2}{2a} = \\dfrac{-324}{-12}$$\nC'est aussi l'aire du triangle sous la courbe $v(t)$ (figure).\n\n::: resultat\n$\\mathrm{CD} = 27\\ \\mathrm{m}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $2$ du dénominateur : $\\dfrac{324}{6{,}0}$ donnerait $54\\ \\mathrm{m}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/x6_corrige.png",
+      "w": 350,
+      "h": 274
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Programme Python",
+     "partie": "Le vecteur accélération",
+     "enonce": "Pour vérifier la loi horaire, on a pointé la vidéo du départ : positions $x$ (en m) toutes les $\\tau = 0{,}50\\ \\mathrm{s}$. Qu'affiche le programme suivant ?\n\n```python\ntau = 0.5\nx = [0.000, 0.375, 1.500, 3.375, 6.000]\nv = [(x[i+1] - x[i-1]) / (2*tau) for i in range(1, 4)]\na = (v[2] - v[0]) / (2*tau)\nprint(v, a)\n```",
+     "choix": [
+      "`[1.5, 3.0, 4.5] 3.0`",
+      "`[1.5, 3.0, 4.5] 1.5`",
+      "`[3.0, 6.0, 9.0] 6.0`",
+      "`[0.375, 1.125, 1.875] 1.5`"
+     ],
+     "bonne": 0,
+     "explication": "Le programme applique la méthode de la chronophotographie :\n- `v` contient les vitesses aux points 1, 2 et 3 : $\\dfrac{1{,}500 - 0}{1{,}0} = 1{,}5$ ; $\\dfrac{3{,}375 - 0{,}375}{1{,}0} = 3{,}0$ ; $\\dfrac{6{,}000 - 1{,}500}{1{,}0} = 4{,}5$ ;\n- `a` est l'accélération au point 2 : $\\dfrac{4{,}5 - 1{,}5}{1{,}0} = 3{,}0$.\n\nOn retrouve $v = 3{,}0\\,t$ aux dates $0{,}50$ ; $1{,}0$ et $1{,}5\\ \\mathrm{s}$, et $a = 3{,}0\\ \\mathrm{m\\cdot s^{-2}}$.\n\n::: resultat\nLe programme affiche `[1.5, 3.0, 4.5] 3.0`.\n:::\n\n::: attention Erreur fréquente\nLire `v[0]` comme la vitesse au point 0 : la liste commence au point 1, car il faut un point avant et un point après.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Durée du parcours",
+     "partie": "Mouvement circulaire : le repère de Frenet",
+     "enonce": "Calculer la durée totale du trajet de A à D, en secondes.",
+     "nature": "nombre",
+     "reponses": [
+      "16"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.2,
+     "explication": "1. **Ligne droite AB** : $t_1 = 6{,}0\\ \\mathrm{s}$.\n2. **Virage BC** : un demi-cercle de longueur $\\pi R \\approx 126\\ \\mathrm{m}$, parcouru à $18\\ \\mathrm{m\\cdot s^{-1}}$ : $t_2 = \\dfrac{\\pi \\times 40}{18} \\approx 7{,}0\\ \\mathrm{s}$.\n3. **Freinage CD** : $t_3 = 3{,}0\\ \\mathrm{s}$.\n$$t = 6{,}0 + 7{,}0 + 3{,}0$$\n\n::: resultat\nLe trajet dure environ $16\\ \\mathrm{s}$.\n:::\n\n::: attention Erreur fréquente\nPrendre le périmètre entier $2\\pi R$ pour le virage (on trouverait $23\\ \\mathrm{s}$) : BC n'est qu'un demi-cercle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/444/x8_corrige.png",
+      "w": 358,
+      "h": 126
+     }
+    }
+   ]
+  }
+ ]
+}

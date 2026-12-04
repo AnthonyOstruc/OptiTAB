@@ -7,7 +7,9 @@ Lit <dossier_notion>/quiz/quiz.py (QUIZ = {...}, voir format_v1/QUIZ.md),
 contrôle tout, puis écrit :
   (format du 2026-12-02 : 3 quiz de 5 questions qui couvrent ensemble toutes les parties du cours,
    puis un 4e « exercice complet » type examen : exercice=True, contexte (énoncé commun), contexte_figure
-   facultative, 6 à 10 questions enchaînées, jusqu'à 30 min)
+   facultative, 6 à 10 questions enchaînées, jusqu'à 30 min ; de la 6e au CE1 : 2 quiz de cours seulement,
+   numérotés 1 et 2, l'épreuve gardant le numéro 4 ; liste tenue dans src/data/quiz/deux_quiz.js ;
+   du CM2 au CE1 : 2 quiz de cours SANS épreuve, consigne du 2026-12-04, liste CHAPITRES_SANS_EPREUVE)
   - frontend/src/data/quiz/<notion>.json            (contenu du quiz)
   - frontend/public/quiz/<notion>/<figure>.png       (figures, depuis quiz/figures/images/)
 Les figures se compilent avant avec : python figures_livre.py <dossier_notion>/quiz
@@ -25,6 +27,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from quiz_coupure import couper_texte  # noqa: E402
+
 RACINE = Path(__file__).resolve().parents[4]          # OptiTABV2/
 FRONT = RACINE / "frontend"
 DATA = FRONT / "src" / "data" / "quiz"
@@ -38,6 +43,60 @@ NB_QUIZ = 3            # quiz de cours
 NB_QUESTIONS = 5
 EXERCICE_QUESTIONS = (6, 10)
 EXERCICE_DUREE_MAX = 30
+# De la 6e au CE1 : 2 quiz de cours seulement, puis l'épreuve de synthèse (consignes du 2026-12-03,
+# 6e ajoutée le 2026-12-04). L'épreuve garde toujours le numéro 4 (serveur : 1, 2, 3 = 5 questions,
+# 4 = épreuve de 10 questions au plus) : un chapitre à 2 quiz a donc les numéros 1, 2 et 4.
+NIVEAUX_DEUX_QUIZ = {"6e", "cm2", "cm1", "ce2", "ce1"}
+# Du CM2 au CE1 : les 2 quiz de cours seulement, sans épreuve de synthèse ni exercice complet
+# (consigne du propriétaire du 2026-12-04, 22 h 30). La 6e garde son épreuve.
+NIVEAUX_SANS_EPREUVE = {"cm2", "cm1", "ce2", "ce1"}
+EPREUVE_NUMERO = 4
+DEUX_QUIZ_JS = "deux_quiz.js"
+
+
+def nb_quiz_cours(quiz, dossier):
+    """Nombre de quiz de cours d'une notion : 2 de la 6e au CE1, 3 ailleurs (QUIZ['nb_quiz'] l'impose)."""
+    if quiz.get("nb_quiz") in (2, 3):
+        return quiz["nb_quiz"]
+    return 2 if Path(dossier).resolve().parent.name.lower() in NIVEAUX_DEUX_QUIZ else NB_QUIZ
+
+
+def avec_epreuve(quiz, dossier):
+    """Vrai si la notion finit par l'épreuve de synthèse : partout sauf du CM2 au CE1 (QUIZ['epreuve'] l'impose)."""
+    if isinstance(quiz.get("epreuve"), bool):
+        return quiz["epreuve"]
+    return Path(dossier).resolve().parent.name.lower() not in NIVEAUX_SANS_EPREUVE
+
+
+def numeros_blocs(nb_blocs, epreuve=True):
+    """Numéros des blocs : 1, 2(, 3) pour les quiz de cours, 4 pour l'épreuve (s'il y en a une)."""
+    if not epreuve:
+        return list(range(1, nb_blocs + 1))
+    return list(range(1, nb_blocs)) + [EPREUVE_NUMERO]
+
+
+def ecrire_liste_deux_quiz():
+    """src/data/quiz/deux_quiz.js : chapitres à 2 quiz de cours, et ceux sans épreuve, relevés dans tous les JSON
+    (cartes et bulletin)."""
+    ids, sans = [], []
+    for f in sorted(DATA.glob("*.json")):
+        try:
+            blocs = json.loads(f.read_text(encoding="utf-8")).get("quiz") or []
+        except (OSError, ValueError):
+            continue
+        if f.stem.isdigit() and sum(1 for b in blocs if not b.get("exercice")) == 2:
+            ids.append(int(f.stem))
+        if f.stem.isdigit() and blocs and not any(b.get("exercice") for b in blocs):
+            sans.append(int(f.stem))
+    texte = ("// Fichier produit par cours/format_v1/outils/construire_quiz.py : ne pas modifier à la main.\n"
+             "// Chapitres à 2 quiz de cours (6e → CE1) ; les autres en ont 3. L'épreuve de synthèse suit,\n"
+             "// sauf du CM2 au CE1 (consigne du 2026-12-04) : chapitres de CHAPITRES_SANS_EPREUVE.\n"
+             f"export const CHAPITRES_A_DEUX_QUIZ = {json.dumps(sorted(ids))}\n"
+             f"export const CHAPITRES_SANS_EPREUVE = {json.dumps(sorted(sans))}\n")
+    cible = DATA / DEUX_QUIZ_JS
+    if not cible.exists() or cible.read_text(encoding="utf-8") != texte:
+        cible.write_text(texte, encoding="utf-8")
+    return len(ids)
 
 
 def taille_png(chemin):
@@ -54,7 +113,7 @@ def charger(dossier):
     return mod.QUIZ
 
 
-def controler(quiz, images):
+def controler(quiz, images, nb_quiz=NB_QUIZ, epreuve=True):
     err = []
     figures = set()
 
@@ -71,12 +130,12 @@ def controler(quiz, images):
     if "questions" in quiz:
         err.append("ancien format (une seule liste de questions) : écrire QUIZ['quiz'] = 3 quiz de 5 questions")
     blocs = quiz.get("quiz") or []
-    if len(blocs) != NB_QUIZ + 1:
-        err.append(f"{len(blocs)} quiz au lieu de {NB_QUIZ} quiz de cours + 1 exercice complet")
+    if len(blocs) != nb_quiz + (1 if epreuve else 0):
+        err.append(f"{len(blocs)} quiz au lieu de {nb_quiz} quiz de cours" + (" + 1 exercice complet" if epreuve else " (sans épreuve)"))
     couvertes = set()
     toutes = []
     for b, bloc in enumerate(blocs, 1):
-        exo = b == NB_QUIZ + 1
+        exo = epreuve and b == nb_quiz + 1
         for cle in ("titre", "intro", "parties", "questions") + (("contexte",) if exo else ()):
             if not bloc.get(cle):
                 err.append(f"quiz {b} : « {cle} » manquant")
@@ -91,7 +150,8 @@ def controler(quiz, images):
             fig(bloc.get("contexte_figure"), f"quiz {b} (contexte)")
         else:
             if bloc.get("exercice"):
-                err.append(f"quiz {b} : seul le dernier quiz est l'exercice complet")
+                err.append(f"quiz {b} : seul le dernier quiz est l'exercice complet" if epreuve
+                           else f"quiz {b} : pas d'épreuve de synthèse à ce niveau (CM2 → CE1)")
             if len(qs) != NB_QUESTIONS:
                 err.append(f"quiz {b} : {len(qs)} questions au lieu de {NB_QUESTIONS}")
         for p in bloc.get("parties") or []:
@@ -108,7 +168,7 @@ def controler(quiz, images):
             toutes.append((b, bloc, q))
     for p in quiz.get("parties") or []:
         if p not in couvertes:
-            err.append(f"partie du cours « {p} » : couverte par aucun des 3 quiz de cours")
+            err.append(f"partie du cours « {p} » : couverte par aucun des {nb_quiz} quiz de cours")
     if {q.get("type") for _, _, q in toutes} != TYPES:
         err.append(f"types présents dans le chapitre : {sorted({q.get('type') for _, _, q in toutes})} (les 6 sont attendus)")
     ids = set()
@@ -195,7 +255,9 @@ def main():
     dossier = Path(sys.argv[1]).resolve()
     quiz = charger(dossier)
     images = dossier / "quiz" / "figures" / "images"
-    err, figures = controler(quiz, images)
+    nb_quiz = nb_quiz_cours(quiz, dossier)
+    epreuve = avec_epreuve(quiz, dossier)
+    err, figures = controler(quiz, images, nb_quiz, epreuve)
     if not err:
         err += controler_saisies(quiz)
     if err:
@@ -220,30 +282,53 @@ def main():
     def resoudre(nom):
         return tailles.get(nom) if nom else None
 
+    coupees = 0
+
+    def couper(texte):
+        """Formules en ligne trop longues coupées avant les signes de relation (lisibles sur téléphone)."""
+        nonlocal coupees
+        texte, n = couper_texte(texte)
+        coupees += n
+        return texte
+
     def nettoyer(q):
         q = {k: v for k, v in q.items() if k not in ("acceptees", "refusees")}
+        if nb_quiz == 2 and q.get("type") == "saisie" and q.get("nature") != "expression":
+            # 6e → CE1 : clavier simple (virgule et barre de fraction), sans e, ln, √ ni π
+            q.setdefault("clavier", "simple")
         for cle in ("figure", "figure_corrige"):
             if q.get(cle):
                 q[cle] = resoudre(q[cle])
         for cle in ("choix_figures", "droite_figures"):
             if q.get(cle):
                 q[cle] = [resoudre(n) for n in q[cle]]
+        for cle in ("enonce", "explication"):
+            if q.get(cle):
+                q[cle] = couper(q[cle])
+        for cle in ("choix", "etapes", "gauche", "droite"):
+            if q.get(cle):
+                q[cle] = [couper(t) for t in q[cle]]
         return q
 
     sortie = {k: v for k, v in quiz.items() if k != "quiz"}
     sortie["quiz"] = []
-    for b, bloc in enumerate(quiz["quiz"], 1):
+    for b, bloc in zip(numeros_blocs(len(quiz["quiz"]), epreuve), quiz["quiz"]):
         sb = {**{k: v for k, v in bloc.items() if k != "questions"}, "numero": b,
               "questions": [nettoyer(q) for q in bloc["questions"]]}
         if sb.get("contexte_figure"):
             sb["contexte_figure"] = resoudre(sb["contexte_figure"])
+        if sb.get("contexte"):
+            sb["contexte"] = couper(sb["contexte"])
         sortie["quiz"].append(sb)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / f"{notion}.json").write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
     toutes = [q for bloc in quiz["quiz"] for q in bloc["questions"]]
     types = sorted({q["type"] for q in toutes})
-    print(f"✓ quiz {notion} : {len(quiz['quiz']) - 1} quiz + 1 épreuve de synthèse, {len(toutes)} questions ({', '.join(types)}), "
-          f"{len(figures)} figures → src/data/quiz/{notion}.json")
+    blocs_txt = f"{len(quiz['quiz']) - 1} quiz + 1 épreuve de synthèse" if epreuve else f"{len(quiz['quiz'])} quiz (sans épreuve)"
+    print(f"✓ quiz {notion} : {blocs_txt}, {len(toutes)} questions ({', '.join(types)}), "
+          f"{len(figures)} figures → src/data/quiz/{notion}.json ({coupees} formule(s) longue(s) coupée(s) pour le téléphone)")
+    n2 = ecrire_liste_deux_quiz()
+    print(f"  ({n2} chapitre(s) à 2 quiz de cours dans src/data/quiz/{DEUX_QUIZ_JS})")
 
 
 if __name__ == "__main__":

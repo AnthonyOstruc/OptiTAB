@@ -1,0 +1,574 @@
+{
+ "notion": 492,
+ "titre": "Travail et énergie cinétique",
+ "parties": [
+  "L’énergie cinétique",
+  "Le travail d’une force constante",
+  "Le travail du poids",
+  "Le théorème de l’énergie cinétique",
+  "Calculer des vitesses avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Énergie cinétique et travail d'une force",
+   "intro": "Un scooter, un train qui ralentit, une poussette, le signe du travail, une péniche tirée par un cheval.",
+   "duree": 8,
+   "parties": [
+    "L’énergie cinétique",
+    "Le travail d’une force constante"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'énergie cinétique d'un scooter",
+     "partie": "L’énergie cinétique",
+     "enonce": "Un scooter de $150$ kg, conducteur compris, roule à $54\\ \\mathrm{km \\cdot h^{-1}}$. Quelle est son énergie cinétique ?",
+     "choix": [
+      "$2{,}2 \\times 10^{5}$ J",
+      "$1{,}7 \\times 10^{4}$ J",
+      "$1{,}1 \\times 10^{3}$ J",
+      "$3{,}4 \\times 10^{4}$ J"
+     ],
+     "bonne": 1,
+     "explication": "1. **Conversion** : $v = \\dfrac{54}{3{,}6} = 15\\ \\mathrm{m \\cdot s^{-1}}$.\n2. **Carré de la vitesse** : $v^2 = 15^2 = 225\\ \\mathrm{m^2 \\cdot s^{-2}}$.\n3. **Énergie cinétique** : $E_c = \\dfrac{1}{2} \\times 150 \\times 225 \\approx 1{,}7 \\times 10^{4}\\ \\mathrm{J}$ (figure).\n\n::: resultat\n$E_c \\approx 1{,}7 \\times 10^{4}$ J (exactement $16\\,875$ J).\n:::\n\n::: attention Erreur fréquente\nGarder la vitesse en $\\mathrm{km \\cdot h^{-1}}$ : $\\dfrac{1}{2} \\times 150 \\times 54^2 \\approx 2{,}2 \\times 10^{5}$ J, environ $13$ fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/a1_corrige.png",
+      "w": 320,
+      "h": 194
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Vitesse divisée par deux",
+     "partie": "L’énergie cinétique",
+     "enonce": "Un train ralentit : sa vitesse est divisée par $2$. Son énergie cinétique est alors divisée par $4$.",
+     "reponse": true,
+     "explication": "1. **Expression** : $E_c = \\dfrac{1}{2} m v^2$ : l'énergie cinétique est proportionnelle au **carré** de la vitesse.\n2. **Nouvelle vitesse** : $v' = \\dfrac{v}{2}$, donc $v'^2 = \\dfrac{v^2}{4}$.\n3. **Conclusion** : la masse du train ne change pas, donc $E_c' = \\dfrac{1}{2} m \\dfrac{v^2}{4} = \\dfrac{E_c}{4}$ (figure).\n\n::: resultat\nVrai : vitesse divisée par $2$, énergie cinétique divisée par $2^2 = 4$.\n:::\n\n::: attention Erreur fréquente\nCroire l'énergie cinétique proportionnelle à la vitesse : elle ne serait alors divisée que par $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/a2_corrige.png",
+      "w": 436,
+      "h": 229
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le travail pour pousser une poussette",
+     "partie": "Le travail d’une force constante",
+     "enonce": "Sur un chemin horizontal, une personne pousse une poussette sur $40$ m avec une force constante de $50$ N, dirigée vers l'avant et inclinée de $25°$ vers le bas par rapport à l'horizontale (figure). Quel est le travail de cette force ? Donner le résultat en kilojoules.",
+     "figure": {
+      "src": "/quiz/492/a3_enonce.png",
+      "w": 357,
+      "h": 175
+     },
+     "nature": "nombre",
+     "reponses": [
+      "1,8"
+     ],
+     "tolerance": 0.05,
+     "unite": "kJ",
+     "placeholder": "travail",
+     "explication": "1. **Angle** : le déplacement est horizontal ; la force fait avec lui un angle $\\alpha = 25°$.\n2. **Travail** : $W = F \\times AB \\times \\cos\\alpha$ $= 50 \\times 40 \\times \\cos 25° \\approx 1\\,813$ J.\n3. **Conversion et signe** : $W \\approx 1{,}8$ kJ ; $\\alpha < 90°$ : travail moteur. La composante verticale $F \\sin 25°$, qui appuie la poussette sur le sol, ne travaille pas (figure).\n\n::: resultat\n$W \\approx 1{,}8$ kJ : travail moteur.\n:::\n\n::: attention Erreur fréquente\nUtiliser $\\sin 25°$ ($0{,}85$ kJ) : c'est la composante **parallèle** au déplacement, $F \\cos\\alpha$, qui travaille.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/a3_corrige.png",
+      "w": 402,
+      "h": 264
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Angle et signe du travail",
+     "partie": "Le travail d’une force constante",
+     "enonce": "Une force constante de valeur $F$ s'exerce pendant un déplacement rectiligne $AB$. Associer chaque angle $\\alpha$ entre la force et le déplacement au travail obtenu.",
+     "gauche": [
+      "$\\alpha = 0°$",
+      "$\\alpha = 60°$",
+      "$\\alpha = 90°$",
+      "$\\alpha = 180°$"
+     ],
+     "droite": [
+      "$W = F \\times AB$ : travail moteur maximal",
+      "$W = 0{,}5 \\times F \\times AB$ : travail moteur",
+      "$W = 0$ : travail nul",
+      "$W = -F \\times AB$ : travail résistant"
+     ],
+     "explication": "1. **Formule** : $W = F \\times AB \\times \\cos\\alpha$.\n2. **Cosinus** : $\\cos 0° = 1$, $\\cos 60° = 0{,}5$, $\\cos 90° = 0$, $\\cos 180° = -1$.\n3. **Signe** : positif pour $\\alpha < 90°$ (moteur), nul pour $\\alpha = 90°$, négatif au-delà (résistant) (figure).\n\n::: resultat\n$0°$ : $F \\times AB$ ; $60°$ : $0{,}5 \\times F \\times AB$ ; $90°$ : $0$ ; $180°$ : $-F \\times AB$.\n:::\n\n::: attention Erreur fréquente\nPenser qu'une force perpendiculaire au déplacement « aide un peu » : son travail est exactement nul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/a4_corrige.png",
+      "w": 446,
+      "h": 360
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une péniche tirée par un cheval",
+     "partie": "Le travail d’une force constante",
+     "enonce": "Sur un canal, un cheval tire une péniche depuis le chemin de halage (vue de dessus, figure). La corde exerce sur la péniche une force $\\vec T$ de valeur $1\\,500$ N, qui fait un angle de $20°$ avec la direction du canal ; l'eau exerce une force de résistance $\\vec f$ de valeur $1\\,300$ N, opposée au déplacement. La péniche avance en ligne droite de $AB = 40$ m. Quelles affirmations sont justes ?",
+     "figure": {
+      "src": "/quiz/492/a5_enonce.png",
+      "w": 438,
+      "h": 194
+     },
+     "choix": [
+      "Le travail de $\\vec T$ vaut environ $5{,}6 \\times 10^{4}$ J",
+      "Le travail de $\\vec T$ vaut $1\\,500 \\times 40 = 6{,}0 \\times 10^{4}$ J",
+      "Le travail de $\\vec f$ vaut $-5{,}2 \\times 10^{4}$ J",
+      "Le poids de la péniche a un travail résistant",
+      "La somme des travaux de ces forces vaut environ $4{,}4 \\times 10^{3}$ J"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Traction** : $W(\\vec T) = 1\\,500 \\times 40 \\times \\cos 20°$ $\\approx 5{,}6 \\times 10^{4}$ J : juste ; sans le cosinus, $6{,}0 \\times 10^{4}$ J est faux.\n2. **Résistance de l'eau** : opposée au déplacement ($\\alpha = 180°$), $W(\\vec f) = -1\\,300 \\times 40$ $= -5{,}2 \\times 10^{4}\\ \\mathrm{J}$ : juste.\n3. **Poids** : vertical, il est perpendiculaire au déplacement horizontal : son travail est nul, ni moteur ni résistant : faux.\n4. **Somme** : $5{,}64 \\times 10^{4} - 5{,}2 \\times 10^{4} \\approx 4{,}4 \\times 10^{3}$ J : juste (figure).\n\n::: resultat\nJustes : $W(\\vec T) \\approx 5{,}6 \\times 10^{4}$ J, $W(\\vec f) = -5{,}2 \\times 10^{4}$ J, somme $\\approx 4{,}4 \\times 10^{3}$ J.\n:::\n\n::: attention Erreur fréquente\nOublier le signe moins du travail de la résistance de l'eau : on trouverait une somme de $1{,}1 \\times 10^{5}$ J, bien trop grande.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/a5_corrige.png",
+      "w": 438,
+      "h": 310
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Travail du poids et théorème de l'énergie cinétique",
+   "intro": "Un livre qui tombe, escalier ou ascenseur, une plongeuse, la méthode du théorème, un skateur sur une rampe.",
+   "duree": 8,
+   "parties": [
+    "Le travail du poids",
+    "Le théorème de l’énergie cinétique"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un livre qui tombe d'une étagère",
+     "partie": "Le travail du poids",
+     "enonce": "Un livre de $1{,}2$ kg tombe d'une étagère située à $1{,}8$ m du sol sur un bureau de $0{,}60$ m de haut. Quel est le travail de son poids pendant la chute ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "choix": [
+      "$-14$ J",
+      "$+14$ J",
+      "$+21$ J",
+      "$+7{,}1$ J"
+     ],
+     "bonne": 1,
+     "explication": "1. **Altitudes** : axe $(Oz)$ vers le haut, origine au sol : $z_A = 1{,}8$ m (étagère) et $z_B = 0{,}60$ m (bureau).\n2. **Travail du poids** : $W = m g (z_A - z_B)$ $= 1{,}2 \\times 9{,}8 \\times (1{,}8 - 0{,}60)$ $\\approx 14$ J.\n3. **Signe** : le livre descend, le travail de son poids est moteur, donc positif (figure).\n\n::: resultat\n$W(\\vec P) \\approx +14$ J : travail moteur.\n:::\n\n::: attention Erreur fréquente\nUtiliser la hauteur de l'étagère seule ($1{,}8$ m) : on trouve $21$ J, ce qui correspond à une chute jusqu'au sol.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/b1_corrige.png",
+      "w": 374,
+      "h": 299
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Escalier ou ascenseur",
+     "partie": "Le travail du poids",
+     "enonce": "Une personne monte du rez-de-chaussée au cinquième étage d'un immeuble. Le travail de son poids n'est pas le même selon qu'elle prend l'escalier, plus long, ou l'ascenseur.",
+     "reponse": false,
+     "explication": "1. **Expression** : $W(\\vec P) = m g (z_A - z_B)$ ne dépend que des altitudes de départ et d'arrivée.\n2. **Deux trajets** : par l'escalier comme par l'ascenseur, la personne part de la même altitude $z_A$ et arrive à la même altitude $z_B$.\n3. **Conclusion** : le travail du poids est le même, résistant dans les deux cas : le poids est une force conservative (figure).\n\n::: resultat\nFaux : le travail du poids ne dépend pas du chemin suivi.\n:::\n\n::: attention Erreur fréquente\nUtiliser la longueur du trajet au lieu de la différence d'altitude : pour le poids, seule la dénivellation compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/b2_corrige.png",
+      "w": 448,
+      "h": 374
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La vitesse d'une plongeuse",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Une plongeuse se laisse tomber, sans vitesse initiale, de la plate-forme de $10$ m d'une piscine. Avec quelle vitesse atteint-elle l'eau ? On néglige les frottements de l'air ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$).",
+     "nature": "nombre",
+     "reponses": [
+      "14"
+     ],
+     "tolerance": 0.2,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **Bilan** : seul le poids travaille ; au départ, $E_c(A) = 0$.\n2. **Théorème** : $\\dfrac{1}{2} m v^2 - 0 = m g h$, donc $v = \\sqrt{2 g h}$ : la masse se simplifie.\n3. **Calcul** : $v = \\sqrt{2 \\times 9{,}8 \\times 10} = \\sqrt{196}$ $= 14\\ \\mathrm{m \\cdot s^{-1}}$, environ $50\\ \\mathrm{km \\cdot h^{-1}}$ (figure).\n\n::: resultat\n$v = 14\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée : $2 g h = 196$ est le carré de la vitesse, pas la vitesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/b3_corrige.png",
+      "w": 434,
+      "h": 280
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La méthode du théorème de l'énergie cinétique",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "On veut calculer la vitesse d'un objet en bas d'une pente avec le théorème de l'énergie cinétique. Remettre dans l'ordre les étapes de la méthode.",
+     "etapes": [
+      "Définir le système et le référentiel, puis faire le bilan de toutes les forces sur un schéma",
+      "Calculer le travail de chaque force entre $A$ et $B$, avec son signe",
+      "Écrire $E_c(B) - E_c(A) = \\sum W_{AB}(\\vec F_i)$",
+      "Isoler la vitesse en $B$, puis vérifier son unité et son ordre de grandeur"
+     ],
+     "explication": "1. **Bilan des forces** : on ne peut calculer les travaux qu'après avoir listé toutes les forces, même celles dont le travail est nul.\n2. **Travaux** : chacun avec son signe : positif s'il est moteur, négatif s'il est résistant.\n3. **Théorème** : la variation de l'énergie cinétique, « état final moins état initial », est égale à la somme des travaux.\n4. **Résolution** : on isole $v_B$, puis on vérifie l'unité et la vraisemblance du résultat (figure).\n\n::: resultat\nBilan des forces, travaux, théorème, calcul de la vitesse.\n:::\n\n::: attention Erreur fréquente\nÉcrire le théorème avant d'avoir fait le bilan des forces : on oublie alors facilement une force, souvent les frottements.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/b4_corrige.png",
+      "w": 371,
+      "h": 194
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un skateur sur une rampe",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Un jeune skateur de $40$ kg, planche comprise, part sans vitesse du haut $A$ d'une rampe et arrive en bas $B$, $3{,}0$ m plus bas, à $7{,}0\\ \\mathrm{m \\cdot s^{-1}}$ (figure). Quelles affirmations sont justes ? ($g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$)",
+     "figure": {
+      "src": "/quiz/492/b5_enonce.png",
+      "w": 382,
+      "h": 239
+     },
+     "choix": [
+      "Le travail du poids vaut $1\\,176$ J",
+      "L'énergie cinétique en $B$ vaut $980$ J",
+      "Les frottements ont un travail de $+196$ J",
+      "Sans frottements, il arriverait en $B$ à environ $7{,}7\\ \\mathrm{m \\cdot s^{-1}}$",
+      "La réaction normale de la rampe a un travail moteur"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Poids** : $W(\\vec P) = m g (z_A - z_B)$ $= 40 \\times 9{,}8 \\times 3{,}0 = 1\\,176$ J : juste.\n2. **Énergie cinétique en $B$** : $E_c(B) = \\dfrac{1}{2} \\times 40 \\times 7{,}0^2 = 980$ J : juste.\n3. **Frottements** : le théorème donne $W(\\vec f) = E_c(B) - E_c(A) - W(\\vec P)$ $= 980 - 0 - 1\\,176 = -196$ J : $+196$ J est faux ; la réaction normale, perpendiculaire à la rampe, ne travaille pas : faux.\n4. **Sans frottements** : $v = \\sqrt{2 g h} = \\sqrt{2 \\times 9{,}8 \\times 3{,}0}$ $\\approx 7{,}7\\ \\mathrm{m \\cdot s^{-1}}$ : juste (figure).\n\n::: resultat\nJustes : $W(\\vec P) = 1\\,176$ J, $E_c(B) = 980$ J, $7{,}7\\ \\mathrm{m \\cdot s^{-1}}$ sans frottements.\n:::\n\n::: attention Erreur fréquente\nDonner un travail positif aux frottements : ils prélèvent de l'énergie, leur travail est toujours négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/b5_corrige.png",
+      "w": 382,
+      "h": 306
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Théorème de l'énergie cinétique et programmes",
+   "intro": "Le freinage d'une moto, ce que donne le théorème, une pierre de curling, un jet d'eau et une tyrolienne en Python.",
+   "duree": 8,
+   "parties": [
+    "Le théorème de l’énergie cinétique",
+    "Calculer des vitesses avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La distance de freinage d'une moto",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Une moto freine toujours avec la même force constante. Lancée à $30\\ \\mathrm{km \\cdot h^{-1}}$, elle s'arrête sur $6{,}0$ m. Sur quelle distance s'arrête-t-elle si elle roule à $60\\ \\mathrm{km \\cdot h^{-1}}$ ?",
+     "choix": [
+      "$12$ m",
+      "$18$ m",
+      "$24$ m",
+      "$48$ m"
+     ],
+     "bonne": 2,
+     "explication": "1. **Théorème** : jusqu'à l'arrêt, $0 - \\dfrac{1}{2} m v^2 = -f \\times d$ (le poids et la réaction ne travaillent pas), donc $d = \\dfrac{m v^2}{2 f}$.\n2. **Proportionnalité** : à force égale, $d$ est proportionnelle à $v^2$ ; la vitesse est multipliée par $2$, la distance par $2^2 = 4$.\n3. **Calcul** : $d = 4 \\times 6{,}0 = 24$ m (figure).\n\n::: resultat\n$d = 24$ m.\n:::\n\n::: attention Erreur fréquente\nCroire la distance proportionnelle à la vitesse : on trouverait $12$ m, deux fois trop peu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/c1_corrige.png",
+      "w": 444,
+      "h": 370
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Ce que donne le théorème",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Le théorème de l'énergie cinétique permet de calculer la durée d'un freinage.",
+     "reponse": false,
+     "explication": "1. **Énoncé** : $E_c(B) - E_c(A) = \\sum W_{AB}(\\vec F_i)$ relie des vitesses, en $A$ et en $B$, à des travaux, qui font intervenir des forces et des distances.\n2. **Aucune durée** : aucune grandeur de cette égalité ne fait intervenir le temps.\n3. **Conclusion** : le théorème donne une vitesse, une force ou une distance, mais ni une durée ni la forme de la trajectoire (figure).\n\n::: resultat\nFaux : le théorème ne renseigne pas sur la durée du mouvement.\n:::\n\n::: attention Erreur fréquente\nConfondre distance et durée de freinage : le théorème donne la distance d'arrêt, pas le temps mis pour s'arrêter.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/c2_corrige.png",
+      "w": 406,
+      "h": 222
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le frottement sur une pierre de curling",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Au curling, une pierre de $20$ kg est lâchée à $2{,}4\\ \\mathrm{m \\cdot s^{-1}}$ sur une piste de glace horizontale ; elle glisse en ligne droite et s'arrête après $28{,}8$ m. On modélise l'action de la glace par une réaction normale et une force de frottement constante $\\vec f$. Quelle est la valeur de $f$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2,0"
+     ],
+     "tolerance": 0.05,
+     "unite": "N",
+     "placeholder": "force",
+     "explication": "1. **Bilan** : le poids et la réaction normale, verticaux, ne travaillent pas ; seul $\\vec f$, opposé au déplacement, travaille : $W(\\vec f) = -f \\times d$.\n2. **Énergies cinétiques** : $E_c(A) = \\dfrac{1}{2} \\times 20 \\times 2{,}4^2 = 57{,}6$ J et $E_c(B) = 0$.\n3. **Théorème** : $0 - 57{,}6 = -f \\times 28{,}8$, donc $f = \\dfrac{57{,}6}{28{,}8} = 2{,}0$ N, environ $1\\ \\%$ du poids : la glace frotte très peu (figure).\n\n::: resultat\n$f = 2{,}0$ N.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $\\dfrac{1}{2}$ de l'énergie cinétique : on trouverait $4{,}0$ N, deux fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/c3_corrige.png",
+      "w": 281,
+      "h": 304
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "La hauteur d'un jet d'eau",
+     "partie": "Calculer des vitesses avec Python",
+     "enonce": "Dans une fontaine, un jet d'eau vertical sort avec une vitesse $v$. Sans frottements, le théorème de l'énergie cinétique donne la hauteur atteinte : $h = \\dfrac{v^2}{2 g}$. Ce programme la calcule pour trois vitesses de sortie.\n\n```python\ng = 9.8\nfor v in [4, 8, 16]:\n    h = v ** 2 / (2 * g)\n    print(v, round(h, 1))\n```\n\nAssocier chaque morceau du programme à son rôle.",
+     "gauche": [
+      "`g = 9.8`",
+      "`for v in [4, 8, 16]:`",
+      "`v ** 2 / (2 * g)`",
+      "`round(h, 1)`"
+     ],
+     "droite": [
+      "Intensité de la pesanteur, en N/kg",
+      "Prendre les vitesses de sortie une par une",
+      "Hauteur atteinte, tirée du théorème de l'énergie cinétique",
+      "Arrondir la hauteur au dixième de mètre"
+     ],
+     "explication": "1. **Donnée** : `g = 9.8` est l'intensité de la pesanteur, en $\\mathrm{N \\cdot kg^{-1}}$.\n2. **Boucle** : `for v in [4, 8, 16]:` reprend le calcul pour chaque vitesse de sortie, en $\\mathrm{m \\cdot s^{-1}}$.\n3. **Formule** : `v ** 2 / (2 * g)` traduit $h = \\dfrac{v^2}{2 g}$, obtenue avec $0 - \\dfrac{1}{2} m v^2 = -m g h$.\n4. **Affichage** : `round(h, 1)` arrondit au dixième ; le programme affiche `4 0.8`, `8 3.3` et `16 13.1` : vitesse doublée, hauteur multipliée par $4$ (figure).\n\n::: resultat\n`g = 9.8` : pesanteur ; `for` : parcourir les vitesses ; `v ** 2 / (2 * g)` : hauteur ; `round(h, 1)` : arrondi.\n:::\n\n::: attention Erreur fréquente\nLire `v ** 2` comme « $v \\times 2$ » : en Python, `**` est la puissance ; `v ** 2` est le carré de la vitesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/c4_corrige.png",
+      "w": 328,
+      "h": 258
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une descente en tyrolienne",
+     "partie": "Calculer des vitesses avec Python",
+     "enonce": "Sur une tyrolienne, une personne de $60$ kg, harnais compris, part sans vitesse et descend de $25$ m le long d'un câble de $250$ m. On modélise les frottements par une force constante de valeur $f$, opposée au déplacement.\n\n```python\nfrom math import sqrt\nm, g, h, L = 60, 9.8, 25, 250\nfor f in [0, 20, 40]:\n    Ec = m * g * h - f * L\n    v = sqrt(2 * Ec / m)\n    print(f, round(v, 1))\n```\n\nLe programme affiche `0 22.1`, `20 18.0` et `40 12.5`. Quelles affirmations sont justes ?",
+     "choix": [
+      "Sans frottements, la personne arriverait à environ $22\\ \\mathrm{m \\cdot s^{-1}}$, soit $80\\ \\mathrm{km \\cdot h^{-1}}$",
+      "La ligne `Ec = m * g * h - f * L` applique le théorème de l'énergie cinétique, avec une énergie cinétique de départ nulle",
+      "Quand $f$ passe de $20$ à $40$ N, la vitesse d'arrivée est divisée par $2$",
+      "Avec $f = 60$ N, le programme s'arrête sur une erreur : l'énergie cinétique calculée est négative, la personne n'atteindrait pas l'arrivée",
+      "Sans frottements, une personne plus lourde arriverait plus vite"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Ligne du théorème** : $E_c(B) - 0 = m g h - f \\times L$ : le poids fournit $m g h$, les frottements prélèvent $f \\times L$ : juste.\n2. **Sans frottements** : $v = \\sqrt{2 g h} = \\sqrt{2 \\times 9{,}8 \\times 25}$ $\\approx 22{,}1\\ \\mathrm{m \\cdot s^{-1}}$, environ $80\\ \\mathrm{km \\cdot h^{-1}}$ : juste ; la masse se simplifie, donc une personne plus lourde n'arrive pas plus vite : faux.\n3. **Frottements doublés** : la vitesse passe de $18{,}0$ à $12{,}5\\ \\mathrm{m \\cdot s^{-1}}$ ; elle n'est pas divisée par $2$ : faux.\n4. **Pour $f = 60$ N** : $E_c = 14\\,700 - 15\\,000 = -300$ J ; `sqrt` d'un nombre négatif provoque une erreur ; la personne s'arrête avant le bout du câble : juste (figure).\n\n::: resultat\nJustes : $22\\ \\mathrm{m \\cdot s^{-1}}$ sans frottements, la ligne du théorème, l'erreur pour $f = 60$ N.\n:::\n\n::: attention Erreur fréquente\nCroire que doubler les frottements divise la vitesse par $2$ : c'est l'énergie perdue $f \\times L$ qui double, et la vitesse dépend d'une racine carrée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/c5_corrige.png",
+      "w": 446,
+      "h": 244
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : un wagon de montagnes russes",
+   "intro": "Une épreuve en 8 questions : énergie cinétique, travail d'une force et du poids, théorème de l'énergie cinétique sur la montée, la descente et le freinage, programme Python.",
+   "duree": 30,
+   "parties": [
+    "L’énergie cinétique",
+    "Le travail d’une force constante",
+    "Le travail du poids",
+    "Le théorème de l’énergie cinétique",
+    "Calculer des vitesses avec Python"
+   ],
+   "contexte": "Un wagon de montagnes russes a une masse $m = 500$ kg, passagers compris (figure). Il quitte la gare $A$ (altitude $z_A = 0$) à $7{,}2\\ \\mathrm{km \\cdot h^{-1}}$. Une chaîne le hisse **à vitesse constante** jusqu'au sommet $B$ ($z_B = 30$ m), le long de $60$ m de rails. Il descend ensuite librement jusqu'au point bas $C$ ($z_C = 2{,}0$ m), après $80$ m de rails, puis s'arrête dans une zone de freinage horizontale $CD$ de $25$ m.\n\nDe $A$ à $C$, les frottements équivalent à une force de valeur constante $f = 150$ N, opposée au déplacement. Données : $g = 9{,}8\\ \\mathrm{N \\cdot kg^{-1}}$ ; axe $(Oz)$ vertical, vers le haut.",
+   "contexte_figure": {
+    "src": "/quiz/492/ex_enonce.png",
+    "w": 436,
+    "h": 194
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'énergie cinétique au départ",
+     "partie": "L’énergie cinétique",
+     "enonce": "Quelle est l'énergie cinétique du wagon quand il quitte la gare $A$ ?",
+     "choix": [
+      "$1{,}3 \\times 10^{4}$ J",
+      "$1{,}0 \\times 10^{3}$ J",
+      "$2{,}0 \\times 10^{3}$ J",
+      "$500$ J"
+     ],
+     "bonne": 1,
+     "explication": "1. **Conversion** : $v_A = \\dfrac{7{,}2}{3{,}6} = 2{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n2. **Énergie cinétique** : $E_c(A) = \\dfrac{1}{2} \\times 500 \\times 2{,}0^2$ $= 1{,}0 \\times 10^{3}$ J.\n3. **Au sommet** : la chaîne le hisse à vitesse constante, donc $E_c(B) = E_c(A) = 1{,}0 \\times 10^{3}$ J (figure).\n\n::: resultat\n$E_c(A) = 1{,}0 \\times 10^{3}$ J.\n:::\n\n::: attention Erreur fréquente\nGarder la vitesse en $\\mathrm{km \\cdot h^{-1}}$ : $\\dfrac{1}{2} \\times 500 \\times 7{,}2^2 \\approx 1{,}3 \\times 10^{4}$ J, environ $13$ fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x1_corrige.png",
+      "w": 344,
+      "h": 194
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le travail de la réaction des rails",
+     "partie": "Le travail d’une force constante",
+     "enonce": "Sur tout le parcours, la réaction normale des rails sur le wagon ne travaille pas.",
+     "reponse": true,
+     "explication": "1. **Direction** : la réaction normale est, à chaque instant, perpendiculaire aux rails, donc au déplacement.\n2. **Travail** : $\\alpha = 90°$ et $\\cos\\alpha = 0$ : son travail est nul dans la montée, dans la descente et dans la zone de freinage.\n3. **Montée** : seuls le poids, la traction de la chaîne et les frottements travaillent (figure).\n\n::: resultat\nVrai : la réaction normale, perpendiculaire au déplacement, a un travail nul.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une force intense travaille forcément : la réaction est grande, mais perpendiculaire au déplacement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x2_corrige.png",
+      "w": 414,
+      "h": 280
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Le travail du poids dans la montée",
+     "partie": "Le travail du poids",
+     "enonce": "Quel est le travail du poids du wagon pendant la montée de $A$ à $B$ ?",
+     "choix": [
+      "$+1{,}47 \\times 10^{5}$ J",
+      "$-1{,}47 \\times 10^{5}$ J",
+      "$-2{,}94 \\times 10^{5}$ J",
+      "$-1{,}5 \\times 10^{4}$ J"
+     ],
+     "bonne": 1,
+     "explication": "1. **Altitudes** : $z_A = 0$ et $z_B = 30$ m ; seule la différence d'altitude compte, pas les $60$ m de rails.\n2. **Calcul** : $W_{AB}(\\vec P) = m g (z_A - z_B)$ $= 500 \\times 9{,}8 \\times (0 - 30)$ $= -1{,}47 \\times 10^{5}$ J.\n3. **Signe** : le wagon monte, le poids s'oppose au mouvement : travail résistant (figure).\n\n::: resultat\n$W_{AB}(\\vec P) = -1{,}47 \\times 10^{5}$ J : travail résistant.\n:::\n\n::: attention Erreur fréquente\nUtiliser la longueur des rails ($60$ m) au lieu de la différence d'altitude : on trouverait $-2{,}94 \\times 10^{5}$ J.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x3_corrige.png",
+      "w": 372,
+      "h": 268
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le travail de la chaîne",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Quel est le travail de la force exercée par la chaîne pendant la montée de $A$ à $B$ ? Donner le résultat en $10^{5}$ J.",
+     "nature": "nombre",
+     "reponses": [
+      "1,56"
+     ],
+     "tolerance": 0.01,
+     "unite": "× 10^5 J",
+     "placeholder": "travail",
+     "explication": "1. **Vitesse constante** : $E_c(B) = E_c(A)$, donc $E_c(B) - E_c(A) = 0$.\n2. **Travaux** : $W(\\vec P) = -1{,}47 \\times 10^{5}$ J ; $W(\\vec f) = -f \\times AB = -150 \\times 60$ $= -9{,}0 \\times 10^{3}$ J ; $W(\\vec R) = 0$.\n3. **Théorème** : $0 = W(\\vec T) - 1{,}47 \\times 10^{5} - 9{,}0 \\times 10^{3}$, donc $W(\\vec T) = 1{,}56 \\times 10^{5}$ J (figure).\n\n::: resultat\n$W_{AB}(\\vec T) = 1{,}56 \\times 10^{5}$ J.\n:::\n\n::: attention Erreur fréquente\nCroire que le travail de la chaîne est nul parce que la vitesse ne change pas : c'est la **somme** des travaux qui est nulle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x4_corrige.png",
+      "w": 408,
+      "h": 276
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La vitesse au point bas",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Avec quelle vitesse le wagon passe-t-il au point bas $C$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "22,5"
+     ],
+     "tolerance": 0.05,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **Travaux de $B$ à $C$** : $W(\\vec P) = 500 \\times 9{,}8 \\times (30 - 2{,}0)$ $= 137\\,200$ J ; $W(\\vec f) = -150 \\times 80 = -12\\,000$ J ; $W(\\vec R) = 0$.\n2. **Théorème** : $E_c(C) = E_c(B) + W(\\vec P) + W(\\vec f)$ $= 1\\,000 + 137\\,200 - 12\\,000$ $= 126\\,200$ J.\n3. **Vitesse** : $v_C = \\sqrt{\\dfrac{2 E_c(C)}{m}}$ $= \\sqrt{\\dfrac{2 \\times 126\\,200}{500}}$ $\\approx 22{,}5\\ \\mathrm{m \\cdot s^{-1}}$, environ $81\\ \\mathrm{km \\cdot h^{-1}}$ (figure).\n\n::: resultat\n$v_C \\approx 22{,}5\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nOublier l'énergie cinétique en $B$ : le wagon n'y est pas arrêté, il passe le sommet à $2{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x5_corrige.png",
+      "w": 330,
+      "h": 297
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La zone de freinage",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Dans la zone de freinage $CD$, on modélise toutes les actions qui freinent le wagon par une seule force constante $\\vec F$, opposée au déplacement ; le wagon s'arrête en $D$. Quelles affirmations sont justes ?",
+     "choix": [
+      "Le poids ne travaille pas entre $C$ et $D$",
+      "Le travail de $\\vec F$ vaut $+1{,}26 \\times 10^{5}\\ \\mathrm{J}$",
+      "La force de freinage vaut environ $5{,}0 \\times 10^{3}$ N",
+      "Si le wagon arrivait en $C$ deux fois plus vite, une zone de $50$ m suffirait avec la même force",
+      "Le travail de $\\vec F$ est égal à $-E_c(C)$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Poids** : la zone est horizontale, $z_C = z_D$, donc $W(\\vec P) = 0$ : juste.\n2. **Théorème** : $0 - E_c(C) = W(\\vec F)$, donc $W(\\vec F) = -E_c(C) = -1{,}26 \\times 10^{5}$ J : juste pour $-E_c(C)$, faux pour $+1{,}26 \\times 10^{5}$ J.\n3. **Force** : $F \\times CD = E_c(C)$, donc $F = \\dfrac{126\\,200}{25} \\approx 5{,}0 \\times 10^{3}$ N : juste.\n4. **Vitesse doublée** : l'énergie cinétique est multipliée par $4$, donc la distance aussi : $4 \\times 25 = 100$ m, et non $50$ m : faux (figure).\n\n::: resultat\nJustes : $W(\\vec P) = 0$, $F \\approx 5{,}0 \\times 10^{3}$ N, $W(\\vec F) = -E_c(C)$.\n:::\n\n::: attention Erreur fréquente\nCroire la distance de freinage proportionnelle à la vitesse : elle est proportionnelle à son **carré**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x6_corrige.png",
+      "w": 344,
+      "h": 292
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une seconde bosse",
+     "partie": "Le théorème de l’énergie cinétique",
+     "enonce": "Le constructeur envisageait de placer après $C$ une seconde bosse, de sommet $E$ à $28$ m d'altitude, atteint après $40$ m de rails, avec les mêmes frottements. Le wagon l'aurait-il franchie ?",
+     "choix": [
+      "Oui, car $28$ m est moins haut que le sommet $B$ ($30$ m)",
+      "Non : pour atteindre $E$, il lui faudrait $1{,}33 \\times 10^{5}$ J en $C$ ; il n'en a que $1{,}26 \\times 10^{5}$ J",
+      "Oui : il passerait le sommet $E$ à $2{,}0\\ \\mathrm{m \\cdot s^{-1}}$",
+      "On ne peut pas conclure sans connaître la durée du trajet"
+     ],
+     "bonne": 1,
+     "explication": "1. **Énergie nécessaire** : pour atteindre $E$, même à vitesse nulle, il faut $E_c(C) \\geq m g (z_E - z_C) + f \\times CE$.\n2. **Calcul** : $500 \\times 9{,}8 \\times (28 - 2{,}0) + 150 \\times 40$ $= 127\\,400 + 6\\,000$ $\\approx 1{,}33 \\times 10^{5}$ J.\n3. **Comparaison** : $E_c(C) \\approx 1{,}26 \\times 10^{5}$ J ne suffit pas : le wagon s'arrête avant $E$ et redescend (figure).\n\n::: resultat\nNon : il manque environ $7 \\times 10^{3}$ J au wagon pour atteindre $E$.\n:::\n\n::: attention Erreur fréquente\nNe comparer que les altitudes : sur les $120$ m de rails depuis $B$, les frottements dissipent $1{,}8 \\times 10^{4}$ J, plus que les $1{,}08 \\times 10^{4}$ J de marge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x7_corrige.png",
+      "w": 412,
+      "h": 202
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Les vitesses dans la descente en Python",
+     "partie": "Calculer des vitesses avec Python",
+     "enonce": "Ce programme calcule la vitesse du wagon en trois points de la descente de $B$ à $C$.\n\n```python\nfrom math import sqrt\nm, g, f = 500, 9.8, 150\nEc_B = 1000\npts = [(20, 25), (10, 50), (2, 80)]\nfor z, L in pts:\n    Ec = Ec_B + m*g*(30 - z) - f*L\n    v = sqrt(2 * Ec / m)\n    print(z, round(v, 1))\n```\n\nIl affiche `20 13.6`, `10 19.1` et `2 22.5`. Que représentent `z` et `L` ?",
+     "choix": [
+      "`z` est l'altitude d'un point de la descente et `L` la longueur de rails parcourue depuis $B$",
+      "`z` est la hauteur descendue depuis $B$ et `L` la longueur de rails qui reste jusqu'à $C$",
+      "`z` est l'altitude et `L` la durée du trajet depuis $B$, en secondes",
+      "`z` est une vitesse et `L` une énergie"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule** : `Ec_B + m*g*(30 - z) - f*L` traduit $E_c = E_c(B) + m g (z_B - z) - f \\times L$ : `30 - z` est la hauteur descendue depuis $B$, donc `z` est l'altitude du point.\n2. **Frottements** : `f*L` est l'opposé du travail des frottements sur la longueur `L` de rails parcourue depuis $B$.\n3. **Affichage** : pour `z = 2` et `L = 80`, on retrouve le point $C$ et $22{,}5\\ \\mathrm{m \\cdot s^{-1}}$ ; la vitesse augmente à mesure que le wagon descend (figure).\n\n::: resultat\n`z` : altitude du point ; `L` : longueur de rails parcourue depuis $B$.\n:::\n\n::: attention Erreur fréquente\nPrendre `z` pour la hauteur descendue : c'est `30 - z` qui la représente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/492/x8_corrige.png",
+      "w": 415,
+      "h": 215
+     }
+    }
+   ]
+  }
+ ]
+}

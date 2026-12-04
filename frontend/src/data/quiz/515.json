@@ -1,0 +1,596 @@
+{
+ "notion": 515,
+ "titre": "Signaux et capteurs",
+ "parties": [
+  "Intensité, tension et mesures",
+  "Les lois des circuits électriques",
+  "Caractéristique d’un dipôle",
+  "Les capteurs"
+ ],
+ "quiz": [
+  {
+   "titre": "Mesures et lois des circuits",
+   "intro": "Brancher un ampèremètre et un voltmètre, convertir une intensité, appliquer la loi des nœuds et la loi des mailles.",
+   "duree": 7,
+   "parties": [
+    "Intensité, tension et mesures",
+    "Les lois des circuits électriques"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Mesurer le courant d'un moteur",
+     "partie": "Intensité, tension et mesures",
+     "enonce": "Pour mesurer l'intensité du courant qui traverse le moteur d'un ventilateur de bureau, on utilise un ampèremètre. Il faut le brancher :",
+     "choix": [
+      "en série avec le moteur, le courant entrant par la borne A (ou mA)",
+      "en dérivation aux bornes du moteur",
+      "en série avec le moteur, le courant entrant par la borne COM",
+      "en dérivation aux bornes du générateur"
+     ],
+     "bonne": 0,
+     "explication": "1. **En série** : l'ampèremètre mesure le courant qui le traverse ; on ouvre le circuit et on l'insère sur le même fil que le moteur (figure).\n2. **Le sens de branchement** : le courant doit entrer par la borne A (ou mA) et ressortir par la borne COM ; branché à l'envers, l'appareil affiche une valeur négative.\n3. **Pourquoi pas en dérivation** : l'ampèremètre a une résistance presque nulle ; en dérivation, il créerait un court-circuit.\n\n::: resultat\nEn série avec le moteur, le courant entrant par la borne A (ou mA).\n:::\n\n::: attention Erreur fréquente\nBrancher l'ampèremètre comme un voltmètre, en dérivation : on crée un court-circuit, l'intensité devient très grande et l'appareil peut être détruit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/a1_corrige.png",
+      "w": 322,
+      "h": 216
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Convertir une intensité",
+     "partie": "Intensité, tension et mesures",
+     "enonce": "Un ampèremètre affiche $0{,}085$ A. Cette intensité vaut $8{,}5$ mA.",
+     "reponse": false,
+     "explication": "1. **La conversion** : $1$ A $= 1\\,000$ mA (figure).\n2. **Calculer** : $0{,}085$ A $= 0{,}085 \\times 1\\,000$ mA $= 85$ mA.\n3. **Conclure** : l'affirmation est fausse ; $8{,}5$ mA ne vaut que $0{,}0085$ A, dix fois moins que la mesure.\n\n::: resultat\nFaux : $0{,}085$ A $= 85$ mA.\n:::\n\n::: attention Erreur fréquente\nDécaler la virgule d'un seul rang : passer des ampères aux milliampères, c'est multiplier par $1\\,000$, donc décaler la virgule de trois rangs vers la droite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/a2_corrige.png",
+      "w": 269,
+      "h": 130
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La loi des nœuds",
+     "partie": "Les lois des circuits électriques",
+     "enonce": "Un courant de $0{,}84$ A arrive au nœud N (figure) ; il repart dans trois branches. Dans deux d'entre elles, on mesure $0{,}26$ A et $0{,}35$ A. Calculer l'intensité $I_3$ du courant dans la troisième branche, en ampères.",
+     "figure": {
+      "src": "/quiz/515/a3_enonce.png",
+      "w": 239,
+      "h": 154
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0,23"
+     ],
+     "tolerance": 0.005,
+     "unite": "A",
+     "placeholder": "I_3",
+     "explication": "1. **La loi des nœuds** : la somme des intensités des courants qui arrivent en N est égale à la somme des intensités de ceux qui en repartent (figure).\n2. **L'écrire** : $0{,}84 = 0{,}26 + 0{,}35 + I_3$.\n3. **Calculer** : $I_3 = 0{,}84 - 0{,}26 - 0{,}35 = 0{,}23$ A.\n\n::: resultat\n$I_3 = 0{,}23$ A.\n:::\n\n::: attention Erreur fréquente\nAdditionner toutes les intensités ($1{,}45$ A), ou ne retirer qu'une seule des deux mesures : le courant qui arrive se partage entre les trois branches qui repartent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/a3_corrige.png",
+      "w": 248,
+      "h": 222
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Le vocabulaire des circuits",
+     "partie": "Les lois des circuits électriques",
+     "enonce": "Associer chaque élément d'un circuit électrique à sa propriété.",
+     "gauche": [
+      "un nœud",
+      "une maille",
+      "deux dipôles en série",
+      "deux dipôles en dérivation"
+     ],
+     "droite": [
+      "un point relié à au moins trois fils",
+      "un chemin fermé du circuit",
+      "ils sont traversés par le même courant",
+      "ils ont la même tension à leurs bornes"
+     ],
+     "explication": "1. **Nœud et maille** : un nœud est un point relié à au moins trois fils ; une maille est un chemin fermé du circuit, qui revient à son point de départ (figure).\n2. **En série** : sans nœud entre eux, deux dipôles sont traversés par le même courant.\n3. **En dérivation** : branchés entre les deux mêmes nœuds, deux dipôles ont la même tension à leurs bornes.\n\n::: resultat\nNœud : un point relié à au moins trois fils ; maille : un chemin fermé ; en série : le même courant ; en dérivation : la même tension.\n:::\n\n::: attention Erreur fréquente\nInverser série et dérivation : en série, c'est le courant qui est le même ; en dérivation, c'est la tension.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/a4_corrige.png",
+      "w": 312,
+      "h": 280
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une maille à quatre dipôles",
+     "partie": "Les lois des circuits électriques",
+     "enonce": "Un générateur alimente un moteur, une lampe et un conducteur ohmique, branchés en série (figure). On mesure $U_G = 7{,}5$ V, $U_M = 4{,}1$ V et $U_L = 2{,}1$ V. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/515/a5_enonce.png",
+      "w": 274,
+      "h": 218
+     },
+     "choix": [
+      "Le moteur, la lampe et le conducteur ohmique sont traversés par le même courant.",
+      "La tension aux bornes du conducteur ohmique vaut $U_R = 1{,}3$ V.",
+      "La loi des mailles s'écrit $U_G + U_M + U_L + U_R = 0$.",
+      "En parcourant la maille dans l'autre sens, on trouverait $U_R = -1{,}3$ V.",
+      "Les tensions vérifient $U_G = U_M + U_L + U_R$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Le circuit** : une seule maille, sans nœud : le même courant traverse les quatre dipôles (vrai) (figure).\n2. **La loi des mailles** : dans le sens du courant, $U_G$ compte positivement, les trois autres tensions négativement : $U_G - U_M - U_L - U_R = 0$, soit $U_G = U_M + U_L + U_R$ (vrai) ; tout additionner est faux.\n3. **Calculer** : $U_R = 7{,}5 - 4{,}1 - 2{,}1 = 1{,}3$ V (vrai). Dans l'autre sens, tous les signes changent, mais on obtient la même tension, $1{,}3$ V (faux).\n\n::: resultat\nVraies : le moteur, la lampe et le conducteur ohmique sont traversés par le même courant ; $U_R = 1{,}3$ V ; $U_G = U_M + U_L + U_R$.\n:::\n\n::: attention Erreur fréquente\nAdditionner toutes les tensions sans regarder le sens des flèches : la loi des mailles est une somme algébrique, avec des signes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/a5_corrige.png",
+      "w": 327,
+      "h": 265
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Caractéristique et loi d'Ohm",
+   "intro": "Reconnaître la caractéristique d'un conducteur ohmique, appliquer la loi d'Ohm, lire une résistance et un point de fonctionnement.",
+   "duree": 8,
+   "parties": [
+    "Caractéristique d’un dipôle"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un conducteur ohmique",
+     "partie": "Caractéristique d’un dipôle",
+     "enonce": "La figure donne les caractéristiques $U = f(I)$ de trois dipôles, notées (a), (b) et (c). Laquelle est celle d'un conducteur ohmique ?",
+     "figure": {
+      "src": "/quiz/515/b1_enonce.png",
+      "w": 308,
+      "h": 260
+     },
+     "choix": [
+      "la caractéristique (b) : une droite qui passe par l'origine",
+      "la caractéristique (a) : une droite qui ne passe pas par l'origine",
+      "la caractéristique (c) : une courbe qui passe par l'origine",
+      "aucune : un conducteur ohmique n'a pas de caractéristique"
+     ],
+     "bonne": 0,
+     "explication": "1. **La loi d'Ohm** : pour un conducteur ohmique, $U = R \\times I$ ; sa caractéristique est une droite qui passe par l'origine : c'est (b) (figure).\n2. **La droite (a)** : elle ne passe pas par l'origine et $U$ diminue quand $I$ augmente : c'est la caractéristique d'une pile.\n3. **La courbe (c)** : elle passe par l'origine, mais ce n'est pas une droite : c'est celle d'une lampe, dont la résistance change avec le courant.\n\n::: resultat\nLa caractéristique (b) : une droite qui passe par l'origine.\n:::\n\n::: attention Erreur fréquente\nRetenir toutes les droites : une droite qui ne passe pas par l'origine, comme celle d'une pile, ne suit pas la loi d'Ohm.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/b1_corrige.png",
+      "w": 310,
+      "h": 326
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Appliquer la loi d'Ohm",
+     "partie": "Caractéristique d’un dipôle",
+     "enonce": "Un conducteur ohmique de résistance $330\\ \\Omega$ est traversé par un courant de $21$ mA. La tension à ses bornes vaut environ $6{,}9$ V.",
+     "reponse": true,
+     "explication": "1. **Les unités** : $R$ en ohms et $I$ en ampères donnent $U$ en volts ; $21$ mA $= 0{,}021$ A (figure).\n2. **La loi d'Ohm** : $U = R \\times I = 330 \\times 0{,}021 = 6{,}93$ V.\n3. **Conclure** : $6{,}93$ V, soit environ $6{,}9$ V : l'affirmation est vraie.\n\n::: resultat\nVrai : $U = 330 \\times 0{,}021 \\approx 6{,}9$ V.\n:::\n\n::: attention Erreur fréquente\nCalculer $330 \\times 21$ avec l'intensité en milliampères : on trouve $6\\,930$, mille fois trop.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/b2_corrige.png",
+      "w": 318,
+      "h": 327
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Résistance lue sur une caractéristique",
+     "partie": "Caractéristique d’un dipôle",
+     "enonce": "La figure donne la caractéristique d'un conducteur ohmique. Déterminer sa résistance $R$, en ohms.",
+     "figure": {
+      "src": "/quiz/515/b3_enonce.png",
+      "w": 318,
+      "h": 271
+     },
+     "nature": "nombre",
+     "reponses": [
+      "1500"
+     ],
+     "tolerance": 50,
+     "unite": "Ω",
+     "placeholder": "R",
+     "explication": "1. **Choisir un point de la droite** : loin de l'origine et sur un croisement du quadrillage : $I = 6$ mA et $U = 9$ V (figure).\n2. **Convertir** : $I = 6$ mA $= 0{,}006$ A.\n3. **Calculer** : $R = \\dfrac{U}{I} = \\dfrac{9}{0{,}006} = 1\\,500\\ \\Omega$.\n\n::: resultat\n$R = 1\\,500\\ \\Omega$, soit $1{,}5$ k$\\Omega$.\n:::\n\n::: attention Erreur fréquente\nDiviser par l'intensité laissée en milliampères : $\\dfrac{9}{6} = 1{,}5$ donne la résistance en kilohms, pas en ohms.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/b3_corrige.png",
+      "w": 318,
+      "h": 333
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Tracer une caractéristique",
+     "partie": "Caractéristique d’un dipôle",
+     "enonce": "Ranger dans l'ordre les étapes pour déterminer la résistance d'un conducteur ohmique à partir de sa caractéristique.",
+     "etapes": [
+      "brancher l'ampèremètre en série et le voltmètre en dérivation",
+      "faire varier la tension du générateur et relever plusieurs couples $(I ; U)$",
+      "placer les points, $I$ en abscisse et $U$ en ordonnée",
+      "tracer la droite qui passe par l'origine et au plus près des points",
+      "calculer la pente de la droite : c'est la résistance $R$"
+     ],
+     "explication": "1. **Mesurer** : on branche les deux appareils, puis on relève plusieurs couples $(I ; U)$ en faisant varier le réglage du générateur (figure).\n2. **Tracer** : on place les points, puis une seule droite moyenne, qui passe par l'origine pour un conducteur ohmique.\n3. **Exploiter** : la pente $\\dfrac{\\Delta U}{\\Delta I}$ de cette droite est la résistance $R$.\n\n::: resultat\nBrancher les appareils → relever les couples $(I ; U)$ → placer les points → tracer la droite → calculer la pente.\n:::\n\n::: attention Erreur fréquente\nRelier les points un à un par une ligne brisée : chaque mesure a une incertitude ; on trace une seule droite, au plus près de tous les points.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/b4_corrige.png",
+      "w": 318,
+      "h": 344
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le point de fonctionnement",
+     "partie": "Caractéristique d’un dipôle",
+     "enonce": "Un conducteur ohmique est branché aux bornes d'une pile. La figure donne, dans le même repère, la caractéristique de la pile et celle du conducteur ohmique. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/515/b5_enonce.png",
+      "w": 316,
+      "h": 254
+     },
+     "choix": [
+      "Le point de fonctionnement est l'intersection des deux caractéristiques.",
+      "Au point de fonctionnement, on lit $I \\approx 0{,}40$ A et $U \\approx 7{,}2$ V.",
+      "La caractéristique de la pile passe par l'origine.",
+      "La résistance du conducteur ohmique vaut $18\\ \\Omega$.",
+      "La tension aux bornes du conducteur ohmique vaut $8{,}0$ V."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Le point de fonctionnement** : la pile et le conducteur ohmique ont la même tension et le même courant : c'est le point commun aux deux caractéristiques (vrai) (figure).\n2. **Lire** : à l'intersection, $I \\approx 0{,}40$ A et $U \\approx 7{,}2$ V (vrai). La droite de la pile coupe l'axe vertical à $8{,}0$ V, pas à l'origine (faux) ; $8{,}0$ V est la tension de la pile quand aucun courant ne passe, pas celle du conducteur ohmique (faux).\n3. **La résistance** : $R = \\dfrac{U}{I} = \\dfrac{7{,}2}{0{,}40} = 18\\ \\Omega$ (vrai).\n\n::: resultat\nVraies : le point de fonctionnement est l'intersection des deux caractéristiques ; on y lit $I \\approx 0{,}40$ A et $U \\approx 7{,}2$ V ; $R = 18\\ \\Omega$.\n:::\n\n::: attention Erreur fréquente\nPrendre la tension de la pile sans courant, $8{,}0$ V, comme tension de fonctionnement : dès que le courant passe, la tension aux bornes de la pile diminue.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/b5_corrige.png",
+      "w": 316,
+      "h": 336
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Les capteurs",
+   "intro": "Photorésistance et thermistance CTN, courbe d'étalonnage, chaîne de mesure et programme d'un microcontrôleur.",
+   "duree": 7,
+   "parties": [
+    "Les capteurs"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La photorésistance",
+     "partie": "Les capteurs",
+     "enonce": "Une photorésistance est posée sur un bureau. On allume la lampe de bureau placée au-dessus d'elle. Sa résistance :",
+     "choix": [
+      "diminue, car l'éclairement augmente",
+      "augmente, car l'éclairement augmente",
+      "ne change pas : seule la température agit sur une résistance",
+      "s'annule : le courant passe alors sans aucune résistance"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le capteur** : une photorésistance est un capteur résistif ; sa résistance dépend de l'éclairement qu'elle reçoit (figure).\n2. **Le sens de variation** : plus elle reçoit de lumière, plus sa résistance est faible.\n3. **Conclure** : la lampe allumée augmente l'éclairement ; la résistance diminue, sans jamais devenir nulle.\n\n::: resultat\nSa résistance diminue, car l'éclairement augmente.\n:::\n\n::: attention Erreur fréquente\nCroire que plus de lumière donne plus de résistance : c'est l'inverse, la lumière rend la photorésistance plus conductrice.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/c1_corrige.png",
+      "w": 360,
+      "h": 245
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une thermistance au froid",
+     "partie": "Les capteurs",
+     "enonce": "Une thermistance CTN est placée dans un congélateur à $-18$ °C, puis dans une cuisine à $23$ °C. Sa résistance est plus faible dans le congélateur.",
+     "reponse": false,
+     "explication": "1. **Une CTN** : sa résistance diminue quand la température augmente, et augmente quand la température baisse (figure).\n2. **Comparer** : $-18$ °C est bien plus froid que $23$ °C ; la résistance est donc plus grande dans le congélateur.\n3. **Un ordre de grandeur** : pour la thermistance de la figure, environ $190$ k$\\Omega$ au congélateur, contre $24$ k$\\Omega$ dans la cuisine.\n\n::: resultat\nFaux : la résistance est plus grande dans le congélateur.\n:::\n\n::: attention Erreur fréquente\nPenser que « froid » veut dire « résistance faible » : pour une CTN, la résistance varie en sens inverse de la température.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/c2_corrige.png",
+      "w": 329,
+      "h": 337
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Lire une courbe d'étalonnage",
+     "partie": "Les capteurs",
+     "enonce": "Un thermomètre de bain pour bébé contient une thermistance CTN, dont la courbe d'étalonnage est donnée (figure). Dans l'eau du bain, sa résistance vaut $13{,}4$ k$\\Omega$. Déterminer la température de l'eau, en degrés Celsius.",
+     "figure": {
+      "src": "/quiz/515/c3_enonce.png",
+      "w": 324,
+      "h": 271
+     },
+     "nature": "nombre",
+     "reponses": [
+      "37"
+     ],
+     "tolerance": 0.6,
+     "unite": "°C",
+     "placeholder": "θ",
+     "explication": "1. **Partir de la mesure** : on place $13{,}4$ k$\\Omega$ sur l'axe vertical, celui des résistances (figure).\n2. **Rejoindre la courbe** : on trace l'horizontale jusqu'à la courbe, puis la verticale jusqu'à l'axe des températures.\n3. **Lire** : $\\theta \\approx 37$ °C, la bonne température pour le bain d'un bébé.\n\n::: resultat\n$\\theta \\approx 37$ °C.\n:::\n\n::: attention Erreur fréquente\nRecopier la résistance comme une température : la courbe d'étalonnage sert justement à passer de la résistance mesurée à la température.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/c3_corrige.png",
+      "w": 324,
+      "h": 294
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Étalonner une sonde d'humidité",
+     "partie": "Les capteurs",
+     "enonce": "La résistance d'une sonde plantée dans la terre d'un pot de fleurs dépend de l'humidité de la terre. Ranger dans l'ordre les étapes de son étalonnage, puis de son utilisation.",
+     "etapes": [
+      "préparer des échantillons de terre d'humidité connue",
+      "mesurer la résistance de la sonde dans chaque échantillon",
+      "tracer la courbe d'étalonnage : la résistance en fonction de l'humidité",
+      "planter la sonde dans le pot et mesurer sa résistance",
+      "lire l'humidité de la terre sur la courbe d'étalonnage"
+     ],
+     "explication": "1. **Étalonner** : on mesure la résistance de la sonde dans des conditions connues, des échantillons d'humidité connue (figure).\n2. **Tracer** : la courbe d'étalonnage associe une humidité à chaque résistance.\n3. **Utiliser** : dans le pot, on mesure la résistance, puis on lit l'humidité sur la courbe.\n\n::: resultat\nÉchantillons connus → résistances mesurées → courbe d'étalonnage → mesure dans le pot → lecture de l'humidité.\n:::\n\n::: attention Erreur fréquente\nUtiliser le capteur avant de l'avoir étalonné : sans courbe d'étalonnage, une résistance ne dit rien de l'humidité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/c4_corrige.png",
+      "w": 274,
+      "h": 322
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le programme du thermomètre de bain",
+     "partie": "Les capteurs",
+     "enonce": "Un thermomètre de bain pour bébé mesure la résistance $R$ d'une thermistance CTN : $12{,}9$ k$\\Omega$ correspond à environ $38$ °C et $14{,}5$ k$\\Omega$ à environ $35$ °C. Son microcontrôleur exécute le programme suivant.\n\n```python\nR = 15.0  # résistance (kΩ)\nif R < 12.9:\n    print(\"trop chaud\")\nelif R > 14.5:\n    print(\"trop froid\")\nelse:\n    print(\"bain prêt\")\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Avec R = 15.0, le programme affiche « trop froid ».",
+      "Une résistance plus petite correspond à une eau plus chaude.",
+      "Le programme déclare le bain prêt entre environ $35$ °C et $38$ °C.",
+      "Le programme mesure directement la température de l'eau.",
+      "Si l'on ajoute de l'eau chaude, la résistance de la thermistance augmente."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Exécuter** : $15{,}0$ n'est pas inférieur à $12{,}9$, mais il est supérieur à $14{,}5$ : le programme affiche « trop froid » (vrai) (figure).\n2. **La CTN** : sa résistance diminue quand la température augmente : une résistance plus petite correspond à une eau plus chaude (vrai) ; ajouter de l'eau chaude fait donc diminuer la résistance (faux).\n3. **Les seuils** : entre $12{,}9$ et $14{,}5$ k$\\Omega$, c'est-à-dire entre $38$ °C et $35$ °C, le programme affiche « bain prêt » (vrai) ; il ne connaît que la résistance, la température vient de l'étalonnage (faux).\n\n::: resultat\nVraies : avec R = 15.0, le programme affiche « trop froid » ; une résistance plus petite correspond à une eau plus chaude ; le bain est déclaré prêt entre environ $35$ °C et $38$ °C.\n:::\n\n::: attention Erreur fréquente\nInverser les tests : pour une CTN, « trop chaud » correspond à une résistance trop petite, et non trop grande.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/c5_corrige.png",
+      "w": 334,
+      "h": 337
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une veilleuse automatique",
+   "intro": "Une épreuve en 8 questions : mesures, lois des mailles et des nœuds, loi d'Ohm, photorésistance et courbe d'étalonnage, et le programme qui commande la veilleuse.",
+   "duree": 25,
+   "parties": [
+    "Intensité, tension et mesures",
+    "Les lois des circuits électriques",
+    "Caractéristique d’un dipôle",
+    "Les capteurs"
+   ],
+   "contexte": "Une veilleuse de chambre d'enfant doit s'allumer toute seule quand la pièce devient sombre. Son circuit de mesure (figure) comporte un générateur de tension $U_G = 5{,}0$ V, un conducteur ohmique de résistance $R = 22$ k$\\Omega$ et une photorésistance (notée LDR), branchés en série.\n\nUn soir, l'ampèremètre indique $0{,}10$ mA et le voltmètre, branché aux bornes de la photorésistance, indique $U_{\\text{LDR}} = 2{,}8$ V.\n\nUn microcontrôleur calcule la résistance de la photorésistance et allume la veilleuse quand l'éclairement est trop faible.",
+   "contexte_figure": {
+    "src": "/quiz/515/ex_enonce.png",
+    "w": 312,
+    "h": 218
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les appareils de mesure",
+     "partie": "Intensité, tension et mesures",
+     "enonce": "Comment l'ampèremètre et le voltmètre sont-ils branchés dans le circuit ?",
+     "choix": [
+      "l'ampèremètre en série, le voltmètre en dérivation aux bornes de la photorésistance",
+      "l'ampèremètre en dérivation, le voltmètre en série avec la photorésistance",
+      "les deux appareils en série",
+      "les deux appareils en dérivation"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'ampèremètre** : il mesure le courant qui le traverse ; on ouvre le circuit pour l'insérer : il est en série (figure).\n2. **Le voltmètre** : ses deux bornes sont reliées aux deux bornes de la photorésistance : il est en dérivation.\n3. **Vérifier** : un ampèremètre en dérivation créerait un court-circuit, et un voltmètre en série empêcherait presque tout courant de passer.\n\n::: resultat\nL'ampèremètre est en série, le voltmètre en dérivation aux bornes de la photorésistance.\n:::\n\n::: attention Erreur fréquente\nInverser les deux branchements : l'ampèremètre, de résistance presque nulle, se met toujours en série ; le voltmètre toujours en dérivation.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x1_corrige.png",
+      "w": 314,
+      "h": 276
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Convertir l'intensité",
+     "partie": "Intensité, tension et mesures",
+     "enonce": "L'intensité mesurée, $0{,}10$ mA, vaut $1{,}0 \\times 10^{-4}$ A.",
+     "reponse": true,
+     "explication": "1. **La conversion** : $1$ mA $= 10^{-3}$ A (figure).\n2. **Calculer** : $0{,}10$ mA $= 0{,}10 \\times 10^{-3}$ A $= 1{,}0 \\times 10^{-4}$ A, soit $0{,}000\\,10$ A.\n3. **Conclure** : l'affirmation est vraie ; c'est cette valeur en ampères qu'il faudra utiliser dans la loi d'Ohm.\n\n::: resultat\nVrai : $0{,}10$ mA $= 1{,}0 \\times 10^{-4}$ A.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $1\\,000$ au lieu de diviser : passer des milliampères aux ampères donne un nombre plus petit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x2_corrige.png",
+      "w": 297,
+      "h": 108
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La tension aux bornes de R",
+     "partie": "Les lois des circuits électriques",
+     "enonce": "À l'aide de la loi des mailles, calculer la tension $U_R$ aux bornes du conducteur ohmique, en volts.",
+     "nature": "nombre",
+     "reponses": [
+      "2,2"
+     ],
+     "tolerance": 0.02,
+     "unite": "V",
+     "placeholder": "U_R",
+     "explication": "1. **La maille** : on la parcourt dans le sens du courant ; $U_G$ est comptée positivement, $U_R$ et $U_{\\text{LDR}}$, flèches en sens contraire, négativement (figure).\n2. **La loi des mailles** : $U_G - U_R - U_{\\text{LDR}} = 0$, donc $U_R = U_G - U_{\\text{LDR}}$.\n3. **Calculer** : $U_R = 5{,}0 - 2{,}8 = 2{,}2$ V.\n\n::: resultat\n$U_R = 2{,}2$ V.\n:::\n\n::: attention Erreur fréquente\nAdditionner les deux tensions ($5{,}0 + 2{,}8 = 7{,}8$ V) : dans un circuit en série, la tension du générateur se partage entre les récepteurs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x3_corrige.png",
+      "w": 312,
+      "h": 268
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Le courant dans la photorésistance",
+     "partie": "Les lois des circuits électriques",
+     "enonce": "Quelle est l'intensité du courant qui traverse la photorésistance ?",
+     "choix": [
+      "$0{,}10$ mA, la même intensité que dans $R$ et dans l'ampèremètre",
+      "$0{,}05$ mA, car le courant se partage entre $R$ et la photorésistance",
+      "$0{,}20$ mA, car le courant s'ajoute d'un dipôle à l'autre",
+      "$0$ mA, car la photorésistance arrête le courant dans le noir"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le circuit** : générateur, ampèremètre, $R$ et photorésistance sont branchés en série ; le voltmètre, en dérivation, n'est traversé par presque aucun courant (figure).\n2. **La loi des nœuds** : aux bornes du voltmètre, le courant ne se partage donc pas ; il ne s'ajoute pas non plus : la même intensité traverse tous les dipôles en série.\n3. **Conclure** : la photorésistance est traversée par $0{,}10$ mA, l'intensité lue sur l'ampèremètre.\n\n::: resultat\n$0{,}10$ mA, la même intensité que dans $R$ et dans l'ampèremètre.\n:::\n\n::: attention Erreur fréquente\nCroire que le courant « s'use » ou se partage le long d'un circuit en série : il ne se partage qu'à un nœud, entre des branches où il circule vraiment.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x4_corrige.png",
+      "w": 312,
+      "h": 258
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La chaîne de la veilleuse",
+     "partie": "Les capteurs",
+     "enonce": "La nuit tombe. Ranger dans l'ordre ce qui se passe jusqu'à l'allumage de la veilleuse.",
+     "etapes": [
+      "l'éclairement de la chambre diminue",
+      "la résistance de la photorésistance augmente",
+      "la tension $U_{\\text{LDR}}$ mesurée à ses bornes augmente",
+      "le programme calcule la résistance et la compare au seuil",
+      "le microcontrôleur allume la veilleuse"
+     ],
+     "explication": "1. **La grandeur physique** : l'éclairement diminue ; la photorésistance, capteur résistif, voit sa résistance augmenter (figure).\n2. **Le signal électrique** : le courant diminue, donc $U_R = R \\times I$ aussi, et $U_{\\text{LDR}} = U_G - U_R$ augmente.\n3. **Le traitement** : le microcontrôleur mesure ce signal, le programme calcule la résistance, la compare au seuil, puis commande la veilleuse.\n\n::: resultat\nÉclairement en baisse → résistance en hausse → tension $U_{\\text{LDR}}$ en hausse → comparaison au seuil → veilleuse allumée.\n:::\n\n::: attention Erreur fréquente\nPlacer le programme avant le capteur : le microcontrôleur ne fait que traiter le signal électrique fourni par le capteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x5_corrige.png",
+      "w": 346,
+      "h": 328
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Loi d'Ohm et résistance de la photorésistance",
+     "partie": "Caractéristique d’un dipôle",
+     "enonce": "On s'intéresse à la caractéristique des deux dipôles. Cocher les affirmations vraies.",
+     "choix": [
+      "La caractéristique du conducteur ohmique est une droite qui passe par l'origine.",
+      "Avec $R$ en ohms et $I$ en milliampères, la loi d'Ohm $U = R \\times I$ donne directement $U_R$ en volts.",
+      "Ce soir-là, le rapport $\\dfrac{U}{I}$ de la photorésistance vaut $28$ k$\\Omega$.",
+      "Plus le courant est grand, plus la résistance du conducteur ohmique est grande.",
+      "Pour $I = 0{,}08$ mA, la tension aux bornes du conducteur ohmique vaudrait $1{,}76$ V."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **La loi d'Ohm** : $U = R \\times I$, une droite qui passe par l'origine (vrai), de pente $R$ fixe, qui ne dépend pas du courant (faux) (figure).\n2. **Les unités** : avec $R$ en ohms, l'intensité doit être en ampères (faux) : $U_R = 22\\,000 \\times 1{,}0 \\times 10^{-4} = 2{,}2$ V, en accord avec la loi des mailles ; pour $0{,}08$ mA, $U_R = 22\\,000 \\times 8 \\times 10^{-5} = 1{,}76$ V (vrai).\n3. **La photorésistance** : $\\dfrac{U_{\\text{LDR}}}{I} = \\dfrac{2{,}8}{1{,}0 \\times 10^{-4}}$ $= 28\\,000\\ \\Omega = 28$ k$\\Omega$ (vrai).\n\n::: resultat\nVraies : la caractéristique du conducteur ohmique est une droite qui passe par l'origine ; la photorésistance a une résistance de $28$ k$\\Omega$ ; pour $0{,}08$ mA, $U_R = 1{,}76$ V.\n:::\n\n::: attention Erreur fréquente\nLaisser l'intensité en milliampères dans $U = R \\times I$ avec $R$ en ohms : le résultat est mille fois trop grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x6_corrige.png",
+      "w": 322,
+      "h": 341
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La courbe d'étalonnage",
+     "partie": "Les capteurs",
+     "enonce": "La figure donne la courbe d'étalonnage de la photorésistance : sa résistance $R$ en fonction de l'éclairement $E$, en lux. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/515/x7_enonce.png",
+      "w": 322,
+      "h": 271
+     },
+     "choix": [
+      "Ce soir-là, avec $28$ k$\\Omega$, l'éclairement de la chambre vaut environ $8$ lux.",
+      "Quand l'éclairement augmente, la résistance de la photorésistance diminue.",
+      "Pour un éclairement de $10$ lux, la résistance vaut environ $24$ k$\\Omega$.",
+      "La photorésistance fournit directement l'éclairement en lux.",
+      "Ce capteur est plus sensible aux forts éclairements qu'aux faibles."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Lire la courbe** : on place $28$ k$\\Omega$ sur l'axe vertical, on rejoint la courbe, puis on descend : $E \\approx 8$ lux (vrai) ; à $10$ lux, on lit $R \\approx 24$ k$\\Omega$ (vrai) (figure).\n2. **Le sens de variation** : la courbe descend : plus il y a de lumière, plus la résistance est faible (vrai). Le capteur fournit une résistance, pas des lux : c'est la courbe qui permet de remonter à l'éclairement (faux).\n3. **La sensibilité** : de $4$ à $8$ lux, $R$ chute d'environ $17$ k$\\Omega$ ; de $40$ à $50$ lux, d'à peine $1{,}3$ k$\\Omega$ : le capteur est plus sensible aux faibles éclairements (faux).\n\n::: resultat\nVraies : avec $28$ k$\\Omega$, l'éclairement vaut environ $8$ lux ; la résistance diminue quand l'éclairement augmente ; à $10$ lux, $R \\approx 24$ k$\\Omega$.\n:::\n\n::: attention Erreur fréquente\nLire la courbe dans le mauvais sens : on part de la résistance mesurée sur l'axe vertical, et l'on obtient l'éclairement sur l'axe horizontal.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x7_corrige.png",
+      "w": 322,
+      "h": 358
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le programme du microcontrôleur",
+     "partie": "Les capteurs",
+     "enonce": "Le microcontrôleur exécute le programme suivant.\n\n```python\nU = 2.8    # tension (V)\nI = 0.10   # intensité (mA)\nR = U / I  # résistance (kΩ)\nif R > 24:\n    print(\"veilleuse allumée\")\nelse:\n    print(\"veilleuse éteinte\")\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Le programme calcule la résistance de la photorésistance, en kilohms.",
+      "Ce soir-là, il affiche « veilleuse allumée ».",
+      "Si l'on allume la lumière de la chambre, la résistance diminue et le programme affiche « veilleuse éteinte ».",
+      "Le programme mesure directement l'éclairement de la chambre.",
+      "Avec U = 2.0 et I = 0.12, la veilleuse s'allumerait."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Le calcul** : `R = U / I`, une tension en volts divisée par une intensité en milliampères, donne la résistance en kilohms : $\\dfrac{2{,}8}{0{,}10} = 28$ k$\\Omega$ (vrai) (figure).\n2. **La décision** : $28 > 24$, le programme affiche « veilleuse allumée » (vrai) ; si la lumière s'allume, la résistance passe sous $24$ k$\\Omega$ et la veilleuse s'éteint (vrai).\n3. **Les autres cas** : avec `U = 2.0` et `I = 0.12`, $R \\approx 16{,}7$ k$\\Omega < 24$ : la veilleuse reste éteinte (faux) ; le programme ne connaît que $U$ et $I$, l'éclairement est lu sur la courbe d'étalonnage (faux).\n\n::: resultat\nVraies : le programme calcule la résistance en kilohms ; ce soir-là, il affiche « veilleuse allumée » ; si la lumière s'allume, il affiche « veilleuse éteinte ».\n:::\n\n::: attention Erreur fréquente\nInverser le sens du test : une grande résistance correspond à une chambre sombre ; c'est quand $R$ dépasse le seuil qu'il faut allumer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/515/x8_corrige.png",
+      "w": 325,
+      "h": 281
+     }
+    }
+   ]
+  }
+ ]
+}

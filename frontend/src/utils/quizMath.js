@@ -239,7 +239,13 @@ export function versTex(n) {
       return `${versTex(n.a)}${chiffreApres ? '\\times ' : ''}${versTex(n.b)}`
     }
     case '/': return `\\dfrac{${versTex(sansParentheses(n.a))}}{${versTex(sansParentheses(n.b))}}`
-    case '^': return `${versTex(n.a)}^{${versTex(sansParentheses(n.b))}}`
+    case '^': {
+      // Exposant : fraction en petit (\frac), et e^{-π/4} plutôt que e^{(−π)/4}
+      const ex = sansParentheses(n.b)
+      const neg = ex.op === '/' && sansParentheses(ex.a).op === 'neg'
+      const corps = neg ? `-\\frac{${versTex(sansParentheses(sansParentheses(ex.a).a))}}{${versTex(sansParentheses(ex.b))}}` : versTex(ex)
+      return `${versTex(n.a)}^{${corps.replaceAll('\\dfrac', '\\frac')}}`
+    }
     default: return ''
   }
 }

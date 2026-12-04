@@ -1,0 +1,577 @@
+{
+ "notion": 571,
+ "titre": "Automatismes : évolutions, calcul, graphiques et probabilités",
+ "parties": [
+  "Évolutions et taux",
+  "Calcul numérique et algébrique",
+  "Fonctions et représentations graphiques",
+  "Statistiques",
+  "Probabilités conditionnelles",
+  "Les automatismes de Seconde à entretenir",
+  "Réussir les questions à réponses courtes"
+ ],
+ "quiz": [
+  {
+   "titre": "Évolutions et calcul",
+   "intro": "Appliquer une hausse, évolutions successives, retrouver une valeur initiale, factoriser, produit nul et signes.",
+   "duree": 8,
+   "parties": [
+    "Évolutions et taux",
+    "Calcul numérique et algébrique"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Appliquer une hausse",
+     "partie": "Évolutions et taux",
+     "enonce": "Un casque audio à $45$ € augmente de $12\\,\\%$. Son nouveau prix est :",
+     "choix": [
+      "$50{,}40$ €",
+      "$57$ €",
+      "$5{,}40$ €",
+      "$39{,}60$ €"
+     ],
+     "bonne": 0,
+     "explication": "1. **Coefficient** : une hausse de $12\\,\\%$ correspond à $c = 1 + \\dfrac{12}{100} = 1{,}12$.\n2. **Valeur finale** : $45 \\times 1{,}12 = 45 + 45 \\times 0{,}12$ $= 45 + 5{,}40 = 50{,}40$ € (figure).\n3. **Les autres réponses** : $57$ € ajoute $12$ € au lieu de $12\\,\\%$ ; $5{,}40$ € n'est que le montant de la hausse ; $39{,}60$ € correspond à une baisse de $12\\,\\%$.\n\n::: resultat\nLe nouveau prix est $50{,}40$ €.\n:::\n\n::: attention Erreur fréquente\nAjouter le pourcentage comme un nombre d'euros ($45 + 12$) : $12\\,\\%$ de $45$ €, c'est $0{,}12 \\times 45 = 5{,}40$ €.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/a1_corrige.png",
+      "w": 264,
+      "h": 234
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Évolutions successives",
+     "partie": "Évolutions et taux",
+     "enonce": "Une baisse de $40\\,\\%$ suivie d'une hausse de $40\\,\\%$ ramène un prix à sa valeur de départ.",
+     "reponse": false,
+     "explication": "1. **Coefficients** : baisse de $40\\,\\%$ : $\\times 0{,}6$ ; hausse de $40\\,\\%$ : $\\times 1{,}4$.\n2. **Évolution globale** : $0{,}6 \\times 1{,}4 = 0{,}84$ : le prix est multiplié par $0{,}84$, c'est une baisse de $16\\,\\%$.\n3. **Sur $100$ €** (figure) : $100 \\to 60 \\to 84$ € ; la hausse de $40\\,\\%$ porte sur $60$ €, une base plus petite : elle ne compense pas la baisse.\n\n::: resultat\nFaux : globalement, le prix baisse de $16\\,\\%$, car $0{,}6 \\times 1{,}4 = 0{,}84$.\n:::\n\n::: attention Erreur fréquente\nAjouter les taux ($-40\\,\\% + 40\\,\\% = 0$) : les taux successifs ne s'ajoutent pas, on **multiplie** les coefficients.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/a2_corrige.png",
+      "w": 315,
+      "h": 202
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Retrouver une valeur initiale",
+     "partie": "Évolutions et taux",
+     "enonce": "Après une baisse de $15\\,\\%$, une trottinette coûte $255$ €. Quel était son prix avant la baisse ?",
+     "nature": "nombre",
+     "reponses": [
+      "300"
+     ],
+     "placeholder": "un prix",
+     "unite": "€",
+     "explication": "1. **Coefficient** : une baisse de $15\\,\\%$ correspond à $c = 1 - 0{,}15 = 0{,}85$ : prix de départ $\\times 0{,}85 = 255$.\n2. **Valeur initiale** : on **divise** par le coefficient : $\\dfrac{255}{0{,}85} = \\dfrac{25\\,500}{85} = 300$ €.\n3. **Contrôle** (figure) : $300 \\times 0{,}85 = 255$ : on retrouve bien le prix après la baisse.\n\n::: resultat\nLa trottinette coûtait $300$ € avant la baisse.\n:::\n\n::: attention Erreur fréquente\nAugmenter $255$ € de $15\\,\\%$ ($255 \\times 1{,}15 = 293{,}25$ €) : les $15\\,\\%$ portent sur le prix de départ, pas sur le prix final ; on divise par $0{,}85$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/a3_corrige.png",
+      "w": 247,
+      "h": 124
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Factoriser",
+     "partie": "Calcul numérique et algébrique",
+     "enonce": "Associer chaque expression à son écriture factorisée.",
+     "gauche": [
+      "$x^2 - 49$",
+      "$x^2 + 14x + 49$",
+      "$x^2 - 7x$",
+      "$4x^2 - 28x + 49$"
+     ],
+     "droite": [
+      "$(x - 7)(x + 7)$",
+      "$(x + 7)^2$",
+      "$x(x - 7)$",
+      "$(2x - 7)^2$"
+     ],
+     "explication": "1. **Différence de deux carrés** : $x^2 - 49 = x^2 - 7^2 = (x - 7)(x + 7)$.\n2. **Carré d'une somme** : $x^2 + 14x + 49$ $= x^2 + 2 \\times x \\times 7 + 7^2$ $= (x + 7)^2$ ; la figure découpe un carré de côté $x + 7$ en $x^2$, deux rectangles $7x$ et un carré $49$.\n3. **Facteur commun** : $x^2 - 7x = x \\times x - 7 \\times x = x(x - 7)$.\n4. **Carré d'une différence** : $4x^2 - 28x + 49$ $= (2x)^2 - 2 \\times 2x \\times 7 + 7^2$ $= (2x - 7)^2$.\n\n::: resultat\n$x^2 - 49 = (x - 7)(x + 7)$ ; $x^2 + 14x + 49 = (x + 7)^2$ ; $x^2 - 7x = x(x - 7)$ ; $4x^2 - 28x + 49 = (2x - 7)^2$.\n:::\n\n::: attention Erreur fréquente\nOublier le double produit : $(x + 7)^2 = x^2 + 14x + 49$, et non $x^2 + 49$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/a4_corrige.png",
+      "w": 288,
+      "h": 254
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Produit nul et signes",
+     "partie": "Calcul numérique et algébrique",
+     "enonce": "Cocher les affirmations justes ($x$ désigne un réel).",
+     "choix": [
+      "L'équation $(x + 2)(5 - x) = 0$ a pour solutions $-2$ et $5$",
+      "L'équation $x^2 = 9x$ a pour seule solution $9$",
+      "$-4x + 8$ est strictement positif pour $x \\lt 2$",
+      "$(x - 1)(x - 6)$ est strictement négatif pour $x \\in {]1\\,;6[}$",
+      "$-(x + 3)(x - 2)$ est strictement positif à l'extérieur de $-3$ et $2$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Produit nul** : $(x + 2)(5 - x) = 0 \\iff x + 2 = 0$ ou $5 - x = 0 \\iff x = -2$ ou $x = 5$ : juste.\n2. **Ne pas diviser par $x$** : $x^2 = 9x \\iff x(x - 9) = 0 \\iff x = 0$ ou $x = 9$ : « seule solution $9$ » est faux.\n3. **Premier degré** : $-4x + 8$ s'annule en $2$ et $a = -4 \\lt 0$ : il est négatif à droite de $2$, positif à gauche : juste.\n4. **Second degré factorisé** : $(x - 1)(x - 6)$ a le signe de $a = 1$ à l'extérieur des racines et le signe contraire entre elles : négatif sur ${]1\\,;6[}$ (tableau de la figure) : juste.\n5. **Le signe de $a$** : pour $-(x + 3)(x - 2)$, $a = -1$ : l'expression est **négative** à l'extérieur de $-3$ et $2$ : faux.\n\n::: resultat\nJustes : les solutions $-2$ et $5$ ; $-4x + 8 \\gt 0$ pour $x \\lt 2$ ; $(x - 1)(x - 6) \\lt 0$ sur ${]1\\,;6[}$.\n:::\n\n::: attention Erreur fréquente\nDiviser les deux membres de $x^2 = 9x$ par $x$ : on perd la solution $x = 0$ ; on factorise, puis on applique la règle du produit nul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/a5_corrige.png",
+      "w": 308,
+      "h": 181
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Graphiques et statistiques",
+   "intro": "Résoudre graphiquement, signe et variations, coefficient directeur, diagramme en boîte, moyenne.",
+   "duree": 8,
+   "parties": [
+    "Fonctions et représentations graphiques",
+    "Statistiques"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Résoudre graphiquement",
+     "partie": "Fonctions et représentations graphiques",
+     "enonce": "La courbe ci-dessous représente une fonction $g$ définie sur $[-4\\,;2]$. Les solutions de l'équation $g(x) = 2$ sont :",
+     "figure": {
+      "src": "/quiz/571/b1_enonce.png",
+      "w": 322,
+      "h": 244
+     },
+     "choix": [
+      "$-3$ et $1$",
+      "$-1$",
+      "$2$",
+      "$-2$ et $7$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La droite d'équation $y = 2$** : on trace cette droite horizontale (figure).\n2. **Points d'intersection** avec la courbe : $(-3\\,;2)$ et $(1\\,;2)$.\n3. **Solutions** : ce sont les **abscisses** de ces points : $-3$ et $1$.\n\n::: resultat\n$\\mathcal{S} = \\{-3\\,;1\\}$.\n:::\n\n::: attention Erreur fréquente\nRépondre par une ordonnée (« $2$ ») ou par l'abscisse du point le plus bas : les solutions de $g(x) = k$ sont les **abscisses** des points de la courbe situés sur la droite $y = k$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/b1_corrige.png",
+      "w": 322,
+      "h": 273
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Signe et variations",
+     "partie": "Fonctions et représentations graphiques",
+     "enonce": "On reprend la fonction $g$ de la question 1 (même courbe). Sur l'intervalle $[-1\\,;0]$, $g$ est croissante **et** $g(x)$ est négatif.",
+     "figure": {
+      "src": "/quiz/571/b1_enonce.png",
+      "w": 322,
+      "h": 244
+     },
+     "reponse": true,
+     "explication": "1. **Variations** : de $x = -1$ à $x = 0$, la courbe monte, de $-2$ à $-1$ : $g$ est croissante sur $[-1\\,;0]$.\n2. **Signe** : sur cet intervalle, la courbe est **au-dessous** de l'axe des abscisses : $g(x)$ est négatif (figure).\n3. **Les deux à la fois** : le signe se lit par rapport à l'axe des abscisses, les variations en parcourant la courbe de gauche à droite ; une fonction peut être croissante et négative.\n\n::: resultat\nVrai : sur $[-1\\,;0]$, $g$ croît de $-2$ à $-1$ en restant négative.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fonction croissante est forcément positive : ici la courbe monte, mais elle reste sous l'axe des abscisses.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/b2_corrige.png",
+      "w": 328,
+      "h": 296
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Coefficient directeur",
+     "partie": "Fonctions et représentations graphiques",
+     "enonce": "Calculer le coefficient directeur de la droite passant par $A(-2\\,;7)$ et $B(4\\,;-2)$.",
+     "nature": "nombre",
+     "reponses": [
+      "-1,5"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Formule** : $m = \\dfrac{y_B - y_A}{x_B - x_A}$.\n2. **Calcul** : $m = \\dfrac{-2 - 7}{4 - (-2)} = \\dfrac{-9}{6} = -\\dfrac{3}{2}$ $= -1{,}5$.\n3. **Lecture** (figure) : de $A$ à $B$, on avance de $6$ et on descend de $9$ ; la droite descend, donc $m$ est négatif.\n\n::: resultat\n$m = -\\dfrac{3}{2} = -1{,}5$.\n:::\n\n::: attention Erreur fréquente\nInverser le quotient ($\\dfrac{6}{-9} = -\\dfrac{2}{3}$) : en haut, la différence des **ordonnées** ; en bas, celle des **abscisses**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/b3_corrige.png",
+      "w": 282,
+      "h": 287
+     }
+    },
+    {
+     "id": "b4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Lire un diagramme en boîte",
+     "partie": "Statistiques",
+     "enonce": "Le diagramme en boîte ci-dessous résume les temps de trajet, en minutes, des $80$ salariés d'une entreprise. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/571/b4_enonce.png",
+      "w": 325,
+      "h": 90
+     },
+     "choix": [
+      "La médiane vaut $20$ minutes",
+      "L'écart interquartile vaut $16$ minutes",
+      "Au moins $75\\,\\%$ des salariés mettent au plus $28$ minutes",
+      "L'étendue vaut $45$ minutes",
+      "Un quart des salariés mettent plus de $45$ minutes"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Lecture** (figure) : minimum $5$ ; $Q_1 = 12$ ; médiane $20$ ; $Q_3 = 28$ ; maximum $45$.\n2. **Médiane** : $20$ minutes : juste.\n3. **Écart interquartile** : $Q_3 - Q_1 = 28 - 12 = 16$ minutes : juste.\n4. **Troisième quartile** : au moins $75\\,\\%$ des valeurs sont inférieures ou égales à $Q_3 = 28$ : juste.\n5. **Étendue et maximum** : l'étendue vaut $45 - 5 = 40$ minutes, et non $45$ : faux ; $45$ est le maximum, personne ne met plus de $45$ minutes : faux.\n\n::: resultat\nJustes : la médiane vaut $20$ ; l'écart interquartile vaut $16$ ; au moins $75\\,\\%$ des salariés mettent au plus $28$ minutes.\n:::\n\n::: attention Erreur fréquente\nPrendre le maximum pour l'étendue : l'étendue est l'écart maximum $-$ minimum.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/b4_corrige.png",
+      "w": 325,
+      "h": 187
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Moyenne",
+     "partie": "Statistiques",
+     "enonce": "La moyenne de $5$ notes vaut $11$. On ajoute une sixième note, $17$. Quelle est la nouvelle moyenne ?",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Somme des $5$ notes** : moyenne $\\times$ effectif $= 11 \\times 5 = 55$.\n2. **Nouvelle somme** : $55 + 17 = 72$, pour $6$ notes.\n3. **Nouvelle moyenne** : $\\dfrac{72}{6} = 12$. Sur la figure, l'excédent $17 - 11 = 6$ se répartit sur les $6$ notes : $+1$ chacune.\n\n::: resultat\nLa nouvelle moyenne vaut $12$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne de $11$ et $17$ ($14$) : la note $17$ ne compte que pour une note sur six, pas pour la moitié.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/b5_corrige.png",
+      "w": 306,
+      "h": 215
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Probabilités, Seconde et réponses courtes",
+   "intro": "Tableau croisé, arbre pondéré, proportion de proportion, démarche d'une question à réponse courte, contrôler un résultat.",
+   "duree": 8,
+   "parties": [
+    "Probabilités conditionnelles",
+    "Les automatismes de Seconde à entretenir",
+    "Réussir les questions à réponses courtes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Tableau croisé",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "Un zoo interroge $250$ visiteurs : abonnés ($A$) ou non, venus en train ($T$) ou non.\n\n| | $T$ | $\\overline{T}$ | Total |\n|---|---|---|---|\n| $A$ | $30$ | $70$ | $100$ |\n| $\\overline{A}$ | $20$ | $130$ | $150$ |\n| Total | $50$ | $200$ | $250$ |\n\nOn choisit un visiteur au hasard. La probabilité qu'un visiteur **venu en train** soit abonné vaut :",
+     "choix": [
+      "$0{,}6$",
+      "$0{,}3$",
+      "$0{,}12$",
+      "$0{,}2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition** : « parmi les visiteurs venus en train » : on se place dans la colonne $T$, soit $50$ visiteurs (figure).\n2. **Calcul** : $P_T(A) = \\dfrac{30}{50} = 0{,}6$.\n3. **Les pièges** : $\\dfrac{30}{100} = 0{,}3$ est $P_A(T)$ (parmi les abonnés) ; $\\dfrac{30}{250} = 0{,}12$ est $P(A \\cap T)$ ; $\\dfrac{50}{250} = 0{,}2$ est $P(T)$.\n\n::: resultat\n$P_T(A) = \\dfrac{30}{50} = 0{,}6$.\n:::\n\n::: attention Erreur fréquente\nDiviser par l'effectif total ou par celui de $A$ : pour $P_T(A)$, on divise par l'effectif de la condition $T$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/c1_corrige.png",
+      "w": 332,
+      "h": 196
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Arbre pondéré",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "À l'aide de l'arbre pondéré ci-dessous, calculer $P(B)$.",
+     "figure": {
+      "src": "/quiz/571/c2_enonce.png",
+      "w": 209,
+      "h": 128
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0,3"
+     ],
+     "placeholder": "un nombre décimal",
+     "explication": "1. **Chemins qui mènent à $B$** : $A$ puis $B$, et $\\overline{A}$ puis $B$ (figure).\n2. **Produits le long des chemins** : $P(A \\cap B) = 0{,}8 \\times 0{,}35 = 0{,}28$ et $P(\\overline{A} \\cap B) = 0{,}2 \\times 0{,}1 = 0{,}02$.\n3. **Somme** : $P(B) = 0{,}28 + 0{,}02 = 0{,}3$.\n\n::: resultat\n$P(B) = 0{,}3$.\n:::\n\n::: attention Erreur fréquente\nAjouter les probabilités conditionnelles ($0{,}35 + 0{,}1 = 0{,}45$) : on additionne les probabilités des **chemins**, chacune obtenue par un produit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/c2_corrige.png",
+      "w": 242,
+      "h": 157
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Proportion de proportion",
+     "partie": "Les automatismes de Seconde à entretenir",
+     "enonce": "Dans une ville, $60\\,\\%$ des habitants possèdent un vélo et, parmi eux, $35\\,\\%$ l'utilisent pour aller travailler. Quelle proportion des habitants va travailler à vélo ?",
+     "choix": [
+      "$21\\,\\%$",
+      "$95\\,\\%$",
+      "$25\\,\\%$",
+      "$58{,}3\\,\\%$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Proportion de proportion** : $35\\,\\%$ de $60\\,\\%$ des habitants, c'est $0{,}35 \\times 0{,}6$.\n2. **Calcul** : $0{,}35 \\times 0{,}6 = 0{,}21$, soit $21\\,\\%$ des habitants (figure : $35\\,\\%$ de la bande des $60\\,\\%$).\n3. **Contrôle** : le résultat est plus petit que $35\\,\\%$ et que $60\\,\\%$, ce qui est logique pour une partie d'une partie.\n\n::: resultat\n$21\\,\\%$ des habitants vont travailler à vélo.\n:::\n\n::: attention Erreur fréquente\nAjouter ($95\\,\\%$) ou soustraire ($25\\,\\%$) les pourcentages, ou les diviser ($58{,}3\\,\\%$) : une proportion d'une proportion se calcule par un **produit**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/c3_corrige.png",
+      "w": 298,
+      "h": 178
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Une question à réponse courte",
+     "partie": "Réussir les questions à réponses courtes",
+     "enonce": "Question à réponse courte : « Un prix augmente deux fois de $10\\,\\%$, puis baisse de $20\\,\\%$. Donner l'évolution globale en pourcentage. » Remettre la démarche dans l'ordre.",
+     "etapes": [
+      "Repérer la forme attendue : un pourcentage d'évolution",
+      "Traduire chaque évolution par un coefficient : $1{,}1$ ; $1{,}1$ ; $0{,}8$",
+      "Multiplier : $1{,}1 \\times 1{,}1 \\times 0{,}8 = 1{,}21 \\times 0{,}8$ $= 0{,}968$",
+      "Contrôler : $0{,}968 \\lt 1$, le prix a baissé, d'un peu plus de $3\\,\\%$",
+      "Écrire le résultat : baisse de $3{,}2\\,\\%$"
+     ],
+     "explication": "1. **Lire** : on attend un pourcentage, avec son sens (hausse ou baisse).\n2. **Coefficients** : $+10\\,\\%$ : $\\times 1{,}1$ ; $-20\\,\\%$ : $\\times 0{,}8$.\n3. **Produit** : $1{,}1^2 = 1{,}21$, puis $1{,}21 \\times 0{,}8 = 0{,}968$ ; sur $100$ € : $100 \\to 110 \\to 121 \\to 96{,}8$ (figure).\n4. **Contrôle et réponse** : $0{,}968 - 1 = -0{,}032$ : c'est une baisse de $3{,}2\\,\\%$.\n\n::: resultat\nForme attendue, puis coefficients, puis produit $0{,}968$, puis contrôle, puis réponse : baisse de $3{,}2\\,\\%$.\n:::\n\n::: attention Erreur fréquente\nAjouter les taux ($10 + 10 - 20 = 0$) et conclure que le prix n'a pas changé.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/c4_corrige.png",
+      "w": 313,
+      "h": 104
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Contrôler un résultat",
+     "partie": "Réussir les questions à réponses courtes",
+     "enonce": "Un élève a rendu ces résultats. Cocher ceux qu'un simple contrôle (bornes, signe, sens) permet de **rejeter** sans refaire le calcul.",
+     "choix": [
+      "Une probabilité égale à $1{,}3$",
+      "Un prix de $50$ € qui vaut $65$ € après une baisse de $30\\,\\%$",
+      "La moyenne des notes $8$, $11$ et $14$ égale à $11$",
+      "Un coefficient directeur égal à $1$ pour la droite passant par $(0\\,;5)$ et $(3\\,;2)$",
+      "$-4$ est une solution de l'équation $x^2 = 16$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Bornes** : une probabilité est toujours comprise entre $0$ et $1$ : $1{,}3$ est impossible.\n2. **Sens d'une évolution** : après une baisse, le prix diminue ; $65$ € est impossible (le bon résultat est $50 \\times 0{,}7 = 35$ €).\n3. **Sens d'une droite** : de $(0\\,;5)$ à $(3\\,;2)$, la droite descend (figure), donc $m \\lt 0$ ; $m = 1$ est impossible (en fait $m = \\dfrac{2 - 5}{3 - 0} = -1$).\n4. **Les deux autres résultats sont justes** : $\\dfrac{8 + 11 + 14}{3} = \\dfrac{33}{3} = 11$ ; $(-4)^2 = 16$.\n\n::: resultat\nÀ rejeter : la probabilité $1{,}3$ ; le prix de $65$ € après une baisse ; le coefficient directeur $1$.\n:::\n\n::: attention Erreur fréquente\nRendre un résultat sans le relire : un contrôle de bornes, de signe ou de sens prend quelques secondes et évite les erreurs grossières.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/c5_corrige.png",
+      "w": 314,
+      "h": 262
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la salle d'escalade",
+   "intro": "Une épreuve en 8 questions, sans calculatrice : évolutions, taux réciproque, diagramme en barres, arbre pondéré et signe d'un produit.",
+   "duree": 30,
+   "parties": [
+    "Évolutions et taux",
+    "Calcul numérique et algébrique",
+    "Statistiques",
+    "Probabilités conditionnelles"
+   ],
+   "contexte": "Une salle d'escalade fait le point sur son activité.\n\n- Le prix d'une séance est passé de $12$ € à $15$ €.\n- La salle a accueilli $2\\,500$ grimpeurs en 2026.\n- On a demandé à $50$ grimpeurs combien de séances ils ont faites en janvier : le diagramme en barres (figure) donne les réponses.\n- Parmi tous les grimpeurs, $40\\,\\%$ ont la carte annuelle ; $60\\,\\%$ des titulaires de la carte viennent plus d'une fois par semaine, contre $10\\,\\%$ des autres.\n\nOn choisit un grimpeur au hasard ; on note $C$ : « il a la carte annuelle » et $S$ : « il vient plus d'une fois par semaine ».",
+   "contexte_figure": {
+    "src": "/quiz/571/ex_enonce.png",
+    "w": 349,
+    "h": 209
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Taux d'évolution",
+     "partie": "Évolutions et taux",
+     "enonce": "Le prix de la séance est passé de $12$ € à $15$ €. Son taux d'évolution est :",
+     "choix": [
+      "$+25\\,\\%$",
+      "$+3\\,\\%$",
+      "$+20\\,\\%$",
+      "$+15\\,\\%$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule** : $t = \\dfrac{V_1 - V_0}{V_0} = \\dfrac{15 - 12}{12} = \\dfrac{3}{12}$ $= 0{,}25$.\n2. **Coefficient** : $\\dfrac{15}{12} = 1{,}25 = 1 + 0{,}25$ : c'est une hausse de $25\\,\\%$ (figure).\n3. **Les pièges** : $+3\\,\\%$ confond la hausse en euros et le pourcentage ; $\\dfrac{3}{15} = 20\\,\\%$ divise par la valeur d'arrivée.\n\n::: resultat\nLe prix a augmenté de $25\\,\\%$.\n:::\n\n::: attention Erreur fréquente\nDiviser par la nouvelle valeur ($15$) : un taux d'évolution se calcule toujours par rapport à la valeur de **départ**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x1_corrige.png",
+      "w": 300,
+      "h": 214
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Taux réciproque",
+     "partie": "Évolutions et taux",
+     "enonce": "De quel pourcentage faudrait-il baisser le prix de $15$ € pour revenir à $12$ € ?",
+     "nature": "nombre",
+     "reponses": [
+      "20"
+     ],
+     "placeholder": "un pourcentage",
+     "unite": "%",
+     "explication": "1. **Coefficient nécessaire** : $\\dfrac{12}{15} = 0{,}8$, c'est aussi $\\dfrac{1}{1{,}25}$.\n2. **Taux réciproque** : $t' = 0{,}8 - 1 = -0{,}2$.\n3. **Conclusion** : une baisse de $20\\,\\%$ ramène à $12$ € ; contrôle : $15 \\times 0{,}8 = 12$ (figure).\n\n::: resultat\nIl faudrait une baisse de $20\\,\\%$.\n:::\n\n::: attention Erreur fréquente\nRépondre $25\\,\\%$ : la baisse porte sur $15$ €, une base plus grande que $12$ € ; le taux réciproque de $+25\\,\\%$ est $-20\\,\\%$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x2_corrige.png",
+      "w": 233,
+      "h": 110
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Deux hausses successives",
+     "partie": "Évolutions et taux",
+     "enonce": "Si la fréquentation augmente de $8\\,\\%$ par an pendant deux ans, combien de grimpeurs la salle accueillera-t-elle en 2028 ?",
+     "nature": "nombre",
+     "reponses": [
+      "2916"
+     ],
+     "placeholder": "un nombre entier",
+     "unite": "grimpeurs",
+     "explication": "1. **Coefficients** : chaque année, $\\times 1{,}08$ ; sur deux ans, $\\times 1{,}08^2 = 1{,}1664$.\n2. **Calcul** : $2\\,500 \\times 1{,}1664 = 2\\,916$.\n3. **Pas à pas** (figure) : $2\\,500 \\times 1{,}08 = 2\\,700$, puis $2\\,700 \\times 1{,}08 = 2\\,916$.\n\n::: resultat\nLa salle accueillera $2\\,916$ grimpeurs en 2028.\n:::\n\n::: attention Erreur fréquente\nAjouter les taux ($+16\\,\\%$, soit $2\\,900$) : la seconde hausse porte sur $2\\,700$, pas sur $2\\,500$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x3_corrige.png",
+      "w": 282,
+      "h": 104
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Médiane",
+     "partie": "Statistiques",
+     "enonce": "D'après le diagramme en barres de l'énoncé, la médiane du nombre de séances des $50$ grimpeurs interrogés est :",
+     "choix": [
+      "$3$",
+      "$3{,}12$",
+      "$14$",
+      "$2{,}5$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Effectif** : $6 + 10 + 14 + 12 + 8 = 50$, pair : la médiane est la moyenne de la $25^{\\mathrm{e}}$ et de la $26^{\\mathrm{e}}$ valeur de la série rangée.\n2. **Effectifs cumulés** (figure) : $6$, puis $16$, puis $30$ : les valeurs de rang $17$ à $30$ valent $3$, donc la $25^{\\mathrm{e}}$ et la $26^{\\mathrm{e}}$ aussi.\n3. **Médiane** : $3$ séances. Les pièges : $3{,}12$ est la moyenne, $14$ est un effectif.\n\n::: resultat\nLa médiane vaut $3$ séances.\n:::\n\n::: attention Erreur fréquente\nPrendre la valeur de la plus haute barre ($14$ est un **effectif**, pas une valeur) ou confondre médiane et moyenne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x4_corrige.png",
+      "w": 349,
+      "h": 291
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Fréquence",
+     "partie": "Statistiques",
+     "enonce": "Quelle proportion des $50$ grimpeurs interrogés a fait au moins $4$ séances en janvier ? Répondre en pourcentage.",
+     "nature": "nombre",
+     "reponses": [
+      "40"
+     ],
+     "placeholder": "un pourcentage",
+     "unite": "%",
+     "explication": "1. **Au moins $4$** : $4$ ou $5$ séances, soit $12 + 8 = 20$ grimpeurs (barres vertes de la figure).\n2. **Fréquence** : $\\dfrac{20}{50} = 0{,}4$.\n3. **Pourcentage** : $0{,}4 = 40\\,\\%$.\n\n::: resultat\n$40\\,\\%$ des grimpeurs interrogés ont fait au moins $4$ séances.\n:::\n\n::: attention Erreur fréquente\nNe compter que la barre « $4$ séances » : « au moins $4$ » signifie $4$ **ou plus**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x5_corrige.png",
+      "w": 349,
+      "h": 268
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Probabilités totales",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "La probabilité $P(S)$ qu'un grimpeur choisi au hasard vienne plus d'une fois par semaine vaut :",
+     "choix": [
+      "$0{,}3$",
+      "$0{,}7$",
+      "$0{,}24$",
+      "$0{,}35$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Arbre** (figure) : $P(C) = 0{,}4$, $P_C(S) = 0{,}6$ ; $P(\\overline{C}) = 0{,}6$, $P_{\\overline{C}}(S) = 0{,}1$.\n2. **Chemins vers $S$** : $P(C \\cap S) = 0{,}4 \\times 0{,}6 = 0{,}24$ et $P(\\overline{C} \\cap S) = 0{,}6 \\times 0{,}1 = 0{,}06$.\n3. **Somme** : $P(S) = 0{,}24 + 0{,}06 = 0{,}3$.\n\n::: resultat\n$P(S) = 0{,}3$.\n:::\n\n::: attention Erreur fréquente\nAjouter $0{,}6 + 0{,}1 = 0{,}7$ : ce sont des probabilités conditionnelles ; on ajoute les probabilités des chemins.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x6_corrige.png",
+      "w": 242,
+      "h": 157
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Inverser le conditionnement",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "On choisit un grimpeur qui vient plus d'une fois par semaine. Quelle est la probabilité qu'il ait la carte annuelle ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,8"
+     ],
+     "placeholder": "un nombre décimal",
+     "explication": "1. **Ce que l'on cherche** : $P_S(C)$, la condition est $S$.\n2. **Formule** : $P_S(C) = \\dfrac{P(C \\cap S)}{P(S)} = \\dfrac{0{,}24}{0{,}3} = 0{,}8$.\n3. **Sur $100$ grimpeurs** (figure) : $30$ viennent plus d'une fois par semaine, dont $24$ ont la carte : $\\dfrac{24}{30} = 0{,}8$.\n\n::: resultat\n$P_S(C) = 0{,}8$.\n:::\n\n::: attention Erreur fréquente\nRépondre $P_C(S) = 0{,}6$ : « parmi ceux qui viennent souvent » place la condition sur $S$, pas sur $C$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x7_corrige.png",
+      "w": 218,
+      "h": 300
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Signe d'un produit",
+     "partie": "Calcul numérique et algébrique",
+     "enonce": "Le bénéfice mensuel de la salle, en centaines d'euros, dépend du prix $x$ d'une séance (en euros) : $B(x) = -(x - 8)(x - 20)$ pour $x \\in [5\\,;25]$. Cocher les affirmations justes.",
+     "choix": [
+      "$B(x) = 0$ pour $x = 8$ ou $x = 20$",
+      "$B(x) \\gt 0$ pour $x \\in {]8\\,;20[}$",
+      "$B(x) \\gt 0$ pour $x \\lt 8$",
+      "Sous forme développée, $B(x) = -x^2 + 28x - 160$",
+      "$B(12) = 48$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Produit nul** : $B(x) = 0 \\iff x - 8 = 0$ ou $x - 20 = 0 \\iff x = 8$ ou $x = 20$ : juste.\n2. **Signe** : $a = -1 \\lt 0$ : $B(x)$ est négatif à l'extérieur des racines et positif entre elles (figure) : $B(x) \\gt 0$ sur ${]8\\,;20[}$ est juste ; pour $x \\lt 8$, $B(x) \\lt 0$ : faux.\n3. **Développer** : $(x - 8)(x - 20) = x^2 - 28x + 160$, donc $B(x) = -x^2 + 28x - 160$ : juste.\n4. **Calculer** : $B(12) = -(12 - 8)(12 - 20)$ $= -4 \\times (-8) = 32$, et non $48$ : faux.\n\n::: resultat\nJustes : $B$ s'annule en $8$ et en $20$ ; $B(x) \\gt 0$ sur ${]8\\,;20[}$ ; $B(x) = -x^2 + 28x - 160$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe « $-$ » devant le produit : il change le signe de $B(x)$ sur chaque intervalle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/571/x8_corrige.png",
+      "w": 296,
+      "h": 210
+     }
+    }
+   ]
+  }
+ ]
+}

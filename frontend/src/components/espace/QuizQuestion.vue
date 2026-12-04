@@ -80,7 +80,7 @@
           ref="champ"
           v-model="saisie"
           type="text"
-          inputmode="text"
+          :inputmode="q.clavier === 'simple' ? 'decimal' : 'text'"
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
@@ -253,6 +253,11 @@ const TOUCHES_NOMBRE = [
   { l: 'a<sup>n</sup>', v: '^', a: 'puissance' },
   { l: '/', v: '/', a: 'divisé par' }
 ]
+// De la 6e au CE1 (clavier « simple », ajouté par construire_quiz.py) : seulement la virgule et la barre de fraction
+const TOUCHES_SIMPLES = [
+  { l: ',', v: ',', a: 'virgule' },
+  { l: '/', v: '/', a: 'barre de fraction' }
+]
 const BRAVOS = ['Bonne réponse !', 'Exact !', 'Bravo !', 'Parfait !', 'Bien vu !']
 
 const racine = ref(null)
@@ -314,7 +319,8 @@ const iconeConsigne = computed(() => ({
   ordre: ArrowsUpDownIcon
 }[props.q.type] || CursorArrowRaysIcon))
 const variable = computed(() => props.q.variable || 'x')
-const touches = computed(() => (props.q.nature === 'expression' ? touchesExpression(variable.value) : TOUCHES_NOMBRE))
+const touches = computed(() => (props.q.clavier === 'simple' ? TOUCHES_SIMPLES
+  : props.q.nature === 'expression' ? touchesExpression(variable.value) : TOUCHES_NOMBRE))
 
 const doc = (texte, context) => renderOptitabDoc(isOptitabDoc(texte) ? texte : `${OPTITAB_MARKER}\n${texte || ''}`, { context })
 const inline = (texte) => renderInline(texte || '')
@@ -1249,6 +1255,14 @@ onBeforeUnmount(() => {
   line-height: 1.65;
 }
 
+/* Formule en ligne haute (fraction) : un peu d'air au-dessus, pour qu'une formule coupée
+   sur deux lignes ne touche pas la fraction de la ligne précédente. Marge en haut seulement :
+   la ligne de base d'un SVG est son bord bas, la formule reste donc alignée sur le texte ;
+   les formules ordinaires tiennent dans l'interligne et ne bougent pas. */
+.qq :deep(mjx-container:not([display='true']) > svg) {
+  margin-top: 5px;
+}
+
 /* ---------- Actions ---------- */
 .qq-actions {
   display: flex;
@@ -1282,6 +1296,24 @@ onBeforeUnmount(() => {
 
   .qq-option {
     font-size: 15px;
+  }
+
+  /* Correction sur téléphone : la mention « bonne réponse / fausse » passe sous le texte du choix,
+     qui garde toute la largeur (sinon les formules et équations longues sont réduites). */
+  .qq-choix:not(.qq-choix--figures) .qq-option {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .qq-choix:not(.qq-choix--figures) .qq-option__txt {
+    flex: 1 1 0;
+  }
+
+  .qq-choix:not(.qq-choix--figures) .qq-option__note {
+    flex: 0 0 calc(100% - 44px);
+    margin-left: 44px;
+    padding: 0;
+    background: transparent;
   }
 
   .qq-touches {

@@ -1,0 +1,556 @@
+{
+ "notion": 570,
+ "titre": "Logique et raisonnement",
+ "parties": [
+  "Ensembles",
+  "Propositions et connecteurs",
+  "Quantificateurs",
+  "Implication, réciproque, contraposée",
+  "Égalités et lettres",
+  "Raisonner",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Ensembles",
+   "intro": "Intersection, ensembles de nombres, cardinal d'une réunion, intervalles et complémentaires, produit cartésien.",
+   "duree": 8,
+   "parties": [
+    "Ensembles"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Intersection",
+     "partie": "Ensembles",
+     "enonce": "On note $A$ l'ensemble des diviseurs positifs de $18$ et $B$ celui des diviseurs positifs de $24$. L'ensemble $A \\cap B$ est :",
+     "choix": [
+      "$\\{1\\,;2\\,;3\\,;6\\}$",
+      "$\\{1\\,;2\\,;3\\,;4\\,;6\\,;8\\,;9\\,;12\\,;18\\,;24\\}$",
+      "$\\{9\\,;18\\}$",
+      "$\\{6\\}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **En extension** : $A = \\{1\\,;2\\,;3\\,;6\\,;9\\,;18\\}$ et $B = \\{1\\,;2\\,;3\\,;4\\,;6\\,;8\\,;12\\,;24\\}$.\n2. **Intersection** : on garde les éléments qui sont dans $A$ **et** dans $B$ : $1$, $2$, $3$ et $6$ (zone commune de la figure).\n3. **Les autres réponses** : la longue liste est $A \\cup B$ (dans $A$ **ou** dans $B$) ; $\\{9\\,;18\\}$ contient les éléments de $A$ qui ne sont pas dans $B$ ; $\\{6\\}$ ne garde que le plus grand diviseur commun.\n\n::: resultat\n$A \\cap B = \\{1\\,;2\\,;3\\,;6\\}$ : ce sont les diviseurs communs de $18$ et de $24$.\n:::\n\n::: attention Erreur fréquente\nConfondre $\\cap$ (« et ») avec $\\cup$ (« ou ») : l'intersection est la partie **commune**, elle est incluse dans chacun des deux ensembles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/a1_corrige.png",
+      "w": 278,
+      "h": 216
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Ensembles de nombres",
+     "partie": "Ensembles",
+     "enonce": "Le nombre $\\dfrac{7}{12}$ est un nombre décimal : $\\dfrac{7}{12} \\in \\mathbb{D}$.",
+     "reponse": false,
+     "explication": "1. **Division** : $7 \\div 12 = 0{,}58333\\ldots$ : le chiffre $3$ se répète sans fin, l'écriture décimale n'est pas finie.\n2. **Justification** : un décimal s'écrit $\\dfrac{a}{10^n}$ avec $a$ entier. La fraction $\\dfrac{7}{12}$ est irréductible et son dénominateur $12 = 2^2 \\times 3$ contient le facteur $3$, qui ne divise aucune puissance de $10$ : on ne peut pas l'écrire avec un dénominateur $10^n$.\n3. **Où le placer** : $\\dfrac{7}{12}$ est un quotient d'entiers, donc $\\dfrac{7}{12} \\in \\mathbb{Q}$, mais $\\dfrac{7}{12} \\notin \\mathbb{D}$ (figure).\n\n::: resultat\nFaux : $\\dfrac{7}{12} \\in \\mathbb{Q}$, mais $\\dfrac{7}{12} \\notin \\mathbb{D}$.\n:::\n\n::: attention Erreur fréquente\nLire l'affichage arrondi de la calculatrice ($0{,}583333333$) et conclure « décimal » : l'écran montre un nombre fini de chiffres, mais le $3$ se répète à l'infini.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/a2_corrige.png",
+      "w": 325,
+      "h": 258
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Cardinal d'une réunion",
+     "partie": "Ensembles",
+     "enonce": "Un immeuble compte $48$ appartements : $27$ ont un balcon, $19$ ont une cave et $11$ ont à la fois un balcon et une cave. Combien d'appartements n'ont **ni** balcon **ni** cave ?",
+     "nature": "nombre",
+     "reponses": [
+      "13"
+     ],
+     "placeholder": "un nombre entier",
+     "explication": "1. **Notations** : $B$ : « balcon », $C$ : « cave » ; $\\mathrm{Card}(B) = 27$, $\\mathrm{Card}(C) = 19$ et $\\mathrm{Card}(B \\cap C) = 11$.\n2. **Réunion** : $\\mathrm{Card}(B \\cup C) = 27 + 19 - 11 = 35$ appartements ont un balcon ou une cave (au moins l'un des deux).\n3. **Complémentaire** : « ni balcon ni cave » est le complémentaire de $B \\cup C$ : $48 - 35 = 13$.\n4. **Contrôle par zones** (figure) : $16$ ont seulement un balcon, $11$ les deux, $8$ seulement une cave, $13$ aucun des deux ; $16 + 11 + 8 + 13 = 48$.\n\n::: resultat\n$13$ appartements n'ont ni balcon ni cave.\n:::\n\n::: attention Erreur fréquente\nCalculer $48 - 27 - 19 = 2$ : les $11$ appartements qui ont les deux ont alors été retirés deux fois ; on passe par $\\mathrm{Card}(B \\cup C) = 27 + 19 - 11$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/a3_corrige.png",
+      "w": 266,
+      "h": 248
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Intervalles",
+     "partie": "Ensembles",
+     "enonce": "On pose $I = [-2\\,;6[$ et $J = {]}1\\,;9]$. Associer chaque ensemble à son écriture.",
+     "gauche": [
+      "$I \\cap J$",
+      "$I \\cup J$",
+      "Complémentaire de $I$ dans $\\mathbb{R}$",
+      "Complémentaire de $J$ dans $\\mathbb{R}$"
+     ],
+     "droite": [
+      "${]}1\\,;6{[}$",
+      "$[-2\\,;9]$",
+      "${]}{-\\infty}\\,;-2{[} \\cup [6\\,;+\\infty{[}$",
+      "${]}{-\\infty}\\,;1] \\cup {]}9\\,;+\\infty{[}$"
+     ],
+     "explication": "1. **Placer sur une droite** (figure) : $I$ va de $-2$ (inclus) à $6$ (exclu) ; $J$ va de $1$ (exclu) à $9$ (inclus).\n2. **Intersection** : la partie commune va de $1$ à $6$ ; $1$ est exclu (il n'est pas dans $J$) et $6$ aussi (il n'est pas dans $I$) : $I \\cap J = {]}1\\,;6{[}$.\n3. **Réunion** : les deux intervalles se chevauchent ; on va de $-2$ à $9$ sans trou, bornes incluses : $I \\cup J = [-2\\,;9]$.\n4. **Complémentaires** : on prend tout le reste de la droite ; chaque borne change de statut : $\\overline{I} = {]}{-\\infty}\\,;-2{[} \\cup [6\\,;+\\infty{[}$ et $\\overline{J} = {]}{-\\infty}\\,;1] \\cup {]}9\\,;+\\infty{[}$.\n\n::: resultat\n$I \\cap J = {]}1\\,;6{[}$ ; $I \\cup J = [-2\\,;9]$ ; $\\overline{I} = {]}{-\\infty}\\,;-2{[} \\cup [6\\,;+\\infty{[}$ ; $\\overline{J} = {]}{-\\infty}\\,;1] \\cup {]}9\\,;+\\infty{[}$.\n:::\n\n::: attention Erreur fréquente\nGarder le même crochet en passant au complémentaire : $6$ est exclu de $I$, il appartient donc au complémentaire de $I$ : on écrit $[6\\,;+\\infty[$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/a4_corrige.png",
+      "w": 312,
+      "h": 202
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Produit cartésien",
+     "partie": "Ensembles",
+     "enonce": "On lance une pièce (pile $P$ ou face $F$), puis un dé à quatre faces numérotées de $1$ à $4$. On note les résultats par un couple : l'univers est $\\Omega = \\{P\\,;F\\} \\times \\{1\\,;2\\,;3\\,;4\\}$. Cocher les affirmations justes.",
+     "choix": [
+      "$\\Omega$ contient $8$ issues",
+      "$(F\\,;3) \\in \\Omega$",
+      "$(3\\,;F) \\in \\Omega$",
+      "$\\{(P\\,;1)\\,;(P\\,;2)\\,;(P\\,;3)\\,;(P\\,;4)\\} \\subset \\Omega$",
+      "$\\mathrm{Card}(\\Omega) = 2 + 4 = 6$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Cardinal** : $\\mathrm{Card}(\\Omega) = 2 \\times 4 = 8$ : chacun des $2$ résultats de la pièce se combine avec chacun des $4$ résultats du dé (tableau de la figure). « $8$ issues » est juste, « $2 + 4 = 6$ » est faux.\n2. **Ordre du couple** : le premier terme est la pièce, le second le dé : $(F\\,;3) \\in \\Omega$ est juste ; $(3\\,;F)$ n'est pas un élément de $\\Omega$ : faux.\n3. **Inclusion** : les quatre couples « pile, puis un numéro » sont tous des éléments de $\\Omega$ (première ligne du tableau) : cet ensemble est inclus dans $\\Omega$ : juste.\n\n::: resultat\nJustes : $\\Omega$ contient $8$ issues ; $(F\\,;3) \\in \\Omega$ ; $\\{(P\\,;1)\\,;(P\\,;2)\\,;(P\\,;3)\\,;(P\\,;4)\\} \\subset \\Omega$.\n:::\n\n::: attention Erreur fréquente\nAjouter les cardinaux au lieu de les multiplier : $\\mathrm{Card}(A \\times B)$ $= \\mathrm{Card}(A) \\times \\mathrm{Card}(B)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/a5_corrige.png",
+      "w": 270,
+      "h": 182
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Propositions, quantificateurs et implications",
+   "intro": "Le « ou » inclusif, négations de « et » et de « il existe », réciproque et contraposée, conditions nécessaires et suffisantes.",
+   "duree": 8,
+   "parties": [
+    "Propositions et connecteurs",
+    "Quantificateurs",
+    "Implication, réciproque, contraposée"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le « ou » inclusif",
+     "partie": "Propositions et connecteurs",
+     "enonce": "Pour $n = 15$, la proposition « $n$ est un multiple de $3$ **ou** $n$ est un multiple de $5$ » est fausse, puisque $15$ vérifie les deux propriétés.",
+     "reponse": false,
+     "explication": "1. **Les deux propositions** : « $15$ est un multiple de $3$ » est vraie ($15 = 3 \\times 5$) ; « $15$ est un multiple de $5$ » est vraie aussi.\n2. **Le « ou » mathématique est inclusif** : « $P$ ou $Q$ » est vraie dès que l'une **au moins** des deux est vraie, donc aussi lorsque les deux le sont (ligne verte de la figure).\n3. **Conclusion** : pour $n = 15$, la proposition est vraie.\n\n::: resultat\nFaux : la proposition est vraie pour $n = 15$, car le « ou » est inclusif.\n:::\n\n::: attention Erreur fréquente\nLire « ou » au sens « l'un ou l'autre, mais pas les deux » : en mathématiques, « $P$ ou $Q$ » n'est fausse que si $P$ et $Q$ sont fausses toutes les deux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/b1_corrige.png",
+      "w": 288,
+      "h": 225
+     }
+    },
+    {
+     "id": "b2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Négation de « et »",
+     "partie": "Propositions et connecteurs",
+     "enonce": "Quelle est la négation de « ce musée est ouvert le lundi **et** il est gratuit » ?",
+     "choix": [
+      "Ce musée est fermé le lundi ou il est payant",
+      "Ce musée est fermé le lundi et il est payant",
+      "Ce musée est ouvert le lundi ou il est gratuit",
+      "Ce musée est fermé le lundi et il est gratuit"
+     ],
+     "bonne": 0,
+     "explication": "1. **Règle** : non ($P$ et $Q$) $=$ (non $P$) ou (non $Q$).\n2. **Ici** : $P$ : « ouvert le lundi », dont la négation est « fermé le lundi » ; $Q$ : « gratuit », dont la négation est « payant ».\n3. **Sens** : il suffit qu'**une** des deux conditions manque pour que la phrase de départ soit fausse : cela fait trois cas sur quatre (cases vertes de la figure).\n\n::: resultat\n« Ce musée est fermé le lundi ou il est payant. »\n:::\n\n::: attention Erreur fréquente\nNier chaque morceau en gardant « et » : « fermé le lundi et payant » ne décrit qu'un seul des trois cas où la phrase de départ est fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/b2_corrige.png",
+      "w": 328,
+      "h": 156
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Négation de « il existe »",
+     "partie": "Quantificateurs",
+     "enonce": "$f$ est une fonction définie sur $\\mathbb{R}$. Quelle est la négation de « il existe un réel $x$ tel que $f(x) \\gt 3$ » ?",
+     "choix": [
+      "Pour tout réel $x$, $f(x) \\le 3$",
+      "Il existe un réel $x$ tel que $f(x) \\le 3$",
+      "Pour tout réel $x$, $f(x) \\lt 3$",
+      "Pour tout réel $x$, $f(x) \\gt 3$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Quantificateur** : la négation de « il existe $x$ tel que $P(x)$ » est « pour tout $x$, non $P(x)$ ».\n2. **Inégalité** : la négation de « $f(x) \\gt 3$ » est « $f(x) \\le 3$ » ; le cas $f(x) = 3$ en fait partie.\n3. **Lecture graphique** (figure) : la négation dit que la courbe de $f$ ne passe **jamais** au-dessus de la droite d'équation $y = 3$ ; elle peut la toucher.\n\n::: resultat\n« Pour tout réel $x$, $f(x) \\le 3$. »\n:::\n\n::: attention Erreur fréquente\nChanger le quantificateur mais écrire « $f(x) \\lt 3$ » : la négation d'une inégalité stricte est une inégalité **large**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/b3_corrige.png",
+      "w": 288,
+      "h": 304
+     }
+    },
+    {
+     "id": "b4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Réciproque et contraposée",
+     "partie": "Implication, réciproque, contraposée",
+     "enonce": "On considère l'implication : « si l'écriture d'un entier naturel se termine par $5$, alors cet entier est un multiple de $5$ ». Cocher les affirmations justes.",
+     "choix": [
+      "L'implication est vraie",
+      "Sa réciproque est vraie",
+      "Sa contraposée est : « si un entier naturel n'est pas un multiple de $5$, alors son écriture ne se termine pas par $5$ »",
+      "« Se terminer par $5$ » est une condition nécessaire pour « être un multiple de $5$ »",
+      "« Être un multiple de $5$ » est une condition nécessaire pour « se terminer par $5$ »"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **L'implication** : un entier qui se termine par $5$ s'écrit $10k + 5 = 5(2k + 1)$ avec $k$ entier : c'est un multiple de $5$. Elle est vraie.\n2. **La réciproque** : « si un entier est un multiple de $5$, alors il se termine par $5$ » est fausse : $20$ est un multiple de $5$ qui se termine par $0$ (figure).\n3. **La contraposée** : on échange **et** on nie les deux propositions ; c'est bien la phrase proposée, vraie comme l'implication.\n4. **Conditions** : « se termine par $5$ $\\Rightarrow$ multiple de $5$ » signifie que « se terminer par $5$ » est **suffisant** et qu'« être un multiple de $5$ » est **nécessaire**. Dire que « se terminer par $5$ » est nécessaire inverse les rôles : faux ($20$).\n\n::: resultat\nJustes : l'implication est vraie ; la contraposée proposée ; « être un multiple de $5$ » est nécessaire pour « se terminer par $5$ ».\n:::\n\n::: attention Erreur fréquente\nCroire qu'une implication vraie a forcément une réciproque vraie : un seul contre-exemple ($20$) rend la réciproque fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/b4_corrige.png",
+      "w": 316,
+      "h": 286
+     }
+    },
+    {
+     "id": "b5",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Condition nécessaire ou suffisante",
+     "partie": "Implication, réciproque, contraposée",
+     "enonce": "$x$ est un réel. La condition « $x \\gt 5$ » est, pour « $x \\ge 2$ », une condition :",
+     "choix": [
+      "suffisante, mais pas nécessaire",
+      "nécessaire, mais pas suffisante",
+      "nécessaire et suffisante",
+      "ni nécessaire, ni suffisante"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'implication** : si $x \\gt 5$, alors $x \\gt 2$, donc $x \\ge 2$ : « $x \\gt 5$ » $\\Rightarrow$ « $x \\ge 2$ » est vraie ; « $x \\gt 5$ » est une condition **suffisante**.\n2. **La réciproque** : « si $x \\ge 2$, alors $x \\gt 5$ » est fausse : $x = 3$ vérifie $x \\ge 2$ mais pas $x \\gt 5$ (figure). La condition n'est donc pas **nécessaire**.\n3. **Sur la droite** : $]5\\,;+\\infty[$ est inclus dans $[2\\,;+\\infty[$ ; l'inclusion traduit l'implication.\n\n::: resultat\n« $x \\gt 5$ » est une condition suffisante, mais pas nécessaire, pour « $x \\ge 2$ ».\n:::\n\n::: attention Erreur fréquente\nInverser les deux mots : dans $P \\Rightarrow Q$, la condition **suffisante** est $P$ (à gauche de la flèche) et la condition **nécessaire** est $Q$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/b5_corrige.png",
+      "w": 320,
+      "h": 174
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Égalités, lettres et raisonnements",
+   "intro": "Identité ou équation, paramètre, contre-exemples, raisonnement par contraposée, reconnaître chaque type de raisonnement.",
+   "duree": 8,
+   "parties": [
+    "Égalités et lettres",
+    "Raisonner",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Identité ou équation",
+     "partie": "Égalités et lettres",
+     "enonce": "Laquelle de ces égalités est une **identité**, c'est-à-dire une égalité vraie pour toutes les valeurs de $x$ ?",
+     "choix": [
+      "$(x - 3)(x + 3) = x^2 - 9$",
+      "$(x - 3)^2 = x^2 - 9$",
+      "$x^2 - 9 = 0$",
+      "$2(x + 3) = 2x + 3$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Développer** : $(x - 3)(x + 3) = x^2 - 3^2 = x^2 - 9$ pour tout réel $x$ : c'est une identité (identité remarquable $(a - b)(a + b) = a^2 - b^2$).\n2. **Les autres** : $(x - 3)^2 = x^2 - 6x + 9$, égal à $x^2 - 9$ seulement si $-6x + 9 = -9$, soit $x = 3$ : c'est une équation ; $x^2 - 9 = 0$ est une équation, de solutions $-3$ et $3$ ; $2(x + 3) = 2x + 6$ n'est jamais égal à $2x + 3$.\n3. **Test** (figure) : en $x = 0$, $(0 - 3)^2 = 9$ mais $0^2 - 9 = -9$ : une seule valeur suffit pour voir qu'une égalité n'est pas une identité.\n\n::: resultat\n$(x - 3)(x + 3) = x^2 - 9$ est une identité.\n:::\n\n::: attention Erreur fréquente\nÉcrire $(x - 3)^2 = x^2 - 9$ : on oublie le double produit ; $(a - b)^2 = a^2 - 2ab + b^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/c1_corrige.png",
+      "w": 314,
+      "h": 181
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un paramètre",
+     "partie": "Égalités et lettres",
+     "enonce": "On considère l'équation $x^2 - 6x + m = 0$, d'inconnue $x$, où $m$ est un paramètre réel. Pour quelle valeur de $m$ cette équation a-t-elle une seule solution ?",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Rôle des lettres** : $x$ est l'inconnue ; $m$ est un paramètre, un nombre fixé mais quelconque.\n2. **Discriminant** : $a = 1$, $b = -6$, $c = m$, donc $\\Delta = (-6)^2 - 4 \\times 1 \\times m = 36 - 4m$.\n3. **Une seule solution** : $\\Delta = 0 \\iff 36 - 4m = 0 \\iff m = 9$.\n4. **Contrôle** : pour $m = 9$, $x^2 - 6x + 9 = (x - 3)^2$ : l'unique solution est $x = 3$ ; la parabole touche l'axe des abscisses en un seul point (figure).\n\n::: resultat\n$m = 9$ ; l'équation a alors pour unique solution $x = 3$.\n:::\n\n::: attention Erreur fréquente\nRépondre $3$, la solution en $x$, au lieu de la valeur du paramètre $m$ : bien repérer quelle lettre est demandée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/c2_corrige.png",
+      "w": 304,
+      "h": 276
+     }
+    },
+    {
+     "id": "c3",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Contre-exemples",
+     "partie": "Raisonner",
+     "enonce": "On considère la proposition « pour tout réel $x$, $(x + 2)^2 \\gt x^2$ ». Cocher les valeurs de $x$ qui sont des **contre-exemples**.",
+     "choix": [
+      "$x = -2$",
+      "$x = -3$",
+      "$x = 0$",
+      "$x = -\\dfrac{1}{2}$",
+      "$x = -1$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Simplifier** : $(x + 2)^2 - x^2 = 4x + 4$ ; l'inégalité $(x + 2)^2 \\gt x^2$ est vraie exactement quand $4x + 4 \\gt 0$, soit $x \\gt -1$.\n2. **Contre-exemple** : une valeur pour laquelle l'inégalité est **fausse**, c'est-à-dire $4x + 4 \\le 0$ : tout $x \\le -1$ (partie verte de la figure).\n3. **Tests** : $x = -2$ : $0 \\le 4$ ; $x = -3$ : $1 \\le 9$ ; $x = -1$ : $1 = 1$, l'inégalité stricte est fausse : trois contre-exemples. Pour $x = 0$ ($4 \\gt 0$) et $x = -\\dfrac{1}{2}$ ($\\dfrac{9}{4} \\gt \\dfrac{1}{4}$), l'inégalité est vraie : un nombre négatif n'est pas forcément un contre-exemple.\n\n::: resultat\nContre-exemples : $-2$, $-3$ et $-1$ ; la proposition « pour tout réel $x$ » est donc fausse.\n:::\n\n::: attention Erreur fréquente\nÉcarter $x = -1$ : avec l'égalité $1 = 1$, l'inégalité **stricte** est fausse ; c'est bien un contre-exemple.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/c3_corrige.png",
+      "w": 331,
+      "h": 178
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Raisonner par contraposée",
+     "partie": "Raisonner",
+     "enonce": "$n$ est un entier naturel. On veut démontrer, par contraposée : « si $3n + 1$ est pair, alors $n$ est impair ». Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Énoncer la contraposée : « si $n$ est pair, alors $3n + 1$ est impair »",
+      "Supposer $n$ pair : $n = 2k$, avec $k$ entier naturel",
+      "Calculer : $3n + 1 = 6k + 1 = 2 \\times 3k + 1$",
+      "Conclure : $3n + 1$ est impair ; la contraposée est vraie, donc l'implication l'est aussi"
+     ],
+     "explication": "1. **Pourquoi la contraposée** : partir de « $3n + 1$ est pair » est malcommode ; on démontre plutôt « non $Q \\Rightarrow$ non $P$ » : si $n$ n'est pas impair (il est pair), alors $3n + 1$ n'est pas pair (il est impair).\n2. **Hypothèse** : $n = 2k$, avec $k$ entier naturel.\n3. **Calcul** : $3n + 1 = 6k + 1 = 2 \\times 3k + 1$ est de la forme $2p + 1$ avec $p = 3k$ entier : il est impair.\n4. **Conclusion** : une implication et sa contraposée ont la même valeur de vérité. Le tableau de la figure illustre le résultat, mais seule la démonstration le prouve pour **tous** les entiers.\n\n::: resultat\nContraposée, puis $n = 2k$, puis $3n + 1 = 2 \\times 3k + 1$, puis conclusion.\n:::\n\n::: attention Erreur fréquente\nDémontrer la réciproque (« si $n$ est impair, alors $3n + 1$ est pair ») : la contraposée échange les deux propositions **et** les nie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/c4_corrige.png",
+      "w": 324,
+      "h": 128
+     }
+    },
+    {
+     "id": "c5",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Reconnaître un raisonnement",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Associer chaque début de rédaction au raisonnement utilisé ($n$ désigne un entier naturel).",
+     "gauche": [
+      "« Pour $x = -2$, $x^3 = -8 \\lt x$ : la proposition “pour tout réel $x$, $x^3 \\ge x$” est fausse. »",
+      "« Si $n$ est pair, … ; si $n$ est impair, … ; dans les deux cas, $n^2 + 3n$ est pair. »",
+      "« Pour prouver que si $n^3$ est pair, alors $n$ est pair, montrons que si $n$ est impair, alors $n^3$ est impair. »",
+      "« Supposons qu'il existe un plus grand entier naturel $N$. Alors $N + 1$ est un entier plus grand que $N$… »"
+     ],
+     "droite": [
+      "Contre-exemple",
+      "Disjonction des cas",
+      "Contraposée",
+      "Raisonnement par l'absurde"
+     ],
+     "explication": "1. **Contre-exemple** : une seule valeur ($x = -2$, avec $-8 \\lt -2$) rend fausse une proposition « pour tout ».\n2. **Disjonction des cas** : « $n$ pair » et « $n$ impair » couvrent tous les entiers ; ici $n^2 + 3n = n(n + 3)$ : si $n$ est pair, le facteur $n$ est pair ; si $n$ est impair, $n + 3$ est pair.\n3. **Contraposée** : pour démontrer $P \\Rightarrow Q$, on démontre non $Q \\Rightarrow$ non $P$ : « $n$ impair $\\Rightarrow$ $n^3$ impair ».\n4. **Absurde** : on suppose le contraire de ce que l'on veut montrer (un plus grand entier existe) et l'on aboutit à une contradiction ($N + 1 \\gt N$). La figure résume les phrases qui annoncent chaque méthode.\n\n::: resultat\n$x = -2$ → contre-exemple ; deux cas → disjonction des cas ; « $n$ impair $\\Rightarrow$ $n^3$ impair » → contraposée ; « supposons qu'il existe un plus grand entier » → absurde.\n:::\n\n::: attention Erreur fréquente\nConfondre contraposée et absurde : la contraposée démontre directement non $Q \\Rightarrow$ non $P$ ; l'absurde suppose le contraire de la conclusion et cherche une contradiction.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/c5_corrige.png",
+      "w": 314,
+      "h": 214
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les cartes de 1 à 36",
+   "intro": "Une épreuve en 8 questions : intersection, cardinal, complémentaire et probabilité, inclusion, produit cartésien, négation, implication et raisonnement par l'absurde.",
+   "duree": 30,
+   "parties": [
+    "Ensembles",
+    "Quantificateurs",
+    "Implication, réciproque, contraposée",
+    "Raisonner"
+   ],
+   "contexte": "Un jeu contient $36$ cartes numérotées de $1$ à $36$ (figure) ; on note $E = \\{1\\,;2\\,;\\ldots\\,;36\\}$.\n\nOn appelle $A$ l'ensemble des numéros qui sont des multiples de $4$, et $B$ l'ensemble des numéros qui sont des multiples de $6$.",
+   "contexte_figure": {
+    "src": "/quiz/570/ex_enonce.png",
+    "w": 290,
+    "h": 210
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Intersection",
+     "partie": "Ensembles",
+     "enonce": "L'ensemble $A \\cap B$ est :",
+     "choix": [
+      "$\\{12\\,;24\\,;36\\}$",
+      "$\\{24\\}$",
+      "$\\{4\\,;6\\,;8\\,;12\\,;16\\,;18\\,;20\\,;24\\,;28\\,;30\\,;32\\,;36\\}$",
+      "$\\varnothing$"
+     ],
+     "bonne": 0,
+     "explication": "1. **En extension** : $A$ $= \\{4\\,;8\\,;12\\,;16\\,;20\\,;24\\,;28\\,;32\\,;36\\}$ ($9$ cartes) et $B = \\{6\\,;12\\,;18\\,;24\\,;30\\,;36\\}$ ($6$ cartes).\n2. **Partie commune** : les numéros multiples de $4$ **et** de $6$ sont $12$, $24$ et $36$ (cases vertes de la figure) : ce sont les multiples de $12$.\n3. **Les autres réponses** : la longue liste est $A \\cup B$ ; $\\{24\\}$ ne garde que le produit $4 \\times 6$ ; $\\varnothing$ oublie que $12$ est dans les deux ensembles.\n\n::: resultat\n$A \\cap B = \\{12\\,;24\\,;36\\}$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un nombre multiple de $4$ et de $6$ est forcément un multiple de $4 \\times 6 = 24$ : $12$ convient déjà ; les multiples communs sont les multiples de $12$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x1_corrige.png",
+      "w": 290,
+      "h": 280
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Cardinal d'une réunion",
+     "partie": "Ensembles",
+     "enonce": "Combien de cartes portent un numéro multiple de $4$ ou multiple de $6$ ? Autrement dit, calculer $\\mathrm{Card}(A \\cup B)$.",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "placeholder": "un nombre entier",
+     "explication": "1. **Cardinaux** : $\\mathrm{Card}(A) = 9$, $\\mathrm{Card}(B) = 6$ et $\\mathrm{Card}(A \\cap B) = 3$ (question 1).\n2. **Formule** : $\\mathrm{Card}(A \\cup B) = 9 + 6 - 3 = 12$.\n3. **Contrôle par zones** (figure) : $6$ cartes seulement dans $A$, $3$ dans les deux, $3$ seulement dans $B$ : $6 + 3 + 3 = 12$.\n\n::: resultat\n$\\mathrm{Card}(A \\cup B) = 12$ : $12$ cartes portent un multiple de $4$ ou de $6$.\n:::\n\n::: attention Erreur fréquente\nAjouter $9 + 6 = 15$ : les cartes $12$, $24$ et $36$ sont alors comptées deux fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x2_corrige.png",
+      "w": 240,
+      "h": 216
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Complémentaire et probabilité",
+     "partie": "Ensembles",
+     "enonce": "On tire une carte au hasard parmi les $36$. Quelle est la probabilité que son numéro ne soit **ni** un multiple de $4$, **ni** un multiple de $6$ ? Donner une fraction irréductible.",
+     "nature": "nombre",
+     "reponses": [
+      "2/3"
+     ],
+     "placeholder": "une fraction",
+     "explication": "1. **L'événement** : « ni multiple de $4$, ni multiple de $6$ » est le complémentaire de $A \\cup B$ dans $E$.\n2. **Cardinal** : $\\mathrm{Card}(\\overline{A \\cup B}) = 36 - 12 = 24$ (cases vertes de la figure).\n3. **Équiprobabilité** : $P = \\dfrac{24}{36} = \\dfrac{2}{3}$.\n\n::: resultat\nLa probabilité vaut $\\dfrac{24}{36} = \\dfrac{2}{3}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\dfrac{12}{36} = \\dfrac{1}{3}$ : c'est la probabilité de $A \\cup B$, et non celle de son complémentaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x3_corrige.png",
+      "w": 304,
+      "h": 294
+     }
+    },
+    {
+     "id": "x4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Inclusion",
+     "partie": "Ensembles",
+     "enonce": "La proposition « $A \\subset B$ » est vraie.",
+     "reponse": false,
+     "explication": "1. **Sens de l'inclusion** : $A \\subset B$ signifie que **tout** élément de $A$ est un élément de $B$, c'est-à-dire que tout multiple de $4$ de $E$ est un multiple de $6$.\n2. **Contre-exemple** : $4 \\in A$, mais $4$ n'est pas un multiple de $6$, donc $4 \\notin B$ (figure). Un seul contre-exemple suffit.\n3. **Remarque** : $B \\subset A$ est faux aussi ($6 \\in B$, $6 \\notin A$) ; seule la partie commune $\\{12\\,;24\\,;36\\}$ est incluse dans les deux.\n\n::: resultat\nFaux : $4 \\in A$ mais $4 \\notin B$, donc $A$ n'est pas inclus dans $B$.\n:::\n\n::: attention Erreur fréquente\nConclure « vrai » parce que $12$, $24$ et $36$ sont dans les deux ensembles : quelques exemples ne prouvent jamais un « tout élément de $A$ ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x4_corrige.png",
+      "w": 324,
+      "h": 132
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Produit cartésien",
+     "partie": "Ensembles",
+     "enonce": "On forme des couples $(a\\,;b)$ avec $a \\in A$ et $b \\in B$, par exemple $(8\\,;30)$. Combien d'éléments l'ensemble $A \\times B$ contient-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "54"
+     ],
+     "placeholder": "un nombre entier",
+     "explication": "1. **Propriété** : $\\mathrm{Card}(A \\times B)$ $= \\mathrm{Card}(A) \\times \\mathrm{Card}(B)$.\n2. **Calcul** : $9 \\times 6 = 54$ : chacun des $9$ premiers termes se combine avec chacun des $6$ seconds termes (tableau de $9$ lignes et $6$ colonnes de la figure).\n3. **Les couples comme $(12\\,;12)$** comptent : $12 \\in A$ et $12 \\in B$, donc $(12\\,;12) \\in A \\times B$.\n\n::: resultat\n$\\mathrm{Card}(A \\times B) = 9 \\times 6 = 54$.\n:::\n\n::: attention Erreur fréquente\nAjouter les cardinaux ($9 + 6 = 15$) ou compter $A \\cup B$ ($12$) : un couple a deux places, on multiplie les nombres de choix.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x5_corrige.png",
+      "w": 282,
+      "h": 249
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Négation de « tous »",
+     "partie": "Quantificateurs",
+     "enonce": "Quelle est la négation de « toutes les cartes de $B$ portent un numéro pair » ?",
+     "choix": [
+      "Au moins une carte de $B$ porte un numéro impair",
+      "Aucune carte de $B$ ne porte un numéro pair",
+      "Toutes les cartes de $B$ portent un numéro impair",
+      "Au moins une carte de $B$ porte un numéro pair"
+     ],
+     "bonne": 0,
+     "explication": "1. **Règle** : la négation de « pour tout élément, $P$ » est « il existe au moins un élément pour lequel non $P$ ».\n2. **Ici** : « au moins une carte de $B$ porte un numéro impair ».\n3. **Laquelle est vraie ?** Un multiple de $6$ s'écrit $6k = 2 \\times 3k$ : il est pair. Les six cartes de $B$ sont paires (figure) : la proposition de départ est vraie, sa négation est fausse.\n\n::: resultat\n« Au moins une carte de $B$ porte un numéro impair » (fausse ici, car la proposition de départ est vraie).\n:::\n\n::: attention Erreur fréquente\nNier « toutes » par « aucune » : la négation de « tous » est « au moins un… ne… pas ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x6_corrige.png",
+      "w": 324,
+      "h": 118
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Implication et conditions",
+     "partie": "Implication, réciproque, contraposée",
+     "enonce": "On considère l'implication : « si le numéro d'une carte est un multiple de $12$, alors c'est un multiple de $4$ ». Cocher les affirmations justes.",
+     "choix": [
+      "L'implication est vraie",
+      "Sa réciproque est vraie",
+      "Sa contraposée est : « si le numéro n'est pas un multiple de $4$, alors ce n'est pas un multiple de $12$ »",
+      "« Être un multiple de $4$ » est une condition suffisante pour « être un multiple de $12$ »",
+      "Dans ce jeu, « être un multiple de $12$ » équivaut à « appartenir à $A \\cap B$ »"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **L'implication** : un multiple de $12$ s'écrit $12k = 4 \\times 3k$ : c'est un multiple de $4$. Elle est vraie.\n2. **La réciproque** (« multiple de $4$ $\\Rightarrow$ multiple de $12$ ») est fausse : $8$ est un multiple de $4$ qui n'est pas un multiple de $12$ (figure).\n3. **La contraposée** échange et nie les deux propositions : c'est la phrase proposée ; elle est vraie.\n4. **Conditions** : « être un multiple de $4$ » est **nécessaire** pour « être un multiple de $12$ », mais pas suffisant ($8$) : faux.\n5. **Équivalence** : les multiples de $12$ du jeu sont $12$, $24$ et $36$, exactement $A \\cap B$ (question 1) : juste.\n\n::: resultat\nJustes : l'implication ; la contraposée proposée ; « multiple de $12$ » équivaut à « appartenir à $A \\cap B$ ».\n:::\n\n::: attention Erreur fréquente\nÉchanger « nécessaire » et « suffisant » : dans « multiple de $12$ $\\Rightarrow$ multiple de $4$ », la condition suffisante est « multiple de $12$ », à gauche de la flèche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x7_corrige.png",
+      "w": 297,
+      "h": 225
+     }
+    },
+    {
+     "id": "x8",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Raisonnement par l'absurde",
+     "partie": "Raisonner",
+     "enonce": "On veut montrer par l'absurde que deux cartes dont les numéros diffèrent de $2$ (les numéros $n$ et $n + 2$) ne peuvent pas être toutes les deux dans $A$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Supposer le contraire : $n = 4k$ et $n + 2 = 4j$, avec $k$ et $j$ entiers",
+      "Soustraire les deux égalités : $2 = 4j - 4k = 4(j - k)$",
+      "En déduire $j - k = \\dfrac{1}{2}$, qui n'est pas un entier",
+      "Conclure : la supposition mène à une contradiction, donc $n$ et $n + 2$ ne sont pas tous deux dans $A$"
+     ],
+     "explication": "1. **Supposer le contraire** de ce que l'on veut montrer : $n$ et $n + 2$ sont tous deux des multiples de $4$ : $n = 4k$ et $n + 2 = 4j$.\n2. **Soustraire** : $(n + 2) - n = 4j - 4k$, soit $2 = 4(j - k)$.\n3. **Contradiction** : $j - k = \\dfrac{2}{4} = \\dfrac{1}{2}$, alors que la différence de deux entiers est un entier.\n4. **Conclure** : la supposition est fausse. Sur la droite des nombres (figure), deux multiples de $4$ consécutifs sont espacés de $4$ : un écart de $2$ est impossible.\n\n::: resultat\nSupposer $n = 4k$ et $n + 2 = 4j$ → $2 = 4(j - k)$ → $j - k = \\dfrac{1}{2}$, absurde → conclusion.\n:::\n\n::: attention Erreur fréquente\nVérifier sur quelques cartes ($8$ et $10$, $20$ et $22$…) et s'arrêter là : des exemples ne démontrent rien, il faut un raisonnement valable pour tout $n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/570/x8_corrige.png",
+      "w": 330,
+      "h": 150
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,544 @@
+{
+ "notion": 161,
+ "titre": "Variables aléatoires réelles",
+ "parties": [
+  "Variable aléatoire réelle",
+  "Loi de probabilité",
+  "Espérance",
+  "Variance et écart type",
+  "Transformation affine et jeu équitable",
+  "Simulation et moyenne d’un échantillon"
+ ],
+ "quiz": [
+  {
+   "titre": "Variable aléatoire et loi de probabilité",
+   "intro": "Des mots aux notations, compléter une loi, loi avec un arbre, lire les inégalités, lire une loi sur un diagramme.",
+   "duree": 8,
+   "parties": [
+    "Variable aléatoire réelle",
+    "Loi de probabilité"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Des mots aux notations",
+     "partie": "Variable aléatoire réelle",
+     "enonce": "$X$ est le gain, en euros, d'un joueur. L'événement « le joueur gagne au plus $3$ € » s'écrit $\\{X \\geqslant 3\\}$.",
+     "reponse": false,
+     "explication": "1. **Sens de « au plus »** : gagner au plus $3$ €, c'est gagner $3$ € **ou moins**.\n2. **Notation** : les issues pour lesquelles $X$ prend une valeur inférieure ou égale à $3$ forment l'événement $\\{X \\leqslant 3\\}$.\n3. **L'autre événement** : $\\{X \\geqslant 3\\}$ signifie « le joueur gagne **au moins** $3$ € » (figure).\n\n::: resultat\nFaux : « au plus $3$ € » s'écrit $\\{X \\leqslant 3\\}$.\n:::\n\n::: attention Erreur fréquente\nConfondre « au plus » ($\\leqslant$, c'est un maximum) et « au moins » ($\\geqslant$, c'est un minimum).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/a1_corrige.png",
+      "w": 430,
+      "h": 186
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compléter une loi",
+     "partie": "Loi de probabilité",
+     "enonce": "Une variable aléatoire $X$ a la loi suivante. Quelle est la valeur de $p$ ?\n\n| $x_i$ | $-3$ | $0$ | $2$ | $6$ |\n|---|---|---|---|---|\n| $P(X = x_i)$ | $0{,}15$ | $0{,}4$ | $p$ | $0{,}1$ |",
+     "nature": "nombre",
+     "reponses": [
+      "0,35"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Propriété** : les probabilités d'une loi sont positives et leur somme vaut $1$.\n2. **Équation** : $0{,}15 + 0{,}4 + p + 0{,}1 = 1$, soit $0{,}65 + p = 1$.\n3. **Résolution** : $p = 1 - 0{,}65 = 0{,}35$, qui est bien compris entre $0$ et $1$ (figure).\n\n::: resultat\n$p = 0{,}35$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}65$ : c'est la somme des probabilités connues ; il faut la retrancher de $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/a2_corrige.png",
+      "w": 396,
+      "h": 304
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Loi avec un arbre",
+     "partie": "Loi de probabilité",
+     "enonce": "On lance deux fois de suite une pièce truquée pour laquelle la probabilité d'obtenir pile ($P$) vaut $0{,}6$. On note $X$ le nombre de piles obtenus. Que vaut $P(X = 1)$ ?",
+     "figure": {
+      "src": "/quiz/161/a3_enonce.png",
+      "w": 240,
+      "h": 204
+     },
+     "choix": [
+      "$0{,}48$",
+      "$0{,}24$",
+      "$0{,}5$",
+      "$0{,}36$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Arbre** : chaque lancer donne $P$ avec la probabilité $0{,}6$ et $F$ avec la probabilité $0{,}4$ ; on multiplie le long de chaque chemin.\n2. **Issues qui donnent $X = 1$** : il y en a **deux**, $PF$ et $FP$.\n3. **Calcul** : $P(X = 1)$ $= 0{,}6 \\times 0{,}4 + 0{,}4 \\times 0{,}6$ $= 0{,}24 + 0{,}24 = 0{,}48$.\n4. **Contrôle** : $P(X = 0) = 0{,}16$ et $P(X = 2) = 0{,}36$, et $0{,}16 + 0{,}48 + 0{,}36 = 1$ (figure).\n\n::: resultat\n$P(X = 1) = 0{,}48$.\n:::\n\n::: attention Erreur fréquente\nNe compter qu'un seul chemin ($0{,}24$) : il faut regrouper toutes les issues qui donnent la même valeur de $X$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/a3_corrige.png",
+      "w": 374,
+      "h": 266
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire les inégalités",
+     "partie": "Variable aléatoire réelle",
+     "enonce": "$X$ est le nombre de bonnes réponses d'un élève à un questionnaire de $5$ questions. Associer chaque phrase à l'événement correspondant.",
+     "gauche": [
+      "L'élève a au moins $3$ bonnes réponses",
+      "L'élève a au plus $3$ bonnes réponses",
+      "L'élève a plus de $3$ bonnes réponses",
+      "L'élève a moins de $3$ bonnes réponses"
+     ],
+     "droite": [
+      "$\\{X \\geqslant 3\\}$",
+      "$\\{X \\leqslant 3\\}$",
+      "$\\{X \\gt 3\\}$",
+      "$\\{X \\lt 3\\}$"
+     ],
+     "explication": "1. **« Au moins $3$ »** : $3$ ou plus, donc $\\{X \\geqslant 3\\} = \\{X = 3\\} \\cup \\{X$ $= 4\\} \\cup \\{X = 5\\}$.\n2. **« Au plus $3$ »** : $3$ ou moins, donc $\\{X \\leqslant 3\\}$ (valeurs $0$, $1$, $2$, $3$).\n3. **« Plus de $3$ »** : strictement plus, donc $\\{X \\gt 3\\}$ (valeurs $4$ et $5$).\n4. **« Moins de $3$ »** : strictement moins, donc $\\{X \\lt 3\\}$ (valeurs $0$, $1$, $2$).\n\n::: resultat\nAu moins : $\\{X \\geqslant 3\\}$ ; au plus : $\\{X \\leqslant 3\\}$ ; plus de : $\\{X \\gt 3\\}$ ; moins de : $\\{X \\lt 3\\}$.\n:::\n\n::: attention Erreur fréquente\nOublier que « au moins » et « au plus » **incluent** la valeur $3$, alors que « plus de » et « moins de » l'**excluent**.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Lire une loi sur un diagramme",
+     "partie": "Loi de probabilité",
+     "enonce": "Le diagramme en bâtons représente la loi d'une variable aléatoire $X$. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/161/a5_enonce.png",
+      "w": 398,
+      "h": 266
+     },
+     "choix": [
+      "$P(X = 3) = 0{,}25$",
+      "$P(X \\leqslant 2) = 0{,}4$",
+      "$P(X \\gt 3) = 0{,}35$",
+      "$P(X \\geqslant 4) = 0{,}2$",
+      "La valeur la plus probable de $X$ est $5$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Lecture** : $P(X = 1) = 0{,}1$, $P(X = 2) = 0{,}3$, $P(X = 3) = 0{,}25$, $P(X = 4) = 0{,}2$, $P(X = 5) = 0{,}15$ ; la somme vaut bien $1$.\n2. **$\\{X \\leqslant 2\\}$** : $P(X = 1) + P(X = 2)$ $= 0{,}1 + 0{,}3 = 0{,}4$.\n3. **$\\{X \\gt 3\\}$ et $\\{X \\geqslant 4\\}$** : c'est le même événement ($X$ vaut $4$ ou $5$), de probabilité $0{,}2 + 0{,}15 = 0{,}35$, et non $0{,}2$.\n4. **Valeur la plus probable** : c'est $2$ (bâton le plus haut), pas $5$ (figure).\n\n::: resultat\nJustes : $P(X = 3) = 0{,}25$, $P(X \\leqslant 2) = 0{,}4$ et $P(X \\gt 3) = 0{,}35$.\n:::\n\n::: attention Erreur fréquente\nNe garder que le bâton de la borne ($P(X = 4) = 0{,}2$) : $\\{X \\geqslant 4\\}$ regroupe toutes les valeurs supérieures ou égales à $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/a5_corrige.png",
+      "w": 398,
+      "h": 346
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Espérance, variance et écart type",
+   "intro": "Espérance pondérée, calcul d'une espérance, formule de König-Huygens, écart type, comparer deux jeux selon le risque.",
+   "duree": 8,
+   "parties": [
+    "Espérance",
+    "Variance et écart type"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Espérance et moyenne des valeurs",
+     "partie": "Espérance",
+     "enonce": "Une variable aléatoire $X$ prend la valeur $-10$ avec la probabilité $0{,}75$ et la valeur $30$ avec la probabilité $0{,}25$. Alors $E(X) = 10$.",
+     "reponse": false,
+     "explication": "1. **Formule** : $E(X) = \\sum p_ix_i$, moyenne des valeurs **pondérées par leurs probabilités**.\n2. **Calcul** : $E(X)$ $= 0{,}75 \\times (-10) + 0{,}25 \\times 30$ $= -7{,}5 + 7{,}5 = 0$.\n3. **D'où vient $10$ ?** C'est la moyenne simple $\\dfrac{-10 + 30}{2}$, qui ne tient pas compte des probabilités (figure).\n\n::: resultat\nFaux : $E(X) = 0$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne des valeurs sans les pondérer : la valeur $-10$, trois fois plus probable que $30$, pèse trois fois plus.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/b1_corrige.png",
+      "w": 446,
+      "h": 306
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calculer une espérance",
+     "partie": "Espérance",
+     "enonce": "Calculer l'espérance de la variable aléatoire $X$ dont la loi est :\n\n| $x_i$ | $-2$ | $3$ | $8$ |\n|---|---|---|---|\n| $P(X = x_i)$ | $0{,}5$ | $0{,}3$ | $0{,}2$ |",
+     "nature": "nombre",
+     "reponses": [
+      "1,5"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Formule** : $E(X) = p_1x_1 + p_2x_2 + p_3x_3$.\n2. **Produits** : $0{,}5 \\times (-2) = -1$ ; $0{,}3 \\times 3 = 0{,}9$ ; $0{,}2 \\times 8 = 1{,}6$.\n3. **Somme** : $E(X) = -1 + 0{,}9 + 1{,}6 = 1{,}5$ (figure).\n\n::: resultat\n$E(X) = 1{,}5$.\n:::\n\n::: attention Erreur fréquente\nCalculer la moyenne simple des valeurs, $\\dfrac{-2 + 3 + 8}{3} = 3$, ou oublier le signe moins de $-2$ (on trouverait $1 + 0{,}9 + 1{,}6 = 3{,}5$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/b2_corrige.png",
+      "w": 396,
+      "h": 302
+     }
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Formule de König-Huygens",
+     "partie": "Variance et écart type",
+     "enonce": "$X$ prend les valeurs $0$, $2$ et $4$ avec les probabilités respectives $0{,}25$ ; $0{,}5$ et $0{,}25$. Remettre dans l'ordre les étapes du calcul de $\\sigma(X)$.",
+     "etapes": [
+      "Calculer $E(X)$ $= 0{,}25 \\times 0 + 0{,}5 \\times 2 + 0{,}25 \\times 4$ $= 2$",
+      "Calculer $E(X^2)$ $= 0{,}25 \\times 0^2 + 0{,}5 \\times 2^2 + 0{,}25 \\times 4^2$ $= 6$",
+      "Appliquer la formule de König-Huygens : $V(X) = 6 - 2^2 = 2$",
+      "Conclure : $\\sigma(X) = \\sqrt{2} \\approx 1{,}41$"
+     ],
+     "explication": "1. **Espérance** : $E(X) = 0 + 1 + 1 = 2$.\n2. **Moyenne des carrés** : on élève les **valeurs** au carré : $E(X^2)$ $= 0 + 0{,}5 \\times 4 + 0{,}25 \\times 16$ $= 2 + 4 = 6$.\n3. **Variance** : $V(X) = E(X^2) - \\big(E(X)\\big)^2$ $= 6 - 4 = 2$.\n4. **Écart type** : $\\sigma(X) = \\sqrt{V(X)} = \\sqrt{2} \\approx 1{,}41$ (figure).\n\n::: resultat\nEspérance, moyenne des carrés, variance, écart type : $\\sigma(X) = \\sqrt{2} \\approx 1{,}41$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\big(E(X)\\big)^2 = 4$ à la place de $E(X^2) = 6$, ou s'arrêter à la variance sans prendre la racine carrée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/b3_corrige.png",
+      "w": 330,
+      "h": 308
+     }
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Écart type sans la loi",
+     "partie": "Variance et écart type",
+     "enonce": "Une variable aléatoire $X$ vérifie $E(X) = 3$ et $E(X^2) = 25$. Que vaut $\\sigma(X)$ ?",
+     "choix": [
+      "$4$",
+      "$16$",
+      "$\\sqrt{22}$",
+      "$5$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule de König-Huygens** : $V(X) = E(X^2) - \\big(E(X)\\big)^2$.\n2. **Variance** : $V(X) = 25 - 3^2 = 25 - 9 = 16$.\n3. **Écart type** : $\\sigma(X) = \\sqrt{16} = 4$.\n\n::: resultat\n$\\sigma(X) = 4$.\n:::\n\n::: attention Erreur fréquente\nDonner la variance ($16$) au lieu de l'écart type, ou oublier d'élever $E(X)$ au carré ($25 - 3 = 22$).\n:::"
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Même espérance, risques différents",
+     "partie": "Variance et écart type",
+     "enonce": "Deux jeux ont pour gains algébriques $R$ et $S$ (en euros) : $R$ vaut $-3$ ou $9$, $S$ vaut $-1$ ou $3$, avec les probabilités respectives $\\dfrac{3}{4}$ et $\\dfrac{1}{4}$ (figure). Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/161/b5_enonce.png",
+      "w": 386,
+      "h": 360
+     },
+     "choix": [
+      "Les deux jeux sont équitables",
+      "$\\sigma(R) = 3\\,\\sigma(S)$",
+      "Le jeu $S$ est le moins risqué",
+      "Le jeu $R$ est favorable au joueur, car on peut y gagner $9$ €",
+      "$V(R) = 3\\,V(S)$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Espérances** : $E(R) = \\dfrac{3}{4} \\times (-3) + \\dfrac{1}{4} \\times 9 = 0$ et $E(S) = \\dfrac{3}{4} \\times (-1) + \\dfrac{1}{4} \\times 3 = 0$ : les deux jeux sont équitables.\n2. **Variances** (König-Huygens) : $E(R^2) = \\dfrac{3}{4} \\times 9 + \\dfrac{1}{4} \\times 81 = 27$, donc $V(R) = 27$ ; $E(S^2) = \\dfrac{3}{4} \\times 1 + \\dfrac{1}{4} \\times 9 = 3$, donc $V(S) = 3$.\n3. **Écarts types** : $\\sigma(R) = \\sqrt{27} = 3\\sqrt{3}$ et $\\sigma(S) = \\sqrt{3}$, donc $\\sigma(R) = 3\\,\\sigma(S)$ ; en revanche $V(R) = 9\\,V(S)$ (en effet $R = 3S$ et $V(3S) = 3^2\\,V(S)$).\n4. **Risque** : à espérance égale, le jeu le moins risqué est celui dont l'écart type est le plus petit : $S$ (figure).\n\n::: resultat\nJustes : les deux jeux sont équitables, $\\sigma(R) = 3\\,\\sigma(S)$, $S$ est le moins risqué.\n:::\n\n::: attention Erreur fréquente\nJuger un jeu sur son plus gros gain : c'est l'espérance qui dit si un jeu est favorable, et l'écart type qui mesure le risque. Autre piège : la variance est multipliée par $3^2 = 9$, pas par $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/b5_corrige.png",
+      "w": 386,
+      "h": 499
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Transformation affine et simulation",
+   "intro": "Variance de X + b et de aX + b, changer les règles d'un jeu, simulation en Python, fluctuation des moyennes d'échantillons.",
+   "duree": 8,
+   "parties": [
+    "Transformation affine et jeu équitable",
+    "Simulation et moyenne d’un échantillon"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Ajouter une constante",
+     "partie": "Transformation affine et jeu équitable",
+     "enonce": "Si $V(X) = 9$, alors $V(X + 5) = 14$.",
+     "reponse": false,
+     "explication": "1. **Propriété** : $V(aX + b) = a^2V(X)$ ; ici $a = 1$ et $b = 5$.\n2. **Calcul** : $V(X + 5) = 1^2 \\times V(X) = 9$.\n3. **Interprétation** : ajouter $5$ décale toutes les valeurs de $5$ sans changer leurs écarts à l'espérance (figure).\n\n::: resultat\nFaux : $V(X + 5) = V(X) = 9$.\n:::\n\n::: attention Erreur fréquente\nAjouter la constante à la variance : une constante change l'espérance ($E(X + 5) = E(X) + 5$), pas la dispersion.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/c1_corrige.png",
+      "w": 446,
+      "h": 386
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Variance de aX + b",
+     "partie": "Transformation affine et jeu équitable",
+     "enonce": "Une variable aléatoire $X$ vérifie $E(X) = 4$ et $\\sigma(X) = 3$. On pose $Y = -2X + 7$. Calculer $V(Y)$.",
+     "nature": "nombre",
+     "reponses": [
+      "36"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Variance de $X$** : $V(X) = \\sigma(X)^2 = 3^2 = 9$.\n2. **Propriété** : $V(aX + b) = a^2V(X)$, avec $a = -2$ et $b = 7$.\n3. **Calcul** : $V(Y) = (-2)^2 \\times 9 = 4 \\times 9 = 36$ ; la constante $7$ n'intervient pas.\n4. **Contrôle** : $\\sigma(Y) = |-2| \\times 3 = 6$ et $6^2 = 36$.\n\n::: resultat\n$V(Y) = 36$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $V(Y) = -2V(X) + 7 = -11$ : une variance n'est jamais négative ; le coefficient est **au carré** et la constante disparaît.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Changer les règles d'un jeu",
+     "partie": "Transformation affine et jeu équitable",
+     "enonce": "Le gain $X$ d'un jeu, en euros, vérifie $E(X) = -0{,}5$ et $\\sigma(X) = 2$. L'organisateur triple tous les gains, puis offre un bonus de $1$ € à chaque partie : le nouveau gain est $Y = 3X + 1$. Quelle affirmation est juste ?",
+     "choix": [
+      "$E(Y) = -0{,}5$ et $\\sigma(Y) = 6$",
+      "$E(Y) = -1{,}5$ et $\\sigma(Y) = 6$",
+      "$E(Y) = -0{,}5$ et $\\sigma(Y) = 7$",
+      "$E(Y) = 0{,}5$ et $\\sigma(Y) = 18$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Espérance** : $E(3X + 1) = 3E(X) + 1$ $= 3 \\times (-0{,}5) + 1 = -0{,}5$.\n2. **Écart type** : $\\sigma(3X + 1) = |3| \\times \\sigma(X) = 6$ ; le bonus de $1$ € ne change pas la dispersion.\n3. **Conclusion** : $E(Y) \\lt 0$, le jeu reste défavorable au joueur, mais il devient plus risqué (figure).\n\n::: resultat\n$E(Y) = -0{,}5$ et $\\sigma(Y) = 6$ : le jeu reste défavorable.\n:::\n\n::: attention Erreur fréquente\nOublier le bonus dans l'espérance ($-1{,}5$), ou l'ajouter à l'écart type ($7$) : la constante agit sur $E$, pas sur $\\sigma$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/c3_corrige.png",
+      "w": 402,
+      "h": 179
+     }
+    },
+    {
+     "id": "c4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Simulation et espérance",
+     "partie": "Simulation et moyenne d’un échantillon",
+     "enonce": "La fonction `gain` simule une partie d'un jeu ; la fonction `moyenne(n)` renvoie la moyenne des gains de $n$ parties.\n\n```python\nfrom random import randint\n\ndef gain():\n    if randint(1, 5) == 1:\n        return 7\n    else:\n        return -1\n\ndef moyenne(n):\n    s = 0\n    for k in range(n):\n        s = s + gain()\n    return s / n\n```\n\nAutour de quelle valeur `moyenne(10000)` devrait-elle se trouver ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Loi simulée** : `randint(1, 5)` renvoie un entier entre $1$ et $5$ au hasard ; le gain vaut $7$ avec la probabilité $\\dfrac{1}{5}$ et $-1$ avec la probabilité $\\dfrac{4}{5}$.\n2. **Espérance** : $E = \\dfrac{1}{5} \\times 7 + \\dfrac{4}{5} \\times (-1)$ $= 1{,}4 - 0{,}8 = 0{,}6$.\n3. **Loi des grands nombres** : pour un grand échantillon ($10\\,000$ parties), la moyenne observée est le plus souvent proche de l'espérance (figure).\n\n::: resultat\n`moyenne(10000)` est proche de $0{,}6$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne des deux valeurs, $\\dfrac{7 + (-1)}{2} = 3$, sans tenir compte de leurs probabilités : le gain $-1$ sort quatre fois plus souvent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/c4_corrige.png",
+      "w": 450,
+      "h": 317
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Fluctuation des moyennes d'échantillons",
+     "partie": "Simulation et moyenne d’un échantillon",
+     "enonce": "Une variable aléatoire $X$ a pour espérance $\\mu = 2$ et pour écart type $\\sigma = 5$. On simule des échantillons de taille $n$ et on calcule leur moyenne $m$. Cocher les affirmations justes.",
+     "choix": [
+      "Pour $n = 100$, $\\dfrac{2\\sigma}{\\sqrt{n}} = 1$",
+      "Environ $95\\,\\%$ des échantillons de taille $100$ ont une moyenne dans $[1\\,;3]$",
+      "Pour $n = 400$, l'écart $\\dfrac{2\\sigma}{\\sqrt{n}}$ est deux fois plus petit que pour $n = 100$",
+      "La moyenne d'un échantillon de taille $100$ vaut toujours exactement $2$",
+      "Pour diviser l'écart $\\dfrac{2\\sigma}{\\sqrt{n}}$ par $2$, il suffit de doubler $n$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Pour $n = 100$** : $\\dfrac{2\\sigma}{\\sqrt{n}} = \\dfrac{2 \\times 5}{10} = 1$ ; l'intervalle $[\\mu - 1\\,;\\mu + 1] = [1\\,;3]$ contient le plus souvent (environ $95\\,\\%$ des cas) la moyenne $m$.\n2. **Pour $n = 400$** : $\\dfrac{10}{\\sqrt{400}} = \\dfrac{10}{20} = 0{,}5$, deux fois plus petit.\n3. **Il faut quadrupler $n$** : $\\sqrt{4n} = 2\\sqrt{n}$ ; doubler $n$ ne divise l'écart que par $\\sqrt{2}$.\n4. **Fluctuation** : la moyenne $m$ varie d'un échantillon à l'autre ; elle n'est pas toujours égale à $\\mu$ (figure).\n\n::: resultat\nJustes : écart $1$ pour $n = 100$, environ $95\\,\\%$ des moyennes dans $[1\\,;3]$, écart divisé par $2$ pour $n = 400$.\n:::\n\n::: attention Erreur fréquente\nCroire que doubler la taille de l'échantillon divise l'écart par $2$ : à cause de la racine carrée, il faut multiplier $n$ par $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/c5_corrige.png",
+      "w": 405,
+      "h": 224
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la roue de la kermesse",
+   "intro": "Une épreuve en 8 questions : valeurs et loi d'un gain net, probabilité, espérance et interprétation, écart type, mise équitable, transformation affine et simulation.",
+   "duree": 30,
+   "parties": [
+    "Variable aléatoire réelle",
+    "Loi de probabilité",
+    "Espérance",
+    "Variance et écart type",
+    "Transformation affine et jeu équitable",
+    "Simulation et moyenne d’un échantillon"
+   ],
+   "contexte": "À la kermesse du collège, une roue est partagée en $10$ secteurs identiques (figure) : un secteur « $20$ € », deux secteurs « $5$ € » et sept secteurs « $0$ € ». Le joueur paie une mise de $4$ €, puis lance la roue : il reçoit la somme inscrite sur le secteur qui s'arrête sous le repère. Chaque secteur a la même probabilité d'être désigné.\n\nOn note $N$ le **gain net** du joueur, en euros : somme reçue moins la mise.",
+   "contexte_figure": {
+    "src": "/quiz/161/ex_enonce.png",
+    "w": 286,
+    "h": 296
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Valeurs du gain net",
+     "partie": "Variable aléatoire réelle",
+     "enonce": "Quelles sont les valeurs prises par la variable aléatoire $N$ ?",
+     "choix": [
+      "$-4$ ; $1$ ; $16$",
+      "$0$ ; $5$ ; $20$",
+      "$-4$ ; $1$ ; $16$ ; $20$",
+      "$4$ ; $1$ ; $16$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : $N$ associe à chaque secteur la somme reçue moins la mise de $4$ €.\n2. **Secteur « $20$ € »** : $N = 20 - 4 = 16$.\n3. **Secteurs « $5$ € »** : $N = 5 - 4 = 1$.\n4. **Secteurs « $0$ € »** : $N = 0 - 4 = -4$ : le joueur perd sa mise (figure).\n\n::: resultat\n$N$ prend les valeurs $-4$, $1$ et $16$.\n:::\n\n::: attention Erreur fréquente\nDonner les sommes reçues ($0$, $5$, $20$) : c'est le gain **brut**. Le gain net retranche la mise, et une perte est un gain négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x1_corrige.png",
+      "w": 360,
+      "h": 295
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Probabilité de gagner de l'argent",
+     "partie": "Loi de probabilité",
+     "enonce": "Calculer $P(N \\geqslant 1)$, la probabilité que le joueur gagne de l'argent.",
+     "nature": "nombre",
+     "reponses": [
+      "0,3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Loi de $N$** (secteurs équiprobables) : $P(N = 16) = \\dfrac{1}{10} = 0{,}1$ ; $P(N = 1) = \\dfrac{2}{10} = 0{,}2$ ; $P(N = -4) = \\dfrac{7}{10} = 0{,}7$. Contrôle : $0{,}1 + 0{,}2 + 0{,}7 = 1$.\n2. **Événement** : $\\{N \\geqslant 1\\} = \\{N = 1\\} \\cup \\{N = 16\\}$.\n3. **Probabilité** : $P(N \\geqslant 1) = 0{,}2 + 0{,}1 = 0{,}3$ (figure).\n\n::: resultat\n$P(N \\geqslant 1) = 0{,}3$.\n:::\n\n::: attention Erreur fréquente\nNe garder que le gros lot ($0{,}1$) : les secteurs « $5$ € » font aussi gagner de l'argent ($1$ € net).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x2_corrige.png",
+      "w": 346,
+      "h": 296
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Espérance du gain net",
+     "partie": "Espérance",
+     "enonce": "Calculer l'espérance $E(N)$, en euros.",
+     "nature": "nombre",
+     "reponses": [
+      "-1"
+     ],
+     "placeholder": "un nombre",
+     "unite": "€",
+     "explication": "1. **Formule** : $E(N) = \\sum p_in_i$.\n2. **Calcul** : $E(N)$ $= 0{,}7 \\times (-4) + 0{,}2 \\times 1 + 0{,}1 \\times 16$ $= -2{,}8 + 0{,}2 + 1{,}6 = -1$.\n3. **Contrôle** : le gain brut $G$ a pour espérance $E(G) = 0{,}1 \\times 20 + 0{,}2 \\times 5 = 3$, et $E(N) = E(G) - 4 = -1$ (figure).\n\n::: resultat\n$E(N) = -1$ €.\n:::\n\n::: attention Erreur fréquente\nCalculer la moyenne simple des trois valeurs, $\\dfrac{-4 + 1 + 16}{3} \\approx 4{,}33$ : chaque valeur doit être pondérée par sa probabilité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x3_corrige.png",
+      "w": 397,
+      "h": 302
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Interpréter l'espérance",
+     "partie": "Espérance",
+     "enonce": "Comment interpréter le résultat $E(N) = -1$ ?",
+     "choix": [
+      "Le jeu est défavorable au joueur : sur un grand nombre de parties, il perd en moyenne $1$ € par partie",
+      "Le joueur perd exactement $1$ € à chaque partie",
+      "Le jeu est favorable au joueur, car il peut gagner $16$ €",
+      "Le jeu est équitable, car $E(G) = 3$ est positif"
+     ],
+     "bonne": 0,
+     "explication": "1. **Signe** : $E(N) \\lt 0$, donc le jeu est **défavorable** au joueur (et favorable à la kermesse).\n2. **Sens de l'espérance** : c'est la valeur moyenne de $N$ sur un très grand nombre de parties ; $-1$ n'est même pas une valeur prise par $N$.\n3. **Pour l'organisateur** : sur $100$ parties, la kermesse gagne en moyenne environ $100$ €.\n\n::: resultat\nLe jeu est défavorable : le joueur perd en moyenne $1$ € par partie.\n:::\n\n::: attention Erreur fréquente\nJuger le jeu sur le gain brut ($E(G) = 3 \\gt 0$) : il faut retrancher la mise ; seul le signe de l'espérance du **gain net** compte.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Écart type du gain net",
+     "partie": "Variance et écart type",
+     "enonce": "Calculer l'écart type $\\sigma(N)$, en euros.",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "unite": "€",
+     "explication": "1. **Moyenne des carrés** : $E(N^2)$ $= 0{,}7 \\times (-4)^2 + 0{,}2 \\times 1^2 + 0{,}1 \\times 16^2$ $= 11{,}2 + 0{,}2 + 25{,}6 = 37$.\n2. **Formule de König-Huygens** : $V(N) = E(N^2) - \\big(E(N)\\big)^2$ $= 37 - (-1)^2 = 36$.\n3. **Écart type** : $\\sigma(N) = \\sqrt{36} = 6$ € (figure).\n\n::: resultat\n$\\sigma(N) = 6$ €.\n:::\n\n::: attention Erreur fréquente\nÉcrire $V(N) = 37 + 1 = 38$ en se trompant de signe : $\\big(E(N)\\big)^2 = (-1)^2 = 1$ se **retranche**. Ou donner la variance $36$ au lieu de l'écart type.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x5_corrige.png",
+      "w": 397,
+      "h": 306
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Mise équitable",
+     "partie": "Transformation affine et jeu équitable",
+     "enonce": "Les lots restent les mêmes. Quelle mise $m$, en euros, faudrait-il demander pour que le jeu soit équitable ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "placeholder": "un nombre",
+     "unite": "€",
+     "explication": "1. **Gain brut** : $E(G)$ $= 0{,}1 \\times 20 + 0{,}2 \\times 5 + 0{,}7 \\times 0$ $= 3$.\n2. **Gain net avec une mise $m$** : $N = G - m$, donc $E(N) = E(G) - m = 3 - m$.\n3. **Jeu équitable** : $E(N) = 0 \\iff m = 3$ (figure).\n\n::: resultat\nUne mise de $3$ € rend le jeu équitable.\n:::\n\n::: attention Erreur fréquente\nRépondre $5$ € pour « compenser » $E(N) = -1$ : en augmentant la mise, le joueur perdrait encore plus ($E(N) = 3 - 5 = -2$). La mise équitable est égale à l'espérance du gain **brut**, $E(G) = 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x6_corrige.png",
+      "w": 384,
+      "h": 356
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Transformation affine",
+     "partie": "Transformation affine et jeu équitable",
+     "enonce": "Pour la finale, chaque lot est doublé et la mise passe à $6$ € : le nouveau gain net est $N' = 2G - 6$, où $G = N + 4$ est la somme reçue avec la roue initiale. Cocher les affirmations justes.",
+     "choix": [
+      "$E(N') = 0$ : le jeu de la finale est équitable",
+      "$V(N') = 144$",
+      "$\\sigma(N') = 12$",
+      "$V(N') = 66$",
+      "$\\sigma(N') = 6$, car la mise ne change pas la dispersion"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Espérance** : $E(G) = E(N) + 4 = 3$, donc $E(2G - 6) = 2 \\times 3 - 6 = 0$ : le jeu de la finale est équitable.\n2. **Variance** : $G = N + 4$ a la même variance que $N$, soit $V(G) = 36$, donc $V(2G - 6) = 2^2 \\times 36 = 144$.\n3. **Écart type** : $\\sigma(N') = |2| \\times 6 = 12$ : la mise ne change pas la dispersion, mais le doublement des lots la double.\n4. **Contrôle** : $N'$ vaut $34$, $4$ ou $-6$ avec les probabilités $0{,}1$ ; $0{,}2$ ; $0{,}7$, et $3{,}4 + 0{,}8 - 4{,}2 = 0$ (figure).\n\n::: resultat\nJustes : $E(N') = 0$, $V(N') = 144$ et $\\sigma(N') = 12$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $V(2G - 6) = 2V(G) - 6 = 66$ : le coefficient est au carré et la constante n'intervient pas dans la variance.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x7_corrige.png",
+      "w": 374,
+      "h": 306
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Simuler 400 parties",
+     "partie": "Simulation et moyenne d’un échantillon",
+     "enonce": "On revient à la roue initiale (mise de $4$ €). On simule des échantillons de $400$ parties et on calcule la moyenne $m$ des gains nets de chaque échantillon. Dans quel intervalle se trouve $m$ pour environ $95\\,\\%$ des échantillons ?",
+     "choix": [
+      "$[-1{,}6\\,;-0{,}4]$",
+      "$[-1{,}3\\,;-0{,}7]$",
+      "$[-13\\,;11]$",
+      "$[2{,}4\\,;3{,}6]$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Repères** : $\\mu = E(N) = -1$ et $\\sigma = \\sigma(N) = 6$.\n2. **Demi-largeur** : $\\dfrac{2\\sigma}{\\sqrt{n}} = \\dfrac{2 \\times 6}{\\sqrt{400}} = \\dfrac{12}{20} = 0{,}6$.\n3. **Intervalle** : $[\\mu - 0{,}6\\,;\\mu + 0{,}6]$ $= [-1{,}6\\,;-0{,}4]$ (figure).\n\n::: resultat\n$m \\in [-1{,}6\\,;-0{,}4]$ pour environ $95\\,\\%$ des échantillons de $400$ parties.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée de $n$ ($[-13\\,;11]$), prendre $\\dfrac{\\sigma}{\\sqrt{n}}$ au lieu de $\\dfrac{2\\sigma}{\\sqrt{n}}$ ($[-1{,}3\\,;-0{,}7]$), ou centrer sur le gain brut $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/161/x8_corrige.png",
+      "w": 410,
+      "h": 168
+     }
+    }
+   ]
+  }
+ ]
+}

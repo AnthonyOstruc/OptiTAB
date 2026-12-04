@@ -1,0 +1,560 @@
+{
+ "notion": 476,
+ "titre": "Procédés sommatoires discrets",
+ "parties": [
+  "Séries numériques",
+  "Séries à termes positifs",
+  "Séries absolument convergentes",
+  "Séries alternées",
+  "Familles sommables de réels positifs",
+  "Familles sommables de nombres complexes",
+  "Méthode : déterminer la nature d’une série"
+ ],
+ "quiz": [
+  {
+   "titre": "Séries numériques et séries à termes positifs",
+   "intro": "Sommes géométriques, télescopage, terme général de limite nulle, comparaisons, équivalents, comparaison série-intégrale.",
+   "duree": 8,
+   "parties": [
+    "Séries numériques",
+    "Séries à termes positifs"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Linéarité et séries géométriques",
+     "partie": "Séries numériques",
+     "enonce": "Que vaut $\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{2^n + (-1)^n}{5^n}$ ?",
+     "choix": [
+      "$\\dfrac{5}{2}$",
+      "$\\dfrac{5}{3}$",
+      "$\\dfrac{35}{12}$",
+      "La série diverge."
+     ],
+     "bonne": 0,
+     "explication": "1. **Couper en deux** : $\\dfrac{2^n + (-1)^n}{5^n} = \\left(\\dfrac{2}{5}\\right)^n + \\left(-\\dfrac{1}{5}\\right)^n$, terme général de deux séries géométriques de raisons de module strictement inférieur à $1$, donc convergentes ; par linéarité, la série converge.\n2. **Les deux sommes** : $\\dfrac{1}{1 - 2/5} = \\dfrac{5}{3}$ et $\\dfrac{1}{1 + 1/5} = \\dfrac{5}{6}$ (figure).\n3. **Le total** : $\\dfrac{5}{3} + \\dfrac{5}{6} = \\dfrac{15}{6} = \\dfrac{5}{2}$.\n\n::: resultat\n$\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{2^n + (-1)^n}{5^n} = \\dfrac{5}{2}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\dfrac{1}{1 - 1/5}$ pour la raison $-\\dfrac{1}{5}$ (on trouverait $\\dfrac{35}{12}$) : la formule est $\\dfrac{1}{1 - q}$ avec $q = -\\dfrac{1}{5}$, soit $\\dfrac{1}{1 + 1/5}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/a1_corrige.png",
+      "w": 354,
+      "h": 263
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Terme général et convergence",
+     "partie": "Séries numériques",
+     "enonce": "La série $\\sum_{n \\ge 1} \\left(\\sqrt[3]{n + 1} - \\sqrt[3]{n}\\right)$ converge, puisque son terme général tend vers $0$.",
+     "reponse": false,
+     "explication": "1. **Télescopage** : $S_N = \\displaystyle\\sum_{n=1}^{N} \\left(\\sqrt[3]{n + 1} - \\sqrt[3]{n}\\right)$ $= \\sqrt[3]{N + 1} - 1$.\n2. **Limite** : $S_N \\longrightarrow +\\infty$, donc la série diverge ; c'est le lien suite-série : elle a la nature de la suite $\\left(\\sqrt[3]{n}\\right)$ (figure).\n3. **Le terme général** : il tend bien vers $0$, car $\\sqrt[3]{n + 1} - \\sqrt[3]{n} \\sim \\dfrac{1}{3n^{2/3}}$ ; mais cette condition est seulement **nécessaire**.\n\n::: resultat\nFaux : le terme général tend vers $0$, mais $S_N = \\sqrt[3]{N + 1} - 1 \\longrightarrow +\\infty$.\n:::\n\n::: attention Erreur fréquente\nPrendre « $u_n \\longrightarrow 0$ » pour un critère de convergence : il permet seulement d'écarter la divergence grossière.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/a2_corrige.png",
+      "w": 358,
+      "h": 276
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Télescopage",
+     "partie": "Séries numériques",
+     "enonce": "Calculer $\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{1}{n(n + 3)}$.",
+     "nature": "nombre",
+     "reponses": [
+      "11/18"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **Décomposer** : $\\dfrac{1}{n(n + 3)} = \\dfrac{1}{3}\\left(\\dfrac{1}{n} - \\dfrac{1}{n + 3}\\right)$.\n2. **Télescoper** : dans $S_N$, chaque $\\dfrac{1}{m}$ avec $4 \\le m \\le N$ apparaît une fois avec le signe $+$ et une fois avec le signe $-$ : $S_N$ $= \\dfrac{1}{3}\\left(1 + \\dfrac{1}{2} + \\dfrac{1}{3} - \\dfrac{1}{N + 1} - \\dfrac{1}{N + 2} - \\dfrac{1}{N + 3}\\right)$ (figure).\n3. **Limite** : $S_N \\longrightarrow \\dfrac{1}{3} \\times \\dfrac{11}{6} = \\dfrac{11}{18}$.\n\n::: resultat\n$\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{1}{n(n + 3)} = \\dfrac{11}{18}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $\\dfrac{1}{3}$ de la décomposition ($\\dfrac{11}{6}$), ou ne garder qu'un terme survivant : les trois termes $1$, $\\dfrac{1}{2}$ et $\\dfrac{1}{3}$ restent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/a3_corrige.png",
+      "w": 408,
+      "h": 362
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Nature d'une série à termes positifs",
+     "partie": "Séries à termes positifs",
+     "enonce": "Associer chaque série, dont on donne le terme général pour $n \\ge 1$, à sa nature et à sa justification.",
+     "gauche": [
+      "$\\dfrac{n + 1}{n^3 + 2}$",
+      "$\\dfrac{1}{\\sqrt{n} + 3}$",
+      "$\\dfrac{3 + \\sin n}{n^2}$",
+      "$\\dfrac{n}{2n + 7}$"
+     ],
+     "droite": [
+      "converge : terme équivalent à $\\dfrac{1}{n^2}$",
+      "diverge : terme équivalent à $\\dfrac{1}{\\sqrt{n}}$",
+      "converge : terme compris entre $0$ et $\\dfrac{4}{n^2}$",
+      "diverge grossièrement"
+     ],
+     "explication": "1. **Équivalents** (termes positifs) : $\\dfrac{n + 1}{n^3 + 2} \\sim \\dfrac{1}{n^2}$ et $\\dfrac{1}{\\sqrt{n} + 3} \\sim \\dfrac{1}{\\sqrt{n}}$ ; par les séries de Riemann, la première converge ($2 \\gt 1$), la seconde diverge ($\\frac{1}{2} \\le 1$).\n2. **Encadrement** : $0 \\le \\dfrac{3 + \\sin n}{n^2} \\le \\dfrac{4}{n^2}$, et la comparaison conclut à la convergence (figure).\n3. **Divergence grossière** : $\\dfrac{n}{2n + 7} \\longrightarrow \\dfrac{1}{2} \\ne 0$.\n\n::: resultat\n$\\dfrac{n + 1}{n^3 + 2}$ : équivalent à $\\dfrac{1}{n^2}$ ; $\\dfrac{1}{\\sqrt{n} + 3}$ : équivalent à $\\dfrac{1}{\\sqrt{n}}$ ; $\\dfrac{3 + \\sin n}{n^2}$ : encadrement ; $\\dfrac{n}{2n + 7}$ : divergence grossière.\n:::\n\n::: attention Erreur fréquente\nChercher un équivalent de $\\dfrac{3 + \\sin n}{n^2}$ : $3 + \\sin n$ n'a pas de limite, il n'y a pas d'équivalent de la forme $\\dfrac{c}{n^2}$ ; un encadrement suffit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/a4_corrige.png",
+      "w": 352,
+      "h": 226
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comparaisons et comparaison série-intégrale",
+     "partie": "Séries à termes positifs",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $0 \\le u_n \\le v_n$ pour tout $n$ et si $\\sum u_n$ diverge, alors $\\sum v_n$ diverge.",
+      "Si $u_n \\ge 0$, $v_n \\ge 0$, $u_n \\sim v_n$ et si $\\sum v_n$ converge, alors $\\displaystyle\\sum_{n=1}^{+\\infty} u_n = \\sum_{n=1}^{+\\infty} v_n$.",
+      "La série $\\sum_{n \\ge 1} \\dfrac{1}{\\sqrt{n(n + 2)}}$ converge.",
+      "Pour tout $n \\ge 1$, $\\displaystyle\\sum_{k=1}^{n} \\frac{1}{k^4} \\le \\frac{4}{3}$.",
+      "$\\displaystyle\\sum_{k=1}^{n} \\frac{1}{\\sqrt[3]{k}} \\sim \\frac{3}{2}\\,n^{2/3}$ quand $n \\to +\\infty$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Comparaison** : si $\\sum v_n$ convergeait, $\\sum u_n$ convergerait aussi ; par contraposée, la divergence se transmet de $u$ à $v$. En revanche, $\\dfrac{1}{\\sqrt{n(n + 2)}} \\sim \\dfrac{1}{n}$ : la série diverge.\n2. **Comparaison série-intégrale** : pour $k \\ge 2$, $\\dfrac{1}{k^4} \\le \\displaystyle\\int_{k-1}^{k} \\frac{\\mathrm{d}t}{t^4}$, d'où $\\displaystyle\\sum_{k=1}^{n} \\frac{1}{k^4} \\le 1 + \\int_1^{n} \\frac{\\mathrm{d}t}{t^4} \\le 1 + \\frac{1}{3}$ ; de même, $t \\mapsto t^{-1/3}$ décroît et $\\displaystyle\\sum_{k=1}^{n} k^{-1/3} \\sim \\int_1^{n} t^{-1/3}\\,\\mathrm{d}t \\sim \\frac{3}{2}\\,n^{2/3}$ (figure).\n3. **Même nature, pas même somme** : $\\dfrac{1}{n(n + 1)} \\sim \\dfrac{1}{n^2}$, mais les sommes valent $1$ et $\\dfrac{\\pi^2}{6}$.\n\n::: resultat\nJustes : la divergence transmise par comparaison, la majoration par $\\dfrac{4}{3}$ et l'équivalent $\\dfrac{3}{2}\\,n^{2/3}$.\n:::\n\n::: attention Erreur fréquente\nConfondre « même nature » et « même somme » : des termes généraux équivalents donnent des séries de même nature, pas des sommes égales.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/a5_corrige.png",
+      "w": 424,
+      "h": 257
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Convergence absolue et séries alternées",
+   "intro": "Convergence absolue, séries de nombres complexes, théorème des séries alternées : hypothèses, signe et majoration du reste.",
+   "duree": 8,
+   "parties": [
+    "Séries absolument convergentes",
+    "Séries alternées"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître la convergence absolue",
+     "partie": "Séries absolument convergentes",
+     "enonce": "Laquelle de ces séries est absolument convergente ?",
+     "choix": [
+      "$\\displaystyle\\sum_{n \\ge 0} \\frac{\\cos(3n)}{n^2 + 1}$",
+      "$\\displaystyle\\sum_{n \\ge 1} \\frac{i^n}{n}$",
+      "$\\displaystyle\\sum_{n \\ge 0} \\frac{(-1)^n n}{n + 1}$",
+      "$\\displaystyle\\sum_{n \\ge 0} \\frac{(-1)^n}{2n + 1}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Passer au module** : $\\left|\\dfrac{\\cos(3n)}{n^2 + 1}\\right| \\le \\dfrac{1}{n^2 + 1} \\le \\dfrac{1}{n^2}$ pour $n \\ge 1$, terme d'une série de Riemann convergente (figure).\n2. **Les modules divergents** : $\\left|\\dfrac{i^n}{n}\\right| = \\dfrac{1}{n}$ et $\\left|\\dfrac{(-1)^n}{2n + 1}\\right| \\sim \\dfrac{1}{2n}$ : ces séries ne convergent pas absolument (elles convergent pourtant).\n3. **La divergence grossière** : $\\dfrac{(-1)^n n}{n + 1}$ ne tend pas vers $0$.\n\n::: resultat\n$\\displaystyle\\sum \\frac{\\cos(3n)}{n^2 + 1}$ est absolument convergente.\n:::\n\n::: attention Erreur fréquente\nConfondre convergence et convergence absolue : $\\sum \\dfrac{(-1)^n}{2n + 1}$ converge par le théorème des séries alternées, mais la série des modules diverge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/b1_corrige.png",
+      "w": 338,
+      "h": 281
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Série de nombres complexes",
+     "partie": "Séries absolument convergentes",
+     "enonce": "La série $\\sum_{n \\ge 1} \\dfrac{\\mathrm{e}^{in}}{n\\sqrt{n}}$ converge.",
+     "reponse": true,
+     "explication": "1. **Le module** : $\\left|\\dfrac{\\mathrm{e}^{in}}{n\\sqrt{n}}\\right| = \\dfrac{1}{n^{3/2}}$.\n2. **Riemann** : $\\dfrac{3}{2} \\gt 1$, donc la série des modules converge : la série converge absolument (figure).\n3. **Conclure** : dans $\\mathbb{C}$, la convergence absolue entraîne la convergence.\n\n::: resultat\nVrai : la série converge absolument, donc converge.\n:::\n\n::: attention Erreur fréquente\nChercher un théorème des séries alternées pour $\\dfrac{\\cos n}{n^{3/2}}$ ou $\\dfrac{\\sin n}{n^{3/2}}$ : ces termes ne sont pas alternés ; la convergence absolue règle tout.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/b2_corrige.png",
+      "w": 378,
+      "h": 304
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Majorer le reste",
+     "partie": "Séries alternées",
+     "enonce": "On note $R_N = \\displaystyle\\sum_{n=N+1}^{+\\infty} \\frac{(-1)^n}{n^3}$ le reste d'ordre $N$ de la série $\\sum_{n \\ge 1} \\dfrac{(-1)^n}{n^3}$. Quel est le plus petit entier $N$ pour lequel le théorème des séries alternées garantit $|R_N| \\le 10^{-3}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "tolerance": 0,
+     "placeholder": "entier",
+     "explication": "1. **Les hypothèses** : $\\left(\\dfrac{1}{n^3}\\right)$ décroît vers $0$, donc le théorème s'applique et $|R_N| \\le \\dfrac{1}{(N + 1)^3}$, le premier terme négligé.\n2. **La condition** : $\\dfrac{1}{(N + 1)^3} \\le 10^{-3}$ équivaut à $(N + 1)^3 \\ge 1000$, soit $N + 1 \\ge 10$ (figure).\n3. **Conclure** : le plus petit entier est $N = 9$ : la somme partielle $S_9$ approche la somme à $10^{-3}$ près.\n\n::: resultat\n$N = 9$.\n:::\n\n::: attention Erreur fréquente\nMajorer le reste par le dernier terme gardé, $\\dfrac{1}{N^3}$ (on trouverait $10$) : c'est le **premier terme négligé**, d'indice $N + 1$, qui majore le reste.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/b3_corrige.png",
+      "w": 336,
+      "h": 194
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Appliquer le théorème des séries alternées",
+     "partie": "Séries alternées",
+     "enonce": "Remettre dans l'ordre l'étude de la série $\\sum_{n \\ge 1} (-1)^n \\dfrac{\\sqrt{n}}{n + 4}$.",
+     "etapes": [
+      "Écrire le terme général $(-1)^n a_n$, avec $a_n = \\dfrac{\\sqrt{n}}{n + 4} \\ge 0.$",
+      "Limite : $a_n \\sim \\dfrac{1}{\\sqrt{n}}$, donc $a_n \\longrightarrow 0.$",
+      "Décroissance : $f(t) = \\dfrac{\\sqrt{t}}{t + 4}$ vérifie $f'(t) = \\dfrac{4 - t}{2\\sqrt{t}\\,(t + 4)^2} \\le 0$ pour $t \\ge 4.$",
+      "Conclure par le théorème des séries alternées, appliqué à partir du rang $n = 4.$"
+     ],
+     "explication": "1. **La forme alternée** : le signe est porté par $(-1)^n$, et $a_n \\ge 0$.\n2. **Les deux hypothèses** : $a_n \\longrightarrow 0$ et $(a_n)$ décroît à partir du rang $4$ ; elle croît avant ($a_1 = \\dfrac{1}{5}$, $a_4 = \\dfrac{1}{4}$), ce que montre le signe de $f'$ (figure).\n3. **Conclure** : les premiers termes ne changent pas la nature ; le théorème appliqué à partir du rang $4$ donne la convergence. La convergence n'est pas absolue, car $a_n \\sim \\dfrac{1}{\\sqrt{n}}$.\n\n::: resultat\nForme alternée, limite nulle, décroissance à partir du rang $4$, théorème des séries alternées : la série converge, sans converger absolument.\n:::\n\n::: attention Erreur fréquente\nAffirmer que $(a_n)$ décroît dès $n = 1$ : elle croît jusqu'à $n = 4$ ; il faut appliquer le théorème à partir du rang où la décroissance commence.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/b4_corrige.png",
+      "w": 444,
+      "h": 342
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Convergence absolue et séries alternées",
+     "partie": "Séries absolument convergentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $\\sum u_n$ converge absolument et si $(v_n)$ est bornée, alors $\\sum u_n v_n$ converge absolument.",
+      "Si $u_n \\sim v_n$ et si $\\sum v_n$ converge, alors $\\sum u_n$ converge.",
+      "Si $\\sum |u_n|$ diverge, alors $\\sum u_n$ diverge.",
+      "Si $(a_n)$ est décroissante de limite nulle, alors $0 \\le \\displaystyle\\sum_{n=0}^{+\\infty} (-1)^n a_n \\le a_0$.",
+      "Si $\\sum u_n$ converge absolument, alors $\\sum u_n^2$ converge."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Domination** : si $|v_n| \\le M$, alors $|u_nv_n| \\le M|u_n|$ ; et comme $u_n \\longrightarrow 0$, on a $|u_n| \\le 1$ à partir d'un rang, d'où $u_n^2 \\le |u_n|$ : les deux séries convergent absolument.\n2. **Séries alternées** : la somme est du signe de son premier terme $a_0 \\ge 0$ et majorée en valeur absolue par lui (figure).\n3. **Contre-exemples** : avec $v_n = \\dfrac{(-1)^n}{\\sqrt[3]{n}}$ et $u_n = v_n + \\dfrac{1}{n^{2/3}} \\sim v_n$, $\\sum v_n$ converge mais $\\sum u_n$ diverge ; $\\sum \\dfrac{(-1)^n}{n + 1}$ converge alors que la série des modules diverge.\n\n::: resultat\nJustes : le produit par une suite bornée, l'encadrement $0 \\le S \\le a_0$ et la convergence de $\\sum u_n^2$.\n:::\n\n::: attention Erreur fréquente\nUtiliser des équivalents pour une série dont le terme général change de signe : ils ne conservent la nature que pour des termes de signe constant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/b5_corrige.png",
+      "w": 424,
+      "h": 222
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Familles sommables et choix de la méthode",
+   "intro": "Familles de réels positifs, théorème de Fubini, produit de Cauchy, familles sommables de complexes, choix de l'outil pour la nature d'une série.",
+   "duree": 9,
+   "parties": [
+    "Familles sommables de réels positifs",
+    "Familles sommables de nombres complexes",
+    "Méthode : déterminer la nature d’une série"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Fubini pour une famille positive",
+     "partie": "Familles sommables de réels positifs",
+     "enonce": "Que vaut $\\displaystyle\\sum_{(p, q) \\in \\mathbb{N}^2} \\frac{1}{3^p\\,4^q}$ ?",
+     "choix": [
+      "$2$",
+      "$\\dfrac{17}{6}$",
+      "$\\dfrac{12}{11}$",
+      "$\\dfrac{1}{6}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Famille positive** : le théorème de Fubini s'applique sans condition préalable, la somme étant calculée dans $[0\\,;+\\infty]$.\n2. **Sommer par lignes** : à $p$ fixé, $\\displaystyle\\sum_{q=0}^{+\\infty} \\frac{1}{3^p\\,4^q} = \\frac{1}{3^p} \\times \\frac{4}{3}$ (figure).\n3. **Sommer les lignes** : $\\dfrac{4}{3}\\displaystyle\\sum_{p=0}^{+\\infty} \\frac{1}{3^p} = \\frac{4}{3} \\times \\frac{3}{2} = 2$.\n\n::: resultat\n$\\displaystyle\\sum_{(p, q) \\in \\mathbb{N}^2} \\frac{1}{3^p\\,4^q} = 2$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les deux sommes géométriques ($\\dfrac{3}{2} + \\dfrac{4}{3} = \\dfrac{17}{6}$), ne sommer que la diagonale $p = q$ ($\\dfrac{12}{11}$), ou faire partir les indices de $1$ ($\\dfrac{1}{6}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/c1_corrige.png",
+      "w": 308,
+      "h": 216
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Sommabilité d'une famille double",
+     "partie": "Familles sommables de réels positifs",
+     "enonce": "La famille $\\left(\\dfrac{1}{p\\,q^2}\\right)_{(p, q) \\in (\\mathbb{N}^*)^2}$ est sommable.",
+     "reponse": false,
+     "explication": "1. **Famille positive** : sa somme existe dans $[0\\,;+\\infty]$ et se calcule par Fubini, sans condition.\n2. **Les lignes** : à $p$ fixé, $\\displaystyle\\sum_{q=1}^{+\\infty} \\frac{1}{p\\,q^2} = \\frac{\\zeta(2)}{p}$, avec $\\zeta(2) = \\displaystyle\\sum_{q=1}^{+\\infty} \\frac{1}{q^2}$ (figure).\n3. **La somme des lignes** : $\\zeta(2)\\displaystyle\\sum_{p=1}^{+\\infty} \\frac{1}{p} = +\\infty$ (série harmonique) : la famille n'est pas sommable.\n\n::: resultat\nFaux : la somme de la famille vaut $+\\infty$.\n:::\n\n::: attention Erreur fréquente\nConclure à la sommabilité parce que chaque ligne a une somme finie : il faut encore que la somme des sommes de lignes soit finie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/c2_corrige.png",
+      "w": 420,
+      "h": 276
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Produit de Cauchy",
+     "partie": "Familles sommables de nombres complexes",
+     "enonce": "On pose, pour $n \\in \\mathbb{N}$, $c_n = \\displaystyle\\sum_{k=0}^{n} \\left(-\\frac{1}{2}\\right)^k \\left(\\frac{1}{4}\\right)^{n-k}$. Calculer $\\displaystyle\\sum_{n=0}^{+\\infty} c_n$.",
+     "nature": "nombre",
+     "reponses": [
+      "8/9"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **Reconnaître** : $(c_n)$ est le produit de Cauchy des séries $\\sum \\left(-\\frac{1}{2}\\right)^k$ et $\\sum \\left(\\frac{1}{4}\\right)^m$, toutes deux absolument convergentes (raisons de module strictement inférieur à $1$).\n2. **Les deux sommes** : $\\dfrac{1}{1 + 1/2} = \\dfrac{2}{3}$ et $\\dfrac{1}{1 - 1/4} = \\dfrac{4}{3}$ (figure).\n3. **Le produit** : $\\displaystyle\\sum_{n=0}^{+\\infty} c_n = \\frac{2}{3} \\times \\frac{4}{3} = \\frac{8}{9}$.\n\n::: resultat\n$\\displaystyle\\sum_{n=0}^{+\\infty} c_n = \\dfrac{8}{9}$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe de la raison $-\\dfrac{1}{2}$ ($2 \\times \\dfrac{4}{3} = \\dfrac{8}{3}$), ou additionner les deux sommes au lieu de les multiplier ($2$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/c3_corrige.png",
+      "w": 299,
+      "h": 346
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Choisir l'outil",
+     "partie": "Méthode : déterminer la nature d’une série",
+     "enonce": "Associer chaque série à sa nature et au premier argument qui conclut.",
+     "gauche": [
+      "$\\displaystyle\\sum_{n \\ge 0} \\frac{n^2 + 1}{2n^2 + 3}$",
+      "$\\displaystyle\\sum_{n \\ge 1} \\left(\\frac{1}{\\sqrt{n}} - \\frac{1}{\\sqrt{n + 1}}\\right)$",
+      "$\\displaystyle\\sum_{n \\ge 2} \\frac{(\\ln n)^2}{n^{3/2}}$",
+      "$\\displaystyle\\sum_{n \\ge 1} \\frac{(-1)^n}{\\sqrt[3]{n}}$"
+     ],
+     "droite": [
+      "diverge grossièrement",
+      "converge, de somme $1$ (télescopage)",
+      "converge : $n^{5/4}u_n \\longrightarrow 0$",
+      "converge sans converger absolument"
+     ],
+     "explication": "1. **Le terme général d'abord** : $\\dfrac{n^2 + 1}{2n^2 + 3} \\longrightarrow \\dfrac{1}{2} \\ne 0$, divergence grossière.\n2. **Télescopage** : $S_N = 1 - \\dfrac{1}{\\sqrt{N + 1}} \\longrightarrow 1$.\n3. **Termes positifs, puis signe alterné** : $n^{5/4} \\times \\dfrac{(\\ln n)^2}{n^{3/2}} = \\dfrac{(\\ln n)^2}{n^{1/4}} \\longrightarrow 0$, donc $u_n = o\\left(\\dfrac{1}{n^{5/4}}\\right)$ et la série converge ; $\\left(\\dfrac{1}{\\sqrt[3]{n}}\\right)$ décroît vers $0$ : théorème des séries alternées, alors que $\\sum \\dfrac{1}{\\sqrt[3]{n}}$ diverge (figure).\n\n::: resultat\nDivergence grossière ; télescopage, de somme $1$ ; règle $n^{5/4}u_n \\longrightarrow 0$ ; séries alternées sans convergence absolue.\n:::\n\n::: attention Erreur fréquente\nMajorer $\\dfrac{(\\ln n)^2}{n^{3/2}}$ par $\\dfrac{1}{n^{3/2}}$ : c'est faux, $(\\ln n)^2$ tend vers $+\\infty$ ; il faut un exposant intermédiaire, strictement entre $1$ et $\\dfrac{3}{2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/c4_corrige.png",
+      "w": 416,
+      "h": 286
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Familles sommables",
+     "partie": "Familles sommables de nombres complexes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si, pour tout $p$, $\\sum_q u_{p,q}$ converge et si $\\displaystyle\\sum_p \\left(\\sum_{q=0}^{+\\infty} u_{p,q}\\right)$ converge, alors la famille $(u_{p,q})$ est sommable.",
+      "Pour une famille de réels positifs, on peut sommer par paquets avant d'avoir établi la sommabilité.",
+      "$\\displaystyle\\sum_{(p, q) \\in (\\mathbb{N}^*)^2} \\frac{1}{p^2q^2} = \\frac{\\pi^4}{36}$",
+      "Le produit de Cauchy de deux séries convergentes est toujours une série convergente.",
+      "Si $(u_i)_{i \\in I}$ est sommable et si $\\sigma$ est une bijection de $I$ dans $I$, alors $(u_{\\sigma(i)})_{i \\in I}$ est sommable, de même somme."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Familles positives** : la somme existe dans $[0\\,;+\\infty]$, et paquets ou Fubini s'appliquent sans condition ; ainsi $\\displaystyle\\sum \\frac{1}{p^2q^2} = \\left(\\sum_{p=1}^{+\\infty} \\frac{1}{p^2}\\right)^2$ $= \\left(\\frac{\\pi^2}{6}\\right)^2 = \\frac{\\pi^4}{36}$. Une famille sommable se somme dans n'importe quel ordre : invariance par permutation.\n2. **Un contre-exemple à Fubini** : $u_{p,p} = 1$, $u_{p,p+1} = -1$, les autres termes nuls ; chaque ligne a pour somme $0$, mais la colonne $q = 0$ a pour somme $1$ et les autres $0$ : les deux ordres donnent $0$ et $1$, et $\\sum |u_{p,q}| = +\\infty$ (figure).\n3. **Produit de Cauchy** : pour $a_n = b_n = \\dfrac{(-1)^n}{\\sqrt[3]{n + 1}}$ (séries convergentes), $|c_n| \\ge (n + 1)\\left(\\dfrac{2}{n + 2}\\right)^{2/3} \\longrightarrow +\\infty$ : la série $\\sum c_n$ diverge grossièrement.\n\n::: resultat\nJustes : les paquets sans condition pour une famille positive, la somme $\\dfrac{\\pi^4}{36}$ et l'invariance par permutation.\n:::\n\n::: attention Erreur fréquente\nAppliquer Fubini à une famille de signe quelconque sans avoir vérifié $\\sum |u_{p,q}| \\lt +\\infty$ : les deux ordres de sommation peuvent alors donner des résultats différents.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/c5_corrige.png",
+      "w": 394,
+      "h": 203
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : autour de la raison un tiers",
+   "intro": "Une épreuve en 8 questions autour de la série géométrique de raison un tiers : somme d'une série géométrique, comparaison, sommation par paquets, produit de Cauchy, reste d'une série alternée, convergence absolue dans C, choix de la méthode.",
+   "duree": 30,
+   "parties": [
+    "Séries numériques",
+    "Séries à termes positifs",
+    "Séries absolument convergentes",
+    "Séries alternées",
+    "Familles sommables de réels positifs",
+    "Familles sommables de nombres complexes",
+    "Méthode : déterminer la nature d’une série"
+   ],
+   "contexte": "Dans toute l'épreuve, on pose, pour tout entier $n \\ge 0$,\n$$u_n = \\frac{n}{3^n}.$$\nOn rappelle que la série géométrique $\\sum z^n$ converge si et seulement si $|z| \\lt 1$, et qu'alors $\\sum\\limits_{n=0}^{+\\infty} z^n = \\dfrac{1}{1 - z}$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Série géométrique décalée",
+     "partie": "Séries numériques",
+     "enonce": "Que vaut $\\displaystyle\\sum_{n=2}^{+\\infty} \\frac{1}{3^n}$ ?",
+     "choix": [
+      "$\\dfrac{1}{6}$",
+      "$\\dfrac{3}{2}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{9}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Nature** : c'est une série géométrique de raison $\\dfrac{1}{3}$, de module strictement inférieur à $1$ : elle converge.\n2. **Le décalage** : $\\displaystyle\\sum_{n=2}^{+\\infty} q^n = q^2\\sum_{k=0}^{+\\infty} q^k$ $= \\dfrac{q^2}{1 - q}$, soit $\\dfrac{1/9}{2/3} = \\dfrac{1}{6}$ (figure).\n3. **Contrôle** : on retire à la somme complète $\\dfrac{3}{2}$ ses deux premiers termes : $\\dfrac{3}{2} - 1 - \\dfrac{1}{3} = \\dfrac{1}{6}$.\n\n::: resultat\n$\\displaystyle\\sum_{n=2}^{+\\infty} \\frac{1}{3^n} = \\dfrac{1}{6}$.\n:::\n\n::: attention Erreur fréquente\nAppliquer $\\dfrac{1}{1 - q}$ sans tenir compte du premier indice : $\\dfrac{3}{2}$ est la somme à partir de $n = 0$, et $\\dfrac{1}{2}$ la somme à partir de $n = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x1_corrige.png",
+      "w": 372,
+      "h": 273
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Comparaison à une série de Riemann",
+     "partie": "Séries à termes positifs",
+     "enonce": "La série $\\sum u_n$ converge, car $u_n = o\\left(\\dfrac{1}{n^2}\\right)$.",
+     "reponse": true,
+     "explication": "1. **Termes positifs** : $u_n \\ge 0$, donc les théorèmes de comparaison s'appliquent.\n2. **La domination** : $n^2u_n = \\dfrac{n^3}{3^n} \\longrightarrow 0$ par croissances comparées, d'où $u_n = o\\left(\\dfrac{1}{n^2}\\right)$ (figure).\n3. **Conclure** : la série de Riemann $\\sum \\dfrac{1}{n^2}$ converge ($2 \\gt 1$), donc $\\sum u_n$ converge.\n\n::: resultat\nVrai : $u_n = o\\left(\\dfrac{1}{n^2}\\right)$ et $\\sum \\dfrac{1}{n^2}$ converge, donc $\\sum u_n$ converge.\n:::\n\n::: attention Erreur fréquente\nComparer $u_n$ à $\\dfrac{1}{3^n}$ : on a $u_n \\ge \\dfrac{1}{3^n}$ pour $n \\ge 1$, une **minoration** par le terme d'une série convergente, qui ne permet pas de conclure.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x2_corrige.png",
+      "w": 354,
+      "h": 286
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Sommation par paquets",
+     "partie": "Familles sommables de réels positifs",
+     "enonce": "En écrivant $n = \\displaystyle\\sum_{k=1}^{n} 1$ et en sommant par paquets la famille positive $\\left(\\dfrac{1}{3^n}\\right)_{1 \\le k \\le n}$, calculer $\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{n}{3^n}$.",
+     "nature": "nombre",
+     "reponses": [
+      "3/4"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **Une famille positive** : les termes $\\dfrac{1}{3^n}$, indexés par les couples $(k, n)$ tels que $1 \\le k \\le n$, sont positifs ; on peut donc sommer par paquets dans l'ordre que l'on veut, sans justification préalable.\n2. **Deux façons de regrouper** : à $n$ fixé, il y a $n$ termes égaux à $\\dfrac{1}{3^n}$, de somme $\\dfrac{n}{3^n}$ ; à $k$ fixé, $\\displaystyle\\sum_{n \\ge k} \\frac{1}{3^n} = \\frac{1}{3^k} \\times \\frac{1}{1 - 1/3}$ $= \\frac{3}{2} \\times \\frac{1}{3^k}$ (figure).\n3. **Calcul** : $\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{n}{3^n} = \\frac{3}{2}\\sum_{k=1}^{+\\infty} \\frac{1}{3^k}$ $= \\frac{3}{2} \\times \\frac{1}{2} = \\frac{3}{4}$.\n\n::: resultat\n$\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{n}{3^n} = \\dfrac{3}{4}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $\\dfrac{3}{2}$ des sommes de colonnes (réponse $\\dfrac{1}{2}$) : la somme $\\displaystyle\\sum_{n \\ge k} \\frac{1}{3^n}$ ne se réduit pas à son premier terme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x3_corrige.png",
+      "w": 360,
+      "h": 296
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Produit de Cauchy et série exponentielle",
+     "partie": "Familles sommables de nombres complexes",
+     "enonce": "Associer chaque somme à sa valeur. On pourra reconnaître dans $\\dfrac{n + 1}{3^n}$ le terme général du produit de Cauchy de la série $\\sum \\dfrac{1}{3^n}$ par elle-même.",
+     "gauche": [
+      "$\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{1}{3^n}$",
+      "$\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{2^n}{3^n}$",
+      "$\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{n + 1}{3^n}$",
+      "$\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{1}{3^n\\,n!}$"
+     ],
+     "droite": [
+      "$\\dfrac{3}{2}$",
+      "$3$",
+      "$\\dfrac{9}{4}$",
+      "$\\mathrm{e}^{1/3}$"
+     ],
+     "explication": "1. **Séries géométriques** : $\\displaystyle\\sum \\frac{1}{3^n} = \\frac{1}{1 - 1/3} = \\frac{3}{2}$ et $\\displaystyle\\sum \\left(\\frac{2}{3}\\right)^n = \\frac{1}{1 - 2/3} = 3$.\n2. **Série exponentielle** : $\\displaystyle\\sum_{n=0}^{+\\infty} \\frac{(1/3)^n}{n!} = \\mathrm{e}^{1/3}$.\n3. **Produit de Cauchy** : $\\displaystyle c_n = \\sum_{k=0}^{n} \\frac{1}{3^k}\\cdot\\frac{1}{3^{n-k}} = \\frac{n + 1}{3^n}$ ; la série $\\sum \\frac{1}{3^n}$ converge absolument, donc $\\displaystyle\\sum_{n=0}^{+\\infty} c_n = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$ (figure).\n\n::: resultat\n$\\dfrac{3}{2}$ ; $3$ ; $\\dfrac{9}{4}$ ; $\\mathrm{e}^{1/3}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier les termes de même rang : $\\sum a_n b_n$ n'a pas pour somme $\\left(\\sum a_n\\right)\\left(\\sum b_n\\right)$ ; seul le produit de Cauchy $c_n = \\sum_{k=0}^{n} a_k b_{n-k}$ convient.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x4_corrige.png",
+      "w": 348,
+      "h": 290
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Reste d'une série alternée",
+     "partie": "Séries alternées",
+     "enonce": "On considère la série alternée $\\sum_{n \\ge 1} (-1)^n u_n$ et son reste $R_3 = \\displaystyle\\sum_{n=4}^{+\\infty} (-1)^n \\frac{n}{3^n}$. Que garantit le théorème des séries alternées ?",
+     "choix": [
+      "$0 \\le R_3 \\le \\dfrac{4}{81}$",
+      "$-\\dfrac{4}{81} \\le R_3 \\le 0$",
+      "$0 \\le R_3 \\le \\dfrac{5}{243}$",
+      "$R_3 \\ge \\dfrac{4}{81}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les hypothèses** : $u_n \\ge 0$, $u_n \\longrightarrow 0$, et $(u_n)$ décroît pour $n \\ge 1$, car $\\dfrac{u_{n+1}}{u_n} = \\dfrac{n + 1}{3n} \\le \\dfrac{2}{3}$.\n2. **Le reste** : il est du signe de son premier terme, $(-1)^4u_4 = \\dfrac{4}{81} \\gt 0$, et il est majoré en valeur absolue par ce terme : $0 \\le R_3 \\le \\dfrac{4}{81}$.\n3. **Contrôle** : la somme vaut $S = -\\dfrac{3}{16}$ (même calcul qu'en question 3, avec la raison $-\\dfrac{1}{3}$) et $S_3 = -\\dfrac{2}{9}$, d'où $R_3 = \\dfrac{5}{144} \\approx 0{,}035$, bien entre $0$ et $\\dfrac{4}{81} \\approx 0{,}049$ (figure).\n\n::: resultat\n$0 \\le R_3 \\le \\dfrac{4}{81}$.\n:::\n\n::: attention Erreur fréquente\nSe tromper de signe : le reste $R_3$ commence au terme d'indice $4$, pair, donc positif ; $\\dfrac{5}{243} = u_5$ est le terme suivant, qui ne majore pas le reste.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x5_corrige.png",
+      "w": 278,
+      "h": 140
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Convergence absolue dans C",
+     "partie": "Séries absolument convergentes",
+     "enonce": "Pour $z \\in \\mathbb{C}$, on considère la série $\\sum_{n \\ge 1} n z^n$. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour $z = -\\dfrac{1}{3}$, la série converge, mais pas absolument.",
+      "Pour $z = \\dfrac{i}{3}$, la série converge absolument.",
+      "Pour $|z| = 1$, la série converge.",
+      "$\\left|\\displaystyle\\sum_{n=1}^{+\\infty} n\\left(\\frac{i}{3}\\right)^n\\right| \\le \\dfrac{3}{4}$",
+      "$\\displaystyle\\sum_{n=1}^{+\\infty} n\\left(\\frac{i}{3}\\right)^n = -\\frac{9}{50} + \\frac{6}{25}\\,i$"
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Le module** : $|nz^n| = n|z|^n$ ; pour $|z| = \\dfrac{1}{3}$, c'est $u_n$, terme d'une série convergente : la série converge absolument pour $z = \\dfrac{i}{3}$ comme pour $z = -\\dfrac{1}{3}$ ; pour $|z| = 1$, $|nz^n| = n$ ne tend pas vers $0$ (divergence grossière).\n2. **L'inégalité triangulaire** : $\\left|\\sum n\\left(\\frac{i}{3}\\right)^n\\right| \\le \\sum \\frac{n}{3^n} = \\dfrac{3}{4}$ (figure).\n3. **La valeur** : la sommation par paquets de la question 3 vaut pour la famille sommable $(z^n)_{1 \\le k \\le n}$ dès que $|z| \\lt 1$ : $\\sum nz^n = \\dfrac{z}{(1 - z)^2}$ ; pour $z = \\dfrac{i}{3}$, $\\dfrac{i/3}{(8/9) - (2i/3)} = \\dfrac{3i}{8 - 6i}$ $= -\\dfrac{9}{50} + \\dfrac{6}{25}\\,i$, de module $\\dfrac{3}{10}$.\n\n::: resultat\nJustes : la convergence absolue pour $z = \\dfrac{i}{3}$, la majoration par $\\dfrac{3}{4}$ et la valeur $-\\dfrac{9}{50} + \\dfrac{6}{25}\\,i$.\n:::\n\n::: attention Erreur fréquente\nRecourir au théorème des séries alternées pour $z = -\\dfrac{1}{3}$ et en conclure que la convergence n'est pas absolue : la série des modules est $\\sum u_n$, qui converge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x6_corrige.png",
+      "w": 335,
+      "h": 398
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Choisir l'outil",
+     "partie": "Méthode : déterminer la nature d’une série",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour la série $\\sum (-1)^n \\dfrac{n}{3^n}$, le théorème des séries alternées est indispensable pour conclure.",
+      "La série $\\sum_{n \\ge 1} \\dfrac{3^n}{n^2}$ diverge grossièrement.",
+      "La série $\\sum \\dfrac{\\sin n}{3^n}$ converge absolument.",
+      "La série $\\sum_{n \\ge 1} \\left(\\dfrac{n}{3^n} - \\dfrac{1}{n}\\right)$ converge, comme différence de deux séries dont le terme général tend vers $0$.",
+      "La série $\\sum \\dfrac{n}{3^n + n}$ converge, son terme général étant positif et équivalent à $\\dfrac{n}{3^n}$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Le terme général d'abord** : $\\dfrac{3^n}{n^2} \\longrightarrow +\\infty$, divergence grossière.\n2. **La convergence absolue ensuite** : $\\left|\\dfrac{\\sin n}{3^n}\\right| \\le \\dfrac{1}{3^n}$ et $\\left|(-1)^n\\dfrac{n}{3^n}\\right| = u_n$ : ces deux séries convergent absolument, sans théorème des séries alternées ; $\\dfrac{n}{3^n + n} \\sim \\dfrac{n}{3^n}$ (termes positifs) donne la convergence (figure).\n3. **Le piège** : si $\\sum \\left(\\frac{n}{3^n} - \\frac{1}{n}\\right)$ convergeait, $\\sum \\frac{1}{n} = \\sum \\frac{n}{3^n} - \\sum \\left(\\frac{n}{3^n} - \\frac{1}{n}\\right)$ convergerait : la série diverge.\n\n::: resultat\nJustes : la divergence grossière de $\\sum \\dfrac{3^n}{n^2}$, la convergence absolue de $\\sum \\dfrac{\\sin n}{3^n}$ et la convergence de $\\sum \\dfrac{n}{3^n + n}$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un terme général de limite nulle suffit : la somme d'une série convergente et d'une série divergente diverge toujours.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x7_corrige.png",
+      "w": 394,
+      "h": 286
+     }
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Sommation par paquets",
+     "partie": "Familles sommables de réels positifs",
+     "enonce": "En écrivant $n^2 = \\displaystyle\\sum_{k=1}^{n} (2k - 1)$ et en sommant par paquets, calculer $\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{n^2}{3^n}$.",
+     "nature": "nombre",
+     "reponses": [
+      "3/2"
+     ],
+     "placeholder": "fraction",
+     "explication": "1. **La famille** : $\\left(\\dfrac{2k - 1}{3^n}\\right)_{1 \\le k \\le n}$ est une famille de réels positifs ; à $n$ fixé, sa somme vaut $\\dfrac{n^2}{3^n}$.\n2. **L'autre regroupement** : à $k$ fixé, $\\displaystyle\\sum_{n \\ge k} \\frac{2k - 1}{3^n} = (2k - 1) \\times \\frac{3}{2} \\times \\frac{1}{3^k}$ (figure).\n3. **Calcul** : avec $\\sum \\frac{k}{3^k} = \\frac{3}{4}$ et $\\sum_{k \\ge 1} \\frac{1}{3^k} = \\frac{1}{2}$, on obtient $\\dfrac{3}{2}\\left(2 \\times \\dfrac{3}{4} - \\dfrac{1}{2}\\right) = \\dfrac{3}{2}$.\n\n::: resultat\n$\\displaystyle\\sum_{n=1}^{+\\infty} \\frac{n^2}{3^n} = \\dfrac{3}{2}$.\n:::\n\n::: attention Erreur fréquente\nOublier, comme en question 3, le facteur $\\dfrac{3}{2}$ : on trouverait $1$ ; un contrôle numérique rapide ($\\frac{1}{3} + \\frac{4}{9} + \\frac{9}{27} + \\frac{16}{81} + \\dots$ dépasse déjà $1{,}3$) écarte cette valeur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/476/x8_corrige.png",
+      "w": 309,
+      "h": 303
+     }
+    }
+   ]
+  }
+ ]
+}

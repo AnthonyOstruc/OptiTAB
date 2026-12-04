@@ -1,0 +1,577 @@
+{
+ "notion": 573,
+ "titre": "Mesure et incertitudes",
+ "parties": [
+  "Pourquoi une mesure varie",
+  "Exploiter une série de mesures",
+  "L’incertitude-type",
+  "Écrire un résultat de mesure",
+  "Comparer à une valeur de référence",
+  "Exploiter une série avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Variabilité et série de mesures",
+   "intro": "Comprendre pourquoi une mesure varie, calculer une moyenne et lire un histogramme avec l'écart-type.",
+   "duree": 7,
+   "parties": [
+    "Pourquoi une mesure varie",
+    "Exploiter une série de mesures"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Des mesures qui varient",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "Cinq élèves mesurent la longueur d'une même table avec le même mètre ruban. Ils trouvent $160{,}2$ cm, $159{,}8$ cm, $160{,}0$ cm, $160{,}3$ cm et $159{,}9$ cm. Que peut-on en conclure ?",
+     "choix": [
+      "c'est normal : la position du ruban et la lecture changent un peu d'une mesure à l'autre",
+      "au moins quatre élèves se sont trompés",
+      "le mètre ruban est défectueux",
+      "la longueur de la table change d'une mesure à l'autre"
+     ],
+     "bonne": 0,
+     "explication": "1. **Comparer les valeurs** : elles sont toutes proches, entre $159{,}8$ cm et $160{,}3$ cm (figure).\n2. **Chercher les causes** : le point de départ du ruban, sa tension et la lecture de la graduation changent légèrement à chaque mesure.\n3. **Conclure** : cette variabilité est normale ; on ne cherche pas « la bonne » valeur, on exploite toute la série.\n\n::: resultat\nC'est normal : une mesure répétée ne donne pas toujours la même valeur.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une seule des valeurs est juste et que les autres sont des erreurs : la dispersion fait partie de toute mesure.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/a1_corrige.png",
+      "w": 366,
+      "h": 154
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'influence de l'instrument",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "Dix chronométreurs mesurent à la main la durée d'une même course de $60$ m. Avec des cellules photoélectriques au départ et à l'arrivée, les mesures seraient tout aussi dispersées.",
+     "reponse": false,
+     "explication": "1. **La source de la dispersion** : à la main, chaque chronométreur déclenche puis arrête son chronomètre avec son propre temps de réaction (figure).\n2. **Avec des cellules** : le départ et l'arrivée sont détectés automatiquement, sans temps de réaction.\n3. **Conclure** : la dispersion diminue fortement ; l'affirmation est fausse.\n\n::: resultat\nFaux : des cellules photoélectriques réduisent fortement la dispersion des mesures.\n:::\n\n::: attention Erreur fréquente\nPenser que la dispersion vient seulement de la grandeur mesurée : elle dépend aussi de l'instrument et du protocole.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/a2_corrige.png",
+      "w": 279,
+      "h": 238
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La masse moyenne",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Cinq groupes pèsent le même bouchon, chacun avec la balance de sa paillasse. Ils trouvent $12{,}6$ g, $12{,}9$ g, $12{,}7$ g, $12{,}8$ g et $12{,}5$ g. Calculer la masse moyenne $\\bar{m}$, en grammes.",
+     "nature": "nombre",
+     "reponses": [
+      "12,7"
+     ],
+     "tolerance": 0.005,
+     "unite": "g",
+     "placeholder": "masse moyenne",
+     "explication": "1. **Additionner** : $12{,}6 + 12{,}9 + 12{,}7 + 12{,}8 + 12{,}5$ $= 63{,}5$ g (figure).\n2. **Diviser par le nombre de mesures** : $\\bar{m} = \\dfrac{63{,}5}{5} = 12{,}70$ g.\n3. **Contrôler** : la moyenne est bien comprise entre la plus petite valeur, $12{,}5$ g, et la plus grande, $12{,}9$ g.\n\n::: resultat\n$\\bar{m} = 12{,}70$ g.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par le nombre de mesures ($63{,}5$ g) ou confondre la moyenne avec l'étendue ($0{,}4$ g).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/a3_corrige.png",
+      "w": 286,
+      "h": 130
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Le vocabulaire d'une série",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Associer chaque outil d'exploitation d'une série de mesures à sa définition.",
+     "gauche": [
+      "l'étendue",
+      "l'histogramme",
+      "la moyenne",
+      "l'écart-type"
+     ],
+     "droite": [
+      "l'écart entre la plus grande et la plus petite valeur",
+      "un diagramme qui donne le nombre de mesures dans chaque classe",
+      "la somme des valeurs divisée par leur nombre",
+      "l'écart typique d'une mesure à la moyenne"
+     ],
+     "explication": "1. **Décrire la position** : la moyenne est la somme des valeurs divisée par leur nombre ; elle donne la valeur centrale de la série (figure).\n2. **Décrire la dispersion** : l'étendue est l'écart entre la plus grande et la plus petite valeur ; l'écart-type $\\sigma$ est l'écart typique d'une mesure à la moyenne.\n3. **Représenter la série** : l'histogramme donne, pour chaque classe de même largeur, l'effectif, c'est-à-dire le nombre de mesures qui y tombent.\n\n::: resultat\nÉtendue : plus grande moins plus petite valeur ; histogramme : effectif de chaque classe ; moyenne : somme divisée par le nombre de valeurs ; écart-type : écart typique à la moyenne.\n:::\n\n::: attention Erreur fréquente\nConfondre l'étendue et l'écart-type : l'étendue ne dépend que des deux valeurs extrêmes, l'écart-type tient compte de toutes les mesures.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/a4_corrige.png",
+      "w": 415,
+      "h": 200
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Lire un histogramme",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Vingt-cinq élèves mesurent chacun la hauteur d'une même porte. L'histogramme regroupe leurs valeurs en classes de $0{,}5$ cm (figure). La calculatrice donne $\\bar{h} = 204{,}2$ cm et $\\sigma = 0{,}55$ cm. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/573/a5_enonce.png",
+      "w": 289,
+      "h": 188
+     },
+     "choix": [
+      "La somme des effectifs de l'histogramme vaut $25$.",
+      "La classe la plus fréquente va de $204{,}0$ cm à $204{,}5$ cm.",
+      "Environ deux tiers des mesures sont comprises entre $203{,}7$ cm et $204{,}8$ cm.",
+      "L'écart-type est plus grand que l'étendue de la série.",
+      "Une mesure isolée de $208{,}0$ cm peut être retirée de la série sans explication."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Lire l'histogramme** : les effectifs $2$, $6$, $9$, $5$ et $3$ ont pour somme $25$, une par élève (vrai) ; la plus haute colonne, $9$ mesures, est la classe de $204{,}0$ cm à $204{,}5$ cm (vrai) (figure).\n2. **Utiliser l'écart-type** : de $\\bar{h} - \\sigma \\approx 203{,}7$ cm à $\\bar{h} + \\sigma \\approx 204{,}8$ cm, on trouve habituellement environ deux tiers des mesures (vrai). L'étendue dépasse $1{,}5$ cm, car les classes extrêmes vont de $203{,}0$ cm à $205{,}5$ cm : elle est bien plus grande que $\\sigma$ (faux).\n3. **Une valeur isolée** : une mesure très éloignée peut être une erreur, mais on ne la retire qu'après en avoir trouvé la cause (faux).\n\n::: resultat\nVraies : la somme des effectifs vaut $25$ ; la classe la plus fréquente va de $204{,}0$ cm à $204{,}5$ cm ; environ deux tiers des mesures sont entre $203{,}7$ cm et $204{,}8$ cm.\n:::\n\n::: attention Erreur fréquente\nRetirer une valeur gênante sans explication : une valeur aberrante n'est écartée que si l'on sait pourquoi elle est fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/a5_corrige.png",
+      "w": 323,
+      "h": 232
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Incertitude-type et écriture du résultat",
+   "intro": "Calculer une incertitude-type, compter les chiffres significatifs et écrire correctement un résultat de mesure.",
+   "duree": 7,
+   "parties": [
+    "L’incertitude-type",
+    "Écrire un résultat de mesure"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le nombre de mesures",
+     "partie": "L’incertitude-type",
+     "enonce": "Un groupe fait d'abord $6$ mesures d'une durée, puis $24$, avec le même écart-type. L'incertitude-type sur la moyenne est :",
+     "choix": [
+      "divisée par 2",
+      "divisée par 4",
+      "multipliée par 4",
+      "inchangée"
+     ],
+     "bonne": 0,
+     "explication": "1. **La formule** : $u = \\dfrac{\\sigma}{\\sqrt{n}}$, avec $\\sigma$ inchangé (figure).\n2. **Comparer** : le nombre de mesures est multiplié par $4$, donc $\\sqrt{n}$ est multiplié par $\\sqrt{4} = 2$.\n3. **Conclure** : $u$ est divisée par $2$.\n\n::: resultat\nL'incertitude-type est divisée par $2$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $4$ : l'incertitude-type diminue comme $\\sqrt{n}$, pas comme $n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/b1_corrige.png",
+      "w": 288,
+      "h": 160
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Les chiffres significatifs",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "La valeur $0{,}0480$ m a trois chiffres significatifs.",
+     "reponse": true,
+     "explication": "1. **Les zéros placés devant** : on compte à partir du premier chiffre non nul ; les deux zéros de gauche ne servent qu'à placer la virgule (figure).\n2. **Le zéro final** : il compte, car il indique que la mesure est connue au dix-millième de mètre.\n3. **Compter** : $4$, $8$ et le $0$ final, soit trois chiffres significatifs ; l'affirmation est vraie.\n\n::: resultat\nVrai : $0{,}0480$ m a trois chiffres significatifs.\n:::\n\n::: attention Erreur fréquente\nCompter les zéros placés devant, ou oublier le zéro final : seul le zéro final est significatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/b2_corrige.png",
+      "w": 231,
+      "h": 122
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calculer une incertitude-type",
+     "partie": "L’incertitude-type",
+     "enonce": "Neuf élèves mesurent la température d'un même bain-marie. La moyenne vaut $45{,}1$ °C et l'écart-type $\\sigma = 0{,}36$ °C. Calculer l'incertitude-type $u$ sur la moyenne, en °C, avec deux décimales.",
+     "nature": "nombre",
+     "reponses": [
+      "0,12"
+     ],
+     "tolerance": 0.005,
+     "unite": "°C",
+     "placeholder": "incertitude-type",
+     "explication": "1. **La formule** : pour $n$ mesures, $u = \\dfrac{\\sigma}{\\sqrt{n}}$ (figure).\n2. **Calculer** : $n = 9$, donc $\\sqrt{n} = 3$ et $u = \\dfrac{0{,}36}{3} = 0{,}12$ °C.\n3. **Pour écrire le résultat** : on arrondit $u$ à un chiffre significatif, $u \\approx 0{,}1$ °C.\n\n::: resultat\n$u = 0{,}12$ °C, soit $0{,}1$ °C avec un chiffre significatif.\n:::\n\n::: attention Erreur fréquente\nDiviser par $n = 9$ ($0{,}04$ °C) au lieu de $\\sqrt{9} = 3$, ou multiplier par $3$ ($1{,}08$ °C).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/b3_corrige.png",
+      "w": 282,
+      "h": 147
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Écrire un résultat de mesure",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "Un groupe pèse plusieurs fois un même échantillon. Il obtient une masse moyenne $\\bar{m} = 25{,}4372$ g et une incertitude-type $u = 0{,}0618$ g. Ranger dans l'ordre les étapes pour écrire le résultat.",
+     "etapes": [
+      "lire $\\bar{m} = 25{,}4372$ g et $u = 0{,}0618$ g",
+      "arrondir $u$ à un chiffre significatif : $0{,}06$ g",
+      "repérer la position de ce chiffre : le centième",
+      "arrondir $\\bar{m}$ au centième : $25{,}44$ g",
+      "écrire $m = 25{,}44 \\pm 0{,}06$ g"
+     ],
+     "explication": "1. **Arrondir l'incertitude** : un seul chiffre significatif, $u = 0{,}06$ g (figure).\n2. **Repérer sa position** : le $6$ est au centième ; la valeur s'arrête donc au centième : $25{,}4372 \\to 25{,}44$ g.\n3. **Écrire** la valeur, l'incertitude-type et l'unité : $m = 25{,}44 \\pm 0{,}06$ g.\n\n::: resultat\nLire → arrondir $u$ → repérer le centième → arrondir $\\bar{m}$ → écrire $m = 25{,}44 \\pm 0{,}06$ g.\n:::\n\n::: attention Erreur fréquente\nGarder tous les chiffres de la calculatrice : $25{,}4372$ g laisse croire à une précision au dix-millième de gramme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/b4_corrige.png",
+      "w": 241,
+      "h": 166
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Des résultats bien écrits",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "Cocher les résultats de mesure correctement écrits.",
+     "choix": [
+      "$\\ell = 12{,}46 \\pm 0{,}03$ cm",
+      "$T = 1{,}9 \\pm 0{,}04$ s",
+      "$m = 3{,}205 \\pm 0{,}0062$ kg",
+      "$V = 98{,}7 \\pm 0{,}2$ mL",
+      "$\\theta = 21{,}30 \\pm 0{,}05$ °C"
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **La règle** : l'incertitude-type a un seul chiffre significatif, et la valeur s'arrête à la même position (figure).\n2. **Les bonnes écritures** : $12{,}46 \\pm 0{,}03$ cm s'arrête au centième, $98{,}7 \\pm 0{,}2$ mL au dixième et $21{,}30 \\pm 0{,}05$ °C au centième, avec un zéro final qui compte.\n3. **Les erreurs** : $1{,}9 \\pm 0{,}04$ s s'arrête au dixième alors que $u$ est au centième ; il faut $1{,}90 \\pm 0{,}04$ s. Et $0{,}0062$ kg a deux chiffres significatifs ; il faut $3{,}205 \\pm 0{,}006$ kg.\n\n::: resultat\nVraies : $\\ell = 12{,}46 \\pm 0{,}03$ cm ; $V = 98{,}7 \\pm 0{,}2$ mL ; $\\theta = 21{,}30 \\pm 0{,}05$ °C.\n:::\n\n::: attention Erreur fréquente\nSupprimer le zéro final de la valeur : $1{,}90$ s et $1{,}9$ s ne disent pas la même chose sur la précision.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/b5_corrige.png",
+      "w": 444,
+      "h": 168
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Comparer et exploiter avec Python",
+   "intro": "Comparer un résultat à une valeur de référence et lire un programme Python qui exploite une série de mesures.",
+   "duree": 8,
+   "parties": [
+    "Comparer à une valeur de référence",
+    "Exploiter une série avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Comparer à une référence",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Un groupe mesure l'intensité de la pesanteur et trouve $g = 9{,}74 \\pm 0{,}05$ N/kg. La valeur de référence au laboratoire est $9{,}81$ N/kg. Que conclure ?",
+     "choix": [
+      "le résultat est en accord : l'écart vaut moins de deux incertitudes-types",
+      "le résultat est en désaccord, car $9{,}74$ n'est pas égal à $9{,}81$",
+      "le résultat est en désaccord : l'écart vaut plus de deux incertitudes-types",
+      "on ne peut pas conclure sans connaître le nombre de mesures"
+     ],
+     "bonne": 0,
+     "explication": "1. **Calculer l'écart** : $9{,}81 - 9{,}74 = 0{,}07$ N/kg (figure).\n2. **Le comparer à $u$** : $\\dfrac{0{,}07}{0{,}05} = 1{,}4$ : la référence est à moins de deux incertitudes-types.\n3. **Conclure** : le résultat est en accord avec la valeur de référence ; $u$ tient déjà compte du nombre de mesures.\n\n::: resultat\nEn accord : l'écart vaut $1{,}4$ incertitude-type.\n:::\n\n::: attention Erreur fréquente\nExiger l'égalité exacte : une mesure n'est jamais exactement égale à la référence, on compare l'écart à $u$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/c1_corrige.png",
+      "w": 286,
+      "h": 190
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Précis ou juste",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "On pèse une masse marquée de $200{,}0$ g sur deux balances. Balance A : $m = 200{,}8 \\pm 0{,}1$ g. Balance B : $m = 199{,}8 \\pm 0{,}3$ g. La balance A, la plus précise, donne un résultat en accord avec la masse marquée.",
+     "reponse": false,
+     "explication": "1. **Balance A** : écart $200{,}8 - 200{,}0 = 0{,}8$ g, soit $\\dfrac{0{,}8}{0{,}1} = 8$ incertitudes-types : désaccord (figure).\n2. **Balance B** : écart $200{,}0 - 199{,}8 = 0{,}2$ g, moins d'une incertitude-type : accord.\n3. **Conclure** : la balance A est précise mais déréglée, elle décale toutes ses mesures ; l'affirmation est fausse.\n\n::: resultat\nFaux : la balance A est en désaccord, la balance B est en accord.\n:::\n\n::: attention Erreur fréquente\nConfondre précis et juste : une petite incertitude-type ne garantit pas l'absence d'erreur systématique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/c2_corrige.png",
+      "w": 299,
+      "h": 213
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'écart en incertitudes-types",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Un sablier est vendu pour durer $180$ s. Un élève mesure plusieurs fois sa durée et trouve $t = 173{,}6 \\pm 0{,}8$ s. À combien d'incertitudes-types la durée annoncée se trouve-t-elle du résultat ?",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "tolerance": 0.2,
+     "unite": "",
+     "placeholder": "nombre d'incertitudes-types",
+     "explication": "1. **Calculer l'écart** : $180 - 173{,}6 = 6{,}4$ s (figure).\n2. **Le diviser par l'incertitude-type** : $\\dfrac{6{,}4}{0{,}8} = 8$.\n3. **Conclure** : la durée annoncée est à $8$ incertitudes-types, bien plus que deux : désaccord. Le sablier ne dure pas $180$ s.\n\n::: resultat\n$8$ incertitudes-types : le résultat est en désaccord avec la durée annoncée.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à l'écart de $6{,}4$ s : seul le rapport de l'écart à l'incertitude-type permet de conclure.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/c3_corrige.png",
+      "w": 290,
+      "h": 200
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire un programme Python",
+     "partie": "Exploiter une série avec Python",
+     "enonce": "Dans un programme qui exploite une liste t de mesures, associer chaque ligne à la grandeur qu'elle calcule.",
+     "gauche": [
+      "n = len(t)",
+      "m = sum(t) / n",
+      "s = sqrt(somme / (n - 1))",
+      "u = s / sqrt(n)"
+     ],
+     "droite": [
+      "le nombre de mesures",
+      "la moyenne",
+      "l'écart-type",
+      "l'incertitude-type sur la moyenne"
+     ],
+     "explication": "1. **Compter et moyenner** : `len(t)` donne le nombre de mesures ; `sum(t) / n` divise la somme par ce nombre : c'est la moyenne (figure).\n2. **L'écart-type** : la boucle a additionné les carrés des écarts à la moyenne dans `somme` ; on divise par `n - 1`, puis on prend la racine carrée.\n3. **L'incertitude-type** : on divise l'écart-type par la racine carrée du nombre de mesures.\n\n::: resultat\nlen(t) : nombre de mesures ; sum(t) / n : moyenne ; sqrt(somme / (n - 1)) : écart-type ; s / sqrt(n) : incertitude-type sur la moyenne.\n:::\n\n::: attention Erreur fréquente\nConfondre s et u : s décrit la dispersion d'une mesure, u la précision de la moyenne, plus petite d'un facteur $\\sqrt{n}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/c4_corrige.png",
+      "w": 318,
+      "h": 180
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La hauteur d'un rebond",
+     "partie": "Exploiter une série avec Python",
+     "enonce": "Huit élèves lâchent une même balle de la même hauteur et mesurent la hauteur de son premier rebond, en centimètres. Un élève exploite la série avec ce programme.\n\n```python\nfrom math import sqrt\nh = [62.4, 61.8, 62.9, 62.1,\n     62.7, 61.9, 62.5, 62.1]\nn = len(h)\nm = sum(h) / n\nsomme = 0\nfor x in h:\n    somme = somme + (x - m)**2\ns = sqrt(somme / (n - 1))\nu = s / sqrt(n)\nprint(round(m, 2), round(s, 2),\n      round(u, 2))\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "La variable n vaut 8.",
+      "Le programme affiche 62.3 0.39 0.14.",
+      "L'incertitude-type est environ $2{,}8$ fois plus petite que l'écart-type, car $\\sqrt{8} \\approx 2{,}8$.",
+      "On écrit le résultat $h = 62{,}30 \\pm 0{,}14$ cm.",
+      "La variable s est l'incertitude-type sur la moyenne."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Les variables** : `n = len(h)` vaut $8$ (vrai) ; `s` est l'écart-type et `u` l'incertitude-type (faux) (figure).\n2. **L'affichage** : la moyenne vaut $62{,}3$ cm, l'écart-type $0{,}39$ cm et $u = \\dfrac{0{,}39}{\\sqrt{8}} \\approx 0{,}14$ cm : le programme affiche `62.3 0.39 0.14` (vrai) ; $\\sqrt{8} \\approx 2{,}8$ (vrai).\n3. **Écrire le résultat** : $u$ arrondie à un chiffre significatif vaut $0{,}1$ cm, au dixième ; on écrit $h = 62{,}3 \\pm 0{,}1$ cm, et non $62{,}30 \\pm 0{,}14$ cm (faux).\n\n::: resultat\nVraies : n vaut 8 ; le programme affiche 62.3 0.39 0.14 ; l'incertitude-type est environ $2{,}8$ fois plus petite que l'écart-type.\n:::\n\n::: attention Erreur fréquente\nRecopier l'affichage de Python : l'incertitude-type garde un seul chiffre significatif, et la valeur s'arrête à la même position.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/c5_corrige.png",
+      "w": 286,
+      "h": 184
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la période d'un pendule",
+   "intro": "Une épreuve en 8 questions : protocole, étendue et moyenne, incertitude-type, écriture du résultat, comparaison à la valeur du fabricant et programme Python.",
+   "duree": 25,
+   "parties": [
+    "Pourquoi une mesure varie",
+    "Exploiter une série de mesures",
+    "L’incertitude-type",
+    "Écrire un résultat de mesure",
+    "Comparer à une valeur de référence",
+    "Exploiter une série avec Python"
+   ],
+   "contexte": "Le fabricant d'un pendule de démonstration annonce une période $T = 1{,}55$ s : c'est la durée d'une oscillation complète, un aller et un retour (figure).\n\nPour la vérifier, dix élèves chronomètrent chacun, à la main, la durée de dix oscillations successives. Ils obtiennent, en secondes :\n\n$15{,}65$ ; $15{,}35$ ; $15{,}86$ ; $15{,}49$ ; $15{,}74$ ; $15{,}60$ ; $15{,}29$ ; $15{,}79$ ; $15{,}54$ ; $15{,}59$.\n\nPour cette série, la calculatrice donne un écart-type $\\sigma = 0{,}182$ s.",
+   "contexte_figure": {
+    "src": "/quiz/573/ex_enonce.png",
+    "w": 305,
+    "h": 206
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le protocole",
+     "partie": "Pourquoi une mesure varie",
+     "enonce": "Pourquoi les élèves chronomètrent-ils dix oscillations plutôt qu'une seule ?",
+     "choix": [
+      "l'erreur due au temps de réaction, au départ et à l'arrivée, est partagée entre dix périodes",
+      "le pendule oscille plus régulièrement après plusieurs oscillations",
+      "une seule oscillation dure trop longtemps pour un chronomètre",
+      "la période change à chaque oscillation, il faut donc en faire la moyenne"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le temps de réaction** : à chaque mesure, l'élève déclenche puis arrête le chronomètre avec un léger retard, qui change d'un essai à l'autre (figure).\n2. **Sur dix oscillations** : ce retard pèse sur une durée dix fois plus longue ; une fois la durée divisée par dix, son effet sur la période est dix fois plus petit.\n3. **Un meilleur protocole** : comme peser cent grains plutôt qu'un seul, on gagne en précision sans changer d'instrument.\n\n::: resultat\nL'erreur due au temps de réaction est partagée entre dix périodes.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une seule mesure soignée suffit : le temps de réaction, de l'ordre du dixième de seconde, n'est pas négligeable devant une période de $1{,}55$ s.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x1_corrige.png",
+      "w": 297,
+      "h": 178
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'étendue de la série",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "L'étendue de la série des dix durées vaut $0{,}57$ s.",
+     "reponse": true,
+     "explication": "1. **L'étendue** : c'est l'écart entre la plus grande et la plus petite valeur de la série (figure).\n2. **Repérer** : la plus grande durée est $15{,}86$ s, la plus petite $15{,}29$ s.\n3. **Calculer** : $15{,}86 - 15{,}29 = 0{,}57$ s : l'affirmation est vraie.\n\n::: resultat\nVrai : l'étendue vaut $0{,}57$ s.\n:::\n\n::: attention Erreur fréquente\nPrendre la première et la dernière valeur de la liste : il faut chercher la plus grande et la plus petite valeur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x2_corrige.png",
+      "w": 296,
+      "h": 116
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La durée moyenne",
+     "partie": "Exploiter une série de mesures",
+     "enonce": "Calculer la durée moyenne $\\bar{d}$ des dix chronométrages, en secondes.",
+     "nature": "nombre",
+     "reponses": [
+      "15,59"
+     ],
+     "tolerance": 0.005,
+     "unite": "s",
+     "placeholder": "durée moyenne",
+     "explication": "1. **Additionner** : la somme des dix durées vaut $155{,}90$ s (figure).\n2. **Diviser par le nombre de mesures** : $\\bar{d} = \\dfrac{155{,}90}{10} = 15{,}59$ s.\n3. **Contrôler** : la moyenne est bien au milieu des valeurs, entre $15{,}29$ s et $15{,}86$ s.\n\n::: resultat\n$\\bar{d} = 15{,}59$ s.\n:::\n\n::: attention Erreur fréquente\nDiviser une seconde fois par dix : $1{,}559$ s est la période, alors qu'on demande ici la durée moyenne de dix oscillations.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x3_corrige.png",
+      "w": 296,
+      "h": 138
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "L'incertitude-type",
+     "partie": "L’incertitude-type",
+     "enonce": "Avec $\\sigma = 0{,}182$ s, l'incertitude-type sur la durée moyenne de dix oscillations vaut :",
+     "choix": [
+      "$0{,}058$ s",
+      "$0{,}0182$ s",
+      "$0{,}182$ s",
+      "$0{,}57$ s"
+     ],
+     "bonne": 0,
+     "explication": "1. **La formule** : pour $n$ mesures indépendantes d'écart-type $\\sigma$, $u = \\dfrac{\\sigma}{\\sqrt{n}}$ (figure).\n2. **Calculer** : $u = \\dfrac{0{,}182}{\\sqrt{10}} \\approx 0{,}058$ s.\n3. **Interpréter** : une mesure isolée s'écarte typiquement de $0{,}182$ s de la moyenne ; la moyenne des dix est connue environ trois fois mieux, car $\\sqrt{10} \\approx 3{,}2$.\n\n::: resultat\n$u \\approx 0{,}058$ s.\n:::\n\n::: attention Erreur fréquente\nDiviser par $n = 10$ au lieu de $\\sqrt{10}$ ($0{,}0182$ s), oublier de diviser ($0{,}182$ s), ou confondre l'incertitude-type avec l'étendue ($0{,}57$ s).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x4_corrige.png",
+      "w": 344,
+      "h": 137
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Écrire la période",
+     "partie": "Écrire un résultat de mesure",
+     "enonce": "Ranger dans l'ordre les étapes qui mènent au résultat de la mesure de la période $T$.",
+     "etapes": [
+      "lire la moyenne et l'incertitude-type des dix durées : $15{,}59$ s et $0{,}058$ s",
+      "diviser les deux par dix : $\\bar{T} = 1{,}559$ s et $u = 0{,}0058$ s",
+      "arrondir $u$ à un chiffre significatif : $0{,}006$ s",
+      "arrondir $\\bar{T}$ à la même position, le millième",
+      "écrire $T = 1{,}559 \\pm 0{,}006$ s"
+     ],
+     "explication": "1. **Passer à une période** : la durée de dix oscillations et son incertitude-type se divisent toutes les deux par dix : $\\bar{T} = 1{,}559$ s et $u = 0{,}0058$ s (figure).\n2. **Arrondir l'incertitude** : un seul chiffre significatif, $u = 0{,}006$ s, au millième.\n3. **Arrondir la valeur à la même position** puis écrire avec l'unité : $T = 1{,}559 \\pm 0{,}006$ s.\n\n::: resultat\nLire → diviser par dix → arrondir $u$ → arrondir $\\bar{T}$ au millième → écrire $T = 1{,}559 \\pm 0{,}006$ s.\n:::\n\n::: attention Erreur fréquente\nArrondir la valeur avant l'incertitude : c'est le chiffre significatif de $u$ qui fixe la position où s'arrête la valeur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x5_corrige.png",
+      "w": 229,
+      "h": 142
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comparer à la valeur du fabricant",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "On compare le résultat $T = 1{,}559 \\pm 0{,}006$ s à la valeur annoncée par le fabricant, $1{,}55$ s. Cocher les affirmations vraies.",
+     "choix": [
+      "L'écart entre le résultat et la valeur du fabricant vaut $0{,}009$ s.",
+      "Cet écart vaut une fois et demie l'incertitude-type : le résultat est en accord avec la valeur du fabricant.",
+      "Le résultat est en désaccord, car $1{,}559$ s n'est pas égal à $1{,}55$ s.",
+      "Un élève qui arrêterait toujours son chronomètre en retard obtiendrait des durées décalées, même en multipliant les mesures.",
+      "Plus l'incertitude-type est petite, plus le résultat est forcément proche de la valeur de référence."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **L'écart** : $1{,}559 - 1{,}55 = 0{,}009$ s (vrai) (figure).\n2. **Le comparer à $u$** : $\\dfrac{0{,}009}{0{,}006} = 1{,}5$ : la référence est à moins de deux incertitudes-types, le résultat est en accord (vrai) ; un résultat n'est jamais exactement égal à la référence (faux).\n3. **Précis n'est pas juste** : une erreur toujours dans le même sens décale toutes les durées, et la répétition ne la corrige pas (vrai) ; une petite incertitude-type ne garantit donc pas d'être proche de la référence (faux).\n\n::: resultat\nVraies : l'écart vaut $0{,}009$ s ; il vaut une fois et demie l'incertitude-type, le résultat est en accord ; un retard toujours dans le même sens décale les durées, même avec plus de mesures.\n:::\n\n::: attention Erreur fréquente\nExiger l'égalité exacte avec la référence : on juge l'accord en comparant l'écart à l'incertitude-type.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x6_corrige.png",
+      "w": 286,
+      "h": 190
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le programme Python",
+     "partie": "Exploiter une série avec Python",
+     "enonce": "Un élève exploite les dix durées avec le programme suivant.\n\n```python\nfrom math import sqrt\nd = [15.65, 15.35, 15.86, 15.49,\n     15.74, 15.60, 15.29, 15.79,\n     15.54, 15.59]\nn = len(d)\nm = sum(d) / n\nsomme = 0\nfor x in d:\n    somme = somme + (x - m)**2\ns = sqrt(somme / (n - 1))\nu = s / sqrt(n)\nT = m / 10\nuT = u / 10\nprint(round(T, 4), round(uT, 4))\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "La variable n vaut 10.",
+      "Le programme affiche 1.559 0.0058.",
+      "Le programme divise la somme des carrés des écarts par $n$, et non par $n - 1$.",
+      "La variable u est l'incertitude-type sur la moyenne des dix durées.",
+      "On peut recopier tel quel le résultat affiché : $T = 1{,}559 \\pm 0{,}0058$ s."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Les variables** : `n = len(d)` vaut $10$ (vrai) ; `s` est l'écart-type, calculé en divisant par `n - 1` (faux) ; `u = s / sqrt(n)` est l'incertitude-type sur la moyenne (vrai) (figure).\n2. **L'affichage** : `T` et `uT` sont la moyenne et l'incertitude-type divisées par dix ; le programme affiche `1.559 0.0058` (vrai).\n3. **Écrire le résultat** : Python n'arrondit pas comme le physicien ; on garde un seul chiffre significatif pour $u$ : $T = 1{,}559 \\pm 0{,}006$ s, et non $\\pm\\,0{,}0058$ s (faux).\n\n::: resultat\nVraies : n vaut 10 ; le programme affiche 1.559 0.0058 ; u est l'incertitude-type sur la moyenne des dix durées.\n:::\n\n::: attention Erreur fréquente\nRecopier tous les chiffres affichés par Python : l'incertitude-type ne garde qu'un chiffre significatif, et la valeur s'arrête à la même position.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x7_corrige.png",
+      "w": 222,
+      "h": 206
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une incertitude deux fois plus petite",
+     "partie": "L’incertitude-type",
+     "enonce": "La classe veut obtenir une incertitude-type deux fois plus petite sur la période. Cocher les affirmations vraies.",
+     "choix": [
+      "Il faut environ $40$ mesures au lieu de $10$.",
+      "Il suffit de doubler le nombre de mesures.",
+      "Chronométrer $20$ oscillations au lieu de $10$ à chaque mesure diviserait l'incertitude-type sur la période par environ deux.",
+      "Une fourche optique reliée à un chronomètre électronique réduirait la dispersion des mesures.",
+      "Faire plus de mesures corrige aussi une erreur toujours commise dans le même sens."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le nombre de mesures** : $u = \\dfrac{\\sigma}{\\sqrt{n}}$ ; pour diviser $u$ par $2$, il faut multiplier $\\sqrt{n}$ par $2$, donc $n$ par $4$ : $40$ mesures (vrai) ; doubler $n$ ne divise $u$ que par $\\sqrt{2} \\approx 1{,}4$ (faux) (figure).\n2. **Le protocole et l'instrument** : la dispersion vient surtout du temps de réaction, à peu près le même pour $10$ ou $20$ oscillations ; divisée par $20$ au lieu de $10$, l'incertitude sur une période est environ deux fois plus petite (vrai). Une fourche optique supprime le temps de réaction (vrai).\n3. **Les limites** : une erreur toujours dans le même sens n'est pas corrigée par la répétition ; il faut changer le protocole ou l'instrument (faux).\n\n::: resultat\nVraies : il faut environ $40$ mesures au lieu de $10$ ; chronométrer $20$ oscillations divise l'incertitude-type sur la période par environ deux ; une fourche optique réduit la dispersion.\n:::\n\n::: attention Erreur fréquente\nCroire que deux fois plus de mesures divisent l'incertitude-type par deux : il en faut quatre fois plus, car $\\sqrt{4} = 2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/573/x8_corrige.png",
+      "w": 335,
+      "h": 157
+     }
+    }
+   ]
+  }
+ ]
+}

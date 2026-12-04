@@ -1,0 +1,568 @@
+{
+ "notion": 173,
+ "titre": "Étudier les variations et les extremums d'une fonction",
+ "parties": [
+  "Sens de variation",
+  "Tableau de variations et extremums",
+  "Fonctions affines",
+  "Variations des fonctions de référence",
+  "Approcher un maximum avec Python",
+  "Problèmes d’optimisation",
+  "Longueur approchée d’une courbe",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Sens de variation, tableau et fonctions affines",
+   "intro": "Utiliser la définition, lire un tableau de variations et une courbe, étudier une fonction affine.",
+   "duree": 8,
+   "parties": [
+    "Sens de variation",
+    "Tableau de variations et extremums",
+    "Fonctions affines"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une fonction croissante",
+     "partie": "Sens de variation",
+     "enonce": "Une fonction $f$ est croissante sur $[-4\\,;6]$. Que peut-on affirmer ?",
+     "choix": [
+      "$f(-1) \\le f(3)$",
+      "$f(-1) \\ge f(3)$",
+      "$f(-1) = f(3)$",
+      "On ne peut pas comparer $f(-1)$ et $f(3)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les nombres** : $-1$ et $3$ sont dans $[-4\\,;6]$, avec $-1 \\lt 3$.\n2. **La définition** : $f$ croissante sur $[-4\\,;6]$ signifie que, pour $u \\lt v$ dans cet intervalle, $f(u) \\le f(v)$.\n3. **Application** : avec $u = -1$ et $v = 3$, on obtient $f(-1) \\le f(3)$ : l'ordre est conservé (figure).\n\n::: resultat\n$f(-1) \\le f(3)$.\n:::\n\n::: attention Erreur fréquente\nChoisir « on ne peut pas comparer » : sans connaître $f$, la croissance sur un intervalle qui contient $-1$ et $3$ suffit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/a1_corrige.png",
+      "w": 371,
+      "h": 291
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le signe du coefficient directeur",
+     "partie": "Fonctions affines",
+     "enonce": "La fonction $g(x) = 7 - 0{,}5x$ est strictement croissante sur $\\mathbb{R}$.",
+     "reponse": false,
+     "explication": "1. **Forme affine** : $g(x) = -0{,}5x + 7$, de coefficient directeur $m = -0{,}5$.\n2. **Propriété** : $m \\lt 0$, donc $g$ est strictement décroissante sur $\\mathbb{R}$.\n3. **Contrôle** : $2 \\lt 8$ mais $g(2) = 6 \\gt g(8) = 3$ (figure).\n\n::: resultat\nFaux : $g$ est strictement décroissante sur $\\mathbb{R}$, car $m = -0{,}5 \\lt 0$.\n:::\n\n::: attention Erreur fréquente\nLire le signe du nombre $7$ au lieu de celui du coefficient de $x$ : c'est $m$, ici $-0{,}5$, qui donne le sens de variation.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/a2_corrige.png",
+      "w": 385,
+      "h": 312
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un extremum sur un intervalle",
+     "partie": "Tableau de variations et extremums",
+     "enonce": "Voici le tableau de variations d'une fonction $f$ définie sur $[-4\\,;6]$ (figure). Quel est le maximum de $f$ sur l'intervalle $[3\\,;6]$ ?",
+     "figure": {
+      "src": "/quiz/173/a3_enonce.png",
+      "w": 373,
+      "h": 119
+     },
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "maximum",
+     "explication": "1. **Le bon morceau du tableau** : sur $[3\\,;6]$, la flèche monte de $f(3) = -3$ à $f(6) = 2$ : $f$ est croissante.\n2. **Où est le maximum** : une fonction croissante est la plus grande à la borne de droite, en $x = 6$ (figure).\n3. **Valeur** : le maximum est $f(6) = 2$.\n\n::: resultat\nSur $[3\\,;6]$, le maximum de $f$ est $2$, atteint en $x = 6$.\n:::\n\n::: attention Erreur fréquente\nRépondre $5$, le maximum sur tout $[-4\\,;6]$, ou $6$, l'endroit où le maximum est atteint : le maximum est une valeur de $f(x)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/a3_corrige.png",
+      "w": 373,
+      "h": 163
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire des extremums sur une courbe",
+     "partie": "Tableau de variations et extremums",
+     "enonce": "On a tracé la courbe d'une fonction $f$ définie sur $[-3\\,;5]$ (figure). Associer chaque extremum à sa valeur et à l'endroit où il est atteint.",
+     "figure": {
+      "src": "/quiz/173/a4_enonce.png",
+      "w": 373,
+      "h": 280
+     },
+     "gauche": [
+      "Maximum de $f$ sur $[-3\\,;5]$",
+      "Minimum de $f$ sur $[-3\\,;5]$",
+      "Maximum de $f$ sur $[2\\,;5]$",
+      "Minimum de $f$ sur $[-3\\,;0]$"
+     ],
+     "droite": [
+      "$4$, atteint en $-1$",
+      "$-2$, atteint en $2$",
+      "$3$, atteint en $4$",
+      "$1$, atteint en $-3$"
+     ],
+     "explication": "1. **Sur $[-3\\,;5]$** : le point le plus haut de la courbe est $(-1\\,;4)$, le plus bas est $(2\\,;-2)$.\n2. **Sur $[2\\,;5]$** : on ne garde que la partie de la courbe à droite de $x = 2$ ; son point le plus haut est $(4\\,;3)$.\n3. **Sur $[-3\\,;0]$** : la courbe monte de $(-3\\,;1)$ à $(-1\\,;4)$ puis redescend jusqu'à environ $2{,}4$ en $0$ ; le point le plus bas est la borne $(-3\\,;1)$ (figure).\n\n::: resultat\nMax sur $[-3\\,;5]$ : $4$ en $-1$ ; min sur $[-3\\,;5]$ : $-2$ en $2$ ; max sur $[2\\,;5]$ : $3$ en $4$ ; min sur $[-3\\,;0]$ : $1$ en $-3$.\n:::\n\n::: attention Erreur fréquente\nChercher les extremums seulement aux « sommets » de la courbe : sur $[-3\\,;0]$, le minimum est atteint à une borne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/a4_corrige.png",
+      "w": 378,
+      "h": 325
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Fonction affine sur un intervalle",
+     "partie": "Fonctions affines",
+     "enonce": "Soit $h(x) = -4x + 9$, étudiée sur $[-1\\,;3]$. Cocher les affirmations vraies.",
+     "choix": [
+      "$h$ est strictement décroissante sur $[-1\\,;3]$",
+      "Sur $[-1\\,;3]$, le maximum de $h$ est $13$, atteint en $-1$",
+      "Sur $[-1\\,;3]$, le minimum de $h$ est $3$, atteint en $-3$",
+      "Le taux d'accroissement de $h$ entre $0$ et $2$ vaut $4$",
+      "$h(0{,}5) \\lt h(1{,}5)$"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "1. **Sens de variation** : $m = -4 \\lt 0$, donc $h$ est strictement décroissante : vrai ; d'où $h(0{,}5) \\gt h(1{,}5)$ : faux.\n2. **Extremums aux bornes** : décroissante, $h$ est maximale en $-1$, $h(-1) = 4 + 9 = 13$ : vrai ; minimale en $3$, $h(3) = -12 + 9 = -3$ : le minimum est $-3$, atteint en $3$ (pas l'inverse) : faux (figure).\n3. **Taux d'accroissement** : $\\dfrac{h(2) - h(0)}{2 - 0} = \\dfrac{1 - 9}{2} = -4$, et non $4$ : faux.\n\n::: resultat\nVraies : $h$ strictement décroissante ; maximum $13$ atteint en $-1$.\n:::\n\n::: attention Erreur fréquente\nÉchanger la valeur du minimum ($-3$) et l'endroit où il est atteint ($3$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/a5_corrige.png",
+      "w": 360,
+      "h": 368
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Fonctions de référence et balayage",
+   "intro": "Variations du carré, de l'inverse et de la valeur absolue, une démonstration, un maximum approché en Python.",
+   "duree": 8,
+   "parties": [
+    "Variations des fonctions de référence",
+    "Approcher un maximum avec Python"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Fonctions de référence",
+     "partie": "Variations des fonctions de référence",
+     "enonce": "Laquelle de ces fonctions est strictement décroissante sur ${]0\\,;+\\infty[}$ ?",
+     "choix": [
+      "$x \\mapsto \\dfrac{1}{x}$",
+      "$x \\mapsto x^2$",
+      "$x \\mapsto \\lvert x \\rvert$",
+      "$x \\mapsto 3x + 2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Inverse** : elle est strictement décroissante sur ${]0\\,;+\\infty[}$ : par exemple $0{,}5 \\lt 2$ et $\\dfrac{1}{0{,}5} = 2 \\gt \\dfrac{1}{2} = 0{,}5$ (figure).\n2. **Carré et valeur absolue** : toutes deux sont strictement croissantes sur $[0\\,;+\\infty[$, donc sur ${]0\\,;+\\infty[}$.\n3. **Affine** : $3x + 2$ a pour coefficient directeur $3 \\gt 0$ : elle est croissante.\n\n::: resultat\nLa fonction inverse $x \\mapsto \\dfrac{1}{x}$.\n:::\n\n::: attention Erreur fréquente\nPenser que la fonction carré « descend » toujours : elle n'est décroissante que sur ${]-\\infty\\,;0]}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/b1_corrige.png",
+      "w": 345,
+      "h": 320
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La valeur absolue",
+     "partie": "Variations des fonctions de référence",
+     "enonce": "La fonction valeur absolue est croissante sur $[-3\\,;4]$.",
+     "reponse": false,
+     "explication": "1. **Variations** : $\\lvert x \\rvert$ est décroissante sur ${]-\\infty\\,;0]}$ et croissante sur $[0\\,;+\\infty[$.\n2. **Contre-exemple** : $-3 \\lt 0$, mais $\\lvert -3 \\rvert = 3 \\gt \\lvert 0 \\rvert = 0$ : l'ordre n'est pas conservé (figure).\n3. **Conclusion** : elle est croissante seulement sur $[0\\,;4]$, pas sur $[-3\\,;4]$.\n\n::: resultat\nFaux : sur $[-3\\,;4]$, la valeur absolue décroît sur $[-3\\,;0]$ puis croît sur $[0\\,;4]$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fonction croissante sur $[0\\,;4]$ l'est sur tout intervalle qui contient $[0\\,;4]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/b2_corrige.png",
+      "w": 428,
+      "h": 267
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un balayage en Python",
+     "partie": "Approcher un maximum avec Python",
+     "enonce": "On considère ce programme :\n\n```python\ndef f(x):\n    return -x**2 + 6*x - 4\n\ndef maximum(a, b, n):\n    h = (b - a) / n\n    m = f(a)\n    for k in range(1, n + 1):\n        x = a + k * h\n        if f(x) > m:\n            m = f(x)\n    return m\n```\n\nQuelle valeur renvoie l'appel `maximum(0, 5, 4)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "4,75"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "valeur renvoyée",
+     "explication": "1. **Pas** : $h = \\dfrac{5 - 0}{4} = 1{,}25$ ; on teste $x = 0$ ; $1{,}25$ ; $2{,}5$ ; $3{,}75$ ; $5$.\n2. **Images** : $f(0) = -4$, $f(1{,}25) = 1{,}9375$, $f(2{,}5) = 4{,}75$, $f(3{,}75) = 4{,}4375$, $f(5) = 1$ ; la plus grande est $4{,}75$ (figure).\n3. **Comparaison** : $f(x) = 5 - (x - 3)^2$, le vrai maximum est $5$, atteint en $3$, qui n'est pas testé.\n\n::: resultat\nL'appel renvoie $4{,}75$, une valeur approchée par défaut du maximum $5$.\n:::\n\n::: attention Erreur fréquente\nRépondre $5$ : le programme ne connaît que les images des valeurs testées, et $3$ n'en fait pas partie avec $n = 4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/b3_corrige.png",
+      "w": 400,
+      "h": 314
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Démontrer un sens de variation",
+     "partie": "Variations des fonctions de référence",
+     "enonce": "On démontre que $g(x) = 2x^2 - 7$ est strictement croissante sur $[0\\,;+\\infty[$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Soient $u$ et $v$ deux réels quelconques avec $0 \\le u \\lt v$",
+      "$g(v) - g(u) = 2v^2 - 2u^2$ $= 2(v - u)(v + u)$",
+      "$v - u \\gt 0$ et $v + u \\gt 0$, car $v \\gt 0$ et $u \\ge 0$",
+      "Donc $g(v) - g(u) \\gt 0$, c'est-à-dire $g(u) \\lt g(v)$",
+      "$g$ est strictement croissante sur $[0\\,;+\\infty[$"
+     ],
+     "explication": "1. **Deux réels quelconques** : on prend $0 \\le u \\lt v$ sans leur donner de valeur, pour que la preuve vaille pour tous.\n2. **Différence factorisée** : $g(v) - g(u) = 2(v^2 - u^2)$ $= 2(v - u)(v + u)$, dont on étudie le signe.\n3. **Signe et conclusion** : les deux facteurs sont strictement positifs, donc $g(u) \\lt g(v)$ : l'ordre est conservé (figure).\n\n::: resultat\nOrdre : $0 \\le u \\lt v$ ; différence factorisée ; signe des facteurs ; $g(u) \\lt g(v)$ ; $g$ strictement croissante.\n:::\n\n::: attention Erreur fréquente\nVérifier sur deux ou trois exemples ($g(1) \\lt g(2)$…) : des exemples ne démontrent pas une propriété vraie pour tous les réels.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/b4_corrige.png",
+      "w": 346,
+      "h": 321
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Comparer avec les fonctions de référence",
+     "partie": "Variations des fonctions de référence",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $-4 \\le u \\lt v \\le 0$, alors $u^2 \\gt v^2$",
+      "La fonction inverse est décroissante sur ${]-\\infty\\,;0[} \\cup {]0\\,;+\\infty[}$",
+      "Si $0 \\lt u \\lt v$, alors $\\dfrac{1}{u} \\gt \\dfrac{1}{v}$",
+      "$\\lvert -7 \\rvert \\lt \\lvert 2 \\rvert$, car $-7 \\lt 2$",
+      "Pour tout $x \\ge 3$, $x^2 \\ge 9$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Carré** : décroissant sur ${]-\\infty\\,;0]}$, il inverse l'ordre : $u \\lt v \\le 0 \\Rightarrow u^2 \\gt v^2$ : vrai ; croissant sur $[0\\,;+\\infty[$ : $x \\ge 3 \\Rightarrow x^2 \\ge 9$ : vrai (figure).\n2. **Inverse** : décroissante sur chacun des deux intervalles : $0 \\lt u \\lt v \\Rightarrow \\dfrac{1}{u} \\gt \\dfrac{1}{v}$ : vrai ; mais pas sur leur réunion, car $-1 \\lt 1$ et $\\dfrac{1}{-1} \\lt \\dfrac{1}{1}$ : faux.\n3. **Valeur absolue** : $\\lvert -7 \\rvert = 7 \\gt 2$ ; $-7$ et $2$ ne sont pas dans un même intervalle où elle est monotone : faux.\n\n::: resultat\nVraies : $u^2 \\gt v^2$ pour $u \\lt v \\le 0$ ; $\\dfrac{1}{u} \\gt \\dfrac{1}{v}$ pour $0 \\lt u \\lt v$ ; $x^2 \\ge 9$ pour $x \\ge 3$.\n:::\n\n::: attention Erreur fréquente\nAppliquer un sens de variation à deux nombres qui ne sont pas dans un même intervalle où la fonction est monotone.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/b5_corrige.png",
+      "w": 413,
+      "h": 328
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Optimisation, longueur d'une courbe et réflexes",
+   "intro": "Trouver un extremum, approcher la longueur d'une courbe, choisir la bonne méthode.",
+   "duree": 8,
+   "parties": [
+    "Problèmes d’optimisation",
+    "Longueur approchée d’une courbe",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une aire maximale",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "Un rectangle de périmètre $28$ cm a pour côtés $x$ et $14 - x$ (en cm, avec $0 \\le x \\le 14$). Son aire est $A(x) = x(14 - x) = 49 - (x - 7)^2$. Quelle est l'aire maximale ?",
+     "choix": [
+      "$49$ cm$^2$",
+      "$7$ cm$^2$",
+      "$196$ cm$^2$",
+      "$14$ cm$^2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Forme utile** : $A(x) = 49 - (x - 7)^2$, et un carré est toujours positif ou nul.\n2. **Majoration** : $(x - 7)^2 \\ge 0$, donc $A(x) \\le 49$, avec égalité seulement pour $x = 7$ (figure).\n3. **Conclusion** : l'aire maximale est $A(7) = 7 \\times 7 = 49$ ; le rectangle est alors un carré de côté $7$ cm.\n\n::: resultat\nL'aire maximale est $49$ cm$^2$, obtenue pour $x = 7$ (un carré de $7$ cm de côté).\n:::\n\n::: attention Erreur fréquente\nRépondre $7$ : c'est la valeur de $x$ qui donne le maximum, pas l'aire maximale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/c1_corrige.png",
+      "w": 411,
+      "h": 336
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Longueur approchée d'une courbe",
+     "partie": "Longueur approchée d’une courbe",
+     "enonce": "On approche la longueur de la courbe de $f(x) = x^2 - 3$ entre les abscisses $0$ et $3$ par $3$ segments dont les extrémités sont sur la courbe. La longueur obtenue est plus grande que celle de la courbe.",
+     "reponse": false,
+     "explication": "1. **Les segments** : ils relient les points d'abscisses $0$, $1$, $2$, $3$ de la courbe (figure).\n2. **Comparaison** : chaque segment est le plus court chemin entre ses deux extrémités, donc plus court que l'arc de courbe qu'il remplace.\n3. **Valeur** : $\\sqrt{2} + \\sqrt{10} + \\sqrt{26} \\approx 9{,}68$, une valeur approchée **par défaut** de la longueur.\n\n::: resultat\nFaux : la longueur obtenue est plus petite que celle de la courbe ; c'est une valeur approchée par défaut.\n:::\n\n::: attention Erreur fréquente\nCroire que la ligne brisée « fait des détours » : c'est l'arc qui est plus long que la corde, jamais l'inverse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/c2_corrige.png",
+      "w": 375,
+      "h": 342
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calculer une longueur approchée",
+     "partie": "Longueur approchée d’une courbe",
+     "enonce": "On approche la longueur de la courbe de $f(x) = 0{,}5x^2$ entre les abscisses $0$ et $4$ par $2$ segments, d'extrémités les points d'abscisses $0$, $2$ et $4$. Donner la longueur obtenue, arrondie au dixième.",
+     "nature": "nombre",
+     "reponses": [
+      "9,2"
+     ],
+     "tolerance": 0.05,
+     "unite": "",
+     "placeholder": "longueur",
+     "explication": "1. **Les points** : $f(0) = 0$, $f(2) = 2$, $f(4) = 8$ ; les segments vont de $(0\\,;0)$ à $(2\\,;2)$, puis de $(2\\,;2)$ à $(4\\,;8)$.\n2. **Pythagore** : premier segment $\\sqrt{2^2 + 2^2} = \\sqrt{8}$ ; second $\\sqrt{2^2 + 6^2} = \\sqrt{40}$ (figure).\n3. **Somme** : $\\sqrt{8} + \\sqrt{40} \\approx 2{,}828 + 6{,}325$ $= 9{,}153$, soit $9{,}2$ au dixième.\n\n::: resultat\nLa longueur obtenue est environ $9{,}2$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les côtés de l'angle droit ($2 + 2 + 2 + 6 = 12$) au lieu des hypoténuses.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/c3_corrige.png",
+      "w": 376,
+      "h": 318
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Choisir une méthode pour un extremum",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Associer chaque fonction à son extremum.",
+     "gauche": [
+      "$f(x) = 3 - (x + 2)^2$",
+      "$g(x) = (x - 1)^2 - 6$",
+      "$h(x) = 2x + 1$ sur $[-1\\,;3]$",
+      "$k(x) = 5 + (x - 4)^2$"
+     ],
+     "droite": [
+      "Maximum $3$, atteint en $-2$",
+      "Minimum $-6$, atteint en $1$",
+      "Maximum $7$, atteint en $3$",
+      "Minimum $5$, atteint en $4$"
+     ],
+     "explication": "1. **Forme $k - (x - a)^2$** : $f(x) = 3 - (x + 2)^2 \\le 3$, égalité pour $x = -2$ : maximum $3$ en $-2$.\n2. **Forme $k + (x - a)^2$** : $g(x) = -6 + (x - 1)^2 \\ge -6$ (minimum $-6$ en $1$) ; $k(x) \\ge 5$ (minimum $5$ en $4$).\n3. **Affine sur un intervalle** : $m = 2 \\gt 0$, $h$ est croissante, maximale à la borne de droite : $h(3) = 7$ (figure).\n\n::: resultat\n$f$ : maximum $3$ en $-2$ ; $g$ : minimum $-6$ en $1$ ; $h$ : maximum $7$ en $3$ ; $k$ : minimum $5$ en $4$.\n:::\n\n::: attention Erreur fréquente\nLire $(x + 2)^2$ comme « atteint en $2$ » : $(x + 2)^2 = 0$ pour $x = -2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/c4_corrige.png",
+      "w": 408,
+      "h": 168
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les réflexes du chapitre",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $f(1) \\lt f(4)$, alors $f$ est croissante sur $[1\\,;4]$",
+      "Sur $[-2\\,;3]$, le maximum de $x \\mapsto x^2$ est $9$, atteint en $3$",
+      "Si $f$ est décroissante sur $[-1\\,;2]$ et sur $[2\\,;6]$, elle est décroissante sur $[-1\\,;6]$",
+      "Un balayage donne toujours la valeur exacte du maximum",
+      "« Le maximum de $f$ est $9$, atteint en $3$ » signifie que $f(9) = 3$"
+     ],
+     "bonnes": [
+      1,
+      2
+     ],
+     "explication": "1. **Deux valeurs** ne suffisent pas : $f$ peut descendre puis remonter entre $1$ et $4$ : faux.\n2. **Carré sur $[-2\\,;3]$** : décroissant sur $[-2\\,;0]$, croissant sur $[0\\,;3]$ ; on compare les bornes : $(-2)^2 = 4 \\lt 3^2 = 9$ : vrai (figure).\n3. **Intervalles qui se touchent en $2$** : vrai ; **balayage** : valeur en général approchée par défaut : faux ; « maximum $9$ atteint en $3$ » signifie $f(3) = 9$ : faux.\n\n::: resultat\nVraies : maximum $9$ de $x^2$ sur $[-2\\,;3]$, atteint en $3$ ; décroissante sur $[-1\\,;6]$.\n:::\n\n::: attention Erreur fréquente\nOublier de comparer les images des deux bornes : sur $[-2\\,;3]$, le maximum est en $3$, pas en $-2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/c5_corrige.png",
+      "w": 422,
+      "h": 324
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la boîte sans couvercle",
+   "intro": "Une épreuve en 8 questions : domaine, sens de variation, extremum sur un intervalle, fonction affine, balayage en Python, démonstration d'un maximum, comparaison d'images, bilan.",
+   "duree": 30,
+   "parties": [
+    "Sens de variation",
+    "Tableau de variations et extremums",
+    "Fonctions affines",
+    "Approcher un maximum avec Python",
+    "Problèmes d’optimisation",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Dans une plaque de carton rectangulaire de $16$ cm sur $10$ cm, on découpe aux quatre coins un carré de côté $x$ cm, puis on relève les bords pour obtenir une boîte sans couvercle (figure). Son volume, en cm$^3$, est $V(x) = x(16 - 2x)(10 - 2x)$, pour $x \\in [0\\,;5]$. La courbe de $V$ est tracée sous le patron.",
+   "contexte_figure": {
+    "src": "/quiz/173/ex_enonce.png",
+    "w": 438,
+    "h": 561
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le domaine d'étude",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "Pourquoi le côté $x$ des carrés est-il pris dans $[0\\,;5]$ ?",
+     "choix": [
+      "Le fond mesure $10 - 2x$ cm de large, longueur qui doit rester positive ou nulle",
+      "Le fond mesure $16 - 2x$ cm de long, longueur qui doit rester positive ou nulle",
+      "Le volume de la boîte ne peut pas dépasser $5$ cm$^3$",
+      "Il faut que $16 - 2x \\ge 10 - 2x$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les dimensions du fond** : on retire $x$ de chaque côté, donc le fond mesure $16 - 2x$ sur $10 - 2x$ (figure).\n2. **Les contraintes** : $x \\ge 0$ (une longueur) ; $10 - 2x \\ge 0 \\iff x \\le 5$ ; $16 - 2x \\ge 0 \\iff x \\le 8$.\n3. **La plus forte** : $x \\le 5$ entraîne $x \\le 8$ ; c'est donc la largeur $10 - 2x$ qui limite $x$.\n\n::: resultat\n$x \\in [0\\,;5]$ parce que la largeur du fond, $10 - 2x$, doit rester positive ou nulle.\n:::\n\n::: attention Erreur fréquente\nNe regarder que la grande dimension : $16 - 2x \\ge 0$ donne seulement $x \\le 8$, et pour $x = 6$ la largeur serait $-2$ cm.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x1_corrige.png",
+      "w": 438,
+      "h": 334
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Lire le sens de variation",
+     "partie": "Sens de variation",
+     "enonce": "D'après la courbe, la fonction $V$ est croissante sur $[0\\,;5]$.",
+     "reponse": false,
+     "explication": "1. **Lecture** : la courbe monte de $x = 0$ à $x = 2$, puis descend de $x = 2$ à $x = 5$ (figure).\n2. **Contre-exemple** : $2 \\lt 3$ mais $V(2) = 2 \\times 12 \\times 6 = 144$ et $V(3) = 3 \\times 10 \\times 4 = 120$, donc $V(2) \\gt V(3)$.\n3. **Conclusion** : $V$ est croissante sur $[0\\,;2]$ et décroissante sur $[2\\,;5]$, pas croissante sur tout $[0\\,;5]$.\n\n::: resultat\nFaux : $V$ est croissante sur $[0\\,;2]$, puis décroissante sur $[2\\,;5]$.\n:::\n\n::: attention Erreur fréquente\nConclure à partir des seules bornes : $V(0) = V(5) = 0$ ne dit rien du sens de variation entre les deux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x2_corrige.png",
+      "w": 393,
+      "h": 337
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un maximum sur un intervalle",
+     "partie": "Tableau de variations et extremums",
+     "enonce": "On admet que $V$ est croissante sur $[0\\,;2]$ et décroissante sur $[2\\,;5]$. Quel est le maximum de $V$ sur l'intervalle $[3\\,;5]$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "120"
+     ],
+     "tolerance": 0,
+     "unite": "cm³",
+     "placeholder": "maximum",
+     "explication": "1. **Sens de variation sur $[3\\,;5]$** : $[3\\,;5]$ est contenu dans $[2\\,;5]$, où $V$ est décroissante.\n2. **Où est le maximum** : une fonction décroissante est la plus grande à la borne de gauche, ici en $x = 3$ (figure).\n3. **Calcul** : $V(3)$ $= 3 \\times (16 - 6) \\times (10 - 6)$ $= 3 \\times 10 \\times 4 = 120$.\n\n::: resultat\nSur $[3\\,;5]$, le maximum de $V$ est $120$ cm$^3$, atteint en $x = 3$.\n:::\n\n::: attention Erreur fréquente\nRépondre $144$, le maximum sur $[0\\,;5]$ : il est atteint en $2$, qui n'est pas dans $[3\\,;5]$. Un extremum dépend de l'intervalle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x3_corrige.png",
+      "w": 382,
+      "h": 335
+     }
+    },
+    {
+     "id": "x4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Une fonction affine",
+     "partie": "Fonctions affines",
+     "enonce": "La longueur du fond, $L(x) = 16 - 2x$, est une fonction affine de $x$ : quand $x$ augmente de $1$ cm, $L(x)$ diminue de $2$ cm.",
+     "reponse": true,
+     "explication": "1. **Forme affine** : $L(x) = -2x + 16$, de la forme $mx + p$ avec $m = -2$ et $p = 16$.\n2. **Taux d'accroissement** : quand $x$ augmente de $1$, $L(x)$ varie de $m = -2$ : par exemple $L(1) = 14$ et $L(2) = 12$ (figure).\n3. **Sens de variation** : $m = -2 \\lt 0$, donc $L$ est strictement décroissante, de $L(0) = 16$ à $L(5) = 6$.\n\n::: resultat\nVrai : $L$ est affine de coefficient directeur $-2$, elle diminue de $2$ cm quand $x$ augmente de $1$ cm.\n:::\n\n::: attention Erreur fréquente\nCroire que $L$ diminue de $1$ : on découpe un carré à chaque bout de la longueur, donc $x$ est retiré deux fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x4_corrige.png",
+      "w": 378,
+      "h": 322
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Un balayage en Python",
+     "partie": "Approcher un maximum avec Python",
+     "enonce": "On cherche le volume maximal avec ce programme :\n\n```python\ndef V(x):\n    return x*(16-2*x)*(10-2*x)\n\nm = V(0)\nfor k in range(1, 11):\n    x = k / 2\n    if V(x) > m:\n        m = V(x)\nprint(m)\n```\n\nQu'affiche le programme ?",
+     "choix": [
+      "`144.0`",
+      "`2.0`",
+      "`137.5`",
+      "`120.0`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Valeurs testées** : $x = \\dfrac{k}{2}$ pour $k$ de $1$ à $10$, soit $0{,}5$ ; $1$ ; $1{,}5$ ; … ; $5$ (pas $0{,}5$), en plus de $0$.\n2. **Plus grande image** : $V(1{,}5) = 136{,}5$, $V(2) = 144$, $V(2{,}5) = 137{,}5$ ; aucune autre ne dépasse $144$ (figure).\n3. **Affichage** : `m` garde la plus grande image rencontrée, $144$, écrite `144.0` car `k / 2` est un nombre décimal.\n\n::: resultat\nLe programme affiche `144.0` ; ici le balayage tombe sur $x = 2$, il donne donc le maximum exact.\n:::\n\n::: attention Erreur fréquente\nRépondre `2.0` : le programme mémorise la plus grande **image** `m`, pas la valeur de $x$ où elle est atteinte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x5_corrige.png",
+      "w": 374,
+      "h": 338
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Démontrer le maximum",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "On admet que, pour tout réel $x$, $144 - V(x) = 4(x - 2)^2(9 - x)$. Remettre dans l'ordre la démonstration du volume maximal.",
+     "etapes": [
+      "Variable et domaine : $x$, côté des carrés, dans $[0\\,;5]$",
+      "Grandeur à optimiser : $V(x) = x(16 - 2x)(10 - 2x)$",
+      "Comparaison à $144$ : sur $[0\\,;5]$, $(x - 2)^2 \\ge 0$ et $9 - x \\gt 0$, donc $144 - V(x) \\ge 0$",
+      "Égalité : $144 - V(x) = 0$ seulement pour $x = 2$, et $V(2) = 2 \\times 12 \\times 6 = 144$",
+      "Conclusion : le volume maximal est $144$ cm$^3$, pour des carrés de $2$ cm de côté"
+     ],
+     "explication": "1. **Modéliser** : on fixe la variable $x \\in [0\\,;5]$, puis on exprime le volume $V(x)$.\n2. **Majorer** : un carré est positif et $9 - x \\ge 4 \\gt 0$ sur $[0\\,;5]$ ; le produit $4(x - 2)^2(9 - x)$ est positif, donc $V(x) \\le 144$ (figure).\n3. **Atteindre et conclure** : la majoration est une égalité pour $x = 2$ seulement ; on donne la valeur de $x$ **et** le volume.\n\n::: resultat\nOrdre : variable et domaine, volume $V(x)$, comparaison à $144$, égalité en $x = 2$, conclusion ($144$ cm$^3$ pour $x = 2$ cm).\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $V(x) \\le 144$ : il faut aussi montrer que $144$ est **atteint** ($V(2) = 144$), sinon ce n'est qu'un majorant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x6_corrige.png",
+      "w": 374,
+      "h": 334
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Comparer deux images",
+     "partie": "Tableau de variations et extremums",
+     "enonce": "Que peut-on dire de $V(1{,}5)$ et de $V(2{,}5)$ ?",
+     "choix": [
+      "Le tableau de variations ne permet pas de conclure ; le calcul donne $V(1{,}5) \\lt V(2{,}5)$",
+      "$V(1{,}5) \\lt V(2{,}5)$, car $V$ est croissante et $1{,}5 \\lt 2{,}5$",
+      "$V(1{,}5) = V(2{,}5)$, car $1{,}5$ et $2{,}5$ sont à égale distance de $2$",
+      "$V(1{,}5) \\gt V(2{,}5)$, car $V$ est décroissante sur $[2\\,;5]$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le tableau** : $1{,}5$ est dans $[0\\,;2]$ (croissante) et $2{,}5$ dans $[2\\,;5]$ (décroissante) ; ils ne sont pas dans un même intervalle de monotonie, le tableau ne suffit pas.\n2. **Le calcul** : $V(1{,}5) = 1{,}5 \\times 13 \\times 7 = 136{,}5$ et $V(2{,}5) = 2{,}5 \\times 11 \\times 5 = 137{,}5$ (figure).\n3. **Conclusion** : $V(1{,}5) \\lt V(2{,}5)$, de peu : la courbe n'est pas symétrique autour de $x = 2$.\n\n::: resultat\nLe tableau ne permet pas de conclure ; le calcul donne $V(1{,}5) = 136{,}5 \\lt V(2{,}5) = 137{,}5$.\n:::\n\n::: attention Erreur fréquente\nSupposer la courbe symétrique autour du sommet, comme une parabole : $V$ n'est pas une fonction du second degré.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x7_corrige.png",
+      "w": 395,
+      "h": 335
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur la boîte",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Le volume maximal de la boîte est $144$ cm$^3$, atteint pour $x = 2$",
+      "Le maximum de $V$ sur $[0\\,;5]$ est $2$",
+      "$V$ est décroissante sur $[2\\,;5]$",
+      "Un balayage de pas $0{,}3$ à partir de $0$ aurait aussi affiché exactement $144$",
+      "Sur $[0\\,;5]$, le minimum de $V$ est $0$, atteint en $0$ et en $5$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Maximum** : $V(x) \\le 144$ et $V(2) = 144$ : le maximum est $144$ (une valeur de $V$), atteint en $x = 2$ (une valeur de $x$) ; « le maximum est $2$ » est faux.\n2. **Variations** : $V$ est décroissante sur $[2\\,;5]$ : vrai (figure).\n3. **Balayage de pas $0{,}3$** : $2$ n'est pas un multiple de $0{,}3$ ; les valeurs les plus proches donnent $V(1{,}8) = 142{,}848$ et $V(2{,}1) = 143{,}724$, moins que $144$ : faux.\n4. **Minimum** : $V(x) \\ge 0$ sur $[0\\,;5]$ et $V(0) = V(5) = 0$ : vrai.\n\n::: resultat\nVraies : volume maximal $144$ cm$^3$ pour $x = 2$ ; $V$ décroissante sur $[2\\,;5]$ ; minimum $0$, atteint en $0$ et en $5$.\n:::\n\n::: attention Erreur fréquente\nConfondre le maximum (une valeur de $V$) et l'endroit où il est atteint (une valeur de $x$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/173/x8_corrige.png",
+      "w": 422,
+      "h": 324
+     }
+    }
+   ]
+  }
+ ]
+}

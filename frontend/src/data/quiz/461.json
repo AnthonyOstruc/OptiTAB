@@ -1,0 +1,561 @@
+{
+ "notion": 461,
+ "titre": "Techniques fondamentales de calcul différentiel et intégral",
+ "parties": [
+  "Généralités sur les fonctions",
+  "Dérivation",
+  "Fonctions usuelles",
+  "Fonctions à valeurs complexes",
+  "Primitives et calcul intégral",
+  "Équations différentielles linéaires du premier ordre",
+  "Équations différentielles linéaires du second ordre à coefficients constants"
+ ],
+ "quiz": [
+  {
+   "titre": "Étude de fonctions et dérivation",
+   "intro": "Ensemble de définition, parité, tangente, dérivée d'une composée, dérivée d'une bijection réciproque.",
+   "duree": 8,
+   "parties": [
+    "Généralités sur les fonctions",
+    "Dérivation"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Ensemble de définition",
+     "partie": "Généralités sur les fonctions",
+     "enonce": "Quel est l'ensemble de définition de la fonction $f : x \\mapsto \\dfrac{\\ln\\left(4 - x^2\\right)}{\\sqrt{x + 1}}$ ?",
+     "choix": [
+      "$\\left]-1\\,;2\\right[$",
+      "$\\left]-2\\,;2\\right[$",
+      "$\\left[-1\\,;2\\right[$",
+      "$\\left]-1\\,;+\\infty\\right[$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le logarithme** : $\\ln\\left(4 - x^2\\right)$ existe si et seulement si $4 - x^2 \\gt 0$, c'est-à-dire $-2 \\lt x \\lt 2$.\n2. **La racine au dénominateur** : $\\sqrt{x + 1}$ doit exister **et** être non nulle, donc $x + 1 \\gt 0$, soit $x \\gt -1$ (inégalité stricte).\n3. **Les deux conditions à la fois** : $\\left]-2\\,;2\\right[ \\cap \\left]-1\\,;+\\infty\\right[ = \\left]-1\\,;2\\right[$ (figure).\n\n::: resultat\n$\\mathcal{D}_f = \\left]-1\\,;2\\right[$.\n:::\n\n::: attention Erreur fréquente\nGarder $-1$ : $\\sqrt{x + 1}$ existe bien en $-1$, mais elle y vaut $0$, et elle est au dénominateur. Une racine au dénominateur impose une inégalité **stricte**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/a1_corrige.png",
+      "w": 408,
+      "h": 184
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Parité",
+     "partie": "Généralités sur les fonctions",
+     "enonce": "La fonction $f : x \\mapsto \\ln\\left(\\dfrac{3 - x}{3 + x}\\right)$ est impaire sur $\\left]-3\\,;3\\right[$.",
+     "reponse": true,
+     "explication": "1. **Un domaine symétrique** : sur $\\left]-3\\,;3\\right[$, $3 - x \\gt 0$ et $3 + x \\gt 0$, donc $f$ est définie, et $-x$ appartient à l'intervalle dès que $x$ y appartient.\n2. **Calculer $f(-x)$** : $f(-x) = \\ln\\left(\\dfrac{3 + x}{3 - x}\\right)$ $= -\\ln\\left(\\dfrac{3 - x}{3 + x}\\right) = -f(x)$, car $\\ln\\frac{1}{a} = -\\ln a$.\n3. **Lecture graphique** : la courbe est symétrique par rapport à l'origine ; par exemple $f(2{,}4) = \\ln\\frac{0{,}6}{5{,}4} = \\ln\\frac{1}{9} = -\\ln 9$ et $f(-2{,}4) = \\ln 9$ (figure).\n\n::: resultat\nVrai : $f(-x) = -f(x)$ pour tout $x \\in \\left]-3\\,;3\\right[$.\n:::\n\n::: attention Erreur fréquente\nConclure sans comparer $f(-x)$ à $-f(x)$, ou oublier de vérifier que le domaine est symétrique : une fonction définie sur $\\left]-3\\,;4\\right[$, par exemple, ne peut être ni paire ni impaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/a2_corrige.png",
+      "w": 311,
+      "h": 292
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Équation d'une tangente",
+     "partie": "Dérivation",
+     "enonce": "La tangente à la courbe de $f : x \\mapsto \\ln\\left(2 + x^2\\right)$ au point d'abscisse $1$ a pour équation $y = ax + b$. Que vaut $b$ ? (Valeur exacte, ou approchée à $10^{-3}$ près.)",
+     "nature": "nombre",
+     "reponses": [
+      "ln(3)-2/3"
+     ],
+     "tolerance": 0.001,
+     "placeholder": "b",
+     "explication": "1. **Dériver une composée** (forme $\\frac{u'}{u}$) : $f'(x) = \\dfrac{2x}{2 + x^2}$, donc $f'(1) = \\frac{2}{3}$ ; et $f(1) = \\ln 3$.\n2. **L'équation de la tangente** : $y = f'(1)(x - 1) + f(1)$ $= \\frac{2}{3}x - \\frac{2}{3} + \\ln 3$.\n3. **Lire $b$** : c'est l'ordonnée du point où la tangente coupe l'axe des ordonnées, $b = \\ln 3 - \\frac{2}{3} \\approx 0{,}432$ (figure).\n\n::: resultat\n$b = \\ln 3 - \\dfrac{2}{3} \\approx 0{,}432$.\n:::\n\n::: attention Erreur fréquente\nDériver $\\ln\\left(2 + x^2\\right)$ en $\\dfrac{1}{2 + x^2}$, sans le facteur $u'(x) = 2x$ : on trouve une pente $\\frac{1}{3}$ et $b = \\ln 3 - \\frac{1}{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/a3_corrige.png",
+      "w": 286,
+      "h": 336
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Dériver une composée",
+     "partie": "Dérivation",
+     "enonce": "Associer chaque fonction à sa dérivée (sur un intervalle où elle est dérivable).",
+     "gauche": [
+      "$x \\mapsto \\sqrt{x^2 + 4}$",
+      "$x \\mapsto \\ln(\\cos x)$",
+      "$x \\mapsto \\mathrm{e}^{\\sqrt{x}}$",
+      "$x \\mapsto \\dfrac{1}{1 + \\mathrm{e}^x}$"
+     ],
+     "droite": [
+      "$x \\mapsto \\dfrac{x}{\\sqrt{x^2 + 4}}$",
+      "$x \\mapsto -\\tan x$",
+      "$x \\mapsto \\dfrac{\\mathrm{e}^{\\sqrt{x}}}{2\\sqrt{x}}$",
+      "$x \\mapsto -\\dfrac{\\mathrm{e}^x}{\\left(1 + \\mathrm{e}^x\\right)^2}$"
+     ],
+     "explication": "1. **Racine et logarithme** : $\\left(\\sqrt{u}\\right)' = \\dfrac{u'}{2\\sqrt{u}}$ donne $\\dfrac{2x}{2\\sqrt{x^2 + 4}} = \\dfrac{x}{\\sqrt{x^2 + 4}}$ ; $(\\ln u)' = \\dfrac{u'}{u}$ donne $\\dfrac{-\\sin x}{\\cos x} = -\\tan x$.\n2. **Exponentielle et inverse** : $\\left(\\mathrm{e}^{u}\\right)' = u'\\,\\mathrm{e}^{u}$ avec $u = \\sqrt{x}$ et $u' = \\frac{1}{2\\sqrt{x}}$ ; $\\left(\\frac{1}{u}\\right)' = -\\dfrac{u'}{u^2}$ avec $u = 1 + \\mathrm{e}^x$.\n3. **Contrôle graphique** : en $\\frac{\\pi}{4}$, la tangente à la courbe de $x \\mapsto \\ln(\\cos x)$ a pour pente $-\\tan\\frac{\\pi}{4} = -1$ (figure).\n\n::: resultat\n$\\dfrac{x}{\\sqrt{x^2 + 4}}$ ; $-\\tan x$ ; $\\dfrac{\\mathrm{e}^{\\sqrt{x}}}{2\\sqrt{x}}$ ; $-\\dfrac{\\mathrm{e}^x}{\\left(1 + \\mathrm{e}^x\\right)^2}$.\n:::\n\n::: attention Erreur fréquente\nOublier la dérivée de la fonction « intérieure » : $\\big(\\ln(\\cos x)\\big)' = \\dfrac{1}{\\cos x}$ est faux. On dérive la fonction extérieure **au point** $u(x)$, puis on multiplie par $u'(x)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/a4_corrige.png",
+      "w": 308,
+      "h": 320
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Dérivée d'une bijection réciproque",
+     "partie": "Dérivation",
+     "enonce": "La fonction $f : x \\mapsto x + \\mathrm{e}^x$ est une bijection de $\\mathbb{R}$ sur $\\mathbb{R}$ ; on note $g$ sa bijection réciproque. Cocher les affirmations vraies.",
+     "choix": [
+      "$g(1) = 0$",
+      "$g'(1) = \\dfrac{1}{1 + \\mathrm{e}}$",
+      "$g'(1) = \\dfrac{1}{2}$",
+      "$g$ est strictement croissante sur $\\mathbb{R}$",
+      "la courbe de $g$ est la symétrique de celle de $f$ par rapport à l'axe des ordonnées"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **L'antécédent de $1$** : $f(0) = 0 + \\mathrm{e}^0 = 1$, donc $g(1) = 0$ (vrai).\n2. **Dérivée de la réciproque** : $f'(x) = 1 + \\mathrm{e}^x \\gt 0$ et $g'(1) = \\dfrac{1}{f'\\big(g(1)\\big)} = \\dfrac{1}{f'(0)} = \\dfrac{1}{2}$ (vrai) ; la valeur $\\frac{1}{f'(1)} = \\frac{1}{1 + \\mathrm{e}}$ est fausse.\n3. **Monotonie et symétrie** : $g' = \\frac{1}{f' \\circ g} \\gt 0$, donc $g$ est strictement croissante (vrai) ; la courbe de $g$ est la symétrique de celle de $f$ par rapport à la droite d'équation $y = x$, pas par rapport à l'axe des ordonnées (faux) ; les tangentes en $(0\\,;1)$ et en $(1\\,;0)$ ont des pentes inverses, $2$ et $\\frac{1}{2}$ (figure).\n\n::: resultat\nJustes : $g(1) = 0$ ; $g'(1) = \\dfrac{1}{2}$ ; $g$ est strictement croissante sur $\\mathbb{R}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $g'(1) = \\frac{1}{f'(1)}$ : la formule est $g'(y) = \\dfrac{1}{f'\\big(g(y)\\big)}$ ; on évalue $f'$ en l'**antécédent** $g(1) = 0$, pas en $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/a5_corrige.png",
+      "w": 310,
+      "h": 350
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Fonctions usuelles et fonctions à valeurs complexes",
+   "intro": "Arccos, puissances réelles, nombre de chiffres d'un entier, dérivées des fonctions usuelles, dérivée d'une exponentielle complexe.",
+   "duree": 8,
+   "parties": [
+    "Fonctions usuelles",
+    "Fonctions à valeurs complexes"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Arccos(cos t)",
+     "partie": "Fonctions usuelles",
+     "enonce": "Que vaut $\\operatorname{Arccos}\\left(\\cos\\dfrac{4\\pi}{3}\\right)$ ?",
+     "choix": [
+      "$\\dfrac{2\\pi}{3}$",
+      "$\\dfrac{4\\pi}{3}$",
+      "$-\\dfrac{2\\pi}{3}$",
+      "$\\dfrac{\\pi}{3}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'intervalle des valeurs** : $\\operatorname{Arccos}$ prend ses valeurs dans $[0\\,;\\pi]$, qui ne contient pas $\\frac{4\\pi}{3}$ : la réponse n'est donc pas $\\frac{4\\pi}{3}$.\n2. **Le même cosinus dans $[0\\,;\\pi]$** : $\\cos\\frac{4\\pi}{3} = \\cos\\left(2\\pi - \\frac{4\\pi}{3}\\right)$ $= \\cos\\frac{2\\pi}{3} = -\\frac{1}{2}$, et $\\frac{2\\pi}{3} \\in [0\\,;\\pi]$.\n3. **Sur le cercle** : les points associés à $\\frac{4\\pi}{3}$ et à $\\frac{2\\pi}{3}$ ont la même abscisse $-\\frac{1}{2}$ ; $\\operatorname{Arccos}$ retient celui du demi-cercle supérieur (figure).\n\n::: resultat\n$\\operatorname{Arccos}\\left(\\cos\\dfrac{4\\pi}{3}\\right) = \\dfrac{2\\pi}{3}$.\n:::\n\n::: attention Erreur fréquente\nSimplifier $\\operatorname{Arccos}(\\cos t) = t$ sans regarder $t$ : cette égalité n'est vraie que pour $t \\in [0\\,;\\pi]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/b1_corrige.png",
+      "w": 322,
+      "h": 304
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Puissances réelles",
+     "partie": "Fonctions usuelles",
+     "enonce": "Pour tout réel $x \\gt 0$, $x^{\\ln 2} = 2^{\\ln x}$.",
+     "reponse": true,
+     "explication": "1. **La définition** : pour $a \\gt 0$ et $b$ réel, $a^b = \\mathrm{e}^{b\\ln a}$.\n2. **Les deux membres** : $x^{\\ln 2} = \\mathrm{e}^{\\ln 2 \\times \\ln x}$ et $2^{\\ln x} = \\mathrm{e}^{\\ln x \\times \\ln 2}$ : les exposants sont égaux.\n3. **Contrôle** : en $x = \\mathrm{e}$, les deux valent $\\mathrm{e}^{\\ln 2} = 2$ ; en $x = \\mathrm{e}^2$, les deux valent $4$ (figure).\n\n::: resultat\nVrai : $x^{\\ln 2} = 2^{\\ln x} = \\mathrm{e}^{\\ln 2\\,\\ln x}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\ln\\left(x^{\\ln 2}\\right) = (\\ln x)^{\\ln 2}$ : la règle est $\\ln\\left(a^b\\right) = b\\ln a$, l'exposant sort **en facteur**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/b2_corrige.png",
+      "w": 292,
+      "h": 265
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Nombre de chiffres",
+     "partie": "Fonctions usuelles",
+     "enonce": "Combien de chiffres compte l'écriture décimale de $3^{50}$ ? On donne $\\log_{10} 3 \\approx 0{,}4771$.",
+     "nature": "nombre",
+     "reponses": [
+      "24"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre de chiffres",
+     "explication": "1. **Le principe** : un entier $n \\ge 1$ a $k$ chiffres si et seulement si $10^{k - 1} \\le n \\lt 10^k$, c'est-à-dire $k - 1 \\le \\log_{10} n \\lt k$.\n2. **Le calcul** : $\\log_{10}\\left(3^{50}\\right) = 50\\log_{10} 3 \\approx 23{,}86$.\n3. **Conclure** : $23 \\le \\log_{10}\\left(3^{50}\\right) \\lt 24$, donc $10^{23} \\le 3^{50} \\lt 10^{24}$ et $3^{50}$ a $24$ chiffres (figure).\n\n::: resultat\n$3^{50}$ s'écrit avec $24$ chiffres.\n:::\n\n::: attention Erreur fréquente\nRépondre $23 = \\left\\lfloor 50\\log_{10} 3\\right\\rfloor$ : le nombre de chiffres est $\\left\\lfloor \\log_{10} n\\right\\rfloor + 1$. Par exemple, $10$ a deux chiffres, alors que $\\log_{10} 10 = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/b3_corrige.png",
+      "w": 404,
+      "h": 155
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Dérivées des fonctions usuelles",
+     "partie": "Fonctions usuelles",
+     "enonce": "Associer chaque fonction à sa dérivée (sur un intervalle où elle est dérivable).",
+     "gauche": [
+      "$x \\mapsto \\operatorname{Arccos}(2x)$",
+      "$x \\mapsto \\operatorname{Arctan}\\sqrt{x}$",
+      "$x \\mapsto \\ln(\\operatorname{ch} x)$",
+      "$x \\mapsto 2^{3x}$"
+     ],
+     "droite": [
+      "$x \\mapsto -\\dfrac{2}{\\sqrt{1 - 4x^2}}$",
+      "$x \\mapsto \\dfrac{1}{2\\sqrt{x}\\,(1 + x)}$",
+      "$x \\mapsto \\operatorname{th} x$",
+      "$x \\mapsto 3\\ln 2 \\times 2^{3x}$"
+     ],
+     "explication": "1. **Fonctions circulaires réciproques** : $\\operatorname{Arccos}'(u) = -\\dfrac{1}{\\sqrt{1 - u^2}}$, avec $u = 2x$ et $u' = 2$, sur $\\left]-\\frac{1}{2}\\,;\\frac{1}{2}\\right[$ ; $\\operatorname{Arctan}'(u) = \\dfrac{1}{1 + u^2}$, avec $u = \\sqrt{x}$ et $u' = \\frac{1}{2\\sqrt{x}}$, sur $\\left]0\\,;+\\infty\\right[$.\n2. **Hyperbolique et exponentielle** : $\\big(\\ln(\\operatorname{ch} x)\\big)' = \\dfrac{\\operatorname{sh} x}{\\operatorname{ch} x} = \\operatorname{th} x$ ; $2^{3x} = \\mathrm{e}^{3x\\ln 2}$ a pour dérivée $3\\ln 2\\,\\mathrm{e}^{3x\\ln 2}$.\n3. **Contrôle graphique** : la courbe de $x \\mapsto \\operatorname{Arccos}(2x)$ descend de $\\pi$ à $0$ sur $\\left[-\\frac{1}{2}\\,;\\frac{1}{2}\\right]$, avec une pente $-2$ en $0$ et des tangentes verticales aux deux bords (figure).\n\n::: resultat\n$-\\dfrac{2}{\\sqrt{1 - 4x^2}}$ ; $\\dfrac{1}{2\\sqrt{x}\\,(1 + x)}$ ; $\\operatorname{th} x$ ; $3\\ln 2 \\times 2^{3x}$.\n:::\n\n::: attention Erreur fréquente\nDériver $2^{3x}$ comme une puissance, en $3x \\times 2^{3x - 1}$ : l'exposant est variable ; on revient toujours à l'exponentielle, $2^{3x} = \\mathrm{e}^{3x\\ln 2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/b4_corrige.png",
+      "w": 304,
+      "h": 302
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Dérivée d'une exponentielle complexe",
+     "partie": "Fonctions à valeurs complexes",
+     "enonce": "Soit $\\varphi : \\mathbb{R} \\to \\mathbb{C}$ la fonction définie par $\\varphi(t) = \\mathrm{e}^{(1 + 2\\mathrm{i})t}$. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout réel $t$, $\\varphi'(t) = (1 + 2\\mathrm{i})\\,\\mathrm{e}^{(1 + 2\\mathrm{i})t}$.",
+      "Pour tout réel $t$, $|\\varphi(t)| = \\mathrm{e}^t$.",
+      "La dérivée de $t \\mapsto \\operatorname{Re}\\varphi(t)$ est $t \\mapsto \\mathrm{e}^t\\big(\\cos(2t) - 2\\sin(2t)\\big)$.",
+      "Pour tout réel $t$, $|\\varphi'(t)| = \\mathrm{e}^t$.",
+      "$\\varphi(\\pi) = -\\mathrm{e}^{\\pi}$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Dérivée de $\\exp(\\psi)$** : avec $\\psi(t) = (1 + 2\\mathrm{i})t$, $\\left(\\mathrm{e}^{\\psi}\\right)' = \\psi'\\,\\mathrm{e}^{\\psi}$, d'où $\\varphi'(t) = (1 + 2\\mathrm{i})\\,\\varphi(t)$ (vrai).\n2. **Module et partie réelle** : $\\varphi(t) = \\mathrm{e}^t\\,\\mathrm{e}^{2\\mathrm{i}t}$, donc $|\\varphi(t)| = \\mathrm{e}^t$ (vrai) ; $\\operatorname{Re}\\varphi(t) = \\mathrm{e}^t\\cos(2t)$ a pour dérivée $\\mathrm{e}^t\\cos(2t) - 2\\,\\mathrm{e}^t\\sin(2t)$, qui est bien $\\operatorname{Re}\\varphi'(t)$ (vrai).\n3. **Les deux pièges** : $|\\varphi'(t)| = |1 + 2\\mathrm{i}|\\,|\\varphi(t)|$ $= \\sqrt{5}\\,\\mathrm{e}^t$ (faux) ; $\\varphi(\\pi) = \\mathrm{e}^{\\pi}\\,\\mathrm{e}^{2\\mathrm{i}\\pi} = \\mathrm{e}^{\\pi}$ (faux). Au point $\\varphi(0) = 1$, le vecteur vitesse $\\varphi'(0) = 1 + 2\\mathrm{i}$ est tangent à la spirale (figure).\n\n::: resultat\nJustes : $\\varphi'(t) = (1 + 2\\mathrm{i})\\,\\mathrm{e}^{(1 + 2\\mathrm{i})t}$ ; $|\\varphi(t)| = \\mathrm{e}^t$ ; la dérivée de $\\operatorname{Re}\\varphi$ est $t \\mapsto \\mathrm{e}^t\\big(\\cos(2t) - 2\\sin(2t)\\big)$.\n:::\n\n::: attention Erreur fréquente\nCroire que la vitesse a le même module que la distance à $O$ : $|\\varphi'(t)| = \\sqrt{5}\\,\\mathrm{e}^t \\gt \\mathrm{e}^t$, car le point s'éloigne de $O$ **et** tourne en même temps.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/b5_corrige.png",
+      "w": 309,
+      "h": 315
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Primitives et équations différentielles",
+   "intro": "Primitive d'une forme u'u², intégration par parties, équations du premier ordre, variation de la constante, second ordre à racine double.",
+   "duree": 9,
+   "parties": [
+    "Primitives et calcul intégral",
+    "Équations différentielles linéaires du premier ordre",
+    "Équations différentielles linéaires du second ordre à coefficients constants"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître une forme u'u²",
+     "partie": "Primitives et calcul intégral",
+     "enonce": "Que vaut $\\displaystyle\\int_0^{\\pi/3} \\sin x\\,\\cos^2 x\\,\\mathrm{d}x$ ?",
+     "choix": [
+      "$\\dfrac{7}{24}$",
+      "$-\\dfrac{7}{24}$",
+      "$\\dfrac{7}{8}$",
+      "$\\dfrac{1}{24}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Reconnaître $u'u^2$** : avec $u = \\cos x$, $u' = -\\sin x$, donc $\\sin x\\,\\cos^2 x = -u'u^2$, qui a pour primitive $-\\dfrac{u^3}{3} = -\\dfrac{\\cos^3 x}{3}$.\n2. **Le calcul** : $\\left[-\\dfrac{\\cos^3 x}{3}\\right]_0^{\\pi/3}$ $= -\\dfrac{1}{3}\\left(\\dfrac{1}{2}\\right)^3 + \\dfrac{1}{3} = -\\dfrac{1}{24} + \\dfrac{8}{24}$ $= \\dfrac{7}{24}$.\n3. **Contrôle** : la fonction est positive sur $\\left[0\\,;\\frac{\\pi}{3}\\right]$ et ne dépasse pas $0{,}39$ ; l'intégrale est donc une aire, positive et inférieure à $\\frac{\\pi}{3} \\times 0{,}39 \\approx 0{,}41$ (figure).\n\n::: resultat\n$\\displaystyle\\int_0^{\\pi/3} \\sin x\\,\\cos^2 x\\,\\mathrm{d}x = \\dfrac{7}{24}$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe « $-$ » de $(\\cos x)' = -\\sin x$ : avec la primitive $\\frac{\\cos^3 x}{3}$, on trouve $-\\frac{7}{24}$, un nombre négatif pour l'intégrale d'une fonction positive.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/c1_corrige.png",
+      "w": 351,
+      "h": 268
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "y' + ay = b, coefficients constants",
+     "partie": "Équations différentielles linéaires du premier ordre",
+     "enonce": "Les solutions sur $\\mathbb{R}$ de l'équation $y' - 3y = 6$ sont les fonctions $x \\mapsto C\\,\\mathrm{e}^{3x} - 2$, avec $C \\in \\mathbb{R}$.",
+     "reponse": true,
+     "explication": "1. **L'équation homogène** $y' - 3y = 0$, c'est-à-dire $y' = 3y$ : ses solutions sont les $x \\mapsto C\\,\\mathrm{e}^{3x}$.\n2. **Une solution particulière constante** : $y = k$ donne $0 - 3k = 6$, soit $k = -2$.\n3. **La structure des solutions** : solution particulière + solutions de l'équation homogène, d'où $x \\mapsto C\\,\\mathrm{e}^{3x} - 2$ ; la droite $y = -2$ ($C = 0$) est l'une des courbes, et les autres s'en écartent (figure).\n\n::: resultat\nVrai : les solutions sont les $x \\mapsto C\\,\\mathrm{e}^{3x} - 2$, $C \\in \\mathbb{R}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire les solutions de $y' - 3y = 0$ sous la forme $C\\,\\mathrm{e}^{-3x}$ : l'équation $y' = ay$ a pour solutions les $C\\,\\mathrm{e}^{ax}$ ; ici $a = 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/c2_corrige.png",
+      "w": 332,
+      "h": 318
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Intégration par parties",
+     "partie": "Primitives et calcul intégral",
+     "enonce": "Que vaut $I = \\displaystyle\\int_1^{\\mathrm{e}} x\\ln x\\,\\mathrm{d}x$ ? (Valeur exacte, ou approchée à $10^{-3}$ près.)",
+     "nature": "nombre",
+     "reponses": [
+      "(e^2+1)/4"
+     ],
+     "tolerance": 0.001,
+     "placeholder": "valeur de I",
+     "explication": "1. **Choisir les rôles** : $u'(x) = x$ et $v(x) = \\ln x$, soit $u(x) = \\frac{x^2}{2}$ et $v'(x) = \\frac{1}{x}$ : on dérive le logarithme, qui devient une fraction simple.\n2. **Intégrer par parties** : $I$ $= \\left[\\dfrac{x^2}{2}\\ln x\\right]_1^{\\mathrm{e}} - \\displaystyle\\int_1^{\\mathrm{e}} \\frac{x^2}{2} \\times \\frac{1}{x}\\,\\mathrm{d}x$ $= \\frac{\\mathrm{e}^2}{2} - \\left[\\frac{x^2}{4}\\right]_1^{\\mathrm{e}} = \\frac{\\mathrm{e}^2}{2} - \\frac{\\mathrm{e}^2 - 1}{4}$.\n3. **Conclure** : $I = \\dfrac{\\mathrm{e}^2 + 1}{4} \\approx 2{,}097$ : c'est l'aire du domaine situé sous la courbe, entre les abscisses $1$ et $\\mathrm{e}$ (figure).\n\n::: resultat\n$I = \\dfrac{\\mathrm{e}^2 + 1}{4} \\approx 2{,}097$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter au crochet : $\\left[\\frac{x^2}{2}\\ln x\\right]_1^{\\mathrm{e}} = \\frac{\\mathrm{e}^2}{2}$ n'est que la première partie ; il faut encore retrancher l'intégrale de $u v'$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/c3_corrige.png",
+      "w": 288,
+      "h": 337
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Variation de la constante",
+     "partie": "Équations différentielles linéaires du premier ordre",
+     "enonce": "On résout sur $\\mathbb{R}$ l'équation $(E) : y' + y = x\\,\\mathrm{e}^{-x}$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Résoudre l'équation homogène $y' + y = 0$ : ses solutions sont les $x \\mapsto C\\,\\mathrm{e}^{-x}$.",
+      "Chercher une solution de la forme $y(x) = C(x)\\,\\mathrm{e}^{-x}$, avec $C$ dérivable.",
+      "Reporter dans $(E)$ : $C'(x)\\,\\mathrm{e}^{-x} = x\\,\\mathrm{e}^{-x}$, donc $C'(x) = x$.",
+      "Choisir $C(x) = \\dfrac{x^2}{2}$ : $y_p(x) = \\dfrac{x^2}{2}\\,\\mathrm{e}^{-x}$ est une solution particulière.",
+      "Conclure : les solutions sont les $x \\mapsto \\left(\\dfrac{x^2}{2} + K\\right)\\mathrm{e}^{-x}$, $K \\in \\mathbb{R}$."
+     ],
+     "explication": "1. **Pourquoi faire varier la constante** : le second membre contient $\\mathrm{e}^{-x}$, qui est déjà solution de l'équation homogène ; un essai $y = (ax + b)\\,\\mathrm{e}^{-x}$ donne $y' + y = a\\,\\mathrm{e}^{-x}$ et ne peut pas convenir.\n2. **Le report** : $y' = C'(x)\\,\\mathrm{e}^{-x} - C(x)\\,\\mathrm{e}^{-x}$, donc $y' + y = C'(x)\\,\\mathrm{e}^{-x}$ ; les termes en $C(x)$ disparaissent, il ne reste que $C'(x) = x$.\n3. **Contrôle** : $y_p'(x) + y_p(x)$ $= x\\,\\mathrm{e}^{-x} - \\frac{x^2}{2}\\mathrm{e}^{-x} + \\frac{x^2}{2}\\mathrm{e}^{-x}$ $= x\\,\\mathrm{e}^{-x}$ ; toutes les solutions tendent vers $0$ en $+\\infty$ (figure).\n\n::: resultat\nLes solutions de $(E)$ sont les $x \\mapsto \\left(\\dfrac{x^2}{2} + K\\right)\\mathrm{e}^{-x}$, $K \\in \\mathbb{R}$.\n:::\n\n::: attention Erreur fréquente\nOublier la constante $K$ à la fin : on n'aurait qu'**une** solution. L'ensemble des solutions s'obtient en ajoutant à $y_p$ toutes les solutions de l'équation homogène.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/c4_corrige.png",
+      "w": 322,
+      "h": 313
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Racine double et second membre constant",
+     "partie": "Équations différentielles linéaires du second ordre à coefficients constants",
+     "enonce": "On considère l'équation $(E) : y'' - 6y' + 9y = 18$ sur $\\mathbb{R}$. Cocher les affirmations vraies.",
+     "choix": [
+      "Les solutions de $(E)$ sont les $x \\mapsto (Ax + B)\\,\\mathrm{e}^{3x} + 2$, avec $(A, B) \\in \\mathbb{R}^2$.",
+      "$x \\mapsto 2 + \\mathrm{e}^{3x}$ est une solution de $(E)$.",
+      "Les solutions de $(E)$ sont les $x \\mapsto A\\,\\mathrm{e}^{3x} + B\\,\\mathrm{e}^{-3x} + 2$, avec $(A, B) \\in \\mathbb{R}^2$.",
+      "La solution de $(E)$ telle que $y(0) = 3$ et $y'(0) = 0$ est $x \\mapsto (1 - 3x)\\,\\mathrm{e}^{3x} + 2$.",
+      "$x \\mapsto 18$ est une solution particulière de $(E)$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **L'équation caractéristique** : $r^2 - 6r + 9 = (r - 3)^2$ a la racine double $3$ ; les solutions de l'équation homogène sont les $x \\mapsto (Ax + B)\\,\\mathrm{e}^{3x}$, et $\\mathrm{e}^{-3x}$ n'en fait pas partie (faux).\n2. **Une solution particulière constante** : $y = k$ donne $9k = 18$, soit $k = 2$ (et non $18$, car $9 \\times 18 \\ne 18$ : faux) ; d'où la solution générale (vrai), dont $x \\mapsto 2 + \\mathrm{e}^{3x}$ ($A = 0$, $B = 1$) (vrai).\n3. **Le problème de Cauchy** : $y(0) = B + 2 = 3$ donne $B = 1$ ; $y'(x) = (3Ax + A + 3B)\\,\\mathrm{e}^{3x}$, et $y'(0) = A + 3B = 0$ donne $A = -3$ : c'est $x \\mapsto (1 - 3x)\\,\\mathrm{e}^{3x} + 2$ (vrai), dont la tangente en $0$ est horizontale (figure).\n\n::: resultat\nJustes : les solutions de $(E)$ sont les $x \\mapsto (Ax + B)\\,\\mathrm{e}^{3x} + 2$ ; $x \\mapsto 2 + \\mathrm{e}^{3x}$ est une solution ; celle qui vérifie $y(0) = 3$ et $y'(0) = 0$ est $x \\mapsto (1 - 3x)\\,\\mathrm{e}^{3x} + 2$.\n:::\n\n::: attention Erreur fréquente\nAvec une racine double $r$, écrire $A\\,\\mathrm{e}^{rx} + B\\,\\mathrm{e}^{-rx}$ : la seconde solution de base est $x\\,\\mathrm{e}^{rx}$, d'où $(Ax + B)\\,\\mathrm{e}^{rx}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/c5_corrige.png",
+      "w": 332,
+      "h": 285
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une sinusoïde amortie",
+   "intro": "Une épreuve en 8 questions : une dérivée, une équation différentielle, un maximum, une fonction à valeurs complexes, une primitive, des aires en progression géométrique, leur somme et un bilan.",
+   "duree": 25,
+   "parties": [
+    "Dérivation",
+    "Fonctions à valeurs complexes",
+    "Primitives et calcul intégral",
+    "Équations différentielles linéaires du second ordre à coefficients constants"
+   ],
+   "contexte": "On considère la fonction $f$ définie sur $\\left[0\\,;+\\infty\\right[$ par\n$$f(x) = \\mathrm{e}^{-x}\\sin(4x).$$\nElle s'annule en chaque multiple de $\\dfrac{\\pi}{4}$ et change de signe à chacun de ces zéros.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dériver un produit",
+     "partie": "Dérivation",
+     "enonce": "Pour tout réel $x \\ge 0$, que vaut $f'(x)$ ?",
+     "choix": [
+      "$\\mathrm{e}^{-x}\\big(4\\cos(4x) - \\sin(4x)\\big)$",
+      "$\\mathrm{e}^{-x}\\big(\\cos(4x) - \\sin(4x)\\big)$",
+      "$\\mathrm{e}^{-x}\\big(\\sin(4x) - 4\\cos(4x)\\big)$",
+      "$-4\\,\\mathrm{e}^{-x}\\cos(4x)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Un produit $uv$** : $u(x) = \\mathrm{e}^{-x}$ et $v(x) = \\sin(4x)$, avec $u'(x) = -\\mathrm{e}^{-x}$ et $v'(x) = 4\\cos(4x)$ (dérivée d'une composée : le facteur $4$ vient de $(4x)' = 4$).\n2. **La formule $(uv)' = u'v + uv'$** : $f'(x)$ $= -\\mathrm{e}^{-x}\\sin(4x) + 4\\,\\mathrm{e}^{-x}\\cos(4x)$ $= \\mathrm{e}^{-x}\\big(4\\cos(4x) - \\sin(4x)\\big)$.\n3. **Contrôle** : $f'(0) = 4$ ; la courbe de $f$ part de l'origine avec une pente $4$, et $f'$ s'annule là où $f$ atteint ses extremums (figure).\n\n::: resultat\n$f'(x)$ $= \\mathrm{e}^{-x}\\big(4\\cos(4x) - \\sin(4x)\\big)$.\n:::\n\n::: attention Erreur fréquente\nDériver $\\sin(4x)$ en $\\cos(4x)$ : on oublie le facteur $4$ de la composée et l'on obtient $\\mathrm{e}^{-x}\\big(\\cos(4x) - \\sin(4x)\\big)$. La dérivée de $\\sin(ax)$ est $a\\cos(ax)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x1_corrige.png",
+      "w": 322,
+      "h": 334
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Équation du second ordre",
+     "partie": "Équations différentielles linéaires du second ordre à coefficients constants",
+     "enonce": "La fonction $f$ est solution sur $\\left[0\\,;+\\infty\\right[$ de l'équation différentielle $y'' + 2y' + 17y = 0$.",
+     "reponse": true,
+     "explication": "1. **L'équation caractéristique** : $r^2 + 2r + 17 = 0$ a pour discriminant $\\Delta = 4 - 68 = -64 = (8\\mathrm{i})^2$, d'où les racines $-1 \\pm 4\\mathrm{i}$.\n2. **Les solutions** : ce sont les $x \\mapsto \\mathrm{e}^{-x}\\big(\\lambda\\cos(4x) + \\mu\\sin(4x)\\big)$ ; $f$ correspond à $\\lambda = 0$ et $\\mu = 1$.\n3. **Contrôle direct** : $f''(x)$ $= \\mathrm{e}^{-x}\\big(-8\\cos(4x) - 15\\sin(4x)\\big)$ ; dans $f'' + 2f' + 17f$, les coefficients de $\\mathrm{e}^{-x}\\cos(4x)$ donnent $-8 + 8 + 0 = 0$ et ceux de $\\mathrm{e}^{-x}\\sin(4x)$ donnent $-15 - 2 + 17 = 0$ (figure).\n\n::: resultat\nVrai : $f'' + 2f' + 17f = 0$.\n:::\n\n::: attention Erreur fréquente\nLire les racines $-1 \\pm 4\\mathrm{i}$ à l'envers : la partie **réelle** $-1$ donne le facteur $\\mathrm{e}^{-x}$, la partie **imaginaire** $4$ donne $\\cos(4x)$ et $\\sin(4x)$, et non $\\mathrm{e}^{4x}\\big(\\lambda\\cos x + \\mu\\sin x\\big)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x2_corrige.png",
+      "w": 375,
+      "h": 194
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Premier maximum",
+     "partie": "Dérivation",
+     "enonce": "Le premier maximum de $f$ sur $\\left]0\\,;+\\infty\\right[$ est atteint en un réel $x_0$. Que vaut $\\tan(4x_0)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "placeholder": "tan(4x₀)",
+     "explication": "1. **Annuler la dérivée** : $f'(x) = 0$ équivaut à $4\\cos(4x) = \\sin(4x)$ ; comme $\\cos(4x) \\ne 0$ en ces points (sinon $\\sin(4x)$ serait nul aussi), c'est $\\tan(4x) = 4$.\n2. **Le signe de $f'$** : $f'(0) = 4 \\gt 0$, et $f'$ change de signe en son premier zéro $x_0 = \\frac{1}{4}\\operatorname{Arctan} 4 \\approx 0{,}331$ : $f$ croît puis décroît, c'est un maximum (figure).\n3. **Contrôle** : $x_0 \\approx 0{,}331$ est un peu avant $\\frac{\\pi}{8} \\approx 0{,}393$, où $\\sin(4x)$ vaut $1$ : le facteur $\\mathrm{e}^{-x}$, qui décroît, avance le maximum.\n\n::: resultat\n$\\tan(4x_0) = 4$, soit $x_0 = \\dfrac{1}{4}\\operatorname{Arctan} 4 \\approx 0{,}331$.\n:::\n\n::: attention Erreur fréquente\nPlacer le maximum là où $\\sin(4x) = 1$, en $x = \\frac{\\pi}{8}$ : on oublie le facteur $\\mathrm{e}^{-x}$. On annule la dérivée du **produit**, pas celle du seul sinus.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x3_corrige.png",
+      "w": 328,
+      "h": 322
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Une fonction à valeurs complexes",
+     "partie": "Fonctions à valeurs complexes",
+     "enonce": "On pose, pour tout réel $x$, $g(x) = \\mathrm{e}^{(-1 + 4\\mathrm{i})x}$. Associer chaque expression à sa valeur.",
+     "gauche": [
+      "$g'(x)$",
+      "$|g(x)|$",
+      "$\\operatorname{Im} g(x)$",
+      "une primitive de $g$"
+     ],
+     "droite": [
+      "$(-1 + 4\\mathrm{i})\\,\\mathrm{e}^{(-1 + 4\\mathrm{i})x}$",
+      "$\\mathrm{e}^{-x}$",
+      "$f(x)$",
+      "$-\\dfrac{1 + 4\\mathrm{i}}{17}\\,\\mathrm{e}^{(-1 + 4\\mathrm{i})x}$"
+     ],
+     "explication": "1. **Dérivée de $\\exp(\\varphi)$** : avec $\\varphi(x) = (-1 + 4\\mathrm{i})x$, $g' = \\varphi' \\times g = (-1 + 4\\mathrm{i})\\,g$.\n2. **Forme exponentielle** : $g(x) = \\mathrm{e}^{-x}\\,\\mathrm{e}^{4\\mathrm{i}x}$ $= \\mathrm{e}^{-x}\\big(\\cos(4x) + \\mathrm{i}\\sin(4x)\\big)$ ; donc $|g(x)| = \\mathrm{e}^{-x}$ et $\\operatorname{Im} g(x) = \\mathrm{e}^{-x}\\sin(4x) = f(x)$ : le point $g(x)$ tourne autour de $O$ en se rapprochant de lui, et son ordonnée est $f(x)$ (figure).\n3. **Une primitive** : $\\dfrac{g}{-1 + 4\\mathrm{i}}$, et $\\dfrac{1}{-1 + 4\\mathrm{i}} = \\dfrac{-1 - 4\\mathrm{i}}{(-1)^2 + 4^2}$ $= -\\dfrac{1 + 4\\mathrm{i}}{17}$.\n\n::: resultat\n$g'(x) = (-1 + 4\\mathrm{i})\\,\\mathrm{e}^{(-1 + 4\\mathrm{i})x}$ ; $|g(x)| = \\mathrm{e}^{-x}$ ; $\\operatorname{Im} g(x) = f(x)$ ; une primitive : $-\\dfrac{1 + 4\\mathrm{i}}{17}\\,\\mathrm{e}^{(-1 + 4\\mathrm{i})x}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $4\\mathrm{i}$ pour primitiver, en oubliant la partie réelle $-1$ de l'exposant : une primitive de $x \\mapsto \\mathrm{e}^{ax}$ ($a \\in \\mathbb{C}$ non nul) est $x \\mapsto \\frac{1}{a}\\,\\mathrm{e}^{ax}$, avec $a$ tout entier.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x4_corrige.png",
+      "w": 358,
+      "h": 346
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Primitive par l'exponentielle complexe",
+     "partie": "Primitives et calcul intégral",
+     "enonce": "Laquelle de ces fonctions est une primitive de $f$ sur $\\left[0\\,;+\\infty\\right[$ ?",
+     "choix": [
+      "$F : x \\mapsto -\\dfrac{1}{17}\\,\\mathrm{e}^{-x}\\big(\\sin(4x) + 4\\cos(4x)\\big)$",
+      "$F : x \\mapsto \\dfrac{1}{17}\\,\\mathrm{e}^{-x}\\big(\\sin(4x) + 4\\cos(4x)\\big)$",
+      "$F : x \\mapsto -\\dfrac{1}{17}\\,\\mathrm{e}^{-x}\\big(4\\sin(4x) + \\cos(4x)\\big)$",
+      "$F : x \\mapsto -\\dfrac{1}{4}\\,\\mathrm{e}^{-x}\\cos(4x)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Passer par $g$** : $f = \\operatorname{Im} g$, donc $F = \\operatorname{Im} G$, où $G(x)$ $= -\\frac{1 + 4\\mathrm{i}}{17}\\,\\mathrm{e}^{-x}\\big(\\cos(4x) + \\mathrm{i}\\sin(4x)\\big)$ est la primitive trouvée à la question précédente.\n2. **Partie imaginaire** : $\\operatorname{Im}\\big[(1 + 4\\mathrm{i})(\\cos(4x) + \\mathrm{i}\\sin(4x))\\big]$ $= \\sin(4x) + 4\\cos(4x)$, d'où $F(x)$ $= -\\frac{1}{17}\\,\\mathrm{e}^{-x}\\big(\\sin(4x) + 4\\cos(4x)\\big)$.\n3. **Contrôle par dérivation** : $17F'(x)$ vaut $\\mathrm{e}^{-x}\\big(\\sin(4x) + 4\\cos(4x)\\big)$ moins $\\mathrm{e}^{-x}\\big(4\\cos(4x) - 16\\sin(4x)\\big)$, soit $17\\,\\mathrm{e}^{-x}\\sin(4x)$ : on retrouve $F' = f$ ; $F$ croît là où $f \\gt 0$ et décroît là où $f \\lt 0$ (figure).\n\n::: resultat\n$F(x)$ $= -\\dfrac{1}{17}\\,\\mathrm{e}^{-x}\\big(\\sin(4x) + 4\\cos(4x)\\big)$.\n:::\n\n::: attention Erreur fréquente\nPrimitiver chaque facteur séparément, ce qui donne $-\\frac{1}{4}\\,\\mathrm{e}^{-x}\\cos(4x)$ : une primitive d'un produit n'est **pas** le produit des primitives. Sa dérivée vaut $\\mathrm{e}^{-x}\\sin(4x) + \\frac{1}{4}\\mathrm{e}^{-x}\\cos(4x) \\ne f(x)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x5_corrige.png",
+      "w": 339,
+      "h": 315
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Des aires en progression géométrique",
+     "partie": "Primitives et calcul intégral",
+     "figure": {
+      "src": "/quiz/461/x6_enonce.png",
+      "w": 311,
+      "h": 281
+     },
+     "enonce": "Pour tout entier $n \\ge 0$, on pose $I_n = \\displaystyle\\int_{n\\pi/4}^{(n + 1)\\pi/4} |f(x)|\\,\\mathrm{d}x$. Remettre dans l'ordre les étapes du calcul de $I_n$.",
+     "etapes": [
+      "Sur $\\left[\\frac{n\\pi}{4}\\,;\\frac{(n + 1)\\pi}{4}\\right]$, $\\sin(4x)$ a le signe de $(-1)^n$, donc $|f(x)| = (-1)^n\\,\\mathrm{e}^{-x}\\sin(4x).$",
+      "Changer de variable, $x = t + \\frac{n\\pi}{4}$ : $\\sin(4t + n\\pi) = (-1)^n\\sin(4t)$ et $\\mathrm{d}x = \\mathrm{d}t.$",
+      "En déduire $I_n = \\mathrm{e}^{-n\\pi/4}\\,I_0$ : la suite $(I_n)$ est géométrique de raison $\\mathrm{e}^{-\\pi/4}.$",
+      "Calculer $I_0 = F\\left(\\frac{\\pi}{4}\\right) - F(0)$, soit $I_0 = \\frac{4\\left(1 + \\mathrm{e}^{-\\pi/4}\\right)}{17}.$"
+     ],
+     "explication": "1. **Enlever la valeur absolue** : sur chaque intervalle $\\left[\\frac{n\\pi}{4}\\,;\\frac{(n + 1)\\pi}{4}\\right]$, $4x$ parcourt $[n\\pi\\,;(n + 1)\\pi]$, où le sinus garde le signe de $(-1)^n$.\n2. **Le changement de variable** : $I_n$ $= \\displaystyle\\int_0^{\\pi/4} (-1)^n\\,\\mathrm{e}^{-t - n\\pi/4}\\,(-1)^n\\sin(4t)\\,\\mathrm{d}t$ $= \\mathrm{e}^{-n\\pi/4}\\int_0^{\\pi/4}\\mathrm{e}^{-t}\\sin(4t)\\,\\mathrm{d}t$ $= \\mathrm{e}^{-n\\pi/4}\\,I_0$ : chaque arche a une aire égale à $\\mathrm{e}^{-\\pi/4} \\approx 0{,}46$ fois celle de la précédente (figure).\n3. **Le premier terme** : avec la primitive $F$, $F\\left(\\frac{\\pi}{4}\\right) = \\frac{4}{17}\\,\\mathrm{e}^{-\\pi/4}$ et $F(0) = -\\frac{4}{17}$, donc $I_0 = \\frac{4\\left(1 + \\mathrm{e}^{-\\pi/4}\\right)}{17} \\approx 0{,}343$.\n\n::: resultat\n$I_n = \\mathrm{e}^{-n\\pi/4}\\,I_0$, avec $I_0 = \\dfrac{4\\left(1 + \\mathrm{e}^{-\\pi/4}\\right)}{17}$.\n:::\n\n::: attention Erreur fréquente\nOublier de changer les bornes en changeant de variable : quand $x$ va de $\\frac{n\\pi}{4}$ à $\\frac{(n + 1)\\pi}{4}$, $t = x - \\frac{n\\pi}{4}$ va de $0$ à $\\frac{\\pi}{4}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x6_corrige.png",
+      "w": 311,
+      "h": 304
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Somme des aires",
+     "partie": "Primitives et calcul intégral",
+     "enonce": "On pose $A_N = \\displaystyle\\int_0^{N\\pi/4} |f(x)|\\,\\mathrm{d}x$. Vers quelle limite tend $A_N$ quand $N$ tend vers $+\\infty$ ? (Valeur exacte, ou approchée à $10^{-3}$ près.)",
+     "nature": "nombre",
+     "reponses": [
+      "4(1+e^(-pi/4))/(17(1-e^(-pi/4)))"
+     ],
+     "tolerance": 0.001,
+     "placeholder": "limite",
+     "explication": "1. **Relation de Chasles** : $A_N = I_0 + I_1 + \\dots + I_{N - 1}$, somme des $N$ premiers termes d'une suite géométrique de raison $q = \\mathrm{e}^{-\\pi/4}$.\n2. **Somme géométrique** : $A_N = I_0\\,\\dfrac{1 - q^N}{1 - q}$, et $q^N \\to 0$ car $0 \\lt q \\lt 1$ ; donc $A_N \\to \\dfrac{I_0}{1 - q}$ (figure).\n3. **La valeur** : $\\dfrac{I_0}{1 - q} = \\dfrac{4\\left(1 + \\mathrm{e}^{-\\pi/4}\\right)}{17\\left(1 - \\mathrm{e}^{-\\pi/4}\\right)} \\approx 0{,}630$ ; on peut l'écrire $\\frac{4}{17}\\operatorname{coth}\\frac{\\pi}{8}$, puisque $\\frac{1 + \\mathrm{e}^{-2a}}{1 - \\mathrm{e}^{-2a}} = \\frac{\\operatorname{ch} a}{\\operatorname{sh} a}$.\n\n::: resultat\n$\\displaystyle\\lim_{N \\to +\\infty} A_N$ $= \\dfrac{4\\left(1 + \\mathrm{e}^{-\\pi/4}\\right)}{17\\left(1 - \\mathrm{e}^{-\\pi/4}\\right)} \\approx 0{,}630$.\n:::\n\n::: attention Erreur fréquente\nOublier la valeur absolue et calculer $\\displaystyle\\lim_{x \\to +\\infty}\\big(F(x) - F(0)\\big)$ $= \\frac{4}{17} \\approx 0{,}235$ : dans cette intégrale, les arches situées sous l'axe se **retranchent** au lieu de s'ajouter.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x7_corrige.png",
+      "w": 338,
+      "h": 312
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan",
+     "partie": "Équations différentielles linéaires du second ordre à coefficients constants",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$f$ est la solution de $y'' + 2y' + 17y = 0$ telle que $y(0) = 0$ et $y'(0) = 4$.",
+      "$f$ est périodique de période $\\dfrac{\\pi}{2}$.",
+      "Pour tout réel $x \\ge 0$, $|f(x)| \\le \\mathrm{e}^{-x}$.",
+      "Les maximums locaux de $f$ forment une suite géométrique de raison $\\mathrm{e}^{-\\pi/4}$.",
+      "$\\displaystyle\\int_0^{x} f(t)\\,\\mathrm{d}t$ tend vers $\\dfrac{4}{17}$ quand $x$ tend vers $+\\infty$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Problème de Cauchy** : $f$ est solution, avec $f(0) = 0$ et $f'(0) = 4$ (question 1) ; une telle solution est unique : c'est $f$ (vrai). Comme $|\\sin(4x)| \\le 1$, $|f(x)| \\le \\mathrm{e}^{-x}$ (vrai) : la courbe reste entre celles de $\\pm\\mathrm{e}^{-x}$ (figure).\n2. **Ni périodique, ni de raison $\\mathrm{e}^{-\\pi/4}$** : $f\\left(x + \\frac{\\pi}{2}\\right) = \\mathrm{e}^{-\\pi/2}f(x) \\ne f(x)$ dès que $f(x) \\ne 0$ (faux) ; les points où $f'$ s'annule sont espacés de $\\frac{\\pi}{4}$, mais maximums et minimums alternent : deux maximums consécutifs sont distants de $\\frac{\\pi}{2}$, et leur rapport vaut $\\mathrm{e}^{-\\pi/2}$ (faux).\n3. **L'intégrale** : $\\displaystyle\\int_0^x f(t)\\,\\mathrm{d}t = F(x) - F(0)$, avec $|F(x)| \\le \\frac{5}{17}\\,\\mathrm{e}^{-x} \\to 0$ et $F(0) = -\\frac{4}{17}$ : la limite vaut $\\frac{4}{17}$ (vrai).\n\n::: resultat\nJustes : $f$ est la solution de $y'' + 2y' + 17y = 0$ telle que $y(0) = 0$ et $y'(0) = 4$ ; $|f(x)| \\le \\mathrm{e}^{-x}$ pour $x \\ge 0$ ; $\\displaystyle\\int_0^{x} f(t)\\,\\mathrm{d}t$ tend vers $\\dfrac{4}{17}$.\n:::\n\n::: attention Erreur fréquente\nPrendre le rapport $\\mathrm{e}^{-\\pi/4}$ des aires $I_n$ pour celui des maximums : entre deux maximums consécutifs, on franchit **deux** arches (une au-dessus de l'axe, une au-dessous), d'où $\\left(\\mathrm{e}^{-\\pi/4}\\right)^2 = \\mathrm{e}^{-\\pi/2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/461/x8_corrige.png",
+      "w": 418,
+      "h": 304
+     }
+    }
+   ]
+  }
+ ]
+}

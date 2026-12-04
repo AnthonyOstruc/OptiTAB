@@ -1245,6 +1245,11 @@ watch(() => props.notionId, charger)
   line-height: 1.6;
 }
 
+/* Même réglage que QuizQuestion.vue : une fraction en ligne ne touche pas la ligne du dessus. */
+.cq-contexte__texte :deep(mjx-container:not([display='true']) > svg) {
+  margin-top: 5px;
+}
+
 .cq-contexte__fig {
   margin-top: 12px;
 }

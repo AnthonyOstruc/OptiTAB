@@ -1,0 +1,549 @@
+{
+ "notion": 235,
+ "titre": "Arithmétique et nombres premiers",
+ "parties": [
+  "Multiples, diviseurs et division euclidienne",
+  "Les nombres premiers",
+  "La décomposition en produit de facteurs premiers",
+  "Les fractions irréductibles",
+  "Problèmes de partages et de rencontres"
+ ],
+ "quiz": [
+  {
+   "titre": "Diviseurs et nombres premiers",
+   "intro": "Écrire une division euclidienne, lister les diviseurs d'un entier et prouver qu'un nombre est premier ou non.",
+   "duree": 7,
+   "parties": [
+    "Multiples, diviseurs et division euclidienne",
+    "Les nombres premiers"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La division euclidienne",
+     "partie": "Multiples, diviseurs et division euclidienne",
+     "enonce": "Quelle égalité traduit la division euclidienne de $158$ par $11$ ?",
+     "choix": [
+      "$158 = 11 \\times 14 + 4$",
+      "$158 = 11 \\times 13 + 15$",
+      "$158 = 11 \\times 15 - 7$",
+      "$158 = 12 \\times 13 + 2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La forme attendue** : $158 = 11 \\times q + r$, avec un reste entier $r$ tel que $0 \\le r < 11$ (figure).\n2. **Chercher $q$** : $11 \\times 14 = 154 \\le 158 < 165$ $= 11 \\times 15$, donc $q = 14$ et $r = 158 - 154 = 4$.\n3. **Écarter les autres** : un reste de $15$ dépasse $11$ ; on n'écrit pas de soustraction ; $12 \\times 13$ ne fait pas apparaître le diviseur $11$.\n\n::: resultat\n$158 = 11 \\times 14 + 4$ : le quotient est $14$, le reste $4$.\n:::\n\n::: attention Erreur fréquente\nAccepter $158 = 11 \\times 13 + 15$ : l'égalité est juste, mais le reste doit être strictement inférieur au diviseur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/a1_corrige.png",
+      "w": 356,
+      "h": 156
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un nombre premier",
+     "partie": "Les nombres premiers",
+     "enonce": "$117$ est un nombre premier.",
+     "reponse": false,
+     "explication": "1. **La somme des chiffres** : $1 + 1 + 7 = 9$, divisible par $3$ et par $9$ (figure).\n2. **Écrire un produit** : $117 = 9 \\times 13 = 3 \\times 3 \\times 13$ ; $117$ a d'autres diviseurs que $1$ et lui-même.\n3. **Conclure** : $117$ n'est pas premier ; l'affirmation est fausse.\n\n::: resultat\nFaux : $117 = 3^2 \\times 13$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un nombre impair qui ne finit pas par $5$ est premier : il faut aussi tester $3$, $7$, $11$…\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/a2_corrige.png",
+      "w": 363,
+      "h": 147
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Lister les diviseurs",
+     "partie": "Multiples, diviseurs et division euclidienne",
+     "enonce": "Combien le nombre $54$ a-t-il de diviseurs positifs ?",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "unite": "",
+     "placeholder": "nombre de diviseurs",
+     "explication": "1. **Chercher les paires** : $54 = 1 \\times 54 = 2 \\times 27 = 3 \\times 18$ $= 6 \\times 9$ (figure).\n2. **Savoir s'arrêter** : $4$, $5$ et $7$ ne divisent pas $54$, et $8 \\times 8 = 64 > 54$ : les paires se croisent, il n'y en a pas d'autre.\n3. **Compter** : $1$, $2$, $3$, $6$, $9$, $18$, $27$, $54$, soit $8$ diviseurs.\n\n::: resultat\n$54$ a $8$ diviseurs : $1$, $2$, $3$, $6$, $9$, $18$, $27$ et $54$.\n:::\n\n::: attention Erreur fréquente\nOublier $1$ et $54$ (réponse $6$) ou compter les paires (réponse $4$) : chaque paire donne deux diviseurs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/a3_corrige.png",
+      "w": 307,
+      "h": 200
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Des nombres qui semblent premiers",
+     "partie": "Les nombres premiers",
+     "enonce": "Associer chaque nombre à son écriture comme produit de deux nombres premiers.",
+     "gauche": [
+      "$161$",
+      "$209$",
+      "$221$",
+      "$323$"
+     ],
+     "droite": [
+      "$7 \\times 23$",
+      "$11 \\times 19$",
+      "$13 \\times 17$",
+      "$17 \\times 19$"
+     ],
+     "explication": "1. **Les premiers tests** : $2$, $3$ et $5$ ne divisent aucun de ces quatre nombres ; on essaie $7$ : $161 = 7 \\times 23$ (figure).\n2. **Continuer** : $209 = 11 \\times 19$ et $221 = 13 \\times 17$.\n3. **Contrôler** : $17 \\times 19 = 323$ ; aucun de ces nombres n'est premier, même s'ils « en ont l'air ».\n\n::: resultat\n$161$ : $7 \\times 23$ ; $209$ : $11 \\times 19$ ; $221$ : $13 \\times 17$ ; $323$ : $17 \\times 19$.\n:::\n\n::: attention Erreur fréquente\nConclure trop vite qu'un nombre est premier : on teste les nombres premiers $p$ tant que $p \\times p$ ne dépasse pas le nombre ($17 \\times 17 = 289 \\le 323$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/a4_corrige.png",
+      "w": 328,
+      "h": 218
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Prouver qu'un nombre est premier",
+     "partie": "Les nombres premiers",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$89$ est un nombre premier.",
+      "$1$ est un nombre premier.",
+      "$133$ est un nombre premier.",
+      "$7$ est un diviseur de $203$.",
+      "Pour prouver que $89$ est premier, il suffit de tester $2$, $3$, $5$ et $7$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Le nombre $89$** : $2$, $3$, $5$ et $7$ ne le divisent pas, et $11 \\times 11 = 121 > 89$ : on peut s'arrêter, $89$ est premier (vrai, vrai) (figure).\n2. **Les pièges** : $1$ n'a qu'un seul diviseur, il n'est pas premier (faux) ; $133 = 7 \\times 19$ n'est pas premier (faux).\n3. **Un diviseur** : $203 = 7 \\times 29$, donc $7$ divise $203$ (vrai).\n\n::: resultat\nVraies : $89$ est premier ; $7$ divise $203$ ; pour $89$, tester $2$, $3$, $5$ et $7$ suffit.\n:::\n\n::: attention Erreur fréquente\nTester tous les nombres jusqu'à $89$ : on s'arrête dès que $p \\times p$ dépasse le nombre ; ici $11 \\times 11 = 121 > 89$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/a5_corrige.png",
+      "w": 314,
+      "h": 244
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Décomposition et fractions irréductibles",
+   "intro": "Décomposer un entier en produit de facteurs premiers, lire ses diviseurs et rendre une fraction irréductible.",
+   "duree": 8,
+   "parties": [
+    "La décomposition en produit de facteurs premiers",
+    "Les fractions irréductibles"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Décomposer un entier",
+     "partie": "La décomposition en produit de facteurs premiers",
+     "enonce": "Quelle est la décomposition en produit de facteurs premiers de $1\\,100$ ?",
+     "choix": [
+      "$2^2 \\times 5^2 \\times 11$",
+      "$4 \\times 25 \\times 11$",
+      "$2^2 \\times 5 \\times 55$",
+      "$2^3 \\times 5^2 \\times 11$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Diviser par $2$** : $1\\,100 = 2 \\times 550 = 2 \\times 2 \\times 275$, et $275$ est impair (figure).\n2. **Diviser par $5$** : $275 = 5 \\times 55 = 5 \\times 5 \\times 11$, et $11$ est premier.\n3. **Regrouper et contrôler** : $1\\,100 = 2^2 \\times 5^2 \\times 11$ ; $4 \\times 25 \\times 11 = 1\\,100$.\n\n::: resultat\n$1\\,100 = 2^2 \\times 5^2 \\times 11$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $4 \\times 25 \\times 11$ ou à $2^2 \\times 5 \\times 55$ : $4$, $25$ et $55$ ne sont pas premiers ; une décomposition ne contient que des nombres premiers.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/b1_corrige.png",
+      "w": 310,
+      "h": 276
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Reconnaître une fraction irréductible",
+     "partie": "Les fractions irréductibles",
+     "enonce": "La fraction $\\dfrac{65}{132}$ est irréductible.",
+     "reponse": true,
+     "explication": "1. **Décomposer** : $65 = 5 \\times 13$ et $132 = 2^2 \\times 3 \\times 11$ (figure).\n2. **Comparer** : aucun facteur premier n'apparaît dans les deux décompositions.\n3. **Conclure** : $1$ est le seul diviseur positif commun ; la fraction est irréductible, l'affirmation est vraie.\n\n::: resultat\nVrai : $65 = 5 \\times 13$ et $132 = 2^2 \\times 3 \\times 11$ n'ont aucun facteur premier commun.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fraction n'est irréductible que si ses deux termes sont premiers : $65$ et $132$ ne sont pas premiers, mais ils n'ont aucun facteur commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/b2_corrige.png",
+      "w": 330,
+      "h": 128
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Rendre une fraction irréductible",
+     "partie": "Les fractions irréductibles",
+     "enonce": "On écrit $\\dfrac{306}{374}$ sous la forme irréductible $\\dfrac{a}{b}$. Quelle est la valeur de $b$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "unite": "",
+     "placeholder": "b = …",
+     "explication": "1. **Décomposer** : $306 = 2 \\times 153 = 2 \\times 9 \\times 17$ $= 2 \\times 3^2 \\times 17$ et $374 = 2 \\times 187 = 2 \\times 11 \\times 17$ (figure).\n2. **Simplifier par tous les facteurs communs** : $2$ et $17$ : $\\dfrac{306}{374} = \\dfrac{3^2}{11} = \\dfrac{9}{11}$.\n3. **Contrôler** : $9 = 3^2$ et $11$ n'ont aucun facteur commun ; donc $a = 9$ et $b = 11$.\n\n::: resultat\n$\\dfrac{306}{374} = \\dfrac{9}{11}$ : $b = 11$.\n:::\n\n::: attention Erreur fréquente\nSimplifier seulement par $2$ ($\\dfrac{153}{187}$) ou seulement par $17$ ($\\dfrac{18}{22}$) : on simplifie par tous les facteurs premiers communs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/b3_corrige.png",
+      "w": 348,
+      "h": 132
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Décomposer pas à pas",
+     "partie": "La décomposition en produit de facteurs premiers",
+     "enonce": "Ranger dans l'ordre les étapes de la décomposition de $1\\,518$ en produit de facteurs premiers.",
+     "etapes": [
+      "$1\\,518$ est pair : $1\\,518 = 2 \\times 759$.",
+      "$7 + 5 + 9 = 21$ est divisible par $3$ : $759 = 3 \\times 253$.",
+      "$253$ n'est divisible ni par $3$, ni par $5$, ni par $7$ : on essaie $11$.",
+      "$253 = 11 \\times 23$, et $23$ est premier.",
+      "$1\\,518 = 2 \\times 3 \\times 11 \\times 23$ ; contrôle : $6 \\times 253 = 1\\,518$."
+     ],
+     "explication": "1. **Dans l'ordre des nombres premiers** : on divise par $2$, puis par $3$, $5$, $7$, $11$… tant que c'est possible (figure).\n2. **Les critères** : $1\\,518$ finit par $8$, il est pair ; la somme des chiffres de $759$ vaut $21$, divisible par $3$ ; $2 + 5 + 3 = 10$ ne l'est pas.\n3. **Finir et contrôler** : $253 = 11 \\times 23$ ; $1\\,518 = 2 \\times 3 \\times 11 \\times 23$, et $2 \\times 3 \\times 253 = 1\\,518$.\n\n::: resultat\nDiviser par $2$ → par $3$ → tester $3$, $5$, $7$ → $253 = 11 \\times 23$ → $1\\,518 = 2 \\times 3 \\times 11 \\times 23$.\n:::\n\n::: attention Erreur fréquente\nCroire $253$ premier après avoir testé $2$, $3$, $5$ et $7$ : il faut continuer tant que $p \\times p \\le 253$ ($11 \\times 11 = 121$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/b4_corrige.png",
+      "w": 300,
+      "h": 229
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Lire une décomposition",
+     "partie": "La décomposition en produit de facteurs premiers",
+     "enonce": "On donne $N = 2^2 \\times 3 \\times 7^2$. Cocher les affirmations vraies.",
+     "choix": [
+      "$N = 588$",
+      "$14$ est un diviseur de $N$.",
+      "$9$ est un diviseur de $N$.",
+      "$N$ est un multiple de $147$.",
+      "La décomposition de $N$ en produit de facteurs premiers est $4 \\times 3 \\times 49$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Recomposer** : $N = 4 \\times 3 \\times 49 = 588$ (vrai) ; mais $4 \\times 3 \\times 49$ n'est pas une décomposition en facteurs premiers, car $4$ et $49$ ne sont pas premiers (faux) (figure).\n2. **Un diviseur** utilise des facteurs de $N$, sans dépasser leurs exposants : $14 = 2 \\times 7$ divise $N$ (vrai) ; $9 = 3^2$ demande deux facteurs $3$, et $N$ n'en a qu'un (faux).\n3. **Un multiple** : $147 = 3 \\times 7^2$ et $N = 2^2 \\times 147$, donc $N$ est un multiple de $147$ (vrai).\n\n::: resultat\nVraies : $N = 588$ ; $14$ est un diviseur de $N$ ; $N$ est un multiple de $147$.\n:::\n\n::: attention Erreur fréquente\nCroire que $9$ divise $N$ parce que $3$ le divise : il faudrait $3^2$ dans la décomposition de $N$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/b5_corrige.png",
+      "w": 285,
+      "h": 196
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Partages et rencontres",
+   "intro": "Choisir entre plus grand diviseur commun et plus petit multiple commun, le calculer avec les décompositions et justifier.",
+   "duree": 7,
+   "parties": [
+    "Problèmes de partages et de rencontres"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Deux phares",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Deux phares s'allument ensemble, puis le premier toutes les $16$ s et le second toutes les $20$ s. Au bout de combien de secondes se rallument-ils ensemble pour la première fois ?",
+     "choix": [
+      "$80$ s",
+      "$320$ s",
+      "$4$ s",
+      "$36$ s"
+     ],
+     "bonne": 0,
+     "explication": "1. **Un multiple commun** : les phares se rallument ensemble au bout d'un multiple commun de $16$ et de $20$ ; on cherche le plus petit (figure).\n2. **Décomposer** : $16 = 2^4$ et $20 = 2^2 \\times 5$ ; tous les facteurs, avec le plus grand exposant : $2^4 \\times 5 = 80$.\n3. **Contrôler** : $80 = 16 \\times 5 = 20 \\times 4$ ; $16 \\times 20 = 320$ est aussi un multiple commun, mais pas le premier.\n\n::: resultat\nLes phares se rallument ensemble au bout de $80$ s.\n:::\n\n::: attention Erreur fréquente\nRépondre $4$ s, le plus grand diviseur commun : une rencontre de phénomènes qui se répètent se calcule avec un multiple commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/c1_corrige.png",
+      "w": 321,
+      "h": 160
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Des trousses identiques",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Avec $46$ crayons et $69$ gommes, on peut préparer au plus $23$ trousses identiques, en utilisant tous les crayons et toutes les gommes.",
+     "reponse": true,
+     "explication": "1. **La condition** : le nombre de trousses doit diviser $46$ et $69$ (figure).\n2. **Décomposer** : $46 = 2 \\times 23$ et $69 = 3 \\times 23$ ; le plus grand diviseur commun est $23$.\n3. **Conclure** : $23$ trousses de $2$ crayons et $3$ gommes ; $2$ et $3$ n'ont aucun facteur commun, on ne peut pas faire mieux : l'affirmation est vraie.\n\n::: resultat\nVrai : $23$ trousses, chacune de $2$ crayons et $3$ gommes.\n:::\n\n::: attention Erreur fréquente\nAdditionner les stocks ($46 + 69 = 115$ objets) et chercher les diviseurs de $115$ : le nombre de trousses doit diviser chaque stock séparément.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/c2_corrige.png",
+      "w": 286,
+      "h": 155
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Des massifs de fleurs",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Un jardinier a $114$ bulbes de tulipes et $190$ bulbes de jonquilles. Il veut faire le plus grand nombre possible de massifs identiques, en plantant tous les bulbes. Combien de massifs fera-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "38"
+     ],
+     "unite": "",
+     "placeholder": "nombre de massifs",
+     "explication": "1. **Décomposer** : $114 = 2 \\times 3 \\times 19$ et $190 = 2 \\times 5 \\times 19$ (figure).\n2. **Le plus grand diviseur commun** : les facteurs communs sont $2$ et $19$, soit $2 \\times 19 = 38$ massifs.\n3. **Composer et justifier** : chaque massif a $114 \\div 38 = 3$ tulipes et $190 \\div 38 = 5$ jonquilles ; $3$ et $5$ n'ont aucun facteur commun.\n\n::: resultat\n$38$ massifs, de $3$ tulipes et $5$ jonquilles chacun.\n:::\n\n::: attention Erreur fréquente\nNe garder qu'un des facteurs communs ($2$ ou $19$) : le plus grand diviseur commun est le produit de tous les facteurs premiers communs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/c3_corrige.png",
+      "w": 280,
+      "h": 149
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Deux navettes",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Deux navettes partent ensemble d'un aéroport à 8 h 00. La navette A repart toutes les $27$ min, la navette B toutes les $45$ min. Ranger dans l'ordre les étapes pour trouver l'heure de leur prochain départ commun.",
+     "etapes": [
+      "Décomposer : $27 = 3^3$ et $45 = 3^2 \\times 5$.",
+      "Prendre tous les facteurs premiers, avec le plus grand exposant : $3^3$ et $5$.",
+      "Le plus petit multiple commun vaut $3^3 \\times 5 = 135$.",
+      "Convertir : $135$ min $= 2$ h $15$ min.",
+      "Les deux navettes repartent ensemble à 10 h 15."
+     ],
+     "explication": "1. **Un multiple commun** : la navette A part aux multiples de $27$ min, la B aux multiples de $45$ min (figure).\n2. **Le plus petit** : $3^3 \\times 5 = 135$ ; contrôle : $135 = 27 \\times 5 = 45 \\times 3$, et $5$ et $3$ n'ont aucun facteur commun.\n3. **L'heure** : $135$ min $= 120 + 15$ min $= 2$ h $15$ min ; 8 h 00 + 2 h 15 min = 10 h 15.\n\n::: resultat\nDécomposer → tous les facteurs avec le plus grand exposant → $135$ min → $2$ h $15$ min → 10 h 15.\n:::\n\n::: attention Erreur fréquente\nNe garder que les facteurs communs ($3^2 = 9$ min) : c'est le plus grand diviseur commun ; pour une rencontre, on prend tous les facteurs, avec le plus grand exposant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/c4_corrige.png",
+      "w": 352,
+      "h": 157
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Diviseur et multiple communs",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "On donne $A = 2^4 \\times 3^2 \\times 5$ et $B = 2^3 \\times 3 \\times 5^2 \\times 7$. Cocher les affirmations vraies.",
+     "choix": [
+      "Le plus grand diviseur commun de $A$ et $B$ est $2^3 \\times 3 \\times 5$.",
+      "Le plus grand diviseur commun de $A$ et $B$ est $2^3 \\times 3 \\times 5 \\times 7$.",
+      "Le plus petit multiple commun de $A$ et $B$ est $2^4 \\times 3^2 \\times 5^2 \\times 7$.",
+      "Le plus petit multiple commun de $A$ et $B$ est $A \\times B$.",
+      "La fraction $\\dfrac{A}{B}$ s'écrit $\\dfrac{2 \\times 3}{5 \\times 7}$ sous forme irréductible."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Diviseur commun** : facteurs communs $2$, $3$ et $5$, avec le plus petit exposant : $2^3 \\times 3 \\times 5$ (vrai) ; $7$ ne divise pas $A$ (faux) (figure).\n2. **Multiple commun** : tous les facteurs, avec le plus grand exposant : $2^4 \\times 3^2 \\times 5^2 \\times 7$ (vrai) ; $A \\times B = 2^7 \\times 3^3 \\times 5^3 \\times 7$ est un multiple commun, mais pas le plus petit (faux).\n3. **La fraction** : on simplifie par $2^3 \\times 3 \\times 5$ : $\\dfrac{A}{B} = \\dfrac{2 \\times 3}{5 \\times 7} = \\dfrac{6}{35}$ (vrai).\n\n::: resultat\nVraies : le plus grand diviseur commun est $2^3 \\times 3 \\times 5$ ; le plus petit multiple commun est $2^4 \\times 3^2 \\times 5^2 \\times 7$ ; $\\dfrac{A}{B} = \\dfrac{2 \\times 3}{5 \\times 7}$.\n:::\n\n::: attention Erreur fréquente\nConfondre les exposants : plus petit exposant des facteurs communs pour le diviseur, plus grand exposant de tous les facteurs pour le multiple.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/c5_corrige.png",
+      "w": 330,
+      "h": 264
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le marché de Noël",
+   "intro": "Une épreuve en 8 questions : division euclidienne, nombre premier, décomposition, fraction irréductible, partage en sachets et rencontre de deux guirlandes.",
+   "duree": 25,
+   "parties": [
+    "Multiples, diviseurs et division euclidienne",
+    "Les nombres premiers",
+    "La décomposition en produit de facteurs premiers",
+    "Les fractions irréductibles",
+    "Problèmes de partages et de rencontres"
+   ],
+   "contexte": "Pour le marché de Noël du collège, les élèves ont reçu $308$ sablés et $396$ chocolats.\n\nLeur stand est décoré de deux guirlandes lumineuses, allumées ensemble à 17 h 00 : la guirlande dorée recommence son cycle toutes les $32$ s, la guirlande bleue toutes les $56$ s.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Des boîtes de chocolats",
+     "partie": "Multiples, diviseurs et division euclidienne",
+     "enonce": "Les élèves rangent d'abord les $396$ chocolats dans des boîtes de $5$. Combien de boîtes complètes obtiennent-ils, et combien de chocolats reste-t-il ?",
+     "choix": [
+      "$79$ boîtes, et il reste $1$ chocolat",
+      "$78$ boîtes, et il reste $6$ chocolats",
+      "$80$ boîtes, et il manque $4$ chocolats",
+      "$79{,}2$ boîtes"
+     ],
+     "bonne": 0,
+     "explication": "1. **La division euclidienne** : on cherche $q$ et $r$ tels que $396 = 5 \\times q + r$, avec $0 \\le r < 5$ (figure).\n2. **Calculer** : $5 \\times 79 = 395$, donc $396 = 5 \\times 79 + 1$, et $1 < 5$.\n3. **Interpréter** : $79$ boîtes complètes et $1$ chocolat en trop ; $396 \\div 5 = 79{,}2$ n'est pas un nombre de boîtes.\n\n::: resultat\n$396 = 5 \\times 79 + 1$ : $79$ boîtes complètes, il reste $1$ chocolat.\n:::\n\n::: attention Erreur fréquente\nGarder un reste de $6$ ($396 = 5 \\times 78 + 6$) : le reste doit être strictement inférieur au diviseur ; avec $6$ chocolats, on remplit une boîte de plus.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x1_corrige.png",
+      "w": 316,
+      "h": 168
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le nombre de visiteurs",
+     "partie": "Les nombres premiers",
+     "enonce": "Le premier soir, $319$ personnes ont visité le stand. Affirmation : « $319$ est un nombre premier. »",
+     "reponse": false,
+     "explication": "1. **Les premiers tests** : $319$ est impair ; $3 + 1 + 9 = 13$ n'est pas divisible par $3$ ; il ne finit ni par $0$ ni par $5$ ; $319 = 7 \\times 45 + 4$ (figure).\n2. **Tester $11$** : $11 \\times 29 = 319$ ; $319$ a donc un diviseur autre que $1$ et lui-même.\n3. **Conclure** : $319 = 11 \\times 29$ n'est pas premier ; l'affirmation est fausse.\n\n::: resultat\nFaux : $319 = 11 \\times 29$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter après $2$, $3$, $5$ et $7$ : il faut tester tous les nombres premiers $p$ tels que $p \\times p \\le 319$, donc jusqu'à $17$ ($17 \\times 17 = 289$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x2_corrige.png",
+      "w": 314,
+      "h": 224
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Décomposer le nombre de chocolats",
+     "partie": "La décomposition en produit de facteurs premiers",
+     "enonce": "On décompose $396$ en produit de facteurs premiers. Quel est le plus grand facteur premier de cette décomposition ?",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "unite": "",
+     "placeholder": "facteur premier",
+     "explication": "1. **Diviser par $2$** : $396 = 2 \\times 198 = 2 \\times 2 \\times 99$, et $99$ est impair (figure).\n2. **Diviser par $3$** : $9 + 9 = 18$, donc $99 = 3 \\times 33 = 3 \\times 3 \\times 11$, et $11$ est premier.\n3. **Conclure** : $396 = 2^2 \\times 3^2 \\times 11$ ; contrôle : $4 \\times 9 \\times 11 = 396$. Le plus grand facteur premier est $11$.\n\n::: resultat\n$396 = 2^2 \\times 3^2 \\times 11$ : le plus grand facteur premier est $11$.\n:::\n\n::: attention Erreur fréquente\nRépondre $99$ ou $33$ : ces nombres ne sont pas premiers ($99 = 9 \\times 11$ et $33 = 3 \\times 11$), la décomposition n'est pas finie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x3_corrige.png",
+      "w": 310,
+      "h": 276
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La fraction de sablés",
+     "partie": "Les fractions irréductibles",
+     "enonce": "Quelle est l'écriture irréductible de la fraction $\\dfrac{308}{396}$ ?",
+     "choix": [
+      "$\\dfrac{7}{9}$",
+      "$\\dfrac{154}{198}$",
+      "$\\dfrac{77}{99}$",
+      "$\\dfrac{14}{18}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Décomposer** : $308 = 2^2 \\times 7 \\times 11$ et $396 = 2^2 \\times 3^2 \\times 11$ (figure).\n2. **Simplifier par tous les facteurs communs** : $2^2$ et $11$, soit $44$ : $\\dfrac{308}{396} = \\dfrac{7 \\times 44}{9 \\times 44} = \\dfrac{7}{9}$.\n3. **Contrôler** : $7$ et $9 = 3^2$ n'ont aucun facteur premier commun, donc $\\dfrac{7}{9}$ est irréductible.\n\n::: resultat\n$\\dfrac{308}{396} = \\dfrac{7}{9}$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $\\dfrac{154}{198}$, $\\dfrac{77}{99}$ ou $\\dfrac{14}{18}$ : il reste un facteur commun ($2$ ou $11$) ; on simplifie par tous les facteurs premiers communs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x4_corrige.png",
+      "w": 362,
+      "h": 132
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Le plus grand nombre de sachets",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Les élèves veulent préparer le plus grand nombre possible de sachets identiques, en utilisant tous les sablés et tous les chocolats. Ranger dans l'ordre les étapes de la résolution.",
+     "etapes": [
+      "Décomposer : $308 = 2^2 \\times 7 \\times 11$ et $396 = 2^2 \\times 3^2 \\times 11$.",
+      "Garder les facteurs premiers communs, avec le plus petit exposant : $2^2$ et $11$.",
+      "Le plus grand diviseur commun vaut $2^2 \\times 11 = 44$ : on fait $44$ sachets.",
+      "Chaque sachet contient $308 \\div 44 = 7$ sablés et $396 \\div 44 = 9$ chocolats.",
+      "On ne peut pas faire mieux : $7$ et $9$ n'ont aucun facteur premier commun."
+     ],
+     "explication": "1. **Un diviseur commun** : le nombre de sachets doit diviser $308$ et $396$, sinon il resterait des sablés ou des chocolats (figure).\n2. **Le plus grand** : facteurs communs $2^2$ et $11$, avec le plus petit exposant : $2^2 \\times 11 = 44$ sachets, de $7$ sablés et $9$ chocolats.\n3. **Justifier** : $7$ et $9$ n'ont aucun facteur commun, donc aucun nombre de sachets plus grand ne convient.\n\n::: resultat\nDécomposer → facteurs communs → $44$ sachets → $7$ sablés et $9$ chocolats par sachet → justification.\n:::\n\n::: attention Erreur fréquente\nDonner un partage possible (par exemple $4$ sachets) sans prouver qu'il est le plus grand : il faut montrer que les quotients n'ont plus de facteur commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x5_corrige.png",
+      "w": 329,
+      "h": 155
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "D'autres façons de partager",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Les élèves envisagent d'autres nombres de sachets identiques, toujours en utilisant tout. Cocher les affirmations vraies.",
+     "choix": [
+      "On peut faire $22$ sachets identiques, de $14$ sablés et $18$ chocolats.",
+      "On peut faire $36$ sachets identiques.",
+      "On peut faire $88$ sachets identiques.",
+      "Le nombre de sachets doit être un diviseur commun de $308$ et $396$.",
+      "Avec $44$ sachets, chaque sachet contient $16$ friandises."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **La condition** : le nombre de sachets doit diviser $308$ et $396$ (vrai) ; ce sont les diviseurs de $44$ : $1$, $2$, $4$, $11$, $22$ et $44$ (figure).\n2. **Tester** : $308 \\div 22 = 14$ et $396 \\div 22 = 18$ (vrai) ; $308 \\div 36$ et $308 \\div 88 = 3{,}5$ ne tombent pas juste (faux).\n3. **La composition** : avec $44$ sachets, chacun contient $7 + 9 = 16$ friandises (vrai).\n\n::: resultat\nVraies : $22$ sachets de $14$ sablés et $18$ chocolats ; le nombre de sachets est un diviseur commun de $308$ et $396$ ; $44$ sachets de $16$ friandises.\n:::\n\n::: attention Erreur fréquente\nPrendre un nombre qui divise un seul des deux stocks : $36$ divise $396$ ($396 = 36 \\times 11$), mais pas $308$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x6_corrige.png",
+      "w": 328,
+      "h": 217
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Les deux guirlandes",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Au bout de combien de secondes les deux guirlandes recommencent-elles leur cycle ensemble pour la première fois après 17 h 00 ?",
+     "nature": "nombre",
+     "reponses": [
+      "224"
+     ],
+     "unite": "s",
+     "placeholder": "durée",
+     "explication": "1. **Un multiple commun** : la dorée recommence aux multiples de $32$ s, la bleue aux multiples de $56$ s ; elles se retrouvent à un multiple commun (figure).\n2. **Décomposer** : $32 = 2^5$ et $56 = 2^3 \\times 7$ ; on prend tous les facteurs, avec le plus grand exposant : $2^5 \\times 7 = 224$.\n3. **Contrôler** : $224 = 32 \\times 7 = 56 \\times 4$, et $7$ et $4$ n'ont aucun facteur commun : aucun multiple commun plus petit.\n\n::: resultat\nLes guirlandes recommencent ensemble au bout de $224$ s.\n:::\n\n::: attention Erreur fréquente\nMultiplier $32 \\times 56 = 1\\,792$ : c'est un multiple commun, mais pas le plus petit ; on prend chaque facteur premier une seule fois, avec le plus grand exposant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x7_corrige.png",
+      "w": 323,
+      "h": 160
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les rencontres de la soirée",
+     "partie": "Problèmes de partages et de rencontres",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$224 = 2^5 \\times 7$",
+      "Les guirlandes recommencent ensemble à 17 h 03 min 44 s.",
+      "Entre 17 h 00 et 17 h 30, elles recommencent ensemble $8$ fois (sans compter 17 h 00).",
+      "Elles recommencent ensemble pour la première fois au bout de $1\\,792$ s.",
+      "Pendant ces $224$ s, la guirlande dorée fait $4$ cycles."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **La décomposition** : $224 = 2 \\times 112 = 2^5 \\times 7$ (vrai) ; c'est le plus petit multiple commun, pas $1\\,792$ (faux) (figure).\n2. **L'heure** : $224$ s $= 3 \\times 60 + 44$ s, soit $3$ min $44$ s : 17 h 03 min 44 s (vrai) ; la dorée fait $224 \\div 32 = 7$ cycles, pas $4$ (faux).\n3. **Compter** : $30$ min $= 1\\,800$ s et $1\\,800 = 224 \\times 8 + 8$ : $8$ rencontres après 17 h 00 (vrai).\n\n::: resultat\nVraies : $224 = 2^5 \\times 7$ ; elles recommencent ensemble à 17 h 03 min 44 s ; $8$ fois entre 17 h 00 et 17 h 30.\n:::\n\n::: attention Erreur fréquente\nInverser les cycles : la dorée, plus rapide, fait $7$ cycles de $32$ s pendant que la bleue en fait $4$ de $56$ s.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/235/x8_corrige.png",
+      "w": 344,
+      "h": 222
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,570 @@
+{
+ "notion": 497,
+ "titre": "Lumière : ondes et photons",
+ "parties": [
+  "La lumière, une onde électromagnétique",
+  "Le photon",
+  "Les niveaux d’énergie d’un atome",
+  "Spectres de raies",
+  "Calculer des énergies de photons avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Ondes électromagnétiques et photons",
+   "intro": "Le Wi-Fi, un laser plus puissant, une balise de détresse, quatre radiations, le laser d'un lecteur Blu-ray.",
+   "duree": 8,
+   "parties": [
+    "La lumière, une onde électromagnétique",
+    "Le photon"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le domaine du Wi-Fi",
+     "partie": "La lumière, une onde électromagnétique",
+     "enonce": "Une box internet émet son signal Wi-Fi à la fréquence $\\nu = 5{,}0$ GHz. Dans quel domaine des ondes électromagnétiques se situe cette onde ? Donnée : $c = 3{,}00 \\times 10^{8}\\ \\text{m}\\cdot\\text{s}^{-1}$.",
+     "choix": [
+      "Les rayons X",
+      "L'ultraviolet",
+      "L'infrarouge",
+      "Les micro-ondes"
+     ],
+     "bonne": 3,
+     "explication": "1. **Conversion** : $\\nu = 5{,}0$ GHz $= 5{,}0 \\times 10^{9}$ Hz.\n2. **Longueur d'onde** : $\\lambda = \\dfrac{c}{\\nu} = \\dfrac{3{,}00 \\times 10^{8}}{5{,}0 \\times 10^{9}} = 6{,}0 \\times 10^{-2}$ m, soit $6{,}0$ cm.\n3. **Domaine** : entre $1$ mm et $1$ m, on est dans les micro-ondes (figure), comme pour un four à micro-ondes.\n\n::: resultat\n$\\lambda = 6{,}0$ cm : le Wi-Fi utilise des micro-ondes.\n:::\n\n::: attention Erreur fréquente\nOublier de convertir les gigahertz en hertz : avec $\\nu = 5{,}0$, on trouve $6 \\times 10^{7}$ m, une valeur absurde.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/a1_corrige.png",
+      "w": 450,
+      "h": 138
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Puissance d'un laser et énergie des photons",
+     "partie": "Le photon",
+     "enonce": "On remplace un laser par un laser de même couleur deux fois plus puissant. Chacun des photons émis transporte alors deux fois plus d'énergie.",
+     "reponse": false,
+     "explication": "1. **Énergie d'un photon** : $E = \\dfrac{h \\times c}{\\lambda}$ ne dépend que de la longueur d'onde ; même couleur, même $\\lambda$, donc même $E$.\n2. **Puissance** : $P = N \\times E$ ; si $P$ double et $E$ ne change pas, c'est le nombre $N$ de photons émis par seconde qui double (figure).\n3. **Conclusion** : un faisceau plus puissant contient plus de photons, pas des photons plus énergétiques.\n\n::: resultat\nFaux : chaque photon garde la même énergie ; le laser émet deux fois plus de photons par seconde.\n:::\n\n::: attention Erreur fréquente\nConfondre l'énergie d'un photon et l'énergie transportée par tout le faisceau : seule la seconde augmente avec la puissance.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/a2_corrige.png",
+      "w": 439,
+      "h": 141
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La balise de détresse",
+     "partie": "La lumière, une onde électromagnétique",
+     "enonce": "En cas de naufrage, une balise de détresse émet un signal vers des satellites à la fréquence $\\nu = 406$ MHz. Quelle est la longueur d'onde de ce signal dans le vide, en centimètres ? Donnée : $c = 3{,}00 \\times 10^{8}\\ \\text{m}\\cdot\\text{s}^{-1}$.",
+     "nature": "nombre",
+     "reponses": [
+      "73,9"
+     ],
+     "tolerance": 0.2,
+     "unite": "cm",
+     "placeholder": "longueur d'onde",
+     "explication": "1. **Conversion** : $\\nu = 406$ MHz $= 4{,}06 \\times 10^{8}$ Hz.\n2. **Calcul** : $\\lambda = \\dfrac{c}{\\nu} = \\dfrac{3{,}00 \\times 10^{8}}{4{,}06 \\times 10^{8}} = 0{,}739$ m (figure).\n3. **En centimètres** : $0{,}739$ m $= 73{,}9$ cm.\n\n::: resultat\n$\\lambda \\approx 73{,}9$ cm.\n:::\n\n::: attention Erreur fréquente\nDonner $0{,}739$ sans changer d'unité : la relation donne des mètres, il faut multiplier par $100$ pour des centimètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/a3_corrige.png",
+      "w": 324,
+      "h": 148
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre radiations, quatre énergies",
+     "partie": "Le photon",
+     "enonce": "Associer chaque radiation à l'énergie de ses photons. Données : $h = 6{,}63 \\times 10^{-34}$ J$\\cdot$s ; $c = 3{,}00 \\times 10^{8}\\ \\text{m}\\cdot\\text{s}^{-1}$ ; $1$ eV $= 1{,}60 \\times 10^{-19}$ J.",
+     "gauche": [
+      "Ultraviolet du Soleil, $\\lambda = 300$ nm",
+      "Diode bleue d'un écran, $\\lambda = 450$ nm",
+      "Diode rouge d'un feu de vélo, $\\lambda = 700$ nm",
+      "Infrarouge d'une fibre optique, $\\lambda = 1\\,550$ nm"
+     ],
+     "droite": [
+      "$4{,}14$ eV",
+      "$2{,}76$ eV",
+      "$1{,}78$ eV",
+      "$0{,}802$ eV"
+     ],
+     "explication": "1. **Relation** : $E = \\dfrac{h \\times c}{\\lambda}$, avec $h \\times c = 1{,}989 \\times 10^{-25}$ J$\\cdot$m et $\\lambda$ en mètres ; puis on divise par $1{,}60 \\times 10^{-19}$ pour avoir des eV.\n2. **Exemple** : pour $300$ nm, $E = \\dfrac{1{,}989 \\times 10^{-25}}{3{,}00 \\times 10^{-7}}$ $= 6{,}63 \\times 10^{-19}$ J $= 4{,}14$ eV.\n3. **Sans tout recalculer** : $E$ est inversement proportionnelle à $\\lambda$ : la plus courte longueur d'onde a la plus grande énergie (figure) ; $450$ nm donne $2{,}76$ eV, $700$ nm $1{,}78$ eV, $1\\,550$ nm $0{,}802$ eV.\n\n::: resultat\n$300$ nm : $4{,}14$ eV ; $450$ nm : $2{,}76$ eV ; $700$ nm : $1{,}78$ eV ; $1\\,550$ nm : $0{,}802$ eV.\n:::\n\n::: attention Erreur fréquente\nPenser que l'énergie augmente avec la longueur d'onde : c'est l'inverse, l'ultraviolet est plus énergétique que l'infrarouge.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/a4_corrige.png",
+      "w": 449,
+      "h": 302
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le laser d'un lecteur Blu-ray",
+     "partie": "Le photon",
+     "enonce": "Un lecteur Blu-ray lit les disques avec un laser violet de longueur d'onde $\\lambda = 405$ nm et de puissance $P = 5{,}0$ mW. Cocher les affirmations justes. Données : $h = 6{,}63 \\times 10^{-34}$ J$\\cdot$s ; $c = 3{,}00 \\times 10^{8}\\ \\text{m}\\cdot\\text{s}^{-1}$ ; $1$ eV $= 1{,}60 \\times 10^{-19}$ J.",
+     "choix": [
+      "Chaque photon transporte environ $4{,}9 \\times 10^{-19}$ J",
+      "Si l'on doublait la puissance, chaque photon transporterait $9{,}8 \\times 10^{-19}$ J",
+      "Le laser émet environ $1{,}0 \\times 10^{16}$ photons par seconde",
+      "Un laser rouge de même puissance émettrait moins de photons par seconde",
+      "Les photons de ce laser sont plus énergétiques que ceux d'un laser rouge"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Énergie d'un photon** : $E = \\dfrac{h \\times c}{\\lambda} = \\dfrac{1{,}989 \\times 10^{-25}}{4{,}05 \\times 10^{-7}}$ $= 4{,}91 \\times 10^{-19}$ J, soit $3{,}07$ eV : juste. Elle ne dépend pas de la puissance : l'affirmation « en doublant la puissance, chaque photon transporterait $9{,}8 \\times 10^{-19}$ J » est fausse.\n2. **Nombre de photons** : $N = \\dfrac{P}{E} = \\dfrac{5{,}0 \\times 10^{-3}}{4{,}91 \\times 10^{-19}}$ $= 1{,}0 \\times 10^{16}$ photons par seconde : juste (figure).\n3. **Laser rouge** : ses photons ont une plus grande longueur d'onde, donc moins d'énergie ; pour la même puissance, il en faut **plus** chaque seconde : faux. Les photons violets sont plus énergétiques : juste.\n\n::: resultat\nJustes : $4{,}9 \\times 10^{-19}$ J par photon, $1{,}0 \\times 10^{16}$ photons par seconde, photons plus énergétiques que ceux d'un laser rouge.\n:::\n\n::: attention Erreur fréquente\nOublier de convertir les milliwatts en watts : $N = \\dfrac{5{,}0}{4{,}91 \\times 10^{-19}}$ donne un résultat mille fois trop grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/a5_corrige.png",
+      "w": 414,
+      "h": 182
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Niveaux d'énergie et spectres",
+   "intro": "L'atome de lithium, émission et absorption, une raie orangée, une enseigne au néon, le rouge d'un feu d'artifice.",
+   "duree": 8,
+   "parties": [
+    "Les niveaux d’énergie d’un atome",
+    "Spectres de raies"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un atome de lithium qui se désexcite",
+     "partie": "Les niveaux d’énergie d’un atome",
+     "enonce": "Niveaux d'énergie simplifiés de l'atome de lithium : $E_1 = -5{,}39$ eV (fondamental), $E_2 = -3{,}54$ eV, $E_3 = -2{,}02$ eV et $E_4 = -1{,}51$ eV. Un atome de lithium passe du niveau $E_2$ au niveau $E_1$. Que se passe-t-il ?",
+     "choix": [
+      "Il absorbe un photon de $1{,}85$ eV",
+      "Il émet un photon de $1{,}85$ eV",
+      "Il émet un photon de $8{,}93$ eV",
+      "Il émet un photon de $3{,}54$ eV"
+     ],
+     "bonne": 1,
+     "explication": "1. **Sens de la transition** : l'atome descend d'un niveau haut ($E_2$) vers un niveau bas ($E_1$) : il perd de l'énergie, il **émet** un photon.\n2. **Énergie du photon** : écart « haut moins bas » : $E_2 - E_1 = -3{,}54 - (-5{,}39)$ $= 1{,}85$ eV (figure).\n3. **Contrôle** : un écart entre niveaux est toujours positif ; $8{,}93$ eV viendrait d'une addition des deux valeurs, sans signification.\n\n::: resultat\nL'atome émet un photon de $1{,}85$ eV.\n:::\n\n::: attention Erreur fréquente\nAdditionner les valeurs absolues des niveaux ($3{,}54 + 5{,}39$) : il faut faire la différence $E_2 - E_1$ en gardant les signes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/b1_corrige.png",
+      "w": 403,
+      "h": 222
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Émission et absorption du lithium",
+     "partie": "Spectres de raies",
+     "enonce": "Dans une flamme, des atomes de lithium émettent une raie rouge. De la vapeur de lithium froide, éclairée en lumière blanche, absorbe cette radiation rouge à une longueur d'onde différente de celle de la raie d'émission.",
+     "reponse": false,
+     "explication": "1. **Origine des raies** : une raie correspond à un écart entre deux niveaux d'énergie de l'atome.\n2. **Même écart** : l'émission (de $E_2$ vers $E_1$) et l'absorption (de $E_1$ vers $E_2$) mettent en jeu le même écart, donc des photons de même énergie et de même longueur d'onde (figure).\n3. **Conséquence** : la raie noire du spectre d'absorption se trouve exactement à la place de la raie colorée du spectre d'émission.\n\n::: resultat\nFaux : la raie d'absorption du lithium est à la même longueur d'onde que sa raie d'émission.\n:::\n\n::: attention Erreur fréquente\nCroire que l'absorption « décale » la raie : c'est le même saut d'énergie, parcouru dans l'autre sens.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/b2_corrige.png",
+      "w": 438,
+      "h": 146
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La raie orangée du lithium",
+     "partie": "Les niveaux d’énergie d’un atome",
+     "enonce": "Niveaux d'énergie simplifiés de l'atome de lithium : $E_1 = -5{,}39$ eV (fondamental), $E_2 = -3{,}54$ eV, $E_3 = -2{,}02$ eV et $E_4 = -1{,}51$ eV. Calculer, en nanomètres, la longueur d'onde du photon émis lors de la transition de $E_4$ à $E_2$. Données : $h = 6{,}63 \\times 10^{-34}$ J$\\cdot$s ; $c = 3{,}00 \\times 10^{8}\\ \\text{m}\\cdot\\text{s}^{-1}$ ; $1$ eV $= 1{,}60 \\times 10^{-19}$ J.",
+     "nature": "nombre",
+     "reponses": [
+      "612"
+     ],
+     "tolerance": 1.5,
+     "unite": "nm",
+     "placeholder": "longueur d'onde",
+     "explication": "1. **Écart** : $\\Delta E = E_4 - E_2$ $= -1{,}51 - (-3{,}54) = 2{,}03$ eV $= 2{,}03 \\times 1{,}60 \\times 10^{-19}$ $= 3{,}248 \\times 10^{-19}$ J.\n2. **Longueur d'onde** : $\\lambda = \\dfrac{h \\times c}{\\Delta E} = \\dfrac{1{,}989 \\times 10^{-25}}{3{,}248 \\times 10^{-19}}$ $= 6{,}12 \\times 10^{-7}$ m (figure).\n3. **En nanomètres** : $612$ nm, une radiation visible orangée ; la valeur mesurée, $610$ nm, en diffère peu à cause des arrondis.\n\n::: resultat\n$\\lambda \\approx 612$ nm.\n:::\n\n::: attention Erreur fréquente\nAdditionner $1{,}51$ et $3{,}54$ : on trouve $5{,}05$ eV et $246$ nm, faux ; l'écart se calcule « niveau haut moins niveau bas ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/b3_corrige.png",
+      "w": 384,
+      "h": 222
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La lumière d'une enseigne au néon",
+     "partie": "Spectres de raies",
+     "enonce": "Une enseigne lumineuse est un tube de verre rempli de néon sous faible pression, soumis à une décharge électrique. Remettre dans l'ordre les étapes qui expliquent son spectre de raies.",
+     "etapes": [
+      "La décharge électrique fournit de l'énergie aux atomes de néon",
+      "Les atomes passent de leur état fondamental à des états excités",
+      "Ils redescendent vers des niveaux d'énergie plus bas",
+      "Chaque descente émet un photon d'énergie égale à l'écart entre les deux niveaux",
+      "Seules quelques longueurs d'onde sont émises : raies colorées sur fond noir"
+     ],
+     "explication": "1. **Excitation** : la décharge apporte de l'énergie ; les atomes montent vers des niveaux excités.\n2. **Désexcitation** : un état excité est instable ; l'atome redescend vers un niveau plus bas en émettant un photon.\n3. **Quantification** : l'énergie du photon vaut exactement l'écart entre deux niveaux ; comme les niveaux sont fixés, seules certaines longueurs d'onde sont possibles (figure).\n4. **Spectre** : on observe un spectre d'émission de raies, dont les raies rouges donnent sa couleur à l'enseigne.\n\n::: resultat\nDécharge, excitation, désexcitation, émission de photons d'énergies précises, spectre de raies.\n:::\n\n::: attention Erreur fréquente\nPenser que le gaz émet toutes les couleurs comme un filament chaud : un gaz sous faible pression n'émet que les radiations qui correspondent aux écarts entre ses niveaux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/b4_corrige.png",
+      "w": 347,
+      "h": 212
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le rouge d'un feu d'artifice",
+     "partie": "Spectres de raies",
+     "enonce": "Des sels de lithium colorent en rouge certaines fusées de feu d'artifice. La figure donne le spectre de la lumière de la flamme. Données : raies d'émission du lithium dans le visible : $610$ nm et $671$ nm. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/497/b5_enonce.png",
+      "w": 384,
+      "h": 92
+     },
+     "choix": [
+      "C'est un spectre d'émission de raies",
+      "La flamme émet un spectre continu, car elle est très chaude",
+      "Les deux raies montrent que la flamme contient du lithium",
+      "De la vapeur de lithium froide éclairée en lumière blanche donnerait une raie noire à 671 nm",
+      "Les photons de 671 nm sont plus énergétiques que ceux de 610 nm"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Type de spectre** : quelques raies colorées sur fond noir : spectre d'émission de raies, émis par un gaz excité : juste ; il n'est pas continu : faux.\n2. **Identification** : les raies sont exactement aux longueurs d'onde du lithium, sa signature : juste.\n3. **Absorption** : la raie de $671$ nm correspond à la transition entre le niveau fondamental et le premier niveau excité ; des atomes froids, dans l'état fondamental, absorbent ce même photon : raie noire à $671$ nm : juste (figure).\n4. **Énergies** : $E = \\dfrac{h \\times c}{\\lambda}$ : la plus grande longueur d'onde ($671$ nm) correspond aux photons les **moins** énergétiques : faux.\n\n::: resultat\nJustes : spectre d'émission de raies, présence de lithium, raie noire à $671$ nm en absorption.\n:::\n\n::: attention Erreur fréquente\nConfondre « très chaud » et « spectre continu » : c'est un corps dense (filament, surface d'étoile) qui donne un spectre continu ; un gaz donne des raies.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/b5_corrige.png",
+      "w": 438,
+      "h": 154
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Spectres et programmes",
+   "intro": "Le spectre d'un filament, l'unité d'un résultat, la raie rouge du néon, quatre spectres, les UV et les liaisons chimiques.",
+   "duree": 8,
+   "parties": [
+    "Spectres de raies",
+    "Calculer des énergies de photons avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Quelle source donne un spectre continu ?",
+     "partie": "Spectres de raies",
+     "enonce": "Laquelle de ces sources de lumière donne un spectre continu ?",
+     "choix": [
+      "Une enseigne au néon",
+      "Le filament d'une ampoule à incandescence",
+      "Une lampe à vapeur de mercure",
+      "Une flamme colorée par des sels de lithium"
+     ],
+     "bonne": 1,
+     "explication": "1. **Spectre continu** : il est émis par un corps chaud et **dense**, solide ou liquide, comme un filament ou la surface d'une étoile.\n2. **Spectres de raies** : un **gaz** excité (néon, vapeur de mercure, lithium dans une flamme) n'émet que certaines radiations (figure).\n3. **Conclusion** : seul le filament, un métal solide porté à haute température, donne un spectre continu.\n\n::: resultat\nLe filament d'une ampoule à incandescence.\n:::\n\n::: attention Erreur fréquente\nCroire que toute source très lumineuse donne un spectre continu : c'est la nature de la source (dense ou gazeuse) qui compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/c1_corrige.png",
+      "w": 436,
+      "h": 184
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'unité affichée par un programme",
+     "partie": "Calculer des énergies de photons avec Python",
+     "enonce": "On considère le programme suivant, pour une radiation infrarouge de longueur d'onde $1{,}31\\ \\mu$m.\n\n```python\nh = 6.63e-34\nc = 3.00e8\nlam = 1.31e-6\nE = h * c / lam\nprint(E)\n```\n\nCe programme affiche l'énergie d'un photon en électronvolts.",
+     "reponse": false,
+     "explication": "1. **Unités du calcul** : `h` est en J$\\cdot$s, `c` en m$\\cdot$s$^{-1}$ et `lam` en mètres : `h * c / lam` est en **joules**.\n2. **Valeur** : le programme affiche environ $1{,}52 \\times 10^{-19}$ J (figure).\n3. **Pour des eV** : il faudrait diviser par $1{,}60 \\times 10^{-19}$, par exemple `print(E / 1.60e-19)`, qui donnerait $0{,}949$ eV.\n\n::: resultat\nFaux : le programme affiche l'énergie en joules.\n:::\n\n::: attention Erreur fréquente\nOublier la conversion en électronvolts : un résultat de l'ordre de $10^{-19}$ est forcément en joules.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/c2_corrige.png",
+      "w": 362,
+      "h": 130
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La raie rouge du néon",
+     "partie": "Calculer des énergies de photons avec Python",
+     "enonce": "Une raie rouge du néon correspond à un écart de $1{,}94$ eV entre deux niveaux. Quel nombre affiche ce programme ?\n\n```python\nh = 6.63e-34\nc = 3.00e8\ne = 1.60e-19\ndE = 1.94\nlam = h * c / (dE * e)\nprint(round(lam * 1e9))\n```",
+     "nature": "nombre",
+     "reponses": [
+      "641"
+     ],
+     "tolerance": 0.4,
+     "unite": "",
+     "placeholder": "nombre affiché",
+     "explication": "1. **Conversion** : `dE * e` est l'écart en joules : $1{,}94 \\times 1{,}60 \\times 10^{-19}$ $= 3{,}104 \\times 10^{-19}$ J.\n2. **Longueur d'onde** : `lam` $= \\dfrac{6{,}63 \\times 10^{-34} \\times 3{,}00 \\times 10^{8}}{3{,}104 \\times 10^{-19}}$ $= 6{,}408 \\times 10^{-7}$ m (figure).\n3. **Affichage** : `lam * 1e9` la convertit en nanomètres ($640{,}8$) et `round` arrondit à l'entier : $641$.\n\n::: resultat\nLe programme affiche $641$ (en nanomètres).\n:::\n\n::: attention Erreur fréquente\nOublier que `lam * 1e9` convertit en nanomètres et répondre $6{,}41$ : le programme affiche bien un nombre de nanomètres, arrondi à l'unité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/c3_corrige.png",
+      "w": 380,
+      "h": 148
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre sources, quatre spectres",
+     "partie": "Spectres de raies",
+     "enonce": "La figure montre quatre spectres numérotés de 1 à 4, à la même échelle. Associer chaque source au spectre qu'elle donne.",
+     "figure": {
+      "src": "/quiz/497/c4_enonce.png",
+      "w": 361,
+      "h": 188
+     },
+     "gauche": [
+      "Filament d'une lampe halogène",
+      "Tube d'hélium soumis à une décharge",
+      "Lumière blanche après traversée de vapeur d'hélium froide",
+      "Pointeur laser vert"
+     ],
+     "droite": [
+      "Spectre 1 : bande continue de toutes les couleurs",
+      "Spectre 2 : quelques raies colorées sur fond noir",
+      "Spectre 3 : raies noires sur fond coloré",
+      "Spectre 4 : une seule raie verte"
+     ],
+     "explication": "1. **Corps chaud et dense** : le filament donne un spectre continu : spectre 1.\n2. **Gaz excité** : l'hélium du tube émet seulement certaines radiations : spectre d'émission de raies : spectre 2.\n3. **Gaz froid traversé par de la lumière blanche** : il absorbe ces mêmes radiations : raies noires aux mêmes places : spectre 3 (figure).\n4. **Laser** : sa lumière est monochromatique : une seule radiation, une seule raie : spectre 4.\n\n::: resultat\nFilament : spectre 1 ; tube d'hélium : spectre 2 ; vapeur froide : spectre 3 ; laser : spectre 4.\n:::\n\n::: attention Erreur fréquente\nConfondre émission et absorption : raies colorées sur fond noir pour un gaz qui émet, raies noires sur fond coloré pour un gaz qui absorbe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/c4_corrige.png",
+      "w": 429,
+      "h": 184
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les UV et les liaisons chimiques",
+     "partie": "Calculer des énergies de photons avec Python",
+     "enonce": "Pour casser une liaison carbone-carbone, il faut fournir environ $3{,}6$ eV. Ce programme compare à cette valeur l'énergie des photons de quatre radiations.\n\n```python\nh, c, e = 6.63e-34, 3.00e8, 1.60e-19\nfor nm in [280, 315, 400, 700]:\n    E = h * c / (nm * 1e-9) / e\n    print(nm, round(E, 2), E > 3.6)\n```\n\nIl affiche `280 4.44 True`, `315 3.95 True`, `400 3.11 False` et `700 1.78 False`. Cocher les affirmations justes.",
+     "choix": [
+      "Les photons de 280 nm et de 315 nm peuvent casser cette liaison",
+      "Le programme affiche les énergies en joules",
+      "Un photon de 700 nm ne peut pas casser cette liaison, même dans une lumière rouge très intense",
+      "Plus la longueur d'onde est grande, plus le photon est énergétique",
+      "La dernière valeur de chaque ligne indique si l'énergie du photon dépasse 3,6 eV"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Le calcul** : `h * c / (nm * 1e-9)` est l'énergie en joules ($\\lambda$ converti en mètres) ; la division par `e` la donne en **eV** : l'affirmation « le programme affiche les énergies en joules » est fausse.\n2. **La comparaison** : `E > 3.6` vaut `True` si le photon apporte plus de $3{,}6$ eV : juste ; c'est le cas pour $280$ nm ($4{,}44$ eV) et $315$ nm ($3{,}95$ eV) : juste (figure).\n3. **Intensité** : chaque photon de $700$ nm n'apporte que $1{,}78$ eV ; une lumière plus intense contient plus de photons, mais chacun reste insuffisant : juste.\n4. **Sens de variation** : l'énergie diminue quand la longueur d'onde augmente : faux.\n\n::: resultat\nJustes : $280$ et $315$ nm cassent la liaison, $700$ nm jamais, le dernier nombre est la comparaison à $3{,}6$ eV.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une lumière très intense peut tout faire : c'est l'énergie de **chaque** photon qui décide s'il peut casser une liaison.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/c5_corrige.png",
+      "w": 431,
+      "h": 289
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les aurores polaires",
+   "intro": "Une épreuve en 8 questions : fréquence d'une raie, photons, niveaux d'énergie de l'oxygène, spectre d'émission, nombre de photons, ultraviolet, programme Python.",
+   "duree": 30,
+   "parties": [
+    "La lumière, une onde électromagnétique",
+    "Le photon",
+    "Les niveaux d’énergie d’un atome",
+    "Spectres de raies",
+    "Calculer des énergies de photons avec Python"
+   ],
+   "contexte": "Près des pôles, des particules venues du Soleil heurtent les atomes de la haute atmosphère et les excitent : en se désexcitant, ces atomes émettent la lumière des aurores polaires. Le spectre d'une aurore présente trois raies brillantes, à $427{,}8$ nm, $557{,}7$ nm et $630{,}0$ nm (figure). La figure donne aussi trois niveaux d'énergie de l'atome d'oxygène : $E_1 = -13{,}62$ eV (fondamental), $E_2 = -11{,}65$ eV et $E_3 = -9{,}43$ eV.\n\nDonnées : $h = 6{,}63 \\times 10^{-34}$ J$\\cdot$s ; $c = 3{,}00 \\times 10^{8}\\ \\text{m}\\cdot\\text{s}^{-1}$ ; $1$ eV $= 1{,}60 \\times 10^{-19}$ J.",
+   "contexte_figure": {
+    "src": "/quiz/497/ex_enonce.png",
+    "w": 442,
+    "h": 315
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La fréquence de la raie verte",
+     "partie": "La lumière, une onde électromagnétique",
+     "enonce": "Quelle est la fréquence de la radiation de la raie verte ($557{,}7$ nm) ?",
+     "choix": [
+      "$5{,}38 \\times 10^{5}$ Hz",
+      "$1{,}67 \\times 10^{2}$ Hz",
+      "$5{,}38 \\times 10^{14}$ Hz",
+      "$1{,}86 \\times 10^{-15}$ Hz"
+     ],
+     "bonne": 2,
+     "explication": "1. **Relation** : $\\lambda = \\dfrac{c}{\\nu}$, donc $\\nu = \\dfrac{c}{\\lambda}$, avec $\\lambda$ en mètres : $557{,}7$ nm $= 5{,}577 \\times 10^{-7}$ m.\n2. **Calcul** : $\\nu = \\dfrac{3{,}00 \\times 10^{8}}{5{,}577 \\times 10^{-7}} = 5{,}38 \\times 10^{14}$ Hz (figure).\n3. **Contrôle** : les fréquences du visible vont de $3{,}75 \\times 10^{14}$ à $7{,}50 \\times 10^{14}$ Hz : la valeur trouvée est bien dans cet intervalle.\n\n::: resultat\n$\\nu = 5{,}38 \\times 10^{14}$ Hz.\n:::\n\n::: attention Erreur fréquente\nGarder $\\lambda$ en nanomètres ($\\nu = \\dfrac{3{,}00 \\times 10^{8}}{557{,}7}$) : on obtient $5{,}38 \\times 10^{5}$ Hz, un milliard de fois trop peu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x1_corrige.png",
+      "w": 333,
+      "h": 148
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une aurore plus lumineuse",
+     "partie": "Le photon",
+     "enonce": "Lors d'une aurore plus lumineuse, les photons de la raie verte transportent chacun plus d'énergie.",
+     "reponse": false,
+     "explication": "1. **Énergie d'un photon** : elle ne dépend que de la longueur d'onde : $E = \\dfrac{h \\times c}{\\lambda}$ ; la raie reste à $557{,}7$ nm.\n2. **Luminosité** : une aurore plus lumineuse émet **plus de photons** chaque seconde (figure).\n3. **Conclusion** : chaque photon vert transporte toujours $2{,}23$ eV environ.\n\n::: resultat\nFaux : les photons verts ont toujours la même énergie ; ils sont seulement plus nombreux.\n:::\n\n::: attention Erreur fréquente\nAssocier luminosité et énergie d'un photon : la luminosité dépend du nombre de photons, pas de l'énergie de chacun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x2_corrige.png",
+      "w": 396,
+      "h": 141
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La raie rouge de l'oxygène",
+     "partie": "Les niveaux d’énergie d’un atome",
+     "enonce": "Calculer, en nanomètres, la longueur d'onde du photon émis lorsqu'un atome d'oxygène passe du niveau $E_2$ au niveau $E_1$.",
+     "nature": "nombre",
+     "reponses": [
+      "631"
+     ],
+     "tolerance": 1.5,
+     "unite": "nm",
+     "placeholder": "longueur d'onde",
+     "explication": "1. **Écart** : $\\Delta E = E_2 - E_1$ $= -11{,}65 - (-13{,}62)$ $= 1{,}97$ eV $= 1{,}97 \\times 1{,}60 \\times 10^{-19}$ $= 3{,}152 \\times 10^{-19}$ J.\n2. **Longueur d'onde** : $\\lambda = \\dfrac{h \\times c}{\\Delta E} = \\dfrac{1{,}989 \\times 10^{-25}}{3{,}152 \\times 10^{-19}}$ $= 6{,}31 \\times 10^{-7}$ m, soit $631$ nm (figure).\n3. **Comparaison** : c'est la raie rouge observée à $630{,}0$ nm ; le petit écart vient des arrondis.\n\n::: resultat\n$\\lambda \\approx 631$ nm : la raie rouge des aurores.\n:::\n\n::: attention Erreur fréquente\nAdditionner $13{,}62$ et $11{,}65$ : on trouve $25{,}27$ eV et $49$ nm, faux ; l'écart est « niveau haut moins niveau bas ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x3_corrige.png",
+      "w": 367,
+      "h": 200
+     }
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Les photons émis depuis le niveau E3",
+     "partie": "Les niveaux d’énergie d’un atome",
+     "enonce": "Un atome d'oxygène excité dans l'état $E_3$ revient à l'état fondamental. Quels photons peut-il émettre ?",
+     "choix": [
+      "Uniquement un photon de $4{,}19$ eV",
+      "Deux photons de $4{,}19$ eV",
+      "Un photon de $4{,}19$ eV, ou bien un photon de $2{,}22$ eV puis un photon de $1{,}97$ eV",
+      "Un photon de $9{,}43$ eV"
+     ],
+     "bonne": 2,
+     "explication": "1. **Retour direct** : de $E_3$ à $E_1$, un seul photon d'énergie $E_3 - E_1 = -9{,}43 - (-13{,}62)$ $= 4{,}19$ eV.\n2. **Retour en deux étapes** : de $E_3$ à $E_2$ ($2{,}22$ eV), puis de $E_2$ à $E_1$ ($1{,}97$ eV) (figure).\n3. **Contrôle** : $2{,}22 + 1{,}97 = 4{,}19$ eV : l'énergie totale perdue est la même par les deux chemins.\n\n::: resultat\nUn photon de $4{,}19$ eV, ou deux photons successifs de $2{,}22$ eV et $1{,}97$ eV.\n:::\n\n::: attention Erreur fréquente\nOublier le passage par le niveau intermédiaire : c'est justement lui qui produit les raies verte et rouge des aurores.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x4_corrige.png",
+      "w": 400,
+      "h": 232
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Le spectre d'une aurore",
+     "partie": "Spectres de raies",
+     "enonce": "Cocher les affirmations justes sur le spectre de l'aurore.",
+     "choix": [
+      "C'est un spectre d'émission de raies",
+      "La raie rouge à 630,0 nm correspond à la transition de E2 à E1 de l'oxygène",
+      "Les gaz de la haute atmosphère émettent un spectre continu, comme la surface du Soleil",
+      "Les photons d'une même raie ont tous la même énergie",
+      "Les photons de la raie verte sont moins énergétiques que ceux de la raie rouge"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Type de spectre** : des raies brillantes sur fond noir, émises par un gaz excité : spectre d'émission de raies : juste ; pas un spectre continu, réservé aux corps denses et chauds : faux.\n2. **Raie rouge** : la transition $E_2 \\to E_1$ donne $631$ nm, c'est la raie à $630{,}0$ nm : juste (figure).\n3. **Une raie** : c'est une radiation d'une seule longueur d'onde, donc des photons d'une seule énergie : juste.\n4. **Verte et rouge** : $557{,}7$ nm $< 630{,}0$ nm : les photons verts sont **plus** énergétiques ($2{,}23$ eV contre $1{,}97$ eV) : faux.\n\n::: resultat\nJustes : spectre d'émission de raies, raie rouge $E_2 \\to E_1$, photons d'une même raie de même énergie.\n:::\n\n::: attention Erreur fréquente\nPenser que le rouge, couleur « chaude », correspond à des photons plus énergétiques : c'est le contraire, l'énergie croît du rouge vers le violet.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x5_corrige.png",
+      "w": 405,
+      "h": 204
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Les photons reçus par un capteur",
+     "partie": "Le photon",
+     "enonce": "Pendant une pose de $10$ s, un pixel du capteur d'un appareil photo reçoit la lumière de la raie verte ($557{,}7$ nm) avec une puissance de $2{,}0 \\times 10^{-12}$ W. Combien de photons verts reçoit-il ?",
+     "choix": [
+      "$5{,}6 \\times 10^{6}$",
+      "$5{,}6 \\times 10^{7}$",
+      "$1{,}8 \\times 10^{-7}$",
+      "$2{,}0 \\times 10^{-11}$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Énergie d'un photon** : $E = \\dfrac{h \\times c}{\\lambda} = \\dfrac{1{,}989 \\times 10^{-25}}{5{,}577 \\times 10^{-7}}$ $= 3{,}57 \\times 10^{-19}$ J.\n2. **Énergie reçue** : $P \\times \\Delta t = 2{,}0 \\times 10^{-12} \\times 10$ $= 2{,}0 \\times 10^{-11}$ J.\n3. **Nombre de photons** : $N = \\dfrac{2{,}0 \\times 10^{-11}}{3{,}57 \\times 10^{-19}} = 5{,}6 \\times 10^{7}$ photons (figure).\n\n::: resultat\nLe pixel reçoit environ $5{,}6 \\times 10^{7}$ photons.\n:::\n\n::: attention Erreur fréquente\nOublier la durée de la pose : $\\dfrac{P}{E} = 5{,}6 \\times 10^{6}$ est le nombre de photons reçus **par seconde**, pas pendant $10$ s.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x6_corrige.png",
+      "w": 362,
+      "h": 167
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une raie invisible",
+     "partie": "La lumière, une onde électromagnétique",
+     "enonce": "L'atome d'oxygène peut aussi passer directement de $E_3$ à $E_1$. Peut-on voir la radiation émise ?",
+     "choix": [
+      "Oui : $\\lambda \\approx 560$ nm, elle est verte",
+      "Non : $\\lambda \\approx 297$ nm, elle est dans l'ultraviolet",
+      "Non : $\\lambda \\approx 2{,}97\\ \\mu$m, elle est dans l'infrarouge",
+      "Oui : $\\lambda \\approx 297$ nm, elle est violette"
+     ],
+     "bonne": 1,
+     "explication": "1. **Écart** : $E_3 - E_1 = 4{,}19$ eV $= 6{,}704 \\times 10^{-19}$ J.\n2. **Longueur d'onde** : $\\lambda = \\dfrac{1{,}989 \\times 10^{-25}}{6{,}704 \\times 10^{-19}} = 2{,}97 \\times 10^{-7}$ m $= 297$ nm.\n3. **Domaine** : $297$ nm $< 400$ nm : la radiation est ultraviolette, invisible pour l'œil (figure).\n\n::: resultat\nNon : $\\lambda \\approx 297$ nm, dans l'ultraviolet.\n:::\n\n::: attention Erreur fréquente\nCroire que toute radiation émise par une aurore est visible : la limite du visible est $400$ nm ; en dessous, c'est l'ultraviolet.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x7_corrige.png",
+      "w": 428,
+      "h": 118
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Identifier les raies avec Python",
+     "partie": "Calculer des énergies de photons avec Python",
+     "enonce": "On calcule l'énergie des photons des trois raies de l'aurore.\n\n```python\nh, c, e = 6.63e-34, 3.00e8, 1.60e-19\nfor nm in [427.8, 557.7, 630.0]:\n    E = h * c / (nm * 1e-9 * e)\n    print(nm, round(E, 2))\n```\n\nIl affiche `427.8 2.91`, `557.7 2.23` et `630.0 1.97`. Quelle conclusion est juste ?",
+     "choix": [
+      "Les trois raies viennent de transitions entre les niveaux E1, E2 et E3 de l'oxygène",
+      "Les raies à 557,7 nm et 630,0 nm correspondent aux écarts E3 − E2 et E2 − E1 de l'oxygène ; la raie à 427,8 nm ne correspond à aucun de ses écarts",
+      "La raie à 427,8 nm est celle dont les photons sont les moins énergétiques",
+      "Le programme affiche les énergies en joules"
+     ],
+     "bonne": 1,
+     "explication": "1. **Le calcul** : `nm * 1e-9` convertit en mètres et la division par `e` donne l'énergie en **eV**.\n2. **Écarts de l'oxygène** : $E_2 - E_1 = 1{,}97$ eV, $E_3 - E_2 = 2{,}22$ eV, $E_3 - E_1 = 4{,}19$ eV. La raie à $630{,}0$ nm ($1{,}97$ eV) et la raie à $557{,}7$ nm ($2{,}23 \\approx 2{,}22$ eV) leur correspondent (figure).\n3. **La raie violette** : $2{,}91$ eV ne correspond à aucun écart entre ces niveaux : elle vient d'une autre espèce de la haute atmosphère (des molécules d'azote ionisées) ; ses photons sont les **plus** énergétiques des trois.\n\n::: resultat\nLes raies verte et rouge viennent de l'oxygène ; la raie à $427{,}8$ nm ne correspond à aucun de ses écarts.\n:::\n\n::: attention Erreur fréquente\nAttribuer toutes les raies d'un spectre au même élément : chaque raie doit correspondre exactement à un écart entre les niveaux de l'élément proposé.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/497/x8_corrige.png",
+      "w": 448,
+      "h": 134
+     }
+    }
+   ]
+  }
+ ]
+}

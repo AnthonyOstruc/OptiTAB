@@ -1,0 +1,532 @@
+{
+ "notion": 458,
+ "titre": "Mesures et incertitudes",
+ "parties": [
+  "La variabilité de la mesure",
+  "L’incertitude-type",
+  "Écrire un résultat",
+  "Incertitude-type composée",
+  "Comparer à une valeur de référence"
+ ],
+ "quiz": [
+  {
+   "titre": "Série de mesures et incertitude-type",
+   "intro": "Erreur systématique, moyenne d'après un histogramme, incertitudes-types de type A et de type B, mesure obtenue par différence.",
+   "duree": 8,
+   "parties": [
+    "La variabilité de la mesure",
+    "L’incertitude-type"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Erreur systématique",
+     "partie": "La variabilité de la mesure",
+     "enonce": "Le zéro d'une balance est mal réglé : elle affiche toutes les masses $0{,}4\\ \\mathrm{g}$ trop grandes. Un élève pèse $20$ fois le même objet et calcule la moyenne de ses mesures : ce décalage disparaît dans la moyenne.",
+     "reponse": false,
+     "explication": "1. **Nature de l'erreur** : le décalage de $0{,}4\\ \\mathrm{g}$ est le même, dans le même sens, à chaque pesée : c'est une **erreur systématique**.\n2. **Effet de la moyenne** : moyenner compense en partie les erreurs **aléatoires**, qui tombent tantôt d'un côté, tantôt de l'autre. Un décalage identique pour toutes les mesures se retrouve tel quel dans la moyenne.\n3. **Conséquence** : les $20$ pesées se regroupent autour de $25{,}4\\ \\mathrm{g}$ pour un objet de $25{,}0\\ \\mathrm{g}$ (figure) ; leur moyenne garde l'erreur de $0{,}4\\ \\mathrm{g}$.\n4. **Remède** : régler le zéro (tarer) ou étalonner la balance avec une masse connue.\n\n::: resultat\nFaux : la répétition réduit la dispersion, pas une erreur systématique ; la moyenne reste décalée de $0{,}4\\ \\mathrm{g}$.\n:::\n\n::: attention Erreur fréquente\nCroire que répéter les mesures corrige toutes les erreurs. Une erreur systématique se repère en comparant à une référence ou en changeant de méthode ; elle se corrige en modifiant le protocole ou en étalonnant l'appareil.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/a1_corrige.png",
+      "w": 430,
+      "h": 158
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Moyenne d'après un histogramme",
+     "partie": "La variabilité de la mesure",
+     "enonce": "Un lanceur à ressort projette une bille sur le sol ; on mesure la portée de $20$ lancers, arrondie au centimètre. L'histogramme donne le nombre de lancers pour chaque portée (figure). Calculer la portée moyenne, en centimètres.",
+     "figure": {
+      "src": "/quiz/458/a2_enonce.png",
+      "w": 442,
+      "h": 212
+     },
+     "nature": "nombre",
+     "reponses": [
+      "43.6"
+     ],
+     "placeholder": "en cm",
+     "tolerance": 0.05,
+     "explication": "1. **Effectif total** : $1 + 3 + 6 + 5 + 3 + 2 = 20$ lancers.\n2. **Somme des portées** : chaque valeur compte autant de fois que son effectif : $41 \\times 1 + 42 \\times 3 + 43 \\times 6 + 44 \\times 5 + 45 \\times 3 + 46 \\times 2$ $= 872\\ \\mathrm{cm}$.\n3. **Moyenne** : $\\bar{x} = \\dfrac{872}{20} = 43{,}6\\ \\mathrm{cm}$.\n4. **Contrôle** : la moyenne tombe entre $43$ et $44\\ \\mathrm{cm}$, là où se trouvent les barres les plus hautes (figure).\n\n::: resultat\n$\\bar{x} = 43{,}6\\ \\mathrm{cm}$.\n:::\n\n::: attention Erreur fréquente\nDiviser par le nombre de barres ($\\dfrac{872}{6} \\approx 145$) au lieu du nombre de mesures, ou répondre la valeur la plus fréquente ($43\\ \\mathrm{cm}$), qui n'est pas la moyenne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/a2_corrige.png",
+      "w": 442,
+      "h": 246
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Incertitude-type de type A",
+     "partie": "L’incertitude-type",
+     "enonce": "Seize titrages indépendants d'une même solution donnent un volume équivalent moyen $\\bar{V}_E = 14{,}62\\ \\mathrm{mL}$ ; la calculatrice indique un écart-type $s = 0{,}24\\ \\mathrm{mL}$. Quelle est l'incertitude-type sur $\\bar{V}_E$ ?",
+     "choix": [
+      "$0{,}06\\ \\mathrm{mL}$",
+      "$0{,}24\\ \\mathrm{mL}$",
+      "$0{,}015\\ \\mathrm{mL}$",
+      "$0{,}96\\ \\mathrm{mL}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Type d'évaluation** : $n = 16$ mesures indépendantes, donc évaluation de type A.\n2. **Relation** : $u(\\bar{V}_E) = \\dfrac{s}{\\sqrt{n}} = \\dfrac{0{,}24}{\\sqrt{16}}$.\n3. **Calcul** : $\\sqrt{16} = 4$, donc $u(\\bar{V}_E) = \\dfrac{0{,}24}{4} = 0{,}06\\ \\mathrm{mL}$.\n4. **Interprétation** : une mesure isolée est dispersée de $\\pm\\, 0{,}24\\ \\mathrm{mL}$ ; la moyenne de $16$ mesures est quatre fois plus précise (figure).\n\n::: resultat\n$u(\\bar{V}_E) = \\dfrac{0{,}24}{\\sqrt{16}} = 0{,}06\\ \\mathrm{mL}$.\n:::\n\n::: attention Erreur fréquente\nPrendre l'écart-type $s$ comme incertitude sur la moyenne ($0{,}24$), diviser par $n$ au lieu de $\\sqrt{n}$ ($0{,}015$) ou multiplier par $\\sqrt{n}$ ($0{,}96$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/a3_corrige.png",
+      "w": 433,
+      "h": 160
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Choisir l'évaluation",
+     "partie": "L’incertitude-type",
+     "enonce": "Associer chaque situation de mesure à l'incertitude-type qui lui correspond.",
+     "gauche": [
+      "Une seule lecture sur une éprouvette graduée tous les $2\\ \\mathrm{mL}$",
+      "Une seule mesure au pied à coulisse, de précision $\\pm\\, 0{,}05\\ \\mathrm{mm}$ indiquée par le fabricant",
+      "$25$ mesures indépendantes d'une durée, d'écart-type $s = 0{,}40\\ \\mathrm{s}$",
+      "Un chronométrage déclenché à la main, sur un chronomètre qui affiche le centième de seconde"
+     ],
+     "droite": [
+      "$u = \\dfrac{2}{\\sqrt{12}} \\approx 0{,}58\\ \\mathrm{mL}$",
+      "$u = \\dfrac{0{,}05}{\\sqrt{3}} \\approx 0{,}029\\ \\mathrm{mm}$",
+      "$u = \\dfrac{0{,}40}{\\sqrt{25}} = 0{,}08\\ \\mathrm{s}$",
+      "$u$ fixée par le temps de réaction, de l'ordre de $0{,}1\\ \\mathrm{s}$"
+     ],
+     "explication": "1. **Éprouvette** : une seule lecture sur un appareil gradué : type B, $u = \\dfrac{\\text{graduation}}{\\sqrt{12}} = \\dfrac{2}{\\sqrt{12}}$ $\\approx 0{,}58\\ \\mathrm{mL}$.\n2. **Pied à coulisse** : une précision $\\pm\\, a$ donnée par le fabricant : type B, $u = \\dfrac{a}{\\sqrt{3}} = \\dfrac{0{,}05}{\\sqrt{3}} \\approx 0{,}029\\ \\mathrm{mm}$.\n3. **Série de 25 durées** : mesures répétées : type A, $u = \\dfrac{s}{\\sqrt{n}} = \\dfrac{0{,}40}{5} = 0{,}08\\ \\mathrm{s}$.\n4. **Chronométrage manuel** : l'affichage au centième ne donne que $\\dfrac{0{,}01}{\\sqrt{12}} \\approx 0{,}003\\ \\mathrm{s}$ ; le temps de réaction, de l'ordre de $0{,}1\\ \\mathrm{s}$, est la source dominante.\n\n::: resultat\nÉprouvette → $\\dfrac{2}{\\sqrt{12}}$ ; pied à coulisse → $\\dfrac{0{,}05}{\\sqrt{3}}$ ; série de $25$ → $\\dfrac{0{,}40}{\\sqrt{25}}$ ; chronométrage manuel → temps de réaction.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux formules de type B : $\\sqrt{12}$ pour une **graduation**, $\\sqrt{3}$ pour une précision $\\pm\\, a$ donnée par le fabricant. Et ne pas oublier d'identifier la source dominante.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Masse obtenue par différence",
+     "partie": "L’incertitude-type",
+     "enonce": "Pour connaître la masse d'eau versée dans un bécher, on pèse le bécher vide puis plein, sur une balance dont le fabricant indique une précision de $\\pm\\, 0{,}05\\ \\mathrm{g}$ (figure). On admet que les deux pesées sont indépendantes. Calculer l'incertitude-type sur la masse d'eau $m = m_2 - m_1$, en grammes. Donnée : $u(m) = \\sqrt{u(m_1)^2 + u(m_2)^2}$.",
+     "figure": {
+      "src": "/quiz/458/a5_enonce.png",
+      "w": 362,
+      "h": 166
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0.041"
+     ],
+     "placeholder": "en g",
+     "tolerance": 0.003,
+     "explication": "1. **Chaque pesée** : une précision $\\pm\\, a$ du fabricant donne $u = \\dfrac{a}{\\sqrt{3}} = \\dfrac{0{,}05}{\\sqrt{3}} \\approx 0{,}029\\ \\mathrm{g}$, pour $m_1$ comme pour $m_2$.\n2. **Masse d'eau** : $m = 77{,}42 - 52{,}37 = 25{,}05\\ \\mathrm{g}$, différence de deux mesures indépendantes.\n3. **Combinaison** : $u(m) = \\sqrt{0{,}029^2 + 0{,}029^2}$ $= 0{,}029 \\times \\sqrt{2} \\approx 0{,}041\\ \\mathrm{g}$ (figure).\n\n::: resultat\n$u(m) \\approx 0{,}041\\ \\mathrm{g}$, pour $m = 25{,}05\\ \\mathrm{g}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les incertitudes ($0{,}029 + 0{,}029 \\approx 0{,}058$) ou prendre la précision elle-même ($0{,}05$) : les incertitudes indépendantes se combinent quadratiquement, et une précision $\\pm\\, a$ se divise par $\\sqrt{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/a5_corrige.png",
+      "w": 368,
+      "h": 216
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Écrire un résultat, composer des incertitudes",
+   "intro": "Chiffres significatifs, arrondi de l'incertitude, étapes de l'écriture d'un résultat, incertitude sur une différence et sur un quotient.",
+   "duree": 8,
+   "parties": [
+    "Écrire un résultat",
+    "Incertitude-type composée"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Chiffres significatifs",
+     "partie": "Écrire un résultat",
+     "enonce": "Un élève écrit le résultat de sa mesure : $\\ell = (12{,}437 \\pm 0{,}2)\\ \\mathrm{cm}$. Cette écriture est correcte.",
+     "reponse": false,
+     "explication": "1. **Incertitude** : $0{,}2\\ \\mathrm{cm}$ porte sur le chiffre des **dixièmes**.\n2. **Règle** : la valeur s'arrête à la même décimale que l'incertitude ; les centièmes et les millièmes de $12{,}437$ ne sont pas significatifs.\n3. **Arrondi** : $12{,}437 \\approx 12{,}4$.\n\n::: resultat\nFaux : on écrit $\\ell = (12{,}4 \\pm 0{,}2)\\ \\mathrm{cm}$.\n:::\n\n::: attention Erreur fréquente\nRecopier tous les chiffres de la calculatrice : ils donnent une fausse impression de précision. C'est l'incertitude qui fixe le dernier chiffre écrit.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Arrondir l'incertitude",
+     "partie": "Écrire un résultat",
+     "enonce": "Une série de mesures de tension donne une moyenne $\\bar{U} = 1{,}2846\\ \\mathrm{V}$ et une incertitude-type calculée $u = 0{,}0172\\ \\mathrm{V}$. On garde un seul chiffre significatif pour l'incertitude. Quelle écriture est correcte ?",
+     "choix": [
+      "$U = (1{,}28 \\pm 0{,}02)\\ \\mathrm{V}$",
+      "$U = (1{,}2846 \\pm 0{,}02)\\ \\mathrm{V}$",
+      "$U = (1{,}28 \\pm 0{,}01)\\ \\mathrm{V}$",
+      "$U = (1{,}3 \\pm 0{,}02)\\ \\mathrm{V}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Incertitude** : avec un chiffre significatif, arrondie **par excès** : $0{,}0172 \\to 0{,}02\\ \\mathrm{V}$.\n2. **Valeur** : arrondie à la même décimale, les centièmes : $1{,}2846 \\to 1{,}28\\ \\mathrm{V}$.\n3. **Écriture** : $U = (1{,}28 \\pm 0{,}02)\\ \\mathrm{V}$.\n\n::: resultat\n$U = (1{,}28 \\pm 0{,}02)\\ \\mathrm{V}$.\n:::\n\n::: attention Erreur fréquente\nArrondir l'incertitude au plus proche ($0{,}01$) : cela la sous-estime. Garder trop de chiffres sur la valeur ($1{,}2846$) ou trop peu ($1{,}3$) rompt l'accord entre la valeur et son incertitude.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Du tableau de mesures au résultat",
+     "partie": "Écrire un résultat",
+     "enonce": "Remettre dans l'ordre les étapes qui mènent d'une série de mesures répétées à l'écriture du résultat.",
+     "etapes": [
+      "Repérer une éventuelle valeur aberrante et l'écarter en le justifiant",
+      "Calculer la moyenne $\\bar{x}$ et l'écart-type $s$ de la série",
+      "Calculer l'incertitude-type $u = \\dfrac{s}{\\sqrt{n}}$",
+      "Arrondir $u$ par excès à un ou deux chiffres significatifs",
+      "Arrondir $\\bar{x}$ à la même décimale que $u$ et écrire le résultat avec son unité"
+     ],
+     "explication": "1. **Vérifier la série** : une erreur de lecture ou de saisie fausserait la moyenne et l'écart-type ; on l'écarte d'abord, avec une justification.\n2. **Résumer la série** : $\\bar{x}$ estime la valeur, $s$ mesure la dispersion.\n3. **Incertitude-type** : évaluation de type A, $u = \\dfrac{s}{\\sqrt{n}}$.\n4. **Arrondir l'incertitude** : un ou deux chiffres significatifs, par excès.\n5. **Écrire** : la valeur s'arrête à la même décimale que $u$, puis l'unité : $x = (\\bar{x} \\pm u)$ unité.\n\n::: resultat\nValeur aberrante → $\\bar{x}$ et $s$ → $u = \\dfrac{s}{\\sqrt{n}}$ → arrondi de $u$ → arrondi de $\\bar{x}$ et écriture.\n:::\n\n::: attention Erreur fréquente\nArrondir la moyenne **avant** de connaître l'incertitude : c'est $u$ qui décide du nombre de décimales à garder.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Incertitude sur une différence",
+     "partie": "Incertitude-type composée",
+     "enonce": "Lors d'une expérience de calorimétrie, la température passe de $\\theta_1 = 18{,}4\\ ^\\circ\\mathrm{C}$ à $\\theta_2 = 31{,}7\\ ^\\circ\\mathrm{C}$. Chaque température est connue avec une incertitude-type de $0{,}12\\ ^\\circ\\mathrm{C}$, les deux mesures étant indépendantes. Calculer l'incertitude-type sur l'élévation de température $\\Delta\\theta = \\theta_2 - \\theta_1$, en °C.",
+     "nature": "nombre",
+     "reponses": [
+      "0.17"
+     ],
+     "placeholder": "en °C",
+     "tolerance": 0.03,
+     "explication": "1. **Relation** : pour une différence, $u(\\Delta\\theta) = \\sqrt{u(\\theta_1)^2 + u(\\theta_2)^2}$.\n2. **Calcul** : $u(\\Delta\\theta) = \\sqrt{0{,}12^2 + 0{,}12^2}$ $= 0{,}12 \\times \\sqrt{2} \\approx 0{,}17\\ ^\\circ\\mathrm{C}$.\n3. **Image** : les deux incertitudes s'ajoutent comme les côtés d'un angle droit ; le résultat est l'hypoténuse, plus courte que la somme $0{,}24\\ ^\\circ\\mathrm{C}$ (figure).\n4. **Résultat** : $\\Delta\\theta = 31{,}7 - 18{,}4 = 13{,}3\\ ^\\circ\\mathrm{C}$, avec $u \\approx 0{,}17\\ ^\\circ\\mathrm{C}$ (ou $0{,}2\\ ^\\circ\\mathrm{C}$ avec un seul chiffre, par excès).\n\n::: resultat\n$u(\\Delta\\theta) \\approx 0{,}17\\ ^\\circ\\mathrm{C}$, pour $\\Delta\\theta = 13{,}3\\ ^\\circ\\mathrm{C}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner directement les incertitudes ($0{,}24$) ou oublier la racine ($0{,}12^2 + 0{,}12^2 \\approx 0{,}029$). Pour une **différence**, les incertitudes ne se soustraient jamais : elles se combinent quadratiquement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/b4_corrige.png",
+      "w": 424,
+      "h": 234
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Incertitude sur un quotient",
+     "partie": "Incertitude-type composée",
+     "enonce": "On détermine la résistance d'un conducteur ohmique par $R = \\dfrac{U}{I}$, avec $U = 6{,}12\\ \\mathrm{V}$ ($u(U) = 0{,}03\\ \\mathrm{V}$) et $I = 48{,}5\\ \\mathrm{mA}$ ($u(I) = 0{,}6\\ \\mathrm{mA}$). Calculer l'incertitude-type $u(R)$, en ohms. Donnée : $\\dfrac{u(R)}{R} = \\sqrt{\\left(\\dfrac{u(U)}{U}\\right)^2 + \\left(\\dfrac{u(I)}{I}\\right)^2}$.",
+     "nature": "nombre",
+     "reponses": [
+      "1.7"
+     ],
+     "placeholder": "en Ω",
+     "tolerance": 0.1,
+     "explication": "1. **Valeur** : $R = \\dfrac{6{,}12}{48{,}5 \\times 10^{-3}} \\approx 126{,}2\\ \\Omega$.\n2. **Incertitudes relatives** : $\\dfrac{0{,}03}{6{,}12} \\approx 0{,}49\\ \\%$ et $\\dfrac{0{,}6}{48{,}5} \\approx 1{,}24\\ \\%$ (même unité au numérateur et au dénominateur).\n3. **Combinaison** : $\\dfrac{u(R)}{R} = \\sqrt{0{,}0049^2 + 0{,}0124^2}$ $\\approx 1{,}33\\ \\%$ ; celle de $I$ domine (figure).\n4. **Incertitude absolue** : $u(R) \\approx 0{,}0133 \\times 126{,}2 \\approx 1{,}7\\ \\Omega$, d'où $R = (126{,}2 \\pm 1{,}7)\\ \\Omega$.\n\n::: resultat\n$u(R) \\approx 1{,}7\\ \\Omega$ : $R = (126{,}2 \\pm 1{,}7)\\ \\Omega$.\n:::\n\n::: attention Erreur fréquente\nRépondre l'incertitude **relative** ($0{,}013$) au lieu de l'incertitude-type en ohms, ou additionner les incertitudes relatives ($1{,}73\\ \\%$, soit $2{,}2\\ \\Omega$). Pour améliorer la mesure, c'est l'ampèremètre qu'il faut changer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/b5_corrige.png",
+      "w": 401,
+      "h": 132
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Simulation et comparaison à une référence",
+   "intro": "Écart normalisé, effet du nombre de mesures, comparaison de deux méthodes, simulation de Monte-Carlo et piège de l'écart-type.",
+   "duree": 8,
+   "parties": [
+    "Incertitude-type composée",
+    "Comparer à une valeur de référence"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Compatible ou non ?",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Un groupe mesure la capacité thermique massique de l'eau : $c = 4{,}05\\ \\mathrm{kJ\\cdot kg^{-1}\\cdot K^{-1}}$, avec une incertitude-type $u(c) = 0{,}08\\ \\mathrm{kJ\\cdot kg^{-1}\\cdot K^{-1}}$. La valeur de référence est $4{,}18\\ \\mathrm{kJ\\cdot kg^{-1}\\cdot K^{-1}}$. Ce résultat est compatible avec la référence.",
+     "reponse": true,
+     "explication": "1. **Écart** : $|4{,}05 - 4{,}18|$ $= 0{,}13\\ \\mathrm{kJ\\cdot kg^{-1}\\cdot K^{-1}}$.\n2. **Écart normalisé** : $z = \\dfrac{0{,}13}{0{,}08} \\approx 1{,}6$.\n3. **Conclusion** : $z \\le 2$ : la référence se trouve dans l'intervalle $4{,}05 \\pm 2 \\times 0{,}08 = [3{,}89 \\,;\\, 4{,}21]$ (figure).\n\n::: resultat\nVrai : $z \\approx 1{,}6 \\le 2$, le résultat est compatible avec la référence.\n:::\n\n::: attention Erreur fréquente\nComparer l'écart $0{,}13$ directement à $u = 0{,}08$ et conclure à tort « non compatible » : le critère porte sur $z = \\dfrac{|x - x_{\\text{réf}}|}{u(x)}$, comparé à $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/c1_corrige.png",
+      "w": 454,
+      "h": 178
+     }
+    },
+    {
+     "id": "c2",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Interpréter et améliorer",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Parmi les affirmations suivantes, lesquelles sont exactes ?",
+     "choix": [
+      "Un écart normalisé $z \\le 2$ prouve que la mesure est exacte.",
+      "Faire quatre fois plus de mesures divise par $2$ l'incertitude-type de type A.",
+      "Répéter les mesures corrige une erreur systématique.",
+      "Si $z > 2$, on recherche une erreur systématique ou une incertitude sous-estimée.",
+      "Une mesure très imprécise est compatible avec presque toutes les valeurs de référence."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **$z \\le 2$** : faux ; cela indique seulement que l'écart peut s'expliquer par les incertitudes, pas que la mesure ou le modèle sont justes.\n2. **Nombre de mesures** : exact ; $u = \\dfrac{s}{\\sqrt{n}}$ : avec $4n$ mesures, $\\sqrt{4n} = 2\\sqrt{n}$, l'incertitude est divisée par $2$ (figure).\n3. **Erreur systématique** : faux ; elle décale toutes les mesures dans le même sens, la répétition ne la fait pas disparaître.\n4. **$z > 2$** : exact ; on vérifie le protocole, l'étalonnage, le modèle et l'évaluation de l'incertitude.\n5. **Mesure imprécise** : exact ; si $u$ est très grande, $z$ est petit pour presque toute référence : la compatibilité n'apprend alors presque rien.\n\n::: resultat\nAffirmations exactes : quatre fois plus de mesures divisent $u$ par $2$ ; $z > 2$ impose de chercher une erreur ; une mesure imprécise est compatible avec presque tout.\n:::\n\n::: attention Erreur fréquente\nPenser que l'incertitude diminue proportionnellement au nombre de mesures : elle ne diminue que comme $\\dfrac{1}{\\sqrt{n}}$. Il faut $100$ fois plus de mesures pour la diviser par $10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/c2_corrige.png",
+      "w": 356,
+      "h": 214
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Comparer deux méthodes",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "La distance focale d'une même lentille est mesurée par deux méthodes indépendantes : $f'_1 = (20{,}4 \\pm 0{,}3)\\ \\mathrm{cm}$ et $f'_2 = (19{,}6 \\pm 0{,}4)\\ \\mathrm{cm}$ (figure). Calculer l'écart normalisé $z = \\dfrac{|f'_1 - f'_2|}{\\sqrt{u_1^2 + u_2^2}}$ (relation fournie).",
+     "figure": {
+      "src": "/quiz/458/c3_enonce.png",
+      "w": 466,
+      "h": 134
+     },
+     "nature": "nombre",
+     "reponses": [
+      "1.6"
+     ],
+     "placeholder": "sans unité",
+     "tolerance": 0.05,
+     "explication": "1. **Écart** : $|20{,}4 - 19{,}6| = 0{,}8\\ \\mathrm{cm}$.\n2. **Incertitude combinée** : $\\sqrt{0{,}3^2 + 0{,}4^2} = \\sqrt{0{,}25} = 0{,}5\\ \\mathrm{cm}$.\n3. **Écart normalisé** : $z = \\dfrac{0{,}8}{0{,}5} = 1{,}6$ (figure).\n4. **Conclusion** : $z \\le 2$ : les deux mesures sont compatibles entre elles.\n\n::: resultat\n$z = 1{,}6$ : les deux méthodes donnent des résultats compatibles.\n:::\n\n::: attention Erreur fréquente\nDiviser par une seule incertitude ($\\dfrac{0{,}8}{0{,}4} = 2{,}0$ ou $\\dfrac{0{,}8}{0{,}3} \\approx 2{,}7$) ou par leur somme ($\\dfrac{0{,}8}{0{,}7} \\approx 1{,}1$) : les deux résultats sont incertains, leurs incertitudes se combinent quadratiquement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/c3_corrige.png",
+      "w": 466,
+      "h": 178
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Simulation de Monte-Carlo",
+     "partie": "Incertitude-type composée",
+     "enonce": "On mesure la masse d'un chariot, $m = 0{,}250\\ \\mathrm{kg}$ ($u = 0{,}001\\ \\mathrm{kg}$), et sa vitesse, $v = 3{,}20\\ \\mathrm{m\\cdot s^{-1}}$ ($u = 0{,}05\\ \\mathrm{m\\cdot s^{-1}}$). Le programme simule l'énergie cinétique $E_c = \\frac{1}{2}\\,m\\,v^2$ et affiche la moyenne et l'écart-type des valeurs obtenues. Quelle ligne affiche-t-il ?\n\n```python\nimport random\nfrom statistics import mean, stdev\nrandom.seed(7)\nE = []\nfor k in range(50000):\n    m = random.gauss(0.250, 0.001)\n    v = random.gauss(3.20, 0.05)\n    E.append(0.5 * m * v ** 2)\nprint(round(mean(E), 2), round(stdev(E), 2))\n```",
+     "choix": [
+      "`1.28 0.04`",
+      "`1.28 0.02`",
+      "`1.28 0.05`",
+      "`0.04 1.28`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Moyenne** : $E_c = \\frac{1}{2} \\times 0{,}250 \\times 3{,}20^2 = 1{,}28\\ \\mathrm{J}$ ; la moyenne des valeurs simulées en est très proche.\n2. **Incertitudes relatives** : $\\dfrac{0{,}001}{0{,}250} = 0{,}4\\ \\%$ pour $m$ ; $\\dfrac{0{,}05}{3{,}20} \\approx 1{,}6\\ \\%$ pour $v$, qui compte **double** car $v$ est au carré : $3{,}1\\ \\%$.\n3. **Écart-type attendu** : $\\sqrt{0{,}4^2 + 3{,}1^2} \\approx 3{,}2\\ \\%$ de $1{,}28\\ \\mathrm{J}$, soit $0{,}04\\ \\mathrm{J}$ : c'est l'incertitude-type sur $E_c$ que donne la simulation.\n4. **Ordre d'affichage** : `mean` d'abord, `stdev` ensuite : `1.28 0.04`.\n\n::: resultat\n`1.28 0.04` : $E_c = (1{,}28 \\pm 0{,}04)\\ \\mathrm{J}$.\n:::\n\n::: attention Erreur fréquente\nOublier que la vitesse au carré double son incertitude relative (`0.02`), ou additionner les incertitudes relatives (`0.05`). La simulation, elle, ne fait aucune de ces erreurs : elle n'a besoin que de la formule de $E_c$.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Écart-type ou incertitude-type ?",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Neuf mesures indépendantes de la célérité des ultrasons dans l'air donnent une moyenne de $337{,}2\\ \\mathrm{m\\cdot s^{-1}}$ et un écart-type $s = 3{,}0\\ \\mathrm{m\\cdot s^{-1}}$. La valeur de référence, à la température de la salle, est $343{,}2\\ \\mathrm{m\\cdot s^{-1}}$. Calculer l'écart normalisé $z$.",
+     "nature": "nombre",
+     "reponses": [
+      "6.0"
+     ],
+     "placeholder": "sans unité",
+     "tolerance": 0.1,
+     "explication": "1. **Incertitude-type sur la moyenne** : $u = \\dfrac{s}{\\sqrt{n}} = \\dfrac{3{,}0}{\\sqrt{9}} = 1{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n2. **Écart** : $|337{,}2 - 343{,}2| = 6{,}0\\ \\mathrm{m\\cdot s^{-1}}$.\n3. **Écart normalisé** : $z = \\dfrac{6{,}0}{1{,}0} = 6{,}0 > 2$ : le résultat n'est **pas** compatible (figure).\n4. **Suite** : chercher une erreur systématique (distance émetteur-récepteur mal repérée, température différente de celle supposée).\n\n::: resultat\n$z = 6{,}0$ : résultat non compatible avec la référence.\n:::\n\n::: attention Erreur fréquente\nDiviser par l'écart-type $s$ au lieu de $\\dfrac{s}{\\sqrt{n}}$ : on trouverait $z = 2{,}0$ et l'on conclurait à tort que le résultat est compatible.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/c5_corrige.png",
+      "w": 435,
+      "h": 185
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la longueur d'onde d'un laser",
+   "intro": "Une épreuve type bac en 9 questions : valeur aberrante, moyenne, types d'incertitude, interfrange, longueur d'onde, incertitude composée, écriture du résultat et comparaison à la valeur annoncée.",
+   "duree": 25,
+   "parties": [
+    "La variabilité de la mesure",
+    "L’incertitude-type",
+    "Écrire un résultat",
+    "Incertitude-type composée",
+    "Comparer à une valeur de référence"
+   ],
+   "contexte": "Le fabricant d'un pointeur laser rouge annonce une longueur d'onde de $650\\ \\mathrm{nm}$. Pour la vérifier, des élèves éclairent deux fentes fines et observent des franges d'interférences sur un écran (figure).\n\n- **Fentes** : écart $a = 0{,}200\\ \\mathrm{mm}$, avec une précision de $\\pm\\, 0{,}005\\ \\mathrm{mm}$ indiquée par le fabricant.\n- **Distance fentes-écran** : $D = 1{,}500\\ \\mathrm{m}$, lue une fois sur un mètre ruban gradué au centimètre.\n- **Mesures** : neuf groupes mesurent la largeur $L$ de dix interfranges ($L = 10\\,i$), en millimètres : $47{,}2$ ; $47{,}8$ ; $46{,}9$ ; $52{,}4$ ; $47{,}5$ ; $48{,}1$ ; $47{,}4$ ; $47{,}0$ ; $47{,}7$.\n- **Relation** : la longueur d'onde vaut $\\lambda = \\dfrac{a\\,i}{D}$.",
+   "contexte_figure": {
+    "src": "/quiz/458/ex_enonce.png",
+    "w": 402,
+    "h": 280
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Valeur aberrante",
+     "partie": "La variabilité de la mesure",
+     "enonce": "Avant tout calcul, faut-il écarter une des neuf mesures de $L$ ?",
+     "choix": [
+      "Oui, $52{,}4\\ \\mathrm{mm}$ : elle est très éloignée des autres ; ce groupe a sans doute mesuré onze interfranges au lieu de dix.",
+      "Oui, $46{,}9\\ \\mathrm{mm}$ : c'est la plus petite valeur de la série.",
+      "Oui, $48{,}1\\ \\mathrm{mm}$ et $46{,}9\\ \\mathrm{mm}$ : ce sont les deux valeurs extrêmes.",
+      "Non : une mesure ne doit jamais être écartée."
+     ],
+     "bonne": 0,
+     "explication": "1. **Examiner la série** : huit valeurs sont comprises entre $46{,}9$ et $48{,}1\\ \\mathrm{mm}$ ; $52{,}4\\ \\mathrm{mm}$ est à plus de $4\\ \\mathrm{mm}$ de toutes les autres (figure).\n2. **Chercher la cause** : $\\dfrac{52{,}4}{11} \\approx 4{,}76\\ \\mathrm{mm}$, très proche de l'interfrange des autres groupes ($\\approx 4{,}75\\ \\mathrm{mm}$) : ce groupe a compté onze interfranges.\n3. **Décider** : on écarte $52{,}4\\ \\mathrm{mm}$ **en le justifiant** ; les valeurs extrêmes des huit autres relèvent de la dispersion normale et sont conservées.\n\n::: resultat\nOn écarte $52{,}4\\ \\mathrm{mm}$, erreur de comptage probable (onze interfranges) ; on garde les huit autres mesures.\n:::\n\n::: attention Erreur fréquente\nSupprimer les valeurs extrêmes pour « resserrer » la série : cela sous-estime la dispersion. On n'écarte qu'une valeur aberrante, avec une raison expérimentale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/x1_corrige.png",
+      "w": 442,
+      "h": 121
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Moyenne de la série",
+     "partie": "La variabilité de la mesure",
+     "enonce": "Calculer la moyenne $\\bar{L}$ des huit mesures retenues, en millimètres.",
+     "nature": "nombre",
+     "reponses": [
+      "47.45"
+     ],
+     "placeholder": "en mm",
+     "tolerance": 0.02,
+     "explication": "1. **Somme** : $47{,}2 + 47{,}8 + 46{,}9 + 47{,}5 + 48{,}1 + 47{,}4 + 47{,}0 + 47{,}7$ $= 379{,}6\\ \\mathrm{mm}$.\n2. **Moyenne** : $\\bar{L} = \\dfrac{379{,}6}{8} = 47{,}45\\ \\mathrm{mm}$ (figure).\n3. **Contrôle** : la moyenne se place au milieu du nuage des huit valeurs. Avec la valeur aberrante, on aurait trouvé $\\dfrac{432{,}0}{9} = 48{,}0\\ \\mathrm{mm}$, une moyenne tirée vers le haut.\n\n::: resultat\n$\\bar{L} = 47{,}45\\ \\mathrm{mm}$, donc $i = \\dfrac{\\bar{L}}{10} = 4{,}745\\ \\mathrm{mm}$.\n:::\n\n::: attention Erreur fréquente\nGarder la valeur aberrante ($48{,}0\\ \\mathrm{mm}$) ou diviser par $9$ au lieu de $8$ après l'avoir écartée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/x2_corrige.png",
+      "w": 436,
+      "h": 127
+     }
+    },
+    {
+     "id": "x3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Évaluer chaque incertitude",
+     "partie": "L’incertitude-type",
+     "enonce": "Associer chaque grandeur à la façon d'évaluer son incertitude-type.",
+     "gauche": [
+      "La largeur $L$ : huit mesures indépendantes",
+      "L'écart $a$ des fentes : précision $\\pm\\, 0{,}005\\ \\mathrm{mm}$ du fabricant",
+      "La distance $D$ : une lecture sur un mètre ruban gradué au centimètre",
+      "L'interfrange $i = \\dfrac{L}{10}$"
+     ],
+     "droite": [
+      "Type A : $u(\\bar{L}) = \\dfrac{s}{\\sqrt{8}}$",
+      "Type B : $u(a) = \\dfrac{0{,}005}{\\sqrt{3}} \\approx 0{,}0029\\ \\mathrm{mm}$",
+      "Type B : $u(D) = \\dfrac{1\\ \\mathrm{cm}}{\\sqrt{12}} \\approx 0{,}3\\ \\mathrm{cm}$",
+      "$u(i) = \\dfrac{u(\\bar{L})}{10}$"
+     ],
+     "explication": "1. **$L$** : série de mesures répétées : type A, $u(\\bar{L}) = \\dfrac{s}{\\sqrt{n}}$ avec $n = 8$.\n2. **$a$** : précision $\\pm\\, a$ donnée par le fabricant : type B, divisée par $\\sqrt{3}$.\n3. **$D$** : une seule lecture sur un appareil gradué : type B, graduation divisée par $\\sqrt{12}$, soit $0{,}003\\ \\mathrm{m}$.\n4. **$i$** : $i$ est $L$ divisée par le nombre exact $10$ : son incertitude est aussi divisée par $10$.\n\n::: resultat\n$L$ → type A ; $a$ → $\\dfrac{0{,}005}{\\sqrt{3}}$ ; $D$ → $\\dfrac{1\\ \\mathrm{cm}}{\\sqrt{12}}$ ; $i$ → $\\dfrac{u(\\bar{L})}{10}$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $\\sqrt{12}$ pour une précision donnée par le fabricant, ou $\\sqrt{3}$ pour une graduation. Le facteur $10$ de $i = \\dfrac{L}{10}$ est un nombre exact : il n'apporte aucune incertitude.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Incertitude sur l'interfrange",
+     "partie": "L’incertitude-type",
+     "enonce": "La calculatrice donne, pour les huit mesures retenues, un écart-type $s = 0{,}41\\ \\mathrm{mm}$. Quelle est l'incertitude-type sur l'interfrange $i$, arrondie par excès ?",
+     "choix": [
+      "$0{,}015\\ \\mathrm{mm}$",
+      "$0{,}15\\ \\mathrm{mm}$",
+      "$0{,}041\\ \\mathrm{mm}$",
+      "$0{,}0051\\ \\mathrm{mm}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Incertitude sur $\\bar{L}$** : type A, $u(\\bar{L}) = \\dfrac{0{,}41}{\\sqrt{8}} \\approx 0{,}145\\ \\mathrm{mm}$.\n2. **Incertitude sur $i$** : $u(i) = \\dfrac{u(\\bar{L})}{10} \\approx 0{,}0145\\ \\mathrm{mm}$.\n3. **Arrondi par excès** : $u(i) = 0{,}015\\ \\mathrm{mm}$.\n4. **Intérêt de la méthode** : mesurer dix interfranges d'un coup divise l'incertitude sur $i$ par $10$ par rapport à une mesure de lecture équivalente sur un seul interfrange.\n\n::: resultat\n$u(i) \\approx 0{,}015\\ \\mathrm{mm}$, pour $i = 4{,}745\\ \\mathrm{mm}$.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $10$ ($0{,}15$, qui est $u(\\bar{L})$), diviser $s$ par $10$ sans le diviser par $\\sqrt{8}$ ($0{,}041$), ou diviser par $8$ au lieu de $\\sqrt{8}$ ($0{,}0051$).\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Longueur d'onde",
+     "partie": "Incertitude-type composée",
+     "enonce": "Calculer la longueur d'onde $\\lambda = \\dfrac{a\\,i}{D}$, en nanomètres, avec $i = 4{,}745\\ \\mathrm{mm}$.",
+     "nature": "nombre",
+     "reponses": [
+      "633"
+     ],
+     "placeholder": "en nm",
+     "tolerance": 1,
+     "explication": "1. **Unités** : $a = 0{,}200 \\times 10^{-3}\\ \\mathrm{m}$, $i = 4{,}745 \\times 10^{-3}\\ \\mathrm{m}$, $D = 1{,}500\\ \\mathrm{m}$.\n2. **Calcul** : $\\lambda$ $= \\dfrac{0{,}200 \\times 10^{-3} \\times 4{,}745 \\times 10^{-3}}{1{,}500}$ $\\approx 6{,}327 \\times 10^{-7}\\ \\mathrm{m}$.\n3. **Conversion** : $1\\ \\mathrm{nm} = 10^{-9}\\ \\mathrm{m}$, donc $\\lambda \\approx 632{,}7\\ \\mathrm{nm}$, dans le rouge.\n\n::: resultat\n$\\lambda \\approx 633\\ \\mathrm{nm}$ (plus précisément $632{,}7\\ \\mathrm{nm}$ avant l'écriture finale).\n:::\n\n::: attention Erreur fréquente\nUtiliser $L$ au lieu de $i$ (résultat dix fois trop grand, $6\\,327\\ \\mathrm{nm}$) ou oublier de convertir les millimètres en mètres.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Incertitude composée",
+     "partie": "Incertitude-type composée",
+     "enonce": "On retient $u(a) = 0{,}0029\\ \\mathrm{mm}$, $u(i) = 0{,}015\\ \\mathrm{mm}$ et $u(D) = 0{,}003\\ \\mathrm{m}$. Calculer l'incertitude-type $u(\\lambda)$, en nanomètres, à l'aide de la relation fournie : $\\dfrac{u(\\lambda)}{\\lambda}$ $= \\sqrt{\\left(\\dfrac{u(a)}{a}\\right)^2 + \\left(\\dfrac{u(i)}{i}\\right)^2 + \\left(\\dfrac{u(D)}{D}\\right)^2}$.",
+     "nature": "nombre",
+     "reponses": [
+      "9.5"
+     ],
+     "placeholder": "en nm",
+     "tolerance": 0.6,
+     "explication": "1. **Incertitudes relatives** : $\\dfrac{0{,}0029}{0{,}200} = 1{,}45\\ \\%$ ; $\\dfrac{0{,}015}{4{,}745} \\approx 0{,}32\\ \\%$ ; $\\dfrac{0{,}003}{1{,}500} = 0{,}20\\ \\%$.\n2. **Combinaison** : $\\dfrac{u(\\lambda)}{\\lambda}$ $= \\sqrt{1{,}45^2 + 0{,}32^2 + 0{,}20^2}\\ \\%$ $\\approx 1{,}50\\ \\%$.\n3. **Incertitude absolue** : $u(\\lambda) \\approx 0{,}0150 \\times 632{,}7 \\approx 9{,}5\\ \\mathrm{nm}$.\n4. **Source dominante** : l'écart $a$ des fentes ; les mesures de $L$ et de $D$ comptent peu (figure).\n\n::: resultat\n$u(\\lambda) \\approx 9{,}5\\ \\mathrm{nm}$ (environ $10\\ \\mathrm{nm}$ avec un seul chiffre significatif).\n:::\n\n::: attention Erreur fréquente\nAdditionner les incertitudes relatives ($1{,}97\\ \\%$, soit $12{,}4\\ \\mathrm{nm}$) ou répondre l'incertitude relative ($1{,}5\\ \\%$) au lieu de l'incertitude-type en nanomètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/x6_corrige.png",
+      "w": 502,
+      "h": 164
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Écrire le résultat",
+     "partie": "Écrire un résultat",
+     "enonce": "On garde deux chiffres significatifs pour l'incertitude. Quelle écriture du résultat est correcte ?",
+     "choix": [
+      "$\\lambda = (632{,}7 \\pm 9{,}5)\\ \\mathrm{nm}$",
+      "$\\lambda = (632{,}67 \\pm 9{,}5)\\ \\mathrm{nm}$",
+      "$\\lambda = (632{,}7 \\pm 9{,}4)\\ \\mathrm{nm}$",
+      "$\\lambda = (633 \\pm 9{,}47)\\ \\mathrm{nm}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Incertitude** : $u(\\lambda) \\approx 9{,}47\\ \\mathrm{nm}$, arrondie **par excès** à deux chiffres significatifs : $9{,}5\\ \\mathrm{nm}$.\n2. **Valeur** : arrondie à la même décimale, les dixièmes : $632{,}67 \\to 632{,}7\\ \\mathrm{nm}$.\n3. **Écriture** : $\\lambda = (632{,}7 \\pm 9{,}5)\\ \\mathrm{nm}$.\n\n::: resultat\n$\\lambda = (632{,}7 \\pm 9{,}5)\\ \\mathrm{nm}$.\n:::\n\n::: attention Erreur fréquente\nLaisser des décimales en trop sur la valeur ($632{,}67$) ou sur l'incertitude ($9{,}47$), ou arrondir l'incertitude par défaut ($9{,}4$), ce qui la sous-estime.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Comparer à la valeur annoncée",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Le résultat $\\lambda = (632{,}7 \\pm 9{,}5)\\ \\mathrm{nm}$ est compatible avec la longueur d'onde de $650\\ \\mathrm{nm}$ annoncée par le fabricant.",
+     "reponse": true,
+     "explication": "1. **Écart** : $|632{,}7 - 650| = 17{,}3\\ \\mathrm{nm}$.\n2. **Écart normalisé** : $z = \\dfrac{17{,}3}{9{,}5} \\approx 1{,}8$.\n3. **Conclusion** : $z \\le 2$ : la valeur annoncée se trouve dans l'intervalle $632{,}7 \\pm 2 \\times 9{,}5$, de $613{,}7$ à $651{,}7\\ \\mathrm{nm}$ (figure). Le résultat est compatible, mais de justesse.\n\n::: resultat\nVrai : $z \\approx 1{,}8 \\le 2$.\n:::\n\n::: attention Erreur fréquente\nConclure « non compatible » parce que $633 \\ne 650$ : deux valeurs ne sont jamais rigoureusement égales ; c'est l'écart rapporté à l'incertitude qui compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/x8_corrige.png",
+      "w": 467,
+      "h": 158
+     }
+    },
+    {
+     "id": "x9",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Améliorer la mesure",
+     "partie": "Comparer à une valeur de référence",
+     "enonce": "Les élèves veulent une conclusion plus nette. Quelles affirmations sont exactes ?",
+     "choix": [
+      "La contribution dominante à $u(\\lambda)$ vient de l'écart $a$ des fentes.",
+      "Doubler le nombre de mesures de $L$ réduirait nettement $u(\\lambda)$.",
+      "Des fentes dont l'écart est connu à $\\pm\\, 0{,}001\\ \\mathrm{mm}$ réduiraient nettement $u(\\lambda)$.",
+      "Si $u(\\lambda)$ était divisée par $3$ sans que $\\lambda$ change, le résultat deviendrait incompatible avec $650\\ \\mathrm{nm}$.",
+      "Une erreur systématique sur $D$ apparaîtrait dans l'écart-type des mesures de $L$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Contribution dominante** : exact ; $1{,}45\\ \\%$ pour $a$, contre $0{,}32\\ \\%$ pour $i$ et $0{,}20\\ \\%$ pour $D$.\n2. **Plus de mesures de $L$** : faux ; seule la petite contribution de $i$ diminuerait, et $u(\\lambda)$ resterait voisine de $9{,}4\\ \\mathrm{nm}$.\n3. **Fentes plus précises** : exact ; avec $\\pm\\, 0{,}001\\ \\mathrm{mm}$, $\\dfrac{u(a)}{a} \\approx 0{,}29\\ \\%$ et $u(\\lambda)$ tomberait vers $3\\ \\mathrm{nm}$.\n4. **Incertitude divisée par $3$** : exact ; $z = \\dfrac{17{,}3}{9{,}47 / 3} \\approx 5{,}5 > 2$ (figure) : il faudrait alors chercher une erreur systématique, ou douter de la valeur annoncée.\n5. **Erreur sur $D$** : faux ; une erreur sur $D$ décale le résultat sans disperser les mesures de $L$ : l'écart-type ne la révèle pas.\n\n::: resultat\nExactes : $a$ domine ; des fentes plus précises réduiraient nettement $u(\\lambda)$ ; avec une incertitude trois fois plus petite, $z \\approx 5{,}5$ et le résultat ne serait plus compatible.\n:::\n\n::: attention Erreur fréquente\nMultiplier les mesures de la grandeur la mieux connue : pour améliorer un résultat, on agit sur la **source dominante** d'incertitude.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/458/x9_corrige.png",
+      "w": 464,
+      "h": 154
+     }
+    }
+   ]
+  }
+ ]
+}

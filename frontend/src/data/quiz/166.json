@@ -1,0 +1,555 @@
+{
+ "notion": 166,
+ "titre": "Utiliser les notions de multiple, diviseur et de nombre premier",
+ "parties": [
+  "Multiples et diviseurs",
+  "Nombres pairs et impairs",
+  "Pour aller plus loin : nombres premiers",
+  "Applications",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Multiples, diviseurs et parité",
+   "intro": "Un critère de divisibilité, une division euclidienne, les diviseurs de 196, la parité d'expressions, une démonstration.",
+   "duree": 8,
+   "parties": [
+    "Multiples et diviseurs",
+    "Nombres pairs et impairs"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un multiple de 9",
+     "partie": "Multiples et diviseurs",
+     "enonce": "Lequel de ces nombres est un multiple de $9$ ?",
+     "choix": [
+      "$5\\,271$",
+      "$4\\,815$",
+      "$6\\,344$",
+      "$4\\,409$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Critère** : un entier est divisible par $9$ lorsque la somme de ses chiffres l'est.\n2. **Sommes des chiffres** : $5 + 2 + 7 + 1 = 15$ ; $4 + 8 + 1 + 5 = 18$ ; $6 + 3 + 4 + 4 = 17$ ; $4 + 4 + 0 + 9 = 17$ (figure).\n3. **Conclusion** : seule la somme $18 = 9 \\times 2$ est un multiple de $9$ ; on vérifie : $4\\,815 = 9 \\times 535$.\n\n::: resultat\n$4\\,815 = 9 \\times 535$ est un multiple de $9$.\n:::\n\n::: attention Erreur fréquente\nConfondre les critères de $3$ et de $9$ : $5\\,271$ est divisible par $3$ (somme $15$), mais pas par $9$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/a1_corrige.png",
+      "w": 385,
+      "h": 175
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une division euclidienne",
+     "partie": "Multiples et diviseurs",
+     "enonce": "On a $247 = 15 \\times 15 + 22$. Dans la division euclidienne de $247$ par $15$, le quotient vaut donc $15$ et le reste $22$.",
+     "reponse": false,
+     "explication": "1. **Condition sur le reste** : dans $a = bq + r$, le reste doit vérifier $0 \\le r \\lt b$, ici $r \\lt 15$.\n2. **Contrôle** : $22 \\ge 15$ : l'égalité est juste, mais ce n'est pas la division euclidienne ; on peut encore former un groupe de $15$.\n3. **Correction** : $247 = 15 \\times 16 + 7$, avec $0 \\le 7 \\lt 15$ (figure).\n\n::: resultat\nFaux : le quotient vaut $16$ et le reste $7$.\n:::\n\n::: attention Erreur fréquente\nSe contenter d'une égalité juste : il faut aussi vérifier que le reste est strictement inférieur au diviseur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/a2_corrige.png",
+      "w": 381,
+      "h": 158
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Les diviseurs de 196",
+     "partie": "Multiples et diviseurs",
+     "enonce": "Combien l'entier $196$ a-t-il de diviseurs positifs ?",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "nombre de diviseurs",
+     "explication": "1. **Produits égaux à $196$** : $1 \\times 196$, $2 \\times 98$, $4 \\times 49$, $7 \\times 28$, $14 \\times 14$ ; on s'arrête quand les deux facteurs se rejoignent (figure).\n2. **Diviseurs** : $1$, $2$, $4$, $7$, $14$, $28$, $49$, $98$, $196$ ; $3$, $5$, $6$, $8$… ne divisent pas $196$.\n3. **Comptage** : $4$ paires de diviseurs différents, plus $14$, compté une seule fois : $9$ diviseurs.\n\n::: resultat\n$196$ a $9$ diviseurs positifs.\n:::\n\n::: attention Erreur fréquente\nCompter $14$ deux fois dans $14 \\times 14$ (on trouverait $10$) : $196 = 14^{2}$ est un carré, son nombre de diviseurs est impair.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/a3_corrige.png",
+      "w": 372,
+      "h": 179
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Parité d'expressions",
+     "partie": "Nombres pairs et impairs",
+     "enonce": "Pour tout entier $n$, associer chaque nombre à sa nature.",
+     "gauche": [
+      "$4n + 2$",
+      "$(2n + 1)^{2}$",
+      "$n + 5$",
+      "$(2n)^{2}$"
+     ],
+     "droite": [
+      "Toujours pair, jamais multiple de $4$",
+      "Toujours impair",
+      "Pair ou impair selon $n$",
+      "Toujours multiple de $4$"
+     ],
+     "explication": "1. **$4n + 2 = 2(2n + 1)$** : c'est un nombre pair ; mais sa division par $4$ laisse le reste $2$ : jamais un multiple de $4$.\n2. **$(2n + 1)^{2}$** : carré d'un nombre impair, donc impair : $4n^{2} + 4n + 1 = 2(2n^{2} + 2n) + 1$.\n3. **$n + 5$** : pour $n = 0$ on obtient $5$, impair ; pour $n = 1$, $6$, pair : cela dépend de $n$ (figure).\n4. **$(2n)^{2} = 4n^{2}$** : multiple de $4$ pour tout entier $n$.\n\n::: resultat\n$4n + 2$ : pair, jamais multiple de $4$ ; $(2n + 1)^{2}$ : impair ; $n + 5$ : selon $n$ ; $(2n)^{2}$ : multiple de $4$.\n:::\n\n::: attention Erreur fréquente\nConclure à partir d'une seule valeur : $n + 5$ est impair pour $n = 0$, mais pair pour $n = 1$ ; une propriété vraie « pour tout $n$ » se démontre en calculant avec la lettre $n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/a4_corrige.png",
+      "w": 338,
+      "h": 206
+     }
+    },
+    {
+     "id": "a5",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Une démonstration sur les impairs",
+     "partie": "Nombres pairs et impairs",
+     "enonce": "Remettre dans l'ordre les étapes de la démonstration : « si $n$ est impair, alors $n^{2} - 1$ est un multiple de $8$ ».",
+     "etapes": [
+      "Écrire $n = 2k + 1$ avec $k$ entier",
+      "Développer : $n^{2} - 1 = 4k^{2} + 4k$",
+      "Factoriser : $n^{2} - 1 = 4k(k + 1)$",
+      "Remarquer que $k(k + 1)$, produit de deux entiers consécutifs, est pair : $k(k + 1) = 2k'$",
+      "Conclure : $n^{2} - 1 = 8k'$ avec $k'$ entier"
+     ],
+     "explication": "1. **Hypothèse** : $n$ impair s'écrit $n = 2k + 1$, avec $k$ entier.\n2. **Calcul** : $n^{2} - 1 = 4k^{2} + 4k + 1 - 1$ $= 4k(k + 1)$.\n3. **Parité** : parmi $k$ et $k + 1$, l'un est pair : $k(k + 1) = 2k'$ avec $k'$ entier, donc $n^{2} - 1 = 4 \\times 2k' = 8k'$.\n4. **Contrôle** : $3^{2} - 1 = 8$, $5^{2} - 1 = 24 = 8 \\times 3$, $7^{2} - 1 = 48 = 8 \\times 6$ (figure).\n\n::: resultat\n$n^{2} - 1 = 8k'$ avec $k'$ entier : c'est un multiple de $8$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $4k(k + 1)$ et conclure « multiple de $4$ » : il faut encore utiliser que $k(k + 1)$ est pair pour obtenir le facteur $8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/a5_corrige.png",
+      "w": 351,
+      "h": 138
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Nombres premiers et applications",
+   "intro": "Reconnaître un nombre premier, le cas de 2, décomposer 1 176, simplifier une fraction, deux arroseurs automatiques.",
+   "duree": 8,
+   "parties": [
+    "Pour aller plus loin : nombres premiers",
+    "Applications"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître un nombre premier",
+     "partie": "Pour aller plus loin : nombres premiers",
+     "enonce": "Lequel de ces nombres est premier ?",
+     "choix": [
+      "$119$",
+      "$133$",
+      "$127$",
+      "$143$"
+     ],
+     "bonne": 2,
+     "explication": "1. **Méthode** : on teste les nombres premiers $p$ tels que $p^{2} \\le 127$ : $2$, $3$, $5$, $7$ et $11$, car $13^{2} = 169 \\gt 127$.\n2. **Divisions** : $127$ est impair, $1 + 2 + 7 = 10$ n'est pas un multiple de $3$, il ne se termine ni par $0$ ni par $5$, $127 = 7 \\times 18 + 1$ et $127 = 11 \\times 11 + 6$ : aucun ne divise $127$ (figure).\n3. **Les autres** : $119 = 7 \\times 17$, $133 = 7 \\times 19$ et $143 = 11 \\times 13$ ne sont pas premiers.\n\n::: resultat\n$127$ est premier.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un nombre impair qui n'est divisible ni par $3$ ni par $5$ est premier : $119$, $133$ et $143$ ne le sont pas, ils sont divisibles par $7$ ou par $11$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/b1_corrige.png",
+      "w": 326,
+      "h": 132
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Somme de deux nombres premiers",
+     "partie": "Pour aller plus loin : nombres premiers",
+     "enonce": "La somme de deux nombres premiers est toujours paire.",
+     "reponse": false,
+     "explication": "1. **Cas de deux premiers impairs** : leur somme est paire, car impair $+$ impair $=$ pair : $3 + 5 = 8$, $7 + 11 = 18$.\n2. **Le cas de $2$** : $2$ est le seul nombre premier pair ; $2 + 3 = 5$ est impair (figure).\n3. **Conclusion** : un seul contre-exemple suffit : l'affirmation est fausse.\n\n::: resultat\nFaux : $2 + 3 = 5$ est impair.\n:::\n\n::: attention Erreur fréquente\nOublier que $2$ est premier : « premier » ne veut pas dire « impair ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/b2_corrige.png",
+      "w": 321,
+      "h": 154
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Décomposer 1 176",
+     "partie": "Pour aller plus loin : nombres premiers",
+     "enonce": "On décompose $1\\,176$ en produit de facteurs premiers : $1\\,176 = 2^{a} \\times 3 \\times 7^{2}$. Quelle est la valeur de l'exposant $a$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "exposant a",
+     "explication": "1. **Divisions par $2$** : $1\\,176 = 2 \\times 588 = 2^{2} \\times 294$ $= 2^{3} \\times 147$, et $147$ est impair (figure).\n2. **Suite** : $147 = 3 \\times 49 = 3 \\times 7^{2}$.\n3. **Décomposition** : $1\\,176 = 2^{3} \\times 3 \\times 7^{2}$ ; contrôle : $8 \\times 3 \\times 49 = 1\\,176$.\n\n::: resultat\n$a = 3$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $2^{8}$ parce que $1\\,176 = 8 \\times 147$ : $8$ n'est pas premier, $8 = 2^{3}$, et l'exposant vaut $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/b3_corrige.png",
+      "w": 324,
+      "h": 170
+     }
+    },
+    {
+     "id": "b4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Rendre une fraction irréductible",
+     "partie": "Applications",
+     "enonce": "On veut rendre irréductible la fraction $\\dfrac{330}{462}$. Cocher les affirmations justes.",
+     "choix": [
+      "$330$ et $462$ sont tous deux divisibles par $6$",
+      "$\\dfrac{330}{462} = \\dfrac{55}{77}$, et cette fraction est irréductible",
+      "Le plus grand diviseur commun de $330$ et $462$ est $66$",
+      "$\\dfrac{330}{462} = \\dfrac{5}{7}$",
+      "$\\dfrac{330}{462}$ est un nombre décimal"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Critères** : $330$ et $462$ sont pairs, et $3 + 3 + 0 = 6$, $4 + 6 + 2 = 12$ : ils sont divisibles par $2$ et par $3$, donc par $6$ ; $\\dfrac{330}{462} = \\dfrac{55}{77}$.\n2. **Continuer** : $55 = 5 \\times 11$ et $77 = 7 \\times 11$ : on simplifie encore par $11$ : $\\dfrac{55}{77} = \\dfrac{5}{7}$.\n3. **Décompositions** : $330 = 2 \\times 3 \\times 5 \\times 11$ et $462 = 2 \\times 3 \\times 7 \\times 11$ : facteurs communs $2 \\times 3 \\times 11 = 66$ (figure).\n4. **Nature** : $\\dfrac{5}{7}$ est irréductible et son dénominateur $7$ n'est ni $2$ ni $5$ : ce n'est pas un nombre décimal.\n\n::: resultat\nJustes : divisibles par $6$ ; plus grand diviseur commun $66$ ; $\\dfrac{330}{462} = \\dfrac{5}{7}$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter après une première simplification ($\\dfrac{55}{77}$) : on continue tant qu'il reste un diviseur commun, ici $11$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/b4_corrige.png",
+      "w": 359,
+      "h": 178
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Deux arroseurs automatiques",
+     "partie": "Applications",
+     "enonce": "Dans un jardin, un premier arroseur automatique se déclenche toutes les $18$ minutes et un second toutes les $24$ minutes. Ils viennent de se déclencher ensemble. Au bout de combien de minutes se déclencheront-ils de nouveau ensemble ?",
+     "nature": "nombre",
+     "reponses": [
+      "72"
+     ],
+     "tolerance": 0,
+     "unite": "min",
+     "placeholder": "durée en minutes",
+     "explication": "1. **Modéliser** : le premier se déclenche aux multiples de $18$, le second aux multiples de $24$ : on cherche le plus petit multiple commun.\n2. **Multiples du plus grand** : $24$, $48$, $72$… ; $24 = 18 \\times 1 + 6$ et $48 = 18 \\times 2 + 12$ ne sont pas des multiples de $18$, mais $72 = 18 \\times 4$ en est un (figure).\n3. **Contrôle** : $72 = 24 \\times 3 = 18 \\times 4$.\n\n::: resultat\nIls se déclenchent de nouveau ensemble au bout de $72$ minutes.\n:::\n\n::: attention Erreur fréquente\nCalculer $18 \\times 24 = 432$ : c'est un multiple commun, mais pas le plus petit, car $18$ et $24$ ont le diviseur commun $6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/b5_corrige.png",
+      "w": 346,
+      "h": 180
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Partages, rendez-vous et réflexes",
+   "intro": "Des lots identiques, un faux critère, un programme Python, quatre situations avec 52 et 78, des affirmations pour tout entier.",
+   "duree": 8,
+   "parties": [
+    "Applications",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Des lots identiques",
+     "partie": "Applications",
+     "enonce": "Une association dispose de $132$ crayons et de $88$ gommes. Elle veut composer le plus grand nombre possible de lots identiques en utilisant tout le matériel. Combien de lots ?",
+     "choix": [
+      "$44$",
+      "$22$",
+      "$264$",
+      "$11$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Modéliser** : le nombre de lots doit diviser $132$ et $88$ ; on veut le plus grand : c'est le plus grand diviseur commun.\n2. **Algorithme d'Euclide** : $132 = 88 \\times 1 + 44$, puis $88 = 44 \\times 2 + 0$ : le dernier reste non nul est $44$ (figure).\n3. **Contenu d'un lot** : $132 = 44 \\times 3$ et $88 = 44 \\times 2$ : chaque lot contient $3$ crayons et $2$ gommes.\n\n::: resultat\n$44$ lots, chacun de $3$ crayons et $2$ gommes.\n:::\n\n::: attention Erreur fréquente\nDonner un diviseur commun qui n'est pas le plus grand ($22$ ou $11$), ou le plus petit multiple commun ($264$) : pour partager, on cherche un **diviseur** commun, et le plus grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/c1_corrige.png",
+      "w": 334,
+      "h": 172
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Divisible par 4 et par 6",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Un entier divisible par $4$ et par $6$ est toujours divisible par $24$.",
+     "reponse": false,
+     "explication": "1. **Essayer un petit multiple commun** : $12 = 4 \\times 3 = 6 \\times 2$ est divisible par $4$ et par $6$.\n2. **Contre-exemple** : $12$ n'est pas divisible par $24$ ; de même $36$ (figure).\n3. **Explication** : $4 = 2^{2}$ et $6 = 2 \\times 3$ ont le facteur $2$ en commun ; les multiples communs de $4$ et $6$ sont les multiples de $12$, pas de $24$.\n\n::: resultat\nFaux : $12$ est divisible par $4$ et par $6$, mais pas par $24$.\n:::\n\n::: attention Erreur fréquente\nMultiplier les deux diviseurs ($4 \\times 6 = 24$) : cela ne marche que s'ils n'ont aucun diviseur commun autre que $1$, comme $3$ et $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/c2_corrige.png",
+      "w": 345,
+      "h": 185
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un multiple en Python",
+     "partie": "Applications",
+     "enonce": "On exécute ce programme.\n\n```python\na = 37\nb = 1000\nm = (b // a) * a\nprint(m)\n```\n\nQuel nombre affiche-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "999"
+     ],
+     "tolerance": 0,
+     "unite": "",
+     "placeholder": "nombre affiché",
+     "explication": "1. **Quotient** : `b // a` est le quotient de la division euclidienne de $1\\,000$ par $37$ : $1\\,000 = 37 \\times 27 + 1$, donc `b // a` vaut $27$.\n2. **Multiple** : `m` vaut $27 \\times 37 = 999$ : c'est le plus grand multiple de $37$ inférieur ou égal à $1\\,000$ (figure).\n3. **Contrôle** : le multiple suivant, $37 \\times 28 = 1\\,036$, dépasse $1\\,000$.\n\n::: resultat\nLe programme affiche $999$.\n:::\n\n::: attention Erreur fréquente\nDonner le quotient $27$ au lieu du multiple $27 \\times 37$, ou confondre `//` (le quotient) et `%` (le reste, ici $1$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/c3_corrige.png",
+      "w": 362,
+      "h": 148
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre situations avec 52 et 78",
+     "partie": "Applications",
+     "enonce": "Les nombres $52$ et $78$ interviennent dans chaque situation. Associer chaque situation à sa réponse.",
+     "gauche": [
+      "Plus grand nombre de paquets identiques faits avec $52$ billes et $78$ calots",
+      "Délai avant que deux alarmes, réglées sur $52$ min et $78$ min, sonnent de nouveau ensemble",
+      "Forme irréductible de $\\dfrac{52}{78}$",
+      "Division euclidienne de $78$ par $52$"
+     ],
+     "droite": [
+      "$26$ paquets",
+      "$156$ minutes",
+      "$\\dfrac{2}{3}$",
+      "$78 = 52 \\times 1 + 26$"
+     ],
+     "explication": "1. **Décompositions** : $52 = 2^{2} \\times 13$ et $78 = 2 \\times 3 \\times 13$ (figure).\n2. **Partage** : plus grand diviseur commun : $2 \\times 13 = 26$ paquets, de $2$ billes et $3$ calots chacun.\n3. **Rendez-vous** : plus petit multiple commun : $78$ n'est pas un multiple de $52$, mais $156 = 78 \\times 2 = 52 \\times 3$ en est un : $156$ minutes.\n4. **Fraction et division** : $\\dfrac{52}{78} = \\dfrac{26 \\times 2}{26 \\times 3} = \\dfrac{2}{3}$ ; $78 = 52 \\times 1 + 26$, avec $26 \\lt 52$.\n\n::: resultat\nPaquets : $26$ ; alarmes : $156$ minutes ; $\\dfrac{2}{3}$ ; $78 = 52 \\times 1 + 26$.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux outils : un **partage** se résout avec le plus grand diviseur commun, un **rendez-vous** avec le plus petit multiple commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/c4_corrige.png",
+      "w": 240,
+      "h": 202
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vrai pour tout entier ?",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Soit $n$ un entier naturel. Cocher les affirmations vraies pour **tout** entier naturel $n$.",
+     "choix": [
+      "$n(n + 1)(n + 2)$ est un multiple de $3$",
+      "$2n + 1$ est un nombre premier",
+      "$n^{2} + 1$ est impair",
+      "$10n + 25$ est un multiple de $5$",
+      "$n^{3} - n$ est pair"
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Trois entiers consécutifs** : le reste de $n$ dans la division par $3$ vaut $0$, $1$ ou $2$ ; alors $n$, $n + 2$ ou $n + 1$ est un multiple de $3$, et le produit aussi.\n2. **Factoriser** : $10n + 25 = 5(2n + 5)$, avec $2n + 5$ entier ; $n^{3} - n = (n - 1)n(n + 1)$ contient deux entiers consécutifs : il est pair.\n3. **Contre-exemples** : pour $n = 4$, $2n + 1 = 9 = 3 \\times 3$ n'est pas premier (pour $n = 0$ non plus : $1$ n'est pas premier) ; pour $n = 1$, $n^{2} + 1 = 2$ est pair (figure).\n\n::: resultat\nVraies pour tout $n$ : $n(n + 1)(n + 2)$ multiple de $3$, $10n + 25$ multiple de $5$, $n^{3} - n$ pair.\n:::\n\n::: attention Erreur fréquente\nValider une affirmation sur quelques exemples : $2n + 1$ est premier pour $n = 1$, $2$, $3$, mais pas pour $n = 4$ ; un seul contre-exemple suffit à la rejeter.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/c5_corrige.png",
+      "w": 394,
+      "h": 206
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : carreler une salle",
+   "intro": "Une épreuve en 8 questions : diviseurs communs, division euclidienne, facteurs premiers, plus grand diviseur commun, damier, programme Python.",
+   "duree": 30,
+   "parties": [
+    "Multiples et diviseurs",
+    "Nombres pairs et impairs",
+    "Pour aller plus loin : nombres premiers",
+    "Applications",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Une salle rectangulaire mesure $390$ cm sur $270$ cm. On veut la carreler avec des dalles **carrées** identiques, sans en couper aucune : le côté $c$ des dalles, en centimètres, est un entier qui doit diviser $390$ et $270$. La figure représente la salle.",
+   "contexte_figure": {
+    "src": "/quiz/166/ex_enonce.png",
+    "w": 409,
+    "h": 270
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un côté qui convient",
+     "partie": "Multiples et diviseurs",
+     "enonce": "Parmi ces côtés de dalle, lequel convient ?",
+     "choix": [
+      "$18$ cm",
+      "$15$ cm",
+      "$45$ cm",
+      "$26$ cm"
+     ],
+     "bonne": 1,
+     "explication": "1. **Condition** : $c$ doit diviser $390$ **et** $270$.\n2. **Tests** : $390 = 15 \\times 26$ et $270 = 15 \\times 18$ : $15$ convient (figure). En revanche $390 = 18 \\times 21 + 12$ et $390 = 45 \\times 8 + 30$, et $270 = 26 \\times 10 + 10$.\n3. **Conclusion** : seules les dalles de $15$ cm tombent juste dans les deux sens.\n\n::: resultat\n$15$ cm : $26$ dalles sur la longueur et $18$ sur la largeur.\n:::\n\n::: attention Erreur fréquente\nVérifier une seule dimension : $18$ cm convient pour la largeur ($270 = 18 \\times 15$), mais pas pour la longueur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x1_corrige.png",
+      "w": 403,
+      "h": 272
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Diviser 390 par 270",
+     "partie": "Multiples et diviseurs",
+     "enonce": "Dans la division euclidienne de $390$ par $270$, le quotient vaut $1$ et le reste $120$.",
+     "reponse": true,
+     "explication": "1. **Calcul** : $270 \\times 1 = 270$ et $390 - 270 = 120$, donc $390 = 270 \\times 1 + 120$.\n2. **Condition** : $0 \\le 120 \\lt 270$ : c'est bien la division euclidienne (figure).\n3. **Conséquence** : le reste n'est pas nul : $390$ n'est pas un multiple de $270$.\n\n::: resultat\nVrai : $390 = 270 \\times 1 + 120$.\n:::\n\n::: attention Erreur fréquente\nOublier de vérifier $0 \\le r \\lt b$ : ici $120 \\lt 270$, la condition est remplie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x2_corrige.png",
+      "w": 366,
+      "h": 113
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Décomposer 270",
+     "partie": "Pour aller plus loin : nombres premiers",
+     "enonce": "Quelle est la décomposition de $270$ en produit de facteurs premiers ?",
+     "choix": [
+      "$2 \\times 3^{3} \\times 5$",
+      "$2 \\times 27 \\times 5$",
+      "$2 \\times 3^{2} \\times 15$",
+      "$3^{3} \\times 10$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Divisions successives** : $270 = 2 \\times 135$, $135 = 3 \\times 45$, $45 = 3 \\times 15$, $15 = 3 \\times 5$ (figure).\n2. **Écriture** : $270 = 2 \\times 3^{3} \\times 5$.\n3. **Les autres écritures** : elles sont justes, mais $27$, $15$ et $10$ ne sont pas premiers.\n\n::: resultat\n$270 = 2 \\times 3^{3} \\times 5$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à un produit juste qui contient des nombres non premiers ($2 \\times 27 \\times 5$) : chaque facteur doit être premier.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x3_corrige.png",
+      "w": 330,
+      "h": 148
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le plus grand côté",
+     "partie": "Applications",
+     "enonce": "Quel est, en centimètres, le plus grand côté possible des dalles ?",
+     "nature": "nombre",
+     "reponses": [
+      "30"
+     ],
+     "tolerance": 0,
+     "unite": "cm",
+     "placeholder": "côté en cm",
+     "explication": "1. **Modéliser** : $c$ divise $390$ et $270$, et on le veut le plus grand possible : c'est le plus grand diviseur commun.\n2. **Décompositions** : $390 = 2 \\times 3 \\times 5 \\times 13$ et $270 = 2 \\times 3^{3} \\times 5$ ; facteurs communs : $2 \\times 3 \\times 5 = 30$ (figure).\n3. **Contrôle** : $390 = 30 \\times 13$ et $270 = 30 \\times 9$.\n\n::: resultat\n$c = 30$ cm.\n:::\n\n::: attention Erreur fréquente\nPrendre le reste $120$ (il ne divise pas $270$) ou le plus petit multiple commun : le côté d'une dalle est un **diviseur** commun, forcément inférieur ou égal à $270$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x4_corrige.png",
+      "w": 308,
+      "h": 156
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Le nombre de dalles",
+     "partie": "Applications",
+     "enonce": "Combien de dalles de $30$ cm de côté faut-il pour carreler la salle ?",
+     "choix": [
+      "$117$",
+      "$22$",
+      "$108$",
+      "$130$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Longueur** : $390 = 30 \\times 13$ : $13$ dalles par rangée.\n2. **Largeur** : $270 = 30 \\times 9$ : $9$ rangées (figure).\n3. **Total** : $13 \\times 9 = 117$ dalles ; contrôle par les aires : $390 \\times 270 = 105\\,300$ et $105\\,300 \\div 900 = 117$.\n\n::: resultat\nIl faut $117$ dalles.\n:::\n\n::: attention Erreur fréquente\nAdditionner $13 + 9 = 22$ : dans un rectangle, on multiplie le nombre de dalles d'une rangée par le nombre de rangées.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x5_corrige.png",
+      "w": 420,
+      "h": 300
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un carrelage en damier",
+     "partie": "Nombres pairs et impairs",
+     "enonce": "Le carreleur pose ces $117$ dalles en damier : les couleurs noire et blanche alternent dans chaque rangée et dans chaque colonne. Cocher les affirmations justes.",
+     "choix": [
+      "$117$ est impair, car c'est le produit de deux nombres impairs",
+      "Il y a autant de dalles noires que de blanches",
+      "Dans chaque rangée de $13$ dalles, la première et la dernière ont la même couleur",
+      "Avec des dalles de $15$ cm ($26$ par rangée, $18$ rangées), il y aurait autant de noires que de blanches",
+      "$13 + 9$ est impair"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Produit** : $13 = 2 \\times 6 + 1$ et $9 = 2 \\times 4 + 1$ ; impair $\\times$ impair $=$ impair : $117$ est impair et ne se partage pas en deux moitiés égales ; il y a $59$ dalles d'une couleur et $58$ de l'autre (figure).\n2. **Une rangée** : les couleurs alternent ; les dalles n° $1$, $3$, $5$, …, $13$ ont la même couleur, car $13$ est impair.\n3. **Dalles de 15 cm** : chaque rangée compte $26$ dalles, nombre pair : $13$ noires et $13$ blanches par rangée, donc autant de noires que de blanches au total.\n4. **Somme** : $13 + 9 = 22$ : impair $+$ impair $=$ pair.\n\n::: resultat\nJustes : $117$ est impair ; première et dernière dalles d'une rangée de même couleur ; égalité avec des dalles de $15$ cm.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un damier compte toujours autant de cases de chaque couleur : c'est vrai seulement quand le nombre total de cases est pair.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x6_corrige.png",
+      "w": 378,
+      "h": 244
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Le programme d'Euclide",
+     "partie": "Applications",
+     "enonce": "On exécute ce programme.\n\n```python\na = 390\nb = 270\nwhile b != 0:\n    a, b = b, a % b\nprint(a)\n```\n\nQu'affiche-t-il, et que représente ce nombre ?",
+     "choix": [
+      "$30$ : le plus grand diviseur commun de $390$ et $270$",
+      "$0$ : le dernier reste calculé",
+      "$3\\,510$ : le plus petit multiple commun de $390$ et $270$",
+      "$120$ : le reste de la division de $390$ par $270$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le principe** : à chaque tour, on remplace $(a\\,;b)$ par $(b\\,;r)$, où $r$ est le reste de la division de $a$ par $b$ (`a % b`) : c'est l'algorithme d'Euclide.\n2. **Les tours** : $(390\\,;270) \\to (270\\,;120) \\to (120\\,;30) \\to (30\\,;0)$ (figure).\n3. **Arrêt** : quand `b` vaut $0$, `a` contient le dernier reste non nul : $30$.\n\n::: resultat\nLe programme affiche $30$, le plus grand diviseur commun de $390$ et $270$.\n:::\n\n::: attention Erreur fréquente\nCroire que le programme affiche le dernier reste calculé, $0$ : la boucle s'arrête quand `b` est nul, et c'est `a`, le reste précédent, qui est affiché.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x7_corrige.png",
+      "w": 313,
+      "h": 178
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Une seconde salle",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Pour une seconde salle de $420$ cm sur $285$ cm, un élève affirme : « des dalles de $30$ cm conviennent, car $420 = 30 \\times 14$ et $285 = 30 \\times 9{,}5$ ». Qu'en penser ?",
+     "choix": [
+      "Il a tort : $9{,}5$ n'est pas entier, donc $30$ ne divise pas $285$",
+      "Il a raison, car $30$ divise $420$",
+      "Il a raison : l'égalité $285 = 30 \\times 9{,}5$ est exacte",
+      "Il a tort, car $285$ n'est pas un nombre premier"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : $30$ divise $285$ s'il existe un **entier** $k$ tel que $285 = 30 \\times k$.\n2. **Test** : $285 = 30 \\times 9 + 15$ : le reste n'est pas nul, $30$ ne divise pas $285$ ; la dernière rangée devrait être coupée (figure).\n3. **Le bon choix** : $420 = 2^{2} \\times 3 \\times 5 \\times 7$ et $285 = 3 \\times 5 \\times 19$ : le plus grand côté possible est $3 \\times 5 = 15$ cm ($28$ dalles sur $19$ rangées).\n\n::: resultat\nL'élève a tort : $30$ ne divise pas $285$ ; pour cette salle, des dalles de $15$ cm conviennent.\n:::\n\n::: attention Erreur fréquente\nAccepter une écriture $a = b \\times k$ avec $k$ décimal : pour parler de multiple et de diviseur, le facteur $k$ doit être un **entier**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/166/x8_corrige.png",
+      "w": 420,
+      "h": 323
+     }
+    }
+   ]
+  }
+ ]
+}

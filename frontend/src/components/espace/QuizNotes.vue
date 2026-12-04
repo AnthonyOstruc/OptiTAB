@@ -26,15 +26,15 @@
             <span class="qn-texte">
               <span class="qn-titre">{{ c.titre }}</span>
               <span class="qn-meta">
-                <span class="qn-pastilles" role="img" :aria-label="`${nbFaits(c)} quiz faits sur ${QUIZ_PAR_CHAPITRE}`">
+                <span class="qn-pastilles" role="img" :aria-label="`${nbFaits(c)} quiz faits sur ${numerosQuiz(c.id).length}`">
                   <i
-                    v-for="n in QUIZ_PAR_CHAPITRE"
+                    v-for="n in numerosQuiz(c.id)"
                     :key="n"
                     :class="['qn-pastille', pastille(c, n)]"
                     :title="infoQuiz(c, n)"
                   ></i>
                 </span>
-                <span>{{ nbFaits(c) }}/{{ QUIZ_PAR_CHAPITRE }} · {{ depuis(c.quiz.quand) }}</span>
+                <span>{{ nbFaits(c) }}/{{ numerosQuiz(c.id).length }} · {{ depuis(c.quiz.quand) }}</span>
               </span>
               <span v-if="c.quiz.a_revoir?.length" class="qn-revoir">
                 <span class="qn-revoir__txt" v-html="`À revoir : ${inline(c.quiz.a_revoir[0])}`"></span>
@@ -57,7 +57,7 @@
         </template>
         <template v-else>
           <strong>Teste-toi en 5 minutes</strong>
-          <span>3 quiz de 5 questions et une épreuve de synthèse par chapitre, corrigés tout de suite, notés sur 20.</span>
+          <span>{{ nbQuizCourts }} quiz de 5 questions{{ avecEpreuve ? ' et une épreuve de synthèse' : '' }} par chapitre, corrigés tout de suite, notés sur 20.</span>
           <router-link v-if="suggestion" :to="chapitreLink(suggestion.id, 'quiz')" class="es-btn es-btn--sm es-btn--green qn-vide__btn">
             Quiz : {{ suggestion.titre }}
           </router-link>
@@ -75,7 +75,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { BoltIcon, ChevronRightIcon, DocumentChartBarIcon } from '@heroicons/vue/24/outline'
-import { QUIZ_PAR_CHAPITRE, aUnQuiz } from '@/data/quiz'
+import { EPREUVE_NUMERO, aUnQuiz, aUneEpreuve, numerosQuiz } from '@/data/quiz'
 import { chapitreLink } from '@/config/espace'
 import { depuis } from '@/utils/espaceFormat'
 import { renderInline } from '@/utils/optitabDoc'
@@ -83,7 +83,7 @@ import { typesetElements } from '@/utils/scientificRenderer'
 
 // Notes des quiz de chapitre (tableau de bord élève, suivi parent et professeur) :
 // dernière note de chaque chapitre (moyenne de ses quiz passés, comme au bulletin),
-// une pastille par quiz (1, 2, 3, épreuve), la première partie à revoir.
+// une pastille par quiz (1, 2, 3 ou 1, 2 de la 6e au CE1, puis l'épreuve sauf du CM2 au CE1), la première partie à revoir.
 const props = defineProps({
   chapitres: { type: Array, default: () => [] },
   parent: { type: Boolean, default: false },
@@ -103,6 +103,9 @@ const avecQuiz = computed(() => props.chapitres.filter((c) => aUnQuiz(c.id)))
 const suggestion = computed(() => avecQuiz.value.find((c) => String(c.id) === String(props.prefere)) || avecQuiz.value[0] || null)
 // Carte cachée tant qu'aucun chapitre de la classe n'a de quiz
 const visible = computed(() => notes.value.length > 0 || (!props.parent && avecQuiz.value.length > 0))
+// Quiz de cours par chapitre (sans l'épreuve) : 3, ou 2 de la 6e au CE1 ; épreuve sauf du CM2 au CE1
+const nbQuizCourts = computed(() => numerosQuiz(suggestion.value?.id).filter((n) => n !== EPREUVE_NUMERO).length)
+const avecEpreuve = computed(() => aUneEpreuve(suggestion.value?.id))
 
 const virgule = (n) => (Math.round(n * 10) / 10).toLocaleString('fr-FR', { maximumFractionDigits: 1 })
 // Mêmes seuils que le bulletin et l'onglet Quiz : 14 et 10
@@ -119,7 +122,7 @@ function pastille(c, n) {
   return 'qn-pastille--vide'
 }
 function infoQuiz(c, n) {
-  const nom = n === QUIZ_PAR_CHAPITRE ? 'Épreuve de synthèse' : `Quiz ${n}`
+  const nom = n === EPREUVE_NUMERO ? 'Épreuve de synthèse' : `Quiz ${n}`
   const note = noteQuiz(c, n)
   return note !== null ? `${nom} : ${virgule(note)}/20` : `${nom} : pas encore fait`
 }

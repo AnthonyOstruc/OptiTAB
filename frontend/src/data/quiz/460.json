@@ -1,0 +1,563 @@
+{
+ "notion": 460,
+ "titre": "Nombres complexes",
+ "parties": [
+  "L’ensemble $\\mathbb{C}$ et le plan complexe",
+  "Conjugaison et module",
+  "Nombres complexes de module 1 et trigonométrie",
+  "Forme trigonométrique",
+  "Équations algébriques",
+  "Racines $n$-ièmes",
+  "L’exponentielle complexe",
+  "Nombres complexes et géométrie plane"
+ ],
+ "quiz": [
+  {
+   "titre": "Forme algébrique, conjugué et module",
+   "intro": "Forme algébrique d'un quotient, puissances de i, module d'un quotient, cercles, disques et médiatrices, inégalité triangulaire.",
+   "duree": 8,
+   "parties": [
+    "L’ensemble $\\mathbb{C}$ et le plan complexe",
+    "Conjugaison et module"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Forme algébrique d'un quotient",
+     "partie": "L’ensemble $\\mathbb{C}$ et le plan complexe",
+     "enonce": "Quelle est la forme algébrique de $\\dfrac{1 + 3\\mathrm{i}}{1 + \\mathrm{i}}$ ?",
+     "choix": [
+      "$2 + \\mathrm{i}$",
+      "$-1 + 2\\mathrm{i}$",
+      "$4 + 2\\mathrm{i}$",
+      "$4$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Multiplier par le conjugué du dénominateur** : $\\dfrac{(1 + 3\\mathrm{i})(1 - \\mathrm{i})}{(1 + \\mathrm{i})(1 - \\mathrm{i})}$ ; le dénominateur devient le réel $1^2 + 1^2 = 2$.\n2. **Développer le numérateur** : $(1 + 3\\mathrm{i})(1 - \\mathrm{i})$ $= 1 - \\mathrm{i} + 3\\mathrm{i} - 3\\mathrm{i}^2 = 4 + 2\\mathrm{i}$, d'où le quotient $\\frac{4 + 2\\mathrm{i}}{2} = 2 + \\mathrm{i}$.\n3. **Contrôle** : $(2 + \\mathrm{i})(1 + \\mathrm{i})$ $= 2 + 2\\mathrm{i} + \\mathrm{i} - 1 = 1 + 3\\mathrm{i}$ ; et les modules concordent : $\\frac{\\sqrt{10}}{\\sqrt{2}} = \\sqrt{5} = |2 + \\mathrm{i}|$ (figure).\n\n::: resultat\n$\\dfrac{1 + 3\\mathrm{i}}{1 + \\mathrm{i}} = 2 + \\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nDiviser les parties réelles entre elles et les parties imaginaires entre elles : $\\frac{1}{1} + \\frac{3\\mathrm{i}}{\\mathrm{i}} = 4$. Un quotient ne se calcule pas terme à terme : on multiplie par le conjugué du dénominateur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/a1_corrige.png",
+      "w": 261,
+      "h": 378
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Somme géométrique dans ℂ",
+     "partie": "L’ensemble $\\mathbb{C}$ et le plan complexe",
+     "enonce": "$1 + \\mathrm{i} + \\mathrm{i}^2 + \\mathrm{i}^3 + \\dots + \\mathrm{i}^{10} = \\mathrm{i}$.",
+     "reponse": true,
+     "explication": "1. **Une somme géométrique** de raison $\\mathrm{i} \\ne 1$ : $\\displaystyle\\sum_{k=0}^{10} \\mathrm{i}^k = \\frac{1 - \\mathrm{i}^{11}}{1 - \\mathrm{i}}$.\n2. **Réduire l'exposant modulo $4$** : $11 = 4 \\times 2 + 3$, donc $\\mathrm{i}^{11} = \\mathrm{i}^3 = -\\mathrm{i}$, et la somme vaut $\\frac{1 + \\mathrm{i}}{1 - \\mathrm{i}} = \\frac{(1 + \\mathrm{i})^2}{(1 - \\mathrm{i})(1 + \\mathrm{i})} = \\frac{2\\mathrm{i}}{2} = \\mathrm{i}$.\n3. **Lecture géométrique** : on met bout à bout des pas de longueur $1$ qui tournent chaque fois d'un quart de tour ; les huit premiers ramènent en $O$, et les trois derniers ($1$, $\\mathrm{i}$, $-1$) mènent au point d'affixe $\\mathrm{i}$ (figure).\n\n::: resultat\nVrai : la somme vaut $\\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nCompter $10$ termes au lieu de $11$ : de $\\mathrm{i}^0 = 1$ à $\\mathrm{i}^{10}$, il y en a $11$, d'où $\\mathrm{i}^{11}$ dans la formule. Avec $\\mathrm{i}^{10}$ au numérateur, on trouverait $1 + \\mathrm{i}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/a2_corrige.png",
+      "w": 405,
+      "h": 257
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Module d'un quotient",
+     "partie": "Conjugaison et module",
+     "enonce": "Que vaut le module $\\left|\\dfrac{(5 - 12\\mathrm{i})^2}{(1 + \\mathrm{i})^6}\\right|$ ? (Une fraction s'écrit avec « / ».)",
+     "nature": "nombre",
+     "reponses": [
+      "169/8"
+     ],
+     "tolerance": 0.001,
+     "placeholder": "module",
+     "explication": "1. **Ne rien développer** : le module d'un quotient est le quotient des modules, et le module d'une puissance est la puissance du module.\n2. **Les deux modules** : $|5 - 12\\mathrm{i}| = \\sqrt{25 + 144} = 13$ et $|1 + \\mathrm{i}| = \\sqrt{1 + 1} = \\sqrt{2}$ (figure).\n3. **Le calcul** : $\\dfrac{13^2}{\\sqrt{2}^{\\,6}} = \\dfrac{169}{8} = 21{,}125$.\n\n::: resultat\n$\\left|\\dfrac{(5 - 12\\mathrm{i})^2}{(1 + \\mathrm{i})^6}\\right| = \\dfrac{169}{8}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $|1 + \\mathrm{i}| = 1 + 1 = 2$ : on trouve $\\frac{169}{64}$. Le module de $x + \\mathrm{i}y$ est $\\sqrt{x^2 + y^2}$, jamais $|x| + |y|$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/a3_corrige.png",
+      "w": 339,
+      "h": 306
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Cercles, disques, médiatrices",
+     "partie": "Conjugaison et module",
+     "enonce": "Associer chaque condition sur le complexe $z$ à l'ensemble des points $M(z)$ qu'elle décrit.",
+     "gauche": [
+      "$|z + 1 - 3\\mathrm{i}| = 2$",
+      "$|z + 2\\mathrm{i}| \\lt 3$",
+      "$|z - 2\\mathrm{i}| = |z + 2|$",
+      "$|3z - 6| = 6$"
+     ],
+     "droite": [
+      "le cercle de centre $\\Omega(-1 + 3\\mathrm{i})$ et de rayon $2$",
+      "le disque ouvert de centre $\\Omega(-2\\mathrm{i})$ et de rayon $3$",
+      "la droite d'équation $y = -x$",
+      "le cercle de centre $\\Omega(2)$ et de rayon $2$"
+     ],
+     "explication": "1. **Écrire $|z - a|$** : $|z + 1 - 3\\mathrm{i}| = |z - (-1 + 3\\mathrm{i})|$ est la distance de $M$ au point d'affixe $-1 + 3\\mathrm{i}$ ; de même $|z + 2\\mathrm{i}| = |z - (-2\\mathrm{i})|$, et l'inégalité **stricte** donne un disque ouvert.\n2. **Deux distances égales** : $|z - 2\\mathrm{i}| = |z - (-2)|$ décrit la médiatrice du segment qui joint les points d'affixes $2\\mathrm{i}$ et $-2$ ; elle passe par $O$ (à la distance $2$ des deux) et par leur milieu $-1 + \\mathrm{i}$ : c'est la droite $y = -x$ (figure).\n3. **Mettre le coefficient de $z$ en facteur** : $|3z - 6| = 3\\,|z - 2|$, donc la condition s'écrit $|z - 2| = 2$ : cercle de centre $\\Omega(2)$ et de rayon $2$.\n\n::: resultat\nCercle de centre $-1 + 3\\mathrm{i}$, de rayon $2$ ; disque ouvert de centre $-2\\mathrm{i}$, de rayon $3$ ; droite $y = -x$ ; cercle de centre $2$, de rayon $2$.\n:::\n\n::: attention Erreur fréquente\nLire le centre sans changer de signe : $|z + 1 - 3\\mathrm{i}| = 2$ n'est pas le cercle de centre $1 - 3\\mathrm{i}$, car $z + 1 - 3\\mathrm{i} = z - (-1 + 3\\mathrm{i})$. On écrit toujours $|z - a|$ avant de lire le centre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/a4_corrige.png",
+      "w": 438,
+      "h": 433
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inégalité triangulaire",
+     "partie": "Conjugaison et module",
+     "enonce": "Soit $z$ un complexe tel que $|z| \\le 2$ : son image est dans le disque de la figure. Cocher les affirmations vraies pour **tous** ces complexes $z$.",
+     "figure": {
+      "src": "/quiz/460/a5_enonce.png",
+      "w": 328,
+      "h": 297
+     },
+     "choix": [
+      "$\\operatorname{Re}(z) \\le 1$",
+      "$|z + 3\\mathrm{i}| \\le 5$",
+      "$|z + 3\\mathrm{i}| \\ge 3$",
+      "$|z - 4| \\ge 2$",
+      "$\\left|z^3 - 2\\right| \\le 10$"
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Majorer par l'inégalité triangulaire** : $|z + 3\\mathrm{i}| \\le |z| + |3\\mathrm{i}|$ $\\le 2 + 3 = 5$ (vrai) ; $\\left|z^3 - 2\\right| \\le |z|^3 + 2 \\le 8 + 2 = 10$ (vrai).\n2. **Minorer par la seconde inégalité** : $|z - 4| \\ge |4| - |z| \\ge 4 - 2 = 2$ (vrai) : le point d'affixe $4$ est à la distance $4$ de $O$, et le disque a pour rayon $2$ (figure).\n3. **Contre-exemples** : $z = 2$ donne $\\operatorname{Re}(z) = 2 \\gt 1$ (faux) ; $z = -2\\mathrm{i}$ donne $|z + 3\\mathrm{i}| = |\\mathrm{i}| = 1 \\lt 3$ (faux) : le point d'affixe $-3\\mathrm{i}$ n'est qu'à la distance $1$ du disque.\n\n::: resultat\nJustes : $|z + 3\\mathrm{i}| \\le 5$ ; $|z - 4| \\ge 2$ ; $\\left|z^3 - 2\\right| \\le 10$.\n:::\n\n::: attention Erreur fréquente\nMinorer avec l'inégalité triangulaire « à l'envers » : $|z + 3\\mathrm{i}| \\ge |z| + |3\\mathrm{i}|$ est faux. La minoration correcte est $|z + 3\\mathrm{i}| \\ge |3\\mathrm{i}| - |z| \\ge 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/a5_corrige.png",
+      "w": 333,
+      "h": 335
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Module 1 et forme trigonométrique",
+   "intro": "Forme trigonométrique, exponentielle d'une somme, linéarisation, arguments principaux, angle moitié et formule de Moivre.",
+   "duree": 8,
+   "parties": [
+    "Nombres complexes de module 1 et trigonométrie",
+    "Forme trigonométrique"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Forme trigonométrique",
+     "partie": "Forme trigonométrique",
+     "enonce": "Quelle est la forme trigonométrique de $z = \\sqrt{3} - 3\\mathrm{i}$ ?",
+     "choix": [
+      "$2\\sqrt{3}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/3}$",
+      "$2\\sqrt{3}\\,\\mathrm{e}^{\\mathrm{i}\\pi/3}$",
+      "$2\\sqrt{3}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/6}$",
+      "$12\\,\\mathrm{e}^{-\\mathrm{i}\\pi/3}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le module** : $|z| = \\sqrt{3 + 9} = \\sqrt{12} = 2\\sqrt{3}$.\n2. **Mettre le module en facteur** : $z = 2\\sqrt{3}\\left(\\dfrac{\\sqrt{3}}{2\\sqrt{3}} - \\dfrac{3}{2\\sqrt{3}}\\mathrm{i}\\right)$ $= 2\\sqrt{3}\\left(\\dfrac{1}{2} - \\dfrac{\\sqrt{3}}{2}\\mathrm{i}\\right)$.\n3. **Reconnaître l'angle** : $\\cos\\theta = \\frac{1}{2}$ et $\\sin\\theta = -\\frac{\\sqrt{3}}{2}$ pour $\\theta = -\\frac{\\pi}{3}$ ; le point est sous l'axe réel, à droite de l'axe imaginaire (figure).\n\n::: resultat\n$\\sqrt{3} - 3\\mathrm{i} = 2\\sqrt{3}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/3}$.\n:::\n\n::: attention Erreur fréquente\nÉchanger le cosinus et le sinus : $\\cos\\theta = \\frac{\\sqrt{3}}{2}$ et $\\sin\\theta = -\\frac{1}{2}$ donnent $-\\frac{\\pi}{6}$. C'est la partie **réelle** divisée par le module qui donne $\\cos\\theta$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/b1_corrige.png",
+      "w": 330,
+      "h": 360
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Exponentielle d'une somme",
+     "partie": "Nombres complexes de module 1 et trigonométrie",
+     "enonce": "$\\mathrm{e}^{5\\mathrm{i}\\pi/12} \\times \\mathrm{e}^{\\mathrm{i}\\pi/4} = -\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}\\mathrm{i}$.",
+     "reponse": true,
+     "explication": "1. **Ajouter les angles** : $\\mathrm{e}^{\\mathrm{i}a}\\,\\mathrm{e}^{\\mathrm{i}b} = \\mathrm{e}^{\\mathrm{i}(a + b)}$, et $\\frac{5\\pi}{12} + \\frac{\\pi}{4} = \\frac{5\\pi}{12} + \\frac{3\\pi}{12} = \\frac{8\\pi}{12} = \\frac{2\\pi}{3}$.\n2. **Valeurs remarquables** : $\\mathrm{e}^{2\\mathrm{i}\\pi/3} = \\cos\\frac{2\\pi}{3} + \\mathrm{i}\\sin\\frac{2\\pi}{3}$ $= -\\frac{1}{2} + \\frac{\\sqrt{3}}{2}\\mathrm{i}$.\n3. **Lecture géométrique** : multiplier par $\\mathrm{e}^{\\mathrm{i}\\pi/4}$ fait tourner le point d'affixe $\\mathrm{e}^{5\\mathrm{i}\\pi/12}$ d'un huitième de tour autour de $O$, sans changer sa distance à $O$ (figure).\n\n::: resultat\nVrai : le produit vaut $\\mathrm{e}^{2\\mathrm{i}\\pi/3} = -\\dfrac{1}{2} + \\dfrac{\\sqrt{3}}{2}\\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier les angles au lieu de les ajouter : dans un produit d'exponentielles $\\mathrm{e}^{\\mathrm{i}a}\\,\\mathrm{e}^{\\mathrm{i}b}$, ce sont les arguments qui **s'ajoutent**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/b2_corrige.png",
+      "w": 430,
+      "h": 386
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Linéariser",
+     "partie": "Nombres complexes de module 1 et trigonométrie",
+     "enonce": "Pour tout réel $t$, on écrit $\\cos t\\,\\sin^2 t$ $= \\alpha\\cos t + \\beta\\cos(3t)$, avec $\\alpha$ et $\\beta$ réels. Que vaut $\\beta$ ? (Une fraction s'écrit avec « / ».)",
+     "nature": "nombre",
+     "reponses": [
+      "-1/4"
+     ],
+     "tolerance": 0.001,
+     "placeholder": "β",
+     "explication": "1. **Formules d'Euler** : avec $u = \\mathrm{e}^{\\mathrm{i}t}$ et $v = \\mathrm{e}^{-\\mathrm{i}t}$ (donc $uv = 1$), $\\cos t\\,\\sin^2 t$ $= \\dfrac{u + v}{2} \\times \\dfrac{(u - v)^2}{(2\\mathrm{i})^2}$ $= -\\dfrac{(u + v)(u - v)^2}{8}$.\n2. **Développer** : $(u + v)(u - v)^2$ $= \\left(u^2 - v^2\\right)(u - v)$ $= u^3 + v^3 - uv(u + v)$ $= 2\\cos(3t) - 2\\cos t$ (figure).\n3. **Conclure** : $\\cos t\\,\\sin^2 t = \\dfrac{\\cos t - \\cos(3t)}{4}$, donc $\\alpha = \\frac{1}{4}$ et $\\beta = -\\frac{1}{4}$. Contrôle en $t = \\frac{\\pi}{3}$ : $\\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{8}$ et $\\frac{\\frac{1}{2} - \\cos\\pi}{4} = \\frac{3}{8}$.\n\n::: resultat\n$\\beta = -\\dfrac{1}{4}$ : $\\cos t\\,\\sin^2 t = \\dfrac{\\cos t - \\cos(3t)}{4}$.\n:::\n\n::: attention Erreur fréquente\nOublier que $(2\\mathrm{i})^2 = -4$, et non $4$ : tout le résultat change de signe et l'on trouve $\\beta = \\frac{1}{4}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/b3_corrige.png",
+      "w": 402,
+      "h": 351
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Arguments principaux",
+     "partie": "Forme trigonométrique",
+     "enonce": "Associer chaque complexe à son argument principal, c'est-à-dire à son argument dans $\\left]-\\pi\\,;\\pi\\right]$.",
+     "gauche": [
+      "$(1 - \\mathrm{i})^3$",
+      "$-3\\,\\mathrm{e}^{\\mathrm{i}\\pi/5}$",
+      "$\\dfrac{\\mathrm{i}}{1 - \\mathrm{i}}$",
+      "$1 + \\mathrm{e}^{\\mathrm{i}\\pi/3}$"
+     ],
+     "droite": [
+      "$-\\dfrac{3\\pi}{4}$",
+      "$-\\dfrac{4\\pi}{5}$",
+      "$\\dfrac{3\\pi}{4}$",
+      "$\\dfrac{\\pi}{6}$"
+     ],
+     "explication": "1. **Puissance et quotient** : $1 - \\mathrm{i} = \\sqrt{2}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/4}$, donc $\\arg(1 - \\mathrm{i})^3 \\equiv -\\frac{3\\pi}{4}$ ; et $\\arg\\frac{\\mathrm{i}}{1 - \\mathrm{i}} \\equiv \\frac{\\pi}{2} - \\left(-\\frac{\\pi}{4}\\right) = \\frac{3\\pi}{4}$.\n2. **Un facteur négatif** : $-3\\,\\mathrm{e}^{\\mathrm{i}\\pi/5} = 3\\,\\mathrm{e}^{\\mathrm{i}\\pi}\\,\\mathrm{e}^{\\mathrm{i}\\pi/5} = 3\\,\\mathrm{e}^{6\\mathrm{i}\\pi/5}$, et $\\frac{6\\pi}{5} - 2\\pi = -\\frac{4\\pi}{5}$ appartient à $\\left]-\\pi\\,;\\pi\\right]$.\n3. **Angle moitié** : $1 + \\mathrm{e}^{\\mathrm{i}\\pi/3} = 2\\cos\\frac{\\pi}{6}\\,\\mathrm{e}^{\\mathrm{i}\\pi/6}$ $= \\sqrt{3}\\,\\mathrm{e}^{\\mathrm{i}\\pi/6}$, avec $\\sqrt{3} \\gt 0$ : c'est une forme trigonométrique (figure).\n\n::: resultat\n$-\\dfrac{3\\pi}{4}$ ; $-\\dfrac{4\\pi}{5}$ ; $\\dfrac{3\\pi}{4}$ ; $\\dfrac{\\pi}{6}$.\n:::\n\n::: attention Erreur fréquente\nLire $\\frac{\\pi}{5}$ comme argument de $-3\\,\\mathrm{e}^{\\mathrm{i}\\pi/5}$ : dans $r\\,\\mathrm{e}^{\\mathrm{i}\\theta}$, il faut $r \\gt 0$. Le signe « $-$ » ajoute $\\pi$ à l'argument.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/b4_corrige.png",
+      "w": 358,
+      "h": 384
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Angle moitié, Moivre, sommes",
+     "partie": "Nombres complexes de module 1 et trigonométrie",
+     "enonce": "Cocher les égalités vraies pour **tout** réel $t$ (et, dans la dernière, pour tout entier $n \\ge 1$ et tout réel $t \\not\\equiv 0\\ [2\\pi]$).",
+     "choix": [
+      "$\\mathrm{e}^{\\mathrm{i}t} + \\mathrm{e}^{3\\mathrm{i}t} = 2\\cos t\\,\\mathrm{e}^{2\\mathrm{i}t}$",
+      "$\\sin(4t) - \\sin(2t)$ $= 2\\cos(3t)\\sin t$",
+      "$\\left|1 + \\mathrm{e}^{\\mathrm{i}t}\\right| = 2\\cos\\dfrac{t}{2}$",
+      "$\\cos(3t) = 4\\cos^3 t - 3\\cos t$",
+      "$\\displaystyle\\sum_{k=0}^{n} \\cos(kt) = \\frac{\\sin\\frac{(n + 1)t}{2}}{\\sin\\frac{t}{2}}$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **L'angle moyen** : $\\mathrm{e}^{\\mathrm{i}t} + \\mathrm{e}^{3\\mathrm{i}t} = \\mathrm{e}^{2\\mathrm{i}t}\\left(\\mathrm{e}^{-\\mathrm{i}t} + \\mathrm{e}^{\\mathrm{i}t}\\right)$ $= 2\\cos t\\,\\mathrm{e}^{2\\mathrm{i}t}$ (vrai) ; de même $\\mathrm{e}^{4\\mathrm{i}t} - \\mathrm{e}^{2\\mathrm{i}t} = 2\\mathrm{i}\\sin t\\,\\mathrm{e}^{3\\mathrm{i}t}$, dont la partie imaginaire donne $\\sin(4t) - \\sin(2t)$ $= 2\\sin t\\cos(3t)$ (vrai).\n2. **Module, puis Moivre** : $\\left|1 + \\mathrm{e}^{\\mathrm{i}t}\\right| = 2\\left|\\cos\\frac{t}{2}\\right|$ ; pour $t = \\frac{4\\pi}{3}$, $2\\cos\\frac{2\\pi}{3} = -1 \\lt 0$ ne peut pas être un module (faux). Avec $c = \\cos t$ et $s = \\sin t$, $\\cos(3t) = \\operatorname{Re}(c + \\mathrm{i}s)^3$ $= c^3 - 3cs^2 = 4c^3 - 3c$ (vrai).\n3. **La somme** : le cours donne $\\displaystyle\\sum_{k=0}^{n}\\cos(kt)$ $= \\frac{\\sin\\frac{(n + 1)t}{2}\\cos\\frac{nt}{2}}{\\sin\\frac{t}{2}}$ ; le facteur $\\cos\\frac{nt}{2}$ manque. Pour $n = 1$ et $t = \\frac{\\pi}{2}$ : $1 + 0 = 1$, alors que la formule proposée donne $\\frac{1}{\\sin\\frac{\\pi}{4}} = \\sqrt{2}$ (faux ; figure).\n\n::: resultat\nJustes : $\\mathrm{e}^{\\mathrm{i}t} + \\mathrm{e}^{3\\mathrm{i}t} = 2\\cos t\\,\\mathrm{e}^{2\\mathrm{i}t}$ ; $\\sin(4t) - \\sin(2t)$ $= 2\\cos(3t)\\sin t$ ; $\\cos(3t) = 4\\cos^3 t - 3\\cos t$.\n:::\n\n::: attention Erreur fréquente\nOublier la valeur absolue dans $\\left|1 + \\mathrm{e}^{\\mathrm{i}t}\\right| = 2\\left|\\cos\\frac{t}{2}\\right|$ : $\\cos\\frac{t}{2}$ est négatif, par exemple, pour $t \\in \\left]\\pi\\,;3\\pi\\right[$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/b5_corrige.png",
+      "w": 425,
+      "h": 269
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Équations, racines n-ièmes et géométrie",
+   "intro": "Second degré dans ℂ, racines de l'unité, équation exp(z) = a, racines cubiques et similitude directe.",
+   "duree": 9,
+   "parties": [
+    "Équations algébriques",
+    "Racines $n$-ièmes",
+    "L’exponentielle complexe",
+    "Nombres complexes et géométrie plane"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Second degré à coefficients réels",
+     "partie": "Équations algébriques",
+     "enonce": "Quelles sont les solutions dans $\\mathbb{C}$ de l'équation $z^2 + 4z + 8 = 0$ ?",
+     "choix": [
+      "$-2 - 2\\mathrm{i}$ et $-2 + 2\\mathrm{i}$",
+      "$2 - 2\\mathrm{i}$ et $2 + 2\\mathrm{i}$",
+      "$-2 - 4\\mathrm{i}$ et $-2 + 4\\mathrm{i}$",
+      "aucune, car $\\Delta \\lt 0$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le discriminant** : $\\Delta = 4^2 - 4 \\times 8 = -16 \\lt 0$ : pas de solution réelle, mais deux solutions complexes conjuguées.\n2. **Une racine carrée de $\\Delta$** : $\\delta = 4\\mathrm{i}$, car $(4\\mathrm{i})^2 = -16$ ; d'où $z = \\frac{-4 \\pm 4\\mathrm{i}}{2} = -2 \\pm 2\\mathrm{i}$.\n3. **Contrôle par la somme et le produit** : la somme vaut $-4 = -\\frac{b}{a}$ et le produit $(-2)^2 + 2^2 = 8 = \\frac{c}{a}$ ; les deux points sont symétriques par rapport à l'axe réel (figure).\n\n::: resultat\nLes solutions sont $-2 - 2\\mathrm{i}$ et $-2 + 2\\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nConclure « aucune solution » parce que $\\Delta \\lt 0$ : c'est vrai dans $\\mathbb{R}$, pas dans $\\mathbb{C}$, où $-16$ a deux racines carrées, $4\\mathrm{i}$ et $-4\\mathrm{i}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/c1_corrige.png",
+      "w": 362,
+      "h": 390
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Racines de l'unité",
+     "partie": "Racines $n$-ièmes",
+     "enonce": "L'équation $z^6 = 1$ a exactement deux solutions dans $\\mathbb{C}$.",
+     "reponse": false,
+     "explication": "1. **Le cours** : pour tout entier $n \\ge 1$, $\\mathbb{U}_n$ a exactement $n$ éléments, les complexes $\\mathrm{e}^{2\\mathrm{i}k\\pi/n}$ pour $0 \\le k \\le n - 1$.\n2. **Ici, $n = 6$** : les solutions sont les six complexes $\\mathrm{e}^{\\mathrm{i}k\\pi/3}$, $k \\in \\{0, \\dots, 5\\}$ : $1$, $\\frac{1}{2} \\pm \\frac{\\sqrt{3}}{2}\\mathrm{i}$, $-\\frac{1}{2} \\pm \\frac{\\sqrt{3}}{2}\\mathrm{i}$ et $-1$, sommets d'un hexagone régulier (figure).\n3. **Contrôle** : $\\left(\\mathrm{e}^{\\mathrm{i}\\pi/3}\\right)^6 = \\mathrm{e}^{2\\mathrm{i}\\pi} = 1$, et la somme des six solutions est nulle, comme pour toutes les racines $n$-ièmes de l'unité ($n \\ge 2$).\n\n::: resultat\nFaux : l'équation $z^6 = 1$ a six solutions dans $\\mathbb{C}$ ; seules $1$ et $-1$ sont réelles.\n:::\n\n::: attention Erreur fréquente\nRaisonner comme dans $\\mathbb{R}$, où $x^6 = 1$ n'a que les deux solutions $1$ et $-1$ : dans $\\mathbb{C}$, l'équation $z^n = 1$ en a exactement $n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/c2_corrige.png",
+      "w": 348,
+      "h": 290
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Équation exp(z) = a",
+     "partie": "L’exponentielle complexe",
+     "enonce": "Combien l'équation $\\mathrm{e}^z = -3\\mathrm{i}$ a-t-elle de solutions $z$ dont la partie imaginaire appartient à $[0\\,;20]$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre de solutions",
+     "explication": "1. **Forme trigonométrique du second membre** : $-3\\mathrm{i} = 3\\,\\mathrm{e}^{-\\mathrm{i}\\pi/2}$, avec $3 \\gt 0$.\n2. **Toutes les solutions** : $z = \\ln 3 + \\mathrm{i}\\left(-\\frac{\\pi}{2} + 2k\\pi\\right)$, $k \\in \\mathbb{Z}$ ; leurs images sont alignées sur la droite verticale d'abscisse $\\ln 3$, espacées de $2\\pi$ (figure).\n3. **Compter** : $0 \\le -\\frac{\\pi}{2} + 2k\\pi \\le 20$ équivaut à $\\frac{1}{4} \\le k \\le \\frac{20}{2\\pi} + \\frac{1}{4} \\approx 3{,}43$, donc $k \\in \\{1, 2, 3\\}$ : parties imaginaires $\\frac{3\\pi}{2} \\approx 4{,}7$, $\\frac{7\\pi}{2} \\approx 11{,}0$ et $\\frac{11\\pi}{2} \\approx 17{,}3$.\n\n::: resultat\n$3$ solutions.\n:::\n\n::: attention Erreur fréquente\nOublier que l'exponentielle complexe est $2\\mathrm{i}\\pi$-périodique et ne garder qu'une solution ; ou compter $k = 0$, dont la partie imaginaire $-\\frac{\\pi}{2}$ est négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/c3_corrige.png",
+      "w": 372,
+      "h": 468
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Racines cubiques",
+     "partie": "Racines $n$-ièmes",
+     "enonce": "On résout l'équation $z^3 = 8\\mathrm{i}$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Écrire le second membre sous forme trigonométrique : $8\\mathrm{i} = 8\\,\\mathrm{e}^{\\mathrm{i}\\pi/2}$.",
+      "Trouver une solution : $z_0 = 2\\,\\mathrm{e}^{\\mathrm{i}\\pi/6}$, car $2^3 = 8$ et $3 \\times \\frac{\\pi}{6} = \\frac{\\pi}{2}$.",
+      "Obtenir les autres en ajoutant $\\frac{2\\pi}{3}$ à l'argument : $z_k = 2\\,\\mathrm{e}^{\\mathrm{i}\\left(\\frac{\\pi}{6} + \\frac{2k\\pi}{3}\\right)}$, $k \\in \\{0, 1, 2\\}$.",
+      "Passer en forme algébrique : $\\sqrt{3} + \\mathrm{i}$, $-\\sqrt{3} + \\mathrm{i}$ et $-2\\mathrm{i}$."
+     ],
+     "explication": "1. **Forme trigonométrique** : $8\\mathrm{i}$ a pour module $8$ et pour argument $\\frac{\\pi}{2}$.\n2. **Une solution, puis toutes** : $z_0 = 8^{1/3}\\,\\mathrm{e}^{\\mathrm{i}\\pi/6} = 2\\,\\mathrm{e}^{\\mathrm{i}\\pi/6}$ ; on obtient les autres en multipliant par les racines cubiques de l'unité, c'est-à-dire en ajoutant $\\frac{2\\pi}{3}$ puis $\\frac{4\\pi}{3}$ à l'argument : $\\frac{5\\pi}{6}$ et $\\frac{3\\pi}{2}$.\n3. **Forme algébrique** : $2\\,\\mathrm{e}^{\\mathrm{i}\\pi/6} = \\sqrt{3} + \\mathrm{i}$, $2\\,\\mathrm{e}^{5\\mathrm{i}\\pi/6} = -\\sqrt{3} + \\mathrm{i}$ et $2\\,\\mathrm{e}^{3\\mathrm{i}\\pi/2} = -2\\mathrm{i}$ : un triangle équilatéral inscrit dans le cercle de rayon $2$ (figure). Contrôle : $(-2\\mathrm{i})^3 = -8\\mathrm{i}^3 = 8\\mathrm{i}$.\n\n::: resultat\nLes solutions sont $\\sqrt{3} + \\mathrm{i}$, $-\\sqrt{3} + \\mathrm{i}$ et $-2\\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire les arguments $\\frac{\\pi}{6} + 2k\\pi$ : on ne trouve alors qu'**un** point. L'argument de $z_k$ est $\\frac{\\frac{\\pi}{2} + 2k\\pi}{3} = \\frac{\\pi}{6} + \\frac{2k\\pi}{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/c4_corrige.png",
+      "w": 408,
+      "h": 358
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Similitude directe",
+     "partie": "Nombres complexes et géométrie plane",
+     "enonce": "Soit $f$ l'application du plan complexe définie par $f(z) = (1 - \\mathrm{i})z + 2\\mathrm{i}$ ; on note $M'$ l'image du point $M$ d'affixe $z$. Cocher les affirmations vraies.",
+     "choix": [
+      "$f$ est la rotation de centre $\\Omega(2)$ et d'angle $-\\dfrac{\\pi}{4}$.",
+      "$f$ a un unique point fixe, d'affixe $2$.",
+      "$f$ est la similitude directe de centre $\\Omega(2)$, de rapport $\\sqrt{2}$ et d'angle $-\\dfrac{\\pi}{4}$.",
+      "$f$ transforme le cercle de centre $O$ et de rayon $1$ en le cercle de centre $2\\mathrm{i}$ et de rayon $1$.",
+      "Pour tout point $M \\ne \\Omega$, le triangle $\\Omega MM'$ est rectangle isocèle en $M$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Le point fixe** : $\\omega = (1 - \\mathrm{i})\\omega + 2\\mathrm{i}$ équivaut à $\\mathrm{i}\\omega = 2\\mathrm{i}$, soit $\\omega = 2$ (vrai) ; alors $f(z) - 2 = (1 - \\mathrm{i})(z - 2)$ pour tout $z$.\n2. **Lire $a = 1 - \\mathrm{i} = \\sqrt{2}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/4}$** : rapport $\\sqrt{2}$ et angle $-\\frac{\\pi}{4}$ (vrai) ; ce n'est pas une rotation, car $|a| \\ne 1$ (faux) ; l'image du cercle de centre $O$ et de rayon $1$ est le cercle de centre $f(0) = 2\\mathrm{i}$ et de rayon $\\sqrt{2} \\times 1$ (faux).\n3. **Le triangle** : avec $z' = f(z)$, $z' - z$ $= (1 - \\mathrm{i})(z - 2) - (z - 2)$ $= -\\mathrm{i}(z - 2)$, donc $\\frac{z' - z}{2 - z} = \\mathrm{i}$ : module $1$ et argument $\\frac{\\pi}{2}$, d'où $MM' = M\\Omega$ et un angle droit en $M$ (vrai ; figure).\n\n::: resultat\nJustes : $f$ a un unique point fixe, d'affixe $2$ ; $f$ est la similitude directe de centre $\\Omega(2)$, de rapport $\\sqrt{2}$ et d'angle $-\\dfrac{\\pi}{4}$ ; pour $M \\ne \\Omega$, le triangle $\\Omega MM'$ est rectangle isocèle en $M$.\n:::\n\n::: attention Erreur fréquente\nPrendre toute application $z \\mapsto az + b$ avec $a$ non réel pour une rotation : c'en est une seulement si $|a| = 1$ ; ici $|1 - \\mathrm{i}| = \\sqrt{2}$ agrandit les distances.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/c5_corrige.png",
+      "w": 370,
+      "h": 389
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les racines d'un polynôme de degré 3",
+   "intro": "Une épreuve en 8 questions : une racine évidente, une factorisation, le second degré dans ℂ, des formes trigonométriques, la nature d'un triangle, son cercle circonscrit, une puissance et un bilan.",
+   "duree": 25,
+   "parties": [
+    "Forme trigonométrique",
+    "Équations algébriques",
+    "Racines $n$-ièmes",
+    "Nombres complexes et géométrie plane"
+   ],
+   "contexte": "On considère la fonction polynomiale $P$ définie sur $\\mathbb{C}$ par\n$$P(z) = z^3 + 6z + 20.$$\nDans le plan complexe muni d'un repère orthonormé direct, on note $A$, $B$ et $C$ les points images des trois racines de $P$ : $A$ est sur l'axe réel et $B$ a une ordonnée strictement positive. On note $a$, $b$, $c$ leurs affixes.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une racine évidente",
+     "partie": "Équations algébriques",
+     "enonce": "Parmi les nombres suivants, lequel est une racine de $P$ ?",
+     "choix": [
+      "$-2$",
+      "$2$",
+      "$-1$",
+      "$\\mathrm{i}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Tester chaque candidat** : $P(-2)$ $= (-2)^3 + 6 \\times (-2) + 20$ $= -8 - 12 + 20 = 0$.\n2. **Les autres ne conviennent pas** : $P(2) = 8 + 12 + 20 = 40$, $P(-1) = -1 - 6 + 20 = 13$ et $P(\\mathrm{i}) = \\mathrm{i}^3 + 6\\mathrm{i} + 20 = 20 + 5\\mathrm{i}$ (figure).\n3. **Une seule racine réelle** : pour $x$ réel, $x \\mapsto x^3 + 6x + 20$ est strictement croissante (somme de deux fonctions strictement croissantes et d'une constante) ; elle ne s'annule qu'en $-2$. Les deux autres racines ne sont donc pas réelles.\n\n::: resultat\n$P(-2) = 0$ : $a = -2$ est la racine réelle de $P$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $(-2)^3 = 8$ : on trouve $P(-2) = 16$ et l'on écarte la bonne racine. Une puissance **impaire** d'un nombre négatif est négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x1_corrige.png",
+      "w": 344,
+      "h": 130
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Factoriser par z − a",
+     "partie": "Équations algébriques",
+     "enonce": "Pour tout complexe $z$, $P(z) = (z + 2)\\left(z^2 - 2z + 10\\right)$.",
+     "reponse": true,
+     "explication": "1. **Le théorème de factorisation** : $-2$ est une racine de $P$, donc $P(z) = (z + 2)\\left(z^2 + \\beta z + \\gamma\\right)$ ; en développant, $(z + 2)\\left(z^2 + \\beta z + \\gamma\\right)$ $= z^3 + (\\beta + 2)z^2 + (\\gamma + 2\\beta)z + 2\\gamma$.\n2. **Identifier les coefficients** avec $P(z) = z^3 + 0z^2 + 6z + 20$ : $\\beta + 2 = 0$ et $2\\gamma = 20$ donnent $\\beta = -2$ et $\\gamma = 10$ ; la condition restante est vérifiée : $\\gamma + 2\\beta = 10 - 4 = 6$ (figure).\n3. **Contrôle en un point** : pour $z = 1$, $P(1) = 27$ et $(1 + 2)(1 - 2 + 10) = 3 \\times 9 = 27$.\n\n::: resultat\nVrai : $P(z) = (z + 2)\\left(z^2 - 2z + 10\\right)$ pour tout complexe $z$.\n:::\n\n::: attention Erreur fréquente\nOublier que le coefficient de $z^2$ dans $P$ est **nul** : on écrit $\\beta + 2 = 1$, et le trinôme obtenu est faux. Écrire d'abord $P(z) = z^3 + 0z^2 + 6z + 20$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x2_corrige.png",
+      "w": 392,
+      "h": 175
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Équation du second degré dans ℂ",
+     "partie": "Équations algébriques",
+     "enonce": "Les deux autres racines de $P$ sont les solutions de $z^2 - 2z + 10 = 0$. Elles s'écrivent $1 - \\mathrm{i}\\beta$ et $1 + \\mathrm{i}\\beta$, avec $\\beta$ réel strictement positif. Que vaut $\\beta$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "β",
+     "explication": "1. **Le discriminant** : $\\Delta = (-2)^2 - 4 \\times 1 \\times 10 = -36$ : un réel strictement négatif.\n2. **Une racine carrée de $\\Delta$** : $\\delta = 6\\mathrm{i}$, car $(6\\mathrm{i})^2 = -36$ ; les solutions sont $\\frac{2 - 6\\mathrm{i}}{2} = 1 - 3\\mathrm{i}$ et $\\frac{2 + 6\\mathrm{i}}{2} = 1 + 3\\mathrm{i}$, conjuguées comme il se doit pour des coefficients réels (figure).\n3. **Contrôle par la somme et le produit** : $(1 + 3\\mathrm{i}) + (1 - 3\\mathrm{i}) = 2$ et $(1 + 3\\mathrm{i})(1 - 3\\mathrm{i}) = 1 + 9 = 10$ : ce sont bien $-\\frac{b}{a}$ et $\\frac{c}{a}$ pour $z^2 - 2z + 10$.\n\n::: resultat\n$\\beta = 3$ : les racines de $P$ sont $a = -2$, $b = 1 + 3\\mathrm{i}$ et $c = 1 - 3\\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $2a = 2$ : on obtient $2 \\pm 6\\mathrm{i}$, soit $\\beta = 6$. Contrôler avec le produit : $(2 + 6\\mathrm{i})(2 - 6\\mathrm{i}) = 40 \\ne 10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x3_corrige.png",
+      "w": 320,
+      "h": 374
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Formes trigonométriques",
+     "partie": "Forme trigonométrique",
+     "enonce": "On a donc $a = -2$, $b = 1 + 3\\mathrm{i}$ et $c = 1 - 3\\mathrm{i}$. Associer chaque complexe à sa forme trigonométrique.",
+     "gauche": [
+      "$b - a$",
+      "$c - a$",
+      "$b - c$",
+      "$\\dfrac{c - a}{b - a}$"
+     ],
+     "droite": [
+      "$3\\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\pi/4}$",
+      "$3\\sqrt{2}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/4}$",
+      "$6\\,\\mathrm{e}^{\\mathrm{i}\\pi/2}$",
+      "$\\mathrm{e}^{-\\mathrm{i}\\pi/2}$"
+     ],
+     "explication": "1. **Les différences** : $b - a = 3 + 3\\mathrm{i}$, $c - a = 3 - 3\\mathrm{i}$ et $b - c = 6\\mathrm{i}$ ; ce sont les affixes de $\\overrightarrow{AB}$, $\\overrightarrow{AC}$ et $\\overrightarrow{CB}$.\n2. **Module, puis angle** : $|3 + 3\\mathrm{i}| = \\sqrt{18} = 3\\sqrt{2}$ et $3 + 3\\mathrm{i} = 3\\sqrt{2}\\left(\\frac{\\sqrt{2}}{2} + \\mathrm{i}\\frac{\\sqrt{2}}{2}\\right)$ $= 3\\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\pi/4}$ ; son conjugué $3 - 3\\mathrm{i}$ vaut $3\\sqrt{2}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/4}$, et $6\\mathrm{i} = 6\\,\\mathrm{e}^{\\mathrm{i}\\pi/2}$ (figure).\n3. **Le quotient** : on divise les modules et l'on retranche les arguments : $\\frac{c - a}{b - a} = \\frac{3\\sqrt{2}}{3\\sqrt{2}}\\,\\mathrm{e}^{\\mathrm{i}(-\\pi/4 - \\pi/4)}$ $= \\mathrm{e}^{-\\mathrm{i}\\pi/2} = -\\mathrm{i}$.\n\n::: resultat\n$b - a = 3\\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\pi/4}$ ; $c - a = 3\\sqrt{2}\\,\\mathrm{e}^{-\\mathrm{i}\\pi/4}$ ; $b - c = 6\\,\\mathrm{e}^{\\mathrm{i}\\pi/2}$ ; $\\dfrac{c - a}{b - a} = \\mathrm{e}^{-\\mathrm{i}\\pi/2}$.\n:::\n\n::: attention Erreur fréquente\nRetrancher les arguments dans le mauvais ordre : $\\frac{b - a}{c - a} = \\mathrm{e}^{\\mathrm{i}\\pi/2}$ est l'**inverse** du quotient demandé. L'argument de $\\frac{c - a}{b - a}$ est $\\arg(c - a) - \\arg(b - a)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x4_corrige.png",
+      "w": 398,
+      "h": 450
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Nature d'un triangle",
+     "partie": "Nombres complexes et géométrie plane",
+     "enonce": "Quelle est la nature du triangle $ABC$ ?",
+     "choix": [
+      "rectangle isocèle en $A$",
+      "équilatéral",
+      "rectangle en $B$, non isocèle",
+      "isocèle en $A$, non rectangle"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le quotient** $\\frac{c - a}{b - a} = -\\mathrm{i}$ (question précédente) a pour module $1$ et pour argument $-\\frac{\\pi}{2}$.\n2. **Traduire** : son module est $\\frac{AC}{AB}$, d'où $AC = AB$ ; son argument mesure l'angle $\\left(\\overrightarrow{AB}, \\overrightarrow{AC}\\right) \\equiv -\\frac{\\pi}{2}\\ [2\\pi]$ : l'angle en $A$ est droit (figure).\n3. **Contrôle par les longueurs** : $AB = AC = 3\\sqrt{2}$ et $BC = |b - c| = |6\\mathrm{i}| = 6$ ; Pythagore : $AB^2 + AC^2 = 18 + 18 = 36 = BC^2$.\n\n::: resultat\nLe triangle $ABC$ est rectangle isocèle en $A$.\n:::\n\n::: attention Erreur fréquente\nConclure « équilatéral » dès que $AB = AC$ : il faudrait aussi $BC = AB$, or $BC = 6 \\ne 3\\sqrt{2}$. Un quotient égal à $\\mathrm{e}^{\\pm\\mathrm{i}\\pi/3}$ caractérise l'équilatéral, pas un quotient égal à $-\\mathrm{i}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x5_corrige.png",
+      "w": 286,
+      "h": 377
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Cercle circonscrit",
+     "partie": "Nombres complexes et géométrie plane",
+     "enonce": "On cherche le cercle $\\Gamma$ qui passe par $A$, $B$ et $C$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Le triangle $ABC$ est rectangle en $A$.",
+      "Son hypoténuse $[BC]$ est donc un diamètre de $\\Gamma$.",
+      "Le centre $\\Omega$ est le milieu de $[BC]$ : $\\omega = \\frac{b + c}{2} = 1$.",
+      "Le rayon vaut $\\Omega A = |a - \\omega| = |-2 - 1| = 3$.",
+      "Conclure : $\\Gamma$ est l'ensemble des points $M(z)$ tels que $|z - 1| = 3$."
+     ],
+     "explication": "1. **L'angle droit** : $ABC$ est rectangle en $A$ (question précédente) ; un triangle rectangle est inscrit dans le cercle qui a pour diamètre son hypoténuse (figure).\n2. **Le centre, puis le rayon** : le centre est le milieu de $[BC]$, d'affixe $\\frac{(1 + 3\\mathrm{i}) + (1 - 3\\mathrm{i})}{2} = 1$, et le rayon est la distance de ce centre à $A$ : $|-2 - 1| = 3$. Contrôle : $|b - 1| = |3\\mathrm{i}| = 3$ et $|c - 1| = |-3\\mathrm{i}| = 3$.\n3. **L'équation** : le cercle de centre $\\Omega(1)$ et de rayon $3$ est l'ensemble des points $M(z)$ tels que $|z - 1| = 3$, puisque $|z - 1|$ est la distance $\\Omega M$.\n\n::: resultat\n$\\Gamma$ est le cercle de centre $\\Omega(1)$ et de rayon $3$ : $|z - 1| = 3$.\n:::\n\n::: attention Erreur fréquente\nPrendre pour centre le centre de gravité, d'affixe $\\frac{a + b + c}{3} = 0$ : il n'est équidistant des sommets que dans un triangle équilatéral ; ici $|a - 0| = 2$ mais $|b - 0| = \\sqrt{10}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x6_corrige.png",
+      "w": 308,
+      "h": 350
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Puissances et arguments",
+     "partie": "Forme trigonométrique",
+     "enonce": "Quel est le plus petit entier $n \\ge 1$ tel que $(b - a)^n$ soit un réel strictement négatif ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "placeholder": "n",
+     "explication": "1. **Forme trigonométrique et formule de Moivre** : $b - a = 3\\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\pi/4}$, donc $(b - a)^n = \\left(3\\sqrt{2}\\right)^n\\mathrm{e}^{\\mathrm{i}n\\pi/4}$, avec $\\left(3\\sqrt{2}\\right)^n \\gt 0$.\n2. **Traduire « réel strictement négatif »** : c'est un argument congru à $\\pi$ modulo $2\\pi$, donc $\\frac{n\\pi}{4} \\equiv \\pi\\ [2\\pi]$, c'est-à-dire $n \\equiv 4\\ [8]$ (figure).\n3. **Le plus petit** : $n = 4$, et $(b - a)^4 = 324\\,\\mathrm{e}^{\\mathrm{i}\\pi} = -324$. Contrôle : $(3 + 3\\mathrm{i})^2 = 9 + 18\\mathrm{i} - 9 = 18\\mathrm{i}$, puis $(18\\mathrm{i})^2 = -324$.\n\n::: resultat\n$n = 4$ : $(b - a)^4 = -324$.\n:::\n\n::: attention Erreur fréquente\nRépondre $n = 8$ : $(b - a)^8 = 104\\,976$ est bien réel, mais **positif** (argument $2\\pi$). Et $n = 2$ donne $18\\mathrm{i}$, imaginaire pur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x7_corrige.png",
+      "w": 365,
+      "h": 304
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan",
+     "partie": "Racines $n$-ièmes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Le point $D$ d'affixe $d = 4$ est tel que $ABDC$ est un carré.",
+      "$b$ et $c$ sont les deux racines carrées de $-8 + 6\\mathrm{i}$.",
+      "Les solutions de $\\mathrm{e}^z = b - a$ sont les complexes $\\ln\\left(3\\sqrt{2}\\right) + \\mathrm{i}\\dfrac{\\pi}{4} + 2\\mathrm{i}k\\pi$, $k \\in \\mathbb{Z}$.",
+      "$b$ est une racine quatrième de $28 - 96\\mathrm{i}$.",
+      "$C$ est l'image de $B$ par la rotation de centre $A$ et d'angle $\\dfrac{\\pi}{2}$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le carré** : $d - c = 4 - (1 - 3\\mathrm{i}) = 3 + 3\\mathrm{i}$ $= b - a$, donc $\\overrightarrow{CD} = \\overrightarrow{AB}$ et $ABDC$ est un parallélogramme ; il a un angle droit en $A$ et deux côtés consécutifs égaux ($AB = AC$) : c'est un carré (vrai ; figure).\n2. **Racines carrées et racine quatrième** : $b^2 = (1 + 3\\mathrm{i})^2 = 1 + 6\\mathrm{i} - 9$ $= -8 + 6\\mathrm{i}$, mais $c^2 = \\overline{b^2} = -8 - 6\\mathrm{i}$ : les racines carrées de $-8 + 6\\mathrm{i}$ sont $b$ et $-b$ (faux). Puis $b^4 = (-8 + 6\\mathrm{i})^2$ $= 64 - 96\\mathrm{i} - 36 = 28 - 96\\mathrm{i}$ (vrai).\n3. **Exponentielle et rotation** : $b - a = 3\\sqrt{2}\\,\\mathrm{e}^{\\mathrm{i}\\pi/4}$ avec $3\\sqrt{2} \\gt 0$, d'où les solutions $\\ln\\left(3\\sqrt{2}\\right) + \\mathrm{i}\\frac{\\pi}{4} + 2\\mathrm{i}k\\pi$ (vrai) ; enfin $c - a = -\\mathrm{i}(b - a)$ $= \\mathrm{e}^{-\\mathrm{i}\\pi/2}(b - a)$ : la rotation de centre $A$ qui envoie $B$ sur $C$ a pour angle $-\\frac{\\pi}{2}$ (faux).\n\n::: resultat\nJustes : $ABDC$ est un carré pour $d = 4$ ; les solutions de $\\mathrm{e}^z = b - a$ sont les $\\ln\\left(3\\sqrt{2}\\right) + \\mathrm{i}\\dfrac{\\pi}{4} + 2\\mathrm{i}k\\pi$, $k \\in \\mathbb{Z}$ ; $b$ est une racine quatrième de $28 - 96\\mathrm{i}$.\n:::\n\n::: attention Erreur fréquente\nCroire que deux complexes **conjugués** sont les deux racines carrées d'un même nombre : les racines carrées d'un complexe non nul sont **opposées** ($b$ et $-b$), et $c^2$ est le conjugué de $b^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/460/x8_corrige.png",
+      "w": 430,
+      "h": 269
+     }
+    }
+   ]
+  }
+ ]
+}

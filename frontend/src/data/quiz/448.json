@@ -1,0 +1,600 @@
+{
+ "notion": 448,
+ "titre": "Écoulement des fluides",
+ "parties": [
+  "La poussée d’Archimède",
+  "Écoulement d’un fluide et débit",
+  "La relation de Bernoulli"
+ ],
+ "quiz": [
+  {
+   "titre": "La poussée d'Archimède",
+   "intro": "Origine de la poussée, calcul, poids apparent au dynamomètre, flotter ou couler, densimètre.",
+   "duree": 8,
+   "parties": [
+    "La poussée d’Archimède"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Poussée et profondeur",
+     "partie": "La poussée d’Archimède",
+     "enonce": "Deux cubes identiques, A et B, sont entièrement immergés dans l'eau d'une cuve ; B est beaucoup plus profond que A (figure). La poussée d'Archimède est plus intense sur B que sur A.",
+     "figure": {
+      "src": "/quiz/448/a1_enonce.png",
+      "w": 248,
+      "h": 192
+     },
+     "reponse": false,
+     "explication": "1. **Expression** : $\\Pi = \\rho_{\\mathrm{f}}\\,V\\,g$ ne dépend que de la masse volumique du liquide et du volume immergé, pas de la profondeur.\n2. **Origine** : plus bas, les forces pressantes sur toutes les faces sont plus intenses, mais l'écart de pression entre la face du dessous et celle du dessus reste $\\rho_{\\mathrm{f}}\\,g\\,a$ ($a$ : arête du cube). Leur résultante ne change donc pas.\n3. **Ici** : même liquide, même volume immergé : $\\Pi_{\\mathrm{A}} = \\Pi_{\\mathrm{B}}$ (figure).\n\n::: resultat\nFaux : les deux cubes, entièrement immergés, subissent la **même** poussée d'Archimède.\n:::\n\n::: attention Erreur fréquente\nConfondre pression et poussée : la pression augmente avec la profondeur, mais la poussée vient de la **différence** de pression entre le bas et le haut de l'objet, qui ne dépend pas de la profondeur dans un liquide.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/a1_corrige.png",
+      "w": 344,
+      "h": 242
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Calculer une poussée d'Archimède",
+     "partie": "La poussée d’Archimède",
+     "enonce": "Une bouée sphérique de volume $V = 0{,}30\\ \\mathrm{m^3}$ est maintenue entièrement immergée dans l'eau de mer par une chaîne (figure). Calculer la poussée d'Archimède qu'elle subit, en newtons. Données : $\\rho_{\\mathrm{mer}} = 1\\,025\\ \\mathrm{kg\\cdot m^{-3}}$ ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+     "figure": {
+      "src": "/quiz/448/a2_enonce.png",
+      "w": 286,
+      "h": 163
+     },
+     "nature": "nombre",
+     "reponses": [
+      "3017"
+     ],
+     "placeholder": "en N",
+     "tolerance": 20,
+     "explication": "1. **Formule** : $\\Pi = \\rho_{\\mathrm{mer}}\\,V\\,g$, où $V$ est le volume immergé, ici tout le volume de la bouée.\n2. **Calcul** : $\\Pi = 1\\,025 \\times 0{,}30 \\times 9{,}81$ $\\approx 3{,}02 \\times 10^{3}\\ \\mathrm{N}$.\n3. **Sens physique** : c'est le poids de l'eau de mer déplacée, soit environ $308\\ \\mathrm{kg}$ d'eau. La force est verticale, vers le haut, appliquée au centre de la bouée (figure).\n\n::: resultat\n$\\Pi \\approx 3{,}02 \\times 10^{3}\\ \\mathrm{N}$, verticale, vers le haut.\n:::\n\n::: attention Erreur fréquente\nPrendre la masse volumique de la bouée au lieu de celle du **fluide** déplacé, ou oublier $g$ : on trouve alors une masse ($308\\ \\mathrm{kg}$), pas une force.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/a2_corrige.png",
+      "w": 296,
+      "h": 193
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Poids apparent au dynamomètre",
+     "partie": "La poussée d’Archimède",
+     "enonce": "Une pièce d'aluminium de masse $m = 1{,}62\\ \\mathrm{kg}$, suspendue à un dynamomètre, est entièrement plongée dans l'eau (figure). Que lit-on sur le dynamomètre ? Données : $\\rho_{\\mathrm{Al}} = 2\\,700\\ \\mathrm{kg\\cdot m^{-3}}$ ; $\\rho_{\\mathrm{eau}} = 1\\,000\\ \\mathrm{kg\\cdot m^{-3}}$ ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$.",
+     "figure": {
+      "src": "/quiz/448/a3_enonce.png",
+      "w": 243,
+      "h": 338
+     },
+     "choix": [
+      "$10{,}0\\ \\mathrm{N}$",
+      "$15{,}9\\ \\mathrm{N}$",
+      "$5{,}9\\ \\mathrm{N}$",
+      "$21{,}8\\ \\mathrm{N}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Volume** de la pièce : $V = \\dfrac{m}{\\rho_{\\mathrm{Al}}} = \\dfrac{1{,}62}{2\\,700} = 6{,}0 \\times 10^{-4}\\ \\mathrm{m^3}$, soit $0{,}60\\ \\mathrm{L}$.\n2. **Forces** sur la pièce immobile (figure, à l'échelle) : le poids $P = m\\,g = 15{,}9\\ \\mathrm{N}$, vers le bas ; la poussée $\\Pi = \\rho_{\\mathrm{eau}}\\,V\\,g = 5{,}9\\ \\mathrm{N}$ et la tension du fil $T$, vers le haut.\n3. **Équilibre** : $T + \\Pi = P$, donc $T = P - \\Pi = 15{,}9 - 5{,}9 = 10{,}0\\ \\mathrm{N}$. Le dynamomètre mesure la tension du fil.\n\n::: resultat\nLe dynamomètre indique $10{,}0\\ \\mathrm{N}$ : c'est le poids apparent de la pièce dans l'eau.\n:::\n\n::: attention Erreur fréquente\nLire le poids réel ($15{,}9\\ \\mathrm{N}$) comme si l'eau ne poussait pas, ou ajouter la poussée au poids ($21{,}8\\ \\mathrm{N}$) : la poussée est dirigée vers le **haut**, elle allège la pièce.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/a3_corrige.png",
+      "w": 243,
+      "h": 402
+     }
+    },
+    {
+     "id": "a4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Flotter ou couler",
+     "partie": "La poussée d’Archimède",
+     "enonce": "Un œuf frais a une masse volumique moyenne de $1\\,030\\ \\mathrm{kg\\cdot m^{-3}}$. On le dépose dans différents liquides. Dans lesquels flotte-t-il ?",
+     "choix": [
+      "L'eau douce ($1\\,000\\ \\mathrm{kg\\cdot m^{-3}}$)",
+      "L'eau de mer ($1\\,025\\ \\mathrm{kg\\cdot m^{-3}}$)",
+      "Une eau très salée ($1\\,100\\ \\mathrm{kg\\cdot m^{-3}}$)",
+      "La glycérine ($1\\,260\\ \\mathrm{kg\\cdot m^{-3}}$)",
+      "L'huile de tournesol ($920\\ \\mathrm{kg\\cdot m^{-3}}$)"
+     ],
+     "bonnes": [
+      2,
+      3
+     ],
+     "explication": "1. **Forces** sur l'œuf entièrement immergé : son poids $\\rho_{\\mathrm{œuf}}\\,V\\,g$ et la poussée $\\rho_{\\mathrm{liq}}\\,V\\,g$. Le volume $V$ et $g$ sont les mêmes : seule compte la comparaison des masses volumiques.\n2. **Critère** : si $\\rho_{\\mathrm{liq}} > \\rho_{\\mathrm{œuf}}$, la poussée l'emporte, l'œuf remonte et flotte ; sinon, il coule.\n3. **Comparaison** avec $1\\,030\\ \\mathrm{kg\\cdot m^{-3}}$ (figure) : l'eau très salée et la glycérine sont plus denses que l'œuf ; l'eau douce, l'eau de mer (à peine moins dense) et l'huile le sont moins.\n\n::: resultat\nL'œuf flotte dans l'eau très salée et dans la glycérine ; il coule dans les trois autres liquides.\n:::\n\n::: attention Erreur fréquente\nPenser que l'eau de mer suffit toujours à faire flotter : avec $1\\,025\\ \\mathrm{kg\\cdot m^{-3}}$, elle reste ici un peu **moins** dense que l'œuf. Il faut comparer les valeurs, pas se fier à l'intuition.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/a4_corrige.png",
+      "w": 270,
+      "h": 218
+     }
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Le densimètre",
+     "partie": "La poussée d’Archimède",
+     "enonce": "Un densimètre de masse $m = 16\\ \\mathrm{g}$ flotte verticalement dans l'eau ($1\\,000\\ \\mathrm{kg\\cdot m^{-3}}$) : la surface affleure le repère « 1,000 » de sa tige, de section $s = 0{,}40\\ \\mathrm{cm^2}$ (figure). On le place dans de l'alcool ($800\\ \\mathrm{kg\\cdot m^{-3}}$). De combien de centimètres s'enfonce-t-il de plus ?",
+     "figure": {
+      "src": "/quiz/448/a5_enonce.png",
+      "w": 297,
+      "h": 234
+     },
+     "nature": "nombre",
+     "reponses": [
+      "10"
+     ],
+     "placeholder": "en cm",
+     "tolerance": 0.2,
+     "explication": "1. **Flottaison** : à l'équilibre, $\\Pi = P$, soit $\\rho_{\\mathrm{liq}}\\,V_{\\mathrm{imm}}\\,g = m\\,g$, donc $V_{\\mathrm{imm}} = \\dfrac{m}{\\rho_{\\mathrm{liq}}}$.\n2. **Volumes immergés** ($1\\,000\\ \\mathrm{kg\\cdot m^{-3}} = 1{,}000\\ \\mathrm{g\\cdot cm^{-3}}$) : dans l'eau, $V_{\\mathrm{eau}} = \\dfrac{16}{1{,}000} = 16\\ \\mathrm{cm^3}$ ; dans l'alcool, $V_{\\mathrm{alc}} = \\dfrac{16}{0{,}800} = 20\\ \\mathrm{cm^3}$.\n3. **Enfoncement supplémentaire** : les $4{,}0\\ \\mathrm{cm^3}$ de plus sont pris dans la tige : $\\Delta\\ell = \\dfrac{4{,}0\\ \\mathrm{cm^3}}{0{,}40\\ \\mathrm{cm^2}} = 10\\ \\mathrm{cm}$ (figure).\n\n::: resultat\nLe densimètre s'enfonce de $10\\ \\mathrm{cm}$ de plus dans l'alcool : moins le liquide est dense, plus il s'enfonce.\n:::\n\n::: attention Erreur fréquente\nCroire qu'il s'enfonce moins dans un liquide moins dense, ou diviser le volume immergé total ($16\\ \\mathrm{cm^3}$) par la section : seule la **différence** de volume, $4{,}0\\ \\mathrm{cm^3}$, se loge dans la tige.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/a5_corrige.png",
+      "w": 326,
+      "h": 318
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Débit et conservation du débit",
+   "intro": "Débit volumique, conservation dans un rétrécissement, section et diamètre, canalisation qui se divise.",
+   "duree": 8,
+   "parties": [
+    "Écoulement d’un fluide et débit"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le débit dans un tuyau de section variable",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "De l'eau s'écoule en régime permanent dans un tuyau dont la section passe de $S_1$ à $S_2$, plus petite (figure). Le débit volumique est le même à travers $S_1$ et à travers $S_2$.",
+     "figure": {
+      "src": "/quiz/448/b1_enonce.png",
+      "w": 305,
+      "h": 146
+     },
+     "reponse": true,
+     "explication": "1. **Fluide incompressible** en régime permanent : l'eau ne peut ni se comprimer ni s'accumuler entre les deux sections.\n2. **Conséquence** : pendant $\\Delta t$, le volume qui traverse $S_1$, $S_1\\,v_1\\,\\Delta t$, est égal à celui qui traverse $S_2$, $S_2\\,v_2\\,\\Delta t$ (figure) : $D_{\\mathrm{v}} = S_1\\,v_1 = S_2\\,v_2$.\n3. **Vitesses** : comme $S_2 < S_1$, l'eau va plus vite dans la partie étroite, mais le volume qui passe chaque seconde est le même.\n\n::: resultat\nVrai : le débit volumique se conserve, $S_1\\,v_1 = S_2\\,v_2$.\n:::\n\n::: attention Erreur fréquente\nPenser qu'un rétrécissement « freine » le débit : il augmente la vitesse sans changer le volume qui passe chaque seconde.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/b1_corrige.png",
+      "w": 305,
+      "h": 190
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Le débit d'un canal",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "Dans un canal d'irrigation, l'eau occupe une section rectangulaire de $3{,}0\\ \\mathrm{m}$ de large sur $1{,}2\\ \\mathrm{m}$ de profondeur (figure). Elle avance à la vitesse moyenne $v = 0{,}75\\ \\mathrm{m\\cdot s^{-1}}$. Calculer le débit volumique, en $\\mathrm{m^3\\cdot s^{-1}}$.",
+     "figure": {
+      "src": "/quiz/448/b2_enonce.png",
+      "w": 278,
+      "h": 170
+     },
+     "nature": "nombre",
+     "reponses": [
+      "2.7"
+     ],
+     "placeholder": "en m³/s",
+     "tolerance": 0.03,
+     "explication": "1. **Section** traversée par l'eau : $S = 3{,}0 \\times 1{,}2 = 3{,}6\\ \\mathrm{m^2}$.\n2. **Débit** : $D_{\\mathrm{v}} = S\\,v = 3{,}6 \\times 0{,}75$ $= 2{,}7\\ \\mathrm{m^3\\cdot s^{-1}}$ (figure).\n3. **Sens physique** : chaque seconde, $2{,}7\\ \\mathrm{m^3}$ d'eau, soit $2\\,700\\ \\mathrm{L}$, traversent la section du canal.\n\n::: resultat\n$D_{\\mathrm{v}} = 2{,}7\\ \\mathrm{m^3\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser la section par la vitesse ($4{,}8$) ou donner la seule section ($3{,}6\\ \\mathrm{m^2}$) : le débit est le **produit** $S\\,v$, en $\\mathrm{m^3\\cdot s^{-1}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/b2_corrige.png",
+      "w": 278,
+      "h": 216
+     }
+    },
+    {
+     "id": "b3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Section, diamètre et vitesse",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "Le débit d'un fluide incompressible est conservé dans un tuyau circulaire. Associer chaque modification du tuyau à son effet sur la vitesse du fluide.",
+     "gauche": [
+      "Le diamètre est divisé par $3$",
+      "La section est divisée par $3$",
+      "Le diamètre est multiplié par $2$",
+      "La section est multipliée par $2$"
+     ],
+     "droite": [
+      "La vitesse est multipliée par $9$",
+      "La vitesse est multipliée par $3$",
+      "La vitesse est divisée par $4$",
+      "La vitesse est divisée par $2$"
+     ],
+     "explication": "1. **Conservation du débit** : $S_1\\,v_1 = S_2\\,v_2$, donc $\\dfrac{v_2}{v_1} = \\dfrac{S_1}{S_2}$ : la vitesse varie à l'inverse de la section.\n2. **Tuyau circulaire** : $S = \\dfrac{\\pi\\,d^2}{4}$ varie comme le carré du diamètre. Diamètre divisé par $3$ : section divisée par $9$, vitesse multipliée par $9$. Diamètre multiplié par $2$ : section multipliée par $4$, vitesse divisée par $4$ (figure).\n3. **Section donnée directement** : section divisée par $3$, vitesse multipliée par $3$ ; section multipliée par $2$, vitesse divisée par $2$.\n\n::: resultat\nDiamètre $\\div\\,3$ : vitesse $\\times\\,9$ ; section $\\div\\,3$ : vitesse $\\times\\,3$ ; diamètre $\\times\\,2$ : vitesse $\\div\\,4$ ; section $\\times\\,2$ : vitesse $\\div\\,2$.\n:::\n\n::: attention Erreur fréquente\nUtiliser le rapport des diamètres comme celui des sections : la section varie comme le **carré** du diamètre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/b3_corrige.png",
+      "w": 305,
+      "h": 164
+     }
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Vecteurs vitesse dans un rétrécissement",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "De l'eau s'écoule en régime permanent dans un tuyau circulaire dont le diamètre est divisé par $2$ entre le point A et le point B. Quelle figure représente correctement les vecteurs vitesse en A et en B ?",
+     "choix_figures": [
+      {
+       "src": "/quiz/448/b4_a.png",
+       "w": 258,
+       "h": 116
+      },
+      {
+       "src": "/quiz/448/b4_b.png",
+       "w": 258,
+       "h": 116
+      },
+      {
+       "src": "/quiz/448/b4_c.png",
+       "w": 258,
+       "h": 116
+      },
+      {
+       "src": "/quiz/448/b4_d.png",
+       "w": 258,
+       "h": 116
+      }
+     ],
+     "bonne": 0,
+     "explication": "1. **Sections** : le diamètre est divisé par $2$, donc la section est divisée par $2^2 = 4$.\n2. **Conservation du débit** : $S_{\\mathrm{A}}\\,v_{\\mathrm{A}} = S_{\\mathrm{B}}\\,v_{\\mathrm{B}}$, donc $v_{\\mathrm{B}} = 4\\,v_{\\mathrm{A}}$ : le vecteur en B est quatre fois plus long qu'en A.\n3. **Direction** : chaque vecteur vitesse est tangent à la ligne de courant, ici parallèle à l'axe du tuyau, dans le sens de l'écoulement.\n\n::: resultat\nLa bonne figure montre $\\vec{v}_{\\mathrm{B}}$ quatre fois plus long que $\\vec{v}_{\\mathrm{A}}$, tous deux le long de l'axe (figure).\n:::\n\n::: attention Erreur fréquente\nPrendre $v_{\\mathrm{B}} = 2\\,v_{\\mathrm{A}}$ en raisonnant sur les diamètres, ou croire que le fluide ralentit dans la partie étroite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/b4_corrige.png",
+      "w": 258,
+      "h": 162
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Une canalisation qui se divise",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "Une canalisation de diamètre $d_1 = 10\\ \\mathrm{cm}$, où l'eau circule à $v_1 = 1{,}2\\ \\mathrm{m\\cdot s^{-1}}$, alimente quatre tuyaux identiques de diamètre $d_2 = 2{,}5\\ \\mathrm{cm}$ qui se partagent le débit (figure). Calculer la vitesse de l'eau dans chacun des quatre tuyaux, en $\\mathrm{m\\cdot s^{-1}}$.",
+     "figure": {
+      "src": "/quiz/448/b5_enonce.png",
+      "w": 272,
+      "h": 167
+     },
+     "nature": "nombre",
+     "reponses": [
+      "4.8"
+     ],
+     "placeholder": "en m/s",
+     "tolerance": 0.05,
+     "explication": "1. **Débit total** : $D_{\\mathrm{v}} = S_1\\,v_1 = \\dfrac{\\pi \\times 0{,}10^2}{4} \\times 1{,}2$, soit $D_{\\mathrm{v}} \\approx 9{,}4 \\times 10^{-3}\\ \\mathrm{m^3\\cdot s^{-1}}$ ($9{,}4\\ \\mathrm{L\\cdot s^{-1}}$).\n2. **Partage** : l'eau ne s'accumule pas, le débit total se répartit entre les quatre tuyaux : $D_{\\mathrm{v}} = 4\\,S_2\\,v_2$, soit $2{,}36\\ \\mathrm{L\\cdot s^{-1}}$ par tuyau (figure).\n3. **Vitesse** : $v_2 = \\dfrac{S_1\\,v_1}{4\\,S_2} = \\dfrac{1}{4}\\left(\\dfrac{d_1}{d_2}\\right)^2 v_1$, avec $\\left(\\dfrac{d_1}{d_2}\\right)^2 = 16$ : $v_2 = \\dfrac{16}{4} \\times 1{,}2 = 4{,}8\\ \\mathrm{m\\cdot s^{-1}}$.\n\n::: resultat\n$v_2 = 4{,}8\\ \\mathrm{m\\cdot s^{-1}}$ dans chacun des quatre tuyaux.\n:::\n\n::: attention Erreur fréquente\nOublier que le débit se **partage** : $19{,}2\\ \\mathrm{m\\cdot s^{-1}}$ serait la vitesse si un seul tuyau recevait tout le débit. Utiliser le rapport des diamètres sans l'élever au carré donne $1{,}2\\ \\mathrm{m\\cdot s^{-1}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/b5_corrige.png",
+      "w": 311,
+      "h": 216
+     }
+    }
+   ]
+  },
+  {
+   "titre": "La relation de Bernoulli",
+   "intro": "Effet Venturi, pression sous l'eau, formule de Torricelli, applications et mesure avec un tube de Venturi.",
+   "duree": 8,
+   "parties": [
+    "La relation de Bernoulli"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La pression dans un Venturi",
+     "partie": "La relation de Bernoulli",
+     "enonce": "De l'eau s'écoule dans un tube de Venturi horizontal (figure). Dans la partie étroite (point 2), la pression est plus élevée qu'au point 1, car l'eau y est « serrée ».",
+     "figure": {
+      "src": "/quiz/448/c1_enonce.png",
+      "w": 305,
+      "h": 122
+     },
+     "reponse": false,
+     "explication": "1. **Débit** : la section est plus petite en 2, donc $v_2 > v_1$.\n2. **Bernoulli** entre 1 et 2, sur une même ligne de courant horizontale : $p_1 + \\tfrac{1}{2}\\rho\\,v_1^2 = p_2 + \\tfrac{1}{2}\\rho\\,v_2^2$, donc $p_1 - p_2 = \\tfrac{1}{2}\\rho\\,(v_2^2 - v_1^2) > 0$.\n3. **Observation** : deux tubes verticaux ouverts le montrent, l'eau monte moins haut au-dessus de la partie étroite (figure).\n\n::: resultat\nFaux : la pression est plus **faible** là où l'eau va le plus vite, dans la partie étroite (effet Venturi).\n:::\n\n::: attention Erreur fréquente\nCroire qu'un liquide « serré » dans un rétrécissement y est comprimé : il est incompressible, il accélère et sa pression baisse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/c1_corrige.png",
+      "w": 328,
+      "h": 266
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "La pression sous l'eau",
+     "partie": "La relation de Bernoulli",
+     "enonce": "Une plongeuse est immobile à $h = 18\\ \\mathrm{m}$ sous la surface de la mer (figure). Calculer la pression de l'eau à cette profondeur, en $10^{5}\\ \\mathrm{Pa}$. Données : $\\rho_{\\mathrm{mer}} = 1\\,025\\ \\mathrm{kg\\cdot m^{-3}}$ ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; $p_{\\mathrm{atm}} = 1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.",
+     "figure": {
+      "src": "/quiz/448/c2_enonce.png",
+      "w": 250,
+      "h": 201
+     },
+     "nature": "nombre",
+     "reponses": [
+      "2.82"
+     ],
+     "placeholder": "en 10⁵ Pa",
+     "tolerance": 0.025,
+     "explication": "1. **Fluide immobile** : avec $v = 0$, la relation de Bernoulli redonne la statique des fluides : $p_{\\mathrm{A}} + \\rho\\,g\\,z_{\\mathrm{A}} = p_{\\mathrm{P}} + \\rho\\,g\\,z_{\\mathrm{P}}$.\n2. **Points** : A à la surface, où $p_{\\mathrm{A}} = p_{\\mathrm{atm}}$ ; P à la plongeuse, avec $z_{\\mathrm{A}} - z_{\\mathrm{P}} = h = 18\\ \\mathrm{m}$ (figure).\n3. **Calcul** : $p_{\\mathrm{P}} = p_{\\mathrm{atm}} + \\rho\\,g\\,h$, avec $\\rho\\,g\\,h = 1\\,025 \\times 9{,}81 \\times 18$, soit $1{,}81 \\times 10^{5}\\ \\mathrm{Pa}$ ; donc $p_{\\mathrm{P}} = 1{,}013 \\times 10^{5} + 1{,}81 \\times 10^{5}$.\n\n::: resultat\n$p_{\\mathrm{P}} \\approx 2{,}82 \\times 10^{5}\\ \\mathrm{Pa}$, près de trois fois la pression atmosphérique.\n:::\n\n::: attention Erreur fréquente\nOublier la pression atmosphérique qui s'exerce sur la surface : $\\rho\\,g\\,h \\approx 1{,}81 \\times 10^{5}\\ \\mathrm{Pa}$ n'est que la **surpression** due à l'eau.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/c2_corrige.png",
+      "w": 250,
+      "h": 246
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La formule de Torricelli",
+     "partie": "La relation de Bernoulli",
+     "enonce": "Le robinet d'une cuve de récupération d'eau de pluie est situé $h = 45\\ \\mathrm{cm}$ sous la surface libre (figure). La cuve est large et ouverte ; on néglige les frottements. Avec quelle vitesse l'eau sort-elle du robinet grand ouvert ? ($g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$)",
+     "figure": {
+      "src": "/quiz/448/c3_enonce.png",
+      "w": 163,
+      "h": 173
+     },
+     "choix": [
+      "$3{,}0\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$8{,}8\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$2{,}1\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$0{,}94\\ \\mathrm{m\\cdot s^{-1}}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Points** d'une même ligne de courant : A à la surface libre, B à la sortie du robinet. En A et en B, l'eau est à l'air libre : $p_{\\mathrm{A}} = p_{\\mathrm{B}} = p_{\\mathrm{atm}}$. La cuve est large : $v_{\\mathrm{A}} \\approx 0$.\n2. **Bernoulli** : $\\rho\\,g\\,z_{\\mathrm{A}} = \\tfrac{1}{2}\\rho\\,v_{\\mathrm{B}}^2 + \\rho\\,g\\,z_{\\mathrm{B}}$, d'où la formule de Torricelli $v_{\\mathrm{B}} = \\sqrt{2\\,g\\,h}$.\n3. **Calcul**, avec $h$ en mètres : $v_{\\mathrm{B}} = \\sqrt{2 \\times 9{,}81 \\times 0{,}45}$ $\\approx 3{,}0\\ \\mathrm{m\\cdot s^{-1}}$ (figure).\n\n::: resultat\n$v_{\\mathrm{B}} \\approx 3{,}0\\ \\mathrm{m\\cdot s^{-1}}$ : la vitesse d'un objet tombé en chute libre d'une hauteur de $45\\ \\mathrm{cm}$.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée ($8{,}8$), oublier le facteur $2$ ($2{,}1$) ou se tromper dans la conversion de $h$ : $0{,}94\\ \\mathrm{m\\cdot s^{-1}}$ correspond à $h = 4{,}5\\ \\mathrm{cm}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/c3_corrige.png",
+      "w": 268,
+      "h": 204
+     }
+    },
+    {
+     "id": "c4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Bernoulli ou Archimède ?",
+     "partie": "La relation de Bernoulli",
+     "enonce": "Parmi ces phénomènes, lesquels s'expliquent par la relation de Bernoulli ?",
+     "choix": [
+      "Le parfum monte dans le tube d'un vaporisateur quand on souffle de l'air au-dessus",
+      "Une toiture peut être soulevée par un vent violent",
+      "Un glaçon flotte sur l'eau",
+      "L'eau jaillit plus vite d'un trou percé bas dans un réservoir que d'un trou percé haut",
+      "Une montgolfière s'élève quand on chauffe l'air de son enveloppe"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Vitesse et pression** : au-dessus du tube du vaporisateur, l'air rapide est à une pression inférieure à $p_{\\mathrm{atm}}$ ; la pression atmosphérique qui s'exerce sur le parfum le pousse dans le tube (figure). De même, le vent rapide au-dessus d'un toit y abaisse la pression, alors que l'air sous le toit est presque immobile : le toit est poussé vers le haut.\n2. **Torricelli** : $v = \\sqrt{2\\,g\\,h}$ découle de la relation de Bernoulli ; plus le trou est profond sous la surface, plus le jet est rapide.\n3. **Archimède** : le glaçon (moins dense que l'eau) et la montgolfière (air chaud moins dense que l'air extérieur) s'expliquent par la poussée d'Archimède, dans un fluide au repos.\n\n::: resultat\nLa relation de Bernoulli explique le vaporisateur, la toiture soulevée et le jet plus rapide d'un trou profond ; le glaçon et la montgolfière relèvent de la poussée d'Archimède.\n:::\n\n::: attention Erreur fréquente\nAttribuer à Bernoulli tout ce qui « monte » : la flottaison et l'ascension d'une montgolfière se produisent dans un fluide **au repos**, c'est la poussée d'Archimède.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/c4_corrige.png",
+      "w": 346,
+      "h": 216
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Mesurer avec un tube de Venturi",
+     "partie": "La relation de Bernoulli",
+     "enonce": "Dans un tube de Venturi horizontal, la section passe de $S_1 = 6{,}0\\ \\mathrm{cm^2}$ à $S_2 = 2{,}0\\ \\mathrm{cm^2}$ ; l'eau arrive à $v_1 = 0{,}60\\ \\mathrm{m\\cdot s^{-1}}$. Deux tubes verticaux ouverts indiquent la pression en 1 et en 2 (figure). Calculer la différence de hauteur d'eau $\\Delta h$ entre les deux tubes, en centimètres. Données : $\\rho = 1\\,000\\ \\mathrm{kg\\cdot m^{-3}}$ ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; frottements négligés.",
+     "figure": {
+      "src": "/quiz/448/c5_enonce.png",
+      "w": 305,
+      "h": 247
+     },
+     "nature": "nombre",
+     "reponses": [
+      "14.7"
+     ],
+     "placeholder": "en cm",
+     "tolerance": 0.35,
+     "explication": "1. **Débit** : $v_2 = v_1\\,\\dfrac{S_1}{S_2} = 0{,}60 \\times 3$ $= 1{,}8\\ \\mathrm{m\\cdot s^{-1}}$.\n2. **Bernoulli** (tube horizontal) : $p_1 - p_2 = \\tfrac{1}{2}\\rho\\,(v_2^2 - v_1^2)$, soit $500 \\times (3{,}24 - 0{,}36)$ $= 1{,}44 \\times 10^{3}\\ \\mathrm{Pa}$.\n3. **Tubes verticaux** : l'eau y est immobile, donc $p_1 - p_2 = \\rho\\,g\\,\\Delta h$ et $\\Delta h = \\dfrac{1\\,440}{1\\,000 \\times 9{,}81} \\approx 0{,}147\\ \\mathrm{m}$ (figure).\n\n::: resultat\n$\\Delta h \\approx 14{,}7\\ \\mathrm{cm}$, l'eau étant plus basse dans le tube placé au-dessus de la partie étroite.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\tfrac{1}{2}\\rho\\,(v_2 - v_1)^2$ au lieu de $\\tfrac{1}{2}\\rho\\,(v_2^2 - v_1^2)$ ($7{,}3\\ \\mathrm{cm}$), ou oublier le terme $\\tfrac{1}{2}\\rho\\,v_1^2$ ($16{,}5\\ \\mathrm{cm}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/c5_corrige.png",
+      "w": 305,
+      "h": 290
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le bateau-pompe des pompiers",
+   "intro": "Une épreuve type bac en 8 questions : flottaison, débit et vitesses, relation de Bernoulli, hauteur du jet et limites du modèle.",
+   "duree": 25,
+   "parties": [
+    "La poussée d’Archimède",
+    "Écoulement d’un fluide et débit",
+    "La relation de Bernoulli"
+   ],
+   "contexte": "Dans un port, les pompiers disposent d'un bateau-pompe de masse $m = 18\\ \\mathrm{t}$. Sa pompe aspire l'eau de mer et l'envoie, par un tuyau de diamètre $d_{\\mathrm{A}} = 10\\ \\mathrm{cm}$, jusqu'à une lance fixée sur le pont, dont l'orifice de sortie a un diamètre $d_{\\mathrm{B}} = 4{,}0\\ \\mathrm{cm}$ (figure). Le débit de la pompe vaut $D_{\\mathrm{v}} = 3\\,000\\ \\mathrm{L\\cdot min^{-1}}$.\n\n- Eau de mer : $\\rho = 1\\,025\\ \\mathrm{kg\\cdot m^{-3}}$, supposée incompressible ; $g = 9{,}81\\ \\mathrm{m\\cdot s^{-2}}$ ; $p_{\\mathrm{atm}} = 1{,}013 \\times 10^{5}\\ \\mathrm{Pa}$.\n- Sauf mention contraire, l'écoulement est permanent et on néglige tous les frottements.",
+   "contexte_figure": {
+    "src": "/quiz/448/ex_enonce.png",
+    "w": 318,
+    "h": 210
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Volume immergé de la coque",
+     "partie": "La poussée d’Archimède",
+     "enonce": "Le bateau flotte à l'équilibre dans le port. Quel est le volume de sa partie immergée ?",
+     "choix": [
+      "$17{,}6\\ \\mathrm{m^3}$",
+      "$18{,}0\\ \\mathrm{m^3}$",
+      "$18{,}5\\ \\mathrm{m^3}$",
+      "$172\\ \\mathrm{m^3}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Forces** : le bateau est soumis à son poids $P = m\\,g$ et à la poussée d'Archimède $\\Pi = \\rho\\,V_{\\mathrm{imm}}\\,g$ exercée par l'eau de mer.\n2. **Équilibre** : $\\Pi = P$, soit $\\rho\\,V_{\\mathrm{imm}}\\,g = m\\,g$ ; $g$ se simplifie : $V_{\\mathrm{imm}} = \\dfrac{m}{\\rho}$.\n3. **Calcul** : $V_{\\mathrm{imm}} = \\dfrac{18 \\times 10^{3}}{1\\,025} \\approx 17{,}6\\ \\mathrm{m^3}$ (figure).\n\n::: resultat\n$V_{\\mathrm{imm}} \\approx 17{,}6\\ \\mathrm{m^3}$ : le bateau déplace $18\\ \\mathrm{t}$ d'eau de mer, sa propre masse.\n:::\n\n::: attention Erreur fréquente\nPrendre la masse volumique de l'eau douce ($18{,}0\\ \\mathrm{m^3}$), multiplier par $1{,}025$ au lieu de diviser ($18{,}5$), ou garder $g$ d'un seul côté ($172\\ \\mathrm{m^3}$) : $g$ apparaît dans les deux forces et se simplifie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/x1_corrige.png",
+      "w": 281,
+      "h": 151
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Embarquer une charge",
+     "partie": "La poussée d’Archimède",
+     "enonce": "On embarque $2{,}5\\ \\mathrm{t}$ d'émulseur, un produit qui sert à faire de la mousse. La surface de flottaison de la coque vaut $S_{\\mathrm{f}} = 40\\ \\mathrm{m^2}$ ; on la suppose constante sur quelques centimètres. De combien de centimètres le bateau s'enfonce-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "6.1"
+     ],
+     "placeholder": "en cm",
+     "tolerance": 0.1,
+     "explication": "1. **Volume immergé supplémentaire** : à l'équilibre, la poussée supplémentaire compense le poids ajouté : $\\rho\\,\\Delta V\\,g = \\Delta m\\,g$, donc $\\Delta V = \\dfrac{\\Delta m}{\\rho} = \\dfrac{2\\,500}{1\\,025} \\approx 2{,}44\\ \\mathrm{m^3}$.\n2. **Tranche immergée** : ce volume est une tranche de surface $S_{\\mathrm{f}}$ et d'épaisseur $\\Delta h$ (figure) : $\\Delta V = S_{\\mathrm{f}}\\,\\Delta h$.\n3. **Calcul** : $\\Delta h = \\dfrac{2{,}44}{40} \\approx 0{,}061\\ \\mathrm{m}$.\n\n::: resultat\nLe bateau s'enfonce d'environ $6{,}1\\ \\mathrm{cm}$.\n:::\n\n::: attention Erreur fréquente\nPrendre l'eau douce ($6{,}25\\ \\mathrm{cm}$) alors que le bateau est en mer, ou répondre en mètres ($0{,}061$) quand on demande des centimètres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/x2_corrige.png",
+      "w": 298,
+      "h": 184
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Vitesse dans le tuyau",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "Quelle est la vitesse de l'eau dans le tuyau de diamètre $d_{\\mathrm{A}} = 10\\ \\mathrm{cm}$ ?",
+     "choix": [
+      "$6{,}4\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$1{,}6\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$382\\ \\mathrm{m\\cdot s^{-1}}$",
+      "$0{,}50\\ \\mathrm{m\\cdot s^{-1}}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Débit en unités SI** : $D_{\\mathrm{v}} = \\dfrac{3\\,000 \\times 10^{-3}\\ \\mathrm{m^3}}{60\\ \\mathrm{s}}$, soit $D_{\\mathrm{v}} = 5{,}0 \\times 10^{-2}\\ \\mathrm{m^3\\cdot s^{-1}}$.\n2. **Section** : $S_{\\mathrm{A}} = \\dfrac{\\pi\\,d_{\\mathrm{A}}^2}{4} = \\dfrac{\\pi \\times 0{,}10^2}{4}$, soit $S_{\\mathrm{A}} \\approx 7{,}85 \\times 10^{-3}\\ \\mathrm{m^2}$ (figure).\n3. **Vitesse** : $v_{\\mathrm{A}} = \\dfrac{D_{\\mathrm{v}}}{S_{\\mathrm{A}}} = \\dfrac{5{,}0 \\times 10^{-2}}{7{,}85 \\times 10^{-3}}$, soit $v_{\\mathrm{A}} \\approx 6{,}4\\ \\mathrm{m\\cdot s^{-1}}$.\n\n::: resultat\n$v_{\\mathrm{A}} \\approx 6{,}4\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nPrendre le diamètre pour le rayon dans $\\pi\\,r^2$ ($1{,}6\\ \\mathrm{m\\cdot s^{-1}}$), oublier de convertir les minutes en secondes ($382\\ \\mathrm{m\\cdot s^{-1}}$) ou diviser le débit par le diamètre ($0{,}50$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/x3_corrige.png",
+      "w": 211,
+      "h": 172
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Vitesse à la sortie de la lance",
+     "partie": "Écoulement d’un fluide et débit",
+     "enonce": "En déduire la vitesse $v_{\\mathrm{B}}$ de l'eau à la sortie de la lance, en $\\mathrm{m\\cdot s^{-1}}$.",
+     "nature": "nombre",
+     "reponses": [
+      "39.8"
+     ],
+     "placeholder": "en m/s",
+     "tolerance": 0.5,
+     "explication": "1. **Conservation du débit** entre A et B : $S_{\\mathrm{A}}\\,v_{\\mathrm{A}} = S_{\\mathrm{B}}\\,v_{\\mathrm{B}}$.\n2. **Rapport des sections** : $\\dfrac{S_{\\mathrm{A}}}{S_{\\mathrm{B}}} = \\left(\\dfrac{d_{\\mathrm{A}}}{d_{\\mathrm{B}}}\\right)^2$, soit $\\left(\\dfrac{10}{4{,}0}\\right)^2 = 6{,}25$.\n3. **Calcul** : $v_{\\mathrm{B}} = 6{,}25 \\times 6{,}37 \\approx 39{,}8\\ \\mathrm{m\\cdot s^{-1}}$, environ $143\\ \\mathrm{km\\cdot h^{-1}}$ (figure).\n\n::: resultat\n$v_{\\mathrm{B}} \\approx 39{,}8\\ \\mathrm{m\\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nMultiplier par le rapport des diamètres ($2{,}5$) au lieu du rapport des sections ($6{,}25$) : on trouve $15{,}9\\ \\mathrm{m\\cdot s^{-1}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/x4_corrige.png",
+      "w": 304,
+      "h": 146
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Hauteur du jet",
+     "partie": "La relation de Bernoulli",
+     "enonce": "On dirige le jet verticalement vers le haut. D'après la relation de Bernoulli, jusqu'à quelle hauteur au-dessus de la lance l'eau peut-elle monter ?",
+     "choix": [
+      "$81\\ \\mathrm{m}$",
+      "$161\\ \\mathrm{m}$",
+      "$2{,}0\\ \\mathrm{m}$",
+      "$1{,}0 \\times 10^{3}\\ \\mathrm{m}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Points** d'une même ligne de courant : B à la sortie de la lance, C au sommet du jet. En B et en C, l'eau est à l'air libre : $p_{\\mathrm{B}} = p_{\\mathrm{C}} = p_{\\mathrm{atm}}$ ; au sommet, $v_{\\mathrm{C}} = 0$.\n2. **Bernoulli** : $\\tfrac{1}{2}\\rho\\,v_{\\mathrm{B}}^2 + \\rho\\,g\\,z_{\\mathrm{B}} = \\rho\\,g\\,z_{\\mathrm{C}}$, donc $h = z_{\\mathrm{C}} - z_{\\mathrm{B}} = \\dfrac{v_{\\mathrm{B}}^2}{2\\,g}$.\n3. **Calcul** : $h = \\dfrac{39{,}8^2}{2 \\times 9{,}81} \\approx 81\\ \\mathrm{m}$ (figure).\n\n::: resultat\n$h \\approx 81\\ \\mathrm{m}$ au-dessus de la lance, en l'absence de frottements.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $\\tfrac{1}{2}$ ($161\\ \\mathrm{m}$), oublier le carré de la vitesse ($2{,}0\\ \\mathrm{m}$) ou garder la vitesse en $\\mathrm{km\\cdot h^{-1}}$, ce qui donne une hauteur absurde d'environ $1\\ \\mathrm{km}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/x5_corrige.png",
+      "w": 330,
+      "h": 216
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Démarche : pression à l'entrée de la lance",
+     "partie": "La relation de Bernoulli",
+     "enonce": "Le jet est maintenant horizontal. On cherche la pression $p_{\\mathrm{A}}$ de l'eau dans le tuyau, à l'entrée de la lance, au point A situé à la même altitude que la sortie B. Remettre les étapes de la démarche dans l'ordre.",
+     "etapes": [
+      "Vérifier les conditions : eau incompressible, régime permanent, frottements négligés",
+      "Choisir A et B sur une même ligne de courant, à la même altitude",
+      "Recenser : $v_{\\mathrm{A}}$ et $v_{\\mathrm{B}}$ par le débit, $p_{\\mathrm{B}} = p_{\\mathrm{atm}}$ à l'air libre",
+      "Écrire $p_{\\mathrm{A}} + \\tfrac{1}{2}\\rho\\,v_{\\mathrm{A}}^2 = p_{\\mathrm{B}} + \\tfrac{1}{2}\\rho\\,v_{\\mathrm{B}}^2$",
+      "Isoler $p_{\\mathrm{A}} - p_{\\mathrm{atm}} = \\tfrac{1}{2}\\rho\\,(v_{\\mathrm{B}}^2 - v_{\\mathrm{A}}^2)$ et calculer"
+     ],
+     "explication": "1. **Conditions** : on s'assure d'abord que la relation de Bernoulli s'applique (liquide, régime permanent, frottements négligés dans la lance, qui est courte).\n2. **Points** : A et B sur une même ligne de courant ; à la même altitude, les termes $\\rho\\,g\\,z$ se simplifient.\n3. **Recensement** : les vitesses viennent de la conservation du débit ($6{,}4$ et $39{,}8\\ \\mathrm{m\\cdot s^{-1}}$) ; en B, le jet est à l'air libre.\n4. **Relation**, puis **calcul** : $p_{\\mathrm{A}} - p_{\\mathrm{atm}} = \\tfrac{1}{2}\\rho\\,(v_{\\mathrm{B}}^2 - v_{\\mathrm{A}}^2)$.\n\n::: resultat\nConditions, choix des points, recensement des grandeurs, relation de Bernoulli, puis calcul.\n:::\n\n::: attention Erreur fréquente\nÉcrire la relation avant d'avoir vérifié qu'elle s'applique, ou oublier que la pression en B, à l'air libre, vaut $p_{\\mathrm{atm}}$.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Pression à l'entrée de la lance",
+     "partie": "La relation de Bernoulli",
+     "enonce": "Calculer la surpression $p_{\\mathrm{A}} - p_{\\mathrm{atm}}$ de l'eau à l'entrée de la lance, en $10^{5}\\ \\mathrm{Pa}$.",
+     "nature": "nombre",
+     "reponses": [
+      "7.9"
+     ],
+     "placeholder": "en 10⁵ Pa",
+     "tolerance": 0.06,
+     "explication": "1. **Bernoulli** entre A et B, à la même altitude : $p_{\\mathrm{A}} - p_{\\mathrm{B}} = \\tfrac{1}{2}\\rho\\,(v_{\\mathrm{B}}^2 - v_{\\mathrm{A}}^2)$, avec $p_{\\mathrm{B}} = p_{\\mathrm{atm}}$.\n2. **Calcul** : $p_{\\mathrm{A}} - p_{\\mathrm{atm}}$ vaut $\\tfrac{1}{2} \\times 1\\,025 \\times (39{,}8^2 - 6{,}37^2)$, soit $512{,}5 \\times 1\\,543 \\approx 7{,}9 \\times 10^{5}\\ \\mathrm{Pa}$.\n3. **Sens physique** : la pompe doit fournir près de huit fois la pression atmosphérique en plus ; dans la lance, cette énergie de pression devient énergie cinétique (figure).\n\n::: resultat\n$p_{\\mathrm{A}} - p_{\\mathrm{atm}} \\approx 7{,}9 \\times 10^{5}\\ \\mathrm{Pa}$, soit $p_{\\mathrm{A}} \\approx 8{,}9 \\times 10^{5}\\ \\mathrm{Pa}$.\n:::\n\n::: attention Erreur fréquente\nNégliger $v_{\\mathrm{A}}$ sans le justifier ($8{,}1 \\times 10^{5}\\ \\mathrm{Pa}$), prendre $\\rho = 1\\,000$ au lieu de l'eau de mer ($7{,}7$), ou répondre par la pression absolue ($8{,}9$) quand on demande la surpression.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/448/x7_corrige.png",
+      "w": 330,
+      "h": 174
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les limites du modèle",
+     "partie": "La relation de Bernoulli",
+     "enonce": "En réalité, le jet vertical ne dépasse pas $55\\ \\mathrm{m}$ et la pompe doit fournir une surpression plus grande que celle calculée. Quelles explications sont correctes ?",
+     "choix": [
+      "L'air freine le jet par frottement",
+      "Les frottements de l'eau sur la paroi du long tuyau dissipent de l'énergie (perte de charge)",
+      "La poussée d'Archimède de l'air empêche le jet de monter",
+      "Le débit diminue le long du tuyau parce que l'eau se comprime",
+      "Le jet se fragmente en gouttes, elles aussi freinées par l'air"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Frottements de l'air** : le jet et les gouttes qui s'en détachent sont freinés ; une partie de leur énergie cinétique est dissipée, le jet monte moins haut que $\\dfrac{v_{\\mathrm{B}}^2}{2\\,g}$.\n2. **Perte de charge** : dans un fluide réel, la viscosité dissipe de l'énergie le long du tuyau, $p + \\tfrac{1}{2}\\rho\\,v^2 + \\rho\\,g\\,z$ diminue ; la pompe doit fournir davantage de pression pour le compenser.\n3. **Fausses pistes** : la poussée d'Archimède de l'air sur l'eau est environ $850$ fois plus faible que son poids ($1{,}2$ contre $1\\,025\\ \\mathrm{kg\\cdot m^{-3}}$), elle est négligeable ; l'eau est incompressible et le débit se conserve.\n\n::: resultat\nLes frottements de l'air sur le jet et sur les gouttes, et la perte de charge dans le tuyau, expliquent les écarts.\n:::\n\n::: attention Erreur fréquente\nRemettre en cause la conservation du débit : elle reste vraie avec des frottements ; c'est la quantité $p + \\tfrac{1}{2}\\rho\\,v^2 + \\rho\\,g\\,z$ de la relation de Bernoulli qui ne se conserve plus.\n:::"
+    }
+   ]
+  }
+ ]
+}

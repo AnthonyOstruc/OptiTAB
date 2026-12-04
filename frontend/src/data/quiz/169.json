@@ -1,0 +1,582 @@
+{
+ "notion": 169,
+ "titre": "Résoudre des problèmes de géométrie",
+ "parties": [
+  "Projeté orthogonal et distance d’un point à une droite",
+  "Le triangle rectangle",
+  "Configurations utiles",
+  "Aires et volumes",
+  "Problèmes d’optimisation",
+  "Démarche de résolution",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Projeté orthogonal et triangle rectangle",
+   "intro": "Distance d'un point à une droite, distance par les aires, une rampe, cosinus-sinus-tangente, du cosinus au sinus.",
+   "duree": 8,
+   "parties": [
+    "Projeté orthogonal et distance d’un point à une droite",
+    "Le triangle rectangle"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La distance d'un point à une droite",
+     "partie": "Projeté orthogonal et distance d’un point à une droite",
+     "enonce": "Sur la figure, $H$ est le pied de la perpendiculaire à la droite $d$ passant par $M$ ; $N$ et $P$ sont deux autres points de $d$. Quelle longueur est la distance du point $M$ à la droite $d$ ?",
+     "figure": {
+      "src": "/quiz/169/a1_enonce.png",
+      "w": 250,
+      "h": 136
+     },
+     "choix": [
+      "$MH$",
+      "$MN$",
+      "$MP$",
+      "$\\dfrac{MN + MP}{2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : la distance de $M$ à $d$ est la longueur $MH$, où $H$ est le projeté orthogonal de $M$ sur $d$, c'est-à-dire le pied de la perpendiculaire.\n2. **Le point le plus proche** : le triangle $MHN$ est rectangle en $H$, donc $MN^{2} = MH^{2} + HN^{2} \\gt MH^{2}$ ; de même pour $P$. Sur la figure, $MH = 3$, $MN = 5$ et $MP = \\sqrt{13} \\approx 3{,}6$.\n3. **Conclusion** : $H$ est le point de $d$ le plus proche de $M$ (figure).\n\n::: resultat\nLa distance de $M$ à la droite $d$ est $MH$.\n:::\n\n::: attention Erreur fréquente\nPrendre la longueur d'un segment oblique, comme $MN$ : il est toujours plus long que la perpendiculaire $[MH]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/a1_corrige.png",
+      "w": 292,
+      "h": 179
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une distance par deux calculs d'aire",
+     "partie": "Projeté orthogonal et distance d’un point à une droite",
+     "enonce": "Le triangle $RST$ est rectangle en $R$, avec $RS = 20$ et $RT = 21$. La distance du point $R$ à la droite $(ST)$ est égale à $\\dfrac{420}{29}$.",
+     "reponse": true,
+     "explication": "1. **Hypoténuse** : $ST^{2} = 20^{2} + 21^{2} = 400 + 441$ $= 841$, donc $ST = 29$.\n2. **Aire avec les côtés de l'angle droit** : $\\mathcal{A} = \\dfrac{20 \\times 21}{2} = 210$.\n3. **Aire avec la base $[ST]$** : $\\mathcal{A} = \\dfrac{29 \\times RK}{2}$, où $K$ est le projeté orthogonal de $R$ sur $(ST)$ ; donc $29 \\times RK = 420$ et $RK = \\dfrac{420}{29} \\approx 14{,}48$ (figure).\n\n::: resultat\nVrai : la distance vaut $\\dfrac{420}{29} \\approx 14{,}48$.\n:::\n\n::: attention Erreur fréquente\nPrendre $RS$ ou $RT$ pour la distance à $(ST)$ : la distance se mesure perpendiculairement à $(ST)$, le long de la hauteur $[RK]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/a2_corrige.png",
+      "w": 198,
+      "h": 254
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La longueur d'une rampe",
+     "partie": "Le triangle rectangle",
+     "enonce": "Une rampe d'accès rectiligne fait un angle de $6°$ avec le sol horizontal et permet de monter de $0{,}5$ m. Quelle est sa longueur, en m, arrondie au centième ?",
+     "nature": "nombre",
+     "reponses": [
+      "4,78"
+     ],
+     "tolerance": 0.006,
+     "unite": "m",
+     "placeholder": "longueur de la rampe",
+     "explication": "1. **Triangle rectangle** : la rampe est l'hypoténuse ; la hauteur $0{,}5$ m est le côté opposé à l'angle de $6°$.\n2. **Formule** : $\\sin 6° = \\dfrac{0{,}5}{L}$, donc $L = \\dfrac{0{,}5}{\\sin 6°}$.\n3. **Calcul** (calculatrice en mode degrés) : $\\sin 6° \\approx 0{,}1045$, donc $L \\approx 4{,}78$ m (figure).\n\n::: resultat\n$L \\approx 4{,}78$ m.\n:::\n\n::: attention Erreur fréquente\nUtiliser la tangente : $\\dfrac{0{,}5}{\\tan 6°} \\approx 4{,}76$ m est la longueur au sol (côté adjacent), pas celle de la rampe. Autre piège : la calculatrice réglée en radians.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/a3_corrige.png",
+      "w": 376,
+      "h": 104
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Cosinus, sinus, tangente",
+     "partie": "Le triangle rectangle",
+     "enonce": "Le triangle $KLM$ est rectangle en $L$ et $\\alpha$ est l'angle en $K$ (figure). Associer chaque expression à celle qui lui est égale.",
+     "figure": {
+      "src": "/quiz/169/a4_enonce.png",
+      "w": 250,
+      "h": 174
+     },
+     "gauche": [
+      "$\\cos\\alpha$",
+      "$\\sin\\alpha$",
+      "$\\tan\\alpha$",
+      "$\\cos^{2}\\alpha + \\sin^{2}\\alpha$"
+     ],
+     "droite": [
+      "$\\dfrac{KL}{KM}$",
+      "$\\dfrac{LM}{KM}$",
+      "$\\dfrac{LM}{KL}$",
+      "$1$"
+     ],
+     "explication": "1. **Repérer les côtés** : l'hypoténuse est $[KM]$, face à l'angle droit ; pour l'angle $\\alpha$ en $K$, le côté adjacent est $[KL]$ et le côté opposé est $[LM]$ (figure).\n2. **Définitions** : $\\cos\\alpha = \\dfrac{KL}{KM}$, $\\sin\\alpha = \\dfrac{LM}{KM}$ et $\\tan\\alpha = \\dfrac{LM}{KL}$.\n3. **Relation** : $\\cos^{2}\\alpha + \\sin^{2}\\alpha = \\dfrac{KL^{2} + LM^{2}}{KM^{2}} = 1$, d'après le théorème de Pythagore.\n\n::: resultat\n$\\cos\\alpha = \\dfrac{KL}{KM}$ ; $\\sin\\alpha = \\dfrac{LM}{KM}$ ; $\\tan\\alpha = \\dfrac{LM}{KL}$ ; $\\cos^{2}\\alpha + \\sin^{2}\\alpha = 1$.\n:::\n\n::: attention Erreur fréquente\nNommer les côtés sans regarder l'angle : le côté opposé à $\\alpha$ est celui qui ne touche pas le sommet $K$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/a4_corrige.png",
+      "w": 364,
+      "h": 214
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Du cosinus au sinus",
+     "partie": "Le triangle rectangle",
+     "enonce": "$\\alpha$ est un angle aigu tel que $\\cos\\alpha = \\dfrac{7}{25}$. Cocher les affirmations vraies.",
+     "choix": [
+      "$\\sin\\alpha = \\dfrac{24}{25}$",
+      "$\\tan\\alpha = \\dfrac{24}{7}$",
+      "$\\sin\\alpha = \\dfrac{18}{25}$",
+      "$\\alpha \\gt 60°$",
+      "$\\cos\\alpha + \\sin\\alpha = 1$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Sinus** : $\\sin^{2}\\alpha = 1 - \\left(\\dfrac{7}{25}\\right)^{2} = 1 - \\dfrac{49}{625}$ $= \\dfrac{576}{625}$ et $\\sin\\alpha \\gt 0$, donc $\\sin\\alpha = \\dfrac{24}{25}$ : vrai. $\\dfrac{18}{25}$ vient de $1 - \\dfrac{7}{25}$ : faux.\n2. **Tangente** : $\\tan\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{24}{25} \\times \\dfrac{25}{7} = \\dfrac{24}{7}$ : vrai.\n3. **Comparer à $60°$** : $\\cos 60° = \\dfrac{1}{2}$ et $\\dfrac{7}{25} \\lt \\dfrac{1}{2}$ ; plus un angle aigu est grand, plus son cosinus est petit, donc $\\alpha \\gt 60°$ (la calculatrice donne $\\alpha \\approx 73{,}7°$) : vrai.\n4. **Somme** : $\\dfrac{7}{25} + \\dfrac{24}{25} = \\dfrac{31}{25} \\neq 1$ ; c'est la somme des **carrés** qui vaut $1$ : faux (figure : triangle de côtés $7$, $24$ et $25$).\n\n::: resultat\nVraies : $\\sin\\alpha = \\dfrac{24}{25}$ ; $\\tan\\alpha = \\dfrac{24}{7}$ ; $\\alpha \\gt 60°$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\sin\\alpha = 1 - \\cos\\alpha$ : la relation porte sur les carrés, $\\cos^{2}\\alpha + \\sin^{2}\\alpha = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/a5_corrige.png",
+      "w": 242,
+      "h": 182
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Configurations, aires et volumes",
+   "intro": "Triangle dans un demi-cercle, Thalès, volume d'un cône, prouver un carré, réduire un solide.",
+   "duree": 8,
+   "parties": [
+    "Configurations utiles",
+    "Aires et volumes"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un triangle inscrit dans un demi-cercle",
+     "partie": "Configurations utiles",
+     "enonce": "Le point $C$ appartient au cercle de diamètre $[AB]$, avec $AB = 37$ cm et $AC = 12$ cm (figure). Combien mesure $BC$ ?",
+     "figure": {
+      "src": "/quiz/169/b1_enonce.png",
+      "w": 264,
+      "h": 196
+     },
+     "choix": [
+      "$35$ cm",
+      "$\\sqrt{1\\,513} \\approx 38{,}9$ cm",
+      "$25$ cm",
+      "$49$ cm"
+     ],
+     "bonne": 0,
+     "explication": "1. **Configuration** : $C$ est sur le cercle de diamètre $[AB]$, distinct de $A$ et de $B$, donc le triangle $ABC$ est rectangle en $C$ ; son hypoténuse est le diamètre $[AB]$.\n2. **Pythagore** : $AB^{2} = AC^{2} + BC^{2}$, donc $BC^{2} = 37^{2} - 12^{2}$ $= 1\\,369 - 144 = 1\\,225$.\n3. **Racine** : $BC = \\sqrt{1\\,225} = 35$ cm (figure).\n\n::: resultat\n$BC = 35$ cm.\n:::\n\n::: attention Erreur fréquente\nAdditionner les carrés comme si $[BC]$ était l'hypoténuse : $\\sqrt{37^{2} + 12^{2}} = \\sqrt{1\\,513}$. L'hypoténuse est le diamètre $[AB]$, face à l'angle droit en $C$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/b1_corrige.png",
+      "w": 264,
+      "h": 223
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le théorème de Thalès",
+     "partie": "Configurations utiles",
+     "enonce": "Dans un triangle $ABC$, $D$ est sur $[AB]$, $E$ est sur $[AC]$ et $(DE) \\parallel (BC)$, avec $AD = 4$ cm, $AB = 10$ cm et $BC = 7{,}5$ cm. Alors $DE = 3$ cm.",
+     "reponse": true,
+     "explication": "1. **Configuration de Thalès** : $D$ est sur $[AB]$, $E$ sur $[AC]$ et $(DE) \\parallel (BC)$.\n2. **Rapports égaux** : $\\dfrac{AD}{AB} = \\dfrac{DE}{BC}$, soit $\\dfrac{4}{10} = \\dfrac{DE}{7{,}5}$.\n3. **Calcul** : $DE = 0{,}4 \\times 7{,}5 = 3$ cm (figure).\n\n::: resultat\nVrai : $DE = 3$ cm.\n:::\n\n::: attention Erreur fréquente\nPrendre le rapport $\\dfrac{AD}{DB} = \\dfrac{4}{6}$, ce qui donne $5$ cm : on compare les côtés du petit triangle $ADE$ à ceux du grand triangle $ABC$, tous issus du sommet $A$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/b2_corrige.png",
+      "w": 384,
+      "h": 204
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le volume d'un cône",
+     "partie": "Aires et volumes",
+     "enonce": "Un cornet de glace a la forme d'un cône de rayon $2{,}5$ cm et de hauteur $12$ cm. Quel est son volume, en cm³, arrondi à l'unité ?",
+     "nature": "nombre",
+     "reponses": [
+      "79"
+     ],
+     "tolerance": 0.5,
+     "unite": "cm³",
+     "placeholder": "volume du cône",
+     "explication": "1. **Formule** : pour un cône, $V = \\dfrac{1}{3} \\times \\pi r^{2} \\times h$.\n2. **Valeur exacte** : $V = \\dfrac{1}{3} \\times \\pi \\times 2{,}5^{2} \\times 12$ $= \\dfrac{1}{3} \\times \\pi \\times 6{,}25 \\times 12 = 25\\pi$.\n3. **Arrondi** : $25\\pi \\approx 78{,}5$, soit environ $79$ cm³ (figure).\n\n::: resultat\n$V = 25\\pi \\approx 79$ cm³.\n:::\n\n::: attention Erreur fréquente\nOublier le $\\dfrac{1}{3}$ : $75\\pi \\approx 236$ cm³ est le volume du cylindre de même base et de même hauteur, trois fois plus grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/b3_corrige.png",
+      "w": 262,
+      "h": 246
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Prouver qu'un quadrilatère est un carré",
+     "partie": "Configurations utiles",
+     "enonce": "Dans un repère orthonormé, $A(2\\,;1)$, $B(5\\,;2)$, $C(4\\,;5)$ et $D(1\\,;4)$ (figure). Remettre dans l'ordre les étapes qui prouvent que $ABCD$ est un carré.",
+     "figure": {
+      "src": "/quiz/169/b4_enonce.png",
+      "w": 215,
+      "h": 215
+     },
+     "etapes": [
+      "Les diagonales $[AC]$ et $[BD]$ ont le même milieu $(3\\,;3)$",
+      "Donc $ABCD$ est un parallélogramme",
+      "$AB^{2} + BC^{2} = 10 + 10 = 20 = AC^{2}$ : l'angle en $B$ est droit",
+      "Donc le parallélogramme $ABCD$ est un rectangle",
+      "$AB = BC = \\sqrt{10}$ : deux côtés consécutifs égaux, $ABCD$ est un carré"
+     ],
+     "explication": "1. **Parallélogramme** : le milieu de $[AC]$ est $\\left(\\dfrac{2 + 4}{2}\\,;\\,\\dfrac{1 + 5}{2}\\right) = (3\\,;3)$, comme celui de $[BD]$ : $ABCD$ est un parallélogramme.\n2. **Angle droit** : $AB^{2} = 3^{2} + 1^{2} = 10$, $BC^{2} = (-1)^{2} + 3^{2} = 10$ et $AC^{2} = 2^{2} + 4^{2} = 20 = AB^{2} + BC^{2}$ ; d'après la réciproque du théorème de Pythagore, l'angle en $B$ est droit : $ABCD$ est un rectangle.\n3. **Côtés consécutifs égaux** : $AB = BC = \\sqrt{10}$, donc le rectangle $ABCD$ est aussi un losange : c'est un carré (figure).\n\n::: resultat\n$ABCD$ est un carré de côté $\\sqrt{10}$.\n:::\n\n::: attention Erreur fréquente\nConclure « carré » dès que les quatre côtés sont égaux : ce n'est alors qu'un losange ; il faut aussi un angle droit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/b4_corrige.png",
+      "w": 262,
+      "h": 276
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Réduire un solide",
+     "partie": "Aires et volumes",
+     "enonce": "Un pavé droit de dimensions $6$ cm, $3$ cm et $3$ cm est réduit : toutes ses longueurs sont divisées par $3$. Cocher les affirmations vraies.",
+     "choix": [
+      "L'aire de chaque face est divisée par $9$",
+      "Le volume est divisé par $27$",
+      "Le volume est divisé par $3$",
+      "Le pavé réduit a pour volume $2$ cm³",
+      "L'aire totale des faces est divisée par $3$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Coefficient** : les longueurs sont multipliées par $k = \\dfrac{1}{3}$ ; le pavé réduit mesure $2$ cm, $1$ cm et $1$ cm (figure).\n2. **Aires** : elles sont multipliées par $k^{2} = \\dfrac{1}{9}$ : chaque face, et donc l'aire totale, est divisée par $9$ ; par exemple, la face de $6 \\times 3 = 18$ cm² devient $2 \\times 1 = 2$ cm².\n3. **Volume** : il est multiplié par $k^{3} = \\dfrac{1}{27}$ : $6 \\times 3 \\times 3 = 54$ cm³ devient $\\dfrac{54}{27} = 2$ cm³, qui est bien $2 \\times 1 \\times 1$.\n\n::: resultat\nVraies : chaque face divisée par $9$ ; volume divisé par $27$ ; volume réduit de $2$ cm³.\n:::\n\n::: attention Erreur fréquente\nDiviser les aires ou le volume par le même nombre que les longueurs : les aires suivent $k^{2}$ et les volumes $k^{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/b5_corrige.png",
+      "w": 420,
+      "h": 182
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Optimisation, démarche et réflexes",
+   "intro": "Lire un maximum, les valeurs possibles de x, un enclos dans un angle de murs, choisir l'outil, les réflexes du chapitre.",
+   "duree": 8,
+   "parties": [
+    "Problèmes d’optimisation",
+    "Démarche de résolution",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Lire un maximum",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "Pour un enclos, on a établi que l'aire vaut $\\mathcal{A}(x) = 72 - 2(x - 6)^{2}$, en m², pour $0 \\lt x \\lt 12$. Quelle est l'aire maximale, et pour quelle valeur de $x$ est-elle atteinte ?",
+     "choix": [
+      "$72$ m², pour $x = 6$",
+      "$72$ m², pour $x = -6$",
+      "$70$ m², pour $x = 6$",
+      "$6$ m², pour $x = 72$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Signe** : $(x - 6)^{2} \\geq 0$, donc $2(x - 6)^{2} \\geq 0$ et $\\mathcal{A}(x) \\leq 72$.\n2. **Égalité** : $\\mathcal{A}(x) = 72$ quand $(x - 6)^{2} = 0$, c'est-à-dire pour $x = 6$, qui est bien une valeur possible ($0 \\lt 6 \\lt 12$).\n3. **Lecture** : le sommet de la parabole est le point $(6\\,;72)$ (figure).\n\n::: resultat\nL'aire maximale vaut $72$ m², atteinte pour $x = 6$.\n:::\n\n::: attention Erreur fréquente\nLire $x = -6$ dans $(x - 6)^{2}$ : le carré s'annule quand $x - 6 = 0$, soit $x = 6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/c1_corrige.png",
+      "w": 393,
+      "h": 227
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Les valeurs possibles de x",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "Un point $M$ se déplace sur un segment $[AB]$ de longueur $8$ cm et on pose $x = AM$. Une aire vaut $g(x) = 30 - \\dfrac{(x - 10)^{2}}{4}$, en cm². La plus grande valeur de cette aire est $30$ cm².",
+     "reponse": false,
+     "explication": "1. **Valeurs possibles** : $M$ est sur $[AB]$, donc $0 \\leq x \\leq 8$.\n2. **Le sommet est hors d'atteinte** : $g$ vaudrait $30$ pour $x = 10$, mais $10 \\gt 8$ : cette position est impossible.\n3. **Sur $[0\\,;8]$** : plus $x$ se rapproche de $10$, plus $(x - 10)^{2}$ est petit ; le maximum est atteint pour $x = 8$ : $g(8) = 30 - \\dfrac{4}{4} = 29$ cm² (figure).\n\n::: resultat\nFaux : l'aire maximale vaut $29$ cm², pour $x = 8$.\n:::\n\n::: attention Erreur fréquente\nOublier les valeurs possibles de $x$ : la longueur $AM$ ne peut pas dépasser $AB = 8$ cm.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/c2_corrige.png",
+      "w": 402,
+      "h": 217
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un enclos dans un angle de murs",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "Dans l'angle droit formé par deux murs, on clôture un enclos rectangulaire avec $30$ m de grillage : seuls les deux côtés qui ne longent pas les murs sont grillagés (figure). On note $x$ la longueur d'un côté grillagé, en m. Quelle est l'aire maximale de l'enclos, en m² ?",
+     "figure": {
+      "src": "/quiz/169/c3_enonce.png",
+      "w": 306,
+      "h": 214
+     },
+     "nature": "nombre",
+     "reponses": [
+      "225"
+     ],
+     "tolerance": 0,
+     "unite": "m²",
+     "placeholder": "aire maximale",
+     "explication": "1. **Variable** : les deux côtés grillagés mesurent $x$ et $30 - x$, avec $0 \\lt x \\lt 30$ ; l'aire vaut $\\mathcal{A}(x) = x(30 - x) = 30x - x^{2}$.\n2. **Forme qui montre le maximum** : $225 - (x - 15)^{2}$ $= 225 - x^{2} + 30x - 225$ $= 30x - x^{2}$, donc $\\mathcal{A}(x) = 225 - (x - 15)^{2}$.\n3. **Maximum** : $(x - 15)^{2} \\geq 0$, donc $\\mathcal{A}(x) \\leq 225$, avec égalité pour $x = 15$ : un enclos carré de $15$ m de côté (figure).\n\n::: resultat\n$225$ m², pour un enclos carré de $15$ m sur $15$ m.\n:::\n\n::: attention Erreur fréquente\nDonner la valeur de $x$ ($15$) au lieu de l'aire, ou compter $30$ m pour les quatre côtés ($7{,}5^{2} = 56{,}25$) alors que deux côtés sont des murs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/c3_corrige.png",
+      "w": 268,
+      "h": 243
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Choisir l'outil",
+     "partie": "Démarche de résolution",
+     "enonce": "Associer chaque situation à l'outil le plus adapté.",
+     "gauche": [
+      "Calculer l'hypoténuse d'un triangle rectangle dont on connaît les deux autres côtés",
+      "Calculer un angle aigu d'un triangle rectangle dont on connaît deux côtés",
+      "Calculer une longueur avec deux droites parallèles qui coupent deux sécantes",
+      "Calculer la distance d'un sommet au côté opposé quand on connaît l'aire"
+     ],
+     "droite": [
+      "le théorème de Pythagore",
+      "la trigonométrie",
+      "le théorème de Thalès",
+      "la formule $h = \\dfrac{2\\mathcal{A}}{\\text{base}}$"
+     ],
+     "explication": "1. **Trois côtés d'un triangle rectangle** : le théorème de Pythagore relie leurs longueurs.\n2. **Un angle** : cosinus, sinus ou tangente relient un angle aigu à deux côtés ; la calculatrice donne l'angle.\n3. **Parallèles et sécantes** : la configuration de Thalès donne des rapports de longueurs égaux.\n4. **Distance et aire** : $\\mathcal{A} = \\dfrac{\\text{base} \\times h}{2}$ donne $h = \\dfrac{2\\mathcal{A}}{\\text{base}}$ (figure).\n\n::: resultat\nPythagore ; trigonométrie ; Thalès ; $h = \\dfrac{2\\mathcal{A}}{\\text{base}}$.\n:::\n\n::: attention Erreur fréquente\nUtiliser Pythagore ou la trigonométrie hors d'un triangle rectangle : on vérifie d'abord la configuration avant de choisir l'outil.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/c4_corrige.png",
+      "w": 315,
+      "h": 280
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les réflexes du chapitre",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Dans un triangle rectangle, $\\tan\\alpha = \\dfrac{\\text{côté opposé}}{\\text{côté adjacent}}$",
+      "Si $\\alpha$ est aigu et $\\cos\\alpha = 0{,}28$, alors $\\sin\\alpha = 0{,}72$",
+      "Un triangle de côtés $9$, $40$ et $41$ est rectangle",
+      "Si $AB^{2} = 45$, alors $AB = 45$",
+      "Le cosinus d'un angle se calcule ainsi dans n'importe quel triangle"
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "explication": "1. **Tangente** : opposé sur adjacent : vrai.\n2. **Carrés** : $\\sin^{2}\\alpha = 1 - 0{,}28^{2}$ $= 1 - 0{,}0784 = 0{,}9216$, donc $\\sin\\alpha = 0{,}96$ : faux.\n3. **Réciproque de Pythagore** : le plus grand côté mesure $41$ ; $41^{2} = 1\\,681$ et $9^{2} + 40^{2} = 81 + 1\\,600 = 1\\,681$ : vrai.\n4. **Racine oubliée** : $AB = \\sqrt{45} = 3\\sqrt{5} \\approx 6{,}71$ : faux.\n5. **Triangle rectangle obligatoire** : les définitions du cosinus, du sinus et de la tangente ne valent que dans un triangle rectangle : faux (figure).\n\n::: resultat\nVraies : $\\tan\\alpha = \\dfrac{\\text{opposé}}{\\text{adjacent}}$ ; le triangle $9$, $40$, $41$ est rectangle.\n:::\n\n::: attention Erreur fréquente\nAppliquer une formule sans vérifier ses conditions : la trigonométrie du cours exige un triangle rectangle, et Pythagore donne un carré dont il faut prendre la racine.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/c5_corrige.png",
+      "w": 399,
+      "h": 290
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la tente",
+   "intro": "Une épreuve en 8 questions : Pythagore, aire et volume, angle, distance à une droite, Thalès, optimisation, affirmations à trier.",
+   "duree": 30,
+   "parties": [
+    "Projeté orthogonal et distance d’un point à une droite",
+    "Le triangle rectangle",
+    "Configurations utiles",
+    "Aires et volumes",
+    "Problèmes d’optimisation",
+    "Démarche de résolution",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Une tente a la forme d'un prisme droit de longueur $2{,}4$ m, posé sur un sol horizontal. Sa face avant est le triangle $ABC$, isocèle en $A$, avec $BC = 1{,}6$ m ; le point $H$ est le milieu de $[BC]$ et la hauteur $AH$ mesure $1{,}5$ m (figure). Les pans de toile sont les rectangles $ABB'A'$ et $ACC'A'$.",
+   "contexte_figure": {
+    "src": "/quiz/169/ex_enonce.png",
+    "w": 366,
+    "h": 287
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La largeur d'un pan de toile",
+     "partie": "Démarche de résolution",
+     "enonce": "Combien mesure $AB$ ?",
+     "choix": [
+      "$1{,}7$ m",
+      "$2{,}3$ m",
+      "$\\sqrt{4{,}81} \\approx 2{,}19$ m",
+      "$\\sqrt{1{,}61} \\approx 1{,}27$ m"
+     ],
+     "bonne": 0,
+     "explication": "1. **Repérer la configuration** : dans le triangle isocèle $ABC$, la hauteur $[AH]$ tombe au milieu de $[BC]$ ; le triangle $ABH$ est rectangle en $H$, avec $BH = \\dfrac{1{,}6}{2} = 0{,}8$ m.\n2. **Pythagore** : $AB^{2} = AH^{2} + BH^{2} = 1{,}5^{2} + 0{,}8^{2}$ $= 2{,}25 + 0{,}64 = 2{,}89$.\n3. **Racine** : $AB = \\sqrt{2{,}89} = 1{,}7$ m (figure).\n\n::: resultat\n$AB = 1{,}7$ m.\n:::\n\n::: attention Erreur fréquente\nAdditionner les longueurs ($1{,}5 + 0{,}8 = 2{,}3$) au lieu des carrés, ou prendre $BC = 1{,}6$ au lieu de la moitié $BH = 0{,}8$ ($\\sqrt{4{,}81}$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x1_corrige.png",
+      "w": 268,
+      "h": 264
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'aire de la face avant",
+     "partie": "Aires et volumes",
+     "enonce": "L'aire du triangle $ABC$ est égale à $1{,}2$ m².",
+     "reponse": true,
+     "explication": "1. **Formule** : $\\mathcal{A} = \\dfrac{\\text{base} \\times \\text{hauteur}}{2}$, avec la base $[BC]$ et la hauteur $[AH]$ qui lui est perpendiculaire.\n2. **Calcul** : $\\mathcal{A} = \\dfrac{1{,}6 \\times 1{,}5}{2} = \\dfrac{2{,}4}{2} = 1{,}2$ m² (figure).\n3. **Contrôle** : c'est la moitié du rectangle de $1{,}6$ m sur $1{,}5$ m dans lequel le triangle s'inscrit.\n\n::: resultat\nVrai : $\\mathcal{A} = 1{,}2$ m².\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $2$ ($2{,}4$ m²), ou multiplier $BC$ par le côté oblique $AB$ au lieu de la hauteur $AH$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x2_corrige.png",
+      "w": 220,
+      "h": 283
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le volume de la tente",
+     "partie": "Aires et volumes",
+     "enonce": "Quel est le volume de la tente, en m³ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2,88"
+     ],
+     "tolerance": 0.001,
+     "unite": "m³",
+     "placeholder": "volume de la tente",
+     "explication": "1. **Formule du prisme** : $V = \\mathcal{B} \\times h$, où $\\mathcal{B}$ est l'aire de la base (la face avant triangulaire) et $h$ la longueur de la tente.\n2. **Calcul** : $V = 1{,}2 \\times 2{,}4 = 2{,}88$ m³.\n3. **Ordre de grandeur** : un pavé de $1{,}6 \\times 1{,}5 \\times 2{,}4 = 5{,}76$ m³ contiendrait la tente, qui en occupe la moitié (figure).\n\n::: resultat\n$V = 2{,}88$ m³.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\dfrac{1}{3} \\times \\mathcal{B} \\times h$ ($0{,}96$ m³) : le tiers concerne les pyramides et les cônes, pas les prismes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x3_corrige.png",
+      "w": 309,
+      "h": 278
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'inclinaison de la toile",
+     "partie": "Le triangle rectangle",
+     "enonce": "Quelle est la mesure de l'angle $\\widehat{ABC}$ entre la toile et le sol, en degrés, arrondie à l'unité ?",
+     "nature": "nombre",
+     "reponses": [
+      "62"
+     ],
+     "tolerance": 0,
+     "unite": "°",
+     "placeholder": "angle en degrés",
+     "explication": "1. **Triangle rectangle** : dans $ABH$, rectangle en $H$, l'angle $\\widehat{ABH}$ est celui de la toile avec le sol ; le côté opposé est $AH = 1{,}5$ et le côté adjacent $BH = 0{,}8$.\n2. **Tangente** : $\\tan\\widehat{ABH} = \\dfrac{1{,}5}{0{,}8} = 1{,}875$.\n3. **Calculatrice** (mode degrés) : $\\widehat{ABH} = \\arctan(1{,}875) \\approx 61{,}9°$, soit $62°$ à l'unité (figure).\n\n::: resultat\n$\\widehat{ABC} \\approx 62°$.\n:::\n\n::: attention Erreur fréquente\nInverser les côtés : $\\dfrac{0{,}8}{1{,}5}$ donne $28°$, l'angle $\\widehat{BAH}$ au sommet de la tente. Autre piège : donner $1{,}875$, la tangente, au lieu de l'angle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x4_corrige.png",
+      "w": 243,
+      "h": 294
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La distance du milieu du sol à la toile",
+     "partie": "Projeté orthogonal et distance d’un point à une droite",
+     "enonce": "$K$ est le projeté orthogonal de $H$ sur la droite $(AB)$ : la longueur $HK$ est la distance du point $H$ au pan de toile. Remettre dans l'ordre les étapes de son calcul.",
+     "etapes": [
+      "Le triangle $ABH$ est rectangle en $H$ : son aire vaut $\\dfrac{0{,}8 \\times 1{,}5}{2} = 0{,}6$ m²",
+      "Avec la base $[AB]$ et la hauteur $[HK]$, cette aire vaut aussi $\\dfrac{1{,}7 \\times HK}{2}$",
+      "On en déduit $1{,}7 \\times HK = 1{,}2$",
+      "Donc $HK = \\dfrac{12}{17} \\approx 0{,}71$ m"
+     ],
+     "explication": "1. **Première aire** : dans $ABH$, rectangle en $H$, les côtés de l'angle droit $[BH]$ et $[AH]$ sont base et hauteur : $\\mathcal{A} = \\dfrac{0{,}8 \\times 1{,}5}{2} = 0{,}6$ m².\n2. **Seconde aire** : $[HK]$ est la hauteur relative à l'hypoténuse $[AB]$, donc $\\mathcal{A} = \\dfrac{AB \\times HK}{2} = \\dfrac{1{,}7 \\times HK}{2}$.\n3. **Égalité** : $\\dfrac{1{,}7 \\times HK}{2} = 0{,}6$, d'où $1{,}7 \\times HK = 1{,}2$ et $HK = \\dfrac{1{,}2}{1{,}7} = \\dfrac{12}{17} \\approx 0{,}71$ m (figure).\n\n::: resultat\n$HK = \\dfrac{12}{17} \\approx 0{,}71$ m.\n:::\n\n::: attention Erreur fréquente\nPrendre $HB = 0{,}8$ m ou $HA = 1{,}5$ m pour la distance de $H$ à $(AB)$ : la distance se mesure perpendiculairement à la toile, et elle est plus courte que ces deux segments.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x5_corrige.png",
+      "w": 222,
+      "h": 332
+     }
+    },
+    {
+     "id": "x6",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Une barre horizontale",
+     "partie": "Configurations utiles",
+     "enonce": "On fixe une barre horizontale $[DE]$ à $0{,}9$ m du sol, avec $D$ sur $[AB]$ et $E$ sur $[AC]$. Affirmation : la barre mesure $0{,}96$ m.",
+     "reponse": false,
+     "explication": "1. **Distance au sommet** : la barre coupe la hauteur $[AH]$ en $M$, avec $HM = 0{,}9$ m ; donc $AM = 1{,}5 - 0{,}9 = 0{,}6$ m.\n2. **Thalès** : la barre est horizontale, donc $(DE) \\parallel (BC)$ et $\\dfrac{DE}{BC} = \\dfrac{AM}{AH} = \\dfrac{0{,}6}{1{,}5} = 0{,}4$ (les hauteurs des triangles $ADE$ et $ABC$ sont dans le même rapport que leurs côtés).\n3. **Calcul** : $DE = 0{,}4 \\times 1{,}6 = 0{,}64$ m (figure).\n\n::: resultat\nFaux : la barre mesure $0{,}64$ m.\n:::\n\n::: attention Erreur fréquente\nPrendre le rapport $\\dfrac{0{,}9}{1{,}5} = 0{,}6$, ce qui donne $0{,}96$ m : le rapport de Thalès se calcule depuis le sommet $A$, pas depuis le sol.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x6_corrige.png",
+      "w": 300,
+      "h": 304
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "La plus grande porte",
+     "partie": "Problèmes d’optimisation",
+     "enonce": "On découpe dans la face avant une porte rectangulaire $PQRS$, avec $P$ et $Q$ sur $[BC]$, $R$ sur $[AC]$ et $S$ sur $[AB]$. On note $x$ sa hauteur, en m. On admet que son aire vaut $\\mathcal{A}(x) = 0{,}6 - \\dfrac{16}{15}(x - 0{,}75)^{2}$. Quelle est l'aire maximale de la porte, en m² ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,6"
+     ],
+     "tolerance": 0.001,
+     "unite": "m²",
+     "placeholder": "aire maximale",
+     "explication": "1. **D'où vient la formule** : par Thalès, la largeur $SR$ vérifie $\\dfrac{SR}{1{,}6} = \\dfrac{1{,}5 - x}{1{,}5}$, donc $\\mathcal{A}(x) = x \\times \\dfrac{16}{15}(1{,}5 - x)$, qui se développe en $0{,}6 - \\dfrac{16}{15}(x - 0{,}75)^{2}$.\n2. **Maximum** : $\\dfrac{16}{15}(x - 0{,}75)^{2} \\geq 0$, donc $\\mathcal{A}(x) \\leq 0{,}6$, avec égalité pour $x = 0{,}75$, qui est bien entre $0$ et $1{,}5$.\n3. **La porte** : hauteur $0{,}75$ m et largeur $\\dfrac{16}{15} \\times 0{,}75 = 0{,}8$ m, soit $0{,}6$ m², la moitié de la face avant (figure).\n\n::: resultat\nL'aire maximale vaut $0{,}6$ m², pour une porte de $0{,}75$ m de haut et $0{,}8$ m de large.\n:::\n\n::: attention Erreur fréquente\nDonner $x = 0{,}75$, la hauteur qui réalise le maximum, au lieu de l'aire maximale demandée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x7_corrige.png",
+      "w": 334,
+      "h": 264
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur la tente",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Les deux pans de toile ont une aire totale de $8{,}16$ m²",
+      "Le triangle $ABC$ est rectangle en $A$",
+      "L'angle au sommet $\\widehat{BAC}$ mesure environ $56°$",
+      "Une maquette dont toutes les longueurs sont divisées par $2$ a un volume de $1{,}44$ m³",
+      "Le sol de la tente a une aire de $3{,}84$ m²"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Toile** : deux rectangles de $1{,}7$ m sur $2{,}4$ m : $2 \\times 1{,}7 \\times 2{,}4 = 8{,}16$ m² : vrai.\n2. **Angle droit en $A$ ?** Le plus grand côté est $[BC]$ ; $BC^{2} = 2{,}56$ alors que $AB^{2} + AC^{2} = 2{,}89 + 2{,}89 = 5{,}78$ : ce n'est pas égal, le triangle n'est pas rectangle : faux.\n3. **Angle au sommet** : $\\tan\\widehat{BAH} = \\dfrac{0{,}8}{1{,}5}$, donc $\\widehat{BAH} \\approx 28{,}1°$ et $\\widehat{BAC} = 2\\widehat{BAH} \\approx 56°$ : vrai.\n4. **Maquette** : les volumes sont multipliés par $\\left(\\dfrac{1}{2}\\right)^{3} = \\dfrac{1}{8}$ : $\\dfrac{2{,}88}{8} = 0{,}36$ m³, et non $1{,}44$ : faux.\n5. **Sol** : un rectangle de $1{,}6$ m sur $2{,}4$ m : $3{,}84$ m² : vrai (figure).\n\n::: resultat\nVraies : toile de $8{,}16$ m² ; angle au sommet d'environ $56°$ ; sol de $3{,}84$ m².\n:::\n\n::: attention Erreur fréquente\nDiviser le volume par $2$ comme les longueurs : pour un agrandissement ou une réduction de rapport $k$, les volumes sont multipliés par $k^{3}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/169/x8_corrige.png",
+      "w": 390,
+      "h": 290
+     }
+    }
+   ]
+  }
+ ]
+}

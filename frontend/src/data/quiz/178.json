@@ -1,0 +1,567 @@
+{
+ "notion": 178,
+ "titre": "Notion de fonction",
+ "parties": [
+  "Définir et appeler une fonction",
+  "Plusieurs arguments, plusieurs instructions",
+  "Fonctions qui en appellent d’autres ; variables locales",
+  "Fonctions renvoyant un nombre aléatoire",
+  "Répéter une expérience : fréquence",
+  "Tableau de valeurs et balayage",
+  "Pour aller plus loin : moyenne et écart type, sans liste",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Définir, appeler et composer des fonctions",
+   "intro": "Calculer un appel, distinguer return et print, lire des tests dans une fonction, enchaîner des appels et repérer les variables locales.",
+   "duree": 8,
+   "parties": [
+    "Définir et appeler une fonction",
+    "Plusieurs arguments, plusieurs instructions",
+    "Fonctions qui en appellent d’autres ; variables locales"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calculer une image",
+     "partie": "Définir et appeler une fonction",
+     "enonce": "On a défini la fonction suivante. Que renvoie l'appel `p(4)` ?\n\n```python\ndef p(x):\n    return 5 * x - 3\n```",
+     "choix": [
+      "`17`",
+      "`5`",
+      "`20`",
+      "`None`"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'appel** : `p(4)` remplace l'argument `x` par $4$ dans le bloc de la fonction (figure).\n2. **Le calcul** : la multiplication passe avant la soustraction : $5 \\times 4 - 3 = 20 - 3 = 17$.\n3. **Le renvoi** : `return` renvoie ce nombre ; `p(4)` vaut $17$, l'image de $4$ par la fonction $x \\mapsto 5x - 3$.\n\n::: resultat\n`p(4)` renvoie `17`.\n:::\n\n::: attention Erreur fréquente\nCalculer $5 \\times (4 - 3) = 5$ en oubliant les priorités, ou s'arrêter à $5 \\times 4 = 20$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/a1_corrige.png",
+      "w": 383,
+      "h": 114
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Afficher ou renvoyer",
+     "partie": "Définir et appeler une fonction",
+     "enonce": "On exécute les instructions suivantes.\n\n```python\ndef double_moins(x):\n    print(2 * x - 1)\n\nr = double_moins(6)\n```\n\nAprès ces instructions, la variable `r` vaut `11`.",
+     "reponse": false,
+     "explication": "1. **L'appel** : `double_moins(6)` calcule $2 \\times 6 - 1 = 11$ et l'**affiche** à l'écran avec `print` (figure).\n2. **Le renvoi** : la fonction ne contient aucun `return` ; elle renvoie la valeur spéciale `None`.\n3. **L'affectation** : `r` reçoit ce qui est renvoyé, donc `None` : le nombre $11$ a été affiché, pas renvoyé.\n\n::: resultat\nFaux : `11` s'affiche, mais `r` vaut `None`.\n:::\n\n::: attention Erreur fréquente\nConfondre afficher et renvoyer : pour récupérer la valeur, il faut écrire `return 2 * x - 1`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/a2_corrige.png",
+      "w": 316,
+      "h": 132
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une fonction avec des tests",
+     "partie": "Plusieurs arguments, plusieurs instructions",
+     "enonce": "Un transporteur calcule le prix d'envoi, en euros, d'un colis de masse `m` (en kg) avec la fonction suivante. Que renvoie l'appel `tarif_colis(6)` ?\n\n```python\ndef tarif_colis(m):\n    if m <= 2:\n        return 5\n    elif m <= 10:\n        return 5 + 1.5 * (m - 2)\n    else:\n        return 20\n```",
+     "nature": "nombre",
+     "reponses": [
+      "11"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur renvoyée",
+     "explication": "1. **Premier test** : `6 <= 2` est faux ; le premier `return` n'est pas exécuté.\n2. **Deuxième test** : `6 <= 10` est vrai : la fonction renvoie $5 + 1{,}5 \\times (6 - 2) = 5 + 6 = 11$ (figure).\n3. **La fin** : ce `return` arrête la fonction, le `else` n'est pas lu. Python écrit `11.0`, un flottant, à cause de `1.5`.\n\n::: resultat\n`tarif_colis(6)` renvoie `11.0`, soit $11$ €.\n:::\n\n::: attention Erreur fréquente\nAppliquer $1{,}5$ € à toute la masse ($5 + 1{,}5 \\times 6 = 14$) : seuls les kilogrammes au-delà de $2$ sont comptés, d'où `m - 2`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/a3_corrige.png",
+      "w": 399,
+      "h": 156
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Une fonction qui en appelle une autre",
+     "partie": "Fonctions qui en appellent d’autres ; variables locales",
+     "enonce": "On a défini les deux fonctions suivantes. Associer chaque appel à la valeur qu'il renvoie.\n\n```python\ndef carre_plus(x):\n    return x * x + 1\n\ndef compose(x):\n    y = carre_plus(x)\n    return 2 * y\n```",
+     "gauche": [
+      "`carre_plus(3)`",
+      "`compose(3)`",
+      "`carre_plus(compose(1))`",
+      "`compose(0)`"
+     ],
+     "droite": [
+      "`10`",
+      "`20`",
+      "`17`",
+      "`2`"
+     ],
+     "explication": "1. **La première fonction** : `carre_plus(3)` renvoie $3 \\times 3 + 1 = 10$.\n2. **L'appel imbriqué** : `compose(3)` appelle `carre_plus(3)`, range $10$ dans `y`, puis renvoie $2 \\times 10 = 20$ ; de même, `compose(0)` renvoie $2 \\times 1 = 2$ (figure).\n3. **De l'intérieur vers l'extérieur** : dans `carre_plus(compose(1))`, on calcule d'abord `compose(1)` $= 2 \\times 2 = 4$, puis `carre_plus(4)` $= 16 + 1 = 17$.\n\n::: resultat\n`carre_plus(3)` : `10` ; `compose(3)` : `20` ; `carre_plus(compose(1))` : `17` ; `compose(0)` : `2`.\n:::\n\n::: attention Erreur fréquente\nCalculer `carre_plus(compose(1))` dans le mauvais ordre : on évalue toujours d'abord l'appel le plus intérieur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/a4_corrige.png",
+      "w": 422,
+      "h": 198
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Variables locales",
+     "partie": "Fonctions qui en appellent d’autres ; variables locales",
+     "enonce": "On exécute le programme suivant.\n\n```python\ndef moy(a, b):\n    m = (a + b) / 2\n    return m\n\nm = 5\nr = moy(8, 14)\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "`r` vaut `11.0`",
+      "`moy(8, 14) + 1` vaut `12.0`",
+      "Après l'appel, `m` vaut `11.0`",
+      "`moy(14, 8)` renvoie la même valeur que `moy(8, 14)`",
+      "Après l'appel, `print(a)` affiche `8`"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Le renvoi** : `moy(8, 14)` calcule $(8 + 14) \\div 2 = 11$ et renvoie `11.0`, que l'on peut ranger dans `r` ou réutiliser dans un calcul : `moy(8, 14) + 1` vaut `12.0` (vrai, vrai).\n2. **Les variables locales** : le `m` de la fonction et les arguments `a` et `b` n'existent que pendant l'appel ; le `m` du programme garde la valeur $5$, et `print(a)` provoque une `NameError` (faux, faux ; figure).\n3. **L'ordre des arguments** : ici $(14 + 8) \\div 2 = (8 + 14) \\div 2$ ; la moyenne ne dépend pas de l'ordre (vrai).\n\n::: resultat\nVraies : `r` vaut `11.0` ; `moy(8, 14) + 1` vaut `12.0` ; `moy(14, 8)` renvoie la même valeur.\n:::\n\n::: attention Erreur fréquente\nCroire que le `m` de la fonction remplace celui du programme : la variable locale et celle du programme portent le même nom mais sont indépendantes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/a5_corrige.png",
+      "w": 395,
+      "h": 194
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Hasard et fréquence",
+   "intro": "Connaître les valeurs de randint, simuler un tirage, calculer et écrire une fréquence, analyser une simulation.",
+   "duree": 8,
+   "parties": [
+    "Fonctions renvoyant un nombre aléatoire",
+    "Répéter une expérience : fréquence"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les valeurs de randint",
+     "partie": "Fonctions renvoyant un nombre aléatoire",
+     "enonce": "Après la ligne `from random import randint`, quelles valeurs l'appel `randint(2, 5)` peut-il renvoyer ?",
+     "choix": [
+      "$2$, $3$, $4$ ou $5$",
+      "$2$, $3$ ou $4$",
+      "$3$ ou $4$",
+      "N'importe quel nombre décimal entre $2$ et $5$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La règle** : `randint(a, b)` renvoie un **entier** au hasard entre `a` et `b`, **bornes incluses**.\n2. **Les valeurs** : de $2$ à $5$, soit $2$, $3$, $4$, $5$ : quatre valeurs, chacune avec la probabilité $\\dfrac{1}{4}$ (figure).\n3. **Les pièges** : `randint` ne renvoie jamais de décimal (c'est `random()` qui renvoie un décimal de ${[0\\,;1[}$), et la borne $5$ est possible, contrairement à `range(2, 5)`.\n\n::: resultat\n`randint(2, 5)` renvoie $2$, $3$, $4$ ou $5$.\n:::\n\n::: attention Erreur fréquente\nExclure la borne $5$ comme dans un `range` : avec `randint`, les deux bornes sont incluses.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/b1_corrige.png",
+      "w": 424,
+      "h": 126
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Simuler un tirage",
+     "partie": "Fonctions renvoyant un nombre aléatoire",
+     "enonce": "On a défini la fonction suivante (après `from random import randint`).\n\n```python\ndef jeton():\n    if randint(1, 8) <= 3:\n        return \"gagné\"\n    return \"perdu\"\n```\n\nL'appel `jeton()` renvoie `\"gagné\"` avec la probabilité $\\dfrac{3}{8}$.",
+     "reponse": true,
+     "explication": "1. **Les tirages possibles** : `randint(1, 8)` renvoie un entier de $1$ à $8$, les huit valeurs étant équiprobables.\n2. **Les cas favorables** : le test `<= 3` est vrai pour $1$, $2$ et $3$, soit $3$ valeurs sur $8$ (figure).\n3. **La probabilité** : la fonction renvoie `\"gagné\"` avec la probabilité $\\dfrac{3}{8} = 0{,}375$, et `\"perdu\"` avec la probabilité $\\dfrac{5}{8}$.\n\n::: resultat\nVrai : `jeton()` renvoie `\"gagné\"` avec la probabilité $\\dfrac{3}{8}$.\n:::\n\n::: attention Erreur fréquente\nCroire que la borne $8$ est exclue et compter $3$ cas sur $7$ : `randint(1, 8)` donne huit valeurs, et le test en retient trois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/b2_corrige.png",
+      "w": 324,
+      "h": 116
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Calculer une fréquence",
+     "partie": "Répéter une expérience : fréquence",
+     "enonce": "On a défini la fonction suivante.\n\n```python\ndef freq_grand(n):\n    k = 0\n    for i in range(n):\n        if randint(1, 6) >= 5:\n            k = k + 1\n    return k / n\n```\n\nLors d'un appel `freq_grand(50)`, le dé simulé a donné $18$ fois un résultat supérieur ou égal à $5$. Quelle valeur cet appel renvoie-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,36"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur renvoyée",
+     "explication": "1. **Le compteur** : `k` part de $0$ et augmente de $1$ à chaque lancer qui donne $5$ ou $6$ : à la fin, `k` vaut $18$ (figure).\n2. **Le nombre de tours** : `range(50)` fait $50$ tours, donc `n` vaut $50$.\n3. **La fréquence** : la fonction renvoie `k / n`, soit $\\dfrac{18}{50} = 0{,}36$.\n\n::: resultat\nL'appel renvoie `0.36`.\n:::\n\n::: attention Erreur fréquente\nRépondre $18$, le nombre de succès, ou $0{,}33$, la probabilité $\\dfrac{2}{6}$ : la fonction renvoie la **fréquence observée** `k / n`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/b3_corrige.png",
+      "w": 346,
+      "h": 158
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Écrire une fonction de fréquence",
+     "partie": "Répéter une expérience : fréquence",
+     "enonce": "On veut compléter la ligne `def freq_double(n):` pour obtenir une fonction qui renvoie la fréquence des doubles (deux dés qui donnent le même nombre) sur `n` lancers simulés. Remettre les instructions dans l'ordre.",
+     "etapes": [
+      "`k = 0` (indenté une fois)",
+      "`for i in range(n):` (indenté une fois)",
+      "`d1 = randint(1, 6)` puis `d2 = randint(1, 6)` (indentés deux fois)",
+      "`if d1 == d2:` (indenté deux fois) puis `k = k + 1` (indenté trois fois)",
+      "`return k / n` (indenté une fois, après la boucle)"
+     ],
+     "explication": "1. **Initialiser avant la boucle** : le compteur `k = 0` vient juste après la ligne `def`, avant le `for`.\n2. **Répéter et tester** : `for i in range(n):` répète `n` fois le lancer des deux dés ; dans la boucle, on tire `d1` et `d2`, puis le test `if d1 == d2:` déclenche `k = k + 1` (figure).\n3. **Renvoyer après la boucle** : `return k / n`, aligné sur le `for`, n'est exécuté qu'une fois les `n` lancers faits. Pour `n` grand, la fréquence est proche de $\\dfrac{6}{36} = \\dfrac{1}{6}$.\n\n::: resultat\nOrdre : `k = 0` ; `for i in range(n):` ; tirer `d1` et `d2` ; `if d1 == d2:` puis `k = k + 1` ; `return k / n`.\n:::\n\n::: attention Erreur fréquente\nIndenter `return k / n` sous le `for` : la fonction s'arrête alors au premier tour et renvoie $0$ ou $\\dfrac{1}{n}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/b4_corrige.png",
+      "w": 338,
+      "h": 252
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Analyser une simulation",
+     "partie": "Répéter une expérience : fréquence",
+     "enonce": "On reprend la fonction de la question précédente.\n\n```python\ndef freq_double(n):\n    k = 0\n    for i in range(n):\n        d1 = randint(1, 6)\n        d2 = randint(1, 6)\n        if d1 == d2:\n            k = k + 1\n    return k / n\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Deux appels `freq_double(1000)` renvoient en général deux valeurs différentes",
+      "`freq_double(6000)` renvoie toujours exactement $\\dfrac{1}{6}$",
+      "Pour `n` grand, la valeur renvoyée est en général proche de $\\dfrac{1}{6} \\approx 0{,}167$",
+      "Si l'on déplace `k = 0` au début du corps de la boucle, la fonction ne peut plus renvoyer que $0$ ou $\\dfrac{1}{n}$",
+      "La fonction peut renvoyer une valeur strictement supérieure à $1$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Fluctuation** : chaque appel simule de nouveaux lancers ; deux appels donnent en général deux fréquences différentes (vrai), et même pour $6\\,000$ lancers la fréquence n'est pas exactement $\\dfrac{1}{6}$ (faux).\n2. **Probabilité** : sur les $36$ couples équiprobables $(d_1\\,;d_2)$, $6$ sont des doubles : $p = \\dfrac{6}{36} = \\dfrac{1}{6}$ ; pour `n` grand, la fréquence en est en général proche (vrai ; figure).\n3. **Le compteur** : remis à $0$ à chaque tour, `k` vaut $0$ ou $1$ à la fin, d'où $0$ ou $\\dfrac{1}{n}$ (vrai) ; comme `k` ne dépasse jamais `n`, `k / n` $\\le 1$ (faux).\n\n::: resultat\nVraies : deux appels diffèrent en général ; la fréquence est proche de $\\dfrac{1}{6}$ pour `n` grand ; avec `k = 0` dans la boucle, on n'obtient que $0$ ou $\\dfrac{1}{n}$.\n:::\n\n::: attention Erreur fréquente\nAttendre d'une simulation la probabilité exacte : la fréquence s'en approche quand `n` grandit, sans lui être égale.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/b5_corrige.png",
+      "w": 390,
+      "h": 268
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Tableaux de valeurs, balayage et erreurs",
+   "intro": "Lire un tableau de valeurs, encadrer une solution par balayage, suivre des accumulateurs et repérer les erreurs fréquentes.",
+   "duree": 8,
+   "parties": [
+    "Tableau de valeurs et balayage",
+    "Pour aller plus loin : moyenne et écart type, sans liste",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un tableau de valeurs",
+     "partie": "Tableau de valeurs et balayage",
+     "enonce": "Quelle est la dernière ligne affichée par le programme suivant ?\n\n```python\ndef v(x):\n    return x * x - 3 * x\n\nfor x in range(0, 4):\n    print(x, v(x))\n```",
+     "choix": [
+      "`3 0`",
+      "`4 4`",
+      "`2 -2`",
+      "`0 0`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les valeurs de `x`** : `range(0, 4)` donne $0$, $1$, $2$, $3$ ; la borne $4$ est exclue.\n2. **Les images** : $v(0) = 0$, $v(1) = 1 - 3 = -2$, $v(2) = 4 - 6 = -2$, $v(3) = 9 - 9 = 0$ (figure).\n3. **L'affichage** : chaque tour affiche `x` puis `v(x)` ; le dernier tour, avec `x = 3`, affiche `3 0`.\n\n::: resultat\nLa dernière ligne affichée est `3 0`.\n:::\n\n::: attention Erreur fréquente\nFaire un tour de trop avec `x = 4` (ligne `4 4`) : `range(0, 4)` s'arrête à $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/c1_corrige.png",
+      "w": 372,
+      "h": 102
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un return mal placé",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "On a défini la fonction suivante.\n\n```python\ndef fact(n):\n    p = 1\n    for i in range(1, n + 1):\n        p = p * i\n        return p\n```\n\nL'appel `fact(4)` renvoie $24$.",
+     "reponse": false,
+     "explication": "1. **Le premier tour** : `i` vaut $1$ et `p` devient $1 \\times 1 = 1$.\n2. **Le `return` dans la boucle** : il est indenté sous le `for`, donc exécuté dès le premier tour ; la fonction s'arrête et renvoie $1$ (figure).\n3. **La correction** : placé après la boucle (aligné sur le `for`), le `return` renverrait $1 \\times 2 \\times 3 \\times 4 = 24$.\n\n::: resultat\nFaux : `fact(4)` renvoie `1`.\n:::\n\n::: attention Erreur fréquente\nLire le programme « comme il devrait être » : c'est l'indentation qui décide de ce qui est dans la boucle, et un `return` arrête tout.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/c2_corrige.png",
+      "w": 352,
+      "h": 170
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Encadrer par balayage",
+     "partie": "Tableau de valeurs et balayage",
+     "enonce": "Que renvoie l'appel `approche(10)` ?\n\n```python\ndef q(x):\n    return x ** 3 - 20\n\ndef approche(n):\n    k = 0\n    while q((k + 1) / n) < 0:\n        k = k + 1\n    return k / n\n```",
+     "nature": "nombre",
+     "reponses": [
+      "2,7"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur renvoyée",
+     "explication": "1. **Le principe** : `k` augmente tant que $q$ est négative au point suivant $\\dfrac{k + 1}{10}$ ; on avance par pas de $0{,}1$ (figure).\n2. **Les signes** : $2{,}7^3 = 19{,}683$, donc $q(2{,}7) \\lt 0$ ; $2{,}8^3 = 21{,}952$, donc $q(2{,}8) \\gt 0$ : la boucle s'arrête quand `k` vaut $27$.\n3. **Le résultat** : la fonction renvoie $\\dfrac{27}{10} = 2{,}7$ ; la solution de $x^3 = 20$ vérifie $2{,}7 \\le x \\lt 2{,}8$.\n\n::: resultat\n`approche(10)` renvoie `2.7`.\n:::\n\n::: attention Erreur fréquente\nRépondre $2{,}8$, la première valeur où $q$ est positive : la fonction renvoie la dernière valeur où $q$ est encore négative.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/c3_corrige.png",
+      "w": 300,
+      "h": 196
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Accumuler sans liste",
+     "partie": "Pour aller plus loin : moyenne et écart type, sans liste",
+     "enonce": "On appelle `stats(4)`. Associer chaque variable à sa valeur à la fin de l'appel.\n\n```python\ndef stats(n):\n    s = 0\n    s2 = 0\n    for i in range(n):\n        x = 2 * i + 1\n        s = s + x\n        s2 = s2 + x * x\n    m = s / n\n    v = s2 / n - m * m\n    return m, v\n```",
+     "gauche": [
+      "`s`",
+      "`s2`",
+      "`m`",
+      "`v`"
+     ],
+     "droite": [
+      "`16`",
+      "`84`",
+      "`4.0`",
+      "`5.0`"
+     ],
+     "explication": "1. **Les valeurs de `x`** : pour `i` allant de $0$ à $3$, `x = 2 * i + 1` vaut $1$, $3$, $5$, $7$.\n2. **Les accumulateurs** : `s` $= 1 + 3 + 5 + 7 = 16$ et `s2` $= 1 + 9 + 25 + 49 = 84$ (figure).\n3. **Les formules** : $m = \\dfrac{16}{4} = 4$ et $V = \\dfrac{84}{4} - 4^2 = 21 - 16 = 5$ ; l'écart type vaut $\\sqrt{5} \\approx 2{,}24$.\n\n::: resultat\n`s` : `16` ; `s2` : `84` ; `m` : `4.0` ; `v` : `5.0`.\n:::\n\n::: attention Erreur fréquente\nPrendre pour `s2` le carré de la somme ($16^2 = 256$) : on additionne les **carrés** des valeurs, $1^2 + 3^2 + 5^2 + 7^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/c4_corrige.png",
+      "w": 270,
+      "h": 187
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Repérer les erreurs",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Un élève veut obtenir la fréquence des $1$ sur `n` lancers de dé simulés.\n\n```python\nfrom random import randint\n\ndef freq_un(n):\n    for i in range(n):\n        k = 0\n        if randint(1, 6) == 1:\n            k = k + 1\n    print(k / n)\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Le compteur `k` repart à $0$ à chaque tour",
+      "`x = freq_un(100)` range dans `x` la fréquence des $1$",
+      "Il manque la ligne d'import de `randint`",
+      "L'appel `freq_un(100)` affiche `0.0` ou `0.01`",
+      "Pour corriger, on place `k = 0` avant la boucle et on remplace `print(k / n)` par `return k / n`"
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Le compteur dans la boucle** : `k = 0` est exécuté à chaque tour ; à la fin, `k` vaut $0$ ou $1$ selon le dernier lancer, et l'appel affiche `0.0` ou `0.01` (vrai, vrai ; figure).\n2. **`print` au lieu de `return`** : la fréquence est affichée, pas renvoyée ; `x = freq_un(100)` donne à `x` la valeur `None` (faux). L'import est bien présent en première ligne (faux).\n3. **La correction** : `k = 0` avant le `for` et `return k / n` après la boucle donnent la fréquence attendue (vrai).\n\n::: resultat\nVraies : `k` repart à $0$ à chaque tour ; l'appel affiche `0.0` ou `0.01` ; la correction proposée.\n:::\n\n::: attention Erreur fréquente\nValider une fonction sans l'avoir testée : un seul appel montre ici un résultat impossible pour une fréquence des $1$ sur $100$ lancers.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/c5_corrige.png",
+      "w": 408,
+      "h": 257
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la location de vélos",
+   "intro": "Une épreuve en 8 questions : appel d'une fonction, ordre des arguments, fonction qui en appelle une autre, tableau de valeurs, hasard, fréquence, seuil avec while, bilan.",
+   "duree": 30,
+   "parties": [
+    "Définir et appeler une fonction",
+    "Plusieurs arguments, plusieurs instructions",
+    "Fonctions qui en appellent d’autres ; variables locales",
+    "Fonctions renvoyant un nombre aléatoire",
+    "Répéter une expérience : fréquence",
+    "Tableau de valeurs et balayage",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "Une station loue des vélos à l'heure : $4$ € pour la première heure (ou moins), puis $3$ € par heure supplémentaire (figure). Son programme commence par les lignes suivantes ; `h` est une durée en heures et `n` un nombre de clients.\n\n```python\nfrom random import randint\n\ndef prix(h):\n    if h <= 1:\n        return 4\n    return 4 + 3 * (h - 1)\n\ndef recette(n, h):\n    return n * prix(h)\n\ndef duree():\n    return randint(1, 5)\n```\n\nLes programmes des questions sont écrits à la suite de ces lignes.",
+   "contexte_figure": {
+    "src": "/quiz/178/ex_enonce.png",
+    "w": 364,
+    "h": 129
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Calculer un prix",
+     "partie": "Définir et appeler une fonction",
+     "enonce": "Que renvoie l'appel `prix(3)` ?",
+     "choix": [
+      "`10`",
+      "`13`",
+      "`12`",
+      "`7`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le test** : `3 <= 1` est faux, le premier `return` n'est pas exécuté.\n2. **Le calcul** : la fonction renvoie $4 + 3 \\times (3 - 1) = 4 + 6 = 10$ (figure).\n3. **Le sens** : $4$ € pour la première heure, puis $3$ € pour chacune des deux heures suivantes, soit $10$ €.\n\n::: resultat\n`prix(3)` renvoie `10`.\n:::\n\n::: attention Erreur fréquente\nCompter $3$ € pour les trois heures en plus des $4$ € ($4 + 9 = 13$) : seules les `h - 1` heures après la première sont facturées $3$ €.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x1_corrige.png",
+      "w": 364,
+      "h": 135
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'ordre des arguments",
+     "partie": "Plusieurs arguments, plusieurs instructions",
+     "enonce": "Les appels `recette(5, 2)` et `recette(2, 5)` renvoient la même valeur.",
+     "reponse": false,
+     "explication": "1. **Premier appel** : dans `recette(5, 2)`, `n` vaut $5$ et `h` vaut $2$ : $5 \\times$ `prix(2)` $= 5 \\times 7 = 35$.\n2. **Second appel** : dans `recette(2, 5)`, `n` vaut $2$ et `h` vaut $5$ : $2 \\times$ `prix(5)` $= 2 \\times 16 = 32$ (figure).\n3. **Conclusion** : $35 \\neq 32$ ; les valeurs sont affectées aux arguments dans l'ordre de la définition, `n` puis `h`.\n\n::: resultat\nFaux : `recette(5, 2)` renvoie `35` et `recette(2, 5)` renvoie `32`.\n:::\n\n::: attention Erreur fréquente\nCroire que l'ordre ne compte pas, comme dans un produit : ici les deux arguments n'ont pas le même rôle (clients, puis heures).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x2_corrige.png",
+      "w": 370,
+      "h": 129
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une fonction qui appelle prix",
+     "partie": "Fonctions qui en appellent d’autres ; variables locales",
+     "enonce": "Un groupe loue trois vélos, pour $1$ h, $2$ h et $4$ h. Que renvoie l'appel `journee(1, 2, 4)` ?\n\n```python\ndef journee(a, b, c):\n    return prix(a) + prix(b) + prix(c)\n```",
+     "nature": "nombre",
+     "reponses": [
+      "24"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur renvoyée",
+     "explication": "1. **Trois appels** : `journee` appelle `prix` trois fois, avec $1$, puis $2$, puis $4$ (figure).\n2. **Les prix** : `prix(1)` $= 4$ ; `prix(2)` $= 4 + 3 = 7$ ; `prix(4)` $= 4 + 3 \\times 3 = 13$.\n3. **La somme** : $4 + 7 + 13 = 24$.\n\n::: resultat\n`journee(1, 2, 4)` renvoie `24`.\n:::\n\n::: attention Erreur fréquente\nAdditionner les durées puis calculer `prix(7)` $= 22$ : chaque vélo paie sa propre première heure à $4$ €.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x3_corrige.png",
+      "w": 359,
+      "h": 167
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Un tableau de valeurs",
+     "partie": "Tableau de valeurs et balayage",
+     "enonce": "On exécute la boucle suivante. Associer chaque durée affichée au prix affiché à côté d'elle.\n\n```python\nfor h in range(2, 9, 2):\n    print(h, prix(h))\n```",
+     "gauche": [
+      "`2`",
+      "`4`",
+      "`6`",
+      "`8`"
+     ],
+     "droite": [
+      "`7`",
+      "`13`",
+      "`19`",
+      "`25`"
+     ],
+     "explication": "1. **Les durées** : `range(2, 9, 2)` donne $2$, $4$, $6$, $8$ ; la borne $9$ est exclue.\n2. **Les prix** : `prix(2)` $= 7$, `prix(4)` $= 13$, `prix(6)` $= 19$, `prix(8)` $= 25$ (figure).\n3. **La régularité** : quand la durée augmente de $2$ h, le prix augmente de $2 \\times 3 = 6$ €.\n\n::: resultat\n`2` : `7` ; `4` : `13` ; `6` : `19` ; `8` : `25`.\n:::\n\n::: attention Erreur fréquente\nCalculer $4 + 3h$ au lieu de $4 + 3(h - 1)$ : on trouverait $10$ pour $2$ h, en faisant payer deux fois la première heure.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x4_corrige.png",
+      "w": 408,
+      "h": 100
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Les valeurs possibles",
+     "partie": "Fonctions renvoyant un nombre aléatoire",
+     "enonce": "La station simule la durée d'une location avec `duree()`. Quelles valeurs l'appel `prix(duree())` peut-il renvoyer ?",
+     "choix": [
+      "$4$, $7$, $10$, $13$ ou $16$",
+      "$1$, $2$, $3$, $4$ ou $5$",
+      "$4$, $7$, $10$ ou $13$",
+      "$4$, $7$, $10$, $13$, $16$ ou $19$"
+     ],
+     "bonne": 0,
+     "explication": "1. **D'abord `duree()`** : l'appel le plus intérieur est calculé en premier ; `randint(1, 5)` renvoie une durée entière de $1$ à $5$ heures, bornes incluses.\n2. **Puis `prix`** : chaque durée donne un prix : $4$, $7$, $10$, $13$, $16$ (figure).\n3. **Conclusion** : cinq prix possibles, chacun avec la probabilité $\\dfrac{1}{5}$.\n\n::: resultat\n`prix(duree())` renvoie $4$, $7$, $10$, $13$ ou $16$.\n:::\n\n::: attention Erreur fréquente\nExclure la durée $5$ comme dans un `range` (on oublie $16$), ou donner les durées au lieu des prix.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x5_corrige.png",
+      "w": 399,
+      "h": 115
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Une fréquence de longues locations",
+     "partie": "Répéter une expérience : fréquence",
+     "enonce": "On considère la fonction suivante.\n\n```python\ndef freq(n):\n    k = 0\n    for i in range(n):\n        if prix(duree()) > 8:\n            k = k + 1\n    return k / n\n```\n\nPour un très grand nombre `n` de locations simulées, de quelle probabilité la valeur renvoyée par `freq(n)` est-elle en général proche ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,6"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité (décimal)",
+     "explication": "1. **La condition** : `prix(duree()) > 8` est vraie pour les prix $10$, $13$, $16$, c'est-à-dire pour les durées $3$, $4$, $5$ (figure).\n2. **La probabilité** : `duree()` renvoie chacune des $5$ durées avec la probabilité $\\dfrac{1}{5}$ ; $3$ durées conviennent : $p = \\dfrac{3}{5} = 0{,}6$.\n3. **La fréquence** : la fonction compte les succès dans `k` et renvoie `k / n` ; pour `n` grand, cette fréquence est en général proche de $0{,}6$.\n\n::: resultat\nPour `n` grand, `freq(n)` est en général proche de $0{,}6$.\n:::\n\n::: attention Erreur fréquente\nComparer les **durées** à $8$ (« plus de $8$ heures : impossible ») : la condition porte sur le **prix**, et $10 \\gt 8$ dès $3$ heures.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x6_corrige.png",
+      "w": 378,
+      "h": 142
+     }
+    },
+    {
+     "id": "x7",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Un seuil avec while",
+     "partie": "Tableau de valeurs et balayage",
+     "enonce": "La fonction `heures_max(budget)` doit renvoyer la plus longue durée, en heures entières, que l'on peut louer avec `budget` euros. Remettre ses lignes dans l'ordre.",
+     "etapes": [
+      "`def heures_max(budget):`",
+      "`h = 1` (indenté une fois)",
+      "`while prix(h + 1) <= budget:` (indenté une fois)",
+      "`h = h + 1` (indenté deux fois)",
+      "`return h` (indenté une fois, après la boucle)"
+     ],
+     "explication": "1. **En-tête et départ** : la ligne `def` vient en premier, puis on part d'une heure, `h = 1`.\n2. **La boucle** : on ajoute une heure **tant que** la durée suivante reste payable, `while prix(h + 1) <= budget:`, puis `h = h + 1` dans la boucle (figure).\n3. **Le renvoi** : `return h` après la boucle. Pour $30$ € : `prix(9)` $= 28 \\le 30$ mais `prix(10)` $= 31 \\gt 30$, donc `heures_max(30)` renvoie $9$.\n\n::: resultat\nOrdre : `def heures_max(budget):` ; `h = 1` ; `while prix(h + 1) <= budget:` ; `h = h + 1` ; `return h`. Par exemple, `heures_max(30)` renvoie `9`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `while prix(h) <= budget:` : la boucle irait une heure trop loin et renverrait $10$, une durée qui coûte $31$ €.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x7_corrige.png",
+      "w": 368,
+      "h": 285
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur le programme",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Deux appels `freq(1000)` renvoient toujours le même nombre",
+      "Si l'on remplace les deux `return` de `prix` par des `print`, l'appel `journee(1, 2, 4)` provoque une erreur",
+      "`prix(2.5)` provoque une erreur, car une durée doit être entière",
+      "Sans la ligne `from random import randint`, l'appel `duree()` provoque une erreur `NameError`",
+      "`prix(0)` renvoie $4$ : une location très courte paie la première heure"
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Fluctuation et cas limite** : `freq` simule des locations au hasard, deux appels donnent en général deux fréquences différentes (faux) ; `0 <= 1` est vrai, donc `prix(0)` renvoie $4$ (vrai).\n2. **`print` au lieu de `return`** : `prix` renverrait `None`, et `None + None` provoque une `TypeError` dans `journee` (vrai) ; `prix(2.5)` calcule $4 + 3 \\times 1{,}5 = 8{,}5$ sans erreur (faux ; figure).\n3. **L'import** : sans lui, Python ne connaît pas `randint` et l'appel `duree()` provoque une `NameError` (vrai).\n\n::: resultat\nVraies : le remplacement par `print` fait échouer `journee` ; sans import, `NameError` ; `prix(0)` renvoie $4$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fonction qui « affiche le bon nombre » le renvoie : un `print` ne transmet rien à la fonction qui l'appelle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/178/x8_corrige.png",
+      "w": 399,
+      "h": 244
+     }
+    }
+   ]
+  }
+ ]
+}

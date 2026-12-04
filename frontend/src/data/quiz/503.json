@@ -1,0 +1,587 @@
+{
+ "notion": 503,
+ "titre": "Compter les entités : la mole",
+ "parties": [
+  "La masse d’une entité",
+  "Le nombre d’entités dans un échantillon",
+  "La mole",
+  "De la masse à la quantité de matière, et retour",
+  "Une mole, combien de grammes ?",
+  "Calculer des quantités de matière avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Masse d'une entité, nombre d'entités",
+   "intro": "Masse d'une molécule et d'un ion, nombre d'atomes ou de molécules dans un échantillon.",
+   "duree": 7,
+   "parties": [
+    "La masse d’une entité",
+    "Le nombre d’entités dans un échantillon"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Masse d'une molécule",
+     "partie": "La masse d’une entité",
+     "enonce": "Les volcans rejettent du dioxyde de soufre $\\text{SO}_2$ (figure). Quelle est la masse d'une molécule de dioxyde de soufre ? Données : $m_{\\text{S}} = 5{,}32 \\times 10^{-26}$ kg ; $m_{\\text{O}} = 2{,}66 \\times 10^{-26}$ kg.",
+     "figure": {
+      "src": "/quiz/503/a1_enonce.png",
+      "w": 261,
+      "h": 124
+     },
+     "choix": [
+      "$1{,}06 \\times 10^{-25}$ kg",
+      "$7{,}98 \\times 10^{-26}$ kg",
+      "$1{,}33 \\times 10^{-25}$ kg",
+      "$1{,}06 \\times 10^{-26}$ kg"
+     ],
+     "bonne": 0,
+     "explication": "1. **Lire la formule** : $\\text{SO}_2$ contient $1$ atome de soufre et $2$ atomes d'oxygène (figure).\n2. **Additionner les masses** : $m$ $= 5{,}32 \\times 10^{-26} + 2 \\times 2{,}66 \\times 10^{-26}$ $= 10{,}64 \\times 10^{-26}$ kg.\n3. **Écriture scientifique** : $10{,}64 \\times 10^{-26} = 1{,}064 \\times 10^{-25}$ kg, soit $1{,}06 \\times 10^{-25}$ kg avec trois chiffres significatifs.\n\n::: resultat\n$m(\\text{SO}_2) = 1{,}06 \\times 10^{-25}$ kg.\n:::\n\n::: attention Erreur fréquente\nÉcrire $1{,}06 \\times 10^{-26}$ : en déplaçant la virgule vers la gauche, il faut augmenter l'exposant de $1$ ; on passe de $10^{-26}$ à $10^{-25}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/a1_corrige.png",
+      "w": 258,
+      "h": 178
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Masse d'un ion",
+     "partie": "La masse d’une entité",
+     "enonce": "Un ion magnésium $\\text{Mg}^{2+}$ a perdu deux électrons : sa masse est donc nettement plus petite que celle d'un atome de magnésium. Données : $m_{\\text{Mg}} = 4{,}04 \\times 10^{-26}$ kg ; masse d'un électron : $9{,}11 \\times 10^{-31}$ kg.",
+     "reponse": false,
+     "explication": "1. **La masse perdue** : deux électrons, soit $2 \\times 9{,}11 \\times 10^{-31} = 1{,}82 \\times 10^{-30}$ kg.\n2. **Comparer** : $\\dfrac{1{,}82 \\times 10^{-30}}{4{,}04 \\times 10^{-26}} = 4{,}5 \\times 10^{-5}$ : l'ion est plus léger de $0{,}0045\\,\\%$ seulement (figure).\n3. **Conclure** : la masse des électrons est négligeable ; l'ion et l'atome ont pratiquement la même masse, $4{,}04 \\times 10^{-26}$ kg.\n\n::: resultat\nFaux : la masse d'un ion $\\text{Mg}^{2+}$ est pratiquement celle de l'atome de magnésium.\n:::\n\n::: attention Erreur fréquente\nPenser qu'un ion change beaucoup de masse : presque toute la masse d'un atome est dans son noyau, qui ne change pas quand l'atome devient un ion.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/a2_corrige.png",
+      "w": 344,
+      "h": 167
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compter des atomes",
+     "partie": "Le nombre d’entités dans un échantillon",
+     "enonce": "Un ruban de magnésium a une masse de $1{,}50$ g (figure). Combien d'atomes de magnésium contient-il ? Donnée : $m_{\\text{Mg}} = 4{,}04 \\times 10^{-26}$ kg. Écrire le résultat sous la forme $N = \\ldots \\times 10^{22}$ et saisir le nombre qui précède $\\times 10^{22}$.",
+     "figure": {
+      "src": "/quiz/503/a3_enonce.png",
+      "w": 198,
+      "h": 84
+     },
+     "nature": "nombre",
+     "reponses": [
+      "3,71"
+     ],
+     "tolerance": 0.02,
+     "unite": "× 10²² atomes",
+     "placeholder": "nombre",
+     "explication": "1. **Convertir** : $m = 1{,}50$ g $= 1{,}50 \\times 10^{-3}$ kg, la même unité que la masse d'un atome.\n2. **Diviser** : $N = \\dfrac{m}{m_{\\text{Mg}}} = \\dfrac{1{,}50 \\times 10^{-3}}{4{,}04 \\times 10^{-26}}$ (figure).\n3. **Calculer** : $N = 3{,}71 \\times 10^{22}$ atomes, un nombre sans unité.\n\n::: resultat\nLe ruban contient $N = 3{,}71 \\times 10^{22}$ atomes de magnésium.\n:::\n\n::: attention Erreur fréquente\nDiviser la masse d'un atome par celle du ruban : on trouverait $2{,}69 \\times 10^{-23}$, un nombre plus petit que $1$, absurde pour un nombre d'atomes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/a3_corrige.png",
+      "w": 228,
+      "h": 104
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Même masse, autant d'atomes ?",
+     "partie": "Le nombre d’entités dans un échantillon",
+     "enonce": "On dispose de quatre échantillons de $2{,}0$ g chacun. Masses des atomes : hélium $6{,}65 \\times 10^{-27}$ kg ; magnésium $4{,}04 \\times 10^{-26}$ kg ; titane $7{,}95 \\times 10^{-26}$ kg ; argent $1{,}79 \\times 10^{-25}$ kg. Associer chaque échantillon au nombre d'atomes qu'il contient.",
+     "gauche": [
+      "$2{,}0$ g d'hélium",
+      "$2{,}0$ g de magnésium",
+      "$2{,}0$ g de titane",
+      "$2{,}0$ g d'argent"
+     ],
+     "droite": [
+      "$3{,}0 \\times 10^{23}$ atomes",
+      "$5{,}0 \\times 10^{22}$ atomes",
+      "$2{,}5 \\times 10^{22}$ atomes",
+      "$1{,}1 \\times 10^{22}$ atomes"
+     ],
+     "explication": "1. **Convertir** : chaque échantillon a une masse $m = 2{,}0 \\times 10^{-3}$ kg.\n2. **Diviser par la masse d'un atome** : hélium $\\dfrac{2{,}0 \\times 10^{-3}}{6{,}65 \\times 10^{-27}} = 3{,}0 \\times 10^{23}$ ; magnésium $5{,}0 \\times 10^{22}$ ; titane $2{,}5 \\times 10^{22}$ ; argent $1{,}1 \\times 10^{22}$ (figure).\n3. **Contrôler le sens** : plus l'atome est lourd, moins il y en a dans $2{,}0$ g ; l'argent, le plus lourd, donne le plus petit nombre.\n\n::: resultat\nHélium → $3{,}0 \\times 10^{23}$ ; magnésium → $5{,}0 \\times 10^{22}$ ; titane → $2{,}5 \\times 10^{22}$ ; argent → $1{,}1 \\times 10^{22}$.\n:::\n\n::: attention Erreur fréquente\nPenser que des échantillons de même masse contiennent le même nombre d'atomes : ce nombre dépend de la masse de chaque atome.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/a4_corrige.png",
+      "w": 379,
+      "h": 164
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un comprimé de vitamine C",
+     "partie": "Le nombre d’entités dans un échantillon",
+     "enonce": "Un comprimé contient $250$ mg de vitamine C, de formule $\\text{C}_6\\text{H}_8\\text{O}_6$. Données : $m_{\\text{C}} = 1{,}99 \\times 10^{-26}$ kg ; $m_{\\text{H}} = 1{,}67 \\times 10^{-27}$ kg ; $m_{\\text{O}} = 2{,}66 \\times 10^{-26}$ kg. Cocher les affirmations vraies.",
+     "choix": [
+      "Une molécule de vitamine C contient $20$ atomes.",
+      "Une molécule de vitamine C a une masse de $2{,}92 \\times 10^{-25}$ kg.",
+      "Pour obtenir le nombre de molécules, on divise $250$ par la masse d'une molécule.",
+      "Le comprimé contient environ $8{,}55 \\times 10^{20}$ molécules de vitamine C.",
+      "Les $8$ atomes d'hydrogène font plus de la moitié de la masse de la molécule."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **La molécule** : $6 + 8 + 6 = 20$ atomes (vrai) ; $m$ $= 6 \\times 1{,}99 \\times 10^{-26} + 8 \\times 1{,}67 \\times 10^{-27} + 6 \\times 2{,}66 \\times 10^{-26}$ $= 2{,}92 \\times 10^{-25}$ kg (vrai) (figure).\n2. **Le nombre de molécules** : il faut d'abord convertir, $250$ mg $= 2{,}50 \\times 10^{-4}$ kg ; diviser $250$ directement est faux. Puis $N = \\dfrac{2{,}50 \\times 10^{-4}}{2{,}92 \\times 10^{-25}} = 8{,}55 \\times 10^{20}$ (vrai).\n3. **La part de l'hydrogène** : $8 \\times 1{,}67 \\times 10^{-27} = 1{,}34 \\times 10^{-26}$ kg, moins de $5\\,\\%$ de la masse : les atomes d'hydrogène sont nombreux mais très légers (faux).\n\n::: resultat\nVraies : $20$ atomes ; une masse de $2{,}92 \\times 10^{-25}$ kg ; environ $8{,}55 \\times 10^{20}$ molécules dans le comprimé.\n:::\n\n::: attention Erreur fréquente\nGarder les milligrammes : $250$ mg valent $2{,}50 \\times 10^{-4}$ kg ; sans conversion, le résultat serait un million de fois trop grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/a5_corrige.png",
+      "w": 314,
+      "h": 187
+     }
+    }
+   ]
+  },
+  {
+   "titre": "La mole, de la masse à la quantité de matière",
+   "intro": "Constante d'Avogadro, atomes d'une mole de molécules, masse et quantité de matière dans les deux sens.",
+   "duree": 7,
+   "parties": [
+    "La mole",
+    "De la masse à la quantité de matière, et retour"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Des atomes aux moles",
+     "partie": "La mole",
+     "enonce": "Un gros ballon de fête contient $9{,}03 \\times 10^{23}$ atomes d'hélium. Quelle quantité de matière d'hélium contient-il ? Donnée : $N_A = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$.",
+     "choix": [
+      "$1{,}50$ mol",
+      "$0{,}667$ mol",
+      "$5{,}44 \\times 10^{47}$ mol",
+      "$9{,}03 \\times 10^{23}$ mol"
+     ],
+     "bonne": 0,
+     "explication": "1. **La relation** : $n = \\dfrac{N}{N_A}$ ; on compte combien de « paquets » de $6{,}02 \\times 10^{23}$ atomes contient le ballon.\n2. **Calculer** : $n = \\dfrac{9{,}03 \\times 10^{23}}{6{,}02 \\times 10^{23}} = 1{,}50$ mol (figure).\n3. **Contrôler** : le ballon contient plus de $6{,}02 \\times 10^{23}$ atomes, donc plus d'une mole : $1{,}50$ mol est cohérent.\n\n::: resultat\n$n(\\text{He}) = 1{,}50$ mol.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $N_A$ au lieu de diviser : on obtiendrait $5{,}44 \\times 10^{47}$ mol, un résultat absurde ; on divise pour passer des entités aux moles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/b1_corrige.png",
+      "w": 212,
+      "h": 160
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Les atomes d'une mole de molécules",
+     "partie": "La mole",
+     "enonce": "Une mole de protoxyde d'azote $\\text{N}_2\\text{O}$, un gaz utilisé en anesthésie, contient $6{,}02 \\times 10^{23}$ atomes d'azote.",
+     "reponse": false,
+     "explication": "1. **Les molécules** : une mole de $\\text{N}_2\\text{O}$ contient $6{,}02 \\times 10^{23}$ molécules.\n2. **Les atomes d'azote** : chaque molécule en porte $2$ ; une mole de molécules contient donc $2$ mol d'atomes d'azote (figure).\n3. **Calculer** : $2 \\times 6{,}02 \\times 10^{23} = 1{,}20 \\times 10^{24}$ atomes d'azote.\n\n::: resultat\nFaux : une mole de $\\text{N}_2\\text{O}$ contient $1{,}20 \\times 10^{24}$ atomes d'azote, soit $2$ mol.\n:::\n\n::: attention Erreur fréquente\nOublier l'indice : $6{,}02 \\times 10^{23}$ est le nombre de **molécules** ; le nombre d'atomes d'azote est deux fois plus grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/b2_corrige.png",
+      "w": 288,
+      "h": 180
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "De la masse aux moles",
+     "partie": "De la masse à la quantité de matière, et retour",
+     "enonce": "Une petite plaque de zinc, fixée sur une pièce en acier pour la protéger de la rouille, a une masse de $4{,}36$ g. Quelle quantité de matière de zinc contient-elle, en mol ? Données : $m_{\\text{Zn}} = 1{,}09 \\times 10^{-25}$ kg ; $N_A = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,0664"
+     ],
+     "tolerance": 0.0006,
+     "unite": "mol",
+     "placeholder": "quantité",
+     "explication": "1. **Convertir** : $m = 4{,}36$ g $= 4{,}36 \\times 10^{-3}$ kg.\n2. **Le nombre d'atomes** : $N = \\dfrac{4{,}36 \\times 10^{-3}}{1{,}09 \\times 10^{-25}} = 4{,}00 \\times 10^{22}$ (figure).\n3. **La quantité de matière** : $n = \\dfrac{4{,}00 \\times 10^{22}}{6{,}02 \\times 10^{23}} = 6{,}64 \\times 10^{-2}$ mol, soit $0{,}0664$ mol.\n\n::: resultat\n$n(\\text{Zn}) = 0{,}0664$ mol.\n:::\n\n::: attention Erreur fréquente\nLaisser la masse en grammes : on trouverait $66{,}4$ mol, mille fois trop ; quelques grammes de métal correspondent à quelques centièmes de mole.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/b3_corrige.png",
+      "w": 228,
+      "h": 160
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Des moles à la masse",
+     "partie": "De la masse à la quantité de matière, et retour",
+     "enonce": "Une médaille contient $0{,}15$ mol d'argent. Remettre dans l'ordre les étapes du calcul de sa masse d'argent.",
+     "etapes": [
+      "Relever les données : $n = 0{,}15$ mol et $m_{\\text{Ag}} = 1{,}79 \\times 10^{-25}$ kg",
+      "Calculer le nombre d'atomes : $N = n \\times N_A$",
+      "Calculer la masse : $m = N \\times m_{\\text{Ag}}$, en kg",
+      "Convertir la masse en grammes",
+      "Contrôler l'ordre de grandeur : quelques grammes"
+     ],
+     "explication": "1. **Des moles aux atomes** : $N = 0{,}15 \\times 6{,}02 \\times 10^{23}$ $= 9{,}03 \\times 10^{22}$ atomes (figure).\n2. **Des atomes à la masse** : $m$ $= 9{,}03 \\times 10^{22} \\times 1{,}79 \\times 10^{-25}$ $= 1{,}62 \\times 10^{-2}$ kg, puis $m = 16$ g.\n3. **Contrôler** : $16$ g pour une médaille, c'est plausible ; un résultat en tonnes ou en microgrammes signalerait une erreur.\n\n::: resultat\nRelever, calculer $N$, calculer $m$ en kg, convertir en g, contrôler : la médaille contient $16$ g d'argent.\n:::\n\n::: attention Erreur fréquente\nMultiplier directement $n$ par la masse d'un atome : on oublie $N_A$ et l'on trouve $2{,}7 \\times 10^{-26}$ kg, la masse de quelques atomes seulement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/b4_corrige.png",
+      "w": 242,
+      "h": 160
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La caféine d'une tasse",
+     "partie": "De la masse à la quantité de matière, et retour",
+     "enonce": "Une tasse de café contient environ $80$ mg de caféine $\\text{C}_8\\text{H}_{10}\\text{N}_4\\text{O}_2$. Une molécule de caféine a une masse de $3{,}22 \\times 10^{-25}$ kg ; une molécule d'eau, $2{,}99 \\times 10^{-26}$ kg. Cocher les affirmations vraies.",
+     "choix": [
+      "Une molécule de caféine contient $24$ atomes.",
+      "La masse de caféine vaut $m = 8{,}0 \\times 10^{-2}$ kg.",
+      "La tasse contient environ $4{,}1 \\times 10^{-4}$ mol de caféine.",
+      "$80$ mg d'eau contiennent moins de molécules que $80$ mg de caféine.",
+      "Une mole de caféine contient $4$ mol d'atomes d'azote."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **La molécule** : $8 + 10 + 4 + 2 = 24$ atomes (vrai) ; chaque molécule porte $4$ atomes d'azote, donc une mole de caféine contient $4$ mol d'atomes d'azote (vrai).\n2. **La quantité de matière** : $80$ mg $= 8{,}0 \\times 10^{-5}$ kg, et non $8{,}0 \\times 10^{-2}$ kg (faux) ; $N = \\dfrac{8{,}0 \\times 10^{-5}}{3{,}22 \\times 10^{-25}} = 2{,}5 \\times 10^{20}$ et $n = \\dfrac{2{,}5 \\times 10^{20}}{6{,}02 \\times 10^{23}} = 4{,}1 \\times 10^{-4}$ mol (vrai) (figure).\n3. **Comparer avec l'eau** : une molécule d'eau est environ $11$ fois plus légère ; dans la même masse, il y en a $11$ fois plus (faux).\n\n::: resultat\nVraies : $24$ atomes ; environ $4{,}1 \\times 10^{-4}$ mol de caféine ; $4$ mol d'atomes d'azote par mole de caféine.\n:::\n\n::: attention Erreur fréquente\nConvertir $80$ mg en $8{,}0 \\times 10^{-2}$ kg : $1$ mg $= 10^{-3}$ g $= 10^{-6}$ kg ; donc $80$ mg $= 8{,}0 \\times 10^{-5}$ kg.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/b5_corrige.png",
+      "w": 282,
+      "h": 164
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Masse d'une mole et Python",
+   "intro": "Combien de grammes pour une mole d'atomes ou de molécules, et un programme qui passe des moles aux grammes.",
+   "duree": 7,
+   "parties": [
+    "Une mole, combien de grammes ?",
+    "Calculer des quantités de matière avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Masse d'une mole d'atomes",
+     "partie": "Une mole, combien de grammes ?",
+     "enonce": "Les tubes lumineux de certaines enseignes contiennent du néon. Quelle est la masse d'une mole d'atomes de néon ? Données : $m_{\\text{Ne}} = 3{,}35 \\times 10^{-26}$ kg ; $N_A = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$.",
+     "choix": [
+      "$20{,}2$ g",
+      "$2{,}02 \\times 10^{-2}$ g",
+      "$3{,}35 \\times 10^{-26}$ g",
+      "$5{,}56 \\times 10^{-50}$ g"
+     ],
+     "bonne": 0,
+     "explication": "1. **La relation** : la masse d'une mole est $N_A \\times m_{\\text{entité}}$ : on additionne $6{,}02 \\times 10^{23}$ fois la masse d'un atome.\n2. **Calculer** : $6{,}02 \\times 10^{23} \\times 3{,}35 \\times 10^{-26}$ $= 2{,}02 \\times 10^{-2}$ kg (figure).\n3. **Convertir** : $2{,}02 \\times 10^{-2}$ kg $= 20{,}2$ g.\n\n::: resultat\nUne mole de néon a une masse de $20{,}2$ g.\n:::\n\n::: attention Erreur fréquente\nÉcrire $2{,}02 \\times 10^{-2}$ g : le calcul avec $m_{\\text{Ne}}$ en kilogrammes donne des kilogrammes ; il reste à multiplier par $1\\,000$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/c1_corrige.png",
+      "w": 238,
+      "h": 104
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une mole n'est pas une masse",
+     "partie": "Une mole, combien de grammes ?",
+     "enonce": "Une mole de plomb a une masse de $207$ g, une mole d'aluminium $27{,}0$ g : la mole de plomb contient donc plus d'atomes.",
+     "reponse": false,
+     "explication": "1. **La définition** : une mole contient toujours $6{,}02 \\times 10^{23}$ entités, quelle que soit l'espèce.\n2. **Les deux échantillons** : une mole de plomb et une mole d'aluminium contiennent chacune $6{,}02 \\times 10^{23}$ atomes (figure).\n3. **Expliquer l'écart de masse** : un atome de plomb ($3{,}44 \\times 10^{-25}$ kg) est environ $8$ fois plus lourd qu'un atome d'aluminium ($4{,}48 \\times 10^{-26}$ kg) ; la mole de plomb est donc environ $8$ fois plus lourde.\n\n::: resultat\nFaux : les deux moles contiennent le même nombre d'atomes, $6{,}02 \\times 10^{23}$ ; seuls les atomes de plomb sont plus lourds.\n:::\n\n::: attention Erreur fréquente\nConfondre la mole avec une masse : une mole est un nombre d'entités ; sa masse change d'une espèce à l'autre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/c2_corrige.png",
+      "w": 332,
+      "h": 143
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Masse d'une mole de molécules",
+     "partie": "Une mole, combien de grammes ?",
+     "enonce": "Le gaz naturel contient un peu d'éthane $\\text{C}_2\\text{H}_6$ (figure). Calculer la masse d'une mole d'éthane, en grammes. Données : $m_{\\text{C}} = 1{,}99 \\times 10^{-26}$ kg ; $m_{\\text{H}} = 1{,}67 \\times 10^{-27}$ kg ; $N_A = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$.",
+     "figure": {
+      "src": "/quiz/503/c3_enonce.png",
+      "w": 172,
+      "h": 98
+     },
+     "nature": "nombre",
+     "reponses": [
+      "30,0"
+     ],
+     "tolerance": 0.15,
+     "unite": "g",
+     "placeholder": "masse",
+     "explication": "1. **Masse d'une molécule** : $2 \\times 1{,}99 \\times 10^{-26} + 6 \\times 1{,}67 \\times 10^{-27}$ $= 3{,}98 \\times 10^{-26} + 1{,}00 \\times 10^{-26}$ $= 4{,}98 \\times 10^{-26}$ kg (figure).\n2. **Masse d'une mole** : $6{,}02 \\times 10^{23} \\times 4{,}98 \\times 10^{-26}$ $= 3{,}00 \\times 10^{-2}$ kg.\n3. **Convertir** : $3{,}00 \\times 10^{-2}$ kg $= 30{,}0$ g.\n\n::: resultat\nUne mole d'éthane a une masse de $30{,}0$ g.\n:::\n\n::: attention Erreur fréquente\nCompter un seul atome d'hydrogène : on trouverait $25{,}0$ g ; l'indice $6$ indique six atomes H dans chaque molécule.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/c3_corrige.png",
+      "w": 314,
+      "h": 164
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Des gaz et leurs moles",
+     "partie": "Une mole, combien de grammes ?",
+     "enonce": "Masses des atomes : H $1{,}67 \\times 10^{-27}$ kg ; He $6{,}65 \\times 10^{-27}$ kg ; N $2{,}33 \\times 10^{-26}$ kg ; Ar $6{,}63 \\times 10^{-26}$ kg ; $N_A = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$. Associer chaque gaz à la masse d'une mole de ses entités.",
+     "gauche": [
+      "dihydrogène $\\text{H}_2$",
+      "hélium $\\text{He}$",
+      "diazote $\\text{N}_2$",
+      "argon $\\text{Ar}$"
+     ],
+     "droite": [
+      "$2{,}01$ g",
+      "$4{,}00$ g",
+      "$28{,}1$ g",
+      "$39{,}9$ g"
+     ],
+     "explication": "1. **Les entités** : le dihydrogène et le diazote sont formés de molécules de $2$ atomes ; l'hélium et l'argon d'atomes isolés.\n2. **Masse d'une mole** : $N_A \\times m_{\\text{entité}}$ ; par exemple $6{,}02 \\times 10^{23} \\times 2 \\times 1{,}67 \\times 10^{-27}$ $= 2{,}01 \\times 10^{-3}$ kg $= 2{,}01$ g pour $\\text{H}_2$ (figure).\n3. **Les autres** : hélium $4{,}00$ g ; diazote $6{,}02 \\times 10^{23} \\times 2 \\times 2{,}33 \\times 10^{-26}$ kg $= 28{,}1$ g ; argon $39{,}9$ g.\n\n::: resultat\n$\\text{H}_2$ → $2{,}01$ g ; $\\text{He}$ → $4{,}00$ g ; $\\text{N}_2$ → $28{,}1$ g ; $\\text{Ar}$ → $39{,}9$ g.\n:::\n\n::: attention Erreur fréquente\nOublier le $2$ de $\\text{H}_2$ ou de $\\text{N}_2$ : on trouverait $1{,}01$ g pour le dihydrogène et $14{,}0$ g pour le diazote, deux fois trop peu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/c4_corrige.png",
+      "w": 330,
+      "h": 164
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Des moles aux grammes en Python",
+     "partie": "Calculer des quantités de matière avec Python",
+     "enonce": "Le silicium des puces électroniques est formé d'atomes de masse $4{,}66 \\times 10^{-26}$ kg. On exécute ce programme.\n\n```python\nNA = 6.02e23\nm_atome = 4.66e-26\nfor n in [0.5, 1, 2]:\n    N = n * NA\n    m = N * m_atome\n    print(n, round(m * 1000, 1))\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "Le programme calcule des masses à partir de quantités de matière.",
+      "Pour `n = 0.5`, il affiche `0.5 14.0`.",
+      "Les masses affichées sont en kilogrammes.",
+      "Les lignes `1 28.1` et `2 56.1` montrent que la masse double quand la quantité de matière double.",
+      "Pour `n = 1`, la valeur affichée est le nombre d'atomes d'une mole de silicium."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Ce que calcule la boucle** : pour chaque quantité `n`, elle calcule `N = n * NA` puis `m = N * m_atome` : des masses à partir de quantités de matière (vrai).\n2. **Les affichages** : `m` est en kg ; `m * 1000` la convertit en grammes, arrondie au dixième ; les masses affichées sont donc en grammes, pas en kilogrammes (faux). On lit `0.5 14.0`, `1 28.1` et `2 56.1` (vrai) (figure).\n3. **Interpréter** : $56{,}1 \\approx 2 \\times 28{,}1$ : la masse est proportionnelle à la quantité de matière (vrai) ; pour `n = 1`, `28.1` est la masse d'une mole en grammes, pas un nombre d'atomes (faux).\n\n::: resultat\nVraies : le programme calcule des masses à partir de quantités de matière ; il affiche `0.5 14.0` ; la masse double quand $n$ double.\n:::\n\n::: attention Erreur fréquente\nPrendre `round(m * 1000, 1)` pour une masse en kilogrammes : le facteur `1000` convertit les kilogrammes en grammes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/c5_corrige.png",
+      "w": 354,
+      "h": 164
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le gaz d'un briquet",
+   "intro": "Une épreuve en 8 questions : masse d'une molécule, nombre d'entités, moles, masse d'une mole et un programme Python.",
+   "duree": 25,
+   "parties": [
+    "La masse d’une entité",
+    "Le nombre d’entités dans un échantillon",
+    "La mole",
+    "De la masse à la quantité de matière, et retour",
+    "Une mole, combien de grammes ?",
+    "Calculer des quantités de matière avec Python"
+   ],
+   "contexte": "Un briquet jetable contient du butane $\\text{C}_4\\text{H}_{10}$, stocké sous forme liquide, qui s'échappe à l'état gazeux à chaque allumage. Pour savoir quelle quantité de gaz il a libérée, on le pèse avant et après une série d'allumages : sa masse passe de $18{,}40$ g à $15{,}50$ g (figure).\n\nDonnées : masse d'un atome de carbone $m_{\\text{C}} = 1{,}99 \\times 10^{-26}$ kg ; masse d'un atome d'hydrogène $m_{\\text{H}} = 1{,}67 \\times 10^{-27}$ kg ; $N_A = 6{,}02 \\times 10^{23}\\ \\text{mol}^{-1}$.",
+   "contexte_figure": {
+    "src": "/quiz/503/ex_enonce.png",
+    "w": 262,
+    "h": 123
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Lire une formule",
+     "partie": "La masse d’une entité",
+     "enonce": "Combien d'atomes une molécule de butane $\\text{C}_4\\text{H}_{10}$ contient-elle ?",
+     "choix": [
+      "$14$ : $4$ atomes de carbone et $10$ atomes d'hydrogène",
+      "$2$ : un atome de carbone et un atome d'hydrogène",
+      "$40$ : $4 \\times 10$",
+      "$10$ : l'indice le plus grand"
+     ],
+     "bonne": 0,
+     "explication": "1. **Lire les indices** : l'indice placé après un symbole donne le nombre d'atomes de cet élément : $4$ pour C, $10$ pour H.\n2. **Additionner** : la molécule compte $4 + 10 = 14$ atomes (figure).\n3. **Contrôler** : la formule développée montre bien une chaîne de $4$ carbones entourée de $10$ hydrogènes.\n\n::: resultat\nUne molécule de butane contient $14$ atomes : $4$ de carbone et $10$ d'hydrogène.\n:::\n\n::: attention Erreur fréquente\nMultiplier les indices ($4 \\times 10 = 40$) : chaque indice compte les atomes d'un seul élément ; on les additionne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x1_corrige.png",
+      "w": 322,
+      "h": 136
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Masse d'une molécule",
+     "partie": "La masse d’une entité",
+     "enonce": "La masse d'une molécule de butane vaut $9{,}63 \\times 10^{-26}$ kg.",
+     "reponse": true,
+     "explication": "1. **Les carbones** : $4 \\times 1{,}99 \\times 10^{-26} = 7{,}96 \\times 10^{-26}$ kg.\n2. **Les hydrogènes** : $10 \\times 1{,}67 \\times 10^{-27} = 1{,}67 \\times 10^{-26}$ kg ; on écrit les deux termes avec la même puissance de dix (figure).\n3. **Additionner** : $m$ $= 7{,}96 \\times 10^{-26} + 1{,}67 \\times 10^{-26}$ $= 9{,}63 \\times 10^{-26}$ kg.\n\n::: resultat\nVrai : $m(\\text{C}_4\\text{H}_{10}) = 9{,}63 \\times 10^{-26}$ kg.\n:::\n\n::: attention Erreur fréquente\nAdditionner $7{,}96$ et $1{,}67$ sans regarder les puissances de dix : on ne peut ajouter les nombres qu'une fois écrits avec la même puissance, ici $10^{-26}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x2_corrige.png",
+      "w": 360,
+      "h": 140
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Nombre de molécules libérées",
+     "partie": "Le nombre d’entités dans un échantillon",
+     "enonce": "Calculer le nombre $N$ de molécules de butane libérées pendant les allumages. Écrire le résultat sous la forme $N = \\ldots \\times 10^{22}$ et saisir le nombre qui précède $\\times 10^{22}$.",
+     "nature": "nombre",
+     "reponses": [
+      "3,01"
+     ],
+     "tolerance": 0.02,
+     "unite": "× 10²² molécules",
+     "placeholder": "nombre",
+     "explication": "1. **La masse libérée** : c'est la différence des deux pesées : $18{,}40 - 15{,}50 = 2{,}90$ g, soit $m = 2{,}90 \\times 10^{-3}$ kg (figure).\n2. **Diviser par la masse d'une molécule** : $N = \\dfrac{m}{m_{\\text{entité}}} = \\dfrac{2{,}90 \\times 10^{-3}}{9{,}63 \\times 10^{-26}}$.\n3. **Calculer** : $N = 3{,}01 \\times 10^{22}$ molécules.\n\n::: resultat\n$N = 3{,}01 \\times 10^{22}$ molécules de butane.\n:::\n\n::: attention Erreur fréquente\nDiviser la masse du briquet, $18{,}40$ g ou $15{,}50$ g : elle comprend le plastique et le gaz restant ; seule la différence correspond au gaz libéré.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x3_corrige.png",
+      "w": 250,
+      "h": 124
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Molécules et atomes en moles",
+     "partie": "La mole",
+     "enonce": "Associer chaque grandeur, relative au gaz libéré, à sa valeur.",
+     "gauche": [
+      "$N(\\text{C}_4\\text{H}_{10})$",
+      "$n(\\text{C}_4\\text{H}_{10})$",
+      "$n(\\text{C})$",
+      "$n(\\text{H})$"
+     ],
+     "droite": [
+      "$3{,}01 \\times 10^{22}$",
+      "$5{,}00 \\times 10^{-2}$ mol",
+      "$0{,}200$ mol",
+      "$0{,}500$ mol"
+     ],
+     "explication": "1. **Le nombre de molécules** : $N = 3{,}01 \\times 10^{22}$, sans unité (question précédente).\n2. **La quantité de molécules** : $n = \\dfrac{N}{N_A} = \\dfrac{3{,}01 \\times 10^{22}}{6{,}02 \\times 10^{23}}$ $= 5{,}00 \\times 10^{-2}$ mol (figure).\n3. **Les atomes** : chaque molécule contient $4$ atomes C et $10$ atomes H ; donc $n(\\text{C}) = 4 \\times 0{,}0500 = 0{,}200$ mol et $n(\\text{H}) = 10 \\times 0{,}0500 = 0{,}500$ mol.\n\n::: resultat\n$N = 3{,}01 \\times 10^{22}$ ; $n(\\text{C}_4\\text{H}_{10}) = 5{,}00 \\times 10^{-2}$ mol ; $n(\\text{C}) = 0{,}200$ mol ; $n(\\text{H}) = 0{,}500$ mol.\n:::\n\n::: attention Erreur fréquente\nDonner une unité à $N$ : un nombre d'entités n'a pas d'unité ; seule la quantité de matière $n$ s'exprime en mol.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x4_corrige.png",
+      "w": 300,
+      "h": 160
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Masse d'un briquet neuf",
+     "partie": "De la masse à la quantité de matière, et retour",
+     "enonce": "Un briquet neuf du même modèle contient $0{,}12$ mol de butane. Quelle masse de butane contient-il, en grammes ?",
+     "nature": "nombre",
+     "reponses": [
+      "7,0"
+     ],
+     "tolerance": 0.1,
+     "unite": "g",
+     "placeholder": "masse",
+     "explication": "1. **Le nombre de molécules** : $N = n \\times N_A$ $= 0{,}12 \\times 6{,}02 \\times 10^{23}$ $= 7{,}22 \\times 10^{22}$ (figure).\n2. **La masse en kilogrammes** : $m = N \\times m_{\\text{entité}}$ $= 7{,}22 \\times 10^{22} \\times 9{,}63 \\times 10^{-26}$ $= 6{,}96 \\times 10^{-3}$ kg.\n3. **Convertir** : $m = 6{,}96$ g, soit $7{,}0$ g avec deux chiffres significatifs, comme $0{,}12$ mol.\n\n::: resultat\nLe briquet neuf contient $m = 7{,}0$ g de butane.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $6{,}96 \\times 10^{-3}$ en le prenant pour des grammes : le calcul avec $m_{\\text{entité}}$ en kg donne des kilogrammes, qu'il faut multiplier par $1\\,000$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x5_corrige.png",
+      "w": 245,
+      "h": 160
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Propane ou butane ?",
+     "partie": "Une mole, combien de grammes ?",
+     "enonce": "Un autre briquet contient du propane $\\text{C}_3\\text{H}_8$ ; une mole de propane a une masse de $44{,}0$ g, une mole de butane $58{,}0$ g. Les deux briquets libèrent chacun $2{,}90$ g de gaz. Lequel libère le plus de molécules ?",
+     "choix": [
+      "Le briquet à propane : ses molécules sont plus légères, il en faut davantage pour faire $2{,}90$ g.",
+      "Le briquet à butane : ses molécules sont plus grosses, donc plus nombreuses dans $2{,}90$ g.",
+      "Aucun : même masse de gaz, donc même nombre de molécules.",
+      "On ne peut pas conclure sans connaître le volume de gaz libéré."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le butane** : $n = \\dfrac{2{,}90}{58{,}0} = 0{,}0500$ mol, en divisant la masse par la masse d'une mole.\n2. **Le propane** : $n = \\dfrac{2{,}90}{44{,}0} = 0{,}0659$ mol (figure).\n3. **Comparer** : $0{,}0659 > 0{,}0500$ : le propane libère plus de molécules, car chacune est plus légère.\n\n::: resultat\nLe briquet à propane libère le plus de molécules : $0{,}0659$ mol contre $0{,}0500$ mol.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une même masse contient le même nombre d'entités : plus les entités sont lourdes, moins il y en a dans une masse donnée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x6_corrige.png",
+      "w": 318,
+      "h": 121
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une mole de butane",
+     "partie": "Une mole, combien de grammes ?",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Une mole de butane a une masse de $58{,}0$ g.",
+      "Une mole de butane a une masse de $14$ g, car la molécule compte $14$ atomes.",
+      "Les $2{,}90$ g libérés représentent $\\dfrac{2{,}90}{58{,}0} = 0{,}0500$ mol de butane.",
+      "Une mole de butane liquide a une masse plus grande qu'une mole de butane gazeux.",
+      "Dans une molécule de butane, les atomes de carbone représentent environ $83\\,\\%$ de la masse."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **La masse d'une mole** : $N_A \\times m_{\\text{entité}}$ $= 6{,}02 \\times 10^{23} \\times 9{,}63 \\times 10^{-26}$ $= 5{,}80 \\times 10^{-2}$ kg, soit $58{,}0$ g (vrai) ; elle ne se déduit pas du nombre d'atomes, $14$ g est faux.\n2. **Le lien avec la masse** : $\\dfrac{2{,}90}{58{,}0} = 0{,}0500$ mol (vrai), le résultat trouvé par le nombre de molécules. Liquide ou gaz, une mole contient les mêmes $6{,}02 \\times 10^{23}$ molécules, de même masse : la même masse (faux).\n3. **La part du carbone** : $\\dfrac{7{,}96 \\times 10^{-26}}{9{,}63 \\times 10^{-26}} = 0{,}83$, soit environ $83\\,\\%$ (vrai) (figure).\n\n::: resultat\nVraies : une mole a une masse de $58{,}0$ g ; $2{,}90$ g représentent $0{,}0500$ mol ; le carbone fait environ $83\\,\\%$ de la masse.\n:::\n\n::: attention Erreur fréquente\nConfondre « une mole » et « une masse » : une mole est un nombre d'entités ; sa masse dépend de l'espèce, pas de son état physique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x7_corrige.png",
+      "w": 313,
+      "h": 140
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Suivre les pesées en Python",
+     "partie": "Calculer des quantités de matière avec Python",
+     "enonce": "On suit le gaz libéré au fil des pesées avec ce programme.\n\n```python\nNA = 6.02e23\nm_molec = 9.63e-26\npesees = [18.40, 17.24, 15.50]\nfor p in pesees:\n    m = (18.40 - p) / 1000\n    n = m / m_molec / NA\n    print(p, round(n, 3))\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "La variable `m` contient la masse de butane libérée, en kilogrammes.",
+      "Le programme affiche trois lignes.",
+      "La ligne affichée pour la pesée $15{,}50$ g est `15.5 0.05`.",
+      "Sans la division par `1000`, les quantités affichées seraient $1\\,000$ fois plus petites.",
+      "La ligne `17.24 0.02` signifie qu'il reste $0{,}02$ mol de butane dans le briquet."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Le calcul de `m`** : `18.40 - p` est la masse perdue en grammes ; divisée par `1000`, elle est en kilogrammes (vrai), comme `m_molec`. Sans cette division, `m` serait $1\\,000$ fois trop grande, et `n` aussi : faux.\n2. **Suivre la boucle** : trois pesées, trois lignes (vrai) : `18.4 0.0`, `17.24 0.02` et `15.5 0.05` (vrai) (figure).\n3. **Interpréter** : `n` est la quantité de butane **libérée** depuis la première pesée, pas celle qui reste dans le briquet (faux).\n\n::: resultat\nVraies : `m` est la masse libérée en kilogrammes ; trois lignes sont affichées ; la pesée $15{,}50$ g donne `15.5 0.05`.\n:::\n\n::: attention Erreur fréquente\nOublier la conversion des grammes en kilogrammes : `m_molec` est en kilogrammes ; mélanger les unités fausse le résultat d'un facteur $1\\,000$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/503/x8_corrige.png",
+      "w": 320,
+      "h": 140
+     }
+    }
+   ]
+  }
+ ]
+}

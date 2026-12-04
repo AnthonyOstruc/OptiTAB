@@ -1,0 +1,520 @@
+{
+ "notion": 159,
+ "titre": "Géométrie repérée dans le plan",
+ "parties": [
+  "Vecteur normal et équation de droite",
+  "Projeté orthogonal d’un point sur une droite",
+  "Équation d’un cercle",
+  "Méthodes et configurations"
+ ],
+ "quiz": [
+  {
+   "titre": "Vecteur normal et équation de droite",
+   "intro": "Vecteur normal et vecteur directeur, équation avec un point et un vecteur normal, droites perpendiculaires, tout lire sur une équation.",
+   "duree": 8,
+   "parties": [
+    "Vecteur normal et équation de droite"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Normal ou directeur ?",
+     "partie": "Vecteur normal et équation de droite",
+     "enonce": "Le vecteur $\\vec{u}\\,(2\\,;-5)$ est un vecteur directeur de la droite $d : 2x - 5y + 1 = 0$.",
+     "reponse": false,
+     "explication": "1. **Lecture de l'équation** : pour une droite d'équation $ax + by + c = 0$, le vecteur $(a\\,;b)$ est **normal** à la droite et le vecteur $(-b\\,;a)$ la **dirige**.\n2. **Ici** : $a = 2$ et $b = -5$, donc $(2\\,;-5)$ est un vecteur normal à $d$ et $(5\\,;2)$ est un vecteur directeur.\n3. **Contrôle** : $(2\\,;-5) \\cdot (5\\,;2) = 10 - 10 = 0$ : les deux vecteurs sont bien orthogonaux, l'un ne peut pas diriger la droite si l'autre la dirige (figure).\n\n::: resultat\nFaux : $\\vec{u}\\,(2\\,;-5)$ est un vecteur **normal** à $d$ ; un vecteur directeur est $(5\\,;2)$.\n:::\n\n::: attention Erreur fréquente\nConfondre vecteur normal et vecteur directeur : les coefficients $(a\\,;b)$ de $x$ et de $y$ donnent un vecteur **perpendiculaire** à la droite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/a1_corrige.png",
+      "w": 330,
+      "h": 305
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Équation avec un point et un vecteur normal",
+     "partie": "Vecteur normal et équation de droite",
+     "enonce": "La droite $d$ passe par $A(-4\\,;1)$ et admet $\\vec{n}\\,(4\\,;-1)$ pour vecteur normal. Son équation s'écrit $4x - y + c = 0$. Quelle est la valeur de $c$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "17"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Méthode** : $M(x\\,;y) \\in d \\iff \\overrightarrow{AM} \\cdot \\vec{n} = 0$, avec $\\overrightarrow{AM}\\,(x + 4\\,;y - 1)$.\n2. **Équation** : $4(x + 4) - (y - 1) = 0$, soit $4x + 16 - y + 1 = 0$, c'est-à-dire $4x - y + 17 = 0$.\n3. **Contrôle** : $A$ vérifie l'équation : $4 \\times (-4) - 1 + 17$ $= -16 - 1 + 17 = 0$ (figure).\n\n::: resultat\n$c = 17$ : $d : 4x - y + 17 = 0$.\n:::\n\n::: attention Erreur fréquente\nSe tromper de signe en développant $-(y - 1)$ : on obtient $-y + 1$, et non $-y - 1$ (ce qui donnerait $c = 15$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/a2_corrige.png",
+      "w": 220,
+      "h": 364
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Droites perpendiculaires",
+     "partie": "Vecteur normal et équation de droite",
+     "enonce": "Laquelle de ces droites est perpendiculaire à la droite $d : 3x + 7y - 10 = 0$ ?",
+     "choix": [
+      "$7x - 3y - 4 = 0$",
+      "$3x + 7y + 4 = 0$",
+      "$7x + 3y - 10 = 0$",
+      "$-3x + 7y - 4 = 0$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Critère** : deux droites sont perpendiculaires si et seulement si leurs vecteurs normaux sont orthogonaux.\n2. **Vecteur normal de $d$** : $\\vec{n}\\,(3\\,;7)$.\n3. **Test des propositions** : $(3\\,;7) \\cdot (7\\,;-3) = 21 - 21 = 0$ ; $(3\\,;7) \\cdot (3\\,;7) = 58$ ; $(3\\,;7) \\cdot (7\\,;3) = 42$ ; $(3\\,;7) \\cdot (-3\\,;7) = 40$.\n4. **Conclusion** : seule $7x - 3y - 4 = 0$ convient ; les deux droites se coupent à angle droit en $(1\\,;1)$ (figure).\n\n::: resultat\n$7x - 3y - 4 = 0$ est perpendiculaire à $d$.\n:::\n\n::: attention Erreur fréquente\nChoisir $3x + 7y + 4 = 0$ : elle a le **même** vecteur normal que $d$, elle lui est donc parallèle. Échanger $a$ et $b$ ne suffit pas non plus ($7x + 3y$) : il faut aussi changer un signe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/a3_corrige.png",
+      "w": 370,
+      "h": 277
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Lire un vecteur directeur",
+     "partie": "Vecteur normal et équation de droite",
+     "enonce": "Associer chaque droite à l'un de ses vecteurs directeurs.",
+     "gauche": [
+      "$3x + y - 2 = 0$",
+      "$x - 6y + 2 = 0$",
+      "$y = 2x + 3$",
+      "$x = 5$"
+     ],
+     "droite": [
+      "$(-1\\,;3)$",
+      "$(6\\,;1)$",
+      "$(1\\,;2)$",
+      "$(0\\,;1)$"
+     ],
+     "explication": "1. **Règle** : pour $ax + by + c = 0$, le vecteur $(-b\\,;a)$ dirige la droite.\n2. **$3x + y - 2 = 0$** : $a = 3$, $b = 1$, d'où $(-1\\,;3)$.\n3. **$x - 6y + 2 = 0$** : $a = 1$, $b = -6$, d'où $(6\\,;1)$.\n4. **$y = 2x + 3$** : elle s'écrit $2x - y + 3 = 0$, d'où $(1\\,;2)$ ; on retrouve « $1$ en abscisse, le coefficient directeur $2$ en ordonnée ».\n5. **$x = 5$** : $a = 1$, $b = 0$, d'où $(0\\,;1)$ : la droite est verticale.\n\n::: resultat\n$(-1\\,;3)$ ; $(6\\,;1)$ ; $(1\\,;2)$ ; $(0\\,;1)$, dans l'ordre des droites.\n:::\n\n::: attention Erreur fréquente\nPrendre $(a\\,;b)$, qui est un vecteur **normal**, ou oublier le signe moins de $(-b\\,;a)$ : pour $3x + y - 2 = 0$, $(1\\,;3)$ ne dirige pas la droite.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Tout lire sur une équation",
+     "partie": "Vecteur normal et équation de droite",
+     "enonce": "On considère la droite $d : 3x - 2y + 6 = 0$ et le point $A(-2\\,;0)$. Cocher les affirmations justes.",
+     "choix": [
+      "$\\vec{n}\\,(-6\\,;4)$ est un vecteur normal à $d$",
+      "$\\vec{u}\\,(2\\,;3)$ est un vecteur directeur de $d$",
+      "$A$ appartient à $d$",
+      "$d$ est parallèle à la droite $2x + 3y = 0$",
+      "$d$ coupe l'axe des ordonnées au point $(0\\,;-3)$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Vecteur normal** : $(3\\,;-2)$ est normal à $d$, ainsi que tout vecteur colinéaire non nul, comme $(-6\\,;4) = -2\\,(3\\,;-2)$.\n2. **Vecteur directeur** : $(-b\\,;a) = (2\\,;3)$ dirige $d$.\n3. **Point $A$** : $3 \\times (-2) - 2 \\times 0 + 6 = 0$, donc $A \\in d$.\n4. **Parallèle ?** La droite $2x + 3y = 0$ a pour vecteur normal $(2\\,;3)$, et $(3\\,;-2) \\cdot (2\\,;3) = 6 - 6 = 0$ : elle est **perpendiculaire** à $d$, pas parallèle.\n5. **Axe des ordonnées** : pour $x = 0$, $-2y + 6 = 0$, donc $y = 3$ : le point est $(0\\,;3)$, pas $(0\\,;-3)$ (figure).\n\n::: resultat\nJustes : $\\vec{n}\\,(-6\\,;4)$ normal, $\\vec{u}\\,(2\\,;3)$ directeur, $A \\in d$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un vecteur normal est unique : tout multiple non nul de $(3\\,;-2)$ convient. Et pour l'ordonnée à l'origine, ne pas oublier de diviser par $-2$ avec son signe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/a5_corrige.png",
+      "w": 260,
+      "h": 358
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Projeté orthogonal et équation d'un cercle",
+   "intro": "Centre et rayon, coordonnées d'un projeté, distance d'un point à une droite, compléter les carrés, tangente à un cercle.",
+   "duree": 8,
+   "parties": [
+    "Projeté orthogonal d’un point sur une droite",
+    "Équation d’un cercle"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Centre et rayon",
+     "partie": "Équation d’un cercle",
+     "enonce": "L'équation $(x + 2)^2 + (y - 1)^2 = 49$ est celle du cercle de centre $(2\\,;-1)$ et de rayon $7$.",
+     "reponse": false,
+     "explication": "1. **Forme de référence** : le cercle de centre $\\Omega(a\\,;b)$ et de rayon $r$ a pour équation $(x - a)^2 + (y - b)^2 = r^2$.\n2. **Centre** : $(x + 2)^2 = \\big(x - (-2)\\big)^2$, donc $a = -2$ ; $(y - 1)^2$ donne $b = 1$. Le centre est $\\Omega(-2\\,;1)$.\n3. **Rayon** : $r^2 = 49$, donc $r = 7$ (le rayon de l'affirmation est juste, le centre est faux) (figure).\n\n::: resultat\nFaux : c'est le cercle de centre $\\Omega(-2\\,;1)$ et de rayon $7$.\n:::\n\n::: attention Erreur fréquente\nLire le centre avec les signes de l'équation : $(x + 2)^2$ correspond à l'abscisse $-2$, pas $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/b1_corrige.png",
+      "w": 345,
+      "h": 375
+     }
+    },
+    {
+     "id": "b2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Coordonnées du projeté",
+     "partie": "Projeté orthogonal d’un point sur une droite",
+     "enonce": "Sur la figure, $M(-2\\,;3)$ et la droite $d : 2x - y - 3 = 0$. Quel est le projeté orthogonal $H$ de $M$ sur $d$ ?",
+     "figure": {
+      "src": "/quiz/159/b2_enonce.png",
+      "w": 326,
+      "h": 278
+     },
+     "choix": [
+      "$H(2\\,;1)$",
+      "$H(1\\,;-1)$",
+      "$H(0\\,;-3)$",
+      "$H(-2\\,;-7)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Perpendiculaire $\\Delta$ à $d$ passant par $M$** : un vecteur directeur de $d$, $\\vec{u}\\,(1\\,;2)$, est normal à $\\Delta$, d'où $1(x + 2) + 2(y - 3) = 0$, soit $\\Delta : x + 2y - 4 = 0$.\n2. **Intersection** : de $d$, on tire $y = 2x - 3$ ; dans $\\Delta$ : $x + 2(2x - 3) - 4 = 0$, soit $5x = 10$, donc $x = 2$ et $y = 1$.\n3. **Contrôle** : $H(2\\,;1)$ est sur $d$ ($4 - 1 - 3 = 0$) et $\\overrightarrow{MH}\\,(4\\,;-2) \\cdot \\vec{u}\\,(1\\,;2)$ $= 4 - 4 = 0$ (figure).\n\n::: resultat\n$H(2\\,;1)$.\n:::\n\n::: attention Erreur fréquente\nLes trois autres points sont aussi sur $d$, mais $\\overrightarrow{MH}$ n'y est pas perpendiculaire. En particulier, $(-2\\,;-7)$ est le point de $d$ « à la verticale » de $M$ : ce n'est pas un projeté orthogonal.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/b2_corrige.png",
+      "w": 344,
+      "h": 340
+     }
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Distance d'un point à une droite",
+     "partie": "Projeté orthogonal d’un point sur une droite",
+     "enonce": "Remettre dans l'ordre les étapes du calcul de la distance du point $M(5\\,;4)$ à la droite $d : x + y - 3 = 0$.",
+     "etapes": [
+      "Lire un vecteur directeur de $d$ : $\\vec{u}\\,(-1\\,;1)$",
+      "Écrire la perpendiculaire $\\Delta$ à $d$ passant par $M$ : $-x + y + 1 = 0$",
+      "Résoudre le système formé par $d$ et $\\Delta$ : $H(2\\,;1)$",
+      "Calculer $MH = \\sqrt{3^2 + 3^2} = 3\\sqrt{2}$"
+     ],
+     "explication": "1. **Vecteur directeur** : pour $x + y - 3 = 0$, $(-b\\,;a) = (-1\\,;1)$ dirige $d$ ; il est donc normal à la perpendiculaire $\\Delta$.\n2. **Équation de $\\Delta$** (passant par $M$) : $-(x - 5) + (y - 4) = 0$, soit $-x + y + 1 = 0$.\n3. **Projeté** : en ajoutant $x + y = 3$ et $-x + y = -1$, on obtient $2y = 2$, d'où $y = 1$ et $x = 2$ : $H(2\\,;1)$.\n4. **Distance** : $\\overrightarrow{MH}\\,(-3\\,;-3)$, donc $MH = \\sqrt{9 + 9} = 3\\sqrt{2} \\approx 4{,}24$ (figure).\n\n::: resultat\nVecteur directeur, perpendiculaire, projeté, distance : la distance de $M$ à $d$ vaut $3\\sqrt{2}$.\n:::\n\n::: attention Erreur fréquente\nCalculer la distance de $M$ à un point quelconque de $d$, par exemple $P(3\\,;0)$ : $MP = \\sqrt{20} \\approx 4{,}47$. La distance à la droite est la **plus courte**, celle qui passe par le projeté orthogonal $H$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/b3_corrige.png",
+      "w": 403,
+      "h": 276
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compléter les carrés",
+     "partie": "Équation d’un cercle",
+     "enonce": "Le cercle $\\mathcal{C}$ a pour équation $x^2 + y^2 - 4x + 10y - 7 = 0$. Quel est son rayon ?",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Compléter les carrés** : $x^2 - 4x = (x - 2)^2 - 4$ et $y^2 + 10y = (y + 5)^2 - 25$.\n2. **Réécrire** : $(x - 2)^2 - 4 + (y + 5)^2 - 25 - 7$ $= 0$, soit $(x - 2)^2 + (y + 5)^2 = 36$.\n3. **Lire** : centre $\\Omega(2\\,;-5)$ et $r^2 = 36$, donc $r = 6$ (figure).\n\n::: resultat\nLe rayon de $\\mathcal{C}$ vaut $6$ (centre $\\Omega(2\\,;-5)$).\n:::\n\n::: attention Erreur fréquente\nRépondre $36$ (c'est $r^2$), ou oublier les constantes $-4$ et $-25$ apportées par les carrés : on trouverait alors $r^2 = 7$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/b4_corrige.png",
+      "w": 334,
+      "h": 295
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Tangente à un cercle",
+     "partie": "Équation d’un cercle",
+     "enonce": "Le cercle $\\mathcal{C}$ a pour équation $(x + 1)^2 + (y - 3)^2 = 20$ ; on note $\\Omega$ son centre et $A(1\\,;7)$. Cocher les affirmations justes.",
+     "choix": [
+      "$A$ appartient à $\\mathcal{C}$",
+      "$\\overrightarrow{\\Omega A}\\,(2\\,;4)$ est un vecteur normal à la tangente en $A$",
+      "La tangente à $\\mathcal{C}$ en $A$ a pour équation $x + 2y - 15 = 0$",
+      "La tangente à $\\mathcal{C}$ en $A$ a pour équation $2x - y + 5 = 0$",
+      "Le rayon de $\\mathcal{C}$ est $20$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Appartenance** : $(1 + 1)^2 + (7 - 3)^2 = 4 + 16 = 20$, donc $A \\in \\mathcal{C}$.\n2. **Vecteur normal** : la tangente en $A$ est perpendiculaire au rayon $[\\Omega A]$, avec $\\Omega(-1\\,;3)$ et $\\overrightarrow{\\Omega A}\\,(2\\,;4)$.\n3. **Équation** : $2(x - 1) + 4(y - 7) = 0$, soit $2x + 4y - 30 = 0$, ou encore $x + 2y - 15 = 0$.\n4. **Le piège** : $2x - y + 5 = 0$ passe par $\\Omega$ et par $A$ : c'est la droite $(\\Omega A)$ elle-même, pas la tangente.\n5. **Rayon** : $r^2 = 20$, donc $r = \\sqrt{20} = 2\\sqrt{5}$, et non $20$ (figure).\n\n::: resultat\nJustes : $A \\in \\mathcal{C}$, $\\overrightarrow{\\Omega A}$ normal à la tangente, tangente $x + 2y - 15 = 0$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\overrightarrow{\\Omega A}$ comme vecteur **directeur** de la tangente : on obtient la droite $(\\Omega A)$, perpendiculaire à la tangente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/b5_corrige.png",
+      "w": 334,
+      "h": 338
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Méthodes et configurations",
+   "intro": "Médiatrice, cercle de diamètre donné, position d'une droite et d'un cercle, cercle circonscrit, intersection droite-cercle.",
+   "duree": 8,
+   "parties": [
+    "Méthodes et configurations"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Équation d'une médiatrice",
+     "partie": "Méthodes et configurations",
+     "enonce": "La médiatrice du segment $[AB]$, avec $A(-3\\,;1)$ et $B(1\\,;5)$, a pour équation $x + y - 2 = 0$.",
+     "reponse": true,
+     "explication": "1. **Méthode** : la médiatrice de $[AB]$ passe par le milieu $I$ de $[AB]$ et admet $\\overrightarrow{AB}$ pour vecteur normal.\n2. **Milieu et vecteur** : $I\\left(\\dfrac{-3 + 1}{2}\\,;\\dfrac{1 + 5}{2}\\right) = (-1\\,;3)$ et $\\overrightarrow{AB}\\,(4\\,;4)$.\n3. **Équation** : $4(x + 1) + 4(y - 3) = 0$, soit $4x + 4y - 8 = 0$, ou encore $x + y - 2 = 0$ (figure).\n4. **Contrôle** : $I$ vérifie l'équation ($-1 + 3 - 2 = 0$).\n\n::: resultat\nVrai : la médiatrice de $[AB]$ a pour équation $x + y - 2 = 0$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\overrightarrow{AB}$ comme vecteur **directeur** : on obtiendrait la droite $(AB)$ elle-même, $x - y + 4 = 0$, et non sa médiatrice.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/c1_corrige.png",
+      "w": 318,
+      "h": 318
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Cercle de diamètre donné",
+     "partie": "Méthodes et configurations",
+     "enonce": "Le cercle de diamètre $[AB]$, avec $A(-1\\,;-2)$ et $B(7\\,;4)$, a pour équation $(x - 3)^2 + (y - 1)^2 = k$. Quelle est la valeur de $k$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "25"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Centre** : le milieu de $[AB]$ est $I\\left(\\dfrac{-1 + 7}{2}\\,;\\dfrac{-2 + 4}{2}\\right) = (3\\,;1)$, ce qui correspond bien à $(x - 3)^2 + (y - 1)^2$.\n2. **Rayon** : $AB = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$, donc $r = \\dfrac{AB}{2} = 5$.\n3. **Valeur de $k$** : le membre de droite est $r^2$, donc $k = 25$ (figure).\n4. **Contrôle** : $A$ est sur le cercle : $(-1 - 3)^2 + (-2 - 1)^2$ $= 16 + 9 = 25$.\n\n::: resultat\n$k = 25$ : $(x - 3)^2 + (y - 1)^2 = 25$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $k = 5$ (le rayon, pas son carré) ou $k = 100$ (le carré du diamètre) : le membre de droite est le carré du **rayon**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/c2_corrige.png",
+      "w": 300,
+      "h": 330
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Position d'une droite et d'un cercle",
+     "partie": "Méthodes et configurations",
+     "enonce": "Quelle est la position de la droite $d : x - 2y + 10 = 0$ par rapport au cercle $\\mathcal{C} : (x + 1)^2 + (y - 2)^2 = 5$ ?",
+     "choix": [
+      "$d$ est tangente à $\\mathcal{C}$ en $H(-2\\,;4)$",
+      "$d$ coupe $\\mathcal{C}$ en deux points",
+      "$d$ ne rencontre pas $\\mathcal{C}$",
+      "$d$ passe par le centre de $\\mathcal{C}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode** : on compare au rayon $r = \\sqrt{5}$ la distance $\\Omega H$ du centre $\\Omega(-1\\,;2)$ à $d$, où $H$ est le projeté de $\\Omega$ sur $d$.\n2. **Projeté** : $\\vec{u}\\,(2\\,;1)$ dirige $d$ ; la perpendiculaire passant par $\\Omega$ est $2(x + 1) + (y - 2) = 0$, soit $y = -2x$. Dans $d$ : $x + 4x + 10 = 0$, donc $x = -2$ et $y = 4$ : $H(-2\\,;4)$.\n3. **Distance** : $\\Omega H = \\sqrt{(-1)^2 + 2^2} = \\sqrt{5} = r$.\n4. **Conclusion** : $d$ est tangente à $\\mathcal{C}$ en $H$ (figure).\n\n::: resultat\n$d$ est tangente à $\\mathcal{C}$ en $H(-2\\,;4)$.\n:::\n\n::: attention Erreur fréquente\nComparer $\\Omega H$ à $r^2 = 5$ au lieu de $r = \\sqrt{5}$ : on conclurait à tort que la droite coupe le cercle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/c3_corrige.png",
+      "w": 353,
+      "h": 326
+     }
+    },
+    {
+     "id": "c4",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Triangle rectangle et cercle circonscrit",
+     "partie": "Méthodes et configurations",
+     "enonce": "On donne $A(0\\,;-1)$, $B(2\\,;3)$ et $C(6\\,;1)$. Cocher les affirmations justes.",
+     "choix": [
+      "Le triangle $ABC$ est rectangle en $B$",
+      "Le triangle $ABC$ est rectangle en $A$",
+      "Le centre du cercle circonscrit à $ABC$ est $I(3\\,;0)$",
+      "Le rayon du cercle circonscrit à $ABC$ est $\\sqrt{10}$",
+      "Le cercle circonscrit a pour équation $(x - 3)^2 + y^2 = 40$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Angle droit** : $\\overrightarrow{BA}\\,(-2\\,;-4) \\cdot \\overrightarrow{BC}\\,(4\\,;-2)$ $= -8 + 8 = 0$ : rectangle en $B$. En revanche, $\\overrightarrow{AB}\\,(2\\,;4) \\cdot \\overrightarrow{AC}\\,(6\\,;2)$ $= 12 + 8 = 20 \\neq 0$.\n2. **Cercle circonscrit** : dans un triangle rectangle, il a pour diamètre l'hypoténuse $[AC]$ ; son centre est le milieu $I(3\\,;0)$ de $[AC]$.\n3. **Rayon** : $AC = \\sqrt{6^2 + 2^2} = \\sqrt{40}$, donc $r = \\dfrac{\\sqrt{40}}{2} = \\sqrt{10}$.\n4. **Équation** : $(x - 3)^2 + y^2 = 10$, et non $40$ (figure).\n\n::: resultat\nJustes : rectangle en $B$, centre $I(3\\,;0)$, rayon $\\sqrt{10}$.\n:::\n\n::: attention Erreur fréquente\nMettre $AC^2 = 40$ dans l'équation : le membre de droite est le carré du **rayon**, $\\left(\\dfrac{AC}{2}\\right)^2 = 10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/c4_corrige.png",
+      "w": 366,
+      "h": 376
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Intersection d'une droite et d'un cercle",
+     "partie": "Méthodes et configurations",
+     "enonce": "Le cercle d'équation $x^2 + y^2 = 10$ et la droite d'équation $y = x - 2$ se coupent en deux points $E$ et $F$. Calculer la longueur $EF$ (valeur exacte, ou arrondie au centième).",
+     "nature": "nombre",
+     "reponses": [
+      "4√2"
+     ],
+     "placeholder": "par exemple 3√5",
+     "tolerance": 0.005,
+     "explication": "1. **Substitution** : on remplace $y$ par $x - 2$ : $x^2 + (x - 2)^2 = 10$, soit $2x^2 - 4x - 6 = 0$, puis $x^2 - 2x - 3 = 0$.\n2. **Racines** : $\\Delta = 4 + 12 = 16$, donc $x = \\dfrac{2 - 4}{2} = -1$ ou $x = \\dfrac{2 + 4}{2} = 3$.\n3. **Points** : $E(-1\\,;-3)$ et $F(3\\,;1)$ (on calcule $y = x - 2$).\n4. **Longueur** : $EF = \\sqrt{4^2 + 4^2} = \\sqrt{32} = 4\\sqrt{2}$ $\\approx 5{,}66$ (figure).\n\n::: resultat\n$EF = 4\\sqrt{2} \\approx 5{,}66$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $EF^2 = 32$, ou oublier de calculer les ordonnées des points avant la longueur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/c5_corrige.png",
+      "w": 316,
+      "h": 354
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une antenne-relais au bord d'une route",
+   "intro": "Une épreuve en 7 questions : équation d'une droite, distance entre deux points, projeté orthogonal, distance à une droite, position d'une droite et d'un cercle, points d'intersection et longueur.",
+   "duree": 25,
+   "parties": [
+    "Vecteur normal et équation de droite",
+    "Projeté orthogonal d’un point sur une droite",
+    "Équation d’un cercle",
+    "Méthodes et configurations"
+   ],
+   "contexte": "Un opérateur installe une antenne-relais au point $\\Omega(2\\,;3)$ ; elle couvre le disque de centre $\\Omega$ et de rayon $5$ km. Le plan est muni d'un repère orthonormé d'unité $1$ km (figure).\n\nUne route rectiligne passe par le village $V(9\\,;2)$ et admet $\\vec{n}\\,(1\\,;2)$ pour vecteur normal. On veut savoir si la route traverse la zone couverte et sur quelle longueur.\n\nLes distances sont en kilomètres ; les valeurs approchées sont arrondies au centième.",
+   "contexte_figure": {
+    "src": "/quiz/159/ex_enonce.png",
+    "w": 378,
+    "h": 346
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Équation de la route",
+     "partie": "Vecteur normal et équation de droite",
+     "enonce": "Quelle est une équation cartésienne de la route ?",
+     "choix": [
+      "$x + 2y - 13 = 0$",
+      "$2x - y - 16 = 0$",
+      "$x + 2y + 13 = 0$",
+      "$x + 2y - 9 = 0$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode** : $M(x\\,;y)$ est sur la route si et seulement si $\\overrightarrow{VM} \\cdot \\vec{n} = 0$, avec $\\overrightarrow{VM}\\,(x - 9\\,;y - 2)$.\n2. **Équation** : $1(x - 9) + 2(y - 2) = 0$, soit $x - 9 + 2y - 4 = 0$, c'est-à-dire $x + 2y - 13 = 0$.\n3. **Contrôle** : $V$ vérifie l'équation : $9 + 2 \\times 2 - 13 = 0$ (figure).\n\n::: resultat\nLa route a pour équation $x + 2y - 13 = 0$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $\\vec{n}$ comme vecteur **directeur** : on obtient $2x - y - 16 = 0$, qui passe bien par $V$ mais est perpendiculaire à la route.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x1_corrige.png",
+      "w": 418,
+      "h": 318
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Distance entre deux points",
+     "partie": "Équation d’un cercle",
+     "enonce": "Le village $V$ est à moins de $7$ km de l'antenne.",
+     "reponse": false,
+     "explication": "1. **Distance** : $\\overrightarrow{\\Omega V}\\,(7\\,;-1)$, donc $\\Omega V = \\sqrt{7^2 + (-1)^2} = \\sqrt{50}$.\n2. **Comparaison** : $7 = \\sqrt{49}$ et $50 > 49$, donc $\\Omega V > 7$ ($\\Omega V \\approx 7{,}07$ km).\n3. **Lien avec les cercles** : $\\Omega V^2 = 50 > 7^2$, donc $V$ est à l'extérieur du cercle de centre $\\Omega$ et de rayon $7$ ; a fortiori, il est hors de la zone couverte, car $50 > 5^2$ (figure).\n\n::: resultat\nFaux : $\\Omega V = \\sqrt{50} \\approx 7{,}07$ km, un peu plus de $7$ km.\n:::\n\n::: attention Erreur fréquente\nConclure « à l'œil » sur la figure : $\\sqrt{50}$ et $7$ sont trop proches. On compare les carrés, $50$ et $49$, sans arrondir.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x2_corrige.png",
+      "w": 412,
+      "h": 348
+     }
+    },
+    {
+     "id": "x3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Projeté de l'antenne sur la route",
+     "partie": "Projeté orthogonal d’un point sur une droite",
+     "enonce": "Remettre dans l'ordre les étapes du calcul des coordonnées du projeté orthogonal $H$ de $\\Omega$ sur la route.",
+     "etapes": [
+      "Prendre le vecteur directeur $(-2\\,;1)$ de la route comme vecteur normal de la perpendiculaire $\\Delta$ passant par $\\Omega$",
+      "Écrire $\\Delta : -2(x - 2) + (y - 3) = 0$, soit $y = 2x - 1$",
+      "Remplacer dans l'équation de la route : $x + 2(2x - 1) - 13 = 0$, d'où $x = 3$",
+      "Conclure : $H(3\\,;5)$, puis vérifier que $H$ est bien sur la route"
+     ],
+     "explication": "1. **Vecteur normal de $\\Delta$** : la route $x + 2y - 13 = 0$ est dirigée par $(-b\\,;a) = (-2\\,;1)$, qui est normal à la perpendiculaire $\\Delta$.\n2. **Équation de $\\Delta$** (passant par $\\Omega(2\\,;3)$) : $-2(x - 2) + (y - 3) = 0$, soit $-2x + y + 1 = 0$, ou $y = 2x - 1$.\n3. **Intersection** : $x + 2(2x - 1) - 13 = 0$, soit $5x - 15 = 0$, donc $x = 3$ et $y = 2 \\times 3 - 1 = 5$.\n4. **Contrôle** : $3 + 2 \\times 5 - 13 = 0$ : $H(3\\,;5)$ est bien sur la route (figure).\n\n::: resultat\nVecteur normal de $\\Delta$, équation de $\\Delta$, intersection, conclusion : $H(3\\,;5)$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\vec{n}\\,(1\\,;2)$ comme vecteur normal de $\\Delta$ : on obtiendrait une droite parallèle à la route, qui ne la coupe jamais.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x3_corrige.png",
+      "w": 376,
+      "h": 356
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Distance de l'antenne à la route",
+     "partie": "Projeté orthogonal d’un point sur une droite",
+     "enonce": "Calculer la distance $\\Omega H$ de l'antenne à la route, en km (valeur exacte, ou arrondie au centième).",
+     "nature": "nombre",
+     "reponses": [
+      "√5"
+     ],
+     "placeholder": "par exemple 2√3",
+     "unite": "km",
+     "tolerance": 0.005,
+     "explication": "1. **Méthode** : la distance d'un point à une droite est la distance au projeté orthogonal : c'est $\\Omega H$.\n2. **Coordonnées** : $\\overrightarrow{\\Omega H}\\,(3 - 2\\,;5 - 3) = (1\\,;2)$.\n3. **Calcul** : $\\Omega H = \\sqrt{1^2 + 2^2} = \\sqrt{5} \\approx 2{,}24$ km (figure).\n\n::: resultat\n$\\Omega H = \\sqrt{5} \\approx 2{,}24$ km.\n:::\n\n::: attention Erreur fréquente\nOublier la racine ($\\Omega H^2 = 5$ n'est pas la distance), ou calculer $\\Omega V$ : $V$ est sur la route, mais ce n'est pas le point le plus proche de l'antenne.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x4_corrige.png",
+      "w": 376,
+      "h": 320
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Position de la route et du cercle",
+     "partie": "Méthodes et configurations",
+     "enonce": "Que peut-on en déduire pour la route et le cercle de centre $\\Omega$ et de rayon $5$ ?",
+     "choix": [
+      "La route coupe le cercle en deux points : elle traverse la zone couverte",
+      "La route est tangente au cercle",
+      "La route ne rencontre pas le cercle",
+      "On ne peut pas conclure sans calculer les points d'intersection"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode** : on compare la distance du centre à la droite, $\\Omega H$, au rayon $r = 5$.\n2. **Comparaison** : $\\Omega H = \\sqrt{5} \\approx 2{,}24 < 5$.\n3. **Conclusion** : la route coupe le cercle en deux points ; le tronçon situé entre eux est dans la zone couverte (figure).\n\n::: resultat\n$\\Omega H \\lt r$ : la route coupe le cercle en deux points.\n:::\n\n::: attention Erreur fréquente\nCroire qu'il faut résoudre un système pour conclure : la comparaison de $\\Omega H$ et de $r$ suffit pour connaître la position.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x5_corrige.png",
+      "w": 378,
+      "h": 346
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Points communs à la route et au cercle",
+     "partie": "Méthodes et configurations",
+     "enonce": "Parmi les points suivants, lesquels sont à la fois sur la route et sur le cercle de centre $\\Omega$ et de rayon $5$ ?",
+     "choix": [
+      "$E(-1\\,;7)$",
+      "$F(7\\,;3)$",
+      "$H(3\\,;5)$",
+      "$V(9\\,;2)$",
+      "$G(1\\,;6)$"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "1. **Méthode** : on résout le système formé par la route, $x = 13 - 2y$, et le cercle, $(x - 2)^2 + (y - 3)^2 = 25$.\n2. **Substitution** : $(11 - 2y)^2 + (y - 3)^2 = 25$, soit $5y^2 - 50y + 105 = 0$, c'est-à-dire $y^2 - 10y + 21 = 0$.\n3. **Racines** : $y = 7$ ou $y = 3$, d'où $x = -1$ ou $x = 7$ : les points $E(-1\\,;7)$ et $F(7\\,;3)$.\n4. **Les autres** : $H$, $V$ et $G$ sont bien sur la route, mais $\\Omega H^2 = 5$, $\\Omega G^2 = 1 + 9 = 10$ (intérieur du cercle) et $\\Omega V^2 = 50$ (extérieur) sont différents de $25$ (figure).\n\n::: resultat\n$E(-1\\,;7)$ et $F(7\\,;3)$.\n:::\n\n::: attention Erreur fréquente\nVérifier seulement l'équation de la route : les cinq points y sont ! Il faut aussi tester l'équation du cercle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x6_corrige.png",
+      "w": 376,
+      "h": 402
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Longueur du tronçon couvert",
+     "partie": "Méthodes et configurations",
+     "enonce": "Calculer la longueur $EF$ du tronçon de route situé dans la zone couverte, en km (valeur exacte, ou arrondie au centième).",
+     "nature": "nombre",
+     "reponses": [
+      "4√5"
+     ],
+     "placeholder": "par exemple 3√2",
+     "unite": "km",
+     "tolerance": 0.005,
+     "explication": "1. **Coordonnées** : $\\overrightarrow{EF}\\,(7 - (-1)\\,;3 - 7) = (8\\,;-4)$.\n2. **Longueur** : $EF = \\sqrt{8^2 + (-4)^2} = \\sqrt{80}$ $= 4\\sqrt{5} \\approx 8{,}94$ km.\n3. **Contrôle par Pythagore** : dans le triangle $\\Omega HE$ rectangle en $H$, $HE = \\sqrt{25 - 5} = \\sqrt{20} = 2\\sqrt{5}$, et $H$ est le milieu de $[EF]$ : $EF = 4\\sqrt{5}$ (figure).\n\n::: resultat\n$EF = 4\\sqrt{5} \\approx 8{,}94$ km.\n:::\n\n::: attention Erreur fréquente\nDonner $EF^2 = 80$, ou seulement la demi-longueur $HE = 2\\sqrt{5}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/159/x7_corrige.png",
+      "w": 376,
+      "h": 324
+     }
+    }
+   ]
+  }
+ ]
+}

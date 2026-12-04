@@ -1,0 +1,566 @@
+{
+ "notion": 114,
+ "titre": "Raisonnement et vocabulaire ensembliste",
+ "parties": [
+  "Rudiments de logique",
+  "Les modes de raisonnement",
+  "Raisonnement par récurrence",
+  "Ensembles",
+  "Applications",
+  "Relations binaires"
+ ],
+ "quiz": [
+  {
+   "titre": "Logique et modes de raisonnement",
+   "intro": "Négation d'un énoncé quantifié, valeur de vérité d'une implication, table de vérité, choix du raisonnement et analyse-synthèse.",
+   "duree": 8,
+   "parties": [
+    "Rudiments de logique",
+    "Les modes de raisonnement"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Nier un énoncé quantifié",
+     "partie": "Rudiments de logique",
+     "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$. L'énoncé « $f$ est minorée » s'écrit $\\exists m \\in \\mathbb{R},\\ \\forall x \\in \\mathbb{R},\\ f(x) \\ge m$. Quelle est sa négation ?",
+     "choix": [
+      "$\\forall m \\in \\mathbb{R},\\ \\exists x \\in \\mathbb{R},\\ f(x) \\lt m$",
+      "$\\exists m \\in \\mathbb{R},\\ \\forall x \\in \\mathbb{R},\\ f(x) \\lt m$",
+      "$\\forall m \\in \\mathbb{R},\\ \\exists x \\in \\mathbb{R},\\ f(x) \\le m$",
+      "$\\forall m \\in \\mathbb{R},\\ \\forall x \\in \\mathbb{R},\\ f(x) \\lt m$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Échanger les quantificateurs** : $\\exists m$ devient $\\forall m$ et $\\forall x$ devient $\\exists x$, dans le même ordre ; l'ensemble $\\mathbb{R}$ ne change pas (figure).\n2. **Nier la propriété** : la négation de $f(x) \\ge m$ est $f(x) \\lt m$, avec une inégalité **stricte**.\n3. **Relire** : « pour tout réel $m$, il existe un réel $x$ tel que $f(x) \\lt m$ » : $f$ passe sous n'importe quel niveau $m$, c'est bien « $f$ n'est pas minorée » (par exemple $x \\mapsto x$).\n\n::: resultat\n$\\text{non}(f \\text{ minorée}) : \\forall m \\in \\mathbb{R},\\ \\exists x \\in \\mathbb{R},\\ f(x) \\lt m$.\n:::\n\n::: attention Erreur fréquente\nNier seulement l'inégalité en gardant les quantificateurs : « $\\exists m,\\ \\forall x,\\ f(x) \\lt m$ » dit que $f$ est majorée (strictement), ce qui est une tout autre propriété. Et la négation de $\\ge$ est $\\lt$, pas $\\le$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/a1_corrige.png",
+      "w": 432,
+      "h": 175
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Valeur de vérité d'une implication",
+     "partie": "Rudiments de logique",
+     "enonce": "L'implication « $(2 \\gt 3) \\Rightarrow (\\pi = 3)$ » est vraie.",
+     "reponse": true,
+     "explication": "1. **Les deux propositions** : $P$ : « $2 \\gt 3$ » est fausse ; $Q$ : « $\\pi = 3$ » est fausse.\n2. **La table de vérité** : $P \\Rightarrow Q$ n'est fausse que si $P$ est vraie et $Q$ fausse. Ici, on est sur la ligne « $P$ fausse, $Q$ fausse », où l'implication est vraie (figure).\n3. **Le sens** : $P \\Rightarrow Q$ équivaut à « $\\text{non}(P)$ ou $Q$ », vraie dès que $\\text{non}(P)$ est vraie. Une implication ne dit rien quand son hypothèse est fausse.\n\n::: resultat\nVrai : une implication dont l'hypothèse est fausse est vraie.\n:::\n\n::: attention Erreur fréquente\nJuger l'implication fausse parce que la conclusion « $\\pi = 3$ » est fausse : seule la ligne « $P$ vraie, $Q$ fausse » rend une implication fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/a2_corrige.png",
+      "w": 373,
+      "h": 192
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Table de vérité",
+     "partie": "Rudiments de logique",
+     "enonce": "Dans la table de vérité de $(P \\text{ ou } Q) \\Rightarrow R$, combien de lignes, sur les $8$, donnent la valeur « faux » ?",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre de lignes",
+     "explication": "1. **Quand une implication est fausse** : $A \\Rightarrow R$ est fausse exactement quand $A$ est vraie et $R$ fausse ; ici, $A$ est « $P$ ou $Q$ ».\n2. **Compter** : $R$ est fausse sur $4$ lignes ; parmi elles, « $P$ ou $Q$ » est vraie sauf quand $P$ et $Q$ sont toutes deux fausses. Il reste $3$ lignes (figure).\n3. **Contrôle** : les $5$ autres lignes sont vraies : les $4$ lignes où $R$ est vraie, et la ligne où $P$, $Q$ et $R$ sont fausses (hypothèse fausse).\n\n::: resultat\n$3$ lignes sur $8$ donnent « faux ».\n:::\n\n::: attention Erreur fréquente\nPrendre le « ou » au sens exclusif : la ligne « $P$ et $Q$ vraies, $R$ fausse » est oubliée et on trouve $2$. En mathématiques, le « ou » est **inclusif**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/a3_corrige.png",
+      "w": 314,
+      "h": 258
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Choisir le raisonnement",
+     "partie": "Les modes de raisonnement",
+     "enonce": "Associer chaque énoncé au mode de raisonnement le mieux adapté pour le démontrer.",
+     "gauche": [
+      "$\\sqrt{3}$ est irrationnel",
+      "Pour tous réels $x, y$ : si $x + y \\gt 2$, alors $x \\gt 1$ ou $y \\gt 1$",
+      "Pour tout entier $n$, $n^2 + n$ est pair",
+      "Trouver les $f : \\mathbb{R} \\to \\mathbb{R}$ telles que $f(x) + 2f(-x) = x^2$ pour tout réel $x$"
+     ],
+     "droite": [
+      "Par l'absurde",
+      "Par contraposition",
+      "Par disjonction de cas",
+      "Par analyse-synthèse"
+     ],
+     "explication": "1. **Absurde** : si $\\sqrt{3} = \\dfrac{p}{q}$ avec $p$ et $q$ premiers entre eux, alors $p^2 = 3q^2$, donc $3$ divise $p$, puis $3$ divise $q$ : contradiction.\n2. **Contraposition et cas** : la contraposée « $x \\le 1$ et $y \\le 1 \\Rightarrow x + y \\le 2$ » s'obtient en additionnant ; pour $n^2 + n = n(n + 1)$, si $n$ est pair c'est fini, sinon $n + 1$ est pair (figure).\n3. **Analyse-synthèse** : en remplaçant $x$ par $-x$, on obtient $f(-x) + 2f(x) = x^2$ ; le système donne $f(x) = \\dfrac{x^2}{3}$ (analyse, unicité). On vérifie que cette fonction convient : $\\dfrac{x^2}{3} + \\dfrac{2x^2}{3} = x^2$ (synthèse, existence).\n\n::: resultat\n$\\sqrt{3}$ : absurde ; $x + y \\gt 2$ : contraposition ; $n^2 + n$ : disjonction de cas ; équation fonctionnelle : analyse-synthèse.\n:::\n\n::: attention Erreur fréquente\nDémontrer la réciproque au lieu de la contraposée : « si $x \\gt 1$ ou $y \\gt 1$, alors $x + y \\gt 2$ » est d'ailleurs fausse ($x = 2$, $y = -5$). Seule la contraposée équivaut à l'implication.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/a4_corrige.png",
+      "w": 446,
+      "h": 248
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Analyse-synthèse",
+     "partie": "Les modes de raisonnement",
+     "enonce": "On cherche les réels $x \\ge -4$ tels que $\\sqrt{2x + 8} = x$. Cocher les affirmations vraies.",
+     "choix": [
+      "Si $x$ est solution, alors $x^2 - 2x - 8 = 0$",
+      "Les réels $-2$ et $4$ sont solutions",
+      "L'analyse fournit seulement des conditions nécessaires",
+      "L'ensemble des solutions est $\\{4\\}$",
+      "Élever au carré donne une équation équivalente"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Analyse** : si $\\sqrt{2x + 8} = x$, alors, en élevant au carré, $2x + 8 = x^2$, soit $x^2 - 2x - 8 = (x - 4)(x + 2) = 0$ (vrai). Les seuls candidats sont $-2$ et $4$ : ce sont des **conditions nécessaires** (vrai).\n2. **Synthèse** : $\\sqrt{2 \\times 4 + 8} = \\sqrt{16} = 4$, donc $4$ convient ; $\\sqrt{2 \\times (-2) + 8} = \\sqrt{4} = 2 \\ne -2$, donc $-2$ ne convient pas (figure). L'ensemble des solutions est $\\{4\\}$ (vrai), et $-2$ n'est pas solution (faux).\n3. **Pourquoi** : $a^2 = b^2$ n'entraîne pas $a = b$ ; le carré a ajouté la solution de $\\sqrt{2x + 8} = -x$. Ce n'est donc pas une équivalence (faux).\n\n::: resultat\nJustes : si $x$ est solution, alors $x^2 - 2x - 8 = 0$ ; l'analyse fournit seulement des conditions nécessaires ; l'ensemble des solutions est $\\{4\\}$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à l'analyse et conclure $\\{-2, 4\\}$ : une racine carrée n'est jamais négative, donc $x = -2$ ne peut pas convenir. La synthèse n'est pas une formalité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/a5_corrige.png",
+      "w": 370,
+      "h": 388
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Récurrence et ensembles",
+   "intro": "Récurrences double et forte, rôle de l'initialisation, opérations sur les parties, produit cartésien et ensemble des parties.",
+   "duree": 8,
+   "parties": [
+    "Raisonnement par récurrence",
+    "Ensembles"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Choisir le type de récurrence",
+     "partie": "Raisonnement par récurrence",
+     "enonce": "Soit $(u_n)$ définie par $u_0 = 2$, $u_1 = 5$ et $u_{n+2} = 5u_{n+1} - 6u_n$ pour tout $n \\in \\mathbb{N}$. Pour démontrer que $u_n = 2^n + 3^n$ pour tout $n$, quel raisonnement est le mieux adapté ?",
+     "choix": [
+      "Une récurrence double",
+      "Une récurrence simple",
+      "Un raisonnement par l'absurde",
+      "Une disjonction de cas selon la parité de $n$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Ce qu'utilise la relation** : $u_{n+2}$ dépend de $u_{n+1}$ **et** de $u_n$ ; l'hérédité a besoin des deux rangs précédents (figure).\n2. **Initialisation double** : $u_0 = 2 = 2^0 + 3^0$ et $u_1 = 5 = 2^1 + 3^1$.\n3. **Hérédité** : si $u_n = 2^n + 3^n$ et $u_{n+1} = 2^{n+1} + 3^{n+1}$, alors $u_{n+2}$ $= 5\\left(2^{n+1} + 3^{n+1}\\right) - 6\\left(2^n + 3^n\\right)$ $= 4 \\times 2^n + 9 \\times 3^n$ $= 2^{n+2} + 3^{n+2}$.\n\n::: resultat\nUne récurrence double, initialisée aux rangs $0$ et $1$.\n:::\n\n::: attention Erreur fréquente\nFaire une récurrence simple : supposer seulement $u_n = 2^n + 3^n$ ne permet pas de calculer $u_{n+1}$, qui dépend aussi de $u_{n-1}$. Et n'initialiser qu'au rang $0$ laisse la chaîne sans second maillon.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/b1_corrige.png",
+      "w": 366,
+      "h": 176
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "L'initialisation est indispensable",
+     "partie": "Raisonnement par récurrence",
+     "enonce": "Pour $n \\in \\mathbb{N}$, on note $P(n)$ : « $10^n + 1$ est divisible par $9$ ». Comme $P(n) \\Rightarrow P(n + 1)$ pour tout $n$, la propriété $P(n)$ est vraie pour tout $n \\in \\mathbb{N}$.",
+     "reponse": false,
+     "explication": "1. **L'hérédité est juste** : $10^{n+1} + 1 = 10\\left(10^n + 1\\right) - 9$ ; si $9$ divise $10^n + 1$, il divise aussi $10\\left(10^n + 1\\right) - 9$.\n2. **L'initialisation échoue** : $10^0 + 1 = 2$ n'est pas divisible par $9$. Et la propriété n'est vraie à **aucun** rang : comme $10 = 9 + 1$, $10^n + 1$ a toujours pour reste $2$ dans la division par $9$ (figure).\n3. **Conclusion** : une hérédité sans initialisation ne démontre rien ; l'affirmation est fausse.\n\n::: resultat\nFaux : $P(n)$ est héréditaire mais fausse pour tout $n$.\n:::\n\n::: attention Erreur fréquente\nCroire que l'hérédité suffit : sans un premier rang vérifié, la chaîne des implications $P(0) \\Rightarrow P(1) \\Rightarrow \\dots$ ne démarre jamais.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/b2_corrige.png",
+      "w": 434,
+      "h": 146
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Récurrence forte",
+     "partie": "Raisonnement par récurrence",
+     "enonce": "Soit $(u_n)$ définie par $u_0 = 1$ et, pour tout $n \\in \\mathbb{N}$, $u_{n+1} = u_0 + u_1 + \\dots + u_n$. Calculer $u_7$.",
+     "nature": "nombre",
+     "reponses": [
+      "64"
+     ],
+     "tolerance": 0,
+     "placeholder": "u₇ = …",
+     "explication": "1. **Les premiers termes** : $u_1 = u_0 = 1$, $u_2 = 1 + 1 = 2$, $u_3 = 1 + 1 + 2 = 4$, $u_4 = 8$ : on conjecture $u_n = 2^{n-1}$ pour $n \\ge 1$ (figure).\n2. **Récurrence forte** : si $u_k = 2^{k-1}$ pour tout $k$ compris entre $1$ et $n$, alors $u_{n+1} = 1 + \\left(1 + 2 + \\dots + 2^{n-1}\\right)$ $= 1 + \\left(2^n - 1\\right) = 2^n$. L'hypothèse porte sur **tous** les rangs précédents, car $u_{n+1}$ les utilise tous.\n3. **Conclusion** : $u_7 = 2^6 = 64$.\n\n::: resultat\n$u_7 = 64$.\n:::\n\n::: attention Erreur fréquente\nConjecturer $u_n = 2^n$ et répondre $128$ : le premier terme $u_0 = 1$ ne suit pas la formule, et $u_1 = 1$ aussi ; la formule $2^{n-1}$ ne vaut qu'à partir de $n = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/b3_corrige.png",
+      "w": 400,
+      "h": 142
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Opérations sur les parties",
+     "partie": "Ensembles",
+     "enonce": "Dans $E = \\{1, 2, \\dots, 8\\}$, on pose $A = \\{1, 2, 4, 6\\}$ et $B = \\{2, 3, 6, 7\\}$. Associer chaque ensemble à la liste de ses éléments.",
+     "gauche": [
+      "$A \\cap B$",
+      "$A \\setminus B$",
+      "$\\overline{A \\cup B}$",
+      "$\\overline{A} \\cap B$"
+     ],
+     "droite": [
+      "$\\{2, 6\\}$",
+      "$\\{1, 4\\}$",
+      "$\\{5, 8\\}$",
+      "$\\{3, 7\\}$"
+     ],
+     "explication": "1. **Ranger les éléments** : $2$ et $6$ sont dans $A$ et dans $B$ ; $1$ et $4$ dans $A$ seulement ; $3$ et $7$ dans $B$ seulement ; $5$ et $8$ dans aucun des deux (figure).\n2. **Lire** : $A \\cap B = \\{2, 6\\}$, $A \\setminus B = \\{1, 4\\}$ et $\\overline{A} \\cap B = B \\setminus A = \\{3, 7\\}$.\n3. **De Morgan** : $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B} = \\{5, 8\\}$, les éléments qui ne sont ni dans $A$ ni dans $B$.\n\n::: resultat\n$A \\cap B = \\{2, 6\\}$, $A \\setminus B = \\{1, 4\\}$, $\\overline{A \\cup B} = \\{5, 8\\}$, $\\overline{A} \\cap B = \\{3, 7\\}$.\n:::\n\n::: attention Erreur fréquente\nConfondre $\\overline{A \\cup B}$ avec $\\overline{A} \\cup \\overline{B}$ : ce dernier vaut $\\overline{A \\cap B} = \\{1, 3, 4, 5, 7, 8\\}$. Le passage au complémentaire échange $\\cup$ et $\\cap$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/b4_corrige.png",
+      "w": 352,
+      "h": 292
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Produit cartésien et parties",
+     "partie": "Ensembles",
+     "enonce": "Soient $E = \\{0, 1, 2\\}$ et $F = \\{p, q, r, s\\}$. Cocher les affirmations vraies.",
+     "choix": [
+      "$E \\times F$ compte $12$ éléments",
+      "$(p, 0) \\in E \\times F$",
+      "$\\mathcal{P}(E \\times F)$ compte $4\\,096$ éléments",
+      "$\\{0\\} \\times F \\subset E \\times F$",
+      "$E \\times F = F \\times E$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Cardinal du produit** : un couple $(x, y)$ de $E \\times F$ se forme en choisissant $x$ parmi $3$ éléments, puis $y$ parmi $4$ : $3 \\times 4 = 12$ couples (vrai ; figure).\n2. **Parties** : un ensemble à $12$ éléments possède $2^{12} = 4\\,096$ parties (vrai). Les couples de première composante $0$ forment $\\{0\\} \\times F$, une partie de $E \\times F$ (vrai : c'est la ligne verte).\n3. **L'ordre compte** : la première composante de $(p, 0)$ est $p \\notin E$, donc $(p, 0) \\notin E \\times F$ (faux) ; ce couple est dans $F \\times E$, d'où $E \\times F \\ne F \\times E$ (faux).\n\n::: resultat\nJustes : $E \\times F$ compte $12$ éléments ; $\\mathcal{P}(E \\times F)$ compte $4\\,096$ éléments ; $\\{0\\} \\times F \\subset E \\times F$.\n:::\n\n::: attention Erreur fréquente\nConfondre couple et paire : $(0, p) \\ne (p, 0)$, alors que $\\{0, p\\} = \\{p, 0\\}$. Un couple est ordonné.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/b5_corrige.png",
+      "w": 330,
+      "h": 195
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Applications et relations",
+   "intro": "Image directe, injectivité et surjectivité, classes d'équivalence, bijection et réciproque, relation d'ordre.",
+   "duree": 8,
+   "parties": [
+    "Applications",
+    "Relations binaires"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Image directe d'un intervalle",
+     "partie": "Applications",
+     "enonce": "Soit $f : \\mathbb{R} \\to \\mathbb{R}$, $x \\mapsto x^2 - 2x$. Que vaut l'image directe $f\\big([-1\\,;2]\\big)$ ?",
+     "choix": [
+      "$[-1\\,;3]$",
+      "$[0\\,;3]$",
+      "$[-1\\,;0]$",
+      "$\\{0, 3\\}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les variations** : $f(x) = (x - 1)^2 - 1$ ; $f$ décroît sur $[-1\\,;1]$, croît sur $[1\\,;2]$, et son minimum est $f(1) = -1$.\n2. **Les valeurs extrêmes** : $f(-1) = 1 + 2 = 3$ et $f(2) = 4 - 4 = 0$ ; sur $[-1\\,;2]$, le maximum est $3$ (figure).\n3. **Toutes les valeurs intermédiaires** : quand $x$ parcourt $[-1\\,;1]$, $f(x)$ décrit continûment $[-1\\,;3]$ ; sur $[1\\,;2]$, il décrit $[-1\\,;0] \\subset [-1\\,;3]$. Donc $f\\big([-1\\,;2]\\big) = [-1\\,;3]$.\n\n::: resultat\n$f\\big([-1\\,;2]\\big) = [-1\\,;3]$.\n:::\n\n::: attention Erreur fréquente\nCalculer seulement les images des bornes, $f(-1) = 3$ et $f(2) = 0$, et répondre $[0\\,;3]$ : $f$ n'est pas monotone sur $[-1\\,;2]$, son minimum $-1$ est atteint en $x = 1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/c1_corrige.png",
+      "w": 406,
+      "h": 352
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Injective, surjective, bijective",
+     "partie": "Applications",
+     "enonce": "L'application $f : \\mathbb{Z} \\to \\mathbb{Z}$, $n \\mapsto 2n + 1$ est bijective.",
+     "reponse": false,
+     "explication": "1. **Injective** : si $2n + 1 = 2m + 1$, alors $n = m$ ; $f$ est injective.\n2. **Pas surjective** : $f(n)$ est toujours impair, donc aucun entier pair n'a d'antécédent. Par exemple, $2n + 1 = 0$ donne $n = -\\dfrac{1}{2} \\notin \\mathbb{Z}$ (figure).\n3. **Conclusion** : $f$ est injective mais pas surjective, donc pas bijective ; $f(\\mathbb{Z})$ est l'ensemble des entiers impairs.\n\n::: resultat\nFaux : $f$ est injective, mais pas surjective.\n:::\n\n::: attention Erreur fréquente\nRaisonner sur $\\mathbb{R}$ : $x \\mapsto 2x + 1$ est bijective de $\\mathbb{R}$ dans $\\mathbb{R}$, mais ici l'antécédent $\\dfrac{y - 1}{2}$ doit être un **entier**. Les ensembles de départ et d'arrivée font partie de l'application.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/c2_corrige.png",
+      "w": 444,
+      "h": 172
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Classe d'équivalence",
+     "partie": "Relations binaires",
+     "enonce": "Sur $E = \\{1, 2, \\dots, 20\\}$, on définit la relation d'équivalence $a\\,\\mathcal{R}\\,b \\iff 6$ divise $a - b$. Combien d'éléments compte la classe d'équivalence de $2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre d'éléments",
+     "explication": "1. **La classe** : $\\mathrm{cl}(2) = \\{b \\in E \\mid 6 \\text{ divise } 2 - b\\}$, c'est-à-dire les éléments de $E$ de la forme $2 + 6k$ avec $k \\in \\mathbb{Z}$.\n2. **Lister** : $2$, $8$, $14$ et $20$ ; le suivant, $26$, dépasse $20$, et $2 - 6 = -4$ n'est pas dans $E$ (figure).\n3. **Contrôle** : les $6$ classes forment une partition de $E$ ; leurs effectifs $4 + 4 + 3 + 3 + 3 + 3$ font bien $20$.\n\n::: resultat\n$\\mathrm{cl}(2) = \\{2, 8, 14, 20\\}$ compte $4$ éléments.\n:::\n\n::: attention Erreur fréquente\nOublier $2$ lui-même (la relation est réflexive : $6$ divise $0$), ou s'arrêter à $14$ : on trouve alors $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/c3_corrige.png",
+      "w": 331,
+      "h": 192
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Démontrer qu'une application est bijective",
+     "partie": "Applications",
+     "enonce": "Soit $f : \\mathbb{R} \\setminus \\{1\\} \\to \\mathbb{R} \\setminus \\{2\\}$, $x \\mapsto \\dfrac{2x + 1}{x - 1}$ (figure). Remettre dans l'ordre les étapes qui prouvent que $f$ est bijective.",
+     "figure": {
+      "src": "/quiz/114/c4_enonce.png",
+      "w": 386,
+      "h": 296
+     },
+     "etapes": [
+      "Fixer $y \\in \\mathbb{R} \\setminus \\{2\\}$ et résoudre $f(x) = y$, d'inconnue $x \\in \\mathbb{R} \\setminus \\{1\\}$",
+      "Écrire $2x + 1 = y(x - 1)$, c'est-à-dire $(y - 2)x = y + 1$",
+      "Comme $y \\ne 2$, en déduire $x = \\dfrac{y + 1}{y - 2}$",
+      "Vérifier que $x \\ne 1$ : sinon $y + 1 = y - 2$, ce qui est impossible",
+      "Conclure : $f$ est bijective et $f^{-1}(y) = \\dfrac{y + 1}{y - 2}$"
+     ],
+     "explication": "1. **La méthode** : $f$ est bijective si, pour tout $y$ de l'ensemble d'arrivée, l'équation $f(x) = y$ a **une unique** solution dans l'ensemble de départ.\n2. **La résolution** : on chasse le dénominateur ($x \\ne 1$), puis on divise par $y - 2 \\ne 0$ ; on vérifie enfin que la solution appartient à $\\mathbb{R} \\setminus \\{1\\}$. Chaque droite horizontale, sauf $y = 2$, coupe la courbe en un seul point (figure).\n3. **Contrôle** : $f(2) = \\dfrac{5}{1} = 5$ et $\\dfrac{5 + 1}{5 - 2} = 2$ : la formule de $f^{-1}$ renvoie bien à $2$.\n\n::: resultat\nFixer $y$ ; chasser le dénominateur ; isoler $x$ ; vérifier $x \\ne 1$ ; conclure avec $f^{-1}(y) = \\dfrac{y + 1}{y - 2}$.\n:::\n\n::: attention Erreur fréquente\nOublier de vérifier que la solution trouvée est dans l'ensemble de départ ($x \\ne 1$) : c'est elle qui garantit que $y$ a bien un antécédent **dans** $\\mathbb{R} \\setminus \\{1\\}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/c4_corrige.png",
+      "w": 438,
+      "h": 370
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Relation d'ordre",
+     "partie": "Relations binaires",
+     "enonce": "Sur $\\mathbb{N}^*$, on pose $a\\,\\mathcal{R}\\,b$ lorsqu'il existe $k \\in \\mathbb{N}$ tel que $b = 2^k a$. Cocher les affirmations vraies.",
+     "choix": [
+      "$\\mathcal{R}$ est réflexive",
+      "$\\mathcal{R}$ est symétrique",
+      "$\\mathcal{R}$ est une relation d'ordre",
+      "L'ordre $\\mathcal{R}$ est total",
+      "$3\\,\\mathcal{R}\\,24$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Réflexive, transitive** : $a = 2^0 a$, donc $a\\,\\mathcal{R}\\,a$ (vrai) ; si $b = 2^k a$ et $c = 2^\\ell b$, alors $c = 2^{k + \\ell} a$.\n2. **Antisymétrique** : si $b = 2^k a$ et $a = 2^\\ell b$, alors $2^{k + \\ell} = 1$, donc $k = \\ell = 0$ et $a = b$. C'est une relation d'ordre (vrai). Elle n'est pas symétrique : $1\\,\\mathcal{R}\\,2$ mais pas $2\\,\\mathcal{R}\\,1$ (faux).\n3. **Ordre partiel** : $24 = 2^3 \\times 3$, donc $3\\,\\mathcal{R}\\,24$ (vrai) ; mais $1$ et $3$ ne sont pas comparables, car $3$ n'est pas une puissance de $2$ : l'ordre n'est pas total (faux ; figure).\n\n::: resultat\nJustes : $\\mathcal{R}$ est réflexive ; $\\mathcal{R}$ est une relation d'ordre ; $3\\,\\mathcal{R}\\,24$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une relation d'ordre est toujours totale : deux entiers dont le quotient n'est pas une puissance de $2$, comme $1$ et $3$, ne sont pas comparables.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/c5_corrige.png",
+      "w": 362,
+      "h": 280
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la moitié entière",
+   "intro": "Une épreuve en 8 questions : image réciproque, surjectivité, quantificateurs, classes d'équivalence, récurrence forte et bilan des raisonnements.",
+   "duree": 25,
+   "parties": [
+    "Rudiments de logique",
+    "Les modes de raisonnement",
+    "Raisonnement par récurrence",
+    "Applications",
+    "Relations binaires"
+   ],
+   "contexte": "On note $f : \\mathbb{N} \\to \\mathbb{N}$ l'application qui à $n$ associe le quotient de la division euclidienne de $n$ par $2$ : $f(n) = \\left\\lfloor \\dfrac{n}{2} \\right\\rfloor$. Par exemple, $f(11) = 5$ et $f(12) = 6$.\n\nOn note $\\mathcal{R}$ la relation définie sur $\\mathbb{N}$ par : $n\\,\\mathcal{R}\\,m \\iff f(n) = f(m)$.\n\nPour tout entier $n \\ge 1$, on note $g(n)$ le nombre de fois qu'il faut appliquer $f$, en partant de $n$, pour obtenir $0$ pour la première fois. Par exemple, $g(11) = 4$ (figure).",
+   "contexte_figure": {
+    "src": "/quiz/114/ex_enonce.png",
+    "w": 310,
+    "h": 96
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Image réciproque",
+     "partie": "Applications",
+     "enonce": "Que vaut l'image réciproque $f^{-1}\\big(\\{3\\}\\big)$ ?",
+     "choix": [
+      "$\\{6, 7\\}$",
+      "$\\{6\\}$",
+      "$\\{1\\}$",
+      "$\\varnothing$, car $f$ n'est pas bijective"
+     ],
+     "bonne": 0,
+     "explication": "1. **La définition** : $f^{-1}\\big(\\{3\\}\\big) = \\{n \\in \\mathbb{N} \\mid f(n) = 3\\}$ est l'ensemble de **tous** les antécédents de $3$. Cette notation a un sens pour toute application, bijective ou non.\n2. **Résoudre** : $\\left\\lfloor \\dfrac{n}{2} \\right\\rfloor = 3 \\iff 3 \\le \\dfrac{n}{2} \\lt 4 \\iff 6 \\le n \\lt 8$, soit $n = 6$ ou $n = 7$ (figure).\n3. **Contrôle** : $f(6) = 3$ et $f(7) = \\lfloor 3{,}5 \\rfloor = 3$, tandis que $f(5) = 2$ et $f(8) = 4$.\n\n::: resultat\n$f^{-1}\\big(\\{3\\}\\big) = \\{6, 7\\}$.\n:::\n\n::: attention Erreur fréquente\n« Inverser » $n \\mapsto \\dfrac{n}{2}$ et ne garder que $6 = 2 \\times 3$ : on oublie l'antécédent impair $7$, dont le reste $1$ disparaît dans le quotient. Calculer $f\\big(\\{3\\}\\big) = \\{1\\}$ revient à confondre image réciproque et image directe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x1_corrige.png",
+      "w": 412,
+      "h": 148
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Surjectivité",
+     "partie": "Applications",
+     "enonce": "L'application $f$ est surjective.",
+     "reponse": true,
+     "explication": "1. **La définition** : $f$ est surjective si tout entier $p \\in \\mathbb{N}$ a **au moins** un antécédent par $f$.\n2. **Exhiber un antécédent** : soit $p \\in \\mathbb{N}$. Alors $f(2p) = \\left\\lfloor \\dfrac{2p}{2} \\right\\rfloor = p$, donc $2p$ est un antécédent de $p$ (figure, flèches vertes).\n3. **Conclure** : tout entier naturel est atteint, $f(\\mathbb{N}) = \\mathbb{N}$. Chaque $p$ a même exactement deux antécédents, $2p$ et $2p + 1$.\n\n::: resultat\nVrai : $f$ est surjective.\n:::\n\n::: attention Erreur fréquente\nConfondre surjectivité et injectivité : $f$ n'est **pas** injective, car $f(2p) = f(2p + 1)$, mais cela n'empêche pas tout entier d'avoir un antécédent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x2_corrige.png",
+      "w": 411,
+      "h": 173
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Cardinal d'une image réciproque",
+     "partie": "Applications",
+     "enonce": "Combien d'éléments compte l'image réciproque $f^{-1}\\big(\\{0, 1, \\dots, 9\\}\\big)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "20"
+     ],
+     "tolerance": 0,
+     "placeholder": "nombre d'éléments",
+     "explication": "1. **Traduire** : $n \\in f^{-1}\\big(\\{0, 1, \\dots, 9\\}\\big) \\iff f(n)$ $\\le 9$, car $f(n)$ est toujours un entier positif ou nul.\n2. **Résoudre** : $\\left\\lfloor \\dfrac{n}{2} \\right\\rfloor \\le 9 \\iff \\dfrac{n}{2} \\lt 10 \\iff n \\lt 20$ ; l'image réciproque est $\\{0, 1, \\dots, 19\\}$.\n3. **Compter** : chacune des $10$ valeurs $p$ de $0$ à $9$ a exactement $2$ antécédents, $2p$ et $2p + 1$ : $10 \\times 2 = 20$ éléments (figure).\n\n::: resultat\n$f^{-1}\\big(\\{0, 1, \\dots, 9\\}\\big)$ $= \\{0, 1, \\dots, 19\\}$ compte $20$ éléments.\n:::\n\n::: attention Erreur fréquente\nRépondre $10$ comme si chaque valeur avait un seul antécédent, ou s'arrêter à $18 = 2 \\times 9$ en oubliant $19$ : $f(19) = \\lfloor 9{,}5 \\rfloor = 9$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x3_corrige.png",
+      "w": 376,
+      "h": 134
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quantificateurs et négations",
+     "partie": "Rudiments de logique",
+     "enonce": "Associer chaque phrase à son écriture avec des quantificateurs.",
+     "gauche": [
+      "$f$ est injective",
+      "$f$ est surjective",
+      "$f$ n'est pas injective",
+      "$f$ n'est pas surjective"
+     ],
+     "droite": [
+      "$\\forall (n, m) \\in \\mathbb{N}^2,\\ f(n) = f(m)$ $\\Rightarrow n = m$",
+      "$\\forall p \\in \\mathbb{N},\\ \\exists n \\in \\mathbb{N},\\ f(n) = p$",
+      "$\\exists (n, m) \\in \\mathbb{N}^2,\\ f(n)$ $= f(m) \\text{ et } n \\ne m$",
+      "$\\exists p \\in \\mathbb{N},\\ \\forall n \\in \\mathbb{N},\\ f(n) \\ne p$"
+     ],
+     "explication": "1. **Les définitions** : injective, « deux éléments de même image sont égaux » ; surjective, « toute valeur $p$ a un antécédent ».\n2. **Nier** : on échange $\\forall$ et $\\exists$ sans toucher aux ensembles, et on nie la propriété ; la négation de l'implication « $f(n) = f(m) \\Rightarrow n = m$ » est « $f(n) = f(m)$ et $n \\ne m$ » (figure).\n3. **Pour notre $f$** : l'écriture « $\\exists (n, m)$, $f(n) = f(m)$ et $n \\ne m$ » est vraie, avec $n = 6$ et $m = 7$ ; « $\\exists p$, $\\forall n$, $f(n) \\ne p$ » est fausse (question 2).\n\n::: resultat\nInjective : $\\forall (n, m)$, $f(n) = f(m) \\Rightarrow n = m$ ; surjective : $\\forall p$, $\\exists n$, $f(n) = p$ ; non injective : $\\exists (n, m)$, $f(n) = f(m)$ et $n \\ne m$ ; non surjective : $\\exists p$, $\\forall n$, $f(n) \\ne p$.\n:::\n\n::: attention Erreur fréquente\nÉcrire la négation d'une implication sous forme d'implication, « $f(n) = f(m) \\Rightarrow n \\ne m$ » : la négation de $P \\Rightarrow Q$ est « $P$ et $\\text{non}(Q)$ ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x4_corrige.png",
+      "w": 446,
+      "h": 196
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Classe d'équivalence",
+     "partie": "Relations binaires",
+     "enonce": "La relation $\\mathcal{R}$ est une relation d'équivalence sur $\\mathbb{N}$. Quelle est la classe d'équivalence de $9$ ?",
+     "choix": [
+      "$\\{8, 9\\}$",
+      "$\\{9, 10\\}$",
+      "$\\{9\\}$",
+      "$\\{4, 9\\}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La définition** : $\\mathrm{cl}(9) = \\{m \\in \\mathbb{N} \\mid 9\\,\\mathcal{R}\\,m\\}$ $= \\{m \\in \\mathbb{N} \\mid f(m) = f(9)\\}$.\n2. **Le calcul** : $f(9) = \\lfloor 4{,}5 \\rfloor = 4$, et $f(m) = 4 \\iff 8 \\le m \\lt 10$ : $\\mathrm{cl}(9) = \\{8, 9\\} = f^{-1}\\big(\\{4\\}\\big)$.\n3. **La partition** : les classes sont les paires $\\{2p, 2p + 1\\}$ ; elles sont deux à deux disjointes et recouvrent $\\mathbb{N}$ (figure).\n\n::: resultat\n$\\mathrm{cl}(9) = \\{8, 9\\}$.\n:::\n\n::: attention Erreur fréquente\nGrouper $9$ avec son successeur $10$ : $f(10) = 5 \\ne 4$. Mettre l'image $4$ dans la classe est aussi faux : une classe réunit des éléments **de même image**, pas l'image elle-même.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x5_corrige.png",
+      "w": 422,
+      "h": 120
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Récurrence forte",
+     "partie": "Raisonnement par récurrence",
+     "enonce": "On veut démontrer que, pour tout entier $n \\ge 1$, $2^{g(n) - 1} \\le n \\lt 2^{g(n)}$. Remettre les étapes de la démonstration dans l'ordre.",
+     "etapes": [
+      "Poser $P(n)$ : $2^{g(n) - 1} \\le n \\lt 2^{g(n)}$, pour $n \\ge 1$",
+      "Initialisation : $g(1) = 1$ et $2^0 \\le 1 \\lt 2^1$",
+      "Fixer $n \\ge 1$ et supposer $P(k)$ vraie pour tout $k$ compris entre $1$ et $n$",
+      "Poser $m = f(n + 1)$ : $1 \\le m \\le n$, donc $P(m)$ est vraie, et $g(n + 1) = 1 + g(m)$",
+      "Encadrer $n + 1$ par $2m$ et $2m + 1$, puis utiliser $P(m)$ : on obtient $P(n + 1)$"
+     ],
+     "explication": "1. **Pourquoi une récurrence forte** : $g(n + 1) = 1 + g(m)$ avec $m = f(n + 1) \\approx \\dfrac{n}{2}$ ; l'hérédité utilise $P(m)$, pas $P(n)$. On suppose donc $P(k)$ pour **tous** les rangs $k$ de $1$ à $n$ (figure).\n2. **L'encadrement de $m$** : $n \\ge 1$ donne $n + 1 \\ge 2$, donc $m \\ge 1$ ; et $m \\le \\dfrac{n + 1}{2} \\le n$.\n3. **Le calcul final** : $P(m)$ donne $2^{g(m) - 1} \\le m \\le 2^{g(m)} - 1$. Comme $2m \\le n + 1 \\le 2m + 1$ : $n + 1 \\ge 2^{g(m)} = 2^{g(n + 1) - 1}$ et $n + 1 \\le 2^{g(m) + 1} - 1 \\lt 2^{g(n + 1)}$.\n\n::: resultat\nOrdre : poser $P(n)$, initialiser, supposer $P(1), \\dots, P(n)$, poser $m = f(n + 1)$, encadrer $n + 1$ pour conclure.\n:::\n\n::: attention Erreur fréquente\nFaire une récurrence simple en supposant seulement $P(n)$ : on ne sait alors rien de $P(m)$ pour $m \\approx \\dfrac{n}{2}$. Autre faute : écrire « supposons $P(n)$ vraie pour tout $n$ », qui suppose ce qu'il faut démontrer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x6_corrige.png",
+      "w": 374,
+      "h": 180
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Exploiter l'encadrement",
+     "partie": "Raisonnement par récurrence",
+     "enonce": "Quel est le plus petit entier $n \\ge 1$ tel que $g(n) = 10$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "512"
+     ],
+     "tolerance": 0,
+     "placeholder": "n = …",
+     "explication": "1. **Ce que dit l'encadrement** : pour $n \\ge 1$, $g(n) = k \\iff 2^{k - 1} \\le n \\lt 2^k$. Les intervalles d'entiers $[2^{k-1}\\,;2^k[$ sont disjoints et recouvrent $\\mathbb{N}^*$ ; chaque $n$ est dans un seul d'entre eux.\n2. **Le plus petit** : $g(n) = 10 \\iff 2^9 \\le n \\lt 2^{10}$, soit $512 \\le n \\le 1\\,023$ ; le plus petit est $512$ (figure).\n3. **Contrôle** : $512 \\to 256 \\to 128 \\to 64 \\to 32 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1 \\to 0$ : $10$ applications de $f$ ; et $g(511) = 9$, car $2^8 \\le 511 \\lt 2^9$.\n\n::: resultat\nLe plus petit entier tel que $g(n) = 10$ est $n = 2^9 = 512$.\n:::\n\n::: attention Erreur fréquente\nRépondre $2^{10} = 1\\,024$ : on a alors $g(1\\,024) = 11$. Le décalage vient de l'exposant $g(n) - 1$ dans la borne de gauche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x7_corrige.png",
+      "w": 312,
+      "h": 256
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan des raisonnements",
+     "partie": "Les modes de raisonnement",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour prouver que $f$ n'est pas injective, un contre-exemple explicite suffit",
+      "On prouve la surjectivité de $f$ en exhibant un antécédent de chaque $p$, par exemple $2p$",
+      "$\\mathcal{R}$ est une relation d'ordre sur $\\mathbb{N}$",
+      "Les classes de $\\mathcal{R}$ forment une partition de $\\mathbb{N}$",
+      "Une récurrence simple, qui suppose seulement $P(n)$, suffisait à la question 6"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Contre-exemple, exhibition** : « $f$ n'est pas injective » est un énoncé existentiel, $f(6) = f(7)$ avec $6 \\ne 7$ le prouve (vrai) ; « $f$ est surjective » demande un antécédent pour chaque $p$, et $2p$ convient (vrai).\n2. **La relation** : $\\mathcal{R}$ est réflexive, symétrique et transitive, c'est une relation d'**équivalence** ; elle n'est pas antisymétrique ($6\\,\\mathcal{R}\\,7$ et $7\\,\\mathcal{R}\\,6$ avec $6 \\ne 7$), donc ce n'est pas un ordre (faux). Ses classes $\\{2p, 2p + 1\\}$ forment une partition de $\\mathbb{N}$ (vrai ; figure).\n3. **La récurrence** : l'hérédité de la question 6 utilise $P(m)$ avec $m \\approx \\dfrac{n}{2}$, il faut une récurrence **forte** (faux).\n\n::: resultat\nJustes : un contre-exemple explicite suffit pour prouver que $f$ n'est pas injective ; un antécédent de chaque $p$, par exemple $2p$, prouve la surjectivité ; les classes de $\\mathcal{R}$ forment une partition de $\\mathbb{N}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $\\mathcal{R}$ pour un ordre parce qu'elle est réflexive et transitive : une relation d'ordre doit être antisymétrique, une relation d'équivalence symétrique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/114/x8_corrige.png",
+      "w": 439,
+      "h": 292
+     }
+    }
+   ]
+  }
+ ]
+}

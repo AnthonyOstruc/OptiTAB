@@ -1,0 +1,553 @@
+{
+ "notion": 472,
+ "titre": "Intégration",
+ "parties": [
+  "Continuité uniforme",
+  "Fonctions en escalier, fonctions continues par morceaux",
+  "Intégrale d’une fonction continue par morceaux",
+  "Sommes de Riemann",
+  "Intégrale et primitives",
+  "Formules de Taylor globales"
+ ],
+ "quiz": [
+  {
+   "titre": "Continuité uniforme et fonctions continues par morceaux",
+   "intro": "Continuité uniforme, théorème de Heine, fonctions lipschitziennes, fonctions en escalier et continues par morceaux.",
+   "duree": 8,
+   "parties": [
+    "Continuité uniforme",
+    "Fonctions en escalier, fonctions continues par morceaux"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Continuité uniforme",
+     "partie": "Continuité uniforme",
+     "enonce": "Laquelle de ces fonctions n'est pas uniformément continue sur l'intervalle indiqué ?",
+     "choix": [
+      "$\\ln$ sur $\\left]0\\,;1\\right]$",
+      "$x \\mapsto \\sin(2x)$ sur $\\mathbb{R}$",
+      "$x \\mapsto x^4$ sur $[-1\\,;3]$",
+      "$x \\mapsto \\sqrt{x^2 + 1}$ sur $\\mathbb{R}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les fonctions uniformément continues** : $x \\mapsto \\sin(2x)$ est $2$-lipschitzienne ; $x \\mapsto \\sqrt{x^2 + 1}$ a pour dérivée $\\frac{x}{\\sqrt{x^2 + 1}}$, de valeur absolue au plus $1$ : elle est $1$-lipschitzienne ; $x \\mapsto x^4$ est continue sur le **segment** $[-1\\,;3]$ (théorème de Heine).\n2. **Le logarithme près de $0$** : $x_n = \\mathrm{e}^{-n}$ et $y_n = \\mathrm{e}^{-n-1}$ sont dans $\\left]0\\,;1\\right]$, avec $x_n - y_n \\to 0$, mais $\\ln x_n - \\ln y_n = 1$ pour tout $n$ (figure).\n3. **Conclure** : aucun $\\delta$ ne convient pour $\\varepsilon = \\frac{1}{2}$ : $\\ln$ n'est pas uniformément continue sur $\\left]0\\,;1\\right]$, intervalle borné mais pas fermé.\n\n::: resultat\n$\\ln$ n'est pas uniformément continue sur $\\left]0\\,;1\\right]$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un intervalle borné suffit : le théorème de Heine demande un segment, et $\\ln$ devient infiniment raide près de $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/a1_corrige.png",
+      "w": 352,
+      "h": 355
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Théorème de Heine",
+     "partie": "Continuité uniforme",
+     "enonce": "La fonction $x \\mapsto \\sqrt{x}\\,\\ln x$, prolongée par $0$ en $0$, est uniformément continue sur $[0\\,;1]$.",
+     "reponse": true,
+     "explication": "1. **Continuité en $0$** : $\\sqrt{x}\\,\\ln x \\to 0$ quand $x \\to 0^+$ (croissances comparées), donc la fonction prolongée par $0$ est continue en $0$.\n2. **Continuité ailleurs** : sur $\\left]0\\,;1\\right]$, c'est un produit de fonctions continues ; la fonction est donc continue sur le **segment** $[0\\,;1]$ (figure).\n3. **Théorème de Heine** : une fonction continue sur un segment y est uniformément continue.\n\n::: resultat\nVrai : la fonction prolongée est continue sur le segment $[0\\,;1]$, donc uniformément continue.\n:::\n\n::: attention Erreur fréquente\nConclure « non » parce que la dérivée $\\frac{\\ln x + 2}{2\\sqrt{x}}$ n'est pas bornée près de $0$ : la fonction n'est pas lipschitzienne, mais elle reste uniformément continue.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/a2_corrige.png",
+      "w": 356,
+      "h": 341
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Intégrale d'une fonction en escalier",
+     "partie": "Fonctions en escalier, fonctions continues par morceaux",
+     "enonce": "Calculer $\\displaystyle\\int_0^2 \\lfloor 2x \\rfloor\\,\\mathrm{d}x$.",
+     "nature": "nombre",
+     "reponses": [
+      "3"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Fonction en escalier** : $\\lfloor 2x \\rfloor$ vaut $0$ sur $\\left[0\\,;\\frac{1}{2}\\right[$, $1$ sur $\\left[\\frac{1}{2}\\,;1\\right[$, $2$ sur $\\left[1\\,;\\frac{3}{2}\\right[$ et $3$ sur $\\left[\\frac{3}{2}\\,;2\\right[$ ; la subdivision $\\left(0, \\frac{1}{2}, 1, \\frac{3}{2}, 2\\right)$ lui est adaptée.\n2. **Somme des rectangles** : chaque intervalle a pour longueur $\\frac{1}{2}$, d'où $\\frac{1}{2}(0 + 1 + 2 + 3)$ (figure).\n3. **Calcul** : $\\frac{1}{2} \\times 6 = 3$ ; la valeur $4$ prise au seul point $2$ ne compte pas.\n\n::: resultat\n$\\displaystyle\\int_0^2 \\lfloor 2x \\rfloor\\,\\mathrm{d}x = 3$.\n:::\n\n::: attention Erreur fréquente\nOublier la largeur $\\frac{1}{2}$ des marches : on trouve $0 + 1 + 2 + 3 = 6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/a3_corrige.png",
+      "w": 398,
+      "h": 357
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Classer des fonctions sur un segment",
+     "partie": "Fonctions en escalier, fonctions continues par morceaux",
+     "enonce": "Sur $[0\\,;2]$, associer chaque fonction à sa nature.",
+     "gauche": [
+      "$x \\mapsto (-1)^{\\lfloor x \\rfloor}$",
+      "$x \\mapsto |x^2 - 1|$",
+      "$x \\mapsto x\\lfloor x \\rfloor$",
+      "$x \\mapsto 1$ si $x$ est rationnel, $0$ sinon"
+     ],
+     "droite": [
+      "en escalier",
+      "continue, pas en escalier",
+      "continue par morceaux, ni continue ni en escalier",
+      "pas continue par morceaux"
+     ],
+     "explication": "1. **En escalier** : $(-1)^{\\lfloor x \\rfloor}$ vaut $1$ sur $[0\\,;1[$ et $-1$ sur $[1\\,;2[$ (et $1$ en $2$) : elle est constante sur les intervalles ouverts de la subdivision $(0, 1, 2)$.\n2. **Continue ou par morceaux** : $|x^2 - 1|$ est continue sans être constante par morceaux ; $x\\lfloor x \\rfloor$ vaut $0$ sur $[0\\,;1[$ et $x$ sur $[1\\,;2[$ : elle saute de $0$ à $1$ en $x = 1$, avec des limites finies de chaque côté, et n'est pas constante sur $\\left]1\\,;2\\right[$ (figure).\n3. **Pas continue par morceaux** : l'indicatrice des rationnels n'a de limite en aucun point, puisque tout intervalle contient des rationnels et des irrationnels ; aucune subdivision ne peut convenir.\n\n::: resultat\n$(-1)^{\\lfloor x \\rfloor} \\to$ en escalier ; $|x^2 - 1| \\to$ continue, pas en escalier ; $x\\lfloor x \\rfloor \\to$ continue par morceaux, ni continue ni en escalier ; indicatrice des rationnels $\\to$ pas continue par morceaux.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fonction qui ne prend que deux valeurs est en escalier : encore faut-il que ces valeurs soient prises sur un nombre **fini** d'intervalles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/a4_corrige.png",
+      "w": 381,
+      "h": 206
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Continuité uniforme",
+     "partie": "Continuité uniforme",
+     "enonce": "Soit $I$ un intervalle. Cocher les affirmations vraies.",
+     "choix": [
+      "Toute fonction uniformément continue sur $I$ est lipschitzienne sur $I$.",
+      "Toute fonction lipschitzienne sur $I$ est uniformément continue sur $I$.",
+      "Si $f$ et $g$ sont uniformément continues sur $\\mathbb{R}$, alors $fg$ l'est aussi.",
+      "Une fonction continue sur un segment y est uniformément continue.",
+      "La somme de deux fonctions uniformément continues sur $I$ est uniformément continue sur $I$."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Les implications** : si $|f(x) - f(y)| \\le K|x - y|$, alors $\\delta = \\frac{\\varepsilon}{K}$ convient (pour $K \\gt 0$) ; une fonction continue sur un segment est uniformément continue (théorème de Heine) ; pour une somme, on prend le plus petit des deux $\\delta$ associés à $\\frac{\\varepsilon}{2}$.\n2. **Réciproque fausse** : $x \\mapsto \\sqrt[3]{x}$ est continue sur le segment $[-1\\,;1]$, donc uniformément continue, mais le taux $\\frac{\\sqrt[3]{x} - 0}{x - 0} = x^{-2/3}$ n'est pas borné près de $0$ : elle n'est pas lipschitzienne (figure).\n3. **Produit** : $x \\mapsto x$ et $\\sin$ sont uniformément continues sur $\\mathbb{R}$ ; avec $x_n = 2n\\pi + \\frac{1}{n}$ et $y_n = 2n\\pi$, on a $x_n - y_n \\to 0$, mais $x_n\\sin x_n - y_n\\sin y_n$ $= \\left(2n\\pi + \\frac{1}{n}\\right)\\sin\\frac{1}{n} \\to 2\\pi$ : le produit $x \\mapsto x\\sin x$ n'est pas uniformément continu.\n\n::: resultat\nJustes : lipschitzienne entraîne uniformément continue ; continue sur un segment entraîne uniformément continue ; une somme de fonctions uniformément continues est uniformément continue.\n:::\n\n::: attention Erreur fréquente\nPenser que la continuité uniforme se transmet au produit comme la continuité : elle passe aux sommes et aux composées, pas aux produits sur un intervalle non borné.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/a5_corrige.png",
+      "w": 388,
+      "h": 373
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Intégrale et sommes de Riemann",
+   "intro": "Valeur moyenne, intégrale nulle, parité, limite d'une somme de Riemann, méthode des rectangles.",
+   "duree": 8,
+   "parties": [
+    "Intégrale d’une fonction continue par morceaux",
+    "Sommes de Riemann"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Valeur moyenne",
+     "partie": "Intégrale d’une fonction continue par morceaux",
+     "enonce": "Quelle est la valeur moyenne de $t \\mapsto 3t^2$ sur $[0\\,;2]$ ?",
+     "choix": [
+      "$4$",
+      "$8$",
+      "$6$",
+      "$12$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Définition** : $\\mu = \\frac{1}{b - a}\\int_a^b f(t)\\,\\mathrm{d}t$, ici avec $b - a = 2$.\n2. **L'intégrale** : $\\int_0^2 3t^2\\,\\mathrm{d}t = \\left[t^3\\right]_0^2 = 8$.\n3. **La moyenne** : $\\mu = \\frac{8}{2} = 4$ ; le rectangle de base $[0\\,;2]$ et de hauteur $4$ a la même aire que le domaine sous la courbe (figure).\n\n::: resultat\nLa valeur moyenne vaut $4$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne des valeurs aux bornes, $\\frac{0 + 12}{2} = 6$ : cela ne vaut que pour une fonction affine.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/b1_corrige.png",
+      "w": 374,
+      "h": 363
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Intégrale nulle",
+     "partie": "Intégrale d’une fonction continue par morceaux",
+     "enonce": "Si $f$ est continue sur $[0\\,;1]$, à valeurs réelles, et $\\displaystyle\\int_0^1 f(t)\\,\\mathrm{d}t = 0$, alors $f$ est la fonction nulle.",
+     "reponse": false,
+     "explication": "1. **Le bon énoncé** : une fonction continue, **positive** et d'intégrale nulle sur $[a\\,;b]$ est nulle ; ici, rien n'impose le signe de $f$.\n2. **Contre-exemple** : $f(t) = 2t - 1$ est continue, et $\\int_0^1 (2t - 1)\\,\\mathrm{d}t = \\left[t^2 - t\\right]_0^1 = 0$ ; pourtant $f(1) = 1 \\ne 0$.\n3. **Lecture** : les aires algébriques au-dessous de l'axe, sur $\\left[0\\,;\\frac{1}{2}\\right]$, et au-dessus, sur $\\left[\\frac{1}{2}\\,;1\\right]$, se compensent (figure).\n\n::: resultat\nFaux : $t \\mapsto 2t - 1$ est d'intégrale nulle sur $[0\\,;1]$ sans être nulle.\n:::\n\n::: attention Erreur fréquente\nOublier l'hypothèse de signe : sans elle, des aires positives et négatives peuvent se compenser.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/b2_corrige.png",
+      "w": 346,
+      "h": 364
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Parité",
+     "partie": "Intégrale d’une fonction continue par morceaux",
+     "enonce": "Calculer $\\displaystyle\\int_{-2}^{2} \\left(t^3\\cos t + |t|\\right)\\mathrm{d}t$.",
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Linéarité** : l'intégrale est la somme de $\\int_{-2}^{2} t^3\\cos t\\,\\mathrm{d}t$ et de $\\int_{-2}^{2} |t|\\,\\mathrm{d}t$.\n2. **Parité** : $t \\mapsto t^3\\cos t$ est impaire, son intégrale sur $[-2\\,;2]$ est nulle ; $t \\mapsto |t|$ est paire, d'où $\\int_{-2}^{2} |t|\\,\\mathrm{d}t = 2\\int_0^2 t\\,\\mathrm{d}t$ (figure).\n3. **Calcul** : $2\\int_0^2 t\\,\\mathrm{d}t = 2 \\times 2 = 4$.\n\n::: resultat\nL'intégrale vaut $4$.\n:::\n\n::: attention Erreur fréquente\nChercher une primitive de $t^3\\cos t$ : trois intégrations par parties, alors que la parité donne $0$ sans calcul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/b3_corrige.png",
+      "w": 346,
+      "h": 344
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Limite d'une somme de Riemann",
+     "partie": "Sommes de Riemann",
+     "enonce": "On pose $S_n = \\displaystyle\\sum_{k=1}^{n} \\frac{n}{(n + k)^2}$. Remettre dans l'ordre les étapes du calcul de sa limite.",
+     "etapes": [
+      "Factoriser par $\\dfrac{1}{n}$ : $S_n = \\dfrac{1}{n}\\displaystyle\\sum_{k=1}^{n} \\frac{1}{\\left(1 + \\frac{k}{n}\\right)^2}.$",
+      "Reconnaître une somme de Riemann, points à droite, de $t \\mapsto \\dfrac{1}{(1 + t)^2}$, continue sur $[0\\,;1].$",
+      "Appliquer le théorème : $S_n \\longrightarrow \\displaystyle\\int_0^1 \\frac{\\mathrm{d}t}{(1 + t)^2}.$",
+      "Calculer : $\\left[-\\dfrac{1}{1 + t}\\right]_0^1 = 1 - \\dfrac{1}{2} = \\dfrac{1}{2}.$"
+     ],
+     "explication": "1. **Faire apparaître $\\frac{k}{n}$** : $\\frac{n}{(n + k)^2} = \\frac{n}{n^2\\left(1 + \\frac{k}{n}\\right)^2}$ $= \\frac{1}{n} \\cdot \\frac{1}{\\left(1 + \\frac{k}{n}\\right)^2}$.\n2. **Somme de Riemann** : la fonction $t \\mapsto \\frac{1}{(1 + t)^2}$ ne dépend pas de $n$ et est continue sur $[0\\,;1]$ ; les points $\\frac{k}{n}$, $1 \\le k \\le n$, sont les points à droite (figure).\n3. **Limite** : $\\int_0^1 \\frac{\\mathrm{d}t}{(1 + t)^2} = \\left[-\\frac{1}{1 + t}\\right]_0^1 = \\frac{1}{2}$.\n\n::: resultat\nFactorisation, reconnaissance, théorème, calcul : $S_n \\to \\dfrac{1}{2}$.\n:::\n\n::: attention Erreur fréquente\nGarder $n$ dans la fonction, en écrivant $f(t) = \\frac{n}{(n + t)^2}$ : la fonction d'une somme de Riemann doit être fixe, seul $\\frac{k}{n}$ varie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/b4_corrige.png",
+      "w": 361,
+      "h": 366
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Sommes de Riemann",
+     "partie": "Sommes de Riemann",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour $f$ de classe $\\mathcal{C}^1$ sur $[a\\,;b]$, l'erreur de la méthode des rectangles est majorée par $\\dfrac{C}{n^2}$, avec $C$ indépendant de $n$.",
+      "Pour $f$ continue sur $[0\\,;1]$, $\\dfrac{1}{n}\\displaystyle\\sum_{k=1}^{n} f\\left(\\frac{k}{n}\\right)$ et $\\dfrac{1}{n}\\displaystyle\\sum_{k=0}^{n-1} f\\left(\\frac{k}{n}\\right)$ ont la même limite.",
+      "Si $f$ est croissante sur $[0\\,;1]$, alors $\\dfrac{1}{n}\\displaystyle\\sum_{k=0}^{n-1} f\\left(\\frac{k}{n}\\right) \\le \\int_0^1 f$.",
+      "$\\dfrac{1}{n}\\displaystyle\\sum_{k=1}^{n} \\sin\\left(\\frac{k}{n^2}\\right) \\longrightarrow \\int_0^1 \\sin t\\,\\mathrm{d}t.$",
+      "Pour $f$ continue sur $[0\\,;2]$, $\\dfrac{1}{n}\\displaystyle\\sum_{k=1}^{2n} f\\left(\\frac{k}{n}\\right) \\longrightarrow \\int_0^2 f$."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Points à gauche, points à droite, autre segment** : les deux sommes diffèrent de $\\frac{f(1) - f(0)}{n} \\to 0$ ; avec $h = \\frac{1}{n} = \\frac{2 - 0}{2n}$, la somme jusqu'à $2n$ est une somme de Riemann de $f$ sur $[0\\,;2]$.\n2. **Sens de l'erreur** : si $f$ est croissante, sur $\\left[\\frac{k}{n}\\,;\\frac{k+1}{n}\\right]$ on a $f \\ge f\\left(\\frac{k}{n}\\right)$ : chaque rectangle est sous la courbe (figure). Pour $f$ de classe $\\mathcal{C}^1$, l'erreur est en $\\frac{K(b - a)^2}{2n}$, d'ordre $1$ seulement ; pour $f(t) = t$ sur $[0\\,;1]$, elle vaut exactement $\\frac{1}{2n}$.\n3. **Une fausse somme de Riemann** : $\\frac{k}{n^2} \\le \\frac{1}{n}$, donc $0 \\le \\frac{1}{n}\\sum_{k=1}^{n} \\sin\\left(\\frac{k}{n^2}\\right)$ $\\le \\frac{1}{n}\\sum_{k=1}^{n} \\frac{k}{n^2} = \\frac{n + 1}{2n^2} \\to 0$, alors que $\\int_0^1 \\sin t\\,\\mathrm{d}t = 1 - \\cos 1 \\ne 0$.\n\n::: resultat\nJustes : mêmes limites avec les points à gauche ou à droite ; pour $f$ croissante, la somme à gauche minore l'intégrale ; la somme jusqu'à $2n$ tend vers $\\int_0^2 f$.\n:::\n\n::: attention Erreur fréquente\nVoir une somme de Riemann dès qu'il y a un $\\frac{1}{n}$ devant : l'argument doit être $\\frac{k}{n}$, pas $\\frac{k}{n^2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/b5_corrige.png",
+      "w": 410,
+      "h": 356
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Primitives et formules de Taylor",
+   "intro": "Dérivée d'une intégrale, bornes variables, primitive d'une fonction continue par morceaux, reste intégral, inégalité de Taylor-Lagrange.",
+   "duree": 8,
+   "parties": [
+    "Intégrale et primitives",
+    "Formules de Taylor globales"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dérivée d'une intégrale",
+     "partie": "Intégrale et primitives",
+     "enonce": "Pour $x$ réel, on pose $F(x) = \\displaystyle\\int_2^x \\ln(1 + t^2)\\,\\mathrm{d}t$. Que vaut $F'(x)$ ?",
+     "choix": [
+      "$\\ln(1 + x^2)$",
+      "$\\dfrac{2x}{1 + x^2}$",
+      "$\\ln(1 + x^2) - \\ln 5$",
+      "$x\\ln(1 + x^2)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Hypothèse** : $t \\mapsto \\ln(1 + t^2)$ est continue sur l'intervalle $\\mathbb{R}$, qui contient $2$.\n2. **Théorème fondamental** : $F : x \\mapsto \\int_2^x f(t)\\,\\mathrm{d}t$ est de classe $\\mathcal{C}^1$, et $F' = f$ ; la borne fixe $2$ ne change rien à la dérivée (figure).\n3. **Conclure** : $F'(x) = \\ln(1 + x^2)$, sans calculer de primitive.\n\n::: resultat\n$F'(x) = \\ln(1 + x^2)$.\n:::\n\n::: attention Erreur fréquente\nDériver la fonction intégrée : $\\frac{2x}{1 + x^2}$ est la dérivée de $\\ln(1 + x^2)$, c'est-à-dire $F''(x)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/c1_corrige.png",
+      "w": 376,
+      "h": 338
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Primitive d'une fonction continue par morceaux",
+     "partie": "Intégrale et primitives",
+     "enonce": "La fonction $F : x \\mapsto \\displaystyle\\int_0^x \\lfloor t \\rfloor\\,\\mathrm{d}t$, définie sur $[0\\,;3]$, est dérivable en $1$.",
+     "reponse": false,
+     "explication": "1. **Calcul de $F$** : $\\lfloor t \\rfloor = 0$ sur $[0\\,;1[$ et $1$ sur $[1\\,;2[$, donc $F(x) = 0$ pour $0 \\le x \\le 1$ et $F(x) = x - 1$ pour $1 \\le x \\le 2$.\n2. **Pentes en $1$** : la dérivée à gauche vaut $0$, la dérivée à droite vaut $1$ ; la courbe de $F$ fait un angle en $x = 1$ (figure).\n3. **Conclure** : $F$ est continue, mais pas dérivable en $1$ ; le théorème $F' = f$ demande que $f$ soit **continue**, ce que $\\lfloor t \\rfloor$ n'est pas en $1$.\n\n::: resultat\nFaux : $F$ n'est pas dérivable en $1$ (pentes $0$ à gauche et $1$ à droite).\n:::\n\n::: attention Erreur fréquente\nAppliquer $F' = f$ à une fonction seulement continue par morceaux : aux points de saut de $f$, $F$ peut ne pas être dérivable.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/c2_corrige.png",
+      "w": 336,
+      "h": 336
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Bornes qui dépendent de x",
+     "partie": "Intégrale et primitives",
+     "enonce": "Pour $x$ réel, on pose $G(x) = \\displaystyle\\int_x^{x^3} \\frac{\\mathrm{d}t}{1 + t^4}$. Que vaut $G'(1)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "1"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Primitive** : $f : t \\mapsto \\frac{1}{1 + t^4}$ est continue sur $\\mathbb{R}$ ; si $F$ en est une primitive, $G(x) = F(x^3) - F(x)$.\n2. **Dérivée** : $G'(x) = 3x^2 f(x^3) - f(x)$ $= \\frac{3x^2}{1 + x^{12}} - \\frac{1}{1 + x^4}$ (figure).\n3. **En $1$** : $G'(1) = \\frac{3}{2} - \\frac{1}{2} = 1$.\n\n::: resultat\n$G'(1) = 1$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $3x^2$, dérivée de la borne $x^3$ : on trouverait $\\frac{1}{2} - \\frac{1}{2} = 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/c3_corrige.png",
+      "w": 317,
+      "h": 226
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Formule de Taylor avec reste intégral",
+     "partie": "Formules de Taylor globales",
+     "enonce": "Soit $x \\ge 0$. Remettre dans l'ordre les étapes qui établissent $\\cos x \\ge 1 - \\dfrac{x^2}{2}$.",
+     "etapes": [
+      "Écrire la formule à l'ordre $1$ entre $0$ et $x$ : $\\cos x = 1 - \\displaystyle\\int_0^x (x - t)\\cos t\\,\\mathrm{d}t.$",
+      "Majorer la fonction intégrée : pour $0 \\le t \\le x$, $(x - t)\\cos t \\le x - t.$",
+      "Intégrer : $\\displaystyle\\int_0^x (x - t)\\cos t\\,\\mathrm{d}t$ $\\le \\int_0^x (x - t)\\,\\mathrm{d}t = \\frac{x^2}{2}.$",
+      "Conclure : $\\cos x \\ge 1 - \\dfrac{x^2}{2}.$"
+     ],
+     "explication": "1. **La formule** : $\\cos$ est de classe $\\mathcal{C}^2$, avec $\\cos 0 = 1$, $\\cos' 0 = -\\sin 0 = 0$ et $\\cos'' = -\\cos$ ; le reste intégral à l'ordre $1$ est $\\int_0^x (x - t)(-\\cos t)\\,\\mathrm{d}t$.\n2. **Majorer** : pour $0 \\le t \\le x$, $x - t \\ge 0$ et $\\cos t \\le 1$, d'où $(x - t)\\cos t \\le x - t$ ; les bornes sont dans l'ordre croissant, la croissance de l'intégrale s'applique (figure).\n3. **Conclure** : $\\int_0^x (x - t)\\,\\mathrm{d}t$ $= \\left[-\\frac{(x - t)^2}{2}\\right]_0^x = \\frac{x^2}{2}$, donc $\\cos x \\ge 1 - \\frac{x^2}{2}$.\n\n::: resultat\nFormule, majoration, intégration, conclusion : $\\cos x \\ge 1 - \\dfrac{x^2}{2}$ pour $x \\ge 0$.\n:::\n\n::: attention Erreur fréquente\nChercher le signe du reste : $\\cos t$ change de signe sur $[0\\,;x]$ dès que $x \\gt \\frac{\\pi}{2}$ ; c'est la **majoration** $\\cos t \\le 1$ qui conclut, pour tout $x \\ge 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/c4_corrige.png",
+      "w": 346,
+      "h": 364
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inégalité de Taylor-Lagrange",
+     "partie": "Formules de Taylor globales",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout réel $x$, $\\left|\\sin x - x + \\dfrac{x^3}{6}\\right| \\le \\dfrac{|x|^5}{120}$.",
+      "Pour tout $x \\in [0\\,;1]$, $\\left|\\mathrm{e}^x - 1 - x\\right| \\le \\dfrac{x^2}{2}$.",
+      "Pour tout réel $x$, $\\left|\\mathrm{e}^x - 1 - x - \\dfrac{x^2}{2}\\right| \\le \\dfrac{|x|^3}{6}$.",
+      "Si $f$ est de classe $\\mathcal{C}^{n+1}$ sur $I$ et $\\left|f^{(n+1)}\\right| \\le M$ sur $I$, alors, pour $a, x \\in I$, l'écart entre $f(x)$ et son polynôme de Taylor d'ordre $n$ en $a$ est au plus $M\\dfrac{|x - a|^{n+1}}{(n + 1)!}$.",
+      "Pour tout $x \\ge 0$, $\\left|\\ln(1 + x) - x\\right| \\le \\dfrac{x^2}{2}$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Le sinus** : son polynôme de Taylor d'ordre $4$ en $0$ est $x - \\frac{x^3}{6}$, car le terme en $x^4$ est nul ; et $\\left|\\sin^{(5)}\\right| = |\\cos| \\le 1$ sur $\\mathbb{R}$, d'où la majoration par $\\frac{|x|^5}{5!} = \\frac{|x|^5}{120}$.\n2. **Le logarithme** : $\\frac{\\mathrm{d}^2}{\\mathrm{d}t^2}\\ln(1 + t) = -\\frac{1}{(1 + t)^2}$, de valeur absolue au plus $1$ sur $[0\\,;x]$, d'où $\\left|\\ln(1 + x) - x\\right| \\le \\frac{x^2}{2}$ ; c'est le théorème de Taylor-Lagrange, avec $M$ lu sur le segment d'extrémités $a$ et $x$.\n3. **L'exponentielle** : $\\left|\\exp''\\right|$ vaut jusqu'à $\\mathrm{e}$ sur $[0\\,;1]$, et $\\mathrm{e} - 2 \\approx 0{,}72 \\gt \\frac{1}{2}$ pour $x = 1$ ; pour $x = 3$, $\\mathrm{e}^3 - 8{,}5 \\approx 11{,}6 \\gt 4{,}5$ (figure) : la borne $M = 1$ ne vaut que là où $\\mathrm{e}^t \\le 1$.\n\n::: resultat\nJustes : $\\left|\\sin x - x + \\frac{x^3}{6}\\right| \\le \\frac{|x|^5}{120}$ ; l'inégalité de Taylor-Lagrange ; $\\left|\\ln(1 + x) - x\\right| \\le \\frac{x^2}{2}$ pour $x \\ge 0$.\n:::\n\n::: attention Erreur fréquente\nMajorer $\\left|f^{(n+1)}\\right|$ par sa valeur en $a$ : la borne $M$ doit valoir sur tout le segment entre $a$ et $x$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/c5_corrige.png",
+      "w": 428,
+      "h": 204
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : l'exponentielle décroissante et ses intégrales",
+   "intro": "Une épreuve en 8 questions : continuité uniforme, fonction en escalier et son intégrale, sommes de Riemann, dérivée d'une intégrale à bornes variables, inégalités de Taylor, limite par encadrement.",
+   "duree": 25,
+   "parties": [
+    "Continuité uniforme",
+    "Fonctions en escalier, fonctions continues par morceaux",
+    "Intégrale d’une fonction continue par morceaux",
+    "Sommes de Riemann",
+    "Intégrale et primitives",
+    "Formules de Taylor globales"
+   ],
+   "contexte": "On note $f$ la fonction $t \\mapsto \\mathrm{e}^{-t}$, définie sur $\\left[0\\,;+\\infty\\right[$. Pour $n \\ge 1$, on pose\n$$S_n = \\frac{1}{n}\\sum_{k=0}^{n-1} \\mathrm{e}^{-k/n}$$\net, pour $x \\gt 0$,\n$$G(x) = \\int_x^{3x} \\frac{\\mathrm{e}^{-t}}{t}\\,\\mathrm{d}t$$\nL'épreuve étudie la régularité de $f$, une fonction en escalier construite à partir de $f$, des sommes de Riemann, la fonction $G$ et des inégalités de Taylor.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Continuité uniforme",
+     "partie": "Continuité uniforme",
+     "enonce": "La fonction $f$ est-elle uniformément continue sur $\\left[0\\,;+\\infty\\right[$ ?",
+     "choix": [
+      "Oui, car $f$ est $1$-lipschitzienne sur $\\left[0\\,;+\\infty\\right[$.",
+      "Oui, d'après le théorème de Heine.",
+      "Oui, car $f$ est bornée sur $\\left[0\\,;+\\infty\\right[$.",
+      "Non, car l'intervalle $\\left[0\\,;+\\infty\\right[$ n'est pas borné."
+     ],
+     "bonne": 0,
+     "explication": "1. **La dérivée** : $f'(t) = -\\mathrm{e}^{-t}$, donc $|f'(t)| = \\mathrm{e}^{-t} \\le 1$ pour tout $t \\ge 0$.\n2. **Accroissements finis** : $|f(x) - f(y)| \\le |x - y|$ pour tous $x, y \\ge 0$ : $f$ est $1$-lipschitzienne, donc uniformément continue ; $\\delta = \\varepsilon$ convient (figure).\n3. **Les autres raisons** : le théorème de Heine ne s'applique qu'à un **segment** ; être bornée ne suffit pas (la fonction $t \\mapsto \\sin\\left(\\mathrm{e}^t\\right)$ est bornée sans être uniformément continue sur $\\left[0\\,;+\\infty\\right[$) ; un intervalle non borné n'empêche rien quand la pente est bornée.\n\n::: resultat\nOui : $f$ est $1$-lipschitzienne sur $\\left[0\\,;+\\infty\\right[$, donc uniformément continue.\n:::\n\n::: attention Erreur fréquente\nInvoquer le théorème de Heine sur $\\left[0\\,;+\\infty\\right[$ : il demande un segment, fermé **et borné**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x1_corrige.png",
+      "w": 360,
+      "h": 332
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Fonction en escalier",
+     "partie": "Fonctions en escalier, fonctions continues par morceaux",
+     "enonce": "La fonction $g : t \\mapsto \\lfloor 3\\mathrm{e}^{-t} \\rfloor$ est en escalier sur $[0\\,;2]$.",
+     "reponse": true,
+     "explication": "1. **Les valeurs de $3\\mathrm{e}^{-t}$** : la fonction est continue et décroissante sur $[0\\,;2]$, de $3$ à $3\\mathrm{e}^{-2} \\approx 0{,}41$.\n2. **Les seuils** : $3\\mathrm{e}^{-t} \\ge 2$ si et seulement si $t \\le \\ln\\frac{3}{2}$, et $3\\mathrm{e}^{-t} \\ge 1$ si et seulement si $t \\le \\ln 3$ ; donc $g(0) = 3$, $g = 2$ sur $\\left]0\\,;\\ln\\frac{3}{2}\\right]$, $g = 1$ sur $\\left]\\ln\\frac{3}{2}\\,;\\ln 3\\right]$ et $g = 0$ sur $\\left]\\ln 3\\,;2\\right]$ (figure).\n3. **Conclure** : $g$ est constante sur chaque intervalle ouvert de la subdivision $\\left(0, \\ln\\frac{3}{2}, \\ln 3, 2\\right)$, qui lui est adaptée.\n\n::: resultat\nVrai : $g$ est en escalier sur $[0\\,;2]$, de subdivision adaptée $\\left(0, \\ln\\frac{3}{2}, \\ln 3, 2\\right)$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une fonction qui fait intervenir l'exponentielle ne peut pas être en escalier : la partie entière ne garde que quatre valeurs, prises sur des intervalles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x2_corrige.png",
+      "w": 336,
+      "h": 338
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Intégrale d'une fonction en escalier",
+     "partie": "Intégrale d’une fonction continue par morceaux",
+     "enonce": "Calculer $\\displaystyle\\int_0^2 \\lfloor 3\\mathrm{e}^{-t} \\rfloor\\,\\mathrm{d}t$ (valeur exacte).",
+     "nature": "nombre",
+     "reponses": [
+      "ln(9/2)"
+     ],
+     "placeholder": "ln(...)",
+     "explication": "1. **Définition** : l'intégrale d'une fonction en escalier est la somme des aires des rectangles, longueur de chaque intervalle fois la valeur prise ; la valeur $3$ prise au seul point $0$ ne compte pas.\n2. **Les rectangles** : $2 \\times \\ln\\frac{3}{2}$, puis $1 \\times \\left(\\ln 3 - \\ln\\frac{3}{2}\\right) = \\ln 2$, puis $0 \\times (2 - \\ln 3) = 0$ (figure).\n3. **Total** : $2\\ln\\frac{3}{2} + \\ln 2 = \\ln\\frac{9}{4} + \\ln 2$ $= \\ln\\frac{9}{2} \\approx 1{,}50$.\n\n::: resultat\n$\\displaystyle\\int_0^2 \\lfloor 3\\mathrm{e}^{-t} \\rfloor\\,\\mathrm{d}t = \\ln\\frac{9}{2}$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les valeurs prises sans les multiplier par les longueurs : $3 + 2 + 1 + 0$ n'est pas une aire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x3_corrige.png",
+      "w": 351,
+      "h": 221
+     }
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Limites de sommes de Riemann",
+     "partie": "Sommes de Riemann",
+     "enonce": "Associer chaque somme à sa limite quand $n \\to +\\infty$.",
+     "gauche": [
+      "$S_n = \\dfrac{1}{n}\\displaystyle\\sum_{k=0}^{n-1} \\mathrm{e}^{-k/n}$",
+      "$\\dfrac{1}{n}\\displaystyle\\sum_{k=1}^{n} \\mathrm{e}^{-2k/n}$",
+      "$\\dfrac{1}{n}\\displaystyle\\sum_{k=1}^{2n} \\mathrm{e}^{-k/n}$",
+      "$\\dfrac{1}{n^2}\\displaystyle\\sum_{k=1}^{n} \\mathrm{e}^{-k/n}$"
+     ],
+     "droite": [
+      "$1 - \\mathrm{e}^{-1}$",
+      "$\\dfrac{1 - \\mathrm{e}^{-2}}{2}$",
+      "$1 - \\mathrm{e}^{-2}$",
+      "$0$"
+     ],
+     "explication": "1. **Reconnaître** : $S_n$ est une somme de Riemann de $f$ sur $[0\\,;1]$ (points à gauche) ; $\\frac{1}{n}\\sum_{k=1}^{n} \\mathrm{e}^{-2k/n}$ en est une de $t \\mapsto \\mathrm{e}^{-2t}$ sur $[0\\,;1]$ (points à droite).\n2. **Sur $[0\\,;2]$** : avec $h = \\frac{1}{n} = \\frac{2 - 0}{2n}$, la somme $\\frac{1}{n}\\sum_{k=1}^{2n} \\mathrm{e}^{-k/n}$ est une somme de Riemann de $f$ sur $[0\\,;2]$, à $2n$ rectangles ; elle tend vers $\\int_0^2 \\mathrm{e}^{-t}\\,\\mathrm{d}t = 1 - \\mathrm{e}^{-2}$ (figure).\n3. **Les deux autres limites** : $\\int_0^1 \\mathrm{e}^{-t}\\,\\mathrm{d}t = 1 - \\mathrm{e}^{-1}$ et $\\int_0^1 \\mathrm{e}^{-2t}\\,\\mathrm{d}t = \\frac{1 - \\mathrm{e}^{-2}}{2}$ ; enfin, $\\frac{1}{n^2}\\sum_{k=1}^{n} \\mathrm{e}^{-k/n} \\le \\frac{n}{n^2} = \\frac{1}{n}$ tend vers $0$.\n\n::: resultat\n$S_n \\to 1 - \\mathrm{e}^{-1}$ ; $\\frac{1}{n}\\sum_{k=1}^{n} \\mathrm{e}^{-2k/n} \\to \\frac{1 - \\mathrm{e}^{-2}}{2}$ ; $\\frac{1}{n}\\sum_{k=1}^{2n} \\mathrm{e}^{-k/n} \\to 1 - \\mathrm{e}^{-2}$ ; $\\frac{1}{n^2}\\sum_{k=1}^{n} \\mathrm{e}^{-k/n} \\to 0$.\n:::\n\n::: attention Erreur fréquente\nLire toute somme en $\\frac{k}{n}$ comme une intégrale sur $[0\\,;1]$ : quand l'indice va jusqu'à $2n$, les points $\\frac{k}{n}$ parcourent $[0\\,;2]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x4_corrige.png",
+      "w": 420,
+      "h": 356
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Dérivée d'une intégrale à bornes variables",
+     "partie": "Intégrale et primitives",
+     "enonce": "Pour $x \\gt 0$, que vaut $G'(x)$ ?",
+     "choix": [
+      "$\\dfrac{\\mathrm{e}^{-3x} - \\mathrm{e}^{-x}}{x}$",
+      "$\\dfrac{\\mathrm{e}^{-3x} - 3\\mathrm{e}^{-x}}{3x}$",
+      "$\\dfrac{\\mathrm{e}^{-x} - \\mathrm{e}^{-3x}}{x}$",
+      "$\\dfrac{\\mathrm{e}^{-3x}}{3x}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Existence d'une primitive** : $\\varphi : t \\mapsto \\frac{\\mathrm{e}^{-t}}{t}$ est continue sur $\\left]0\\,;+\\infty\\right[$ ; elle y a une primitive $\\Phi$, et $G(x) = \\Phi(3x) - \\Phi(x)$.\n2. **Dériver** : $G'(x) = 3\\,\\varphi(3x) - \\varphi(x)$ $= 3 \\times \\frac{\\mathrm{e}^{-3x}}{3x} - \\frac{\\mathrm{e}^{-x}}{x}$ (figure).\n3. **Simplifier** : $G'(x) = \\frac{\\mathrm{e}^{-3x} - \\mathrm{e}^{-x}}{x}$, qui est strictement négatif pour $x \\gt 0$ : $G$ est décroissante.\n\n::: resultat\n$G'(x) = \\dfrac{\\mathrm{e}^{-3x} - \\mathrm{e}^{-x}}{x}$.\n:::\n\n::: attention Erreur fréquente\nOublier le facteur $3$, dérivée de la borne $3x$ : on obtiendrait $\\frac{\\mathrm{e}^{-3x}}{3x} - \\frac{\\mathrm{e}^{-x}}{x}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x5_corrige.png",
+      "w": 322,
+      "h": 208
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Inégalités de Taylor",
+     "partie": "Formules de Taylor globales",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout $x \\ge 0$, $\\mathrm{e}^{-x} \\le 1 - x$.",
+      "Pour tout $x \\ge 0$, $\\mathrm{e}^{-x} \\le 1 - x + \\dfrac{x^2}{2}$.",
+      "Pour tout $x \\ge 0$, $\\left|\\mathrm{e}^{-x} - (1 - x)\\right| \\le \\dfrac{x^2}{2}$.",
+      "Pour tout réel $x$, $\\left|\\mathrm{e}^{-x} - (1 - x)\\right| \\le \\dfrac{x^2}{2}$.",
+      "$\\left|\\mathrm{e}^{-0{,}1} - 0{,}905\\right| \\le \\dfrac{0{,}1^3}{6}.$"
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Reste intégral à l'ordre $2$** : $\\mathrm{e}^{-x}$ $= 1 - x + \\frac{x^2}{2} + \\int_0^x \\frac{(x - t)^2}{2}\\left(-\\mathrm{e}^{-t}\\right)\\mathrm{d}t$ ; pour $x \\ge 0$, le reste est négatif, d'où $\\mathrm{e}^{-x} \\le 1 - x + \\frac{x^2}{2}$. À l'ordre $1$, le reste $\\int_0^x (x - t)\\,\\mathrm{e}^{-t}\\,\\mathrm{d}t$ est positif : $\\mathrm{e}^{-x} \\ge 1 - x$, et l'inégalité inverse est fausse dès que $x \\gt 0$.\n2. **Taylor-Lagrange** : sur $[0\\,;x]$, $\\left|f''\\right| = \\mathrm{e}^{-t} \\le 1$, d'où $\\left|\\mathrm{e}^{-x} - (1 - x)\\right| \\le \\frac{x^2}{2}$ ; à l'ordre $2$, $|f'''| \\le 1$ et $T_2(0{,}1) = 0{,}905$ donnent l'erreur $\\le \\frac{0{,}1^3}{6} \\approx 1{,}7 \\times 10^{-4}$ (figure).\n3. **Pour $x \\lt 0$** : sur $[x\\,;0]$, $\\mathrm{e}^{-t}$ va jusqu'à $\\mathrm{e}^{-x} \\gt 1$ ; pour $x = -2$, l'écart vaut $\\mathrm{e}^2 - 3 \\approx 4{,}4 \\gt 2$.\n\n::: resultat\nJustes : $\\mathrm{e}^{-x} \\le 1 - x + \\frac{x^2}{2}$ pour $x \\ge 0$ ; $\\left|\\mathrm{e}^{-x} - (1 - x)\\right| \\le \\frac{x^2}{2}$ pour $x \\ge 0$ ; $\\left|\\mathrm{e}^{-0{,}1} - 0{,}905\\right| \\le \\frac{0{,}1^3}{6}$.\n:::\n\n::: attention Erreur fréquente\nPrendre $M = 1$ sans regarder le segment : la borne de $\\left|f^{(n+1)}\\right|$ se lit sur le segment d'extrémités $0$ et $x$, et $\\mathrm{e}^{-t}$ dépasse $1$ quand $t \\lt 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x6_corrige.png",
+      "w": 336,
+      "h": 368
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Limite par encadrement",
+     "partie": "Intégrale d’une fonction continue par morceaux",
+     "enonce": "Que vaut la limite de $G(x)$ quand $x \\to 0^+$ (valeur exacte) ?",
+     "nature": "nombre",
+     "reponses": [
+      "ln(3)"
+     ],
+     "placeholder": "ln(...)",
+     "explication": "1. **Encadrer la fonction** : pour $x \\le t \\le 3x$, la décroissance de l'exponentielle donne $\\frac{\\mathrm{e}^{-3x}}{t} \\le \\frac{\\mathrm{e}^{-t}}{t} \\le \\frac{\\mathrm{e}^{-x}}{t}$.\n2. **Croissance de l'intégrale** : bornes dans l'ordre croissant, $\\int_x^{3x} \\frac{\\mathrm{d}t}{t} = \\ln(3x) - \\ln x = \\ln 3$, d'où $\\mathrm{e}^{-3x}\\ln 3 \\le G(x) \\le \\mathrm{e}^{-x}\\ln 3$ (figure).\n3. **Conclure** : les deux bornes tendent vers $\\ln 3$ quand $x \\to 0^+$ ; par encadrement, $G(x) \\to \\ln 3$.\n\n::: resultat\n$\\displaystyle\\lim_{x \\to 0^+} G(x) = \\ln 3$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0$ parce que l'intervalle $[x\\,;3x]$ se réduit à un point : la fonction intégrée explose en $\\frac{1}{t}$, et l'aire garde la valeur $\\ln 3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x7_corrige.png",
+      "w": 362,
+      "h": 372
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Méthode des rectangles",
+     "partie": "Sommes de Riemann",
+     "enonce": "On note $L = 1 - \\mathrm{e}^{-1}$. Cocher les affirmations vraies.",
+     "choix": [
+      "Pour tout $n \\ge 1$, $S_n \\ge L$.",
+      "Pour tout $n \\ge 1$, $|S_n - L| \\le \\dfrac{1}{2n}$.",
+      "$S_n - L \\sim \\dfrac{1}{2n}$ quand $n \\to +\\infty$.",
+      "Pour tout $n \\ge 1$, $S_n = \\dfrac{1 - \\mathrm{e}^{-1}}{n\\left(1 - \\mathrm{e}^{-1/n}\\right)}$.",
+      "La suite $(S_n)$ est croissante."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Sens de l'erreur** : $f$ est décroissante ; sur $\\left[\\frac{k}{n}\\,;\\frac{k+1}{n}\\right]$, le rectangle de hauteur $f\\left(\\frac{k}{n}\\right)$ est au-dessus de la courbe, donc $S_n \\ge L$ ; et $f$ est $1$-lipschitzienne, d'où $|S_n - L| \\le \\frac{1 \\times 1^2}{2n}$ (figure).\n2. **Forme exacte** : $S_n = \\frac{1}{n}\\sum_{k=0}^{n-1} \\left(\\mathrm{e}^{-1/n}\\right)^k$ $= \\frac{1}{n} \\cdot \\frac{1 - \\mathrm{e}^{-1}}{1 - \\mathrm{e}^{-1/n}}$ (somme géométrique de raison $\\mathrm{e}^{-1/n} \\ne 1$).\n3. **Comportement** : avec $u(h) = \\frac{h}{1 - \\mathrm{e}^{-h}}$, croissante sur $\\left]0\\,;+\\infty\\right[$, on a $S_n = L\\,u\\left(\\frac{1}{n}\\right)$ : la suite décroît ; et $u(h) = 1 + \\frac{h}{2} + o(h)$, donc $S_n - L \\sim \\frac{L}{2n}$, et non $\\frac{1}{2n}$.\n\n::: resultat\nJustes : $S_n \\ge L$ ; $|S_n - L| \\le \\frac{1}{2n}$ ; $S_n = \\frac{1 - \\mathrm{e}^{-1}}{n\\left(1 - \\mathrm{e}^{-1/n}\\right)}$.\n:::\n\n::: attention Erreur fréquente\nConfondre la majoration et l'équivalent : $\\frac{1}{2n}$ majore l'erreur, mais l'erreur vaut environ $\\frac{L}{2n} \\approx \\frac{0{,}32}{n}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/472/x8_corrige.png",
+      "w": 379,
+      "h": 346
+     }
+    }
+   ]
+  }
+ ]
+}

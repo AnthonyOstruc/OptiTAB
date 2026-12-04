@@ -1,0 +1,620 @@
+{
+ "notion": 508,
+ "titre": "Décrire un mouvement",
+ "parties": [
+  "Le système et sa modélisation",
+  "Le référentiel",
+  "Trajectoire et chronophotographie",
+  "La vitesse",
+  "Tracer positions et vecteurs vitesse avec Python"
+ ],
+ "quiz": [
+  {
+   "titre": "Système, modèle du point et référentiel",
+   "intro": "Modéliser un système par un point, choisir un référentiel et comparer des vitesses d'un référentiel à l'autre.",
+   "duree": 7,
+   "parties": [
+    "Le système et sa modélisation",
+    "Le référentiel"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un drone de livraison",
+     "partie": "Le système et sa modélisation",
+     "enonce": "Un drone de livraison de $50$ cm d'envergure parcourt $4{,}0$ km entre l'entrepôt et son client. Pour décrire ce trajet, on modélise le drone par un point. Quelle information perd-on ?",
+     "figure": {
+      "src": "/quiz/508/a1_enonce.png",
+      "w": 324,
+      "h": 140
+     },
+     "choix": [
+      "l'orientation du drone et la rotation de ses hélices",
+      "la position du drone à chaque instant",
+      "la trajectoire du drone",
+      "la durée du trajet"
+     ],
+     "bonne": 0,
+     "explication": "1. **Comparer les dimensions** : $50$ cm, soit $0{,}50$ m, contre $4\\,000$ m : le trajet est $8\\,000$ fois plus long que le drone (figure).\n2. **Ce que garde le point** : la position à chaque instant, donc la trajectoire et la durée du trajet.\n3. **Ce qu'il perd** : tout ce qui concerne le drone lui-même, son orientation et la rotation de ses hélices.\n\n::: resultat\nOn perd l'orientation du drone et la rotation de ses hélices.\n:::\n\n::: attention Erreur fréquente\nCroire que le modèle du point fait perdre la trajectoire : c'est précisément la trajectoire de ce point que l'on étudie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/a1_corrige.png",
+      "w": 350,
+      "h": 212
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dans une télécabine",
+     "partie": "Le référentiel",
+     "enonce": "Une passagère reste assise dans une télécabine qui monte vers le sommet. Elle est en mouvement dans le référentiel de la cabine.",
+     "figure": {
+      "src": "/quiz/508/a2_enonce.png",
+      "w": 305,
+      "h": 224
+     },
+     "reponse": false,
+     "explication": "1. **Par rapport à la cabine** : la passagère reste assise à la même place ; sa position dans la cabine ne change pas (figure).\n2. **Par rapport au sol** : la cabine monte le long du câble et emporte la passagère : elle est en mouvement dans le référentiel terrestre.\n3. **Conclure** : dans le référentiel de la cabine, la passagère est immobile ; l'affirmation est fausse.\n\n::: resultat\nFaux : la passagère est immobile dans le référentiel de la cabine ; elle n'est en mouvement que dans le référentiel terrestre.\n:::\n\n::: attention Erreur fréquente\nRépondre « en mouvement » parce que la cabine monte, sans regarder le référentiel imposé par la question : immobile ou en mouvement n'a de sens que par rapport à un référentiel précis.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/a2_corrige.png",
+      "w": 314,
+      "h": 274
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un kayak sur la rivière",
+     "partie": "Le référentiel",
+     "enonce": "Un kayakiste descend une rivière. Il avance à $2{,}5$ m/s par rapport à l'eau, et l'eau s'écoule à $1{,}5$ m/s par rapport à la berge, dans le même sens. Quelle est sa vitesse par rapport à la berge, en m/s ?",
+     "figure": {
+      "src": "/quiz/508/a3_enonce.png",
+      "w": 319,
+      "h": 178
+     },
+     "nature": "nombre",
+     "reponses": [
+      "4,0"
+     ],
+     "tolerance": 0.05,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **Les deux référentiels** : $2{,}5$ m/s dans le référentiel de l'eau ; l'eau avance elle-même à $1{,}5$ m/s dans le référentiel de la berge (figure).\n2. **Additionner** : chaque seconde, le kayak avance de $2{,}5$ m par rapport à l'eau, et l'eau de $1{,}5$ m par rapport à la berge, dans le même sens : $2{,}5 + 1{,}5 = 4{,}0$ m chaque seconde.\n3. **Conclure** : $v = 4{,}0$ m/s dans le référentiel de la berge.\n\n::: resultat\n$v = 4{,}0$ m/s par rapport à la berge.\n:::\n\n::: attention Erreur fréquente\nSoustraire les deux vitesses : $1{,}0$ m/s serait la vitesse d'un kayakiste qui remonte le courant ; ici, le courant l'aide, les vitesses s'ajoutent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/a3_corrige.png",
+      "w": 276,
+      "h": 222
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Le bon référentiel",
+     "partie": "Le référentiel",
+     "enonce": "Associer chaque mouvement au référentiel le plus adapté pour le décrire simplement.",
+     "gauche": [
+      "Un satellite météo qui fait le tour de la Terre.",
+      "La comète de Halley dans son voyage autour du Soleil.",
+      "Un cycliste qui monte un col de montagne.",
+      "Un passager qui marche sur le pont d'un ferry."
+     ],
+     "droite": [
+      "référentiel géocentrique",
+      "référentiel héliocentrique",
+      "référentiel terrestre",
+      "référentiel du ferry"
+     ],
+     "explication": "1. **Autour d'un astre** : le satellite tourne autour de la Terre : référentiel géocentrique ; la comète tourne autour du Soleil : référentiel héliocentrique (figure).\n2. **À la surface de la Terre** : le cycliste se déplace sur la route : référentiel terrestre.\n3. **Sur un véhicule** : le passager marche sur le pont : son mouvement est simple dans le référentiel du ferry.\n\n::: resultat\nSatellite → géocentrique ; comète → héliocentrique ; cycliste → terrestre ; passager → référentiel du ferry.\n:::\n\n::: attention Erreur fréquente\nChoisir le référentiel terrestre pour le satellite : la Terre tourne sur elle-même, et le mouvement du satellite y paraît compliqué ; dans le référentiel géocentrique, sa trajectoire est un simple cercle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/a4_corrige.png",
+      "w": 310,
+      "h": 140
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Modéliser par un point ?",
+     "partie": "Le système et sa modélisation",
+     "enonce": "Dans quels cas peut-on modéliser le système par un point pour l'étude indiquée ? Cocher les bonnes réponses.",
+     "choix": [
+      "La Terre ($12\\,700$ km de diamètre) dans son trajet d'environ $940$ millions de km autour du Soleil.",
+      "Une toupie dont on veut décrire la rotation sur elle-même.",
+      "Un camion de $16$ m sur le trajet Lille–Marseille, d'environ $1\\,000$ km.",
+      "Un plongeur dont on veut décrire le saut périlleux.",
+      "Un paquebot de $300$ m qui traverse la Méditerranée de Marseille à Alger, environ $750$ km."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Comparer les tailles** : la Terre est environ $74\\,000$ fois plus petite que son trajet, le camion $62\\,500$ fois, le paquebot $2\\,500$ fois : chacun est petit devant le trajet étudié (vrai) (figure).\n2. **Quand la rotation compte** : pour la toupie et le plongeur, c'est justement la rotation que l'on veut décrire ; un point ne tourne pas sur lui-même (faux).\n3. **Conclure** : le modèle du point convient quand le système est petit devant sa trajectoire et que sa rotation ne nous intéresse pas.\n\n::: resultat\nVraies : la Terre autour du Soleil ; le camion sur le trajet Lille–Marseille ; le paquebot de Marseille à Alger.\n:::\n\n::: attention Erreur fréquente\nRefuser le modèle du point pour la Terre parce qu'elle est immense : ce qui compte, c'est sa taille comparée à celle de sa trajectoire, pas sa taille dans l'absolu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/a5_corrige.png",
+      "w": 314,
+      "h": 163
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Trajectoires et chronophotographies",
+   "intro": "Reconnaître une trajectoire, juger un mouvement selon le référentiel et exploiter une chronophotographie.",
+   "duree": 7,
+   "parties": [
+    "Le référentiel",
+    "Trajectoire et chronophotographie"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'aiguille des secondes",
+     "partie": "Trajectoire et chronophotographie",
+     "enonce": "On a repéré la pointe de l'aiguille des secondes d'une horloge toutes les $5$ s (figure). Dans le référentiel de l'horloge, sa trajectoire est :",
+     "figure": {
+      "src": "/quiz/508/b1_enonce.png",
+      "w": 283,
+      "h": 208
+     },
+     "choix": [
+      "circulaire",
+      "rectiligne",
+      "curviligne, ni droite ni cercle",
+      "impossible à décrire sans connaître sa vitesse"
+     ],
+     "bonne": 0,
+     "explication": "1. **Observer** : toutes les positions sont à la même distance de l'axe de l'aiguille (figure).\n2. **Nommer** : les positions sont sur un cercle centré sur l'axe : la trajectoire est circulaire.\n3. **Compléter** : les écarts entre positions successives sont égaux : le mouvement est circulaire uniforme.\n\n::: resultat\nLa trajectoire est circulaire.\n:::\n\n::: attention Erreur fréquente\nRépondre « curviligne » pour toute trajectoire courbe : ce mot est réservé aux courbes qui ne sont ni des droites ni des cercles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/b1_corrige.png",
+      "w": 314,
+      "h": 232
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dans la Station spatiale",
+     "partie": "Le référentiel",
+     "enonce": "Un astronaute flotte sans bouger au milieu de la Station spatiale internationale, qui tourne autour de la Terre. Il est immobile dans le référentiel géocentrique.",
+     "figure": {
+      "src": "/quiz/508/b2_enonce.png",
+      "w": 318,
+      "h": 176
+     },
+     "reponse": false,
+     "explication": "1. **Par rapport à la station** : l'astronaute ne bouge pas : il est immobile dans le référentiel de la station (figure).\n2. **Par rapport au centre de la Terre** : la station fait le tour de la Terre en $1$ h $30$ environ, à près de $28\\,000$ km/h, et emporte l'astronaute avec elle.\n3. **Conclure** : dans le référentiel géocentrique, l'astronaute est en mouvement ; l'affirmation est fausse.\n\n::: resultat\nFaux : l'astronaute est immobile par rapport à la station, mais en mouvement dans le référentiel géocentrique.\n:::\n\n::: attention Erreur fréquente\nJuger le mouvement depuis l'intérieur de la station : ce que l'astronaute voit autour de lui décrit le référentiel de la station, pas le référentiel géocentrique.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/b2_corrige.png",
+      "w": 342,
+      "h": 194
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une trottinette",
+     "partie": "Trajectoire et chronophotographie",
+     "enonce": "Une chronophotographie d'une trottinette électrique est réalisée avec $\\Delta t = 0{,}25$ s et l'échelle $1$ cm pour $2{,}0$ m. Sur le document, deux positions successives sont séparées de $0{,}8$ cm. Calculer la vitesse de la trottinette, en m/s.",
+     "figure": {
+      "src": "/quiz/508/b3_enonce.png",
+      "w": 238,
+      "h": 112
+     },
+     "nature": "nombre",
+     "reponses": [
+      "6,4"
+     ],
+     "tolerance": 0.05,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **Convertir avec l'échelle** : $0{,}8$ cm sur le document représentent $0{,}8 \\times 2{,}0 = 1{,}6$ m en réalité (figure).\n2. **Diviser par la durée** : $v = \\dfrac{1{,}6}{0{,}25} = 6{,}4$ m/s.\n3. **Contrôler** : $6{,}4 \\times 3{,}6 \\approx 23$ km/h, une vitesse normale pour une trottinette électrique.\n\n::: resultat\n$v = 6{,}4$ m/s.\n:::\n\n::: attention Erreur fréquente\nOublier l'échelle et diviser directement l'écart mesuré : $\\dfrac{0{,}8}{0{,}25} = 3{,}2$ ; la distance doit d'abord être convertie en mètres réels.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/b3_corrige.png",
+      "w": 238,
+      "h": 169
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "La vitesse d'un guépard",
+     "partie": "Trajectoire et chronophotographie",
+     "enonce": "Sur la chronophotographie d'un guépard qui court en ligne droite ($\\Delta t = 0{,}080$ s ; $1$ cm pour $1{,}6$ m), on veut calculer sa vitesse. Remettre les étapes du calcul dans l'ordre.",
+     "figure": {
+      "src": "/quiz/508/b4_enonce.png",
+      "w": 333,
+      "h": 112
+     },
+     "etapes": [
+      "Mesurer l'écart $\\mathrm{M_{2}M_{3}} = 1{,}5$ cm sur le document.",
+      "Convertir avec l'échelle : $1{,}5 \\times 1{,}6 = 2{,}4$ m.",
+      "Diviser par la durée : $v = \\dfrac{2{,}4}{0{,}080} = 30$ m/s.",
+      "Convertir en km/h : $30 \\times 3{,}6 = 108$ km/h.",
+      "Comparer à l'ordre de grandeur : un guépard dépasse $100$ km/h en pointe."
+     ],
+     "explication": "1. **Mesurer puis convertir** : l'écart lu sur le document, $1{,}5$ cm, devient $2{,}4$ m avec l'échelle (figure).\n2. **Calculer** : la distance réelle divisée par $\\Delta t$ donne $30$ m/s, puis $108$ km/h en multipliant par $3{,}6$.\n3. **Contrôler** : la comparaison avec un ordre de grandeur connu vient en dernier ; chaque étape utilise le résultat de la précédente.\n\n::: resultat\nMesurer l'écart, convertir avec l'échelle, diviser par $\\Delta t$, convertir en km/h, comparer à l'ordre de grandeur.\n:::\n\n::: attention Erreur fréquente\nDiviser l'écart mesuré en centimètres par $\\Delta t$ avant de le convertir : on obtiendrait des « centimètres du document par seconde », qui ne sont pas une vitesse réelle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/b4_corrige.png",
+      "w": 333,
+      "h": 252
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un skieur qui s'élance",
+     "partie": "Trajectoire et chronophotographie",
+     "enonce": "Un skieur s'élance sur une piste droite. Sur sa chronophotographie, les écarts entre positions successives valent $0{,}6$ cm, $1{,}0$ cm, $1{,}4$ cm puis $1{,}8$ cm (figure). Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/508/b5_enonce.png",
+      "w": 296,
+      "h": 170
+     },
+     "choix": [
+      "Le mouvement du skieur est rectiligne.",
+      "Le mouvement du skieur est uniforme.",
+      "La vitesse du skieur augmente au cours de la descente.",
+      "La vitesse moyenne entre $\\mathrm{M_3}$ et $\\mathrm{M_4}$ est trois fois plus grande qu'entre $\\mathrm{M_0}$ et $\\mathrm{M_1}$.",
+      "Dans le référentiel du skieur, le skieur se déplace à grande vitesse."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **La trajectoire** : les positions sont alignées sur la pente : le mouvement est rectiligne (vrai) (figure).\n2. **Les écarts** : ils augmentent, pendant des durées égales : le mouvement est accéléré, pas uniforme (faux), la vitesse augmente (vrai) ; $\\dfrac{1{,}8}{0{,}6} = 3$ : la vitesse moyenne entre $\\mathrm{M_3}$ et $\\mathrm{M_4}$ est trois fois plus grande (vrai).\n3. **Le référentiel du skieur** : par rapport à lui-même, le skieur ne bouge pas (faux).\n\n::: resultat\nVraies : le mouvement est rectiligne ; la vitesse augmente ; elle est trois fois plus grande entre $\\mathrm{M_3}$ et $\\mathrm{M_4}$ qu'entre $\\mathrm{M_0}$ et $\\mathrm{M_1}$.\n:::\n\n::: attention Erreur fréquente\nConclure « uniforme » parce que la trajectoire est une droite : rectiligne décrit la forme de la trajectoire, uniforme décrit la vitesse ; ici, les écarts croissants montrent une vitesse qui augmente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/b5_corrige.png",
+      "w": 340,
+      "h": 194
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Vitesse et vecteur vitesse",
+   "intro": "Convertir une vitesse, calculer une vitesse moyenne, lire un vecteur vitesse et un programme Python.",
+   "duree": 7,
+   "parties": [
+    "La vitesse",
+    "Tracer positions et vecteurs vitesse avec Python"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un service au tennis",
+     "partie": "La vitesse",
+     "enonce": "Une balle de tennis servie part à $50$ m/s. Sa vitesse en km/h vaut :",
+     "choix": [
+      "$180$ km/h",
+      "$14$ km/h",
+      "$50$ km/h",
+      "$18$ km/h"
+     ],
+     "bonne": 0,
+     "explication": "1. **La règle** : $1$ m/s $= 3{,}6$ km/h ; pour passer des m/s aux km/h, on multiplie par $3{,}6$ (figure).\n2. **Calculer** : $50 \\times 3{,}6 = 180$ km/h.\n3. **Contrôler** : le nombre exprimé en km/h est toujours plus grand que celui exprimé en m/s ; $180$ km/h est bien l'ordre de grandeur d'un service puissant.\n\n::: resultat\n$180$ km/h.\n:::\n\n::: attention Erreur fréquente\nDiviser par $3{,}6$ : $\\dfrac{50}{3{,}6} \\approx 14$ km/h, l'allure d'un cycliste tranquille ; on multiplie pour passer des m/s aux km/h.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/c1_corrige.png",
+      "w": 281,
+      "h": 115
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La pale d'une éolienne",
+     "partie": "La vitesse",
+     "enonce": "L'extrémité d'une pale d'éolienne tourne régulièrement, à vitesse constante. Son vecteur vitesse est donc constant.",
+     "figure": {
+      "src": "/quiz/508/c2_enonce.png",
+      "w": 298,
+      "h": 244
+     },
+     "reponse": false,
+     "explication": "1. **La norme** : la vitesse est constante : la longueur du vecteur vitesse reste la même (figure).\n2. **La direction** : le vecteur vitesse est tangent au cercle décrit par l'extrémité de la pale ; sa direction change à chaque instant.\n3. **Conclure** : un vecteur constant garde sa direction, son sens et sa norme ; ici la direction change : le vecteur vitesse n'est pas constant.\n\n::: resultat\nFaux : la norme du vecteur vitesse est constante, mais sa direction change sans cesse ; le vecteur vitesse n'est pas constant.\n:::\n\n::: attention Erreur fréquente\nConfondre vitesse constante et vecteur vitesse constant : le vecteur vitesse n'est constant que dans un mouvement rectiligne uniforme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/c2_corrige.png",
+      "w": 304,
+      "h": 268
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un semi-marathon",
+     "partie": "La vitesse",
+     "enonce": "Une coureuse boucle un semi-marathon de $21{,}1$ km en $1$ h $15$ min. Calculer sa vitesse moyenne, en m/s, arrondie au dixième.",
+     "nature": "nombre",
+     "reponses": [
+      "4,7"
+     ],
+     "tolerance": 0.05,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **Convertir** : $d = 21{,}1$ km $= 21\\,100$ m ; $\\Delta t = 1$ h $15$ min $= 75$ min $= 75 \\times 60 = 4\\,500$ s (figure).\n2. **Calculer** : $v = \\dfrac{d}{\\Delta t} = \\dfrac{21\\,100}{4\\,500} \\approx 4{,}7$ m/s.\n3. **Contrôler** : $4{,}7 \\times 3{,}6 \\approx 17$ km/h, l'allure d'une très bonne coureuse.\n\n::: resultat\n$v \\approx 4{,}7$ m/s.\n:::\n\n::: attention Erreur fréquente\nÉcrire $1$ h $15$ min $= 1{,}15$ h : $15$ min font un quart d'heure, soit $1{,}25$ h ; le plus sûr est de tout convertir en secondes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/c3_corrige.png",
+      "w": 258,
+      "h": 142
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Vecteurs vitesse et mouvements",
+     "partie": "La vitesse",
+     "enonce": "On suit le vecteur vitesse d'un système au cours du temps. Associer chaque description au mouvement correspondant.",
+     "gauche": [
+      "Il garde la même direction, le même sens et la même longueur.",
+      "Il garde sa direction et son sens ; sa longueur augmente.",
+      "Il garde sa direction et son sens ; sa longueur diminue.",
+      "Sa longueur reste la même ; sa direction tourne régulièrement."
+     ],
+     "droite": [
+      "rectiligne uniforme",
+      "rectiligne accéléré",
+      "rectiligne ralenti",
+      "circulaire uniforme"
+     ],
+     "explication": "1. **La direction** : si elle ne change pas, le système avance en ligne droite : mouvement rectiligne ; si elle tourne régulièrement, avec une longueur constante, le mouvement est circulaire uniforme (figure).\n2. **La longueur** : elle représente la vitesse ; constante, le mouvement est uniforme ; croissante, il est accéléré ; décroissante, il est ralenti.\n3. **Conclure** : la direction renseigne sur la trajectoire, la longueur sur la vitesse.\n\n::: resultat\nVecteur constant → rectiligne uniforme ; longueur qui augmente → rectiligne accéléré ; longueur qui diminue → rectiligne ralenti ; direction qui tourne → circulaire uniforme.\n:::\n\n::: attention Erreur fréquente\nAssocier « circulaire uniforme » à un vecteur vitesse constant : sa longueur est constante, mais sa direction tourne ; le vecteur lui-même n'est pas constant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/c4_corrige.png",
+      "w": 336,
+      "h": 203
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un vélo électrique en Python",
+     "partie": "Tracer positions et vecteurs vitesse avec Python",
+     "enonce": "Un vélo électrique démarre en ligne droite. Ses positions $x$, en mètres, ont été relevées toutes les $0{,}30$ s (figure). Le programme suivant calcule sa vitesse sur chaque intervalle, en m/s.\n\n```python\ndt = 0.30\nx = [0, 0.6, 1.5, 2.7, 4.2]\nfor i in range(len(x) - 1):\n    v = (x[i+1] - x[i]) / dt\n    print(round(v, 1))\n```\n\nCocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/508/c5_enonce.png",
+      "w": 320,
+      "h": 95
+     },
+     "choix": [
+      "La première valeur affichée est `0.6`.",
+      "Le programme affiche quatre valeurs.",
+      "Le mouvement du vélo est uniforme.",
+      "La vitesse augmente de $1{,}0$ m/s d'un intervalle au suivant.",
+      "La dernière valeur affichée est `5.0`."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Les affichages** : `2.0`, `3.0`, `4.0` puis `5.0` : quatre valeurs, une par intervalle entre deux positions (vrai) ; la dernière est `5.0` (vrai) ; la première n'est pas `0.6`, qui est un écart en mètres, pas une vitesse (faux) (figure).\n2. **L'évolution** : la vitesse passe de $2{,}0$ à $3{,}0$, $4{,}0$ puis $5{,}0$ m/s : elle augmente de $1{,}0$ m/s à chaque intervalle (vrai).\n3. **Conclure** : la vitesse change, le mouvement n'est pas uniforme ; il est rectiligne accéléré (faux).\n\n::: resultat\nVraies : le programme affiche quatre valeurs ; la vitesse augmente de $1{,}0$ m/s d'un intervalle au suivant ; la dernière valeur affichée est `5.0`.\n:::\n\n::: attention Erreur fréquente\nOublier la division par `dt` : l'écart `x[i+1] - x[i]` est une distance en mètres ; c'est en le divisant par la durée que l'on obtient une vitesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/c5_corrige.png",
+      "w": 288,
+      "h": 193
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le lancer du poids",
+   "intro": "Une épreuve en 8 questions : modèle du point, référentiel, trajectoire, vitesse, vecteur vitesse et un programme Python.",
+   "duree": 25,
+   "parties": [
+    "Le système et sa modélisation",
+    "Le référentiel",
+    "Trajectoire et chronophotographie",
+    "La vitesse",
+    "Tracer positions et vecteurs vitesse avec Python"
+   ],
+   "contexte": "Une athlète lance le poids, une boule de métal de $12$ cm de diamètre, qui retombe à environ $19$ m de distance. Une caméra fixée au sol a permis de repérer la position du centre de la boule toutes les $0{,}10$ s, à partir de la position $\\mathrm{M_0}$ où elle quitte la main (figure). On néglige l'action de l'air.\n\nLes coordonnées des premières positions, en mètres, mesurées horizontalement ($x$) et verticalement ($y$) dans le référentiel terrestre, sont :\n\n| Position | $\\mathrm{M_0}$ | $\\mathrm{M_1}$ | $\\mathrm{M_2}$ | $\\mathrm{M_3}$ |\n|---|---|---|---|---|\n| $x$ (m) | $0$ | $1{,}0$ | $2{,}0$ | $3{,}0$ |\n| $y$ (m) | $2{,}0$ | $2{,}8$ | $3{,}5$ | $4{,}1$ |",
+   "contexte_figure": {
+    "src": "/quiz/508/ex_enonce.png",
+    "w": 344,
+    "h": 179
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le modèle du point",
+     "partie": "Le système et sa modélisation",
+     "enonce": "On décrit le mouvement de la boule par celui de son seul centre. Ce modèle est raisonnable car :",
+     "choix": [
+      "le diamètre de la boule est très petit devant la distance qu'elle parcourt",
+      "la boule est lourde",
+      "la boule ne tourne pas sur elle-même",
+      "la boule se déplace lentement"
+     ],
+     "bonne": 0,
+     "explication": "1. **Comparer les dimensions** : la boule mesure $12$ cm, soit $0{,}12$ m, et parcourt environ $19$ m (figure).\n2. **Calculer le rapport** : $\\dfrac{19}{0{,}12} \\approx 160$ : la distance parcourue est environ $160$ fois plus grande que la boule.\n3. **Conclure** : la boule est petite devant sa trajectoire ; on peut la modéliser par son centre, en renonçant à décrire sa rotation.\n\n::: resultat\nLe diamètre de la boule est très petit devant la distance qu'elle parcourt.\n:::\n\n::: attention Erreur fréquente\nCroire que le modèle du point exige un objet qui ne tourne pas : la boule peut tourner sur elle-même ; le modèle ignore simplement cette rotation.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x1_corrige.png",
+      "w": 344,
+      "h": 262
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La caméra et le spectateur",
+     "partie": "Le référentiel",
+     "enonce": "Un spectateur assis dans la tribune voit la boule décrire la même trajectoire que celle enregistrée par la caméra fixée au sol.",
+     "reponse": true,
+     "explication": "1. **Repérer les référentiels** : la caméra est fixée au sol ; le spectateur assis est lui aussi immobile par rapport au sol (figure).\n2. **Comparer** : tous deux décrivent le mouvement dans le même référentiel, le référentiel terrestre.\n3. **Conclure** : la trajectoire est la même pour les deux, seul l'angle de vue change.\n\n::: resultat\nVrai : le spectateur et la caméra sont immobiles par rapport au sol ; ils observent la même trajectoire, dans le référentiel terrestre.\n:::\n\n::: attention Erreur fréquente\nConfondre le point de vue (l'endroit d'où l'on regarde) et le référentiel (l'objet par rapport auquel on repère les positions) : deux observateurs immobiles par rapport au sol utilisent le même référentiel.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x2_corrige.png",
+      "w": 296,
+      "h": 194
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La nature du mouvement",
+     "partie": "Trajectoire et chronophotographie",
+     "enonce": "D'après la chronophotographie, le mouvement de la boule dans le référentiel terrestre est :",
+     "choix": [
+      "curviligne",
+      "rectiligne uniforme",
+      "rectiligne accéléré",
+      "circulaire uniforme"
+     ],
+     "bonne": 0,
+     "explication": "1. **La forme de la trajectoire** : les positions forment une courbe qui monte puis redescend ; ce n'est ni une droite ni un cercle (figure).\n2. **Le vocabulaire** : une trajectoire qui n'est ni rectiligne ni circulaire est dite curviligne.\n3. **Les écarts** : ils ne sont pas tous égaux ; ils diminuent jusqu'au sommet puis augmentent : la vitesse varie aussi.\n\n::: resultat\nLe mouvement est curviligne.\n:::\n\n::: attention Erreur fréquente\nQualifier la trajectoire de circulaire parce qu'elle est courbe : un mouvement circulaire suit un cercle, de centre et de rayon fixes ; ici la courbure n'est pas constante.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x3_corrige.png",
+      "w": 344,
+      "h": 197
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La vitesse au départ",
+     "partie": "La vitesse",
+     "enonce": "La distance réelle entre $\\mathrm{M_0}$ et $\\mathrm{M_1}$ vaut $1{,}28$ m. Calculer la vitesse moyenne de la boule entre ces deux positions, en m/s.",
+     "nature": "nombre",
+     "reponses": [
+      "12,8"
+     ],
+     "tolerance": 0.25,
+     "unite": "m/s",
+     "placeholder": "vitesse",
+     "explication": "1. **Les données** : $\\mathrm{M_0M_1} = 1{,}28$ m, parcourue pendant $\\Delta t = 0{,}10$ s (figure).\n2. **Calculer** : $v = \\dfrac{\\mathrm{M_0M_1}}{\\Delta t} = \\dfrac{1{,}28}{0{,}10} = 12{,}8$ m/s.\n3. **Contrôler** : la boule parcourt un peu plus de $1$ m en un dixième de seconde : sa vitesse dépasse bien $10$ m/s.\n\n::: resultat\n$v = 12{,}8$ m/s.\n:::\n\n::: attention Erreur fréquente\nMultiplier par $\\Delta t$ au lieu de diviser : $1{,}28 \\times 0{,}10 = 0{,}128$, une vitesse absurde ; la vitesse est une distance divisée par une durée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x4_corrige.png",
+      "w": 230,
+      "h": 214
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "En kilomètres par heure",
+     "partie": "La vitesse",
+     "enonce": "Convertir la vitesse de $12{,}8$ m/s en km/h.",
+     "nature": "nombre",
+     "reponses": [
+      "46"
+     ],
+     "tolerance": 0.5,
+     "unite": "km/h",
+     "placeholder": "vitesse",
+     "explication": "1. **La règle** : $1$ m/s $= 3{,}6$ km/h ; pour passer des m/s aux km/h, on multiplie par $3{,}6$ (figure).\n2. **Calculer** : $12{,}8 \\times 3{,}6 \\approx 46$ km/h.\n3. **Contrôler** : en km/h, le nombre est plus grand qu'en m/s, puisqu'une heure dure $3\\,600$ s et un kilomètre vaut $1\\,000$ m.\n\n::: resultat\nEnviron $46$ km/h.\n:::\n\n::: attention Erreur fréquente\nDiviser par $3{,}6$ : on trouverait $3{,}6$ km/h, l'allure d'un marcheur ; on vérifie toujours que le résultat en km/h est plus grand que celui en m/s.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x5_corrige.png",
+      "w": 281,
+      "h": 115
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le vecteur vitesse",
+     "partie": "La vitesse",
+     "enonce": "On représente le vecteur vitesse de la boule en plusieurs positions, avec l'échelle $1$ cm pour $5$ m/s. Cocher les affirmations vraies.",
+     "choix": [
+      "Le vecteur vitesse en $\\mathrm{M_0}$ est dirigé de $\\mathrm{M_0}$ vers $\\mathrm{M_1}$.",
+      "Le vecteur vitesse garde la même direction pendant tout le lancer.",
+      "Le vecteur vitesse en $\\mathrm{M_0}$ est représenté par une flèche d'environ $2{,}6$ cm.",
+      "La vitesse de la boule est la même en tout point de la trajectoire.",
+      "Au sommet de la trajectoire, le vecteur vitesse est horizontal."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Direction et sens** : le vecteur vitesse en $\\mathrm{M_0}$ part de $\\mathrm{M_0}$ et suit le déplacement $\\overrightarrow{\\mathrm{M_0M_1}}$ (vrai) ; il est presque tangent à la trajectoire, qui est courbe : sa direction change (faux) (figure).\n2. **La longueur de la flèche** : $\\dfrac{12{,}8}{5} \\approx 2{,}6$ cm (vrai).\n3. **La norme et le sommet** : les écarts entre positions diminuent puis augmentent : la vitesse varie (faux) ; au sommet, la boule ne monte plus et ne descend pas encore : le vecteur vitesse, tangent à la trajectoire, est horizontal (vrai).\n\n::: resultat\nVraies : le vecteur vitesse en $\\mathrm{M_0}$ est dirigé vers $\\mathrm{M_1}$ ; il mesure environ $2{,}6$ cm ; au sommet, il est horizontal.\n:::\n\n::: attention Erreur fréquente\nCroire que le vecteur vitesse est nul au sommet : la boule ne monte plus, mais elle avance toujours horizontalement ; seule la partie verticale de la vitesse s'annule.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x6_corrige.png",
+      "w": 344,
+      "h": 227
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Vu d'une caméra sur rail",
+     "partie": "Le référentiel",
+     "enonce": "Une seconde caméra filme le lancer depuis un chariot qui roule sur un rail rectiligne, parallèle à la direction du lancer, à $10$ m/s par rapport au sol, dans le même sens que la boule. D'après le tableau, la boule avance de $1{,}0$ m toutes les $0{,}10$ s. Cocher les affirmations vraies.",
+     "choix": [
+      "Dans le référentiel du chariot, la boule monte puis redescend à la verticale.",
+      "Dans le référentiel du chariot, la trajectoire de la boule est rectiligne.",
+      "La trajectoire est la même courbe que celle observée par la caméra fixée au sol.",
+      "Le chariot étant en mouvement, on ne peut pas l'utiliser comme référentiel.",
+      "Le mouvement de la boule dépend du référentiel choisi."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Le mouvement horizontal** : la boule avance de $1{,}0$ m en $0{,}10$ s, soit $10$ m/s, exactement comme le chariot : par rapport au chariot, elle n'avance pas (figure).\n2. **Ce qu'il reste** : par rapport au chariot, la boule ne fait que monter puis redescendre : sa trajectoire est un segment vertical, rectiligne (vrai pour les deux premières affirmations ; faux pour « la même courbe »).\n3. **Le référentiel** : tout objet peut servir de référentiel, même en mouvement (faux) ; la trajectoire dépend du référentiel : le mouvement est relatif (vrai).\n\n::: resultat\nVraies : dans le référentiel du chariot, la boule monte puis redescend à la verticale ; sa trajectoire y est rectiligne ; le mouvement dépend du référentiel.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un référentiel doit être immobile : immobile par rapport à quoi ? Le chariot est un référentiel aussi valable que le sol ; il donne simplement une autre trajectoire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x7_corrige.png",
+      "w": 291,
+      "h": 318
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les coordonnées de la vitesse en Python",
+     "partie": "Tracer positions et vecteurs vitesse avec Python",
+     "enonce": "Le programme suivant calcule, à partir du tableau, les coordonnées $v_x$ et $v_y$ du vecteur vitesse en $\\mathrm{M_0}$, $\\mathrm{M_1}$ et $\\mathrm{M_2}$, en m/s.\n\n```python\ndt = 0.10\nx = [0, 1.0, 2.0, 3.0]\ny = [2.0, 2.8, 3.5, 4.1]\nfor i in range(3):\n    vx = (x[i+1] - x[i]) / dt\n    vy = (y[i+1] - y[i]) / dt\n    print(round(vx), round(vy))\n```\n\nCocher les affirmations vraies.",
+     "choix": [
+      "La coordonnée `vx` vaut $10$ m/s à chaque ligne.",
+      "La coordonnée `vy` diminue : la boule monte de moins en moins vite.",
+      "Le vecteur vitesse est constant pendant ces trois intervalles.",
+      "La deuxième ligne affichée est `10 7`.",
+      "Le programme affiche quatre lignes, une par position."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Les affichages** : `10 8`, puis `10 7` (vrai), puis `10 6` : trois lignes, une par intervalle entre deux positions, pas quatre (faux) (figure).\n2. **La coordonnée horizontale** : `vx` vaut $10$ m/s à chaque fois (vrai) ; la coordonnée verticale `vy` passe de $8$ à $7$ puis à $6$ m/s : la boule monte de moins en moins vite (vrai).\n3. **Le vecteur vitesse** : une de ses coordonnées change, il n'est donc pas constant (faux).\n\n::: resultat\nVraies : `vx` vaut $10$ m/s à chaque ligne ; `vy` diminue, la boule monte de moins en moins vite ; la deuxième ligne affichée est `10 7`.\n:::\n\n::: attention Erreur fréquente\nCroire que la boucle tourne autant de fois qu'il y a de positions : quatre positions ne délimitent que trois intervalles, donc trois vecteurs vitesse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/508/x8_corrige.png",
+      "w": 312,
+      "h": 168
+     }
+    }
+   ]
+  }
+ ]
+}

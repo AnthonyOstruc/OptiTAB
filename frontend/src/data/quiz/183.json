@@ -1,0 +1,549 @@
+{
+ "notion": 183,
+ "titre": "Probabilités conditionnelles et indépendance",
+ "parties": [
+  "Probabilité conditionnelle",
+  "Arbres pondérés",
+  "Partition et probabilités totales",
+  "Inverser un conditionnement : les tests",
+  "Indépendance de deux événements",
+  "Succession de deux épreuves indépendantes",
+  "Simulation en Python",
+  "Répétition d’épreuves de Bernoulli"
+ ],
+ "quiz": [
+  {
+   "titre": "Probabilité conditionnelle, arbres et probabilités totales",
+   "intro": "Tableau croisé, traduire une phrase, chemin d'un arbre, partition et probabilités totales, règles des arbres.",
+   "duree": 8,
+   "parties": [
+    "Probabilité conditionnelle",
+    "Arbres pondérés",
+    "Partition et probabilités totales"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Tableau croisé",
+     "partie": "Probabilité conditionnelle",
+     "enonce": "Une médiathèque compte $300$ inscrits, adultes ($A$) ou jeunes ($J$) ; $L$ : « l'inscrit emprunte des bandes dessinées ».\n\n| | $L$ | $\\overline{L}$ | Total |\n|---|---|---|---|\n| $A$ | $54$ | $126$ | $180$ |\n| $J$ | $66$ | $54$ | $120$ |\n| Total | $120$ | $180$ | $300$ |\n\nOn choisit un inscrit au hasard. La probabilité qu'un adulte emprunte des bandes dessinées est $P_A(L) = \\dfrac{54}{120} = 0{,}45$.",
+     "reponse": false,
+     "explication": "1. **La condition** : « un adulte » : on se place **parmi les adultes**, on ne lit que la ligne $A$ (figure).\n2. **Calcul** : $P_A(L) = \\dfrac{\\text{effectif de } A \\cap L}{\\text{effectif de } A}$ $= \\dfrac{54}{180} = 0{,}3$.\n3. **Le nombre $\\dfrac{54}{120}$** : on a divisé par le total de la colonne $L$ ; c'est $P_L(A) = 0{,}45$, la proportion d'adultes parmi les emprunteurs de bandes dessinées.\n\n::: resultat\nFaux : $P_A(L) = \\dfrac{54}{180} = 0{,}3$ ; le nombre $\\dfrac{54}{120} = 0{,}45$ est $P_L(A)$.\n:::\n\n::: attention Erreur fréquente\nDiviser par le mauvais total : pour $P_A(L)$, le dénominateur est l'effectif de la condition $A$, ici $180$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/a1_corrige.png",
+      "w": 380,
+      "h": 188
+     }
+    },
+    {
+     "id": "a2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Traduire une phrase",
+     "partie": "Probabilité conditionnelle",
+     "enonce": "Dans un magasin, « parmi les clients qui paient par carte, $70\\,\\%$ possèdent la carte de fidélité ». On note $C$ : « le client paie par carte » et $F$ : « le client possède la carte de fidélité ». Cette phrase signifie :",
+     "choix": [
+      "$P_C(F) = 0{,}7$",
+      "$P_F(C) = 0{,}7$",
+      "$P(C \\cap F) = 0{,}7$",
+      "$P(F) = 0{,}7$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le mot « parmi »** : il annonce une probabilité conditionnelle ; la condition est ce qui suit « parmi » : les clients qui paient par carte ($C$).\n2. **Ce que l'on mesure** : posséder la carte de fidélité ($F$).\n3. **Notation** : $P_C(F) = 0{,}7$ ; dans un arbre, c'est le poids de la branche qui va de $C$ à $F$ (figure).\n\n::: resultat\n$P_C(F) = 0{,}7$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $P(C \\cap F) = 0{,}7$ : « parmi » n'est pas « et ». $P(C \\cap F)$ serait la proportion, parmi **tous** les clients, de ceux qui paient par carte et ont la carte de fidélité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/a2_corrige.png",
+      "w": 344,
+      "h": 180
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Probabilité d'un chemin",
+     "partie": "Arbres pondérés",
+     "enonce": "On considère l'arbre pondéré de la figure. Calculer $P(\\overline{A} \\cap B)$.",
+     "figure": {
+      "src": "/quiz/183/a3_enonce.png",
+      "w": 209,
+      "h": 126
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0,33"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Règle des nœuds** : les branches issues d'un même nœud ont une somme égale à $1$ : $P(\\overline{A}) = 1 - 0{,}45 = 0{,}55$.\n2. **Le chemin** : l'événement $\\overline{A} \\cap B$ correspond au chemin $\\overline{A} \\to B$ (figure).\n3. **Produit** : $P(\\overline{A} \\cap B) = P(\\overline{A}) \\times P_{\\overline{A}}(B)$ $= 0{,}55 \\times 0{,}6 = 0{,}33$.\n\n::: resultat\n$P(\\overline{A} \\cap B) = 0{,}33$.\n:::\n\n::: attention Erreur fréquente\nMultiplier $0{,}6$ par $0{,}45$, le poids de la branche $A$ (on trouve $0{,}27$) : le chemin passe par $\\overline{A}$, de probabilité $0{,}55$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/a3_corrige.png",
+      "w": 242,
+      "h": 182
+     }
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Probabilités totales",
+     "partie": "Partition et probabilités totales",
+     "enonce": "Une entreprise achète ses pièces à trois fournisseurs : $50\\,\\%$ chez $F_1$, $30\\,\\%$ chez $F_2$ et $20\\,\\%$ chez $F_3$. Les proportions de pièces défectueuses sont $1\\,\\%$ chez $F_1$, $2\\,\\%$ chez $F_2$ et $5\\,\\%$ chez $F_3$. On choisit une pièce au hasard ; $D$ : « la pièce est défectueuse ». Remettre dans l'ordre le calcul de $P(D)$.",
+     "etapes": [
+      "Remarquer que $F_1$, $F_2$ et $F_3$ forment une partition de l'univers",
+      "Écrire la formule des probabilités totales : $P(D)$ $= P(F_1 \\cap D) + P(F_2 \\cap D) + P(F_3 \\cap D)$",
+      "Calculer chaque chemin : $0{,}5 \\times 0{,}01 = 0{,}005$ ; $0{,}3 \\times 0{,}02 = 0{,}006$ ; $0{,}2 \\times 0{,}05 = 0{,}01$",
+      "Ajouter : $P(D) = 0{,}005 + 0{,}006 + 0{,}01$ $= 0{,}021$"
+     ],
+     "explication": "1. **Partition** : chaque pièce vient d'un et d'un seul fournisseur : $F_1$, $F_2$, $F_3$ forment une partition de l'univers.\n2. **Formule** : $P(D)$ est la somme des probabilités des trois chemins qui mènent à $D$ (figure).\n3. **Chemins** : $P(F_1 \\cap D) = 0{,}5 \\times 0{,}01 = 0{,}005$ ; $P(F_2 \\cap D) = 0{,}3 \\times 0{,}02 = 0{,}006$ ; $P(F_3 \\cap D) = 0{,}2 \\times 0{,}05 = 0{,}01$.\n4. **Somme** : $P(D) = 0{,}021$, soit $2{,}1\\,\\%$ de pièces défectueuses.\n\n::: resultat\nOrdre : partition → formule des probabilités totales → trois chemins → $P(D) = 0{,}021$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne des trois taux, $\\dfrac{1 + 2 + 5}{3} \\approx 2{,}7\\,\\%$ : les fournisseurs n'ont pas le même poids, chaque taux doit être multiplié par la part de son fournisseur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/a4_corrige.png",
+      "w": 260,
+      "h": 230
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Règles des arbres",
+     "partie": "Arbres pondérés",
+     "enonce": "Un jeu : on choisit l'urne $U_1$ avec la probabilité $0{,}4$, sinon l'urne $U_2$. Avec $U_1$, on gagne ($G$) avec la probabilité $0{,}5$ ; avec $U_2$, avec la probabilité $0{,}25$. Cocher les affirmations justes.",
+     "choix": [
+      "$P(G) = 0{,}35$",
+      "$P_{U_1}(G) = 0{,}2$",
+      "$P(U_2 \\cap \\overline{G}) = 0{,}45$",
+      "Les probabilités des quatre chemins de l'arbre ont pour somme $1$",
+      "$P(G) = 0{,}5 + 0{,}25 = 0{,}75$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Chemins vers $G$** : $P(U_1 \\cap G) = 0{,}4 \\times 0{,}5 = 0{,}2$ et $P(U_2 \\cap G) = 0{,}6 \\times 0{,}25 = 0{,}15$ (figure).\n2. **Probabilités totales** : $P(G) = 0{,}2 + 0{,}15 = 0{,}35$ : juste. Additionner les poids $0{,}5$ et $0{,}25$ n'a pas de sens : faux.\n3. **Branche et chemin** : $P_{U_1}(G) = 0{,}5$ est le poids de la branche ; $0{,}2$ est la probabilité du chemin $P(U_1 \\cap G)$ : faux.\n4. **Chemin $U_2 \\to \\overline{G}$** : $0{,}6 \\times 0{,}75 = 0{,}45$ : juste. Les quatre chemins, $0{,}2 + 0{,}2 + 0{,}15 + 0{,}45 = 1$ : juste.\n\n::: resultat\nAffirmations justes : $P(G) = 0{,}35$ ; $P(U_2 \\cap \\overline{G}) = 0{,}45$ ; somme des chemins égale à $1$.\n:::\n\n::: attention Erreur fréquente\nAjouter les poids des branches de second niveau ($0{,}5 + 0{,}25$) : on additionne des **chemins**, c'est-à-dire des produits, et non des probabilités conditionnelles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/a5_corrige.png",
+      "w": 272,
+      "h": 179
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Inverser un conditionnement, indépendance",
+   "intro": "Indépendance, indépendants ou incompatibles, filtre anti-spam, réunion d'événements indépendants.",
+   "duree": 8,
+   "parties": [
+    "Inverser un conditionnement : les tests",
+    "Indépendance de deux événements"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Indépendance",
+     "partie": "Indépendance de deux événements",
+     "enonce": "On sait que $P(A) = 0{,}4$ et que $P_A(B) = P(B) = 0{,}7$. Les événements $A$ et $B$ sont indépendants.",
+     "reponse": true,
+     "explication": "1. **Intersection** : $P(A \\cap B) = P(A) \\times P_A(B)$ $= 0{,}4 \\times 0{,}7 = 0{,}28$.\n2. **Produit** : $P(A) \\times P(B) = 0{,}4 \\times 0{,}7 = 0{,}28$.\n3. **Conclusion** : $P(A \\cap B) = P(A) \\times P(B)$, donc $A$ et $B$ sont indépendants. Savoir que $A$ est réalisé ne change pas la probabilité de $B$ : dans l'arbre, les deux branches qui mènent à $B$ portent le même poids $0{,}7$ (figure).\n\n::: resultat\nVrai : $P(A \\cap B) = 0{,}28 = P(A) \\times P(B)$.\n:::\n\n::: attention Erreur fréquente\nPenser que des événements indépendants ne peuvent pas se produire ensemble : c'est la définition d'événements **incompatibles**. Ici $P(A \\cap B) = 0{,}28 \\neq 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/b1_corrige.png",
+      "w": 295,
+      "h": 180
+     }
+    },
+    {
+     "id": "b2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Indépendants ou incompatibles",
+     "partie": "Indépendance de deux événements",
+     "enonce": "On lance un dé équilibré à $12$ faces numérotées de $1$ à $12$. $A$ : « le nombre est pair » ; $B$ : « le nombre est un multiple de $3$ ». Les événements $A$ et $B$ sont :",
+     "choix": [
+      "indépendants, mais pas incompatibles",
+      "incompatibles",
+      "ni indépendants ni incompatibles",
+      "indépendants et incompatibles"
+     ],
+     "bonne": 0,
+     "explication": "1. **Probabilités** : $P(A) = \\dfrac{6}{12} = \\dfrac{1}{2}$ ; $B = \\{3\\,;6\\,;9\\,;12\\}$, donc $P(B) = \\dfrac{4}{12} = \\dfrac{1}{3}$.\n2. **Intersection** : $A \\cap B = \\{6\\,;12\\}$ (figure), donc $P(A \\cap B) = \\dfrac{2}{12} = \\dfrac{1}{6}$.\n3. **Indépendance** : $P(A) \\times P(B) = \\dfrac{1}{2} \\times \\dfrac{1}{3} = \\dfrac{1}{6}$ $= P(A \\cap B)$ : $A$ et $B$ sont indépendants.\n4. **Incompatibilité** : $A \\cap B$ n'est pas vide, donc $A$ et $B$ ne sont pas incompatibles.\n\n::: resultat\n$A$ et $B$ sont indépendants, mais pas incompatibles.\n:::\n\n::: attention Erreur fréquente\nConfondre les deux notions : **incompatibles** signifie $A \\cap B = \\varnothing$ ; **indépendants** signifie $P(A \\cap B) = P(A) \\times P(B)$. Deux événements incompatibles de probabilités non nulles ne sont jamais indépendants.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/b2_corrige.png",
+      "w": 244,
+      "h": 218
+     }
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Inverser un conditionnement",
+     "partie": "Inverser un conditionnement : les tests",
+     "enonce": "Sur une messagerie, $20\\,\\%$ des courriels reçus sont des spams ($S$). Le filtre classe en « indésirables » ($I$) $90\\,\\%$ des spams et $5\\,\\%$ des autres courriels. Remettre dans l'ordre le calcul de la probabilité qu'un courriel classé indésirable soit un spam.",
+     "etapes": [
+      "Construire l'arbre : $P(S) = 0{,}2$, $P_S(I) = 0{,}9$ et $P_{\\overline{S}}(I) = 0{,}05$",
+      "Calculer le chemin : $P(S \\cap I) = 0{,}2 \\times 0{,}9 = 0{,}18$",
+      "Probabilités totales : $P(I) = 0{,}18 + 0{,}8 \\times 0{,}05 = 0{,}22$",
+      "Conclure : $P_I(S) = \\dfrac{0{,}18}{0{,}22} = \\dfrac{9}{11} \\approx 0{,}818$"
+     ],
+     "explication": "1. **Arbre** : premier niveau $S$ ($0{,}2$) et $\\overline{S}$ ($0{,}8$) ; second niveau $P_S(I) = 0{,}9$ et $P_{\\overline{S}}(I) = 0{,}05$ (figure).\n2. **Chemin** : $P(S \\cap I) = 0{,}2 \\times 0{,}9 = 0{,}18$.\n3. **Probabilités totales** : $P(I) = P(S \\cap I) + P(\\overline{S} \\cap I)$ $= 0{,}18 + 0{,}04 = 0{,}22$.\n4. **Inversion** : $P_I(S) = \\dfrac{P(S \\cap I)}{P(I)} = \\dfrac{0{,}18}{0{,}22}$ $= \\dfrac{9}{11} \\approx 0{,}818$.\n\n::: resultat\nOrdre : arbre → $P(S \\cap I) = 0{,}18$ → $P(I) = 0{,}22$ → $P_I(S) = \\dfrac{9}{11} \\approx 0{,}818$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}9$ : c'est $P_S(I)$, la probabilité qu'un spam soit classé ; la question porte sur $P_I(S)$, la probabilité qu'un courriel classé soit un spam.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/b3_corrige.png",
+      "w": 242,
+      "h": 180
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Indépendance et réunion",
+     "partie": "Indépendance de deux événements",
+     "enonce": "Les événements $A$ et $B$ sont indépendants, avec $P(A) = 0{,}3$ et $P(B) = 0{,}8$. Calculer $P(A \\cup B)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,86"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Indépendance** : $P(A \\cap B) = P(A) \\times P(B)$ $= 0{,}3 \\times 0{,}8 = 0{,}24$.\n2. **Réunion** : $P(A \\cup B)$ $= P(A) + P(B) - P(A \\cap B)$ $= 0{,}3 + 0{,}8 - 0{,}24 = 0{,}86$.\n3. **Contrôle par le contraire** : $\\overline{A}$ et $\\overline{B}$ sont aussi indépendants, donc $P(\\overline{A} \\cap \\overline{B}) = 0{,}7 \\times 0{,}2 = 0{,}14$ et $P(A \\cup B) = 1 - 0{,}14 = 0{,}86$ (figure).\n\n::: resultat\n$P(A \\cup B) = 0{,}86$.\n:::\n\n::: attention Erreur fréquente\nAjouter $P(A) + P(B) = 1{,}1$ : une probabilité ne dépasse jamais $1$ ; on a compté deux fois les issues de $A \\cap B$, il faut retrancher $P(A \\cap B) = 0{,}24$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/b4_corrige.png",
+      "w": 330,
+      "h": 212
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Interpréter un test",
+     "partie": "Inverser un conditionnement : les tests",
+     "enonce": "On reprend le filtre anti-spam de la question 3 ($20\\,\\%$ de spams ; $90\\,\\%$ des spams et $5\\,\\%$ des autres courriels classés indésirables). Cocher les affirmations justes.",
+     "choix": [
+      "$P_S(I) = 0{,}9$",
+      "$P_I(S) = 0{,}9$",
+      "$P(I) = 0{,}22$",
+      "Environ $18\\,\\%$ des courriels classés indésirables ne sont pas des spams",
+      "Un courriel qui n'est pas un spam est classé indésirable avec la probabilité $0{,}95$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Données** : $P_S(I) = 0{,}9$ (juste) et $P_{\\overline{S}}(I) = 0{,}05$, et non $0{,}95$ (faux).\n2. **Probabilités totales** : $P(I) = 0{,}2 \\times 0{,}9 + 0{,}8 \\times 0{,}05$ $= 0{,}22$ : juste.\n3. **Inversion** : $P_I(S) = \\dfrac{0{,}18}{0{,}22} = \\dfrac{9}{11} \\approx 0{,}818$, et non $0{,}9$ : faux.\n4. **Sur $100$ courriels** : $22$ sont classés indésirables, dont $18$ spams et $4$ courriels normaux (figure) ; $\\dfrac{4}{22} = \\dfrac{2}{11} \\approx 0{,}182$, soit environ $18\\,\\%$ : juste.\n\n::: resultat\nAffirmations justes : $P_S(I) = 0{,}9$ ; $P(I) = 0{,}22$ ; environ $18\\,\\%$ des courriels classés ne sont pas des spams.\n:::\n\n::: attention Erreur fréquente\nConfondre $P_S(I)$ et $P_I(S)$ (« inversion du conditionnement ») : la fiabilité du filtre sur les spams ($0{,}9$) n'est pas la probabilité qu'un courriel classé soit un spam ($\\approx 0{,}818$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/b5_corrige.png",
+      "w": 336,
+      "h": 366
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Épreuves indépendantes, simulation et Bernoulli",
+   "intro": "Tirages sans remise, deux épreuves indépendantes, lire une simulation Python, répétition d'épreuves de Bernoulli.",
+   "duree": 8,
+   "parties": [
+    "Succession de deux épreuves indépendantes",
+    "Simulation en Python",
+    "Répétition d’épreuves de Bernoulli"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Tirages sans remise",
+     "partie": "Succession de deux épreuves indépendantes",
+     "enonce": "Une urne contient $4$ boules vertes et $2$ boules jaunes. On tire une boule, on ne la remet **pas**, puis on tire une seconde boule. Les deux tirages sont des épreuves indépendantes.",
+     "reponse": false,
+     "explication": "1. **Premier tirage** : $P(V_1) = \\dfrac{4}{6} = \\dfrac{2}{3}$ et $P(J_1) = \\dfrac{2}{6} = \\dfrac{1}{3}$.\n2. **Second tirage** : si la première boule est verte, il reste $3$ vertes sur $5$ boules : $P_{V_1}(V_2) = \\dfrac{3}{5}$ ; si elle est jaune, il reste $4$ vertes sur $5$ : $P_{J_1}(V_2) = \\dfrac{4}{5}$ (figure).\n3. **Conclusion** : la probabilité d'obtenir une verte au second tirage dépend du résultat du premier : les deux tirages ne sont pas indépendants.\n\n::: resultat\nFaux : sans remise, $P_{V_1}(V_2) = \\dfrac{3}{5}$ et $P_{J_1}(V_2) = \\dfrac{4}{5}$ sont différents.\n:::\n\n::: attention Erreur fréquente\nOublier que la composition de l'urne change sans remise : ce n'est qu'**avec** remise que les branches du second niveau portent les mêmes probabilités.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/c1_corrige.png",
+      "w": 230,
+      "h": 182
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Deux épreuves indépendantes",
+     "partie": "Succession de deux épreuves indépendantes",
+     "enonce": "Un QCM comporte deux questions ; chacune propose $4$ réponses dont une seule est juste. Un élève répond au hasard aux deux questions, indépendamment. Quelle est la probabilité qu'il ait exactement une bonne réponse ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,375"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Une question** : une bonne réponse sur $4$ : $P(\\text{juste}) = \\dfrac{1}{4}$ et $P(\\text{faux}) = \\dfrac{3}{4}$.\n2. **Deux épreuves indépendantes** : on multiplie. « Juste puis faux » : $\\dfrac{1}{4} \\times \\dfrac{3}{4} = \\dfrac{3}{16}$ ; « faux puis juste » : $\\dfrac{3}{4} \\times \\dfrac{1}{4} = \\dfrac{3}{16}$ (figure).\n3. **Exactement une bonne réponse** : ces deux issues, d'où $\\dfrac{3}{16} + \\dfrac{3}{16} = \\dfrac{6}{16} = \\dfrac{3}{8} = 0{,}375$.\n\n::: resultat\nLa probabilité vaut $\\dfrac{3}{8} = 0{,}375$.\n:::\n\n::: attention Erreur fréquente\nOublier l'une des deux issues : la bonne réponse peut être à la première **ou** à la seconde question ; avec une seule issue, on trouve $\\dfrac{3}{16} = 0{,}1875$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/c2_corrige.png",
+      "w": 330,
+      "h": 159
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Lire une simulation",
+     "partie": "Simulation en Python",
+     "enonce": "On considère la fonction suivante :\n\n```python\nfrom random import random\n\ndef essai():\n    a = random() < 0.3\n    b = random() < 0.5\n    return a and b\n```\n\nLa fonction `essai()` renvoie `True` avec la probabilité :",
+     "choix": [
+      "$0{,}15$",
+      "$0{,}8$",
+      "$0{,}65$",
+      "$0{,}3$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Chaque test** : `random() < 0.3` est vrai avec la probabilité $0{,}3$, et `random() < 0.5` avec la probabilité $0{,}5$.\n2. **Deux tirages indépendants** : les deux appels à `random()` sont indépendants ; `a and b` est vrai quand les deux tests le sont : $0{,}3 \\times 0{,}5 = 0{,}15$.\n3. **Image** : le couple des deux nombres tirés est un point du carré de côté $1$ ; `a and b` est vrai quand ce point tombe dans le rectangle de côtés $0{,}3$ et $0{,}5$, d'aire $0{,}15$ (figure).\n\n::: resultat\n`essai()` renvoie `True` avec la probabilité $0{,}3 \\times 0{,}5 = 0{,}15$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les probabilités ($0{,}8$) : `and` correspond à l'intersection, donc au produit pour des épreuves indépendantes ; $0{,}65 = 0{,}3 + 0{,}5 - 0{,}15$ serait la probabilité de `a or b`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/c3_corrige.png",
+      "w": 304,
+      "h": 268
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Arbre de Bernoulli",
+     "partie": "Répétition d’épreuves de Bernoulli",
+     "enonce": "Un archer atteint la cible avec la probabilité $0{,}4$ à chaque tir, indépendamment des autres tirs. Il tire $3$ fois. Associer chaque événement à sa probabilité.",
+     "gauche": [
+      "Les trois tirs atteignent la cible",
+      "Aucun tir n'atteint la cible",
+      "Exactement un tir atteint la cible",
+      "Au moins un tir atteint la cible"
+     ],
+     "droite": [
+      "$0{,}064$",
+      "$0{,}216$",
+      "$0{,}432$",
+      "$0{,}784$"
+     ],
+     "explication": "1. **Arbre** : $3$ niveaux et $2^3 = 8$ chemins ; à chaque tir, succès $S$ ($0{,}4$) ou échec $E$ ($0{,}6$) (figure).\n2. **Trois succès** : un seul chemin, $0{,}4^3 = 0{,}064$. **Aucun succès** : $0{,}6^3 = 0{,}216$.\n3. **Exactement un succès** : trois chemins ($SEE$, $ESE$, $EES$), chacun de probabilité $0{,}4 \\times 0{,}6^2 = 0{,}144$, d'où $3 \\times 0{,}144 = 0{,}432$.\n4. **Au moins un succès** : contraire de « aucun succès » : $1 - 0{,}216 = 0{,}784$.\n\n::: resultat\nTrois succès → $0{,}064$ ; aucun → $0{,}216$ ; exactement un → $0{,}432$ ; au moins un → $0{,}784$.\n:::\n\n::: attention Erreur fréquente\nNe compter qu'un chemin pour « exactement un succès » ($0{,}144$) : le tir réussi peut être le premier, le deuxième ou le troisième.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/c4_corrige.png",
+      "w": 322,
+      "h": 258
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Au moins un succès",
+     "partie": "Répétition d’épreuves de Bernoulli",
+     "enonce": "Un lot contient $4$ ampoules ; chacune est défectueuse avec la probabilité $0{,}1$, indépendamment des autres. Cocher les affirmations justes.",
+     "choix": [
+      "La probabilité qu'aucune ampoule ne soit défectueuse est $0{,}9^4 \\approx 0{,}656$",
+      "La probabilité qu'au moins une ampoule soit défectueuse est environ $0{,}344$",
+      "La probabilité qu'au moins une ampoule soit défectueuse est $4 \\times 0{,}1 = 0{,}4$",
+      "La probabilité qu'exactement une ampoule soit défectueuse est $0{,}1 \\times 0{,}9^3$",
+      "L'arbre de la situation compte $16$ chemins"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Épreuve de Bernoulli** : chaque ampoule est « défectueuse » (probabilité $0{,}1$) ou non ($0{,}9$) ; $4$ répétitions indépendantes, d'où un arbre à $2^4 = 16$ chemins : juste.\n2. **Aucune défectueuse** : $0{,}9^4 = 0{,}6561 \\approx 0{,}656$ : juste.\n3. **Au moins une** : contraire de « aucune » : $1 - 0{,}6561 = 0{,}3439 \\approx 0{,}344$ (figure) : juste ; $4 \\times 0{,}1 = 0{,}4$ est faux.\n4. **Exactement une** : $4$ chemins (l'ampoule défectueuse est la 1re, la 2e, la 3e ou la 4e), d'où $4 \\times 0{,}1 \\times 0{,}9^3 = 0{,}2916$ : l'affirmation avec un seul chemin est fausse.\n\n::: resultat\nAffirmations justes : aucune défectueuse $\\approx 0{,}656$ ; au moins une $\\approx 0{,}344$ ; $16$ chemins.\n:::\n\n::: attention Erreur fréquente\nMultiplier $0{,}1$ par le nombre d'ampoules pour « au moins une » : on compterait plusieurs fois les cas à deux ampoules défectueuses ou plus ; on passe par le contraire, $1 - 0{,}9^4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/c5_corrige.png",
+      "w": 344,
+      "h": 154
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les vélos à l'atelier",
+   "intro": "Une épreuve en 8 questions : traduire, arbre, probabilités totales, inversion, indépendance, simulation et répétition d'épreuves.",
+   "duree": 30,
+   "parties": [
+    "Probabilité conditionnelle",
+    "Arbres pondérés",
+    "Partition et probabilités totales",
+    "Inverser un conditionnement : les tests",
+    "Indépendance de deux événements",
+    "Simulation en Python",
+    "Répétition d’épreuves de Bernoulli"
+   ],
+   "contexte": "Un magasin vend des vélos électriques et des vélos classiques : $40\\,\\%$ des vélos vendus sont électriques. Parmi les vélos électriques, $15\\,\\%$ reviennent à l'atelier pour une réparation dans l'année ; parmi les vélos classiques, $5\\,\\%$.\n\nOn choisit au hasard un vélo vendu. On note $E$ : « le vélo est électrique » et $R$ : « le vélo revient à l'atelier dans l'année ». La figure donne la forme de l'arbre pondéré, à compléter.",
+   "contexte_figure": {
+    "src": "/quiz/183/ex_enonce.png",
+    "w": 210,
+    "h": 124
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Traduire l'énoncé",
+     "partie": "Probabilité conditionnelle",
+     "enonce": "Le nombre $0{,}15$ de l'énoncé est égal à :",
+     "choix": [
+      "$P_E(R)$",
+      "$P(E \\cap R)$",
+      "$P_R(E)$",
+      "$P(R)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La phrase** : « **parmi** les vélos électriques, $15\\,\\%$ reviennent à l'atelier ».\n2. **La condition** : ce qui suit « parmi » : le vélo est électrique ($E$) ; on mesure le retour à l'atelier ($R$).\n3. **Notation** : $P_E(R) = 0{,}15$, poids de la branche qui va de $E$ à $R$ (figure).\n\n::: resultat\n$0{,}15 = P_E(R)$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $P(E \\cap R) = 0{,}15$ : ce serait la proportion, parmi **tous** les vélos, de ceux qui sont électriques et reviennent ; elle vaut $0{,}4 \\times 0{,}15 = 0{,}06$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x1_corrige.png",
+      "w": 380,
+      "h": 180
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Probabilité d'un chemin",
+     "partie": "Arbres pondérés",
+     "enonce": "Calculer $P(E \\cap R)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,06"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Le chemin** : $E \\cap R$ correspond au chemin $E \\to R$ de l'arbre (figure).\n2. **Produit** : $P(E \\cap R) = P(E) \\times P_E(R)$ $= 0{,}4 \\times 0{,}15 = 0{,}06$.\n3. **Interprétation** : $6\\,\\%$ des vélos vendus sont des vélos électriques qui reviennent à l'atelier.\n\n::: resultat\n$P(E \\cap R) = 0{,}06$.\n:::\n\n::: attention Erreur fréquente\nAjouter les poids des branches ($0{,}4 + 0{,}15 = 0{,}55$) : la probabilité d'un chemin est le **produit** des probabilités de ses branches.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x2_corrige.png",
+      "w": 242,
+      "h": 156
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Probabilités totales",
+     "partie": "Partition et probabilités totales",
+     "enonce": "La probabilité qu'un vélo vendu revienne à l'atelier dans l'année est :",
+     "choix": [
+      "$0{,}09$",
+      "$0{,}2$",
+      "$0{,}06$",
+      "$0{,}1$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Partition** : un vélo est électrique ou classique : $E$ et $\\overline{E}$ forment une partition.\n2. **Les deux chemins vers $R$** : $P(E \\cap R) = 0{,}06$ et $P(\\overline{E} \\cap R) = 0{,}6 \\times 0{,}05 = 0{,}03$ (figure).\n3. **Probabilités totales** : $P(R) = 0{,}06 + 0{,}03 = 0{,}09$.\n\n::: resultat\n$P(R) = 0{,}09$ : $9\\,\\%$ des vélos vendus reviennent à l'atelier.\n:::\n\n::: attention Erreur fréquente\nAjouter les deux taux ($0{,}15 + 0{,}05 = 0{,}2$) ou en faire la moyenne ($0{,}1$) : il y a moins de vélos électriques ($40\\,\\%$) que de classiques ($60\\,\\%$) ; chaque taux est pondéré par sa part.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x3_corrige.png",
+      "w": 242,
+      "h": 156
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Inverser le conditionnement",
+     "partie": "Inverser un conditionnement : les tests",
+     "enonce": "Un vélo revient à l'atelier. Quelle est la probabilité que ce soit un vélo électrique ? Donner la valeur exacte.",
+     "nature": "nombre",
+     "reponses": [
+      "2/3"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Ce que l'on cherche** : on **sait** que le vélo revient : c'est $P_R(E)$.\n2. **Formule** : $P_R(E) = \\dfrac{P(E \\cap R)}{P(R)} = \\dfrac{0{,}06}{0{,}09}$.\n3. **Valeur exacte** : $\\dfrac{0{,}06}{0{,}09} = \\dfrac{6}{9} = \\dfrac{2}{3}$. Sur $100$ vélos vendus, $9$ reviennent à l'atelier, dont $6$ électriques (figure).\n\n::: resultat\n$P_R(E) = \\dfrac{2}{3}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}15$, c'est-à-dire $P_E(R)$ : on inverse le conditionnement ; ici, la condition est « le vélo revient », donc on divise par $P(R)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x4_corrige.png",
+      "w": 348,
+      "h": 366
+     }
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Indépendance",
+     "partie": "Indépendance de deux événements",
+     "enonce": "Les événements $E$ et $R$ sont indépendants.",
+     "reponse": false,
+     "explication": "1. **Le produit** : $P(E) \\times P(R) = 0{,}4 \\times 0{,}09 = 0{,}036$.\n2. **L'intersection** : $P(E \\cap R) = 0{,}06$ (question 2).\n3. **Conclusion** : $0{,}06 \\neq 0{,}036$ : $E$ et $R$ ne sont pas indépendants. Autre lecture : $P_E(R) = 0{,}15$ est différent de $P(R) = 0{,}09$ ; les vélos électriques reviennent plus souvent (figure).\n\n::: resultat\nFaux : $P(E \\cap R) = 0{,}06$ $\\neq P(E) \\times P(R) = 0{,}036$.\n:::\n\n::: attention Erreur fréquente\nConclure « indépendants » parce que les deux événements peuvent se produire ensemble : il faut comparer $P(E \\cap R)$ et $P(E) \\times P(R)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x5_corrige.png",
+      "w": 258,
+      "h": 170
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Compléter une simulation",
+     "partie": "Simulation en Python",
+     "enonce": "On veut simuler le choix d'un vélo vendu :\n\n```python\nfrom random import random\n\ndef velo():\n    e = random() < 0.4\n    if e:\n        r = random() < 0.15\n    else:\n        r = random() < ...\n    return e, r\n```\n\nPar quel nombre faut-il remplacer les points de suspension ?",
+     "choix": [
+      "`0.05`",
+      "`0.95`",
+      "`0.6`",
+      "`0.85`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Premier niveau** : `e = random() < 0.4` est vrai avec la probabilité $0{,}4 = P(E)$.\n2. **Branche $E$** : `r = random() < 0.15` simule $P_E(R) = 0{,}15$.\n3. **Branche $\\overline{E}$** : le vélo est classique ; il revient avec la probabilité $P_{\\overline{E}}(R) = 0{,}05$, d'où `random() < 0.05`. Sur $100\\,000$ vélos simulés, la fréquence des retours est proche de $0{,}09$.\n\n::: resultat\nIl faut écrire `r = random() < 0.05`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `0.95`, la probabilité qu'un vélo classique **ne** revienne **pas** : le test `random() < p` est vrai avec la probabilité $p$ ; il faut donc la probabilité du retour.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Au moins un retour",
+     "partie": "Répétition d’épreuves de Bernoulli",
+     "enonce": "Un client achète $3$ vélos électriques ; chacun revient à l'atelier avec la probabilité $0{,}15$, indépendamment des autres. Quelle est la probabilité qu'au moins un des trois revienne à l'atelier ? Arrondir au millième.",
+     "nature": "nombre",
+     "reponses": [
+      "0,386"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.0005,
+     "explication": "1. **Bernoulli** : pour chaque vélo, succès « il revient » de probabilité $0{,}15$ ; $3$ répétitions indépendantes.\n2. **Événement contraire** : « au moins un revient » a pour contraire « aucun ne revient », de probabilité $0{,}85^3 = 0{,}614125$ (figure).\n3. **Conclusion** : $1 - 0{,}85^3 = 0{,}385875 \\approx 0{,}386$.\n\n::: resultat\nLa probabilité vaut $1 - 0{,}85^3 \\approx 0{,}386$.\n:::\n\n::: attention Erreur fréquente\nCalculer $3 \\times 0{,}15 = 0{,}45$ : on compterait plusieurs fois les cas où deux ou trois vélos reviennent ; on passe par l'événement contraire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x7_corrige.png",
+      "w": 268,
+      "h": 130
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Interpréter les résultats",
+     "partie": "Inverser un conditionnement : les tests",
+     "enonce": "Cocher les affirmations justes.",
+     "choix": [
+      "Parmi les vélos qui reviennent à l'atelier, deux sur trois sont électriques",
+      "Un vélo électrique a deux chances sur trois de revenir à l'atelier",
+      "Savoir qu'un vélo revient rend plus probable qu'il soit électrique : $P_R(E) > P(E)$",
+      "$P(\\overline{E} \\cap R) = 0{,}03$",
+      "Les vélos électriques représentent $15\\,\\%$ des retours à l'atelier"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Parmi les retours** : $P_R(E) = \\dfrac{2}{3}$ (question 4) : deux retours sur trois concernent un vélo électrique : juste ; ils ne représentent donc pas $15\\,\\%$ des retours : faux.\n2. **Parmi les électriques** : $P_E(R) = 0{,}15$, et non $\\dfrac{2}{3}$ : faux.\n3. **Comparaison** : $P_R(E) \\approx 0{,}667 > P(E) = 0{,}4$ : le retour à l'atelier rend le vélo électrique plus probable (figure) : juste.\n4. **Chemin** : $P(\\overline{E} \\cap R) = 0{,}6 \\times 0{,}05 = 0{,}03$ : juste.\n\n::: resultat\nAffirmations justes : deux retours sur trois sont électriques ; $P_R(E) > P(E)$ ; $P(\\overline{E} \\cap R) = 0{,}03$.\n:::\n\n::: attention Erreur fréquente\nConfondre $P_R(E) = \\dfrac{2}{3}$ (parmi les retours) et $P_E(R) = 0{,}15$ (parmi les vélos électriques) : la condition change le groupe dans lequel on compte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/183/x8_corrige.png",
+      "w": 282,
+      "h": 212
+     }
+    }
+   ]
+  }
+ ]
+}

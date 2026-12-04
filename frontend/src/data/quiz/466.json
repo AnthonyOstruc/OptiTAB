@@ -1,0 +1,558 @@
+{
+ "notion": 466,
+ "titre": "Calcul matriciel et systèmes linéaires",
+ "parties": [
+  "Matrices et combinaisons linéaires",
+  "Le produit matriciel",
+  "Transposée",
+  "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+  "Opérations élémentaires et produits matriciels",
+  "Systèmes linéaires",
+  "Calculer l’inverse d’une matrice"
+ ],
+ "quiz": [
+  {
+   "titre": "Matrices et produit matriciel",
+   "intro": "Matrices élémentaires, taille et coefficients d'un produit, produits de matrices élémentaires, lecture d'un produit par colonnes.",
+   "duree": 8,
+   "parties": [
+    "Matrices et combinaisons linéaires",
+    "Le produit matriciel"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Décomposition sur les matrices élémentaires",
+     "partie": "Matrices et combinaisons linéaires",
+     "enonce": "Dans $\\mathcal{M}_2(\\mathbb{R})$, $\\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ $= 2E_{1,1} - E_{1,2} + 3E_{2,2}$.",
+     "reponse": true,
+     "explication": "1. **Le principe** : toute matrice s'écrit $\\sum a_{i,j}E_{i,j}$ : chaque coefficient multiplie la matrice élémentaire de sa position (figure).\n2. **Lecture** : $a_{1,1} = 2$, $a_{1,2} = -1$, $a_{2,1} = 0$ et $a_{2,2} = 3$.\n3. **Assemblage** : $2E_{1,1} - E_{1,2} + 0E_{2,1} + 3E_{2,2}$ ; le terme nul disparaît.\n\n::: resultat\nVrai : $\\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ $= 2E_{1,1} - E_{1,2} + 3E_{2,2}$.\n:::\n\n::: attention Erreur fréquente\nConfondre $E_{1,2}$ (ligne $1$, colonne $2$) et $E_{2,1}$ (ligne $2$, colonne $1$) : le premier indice désigne toujours la **ligne**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/a2_corrige.png",
+      "w": 430,
+      "h": 146
+     }
+    },
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Taille d'un produit",
+     "partie": "Le produit matriciel",
+     "enonce": "Soient $A \\in \\mathcal{M}_{2,3}(\\mathbb{R})$ et $B \\in \\mathcal{M}_{3,4}(\\mathbb{R})$. Quelle affirmation est vraie ?",
+     "choix": [
+      "$AB$ est définie et appartient à $\\mathcal{M}_{2,4}(\\mathbb{R})$ ; $BA$ n'est pas définie.",
+      "$AB$ est définie et appartient à $\\mathcal{M}_{3,3}(\\mathbb{R})$.",
+      "$AB$ et $BA$ sont définies toutes les deux.",
+      "$AB$ n'est pas définie, mais $BA$ l'est."
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition** : le produit $AB$ est défini quand le nombre de colonnes de $A$ est égal au nombre de lignes de $B$ ; ici $3 = 3$ (figure).\n2. **La taille** : $AB$ a autant de lignes que $A$ et autant de colonnes que $B$ : $AB \\in \\mathcal{M}_{2,4}(\\mathbb{R})$.\n3. **L'autre ordre** : $BA$ demanderait que $B$ ait autant de colonnes ($4$) que $A$ a de lignes ($2$) ; comme $4 \\ne 2$, $BA$ n'est pas définie.\n\n::: resultat\n$AB \\in \\mathcal{M}_{2,4}(\\mathbb{R})$ ; $BA$ n'est pas définie.\n:::\n\n::: attention Erreur fréquente\nGarder les dimensions intérieures : dans un produit de tailles $(2 \\times 3)(3 \\times 4)$, les deux $3$ intérieurs doivent être égaux et **disparaissent** ; il reste $2 \\times 4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/a1_corrige.png",
+      "w": 353,
+      "h": 170
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un coefficient d'un produit",
+     "partie": "Le produit matriciel",
+     "enonce": "Soient $A = \\begin{pmatrix} 2 & 0 & -1 \\\\ 1 & 3 & 2 \\end{pmatrix}$ et $B = \\begin{pmatrix} 1 & 4 \\\\ -2 & 5 \\\\ 3 & 1 \\end{pmatrix}$. Que vaut le coefficient d'indice $(2, 2)$ de $AB$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "21"
+     ],
+     "tolerance": 0,
+     "placeholder": "coefficient",
+     "explication": "1. **La formule** : $[AB]_{2,2} = \\sum_{k=1}^{3} a_{2,k}\\,b_{k,2}$ : on parcourt la ligne $2$ de $A$ et la colonne $2$ de $B$ (figure).\n2. **Le calcul** : $1 \\times 4 + 3 \\times 5 + 2 \\times 1$ $= 4 + 15 + 2 = 21$.\n3. **Contrôle** : $AB = \\begin{pmatrix} -1 & 7 \\\\ 1 & 21 \\end{pmatrix}$, de taille $2 \\times 2$, comme attendu pour un produit $(2 \\times 3)(3 \\times 2)$.\n\n::: resultat\nLe coefficient d'indice $(2, 2)$ de $AB$ vaut $21$.\n:::\n\n::: attention Erreur fréquente\nMultiplier ligne contre ligne, ou colonne contre colonne : on associe la **ligne** $i$ de $A$ à la **colonne** $j$ de $B$, terme à terme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/a3_corrige.png",
+      "w": 303,
+      "h": 156
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Produits de matrices élémentaires",
+     "partie": "Le produit matriciel",
+     "enonce": "Dans $\\mathcal{M}_3(\\mathbb{R})$, associer chaque produit à sa valeur.",
+     "gauche": [
+      "$E_{2,3}E_{3,1}$",
+      "$E_{3,2}E_{1,2}$",
+      "$E_{1,3}E_{3,1}$",
+      "$E_{3,1}E_{1,2}$"
+     ],
+     "droite": [
+      "$E_{2,1}$",
+      "$0$",
+      "$E_{1,1}$",
+      "$E_{3,2}$"
+     ],
+     "explication": "1. **La règle** : $E_{i,j}E_{k,l} = \\delta_{j,k}E_{i,l}$ : on compare les indices intérieurs $j$ et $k$ (figure).\n2. **Indices intérieurs égaux** : $E_{2,3}E_{3,1} = E_{2,1}$, $E_{1,3}E_{3,1} = E_{1,1}$ et $E_{3,1}E_{1,2} = E_{3,2}$ : on garde les indices extérieurs.\n3. **Indices intérieurs différents** : dans $E_{3,2}E_{1,2}$, on a $2 \\ne 1$, donc le produit est nul.\n\n::: resultat\n$E_{2,3}E_{3,1} \\to E_{2,1}$ ; $E_{3,2}E_{1,2} \\to 0$ ; $E_{1,3}E_{3,1} \\to E_{1,1}$ ; $E_{3,1}E_{1,2} \\to E_{3,2}$.\n:::\n\n::: attention Erreur fréquente\nGarder les indices **intérieurs** au lieu des extérieurs, ou croire qu'un produit de matrices non nulles est non nul : $E_{3,2}E_{1,2} = 0$, alors qu'aucun des deux facteurs n'est nul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/a4_corrige.png",
+      "w": 366,
+      "h": 230
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Lire un produit matriciel",
+     "partie": "Le produit matriciel",
+     "enonce": "Dans cette question, $A \\in \\mathcal{M}_{n,p}(\\mathbb{R})$, $B$ est une matrice et $X \\in \\mathcal{M}_{p,1}(\\mathbb{R})$ est une colonne. Cocher les affirmations vraies.",
+     "choix": [
+      "$AX$ est la combinaison linéaire des colonnes de $A$ dont les coefficients sont les composantes de $X$.",
+      "Si $AB = 0$, alors $A = 0$ ou $B = 0$.",
+      "Lorsque $AB$ est définie, sa colonne $j$ est le produit de $A$ par la colonne $j$ de $B$.",
+      "Si $A \\in \\mathcal{M}_{2,3}(\\mathbb{R})$ et si $X$ a pour composantes $0$, $1$, $0$, alors $AX$ est la colonne $2$ de $A$.",
+      "Si $A$ et $B$ appartiennent toutes les deux à $\\mathcal{M}_{2,3}(\\mathbb{R})$, le produit $AB$ est défini."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Lecture par colonnes** : $AX = x_1C_1 + \\dots + x_pC_p$, où $C_1$, …, $C_p$ sont les colonnes de $A$ (vrai, figure) ; avec $X$ de composantes $0$, $1$, $0$, il ne reste que $C_2$ (vrai) ; de même, la colonne $j$ de $AB$ est $A$ fois la colonne $j$ de $B$ (vrai).\n2. **Tailles** : pour $A$ et $B$ dans $\\mathcal{M}_{2,3}(\\mathbb{R})$, $A$ a $3$ colonnes et $B$ a $2$ lignes : $AB$ n'est pas défini (faux).\n3. **Produit nul** : $E_{1,2} \\ne 0$, mais $E_{1,2}E_{1,2} = \\delta_{2,1}E_{1,2} = 0$ : un produit de matrices peut être nul sans qu'aucun facteur le soit (faux).\n\n::: resultat\nJustes : $AX$ est une combinaison des colonnes de $A$ ; la colonne $j$ de $AB$ est $A$ fois la colonne $j$ de $B$ ; $AX$ est la colonne $2$ de $A$ quand $X$ a pour composantes $0$, $1$, $0$.\n:::\n\n::: attention Erreur fréquente\nTransposer aux matrices la règle des nombres « un produit nul a un facteur nul » : elle est fausse dans $\\mathcal{M}_n(\\mathbb{K})$ dès que $n \\ge 2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/a5_corrige.png",
+      "w": 416,
+      "h": 178
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Transposée et anneau des matrices carrées",
+   "intro": "Transposée d'un produit, non-commutativité, puissances, matrices nilpotentes, symétriques et antisymétriques, groupe linéaire.",
+   "duree": 8,
+   "parties": [
+    "Transposée",
+    "L’anneau $\\mathcal{M}_n(\\mathbb{K})$"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Transposée d'un produit",
+     "partie": "Transposée",
+     "enonce": "Soient $A \\in \\mathcal{M}_{2,3}(\\mathbb{R})$ et $B \\in \\mathcal{M}_{3,2}(\\mathbb{R})$. À quoi est égale $(AB)^\\top$ ?",
+     "choix": [
+      "$B^\\top A^\\top$",
+      "$A^\\top B^\\top$",
+      "$AB$",
+      "$BA$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La règle** : la transposée d'un produit renverse l'ordre des facteurs : $(AB)^\\top = B^\\top A^\\top$.\n2. **Contrôle par les tailles** : $(AB)^\\top$ est de taille $2 \\times 2$ ; $B^\\top A^\\top$ est un produit $(2 \\times 3)(3 \\times 2)$, de taille $2 \\times 2$ ; mais $A^\\top B^\\top$ est un produit $(3 \\times 2)(2 \\times 3)$, de taille $3 \\times 3$ (figure).\n3. **Les autres** : $AB$ n'est égale à sa transposée que si elle est symétrique, et $BA$ est de taille $3 \\times 3$.\n\n::: resultat\n$(AB)^\\top = B^\\top A^\\top$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $(AB)^\\top = A^\\top B^\\top$ « par analogie » : l'ordre s'inverse, comme pour l'inverse d'un produit, $(AB)^{-1} = B^{-1}A^{-1}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/b1_corrige.png",
+      "w": 355,
+      "h": 170
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Deux matrices qui commutent ?",
+     "partie": "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+     "enonce": "Les matrices $\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ et $\\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$ commutent.",
+     "reponse": false,
+     "explication": "1. **Calculer les deux produits** : en notant $U$ la première et $V$ la seconde, $UV = \\begin{pmatrix} 7 & 2 \\\\ 3 & 1 \\end{pmatrix}$ et $VU = \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix}$ (figure).\n2. **Comparer** : les coefficients d'indice $(1, 1)$ diffèrent ($7 \\ne 1$) : $UV \\ne VU$.\n3. **Interprétation** : $\\mathcal{M}_2(\\mathbb{R})$ est un anneau non commutatif ; deux matrices ne commutent que dans des cas particuliers, par exemple si l'une d'elles est scalaire.\n\n::: resultat\nFaux : $UV \\ne VU$.\n:::\n\n::: attention Erreur fréquente\nConclure sur quelques coefficients égaux : ici, les coefficients d'indice $(1, 2)$ et $(2, 1)$ coïncident, mais l'égalité de deux matrices demande celle de **tous** leurs coefficients.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/b2_corrige.png",
+      "w": 382,
+      "h": 112
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une puissance qui revient à l'identité",
+     "partie": "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+     "enonce": "Soit $A = \\begin{pmatrix} 1 & -1 \\\\ 1 & 0 \\end{pmatrix}$. Quel est le plus petit entier $n \\ge 1$ tel que $A^n = I_2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "6"
+     ],
+     "tolerance": 0,
+     "placeholder": "n",
+     "explication": "1. **Calculer les premières puissances** : $A^2 = \\begin{pmatrix} 0 & -1 \\\\ 1 & -1 \\end{pmatrix}$, puis $A^3 = A^2A$ $= \\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$ $= -I_2$ (figure).\n2. **En déduire** : $A^6 = \\left(A^3\\right)^2 = (-I_2)^2 = I_2$.\n3. **Minimalité** : $A \\ne I_2$, $A^2 \\ne I_2$, $A^3 = -I_2$, $A^4 = -A$ et $A^5 = -A^2$ : aucune puissance d'exposant $1$ à $5$ ne vaut $I_2$.\n\n::: resultat\n$n = 6$.\n:::\n\n::: attention Erreur fréquente\nLire $A^3 = -I_2$ comme $I_2$, ou élever chaque coefficient à la puissance : $A^n$ n'est pas la matrice des $a_{i,j}^n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/b3_corrige.png",
+      "w": 372,
+      "h": 227
+     }
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Carrés et transposées",
+     "partie": "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+     "enonce": "Associer chaque matrice $A$ de $\\mathcal{M}_2(\\mathbb{R})$ à la propriété qu'elle vérifie.",
+     "gauche": [
+      "$\\begin{pmatrix} 0 & 4 \\\\ -4 & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 3 & -9 \\\\ 1 & -3 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 0 & 2 \\\\ \\frac{1}{2} & 0 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}$"
+     ],
+     "droite": [
+      "$A^\\top = -A$",
+      "$A^2 = 0$",
+      "$A^2 = I_2$",
+      "$A^2 = A$"
+     ],
+     "explication": "1. **Transposée** : la transposée de $\\begin{pmatrix} 0 & 4 \\\\ -4 & 0 \\end{pmatrix}$ est $\\begin{pmatrix} 0 & -4 \\\\ 4 & 0 \\end{pmatrix}$, son opposée : la matrice est antisymétrique (figure).\n2. **Carrés** : $\\begin{pmatrix} 3 & -9 \\\\ 1 & -3 \\end{pmatrix}^2 = 0$ (nilpotente) ; $\\begin{pmatrix} 0 & 2 \\\\ \\frac{1}{2} & 0 \\end{pmatrix}^2 = I_2$ ; $\\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}^2$ $= \\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix}$.\n3. **Unicité** : chaque matrice ne vérifie qu'une des quatre propriétés ; par exemple, le carré de la matrice antisymétrique vaut $-16I_2$, qui n'est ni $0$, ni $I_2$, ni la matrice elle-même.\n\n::: resultat\nAntisymétrique $\\to A^\\top = -A$ ; $\\begin{pmatrix} 3 & -9 \\\\ 1 & -3 \\end{pmatrix} \\to A^2$ $= 0$ ; $\\begin{pmatrix} 0 & 2 \\\\ \\frac{1}{2} & 0 \\end{pmatrix} \\to A^2 = I_2$ ; $\\begin{pmatrix} 1 & 2 \\\\ 0 & 0 \\end{pmatrix} \\to A^2 = A$.\n:::\n\n::: attention Erreur fréquente\nCalculer $A^2$ en élevant chaque coefficient au carré : le carré de $\\begin{pmatrix} 3 & -9 \\\\ 1 & -3 \\end{pmatrix}$ n'est pas $\\begin{pmatrix} 9 & 81 \\\\ 1 & 9 \\end{pmatrix}$, c'est la matrice nulle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/b4_corrige.png",
+      "w": 354,
+      "h": 312
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Calculer dans l'anneau des matrices",
+     "partie": "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $A \\in \\mathcal{M}_n(\\mathbb{R})$ est antisymétrique, alors $A^2$ est symétrique.",
+      "Toute matrice triangulaire supérieure stricte $N \\in \\mathcal{M}_3(\\mathbb{R})$ vérifie $N^3 = 0$.",
+      "Si $A \\in \\mathcal{M}_2(\\mathbb{R})$ vérifie $A^2 = 0$, alors $A = 0$.",
+      "Deux matrices triangulaires supérieures de $\\mathcal{M}_2(\\mathbb{R})$ commutent toujours.",
+      "Si $A \\in \\mathrm{GL}_n(\\mathbb{R})$, alors $A^\\top \\in \\mathrm{GL}_n(\\mathbb{R})$ et $\\left(A^\\top\\right)^{-1} = \\left(A^{-1}\\right)^\\top$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Transposées** : $\\left(A^2\\right)^\\top = \\left(A^\\top\\right)^2 = (-A)^2 = A^2$ (vrai) ; $A^\\top\\left(A^{-1}\\right)^\\top = \\left(A^{-1}A\\right)^\\top = I_n$, et de même dans l'autre ordre (vrai).\n2. **Triangulaires strictes** : à chaque multiplication par $N$, la bande des coefficients éventuellement non nuls recule d'un cran vers le coin supérieur droit : $N^2$ n'a plus que le coefficient $(1, 3)$, et $N^3 = 0$ (vrai, figure).\n3. **Contre-exemples** : $E_{1,2}^2 = 0$ avec $E_{1,2} \\ne 0$ (faux) ; avec $U = \\begin{pmatrix} 1 & 1 \\\\ 0 & 2 \\end{pmatrix}$ et $V = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$, $UV = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$ et $VU = \\begin{pmatrix} 2 & 2 \\\\ 0 & 2 \\end{pmatrix}$ (faux).\n\n::: resultat\nJustes : $A$ antisymétrique entraîne $A^2$ symétrique ; $N^3 = 0$ pour $N$ triangulaire supérieure stricte d'ordre $3$ ; $\\left(A^\\top\\right)^{-1} = \\left(A^{-1}\\right)^\\top$.\n:::\n\n::: attention Erreur fréquente\nCroire que des matrices « de même forme » (triangulaires, symétriques…) commutent : la stabilité par produit et la commutativité sont deux propriétés différentes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/b5_corrige.png",
+      "w": 331,
+      "h": 174
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Opérations élémentaires, systèmes et inverse",
+   "intro": "Matrices d'opérations élémentaires, compatibilité et résolution d'un système, algorithme du pivot, inverse d'une matrice.",
+   "duree": 9,
+   "parties": [
+    "Opérations élémentaires et produits matriciels",
+    "Systèmes linéaires",
+    "Calculer l’inverse d’une matrice"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Multiplier à gauche par une transvection",
+     "partie": "Opérations élémentaires et produits matriciels",
+     "enonce": "Soit $A \\in \\mathcal{M}_3(\\mathbb{R})$, de lignes $L_1$, $L_2$, $L_3$ et de colonnes $C_1$, $C_2$, $C_3$. Le produit $T_{3,1}(4)\\,A$ est la matrice obtenue à partir de $A$ par l'opération :",
+     "choix": [
+      "$L_3 \\leftarrow L_3 + 4L_1$",
+      "$L_1 \\leftarrow L_1 + 4L_3$",
+      "$C_3 \\leftarrow C_3 + 4C_1$",
+      "$C_1 \\leftarrow C_1 + 4C_3$"
+     ],
+     "bonne": 0,
+     "explication": "1. **À gauche, les lignes** : multiplier $A$ à gauche par une matrice d'opération agit sur ses lignes ; les opérations sur les colonnes correspondent à une multiplication à droite.\n2. **Lire la transvection** : $T_{3,1}(4) = I_3 + 4E_{3,1}$, et $E_{3,1}A$ a pour seule ligne non nulle sa ligne $3$, égale à $L_1$ ; donc $T_{3,1}(4)\\,A$ a pour lignes $L_1$, $L_2$ et $L_3 + 4L_1$ (figure).\n3. **Contrôle** : $A\\,T_{3,1}(4)$ effectuerait $C_1 \\leftarrow C_1 + 4C_3$ : à droite, les indices se lisent dans l'autre sens.\n\n::: resultat\n$T_{3,1}(4)\\,A$ s'obtient par $L_3 \\leftarrow L_3 + 4L_1$.\n:::\n\n::: attention Erreur fréquente\nInverser les indices : dans $T_{i,j}(\\lambda)\\,A$, c'est la ligne $i$ qui est modifiée, en lui ajoutant $\\lambda$ fois la ligne $j$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/c1_corrige.png",
+      "w": 408,
+      "h": 162
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un système incompatible",
+     "partie": "Systèmes linéaires",
+     "enonce": "Le système $\\begin{cases} 3x - y = 2 \\\\ -6x + 2y = 1 \\end{cases}$, d'inconnues réelles $x$ et $y$, est incompatible.",
+     "reponse": true,
+     "explication": "1. **Une opération sur les lignes** : $L_2 \\leftarrow L_2 + 2L_1$ donne un système équivalent, dont la seconde équation est $0x + 0y = 1 + 4 = 5$.\n2. **Conclusion** : l'équation $0 = 5$ n'a aucune solution, donc le système non plus : il est incompatible.\n3. **Lecture graphique** : les deux équations décrivent les droites $y = 3x - 2$ et $y = 3x + \\frac{1}{2}$, parallèles et distinctes, sans point commun (figure).\n\n::: resultat\nVrai : le système est incompatible ($0 = 5$).\n:::\n\n::: attention Erreur fréquente\nConclure « une infinité de solutions » dès que les premiers membres sont proportionnels : il faut comparer aussi les seconds membres ; ici, $1 \\ne -2 \\times 2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/c2_corrige.png",
+      "w": 438,
+      "h": 340
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Inverse d'une matrice d'ordre 2",
+     "partie": "Calculer l’inverse d’une matrice",
+     "enonce": "Soit $A = \\begin{pmatrix} 3 & 5 \\\\ 1 & 2 \\end{pmatrix}$. Que vaut le coefficient d'indice $(1, 2)$ de $A^{-1}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-5"
+     ],
+     "tolerance": 0,
+     "placeholder": "coefficient",
+     "explication": "1. **Le critère** : $ad - bc = 3 \\times 2 - 5 \\times 1 = 1 \\ne 0$ : $A$ est inversible.\n2. **La formule** : $A^{-1}$ $= \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$ $= \\begin{pmatrix} 2 & -5 \\\\ -1 & 3 \\end{pmatrix}$ (figure).\n3. **Vérification** : $AA^{-1}$ $= \\begin{pmatrix} 6 - 5 & -15 + 15 \\\\ 2 - 2 & -5 + 6 \\end{pmatrix}$ $= I_2$.\n\n::: resultat\nLe coefficient d'indice $(1, 2)$ de $A^{-1}$ vaut $-5$.\n:::\n\n::: attention Erreur fréquente\nOublier de changer le signe de $b$ et de $c$, ou d'échanger $a$ et $d$ : on trouverait $5$ ; le contrôle $AA^{-1} = I_2$ détecte aussitôt l'erreur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/c3_corrige.png",
+      "w": 428,
+      "h": 204
+     }
+    },
+    {
+     "id": "c4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Résoudre par l'algorithme du pivot",
+     "partie": "Systèmes linéaires",
+     "enonce": "Remettre dans l'ordre les étapes de la résolution du système suivant : $\\begin{cases} x + y + z = 6 \\\\ x + 2y + 3z = 14 \\\\ x + 3y + 6z = 25 \\end{cases}$",
+     "etapes": [
+      "$L_2 \\leftarrow L_2 - L_1$ et $L_3 \\leftarrow L_3 - L_1$ : on obtient $y + 2z = 8$ et $2y + 5z = 19.$",
+      "$L_3 \\leftarrow L_3 - 2L_2$ : on obtient $z = 3$ ; le système est échelonné.",
+      "Remontée : $y = 8 - 2z = 2.$",
+      "Enfin $x = 6 - y - z = 1$ : la seule solution est $(1, 2, 3).$"
+     ],
+     "explication": "1. **Éliminer $x$** : on garde $L_1$ comme ligne du pivot et on la retranche aux deux autres lignes (figure).\n2. **Éliminer $y$** : dans les deux dernières équations, $L_3 \\leftarrow L_3 - 2L_2$ laisse $z = 19 - 16 = 3$ ; le système est échelonné, de pivots $1$, $1$, $1$.\n3. **Remonter** : $y = 8 - 2 \\times 3 = 2$, puis $x = 6 - 2 - 3 = 1$ ; vérification : $1 + 4 + 9 = 14$ et $1 + 6 + 18 = 25$.\n\n::: resultat\nLe système a une seule solution : $(x, y, z) = (1, 2, 3)$.\n:::\n\n::: attention Erreur fréquente\nRemplacer une ligne par une combinaison qui ne la contient plus, comme $L_3 \\leftarrow L_2 - L_1$ : on perd une équation et le système obtenu n'est plus équivalent ; on écrit toujours $L_i \\leftarrow L_i + \\lambda L_j$, avec $j \\ne i$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/c4_corrige.png",
+      "w": 342,
+      "h": 190
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Systèmes, opérations et inversibilité",
+     "partie": "Calculer l’inverse d’une matrice",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $A \\in \\mathcal{M}_n(\\mathbb{R})$ et si le système $AX = 0$ a une solution $X \\ne 0$, alors $A$ n'est pas inversible.",
+      "Si le système $AX = B$ a une solution $X_0$, ses solutions sont les $X_0 + Y$, où $Y$ parcourt les solutions de $AX = 0$.",
+      "Si $A$ et $B$ appartiennent à $\\mathcal{M}_n(\\mathbb{R})$ et vérifient $AB = I_n$, alors $BA = I_n$.",
+      "Pour $\\lambda \\ne 0$, la transvection $T_{1,2}(\\lambda)$ a pour inverse $T_{1,2}\\left(\\frac{1}{\\lambda}\\right)$.",
+      "Une matrice triangulaire supérieure dont un coefficient diagonal est nul peut être inversible."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Inversibilité et systèmes** : si $A$ était inversible, $AX = 0$ donnerait $X = A^{-1}0 = 0$ (vrai) ; pour des matrices carrées, un inverse d'un seul côté suffit : $AB = I_n$ entraîne $BA = I_n$ (vrai).\n2. **Structure des solutions** : $AX = B \\iff A(X - X_0) = 0$ : les solutions sont les $X_0 + Y$, avec $AY = 0$ (vrai).\n3. **Les deux pièges** : $T_{1,2}(\\lambda)\\,T_{1,2}(\\mu)$ $= I_n + (\\lambda + \\mu)E_{1,2}$, donc l'inverse de $T_{1,2}(\\lambda)$ est $T_{1,2}(-\\lambda)$ (faux) ; une matrice triangulaire est inversible si et seulement si ses coefficients diagonaux sont tous non nuls (faux, figure).\n\n::: resultat\nJustes : $AX = 0$ avec $X \\ne 0$ empêche l'inversibilité ; les solutions de $AX = B$ sont les $X_0 + Y$ avec $AY = 0$ ; $AB = I_n$ entraîne $BA = I_n$.\n:::\n\n::: attention Erreur fréquente\nConfondre l'inverse d'une transvection et celui d'une dilatation : $D_i(\\lambda)^{-1} = D_i\\left(\\frac{1}{\\lambda}\\right)$, mais $T_{i,j}(\\lambda)^{-1} = T_{i,j}(-\\lambda)$ : on retranche ce que l'on avait ajouté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/c5_corrige.png",
+      "w": 336,
+      "h": 207
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : puissances et inverse d'une matrice triangulaire",
+   "intro": "Une épreuve en 8 questions : matrices élémentaires, transposée, produit, puissances par le binôme, opérations élémentaires, un système linéaire et l'inverse d'une matrice.",
+   "duree": 25,
+   "parties": [
+    "Matrices et combinaisons linéaires",
+    "Le produit matriciel",
+    "Transposée",
+    "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+    "Opérations élémentaires et produits matriciels",
+    "Systèmes linéaires",
+    "Calculer l’inverse d’une matrice"
+   ],
+   "contexte": "On considère la matrice $A$ $= \\begin{pmatrix} 1 & 3 & 0 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 1 \\end{pmatrix} \\in \\mathcal{M}_3(\\mathbb{R})$ et l'on pose $N = A - I_3$.\nLe but de l'épreuve est de calculer les puissances de $A$ et son inverse, et de relier $A$ aux opérations élémentaires.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Écrire N avec les matrices élémentaires",
+     "partie": "Matrices et combinaisons linéaires",
+     "enonce": "Comment s'écrit la matrice $N$ ?",
+     "choix": [
+      "$3E_{1,2} + 3E_{2,3}$",
+      "$3E_{2,1} + 3E_{3,2}$",
+      "$E_{1,2} + E_{2,3}$",
+      "$3E_{1,1} + 3E_{2,2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Calculer $N$** : $N = A - I_3$ $= \\begin{pmatrix} 0 & 3 & 0 \\\\ 0 & 0 & 3 \\\\ 0 & 0 & 0 \\end{pmatrix}$ : on retire les $1$ de la diagonale.\n2. **Repérer les positions** : les coefficients non nuls sont en position $(1, 2)$ et $(2, 3)$, et valent tous deux $3$ (figure).\n3. **Décomposer** : $N = \\sum n_{i,j}E_{i,j} = 3E_{1,2} + 3E_{2,3}$.\n\n::: resultat\n$N = 3E_{1,2} + 3E_{2,3}$.\n:::\n\n::: attention Erreur fréquente\nLire la colonne avant la ligne : le coefficient situé ligne $1$, colonne $2$ correspond à $E_{1,2}$, et non à $E_{2,1}$ ; le premier indice désigne toujours la **ligne**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x1_corrige.png",
+      "w": 372,
+      "h": 151
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Transposée de A",
+     "partie": "Transposée",
+     "enonce": "$A^\\top$ est triangulaire inférieure, et $A + A^\\top$ est symétrique.",
+     "reponse": true,
+     "explication": "1. **Transposer** : $A^\\top$ $= \\begin{pmatrix} 1 & 0 & 0 \\\\ 3 & 1 & 0 \\\\ 0 & 3 & 1 \\end{pmatrix}$ : les coefficients situés au-dessus de la diagonale passent en dessous, donc $A^\\top$ est triangulaire inférieure (figure).\n2. **Symétrie** : $\\left(A + A^\\top\\right)^\\top = A^\\top + \\left(A^\\top\\right)^\\top = A^\\top + A$ : la somme est symétrique.\n3. **Contrôle** : $A + A^\\top$ $= \\begin{pmatrix} 2 & 3 & 0 \\\\ 3 & 2 & 3 \\\\ 0 & 3 & 2 \\end{pmatrix}$ est bien égale à sa transposée.\n\n::: resultat\nVrai : $A^\\top$ est triangulaire inférieure et $A + A^\\top$ est symétrique.\n:::\n\n::: attention Erreur fréquente\nCroire $A$ symétrique parce que ses deux lignes de $3$ « se ressemblent » : $a_{1,2} = 3$ mais $a_{2,1} = 0$ ; la symétrie demande $a_{i,j} = a_{j,i}$ pour tous $i$, $j$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x2_corrige.png",
+      "w": 387,
+      "h": 132
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le carré de N",
+     "partie": "Le produit matriciel",
+     "enonce": "Que vaut le coefficient d'indice $(1, 3)$ de $N^2$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "tolerance": 0,
+     "placeholder": "coefficient",
+     "explication": "1. **Développer sans permuter** : $N^2 = 9\\left(E_{1,2} + E_{2,3}\\right)^2$ $= 9\\left(E_{1,2}E_{1,2} + E_{1,2}E_{2,3} + E_{2,3}E_{1,2} + E_{2,3}E_{2,3}\\right)$.\n2. **Appliquer $E_{i,j}E_{k,l} = \\delta_{j,k}E_{i,l}$** : seul le produit $E_{1,2}E_{2,3} = E_{1,3}$ est non nul, les trois autres ont des indices intérieurs différents (figure).\n3. **Conclure** : $N^2 = 9E_{1,3}$, de coefficient $9$ en position $(1, 3)$ ; de plus $N^3 = 9E_{1,3}\\left(3E_{1,2} + 3E_{2,3}\\right) = 0$.\n\n::: resultat\n$N^2 = 9E_{1,3}$ : son coefficient d'indice $(1, 3)$ vaut $9$.\n:::\n\n::: attention Erreur fréquente\nÉlever chaque coefficient au carré : $N^2$ n'est pas la matrice des $n_{i,j}^2$ ; elle n'a d'ailleurs plus aucun coefficient non nul en position $(1, 2)$ ou $(2, 3)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x3_corrige.png",
+      "w": 356,
+      "h": 148
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Les puissances de A",
+     "partie": "L’anneau $\\mathcal{M}_n(\\mathbb{K})$",
+     "enonce": "Remettre dans l'ordre les étapes du calcul de $A^n$, pour $n \\ge 2$.",
+     "etapes": [
+      "$A = I_3 + N$, et $I_3$ commute avec $N.$",
+      "$N^2 = 9E_{1,3}$ et $N^k = 0$ pour tout $k \\ge 3.$",
+      "Formule du binôme : $A^n = I_3 + nN + \\binom{n}{2}N^2.$",
+      "Coefficient d'indice $(1, 3)$ : $\\left[A^n\\right]_{1,3} = 9\\binom{n}{2}.$"
+     ],
+     "explication": "1. **Une écriture adaptée** : $A = I_3 + N$, et $I_3$ commute avec $N$ : la formule du binôme s'applique.\n2. **Les puissances de $N$** : $N^2 = 9E_{1,3}$ et $N^k = 0$ pour $k \\ge 3$ : la somme du binôme s'arrête après trois termes (figure).\n3. **Le résultat** : $A^n = I_3 + nN + \\binom{n}{2}N^2$ $= \\begin{pmatrix} 1 & 3n & \\frac{9n(n - 1)}{2} \\\\ 0 & 1 & 3n \\\\ 0 & 0 & 1 \\end{pmatrix}$.\n\n::: resultat\n$A^n = I_3 + nN + \\binom{n}{2}N^2$, d'où $\\left[A^n\\right]_{1,3} = 9\\binom{n}{2}$.\n:::\n\n::: attention Erreur fréquente\nAppliquer le binôme sans vérifier que les deux termes commutent : c'est évident ici, car $I_3$ commute avec toute matrice, mais pour une somme $M + P$ quelconque, la formule est fausse en général.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x4_corrige.png",
+      "w": 383,
+      "h": 186
+     }
+    },
+    {
+     "id": "x5",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Opérations élémentaires et produits",
+     "partie": "Opérations élémentaires et produits matriciels",
+     "enonce": "Associer chaque opération élémentaire, effectuée sur $A$, au produit matriciel qui la réalise.",
+     "gauche": [
+      "$L_1 \\leftarrow L_1 - 3L_2$",
+      "$L_2 \\leftarrow L_2 - 3L_3$",
+      "$C_3 \\leftarrow C_3 - 3C_2$",
+      "$L_2 \\leftrightarrow L_3$"
+     ],
+     "droite": [
+      "$T_{1,2}(-3)\\,A$",
+      "$T_{2,3}(-3)\\,A$",
+      "$A\\,T_{2,3}(-3)$",
+      "$P_{2,3}\\,A$"
+     ],
+     "explication": "1. **Le côté** : à gauche, les lignes ; à droite, les colonnes (figure).\n2. **Les indices** : $T_{i,j}(\\lambda)A$ effectue $L_i \\leftarrow L_i + \\lambda L_j$, et $A\\,T_{i,j}(\\lambda)$ effectue $C_j \\leftarrow C_j + \\lambda C_i$ : pour $C_3 \\leftarrow C_3 - 3C_2$, il faut $i = 2$, $j = 3$ et $\\lambda = -3$.\n3. **L'échange, et un bilan** : $P_{2,3}A$ échange les lignes $2$ et $3$ ; on remarque que $T_{1,2}(-3)\\,T_{2,3}(-3)\\,A = I_3$ : ces deux opérations sur les lignes ramènent $A$ à l'identité.\n\n::: resultat\n$L_1 \\leftarrow L_1 - 3L_2 \\to T_{1,2}(-3)\\,A$ ; $L_2 \\leftarrow L_2 - 3L_3 \\to T_{2,3}(-3)\\,A$ ; $C_3 \\leftarrow C_3 - 3C_2 \\to A\\,T_{2,3}(-3)$ ; $L_2 \\leftrightarrow L_3 \\to P_{2,3}\\,A$.\n:::\n\n::: attention Erreur fréquente\nLire $A\\,T_{2,3}(-3)$ comme une opération sur la colonne $2$ : à droite, c'est la colonne d'indice $j = 3$ qui est modifiée, en lui ajoutant $\\lambda$ fois la colonne d'indice $i = 2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x5_corrige.png",
+      "w": 362,
+      "h": 198
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Un système de matrice N",
+     "partie": "Systèmes linéaires",
+     "enonce": "Pour quel réel $m$ le système $NX = \\begin{pmatrix} 6 \\\\ 9 \\\\ m \\end{pmatrix}$, d'inconnue $X \\in \\mathcal{M}_{3,1}(\\mathbb{R})$, est-il compatible ?",
+     "nature": "nombre",
+     "reponses": [
+      "0"
+     ],
+     "tolerance": 0,
+     "placeholder": "m",
+     "explication": "1. **Écrire le système** : pour $X$ de composantes $x$, $y$, $z$, l'égalité $NX = B$ s'écrit $3y = 6$, $3z = 9$ et $0 = m$ (figure).\n2. **Compatibilité** : la dernière équation n'a de solution que si $m = 0$ ; les deux premières en ont toujours une.\n3. **Les solutions pour $m = 0$** : $y = 2$, $z = 3$ et $x$ quelconque ; ce sont les colonnes de composantes $t$, $2$, $3$ : une solution particulière, plus les solutions de $NX = 0$, de composantes $t$, $0$, $0$.\n\n::: resultat\n$m = 0$ ; les solutions sont alors les colonnes de composantes $t$, $2$, $3$, avec $t \\in \\mathbb{R}$.\n:::\n\n::: attention Erreur fréquente\nChercher une solution unique : $N$ n'est pas inversible (sa ligne $3$ est nulle), donc le système est soit incompatible, soit pourvu d'une infinité de solutions.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x6_corrige.png",
+      "w": 306,
+      "h": 208
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "L'inverse de A",
+     "partie": "Calculer l’inverse d’une matrice",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$A^{-1} = I_3 - N + N^2$.",
+      "$A^{-1} = I_3 - N$.",
+      "Le coefficient d'indice $(1, 3)$ de $A^{-1}$ vaut $9$.",
+      "La formule $A^n = I_3 + nN + \\frac{n(n - 1)}{2}N^2$ reste vraie pour $n = -1$.",
+      "$A$ n'est pas inversible, car $N$ ne l'est pas."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Vérifier par le produit** : $(I_3 + N)\\left(I_3 - N + N^2\\right)$ $= I_3 + N^3 = I_3$ ; pour une matrice carrée, un inverse d'un seul côté suffit : $A$ est inversible, d'inverse $I_3 - N + N^2$ (vrai). Que $N$ ne soit pas inversible ne dit donc rien de $A = I_3 + N$ (faux).\n2. **Les coefficients** : $I_3 - N + N^2$ $= \\begin{pmatrix} 1 & -3 & 9 \\\\ 0 & 1 & -3 \\\\ 0 & 0 & 1 \\end{pmatrix}$, de coefficient $9$ en position $(1, 3)$ (vrai, figure) ; en revanche, $(I_3 + N)(I_3 - N) = I_3 - N^2 \\ne I_3$ (faux).\n3. **La formule pour $n = -1$** : $I_3 - N + \\frac{(-1)(-2)}{2}N^2$ $= I_3 - N + N^2 = A^{-1}$ (vrai).\n\n::: resultat\nJustes : $A^{-1} = I_3 - N + N^2$ ; le coefficient d'indice $(1, 3)$ de $A^{-1}$ vaut $9$ ; la formule de $A^n$ vaut aussi pour $n = -1$.\n:::\n\n::: attention Erreur fréquente\nInverser « au premier ordre », $A^{-1} = I_3 - N$, comme si $\\frac{1}{1 + x} = 1 - x$ : la somme géométrique $I_3 - N + N^2 - \\dots$ s'arrête ici à $N^2$, car $N^3 = 0$, et non à $N$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x7_corrige.png",
+      "w": 308,
+      "h": 188
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "A comme produit de transvections",
+     "partie": "Opérations élémentaires et produits matriciels",
+     "enonce": "Laquelle de ces égalités est vraie ?",
+     "choix": [
+      "$A = T_{2,3}(3)\\,T_{1,2}(3)$",
+      "$A = T_{1,2}(3)\\,T_{2,3}(3)$",
+      "$A = T_{1,2}(3) + T_{2,3}(3)$",
+      "$A = D_2(3)\\,T_{1,2}(1)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Développer un produit** : $T_{2,3}(3)\\,T_{1,2}(3)$ $= (I_3 + 3E_{2,3})(I_3 + 3E_{1,2})$ $= I_3 + 3E_{1,2} + 3E_{2,3} + 9E_{2,3}E_{1,2}$.\n2. **Le terme croisé** : $E_{2,3}E_{1,2} = 0$, car $3 \\ne 1$ : ce produit vaut $I_3 + N = A$ ; dans l'autre ordre, $E_{1,2}E_{2,3} = E_{1,3}$ ajoute $9E_{1,3}$ (figure).\n3. **Les autres** : $T_{1,2}(3) + T_{2,3}(3) = 2I_3 + N \\ne A$ ; $D_2(3)\\,T_{1,2}(1)$ a un coefficient $3$ en position $(2, 2)$.\n\n::: resultat\n$A = T_{2,3}(3)\\,T_{1,2}(3)$.\n:::\n\n::: attention Erreur fréquente\nSupposer que l'ordre des transvections est indifférent : $T_{1,2}(3)\\,T_{2,3}(3) = A + 9E_{1,3}$ ; les matrices d'opérations, comme les opérations elles-mêmes, ne commutent pas en général.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/466/x8_corrige.png",
+      "w": 408,
+      "h": 146
+     }
+    }
+   ]
+  }
+ ]
+}

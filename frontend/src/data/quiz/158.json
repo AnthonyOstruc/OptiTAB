@@ -1,0 +1,523 @@
+{
+ "notion": 158,
+ "titre": "Calcul vectoriel et produit scalaire",
+ "parties": [
+  "Définition du produit scalaire",
+  "Produit scalaire et projection orthogonale",
+  "Règles de calcul",
+  "Dans un repère orthonormé",
+  "Applications au triangle et au cercle",
+  "Automatismes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Définition et projection orthogonale",
+   "intro": "Produit scalaire avec les normes et l'angle, signe, projeté orthogonal (même sens ou sens contraires), retrouver un angle.",
+   "duree": 8,
+   "parties": [
+    "Définition du produit scalaire",
+    "Produit scalaire et projection orthogonale"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Normes et angle",
+     "partie": "Définition du produit scalaire",
+     "enonce": "Si $\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 9$ et $(\\vec{u}, \\vec{v}) = \\dfrac{2\\pi}{3}$, alors $\\vec{u} \\cdot \\vec{v} = 9$.",
+     "reponse": false,
+     "explication": "1. **Formule** : $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\| \\times \\|\\vec{v}\\| \\times \\cos(\\vec{u}, \\vec{v})$.\n2. **Valeur remarquable** : $\\cos\\dfrac{2\\pi}{3} = -\\dfrac{1}{2}$ (angle de $120^\\circ$, obtus).\n3. **Calcul** : $\\vec{u} \\cdot \\vec{v} = 2 \\times 9 \\times \\left(-\\dfrac{1}{2}\\right) = -9$.\n4. **Contrôle du signe** : l'angle est obtus, le produit scalaire est donc négatif (figure).\n\n::: resultat\nFaux : $\\vec{u} \\cdot \\vec{v} = -9$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe du cosinus : $\\cos\\dfrac{2\\pi}{3}$ vaut $-\\dfrac{1}{2}$ et non $\\dfrac{1}{2}$. Un angle obtus donne toujours un produit scalaire négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/a1_corrige.png",
+      "w": 431,
+      "h": 230
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Produit scalaire dans un triangle",
+     "partie": "Définition du produit scalaire",
+     "enonce": "Dans le triangle $ABC$ de la figure, $AB = 6$, $AC = 5\\sqrt{2}$ et $\\widehat{BAC} = 45^\\circ$. Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$.",
+     "figure": {
+      "src": "/quiz/158/a2_enonce.png",
+      "w": 271,
+      "h": 254
+     },
+     "nature": "nombre",
+     "reponses": [
+      "30"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Formule** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos\\widehat{BAC}$.\n2. **Valeur remarquable** : $\\cos 45^\\circ = \\dfrac{\\sqrt{2}}{2}$.\n3. **Calcul** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 6 \\times 5\\sqrt{2} \\times \\dfrac{\\sqrt{2}}{2}$ $= 6 \\times 5 \\times \\dfrac{2}{2} = 30$.\n4. **Contrôle par projection** : le projeté $H$ de $C$ sur $(AB)$ vérifie $AH = 5\\sqrt{2} \\times \\dfrac{\\sqrt{2}}{2} = 5$, et $AB \\times AH = 6 \\times 5 = 30$ (figure).\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 30$.\n:::\n\n::: attention Erreur fréquente\nMultiplier seulement les longueurs ($6 \\times 5\\sqrt{2} \\approx 42{,}4$) en oubliant le cosinus : le produit scalaire tient compte de l'angle entre les deux vecteurs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/a2_corrige.png",
+      "w": 428,
+      "h": 332
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Projeté de l'autre côté",
+     "partie": "Produit scalaire et projection orthogonale",
+     "enonce": "Sur la figure, $H$ est le projeté orthogonal de $C$ sur la droite $(AB)$, avec $AB = 5$ et $AH = 2$. Que vaut $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ ?",
+     "figure": {
+      "src": "/quiz/158/a3_enonce.png",
+      "w": 341,
+      "h": 173
+     },
+     "choix": [
+      "$-10$",
+      "$10$",
+      "$0$",
+      "$-7$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode** : on remplace $C$ par son projeté $H$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\overrightarrow{AB} \\cdot \\overrightarrow{AH}$.\n2. **Position de $H$** : $H$ est de l'autre côté de $A$ par rapport à $B$ ; $\\overrightarrow{AH}$ et $\\overrightarrow{AB}$ sont de sens contraires (angle $\\widehat{BAC}$ obtus).\n3. **Calcul** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -AB \\times AH = -5 \\times 2$ $= -10$ (figure).\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = -10$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe moins ($10$) : quand le projeté tombe de l'autre côté de $A$, l'angle est obtus et le produit scalaire est négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/a3_corrige.png",
+      "w": 341,
+      "h": 268
+     }
+    },
+    {
+     "id": "a4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Projections dans un hexagone",
+     "partie": "Produit scalaire et projection orthogonale",
+     "enonce": "$ABCDEF$ est un hexagone régulier de côté $2$ (figure). Cocher les égalités justes.",
+     "figure": {
+      "src": "/quiz/158/a4_enonce.png",
+      "w": 265,
+      "h": 254
+     },
+     "choix": [
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 0$",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{AF} = -2$",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 8$",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 6$",
+      "$\\overrightarrow{AB} \\cdot \\overrightarrow{AB} = 2$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Méthode** : on projette chaque sommet sur la droite $(AB)$ et on mesure depuis $A$ (abscisse $0$), $B$ étant à l'abscisse $2$.\n2. **$E$ et $F$** : $E$ se projette en $A$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 0$ ; $F$ se projette à l'abscisse $-1$, de l'autre côté de $A$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AF} = -2 \\times 1 = -2$.\n3. **$C$ et $D$** : $C$ se projette à l'abscisse $3$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 2 \\times 3 = 6$ ; $D$ se projette en $B$, donc $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = 2 \\times 2 = 4$, et non $8$.\n4. **Carré scalaire** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AB} = AB^2 = 4$, et non $2$ (figure).\n\n::: resultat\nJustes : $\\overrightarrow{AB} \\cdot \\overrightarrow{AE} = 0$, $\\overrightarrow{AB} \\cdot \\overrightarrow{AF} = -2$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 6$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\overrightarrow{AB} \\cdot \\overrightarrow{AD} = AB \\times AD = 2 \\times 4 = 8$ : ce produit des longueurs n'est valable que pour deux vecteurs colinéaires de même sens. On projette d'abord $D$ sur $(AB)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/a4_corrige.png",
+      "w": 376,
+      "h": 395
+     }
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Retrouver l'angle",
+     "partie": "Définition du produit scalaire",
+     "enonce": "On sait que $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 3$ et $\\vec{u} \\cdot \\vec{v} = -6\\sqrt{3}$. Quelle est la mesure, en degrés, de l'angle $(\\vec{u}, \\vec{v})$, comprise entre $0^\\circ$ et $180^\\circ$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "150"
+     ],
+     "placeholder": "un nombre",
+     "unite": "°",
+     "explication": "1. **Isoler le cosinus** : $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\times \\|\\vec{v}\\|}$ $= \\dfrac{-6\\sqrt{3}}{4 \\times 3} = -\\dfrac{\\sqrt{3}}{2}$.\n2. **Signe** : le cosinus est négatif, l'angle est obtus.\n3. **Valeur remarquable** : $\\cos 30^\\circ = \\dfrac{\\sqrt{3}}{2}$, donc $\\cos 150^\\circ = -\\dfrac{\\sqrt{3}}{2}$.\n4. **Conclusion** : $(\\vec{u}, \\vec{v}) = 150^\\circ$, soit $\\dfrac{5\\pi}{6}$ rad (figure).\n\n::: resultat\nL'angle $(\\vec{u}, \\vec{v})$ mesure $150^\\circ$.\n:::\n\n::: attention Erreur fréquente\nRépondre $30^\\circ$ en oubliant le signe moins : un cosinus négatif correspond à un angle obtus, entre $90^\\circ$ et $180^\\circ$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/a5_corrige.png",
+      "w": 285,
+      "h": 194
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Règles de calcul et coordonnées",
+   "intro": "Identités remarquables, produit scalaire avec les normes, développement, angle et orthogonalité dans un repère orthonormé.",
+   "duree": 8,
+   "parties": [
+    "Règles de calcul",
+    "Dans un repère orthonormé"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Norme d'une somme",
+     "partie": "Règles de calcul",
+     "enonce": "Si $\\|\\vec{u}\\| = 5$ et $\\|\\vec{v}\\| = 12$, alors on a forcément $\\|\\vec{u} + \\vec{v}\\| = 13$.",
+     "reponse": false,
+     "explication": "1. **Identité remarquable** : $\\|\\vec{u} + \\vec{v}\\|^2$ $= \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$ $= 169 + 2\\,\\vec{u} \\cdot \\vec{v}$.\n2. **Cas particulier** : on obtient $13^2 = 169$ seulement si $\\vec{u} \\cdot \\vec{v} = 0$, c'est-à-dire si $\\vec{u}$ et $\\vec{v}$ sont orthogonaux (Pythagore).\n3. **Contre-exemple** : avec un angle de $60^\\circ$, $\\vec{u} \\cdot \\vec{v} = 5 \\times 12 \\times \\dfrac{1}{2} = 30$ et $\\|\\vec{u} + \\vec{v}\\| = \\sqrt{229} \\approx 15{,}1$ (figure).\n\n::: resultat\nFaux : $\\|\\vec{u} + \\vec{v}\\|$ dépend de l'angle ; elle vaut $13$ seulement si $\\vec{u} \\perp \\vec{v}$.\n:::\n\n::: attention Erreur fréquente\nOublier le double produit $2\\,\\vec{u} \\cdot \\vec{v}$ : en général, $\\|\\vec{u} + \\vec{v}\\|^2 \\neq \\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/b1_corrige.png",
+      "w": 358,
+      "h": 228
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Produit scalaire avec les normes",
+     "partie": "Règles de calcul",
+     "enonce": "On sait que $\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 5$ et $\\|\\vec{u} - \\vec{v}\\| = 4$. Calculer $\\vec{u} \\cdot \\vec{v}$.",
+     "nature": "nombre",
+     "reponses": [
+      "13/2"
+     ],
+     "placeholder": "un nombre ou une fraction",
+     "explication": "1. **Identité remarquable** : $\\|\\vec{u} - \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2$.\n2. **Remplacer** : $16 = 4 - 2\\,\\vec{u} \\cdot \\vec{v} + 25$, soit $2\\,\\vec{u} \\cdot \\vec{v} = 29 - 16 = 13$.\n3. **Conclure** : $\\vec{u} \\cdot \\vec{v} = \\dfrac{13}{2} = 6{,}5$.\n4. **Contrôle** : la formule $\\vec{u} \\cdot \\vec{v}$ $= \\dfrac{1}{2}\\left(\\|\\vec{u}\\|^2 + \\|\\vec{v}\\|^2 - \\|\\vec{u} - \\vec{v}\\|^2\\right)$ donne bien $\\dfrac{4 + 25 - 16}{2} = \\dfrac{13}{2}$ (figure).\n\n::: resultat\n$\\vec{u} \\cdot \\vec{v} = \\dfrac{13}{2} = 6{,}5$.\n:::\n\n::: attention Erreur fréquente\nSe tromper de signe ou oublier le facteur $\\dfrac{1}{2}$ (répondre $-\\dfrac{13}{2}$ ou $13$) : avec $\\vec{u} - \\vec{v}$, le double produit est précédé d'un signe moins.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/b2_corrige.png",
+      "w": 309,
+      "h": 208
+     }
+    },
+    {
+     "id": "b3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Développer par bilinéarité",
+     "partie": "Règles de calcul",
+     "enonce": "On sait que $\\|\\vec{u}\\| = 3$, $\\|\\vec{v}\\| = 1$ et $\\vec{u} \\cdot \\vec{v} = 2$. Remettre dans l'ordre les étapes du calcul de $(2\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - 3\\vec{v})$.",
+     "etapes": [
+      "Développer : $2\\,\\vec{u} \\cdot \\vec{u} - 6\\,\\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} - 3\\,\\vec{v} \\cdot \\vec{v}$",
+      "Regrouper avec $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$ : $2\\|\\vec{u}\\|^2 - 5\\,\\vec{u} \\cdot \\vec{v} - 3\\|\\vec{v}\\|^2$",
+      "Remplacer : $2 \\times 9 - 5 \\times 2 - 3 \\times 1$",
+      "Conclure : $(2\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - 3\\vec{v}) = 5$"
+     ],
+     "explication": "1. **Développer** (distributivité) : $(2\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - 3\\vec{v})$ $= 2\\,\\vec{u} \\cdot \\vec{u} - 6\\,\\vec{u} \\cdot \\vec{v} + \\vec{v} \\cdot \\vec{u} - 3\\,\\vec{v} \\cdot \\vec{v}$.\n2. **Regrouper** (symétrie et carrés scalaires) : $\\vec{v} \\cdot \\vec{u} = \\vec{u} \\cdot \\vec{v}$, $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$ et $\\vec{v} \\cdot \\vec{v} = \\|\\vec{v}\\|^2$, d'où $2\\|\\vec{u}\\|^2 - 5\\,\\vec{u} \\cdot \\vec{v} - 3\\|\\vec{v}\\|^2$.\n3. **Remplacer** : $\\|\\vec{u}\\|^2 = 9$, $\\vec{u} \\cdot \\vec{v} = 2$ et $\\|\\vec{v}\\|^2 = 1$ : $2 \\times 9 - 5 \\times 2 - 3 \\times 1$.\n4. **Conclure** : $18 - 10 - 3 = 5$.\n\n::: resultat\nDévelopper, regrouper, remplacer, conclure : $(2\\vec{u} + \\vec{v}) \\cdot (\\vec{u} - 3\\vec{v}) = 5$.\n:::\n\n::: attention Erreur fréquente\nRemplacer $\\vec{u} \\cdot \\vec{u}$ par $\\|\\vec{u}\\| = 3$ au lieu de $\\|\\vec{u}\\|^2 = 9$, ou oublier le terme $\\vec{v} \\cdot \\vec{u}$ en développant.\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Angle avec les coordonnées",
+     "partie": "Dans un repère orthonormé",
+     "enonce": "Dans un repère orthonormé, on donne $\\vec{u}\\,(5\\,;1)$ et $\\vec{v}\\,(-3\\,;2)$. Quelle est la mesure de l'angle $(\\vec{u}, \\vec{v})$ ?",
+     "choix": [
+      "$135^\\circ$",
+      "$45^\\circ$",
+      "$120^\\circ$",
+      "$90^\\circ$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Produit scalaire** : $\\vec{u} \\cdot \\vec{v} = 5 \\times (-3) + 1 \\times 2 = -13$.\n2. **Normes** : $\\|\\vec{u}\\| = \\sqrt{25 + 1} = \\sqrt{26}$ et $\\|\\vec{v}\\| = \\sqrt{9 + 4} = \\sqrt{13}$.\n3. **Cosinus** : $\\cos(\\vec{u}, \\vec{v}) = \\dfrac{-13}{\\sqrt{26} \\times \\sqrt{13}}$ $= \\dfrac{-13}{13\\sqrt{2}} = -\\dfrac{\\sqrt{2}}{2}$, car $\\sqrt{26 \\times 13} = \\sqrt{2 \\times 169} = 13\\sqrt{2}$.\n4. **Angle** : $\\cos 135^\\circ = -\\dfrac{\\sqrt{2}}{2}$, donc $(\\vec{u}, \\vec{v}) = 135^\\circ$ (figure).\n\n::: resultat\n$(\\vec{u}, \\vec{v}) = 135^\\circ$.\n:::\n\n::: attention Erreur fréquente\nRépondre $45^\\circ$ en oubliant le signe du produit scalaire : $\\vec{u} \\cdot \\vec{v} = -13 \\lt 0$, l'angle est obtus.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/b4_corrige.png",
+      "w": 324,
+      "h": 258
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Triangle rectangle en coordonnées",
+     "partie": "Dans un repère orthonormé",
+     "enonce": "Dans un repère orthonormé, $A(2\\,;1)$, $B(5\\,;3)$ et $C(k\\,;7)$ (figure). Pour quelle valeur du réel $k$ le triangle $ABC$ est-il rectangle en $A$ ?",
+     "figure": {
+      "src": "/quiz/158/b5_enonce.png",
+      "w": 384,
+      "h": 280
+     },
+     "nature": "nombre",
+     "reponses": [
+      "-2"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Traduire** : $ABC$ est rectangle en $A$ si et seulement si $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 0$.\n2. **Coordonnées** : $\\overrightarrow{AB}\\,(5 - 2\\,;3 - 1) = (3\\,;2)$ et $\\overrightarrow{AC}\\,(k - 2\\,;7 - 1) = (k - 2\\,;6)$.\n3. **Équation** : $3(k - 2) + 2 \\times 6$ $= 0 \\iff 3k - 6 + 12 = 0 \\iff 3k$ $= -6 \\iff k = -2$.\n4. **Contrôle** : avec $C(-2\\,;7)$, $\\overrightarrow{AC}\\,(-4\\,;6)$ et $3 \\times (-4) + 2 \\times 6 = 0$ (figure).\n\n::: resultat\n$k = -2$.\n:::\n\n::: attention Erreur fréquente\nUtiliser les coordonnées des points au lieu de celles des vecteurs : on calcule d'abord $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ (extrémité moins origine). Attention aussi au signe : $3(k - 2) = 3k - 6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/b5_corrige.png",
+      "w": 304,
+      "h": 308
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Triangle, cercle et automatismes",
+   "intro": "Orthogonalité, calculs flash, formule d'Al-Kashi, ensemble des points M tels que MA·MB = k, longueur d'une médiane.",
+   "duree": 8,
+   "parties": [
+    "Applications au triangle et au cercle",
+    "Automatismes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Orthogonalité en coordonnées",
+     "partie": "Automatismes et erreurs fréquentes",
+     "enonce": "Dans un repère orthonormé, les vecteurs $\\vec{u}\\,(7\\,;-2)$ et $\\vec{v}\\,(4\\,;14)$ sont orthogonaux.",
+     "reponse": true,
+     "explication": "1. **Critère** : dans un repère orthonormé, $\\vec{u} \\perp \\vec{v} \\iff xx' + yy' = 0$.\n2. **Calcul** : $\\vec{u} \\cdot \\vec{v} = 7 \\times 4 + (-2) \\times 14$ $= 28 - 28 = 0$.\n3. **Conclusion** : le produit scalaire est nul, les vecteurs sont orthogonaux.\n\n::: resultat\nVrai : $\\vec{u} \\cdot \\vec{v} = 0$.\n:::\n\n::: attention Erreur fréquente\nMultiplier « en croix » ($7 \\times 14$ et $-2 \\times 4$) : ces produits croisés servent au critère de colinéarité $xy' - yx'$ ; le produit scalaire multiplie les abscisses entre elles et les ordonnées entre elles.\n:::"
+    },
+    {
+     "id": "c2",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Calculs flash",
+     "partie": "Automatismes et erreurs fréquentes",
+     "enonce": "Repère et base orthonormés. Associer chaque calcul à son résultat.",
+     "gauche": [
+      "$\\vec{u} \\cdot \\vec{v}$ avec $\\vec{u}\\,(6\\,;-5)$ et $\\vec{v}\\,(4\\,;3)$",
+      "$\\|\\vec{w}\\|$ avec $\\vec{w}\\,(-5\\,;12)$",
+      "$\\vec{u} \\cdot \\vec{v}$ avec $\\|\\vec{u}\\| = 10$, $\\|\\vec{v}\\| = 3$, $(\\vec{u}, \\vec{v}) = \\dfrac{\\pi}{3}$",
+      "$\\vec{u} \\cdot (\\vec{i} + \\vec{j})$ avec $\\vec{u} = 4\\vec{i} - 9\\vec{j}$"
+     ],
+     "droite": [
+      "$9$",
+      "$13$",
+      "$15$",
+      "$-5$"
+     ],
+     "explication": "1. **Coordonnées** : $\\vec{u} \\cdot \\vec{v} = 6 \\times 4 + (-5) \\times 3$ $= 24 - 15 = 9$.\n2. **Norme** : $\\|\\vec{w}\\| = \\sqrt{(-5)^2 + 12^2} = \\sqrt{169}$ $= 13$.\n3. **Normes et angle** : $\\vec{u} \\cdot \\vec{v} = 10 \\times 3 \\times \\cos\\dfrac{\\pi}{3}$ $= 30 \\times \\dfrac{1}{2} = 15$.\n4. **Base orthonormée** : $\\vec{u} \\cdot \\vec{i} = 4$ et $\\vec{u} \\cdot \\vec{j} = -9$, donc $\\vec{u} \\cdot (\\vec{i} + \\vec{j}) = 4 - 9 = -5$.\n\n::: resultat\n$9$ ; $13$ ; $15$ ; $-5$, dans l'ordre des calculs.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée dans la norme ($169$ au lieu de $13$), ou prendre $\\cos\\dfrac{\\pi}{3} = \\dfrac{\\sqrt{3}}{2}$ au lieu de $\\dfrac{1}{2}$.\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Formule d'Al-Kashi",
+     "partie": "Applications au triangle et au cercle",
+     "enonce": "Dans le triangle $ABC$ de la figure, $AB = 7$, $AC = 4\\sqrt{2}$ et $\\widehat{BAC} = 45^\\circ$. Calculer la longueur $BC$.",
+     "figure": {
+      "src": "/quiz/158/c3_enonce.png",
+      "w": 290,
+      "h": 208
+     },
+     "nature": "nombre",
+     "reponses": [
+      "5"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Formule d'Al-Kashi** : $BC^2$ $= AB^2 + AC^2 - 2 \\times AB \\times AC \\times \\cos\\widehat{BAC}$.\n2. **Remplacer** : $BC^2 = 49 + 32 - 2 \\times 7 \\times 4\\sqrt{2} \\times \\dfrac{\\sqrt{2}}{2}$.\n3. **Calculer** : $2 \\times 7 \\times 4\\sqrt{2} \\times \\dfrac{\\sqrt{2}}{2} = 7 \\times 4 \\times 2 = 56$, donc $BC^2 = 81 - 56 = 25$ et $BC = 5$.\n4. **Contrôle** : le projeté $H$ de $C$ sur $(AB)$ donne $AH = CH = 4$ et $HB = 3$, et $\\sqrt{4^2 + 3^2} = 5$ (figure).\n\n::: resultat\n$BC = 5$.\n:::\n\n::: attention Erreur fréquente\nOublier le terme $-2bc\\cos\\widehat{A}$ (on trouve $\\sqrt{81} = 9$) ou s'arrêter à $BC^2 = 25$ sans prendre la racine.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/c3_corrige.png",
+      "w": 295,
+      "h": 332
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Ensemble de points",
+     "partie": "Applications au triangle et au cercle",
+     "enonce": "$A$ et $B$ sont deux points tels que $AB = 12$, et $I$ est le milieu de $[AB]$. Quel est l'ensemble des points $M$ du plan tels que $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = -27$ ?",
+     "choix": [
+      "Le cercle de centre $I$ et de rayon $3$",
+      "Le cercle de diamètre $[AB]$",
+      "Le cercle de centre $I$ et de rayon $9$",
+      "L'ensemble vide, car $-27 \\lt 0$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule de la médiane** : $\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = MI^2 - \\dfrac{AB^2}{4}$ $= MI^2 - \\dfrac{144}{4} = MI^2 - 36$.\n2. **Équation** : $MI^2 - 36 = -27 \\iff MI^2 = 9$.\n3. **Conclusion** : $9 \\gt 0$, donc $MI = 3$ : les points $M$ forment le cercle de centre $I$ et de rayon $3$ (figure).\n\n::: resultat\nLe cercle de centre $I$ et de rayon $3$.\n:::\n\n::: attention Erreur fréquente\nConclure à l'ensemble vide parce que $k = -27$ est négatif : c'est le signe de $k + \\dfrac{AB^2}{4} = 9$ qui décide, pas celui de $k$. Autre piège : prendre $MI = 9$ en oubliant la racine carrée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/c4_corrige.png",
+      "w": 317,
+      "h": 256
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Longueur d'une médiane",
+     "partie": "Applications au triangle et au cercle",
+     "enonce": "Dans le triangle $MAB$ de la figure, $MA = 7$, $MB = 9$ et $AB = 8$ ; $I$ est le milieu de $[AB]$. Calculer la longueur de la médiane $MI$.",
+     "figure": {
+      "src": "/quiz/158/c5_enonce.png",
+      "w": 266,
+      "h": 232
+     },
+     "nature": "nombre",
+     "reponses": [
+      "7"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Formule de la médiane** : $MA^2 + MB^2 = 2MI^2 + \\dfrac{AB^2}{2}$.\n2. **Remplacer** : $49 + 81 = 2MI^2 + \\dfrac{64}{2}$, soit $130 = 2MI^2 + 32$.\n3. **Résoudre** : $2MI^2 = 98$, donc $MI^2 = 49$ et $MI = 7$ (une longueur est positive).\n4. **Contrôle** : $MI$ est compris entre les côtés $MA = 7$ et $MB = 9$, ce qui est cohérent (figure).\n\n::: resultat\n$MI = 7$.\n:::\n\n::: attention Erreur fréquente\nDiviser $AB^2$ par $4$ au lieu de $2$ dans cette formule (on trouve $MI^2 = 57$), ou oublier de diviser par $2$ à la fin ($MI^2 = 98$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/c5_corrige.png",
+      "w": 339,
+      "h": 304
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le parcours d'une régate",
+   "intro": "Une épreuve en 7 questions : produit scalaire en coordonnées, longueur, angle, angle droit, projeté orthogonal, distance à une droite et formule de la médiane.",
+   "duree": 25,
+   "parties": [
+    "Définition du produit scalaire",
+    "Produit scalaire et projection orthogonale",
+    "Dans un repère orthonormé",
+    "Applications au triangle et au cercle"
+   ],
+   "contexte": "Pour une régate, le comité de course mouille trois bouées $A$, $B$ et $C$. La carte du plan d'eau est munie d'un repère orthonormé d'unité $100$ m (figure) : $A(1\\,;1)$, $B(9\\,;7)$ et $C(5\\,;9)$. Les voiliers font le tour $A \\to B \\to C \\to A$.\n\nLes longueurs se calculent dans le repère, puis se convertissent en mètres ; les angles sont arrondis au dixième de degré.",
+   "contexte_figure": {
+    "src": "/quiz/158/ex_enonce.png",
+    "w": 428,
+    "h": 309
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Produit scalaire en coordonnées",
+     "partie": "Dans un repère orthonormé",
+     "enonce": "Calculer le produit scalaire $\\overrightarrow{AB} \\cdot \\overrightarrow{AC}$ (dans l'unité du repère).",
+     "nature": "nombre",
+     "reponses": [
+      "80"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Coordonnées des vecteurs** (extrémité moins origine) : $\\overrightarrow{AB}\\,(9 - 1\\,;7 - 1) = (8\\,;6)$ et $\\overrightarrow{AC}\\,(5 - 1\\,;9 - 1) = (4\\,;8)$.\n2. **Formule** : dans un repère orthonormé, $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = xx' + yy'$.\n3. **Calcul** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 8 \\times 4 + 6 \\times 8$ $= 32 + 48 = 80$ (figure).\n\n::: resultat\n$\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 80$.\n:::\n\n::: attention Erreur fréquente\nMultiplier les coordonnées des points ($9 \\times 5 + 7 \\times 9$) au lieu de celles des vecteurs, ou croiser les coordonnées ($8 \\times 8 + 6 \\times 4 = 88$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x1_corrige.png",
+      "w": 309,
+      "h": 361
+     }
+    },
+    {
+     "id": "x2",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Longueur d'un bord",
+     "partie": "Dans un repère orthonormé",
+     "enonce": "Quelle est la longueur réelle du premier bord, de la bouée $A$ à la bouée $B$ ?",
+     "choix": [
+      "$1\\,000$ m",
+      "$1\\,400$ m",
+      "$100$ m",
+      "$10$ m"
+     ],
+     "bonne": 0,
+     "explication": "1. **Norme** : dans un repère orthonormé, $AB = \\|\\overrightarrow{AB}\\| = \\sqrt{8^2 + 6^2}$.\n2. **Calcul** : $AB = \\sqrt{64 + 36} = \\sqrt{100} = 10$ unités.\n3. **Conversion** : une unité vaut $100$ m, donc $AB = 10 \\times 100 = 1\\,000$ m (figure).\n\n::: resultat\nLe premier bord mesure $1\\,000$ m.\n:::\n\n::: attention Erreur fréquente\nAdditionner les déplacements horizontal et vertical ($800 + 600 = 1\\,400$ m) : le bateau va en ligne droite, on applique Pythagore. Ne pas oublier non plus la conversion d'unité ($10$ unités et non $10$ m).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x2_corrige.png",
+      "w": 332,
+      "h": 360
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Angle d'un triangle",
+     "partie": "Définition du produit scalaire",
+     "enonce": "Calculer la mesure de l'angle $\\widehat{BAC}$ au départ de la bouée $A$, en degrés, arrondie au dixième.",
+     "nature": "nombre",
+     "reponses": [
+      "26,6"
+     ],
+     "placeholder": "un nombre",
+     "unite": "°",
+     "tolerance": 0.05,
+     "explication": "1. **Méthode** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AC \\times \\cos\\widehat{BAC}$, donc $\\cos\\widehat{BAC} = \\dfrac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB \\times AC}$.\n2. **Longueurs** : $AB = 10$ et $AC = \\sqrt{4^2 + 8^2} = \\sqrt{80} = 4\\sqrt{5}$.\n3. **Cosinus** : $\\cos\\widehat{BAC} = \\dfrac{80}{10 \\times \\sqrt{80}} = \\dfrac{8}{\\sqrt{80}}$ $= \\dfrac{2}{\\sqrt{5}} \\approx 0{,}894$.\n4. **Angle** : avec la touche $\\cos^{-1}$ (en mode degrés), $\\widehat{BAC} \\approx 26{,}6^\\circ$ (figure).\n\n::: resultat\n$\\widehat{BAC} \\approx 26{,}6^\\circ$.\n:::\n\n::: attention Erreur fréquente\nDonner le cosinus ($0{,}894$) au lieu de l'angle, ou laisser la calculatrice en mode radians (on lirait $0{,}46$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x3_corrige.png",
+      "w": 309,
+      "h": 378
+     }
+    },
+    {
+     "id": "x4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Angle droit",
+     "partie": "Applications au triangle et au cercle",
+     "enonce": "Le parcours $ABC$ forme un triangle rectangle en $C$.",
+     "reponse": true,
+     "explication": "1. **Méthode** : le triangle est rectangle en $C$ si et seulement si $\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = 0$.\n2. **Coordonnées** : $\\overrightarrow{CA}\\,(1 - 5\\,;1 - 9) = (-4\\,;-8)$ et $\\overrightarrow{CB}\\,(9 - 5\\,;7 - 9) = (4\\,;-2)$.\n3. **Calcul** : $\\overrightarrow{CA} \\cdot \\overrightarrow{CB}$ $= (-4) \\times 4 + (-8) \\times (-2)$ $= -16 + 16 = 0$.\n4. **Conclusion** : l'angle en $C$ est droit ; $C$ est donc sur le cercle de diamètre $[AB]$ (figure).\n\n::: resultat\nVrai : $\\overrightarrow{CA} \\cdot \\overrightarrow{CB} = 0$, le triangle est rectangle en $C$.\n:::\n\n::: attention Erreur fréquente\nTester l'angle au mauvais sommet : pour un angle droit en $C$, les deux vecteurs doivent partir de $C$ ($\\overrightarrow{CA}$ et $\\overrightarrow{CB}$), pas de $A$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x4_corrige.png",
+      "w": 334,
+      "h": 361
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Projeté orthogonal",
+     "partie": "Produit scalaire et projection orthogonale",
+     "enonce": "On note $H$ le projeté orthogonal de la bouée $C$ sur la droite $(AB)$. À l'aide du produit scalaire, calculer la distance $AH$, en mètres.",
+     "nature": "nombre",
+     "reponses": [
+      "800"
+     ],
+     "placeholder": "un nombre",
+     "unite": "m",
+     "explication": "1. **Formule du projeté** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = \\overrightarrow{AB} \\cdot \\overrightarrow{AH}$.\n2. **Sens** : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 80 \\gt 0$, donc $H$ est du côté de $B$ et $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = AB \\times AH$.\n3. **Calcul** : $80 = 10 \\times AH$, donc $AH = 8$ unités.\n4. **Conversion** : $AH = 8 \\times 100 = 800$ m (figure).\n\n::: resultat\n$AH = 800$ m.\n:::\n\n::: attention Erreur fréquente\nDiviser par $AC$ au lieu de $AB$ : la longueur projetée se lit sur la droite qui porte $\\overrightarrow{AB}$, donc $AH = \\dfrac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{AB}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x5_corrige.png",
+      "w": 316,
+      "h": 356
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Distance à une droite",
+     "partie": "Produit scalaire et projection orthogonale",
+     "enonce": "$H$ est toujours le projeté orthogonal de $C$ sur $(AB)$. Cocher les affirmations justes.",
+     "choix": [
+      "$H$ appartient au segment $[AB]$",
+      "La distance de la bouée $C$ à la droite $(AB)$ est $400$ m",
+      "$HB = 200$ m",
+      "$H$ est le milieu de $[AB]$",
+      "$CH = CB$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Position de $H$** : $H$ est du côté de $B$ et $AH = 8 \\lt AB = 10$, donc $H \\in [AB]$ et $HB = 10 - 8 = 2$ unités, soit $200$ m.\n2. **Distance à la droite** : la distance de $C$ à $(AB)$ est $CH$. Le triangle $ACH$ est rectangle en $H$ : $CH^2 = AC^2 - AH^2 = 80 - 64 = 16$, donc $CH = 4$ unités, soit $400$ m.\n3. **Milieu** : le milieu de $[AB]$ est à $5$ unités de $A$, alors que $AH = 8$ : $H$ n'est pas le milieu.\n4. **Comparaison** : $CB = \\sqrt{4^2 + 2^2} = \\sqrt{20} \\approx 4{,}47$ unités, plus long que $CH = 4$ (l'hypoténuse de $CHB$) (figure).\n\n::: resultat\nJustes : $H \\in [AB]$, distance de $C$ à $(AB)$ égale à $400$ m, $HB = 200$ m.\n:::\n\n::: attention Erreur fréquente\nConfondre la distance d'un point à une droite avec une distance à un point quelconque de la droite : c'est la plus courte, mesurée perpendiculairement, donc $CH$ et non $CB$ ou $CA$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x6_corrige.png",
+      "w": 420,
+      "h": 358
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Formule de la médiane",
+     "partie": "Applications au triangle et au cercle",
+     "enonce": "Le bateau du comité mouille au milieu $I$ de $[AB]$. À l'aide de la formule de la médiane, calculer la distance $CI$, en mètres.",
+     "nature": "nombre",
+     "reponses": [
+      "500"
+     ],
+     "placeholder": "un nombre",
+     "unite": "m",
+     "explication": "1. **Formule de la médiane** : $CA^2 + CB^2 = 2CI^2 + \\dfrac{AB^2}{2}$.\n2. **Longueurs au carré** : $CA^2 = 80$, $CB^2 = 4^2 + (-2)^2 = 20$ et $AB^2 = 100$.\n3. **Calcul** : $80 + 20 = 2CI^2 + 50$, donc $2CI^2 = 50$, $CI^2 = 25$ et $CI = 5$ unités, soit $500$ m.\n4. **Contrôle** : $CI = \\dfrac{AB}{2}$, ce qui confirme que $C$ est sur le cercle de diamètre $[AB]$ (triangle rectangle en $C$) (figure).\n\n::: resultat\n$CI = 500$ m.\n:::\n\n::: attention Erreur fréquente\nOublier de prendre la racine carrée ($CI^2 = 25$ n'est pas $CI$), ou oublier la conversion : $5$ unités font $500$ m.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/158/x7_corrige.png",
+      "w": 398,
+      "h": 418
+     }
+    }
+   ]
+  }
+ ]
+}

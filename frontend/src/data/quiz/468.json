@@ -1,0 +1,551 @@
+{
+ "notion": 468,
+ "titre": "Analyse asymptotique",
+ "parties": [
+  "Relations de comparaison : cas des fonctions",
+  "Développements limités",
+  "Étude locale d’une fonction",
+  "Relations de comparaison : cas des suites",
+  "Développements asymptotiques"
+ ],
+ "quiz": [
+  {
+   "titre": "Comparer des fonctions : o, O et équivalents",
+   "intro": "Limites par équivalents, croissances comparées, se ramener en 0, substitution, encadrement et pièges des équivalents.",
+   "duree": 8,
+   "parties": [
+    "Relations de comparaison : cas des fonctions"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Limite par équivalents",
+     "partie": "Relations de comparaison : cas des fonctions",
+     "enonce": "Que vaut $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\operatorname{sh}(2x)\\tan(3x)}{1 - \\cos(4x)}$ ?",
+     "choix": [
+      "$\\dfrac{3}{4}$",
+      "$\\dfrac{3}{8}$",
+      "$3$",
+      "$\\dfrac{3}{2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Équivalents usuels et substitution** : $\\operatorname{sh}(2x) \\sim 2x$, $\\tan(3x) \\sim 3x$ et $1 - \\cos(4x) \\sim \\dfrac{(4x)^2}{2} = 8x^2$ (figure).\n2. **Produit et quotient** d'équivalents : $\\dfrac{\\operatorname{sh}(2x)\\tan(3x)}{1 - \\cos(4x)} \\sim \\dfrac{2x \\times 3x}{8x^2} = \\dfrac{6}{8}$.\n3. **Conclure** : la fonction est équivalente à une constante non nulle, qui est donc sa limite : $\\dfrac{3}{4}$.\n\n::: resultat\nLa limite vaut $\\dfrac{3}{4}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $1 - \\cos(4x) \\sim \\dfrac{4x^2}{2}$ : on substitue $4x$ **en entier**, d'où $(4x)^2 = 16x^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/a1_corrige.png",
+      "w": 406,
+      "h": 224
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Croissances comparées",
+     "partie": "Relations de comparaison : cas des fonctions",
+     "enonce": "Au voisinage de $+\\infty$, $(\\ln x)^5 = o\\left(x^{1/10}\\right)$, bien que $(\\ln x)^5 \\gt x^{1/10}$ pour $x = \\mathrm{e}^{100}$.",
+     "reponse": true,
+     "explication": "1. **Croissances comparées** : pour tous $\\alpha \\gt 0$ et $\\beta \\gt 0$, $(\\ln x)^\\beta = o\\left(x^\\alpha\\right)$ en $+\\infty$ ; ici $\\beta = 5$ et $\\alpha = \\dfrac{1}{10}$.\n2. **Le quotient** : avec $x = \\mathrm{e}^t$, $\\dfrac{(\\ln x)^5}{x^{1/10}} = t^5\\,\\mathrm{e}^{-t/10}$ ; il vaut environ $4{,}5 \\times 10^5$ pour $t = 100$, ne passe sous $1$ que vers $t \\approx 282$, puis tend vers $0$ (figure).\n3. **Lecture** : une relation $o$ décrit le comportement **à la limite** ; elle ne dit rien pour des valeurs particulières, même immenses comme $\\mathrm{e}^{100}$.\n\n::: resultat\nVrai : $(\\ln x)^5 = o\\left(x^{1/10}\\right)$ en $+\\infty$, même si le quotient reste grand très longtemps.\n:::\n\n::: attention Erreur fréquente\nTester quelques « grandes » valeurs et conclure que $(\\ln x)^5$ l'emporte : la relation $o$ porte sur la limite du quotient, pas sur des valeurs isolées.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/a2_corrige.png",
+      "w": 327,
+      "h": 222
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Se ramener en 0",
+     "partie": "Relations de comparaison : cas des fonctions",
+     "enonce": "Que vaut $\\displaystyle\\lim_{x \\to 1} \\dfrac{\\ln x}{\\sqrt{x} - 1}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "limite",
+     "explication": "1. **Se ramener en $0$** : on pose $x = 1 + h$, avec $h \\to 0$.\n2. **Équivalents** : $\\ln(1 + h) \\sim h$ et $\\sqrt{1 + h} - 1 = (1 + h)^{1/2} - 1 \\sim \\dfrac{h}{2}$ ; près de $1$, les courbes de $\\ln x$ et de $2\\left(\\sqrt{x} - 1\\right)$ se confondent (figure).\n3. **Quotient** : $\\dfrac{\\ln(1 + h)}{\\sqrt{1 + h} - 1} \\sim \\dfrac{h}{h/2} = 2$.\n\n::: resultat\nLa limite vaut $2$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $\\sqrt{1 + h} - 1 \\sim h$ : l'équivalent de $(1 + h)^\\alpha - 1$ est $\\alpha h$, ici $\\dfrac{h}{2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/a3_corrige.png",
+      "w": 313,
+      "h": 318
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Équivalents usuels et substitution",
+     "partie": "Relations de comparaison : cas des fonctions",
+     "enonce": "Associer chaque fonction à son équivalent simple en $0$.",
+     "gauche": [
+      "$\\mathrm{e}^{4x} - 1$",
+      "$1 - \\cos(4x)$",
+      "$\\sqrt{1 + 4x} - 1$",
+      "$\\ln\\left(1 + 4x^2\\right)$"
+     ],
+     "droite": [
+      "$4x$",
+      "$8x^2$",
+      "$2x$",
+      "$4x^2$"
+     ],
+     "explication": "1. **Substituer $u = 4x$** dans les équivalents usuels : $\\mathrm{e}^u - 1 \\sim u = 4x$ et $1 - \\cos u \\sim \\dfrac{u^2}{2} = 8x^2$ (figure).\n2. **Puissance $\\dfrac{1}{2}$** : $(1 + u)^{1/2} - 1 \\sim \\dfrac{u}{2}$, donc $\\sqrt{1 + 4x} - 1 \\sim 2x$.\n3. **Substituer $u = 4x^2$** : $\\ln(1 + u) \\sim u$, donc $\\ln\\left(1 + 4x^2\\right) \\sim 4x^2$.\n\n::: resultat\n$\\mathrm{e}^{4x} - 1 \\to 4x$ ; $1 - \\cos(4x) \\to 8x^2$ ; $\\sqrt{1 + 4x} - 1 \\to 2x$ ; $\\ln\\left(1 + 4x^2\\right) \\to 4x^2$.\n:::\n\n::: attention Erreur fréquente\nOublier le coefficient $\\dfrac{1}{2}$ : $\\sqrt{1 + u} - 1 \\sim \\dfrac{u}{2}$ et $1 - \\cos u \\sim \\dfrac{u^2}{2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/a4_corrige.png",
+      "w": 366,
+      "h": 203
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Règles et pièges des équivalents",
+     "partie": "Relations de comparaison : cas des fonctions",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "En $+\\infty$, $\\lfloor 3x \\rfloor \\sim 3x$.",
+      "En $+\\infty$, $x^2 + 5x \\sim x^2$, donc $\\mathrm{e}^{x^2 + 5x} \\sim \\mathrm{e}^{x^2}$.",
+      "En $0$, $x^2\\cos\\dfrac{1}{x} = O\\left(x^2\\right)$, mais ce n'est pas un $o\\left(x^2\\right)$.",
+      "Si $f \\sim g$ au voisinage de $a$, alors $f - g \\longrightarrow 0$ en $a$.",
+      "En $+\\infty$, $x^{10} = o\\left(\\mathrm{e}^{x/10}\\right)$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Encadrement** : $3x - 1 \\lt \\lfloor 3x \\rfloor \\le 3x$ et $3x - 1 \\sim 3x$, donc $\\lfloor 3x \\rfloor \\sim 3x$ (figure) ; et $\\dfrac{x^2\\cos(1/x)}{x^2} = \\cos\\dfrac{1}{x}$ est borné sans tendre vers $0$ : c'est un $O$, pas un $o$.\n2. **Croissances comparées** : $x^\\alpha = o\\left(\\mathrm{e}^{\\gamma x}\\right)$ pour tous $\\alpha \\gt 0$ et $\\gamma \\gt 0$, en particulier pour $\\alpha = 10$ et $\\gamma = \\dfrac{1}{10}$.\n3. **Les deux pièges** : $\\dfrac{\\mathrm{e}^{x^2 + 5x}}{\\mathrm{e}^{x^2}} = \\mathrm{e}^{5x} \\longrightarrow +\\infty$, on ne compose pas un équivalent à gauche ; et $x + 1 \\sim x$ en $+\\infty$, alors que la différence vaut toujours $1$.\n\n::: resultat\nJustes : $\\lfloor 3x \\rfloor \\sim 3x$ ; $x^2\\cos\\dfrac{1}{x} = O\\left(x^2\\right)$ sans être un $o\\left(x^2\\right)$ ; $x^{10} = o\\left(\\mathrm{e}^{x/10}\\right)$.\n:::\n\n::: attention Erreur fréquente\nComposer un équivalent par l'exponentielle : $\\mathrm{e}^f \\sim \\mathrm{e}^g$ exige $f - g \\longrightarrow 0$, pas seulement $f \\sim g$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/a5_corrige.png",
+      "w": 350,
+      "h": 319
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Développements limités et étude locale",
+   "intro": "Produit de développements, Taylor-Young, compensation, asymptote et position, tangentes et extremums.",
+   "duree": 8,
+   "parties": [
+    "Développements limités",
+    "Étude locale d’une fonction"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Produit de deux développements",
+     "partie": "Développements limités",
+     "enonce": "Quel est le développement limité à l'ordre $3$ en $0$ de $\\mathrm{e}^x\\cos x$ ?",
+     "choix": [
+      "$1 + x - \\dfrac{x^3}{3} + o\\left(x^3\\right)$",
+      "$1 + x + x^2 - \\dfrac{x^3}{3} + o\\left(x^3\\right)$",
+      "$1 + x - \\dfrac{x^2}{2} + \\dfrac{x^3}{6} + o\\left(x^3\\right)$",
+      "$1 + x + \\dfrac{x^3}{6} + o\\left(x^3\\right)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les facteurs à l'ordre $3$** : $\\mathrm{e}^x = 1 + x + \\dfrac{x^2}{2} + \\dfrac{x^3}{6} + o\\left(x^3\\right)$ et $\\cos x = 1 - \\dfrac{x^2}{2} + o\\left(x^3\\right)$.\n2. **Produits rangés par degré** : degré $2$ : $\\dfrac{x^2}{2} - \\dfrac{x^2}{2} = 0$ ; degré $3$ : $\\dfrac{x^3}{6} + x \\times \\left(-\\dfrac{x^2}{2}\\right) = -\\dfrac{x^3}{3}$ (figure).\n3. **Tronquer** : les produits de degré au moins $4$ partent dans le $o\\left(x^3\\right)$.\n\n::: resultat\n$\\mathrm{e}^x\\cos x = 1 + x - \\dfrac{x^3}{3} + o\\left(x^3\\right)$.\n:::\n\n::: attention Erreur fréquente\nOublier le produit croisé $x \\times \\left(-\\dfrac{x^2}{2}\\right)$ : on trouverait $\\dfrac{x^3}{6}$ pour le terme de degré $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/b1_corrige.png",
+      "w": 360,
+      "h": 216
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dérivées et coefficients",
+     "partie": "Développements limités",
+     "enonce": "Soit $f$ de classe $\\mathcal{C}^2$ au voisinage de $0$ telle que $f(x) = 2 - 3x + 5x^2 + o\\left(x^2\\right)$. Alors $f''(0) = 5$.",
+     "reponse": false,
+     "explication": "1. **Taylor-Young** : $f(x)$ $= f(0) + f'(0)\\,x + \\dfrac{f''(0)}{2}\\,x^2 + o\\left(x^2\\right)$.\n2. **Unicité** des coefficients : $f(0) = 2$, $f'(0) = -3$ et $\\dfrac{f''(0)}{2} = 5$ (figure).\n3. **Conclure** : $f''(0) = 2 \\times 5 = 10$.\n\n::: resultat\nFaux : $f''(0) = 10$.\n:::\n\n::: attention Erreur fréquente\nLire $f''(0)$ directement comme le coefficient de $x^2$ : ce coefficient vaut $\\dfrac{f''(0)}{2!}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/b2_corrige.png",
+      "w": 330,
+      "h": 172
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Limite par le premier terme non nul",
+     "partie": "Étude locale d’une fonction",
+     "enonce": "Que vaut $\\displaystyle\\lim_{x \\to 0} \\dfrac{\\ln(1 + x) - \\sin x}{x^2}$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-1/2"
+     ],
+     "tolerance": 0,
+     "placeholder": "limite",
+     "explication": "1. **Développer à l'ordre $2$** : $\\ln(1 + x) = x - \\dfrac{x^2}{2} + o\\left(x^2\\right)$ et $\\sin x = x + o\\left(x^2\\right)$, car le sinus, impair, n'a pas de terme en $x^2$.\n2. **Compensation** : les termes en $x$ s'annulent ; $\\ln(1 + x) - \\sin x = -\\dfrac{x^2}{2} + o\\left(x^2\\right)$, donc $\\ln(1 + x) - \\sin x \\sim -\\dfrac{x^2}{2}$ (figure).\n3. **Diviser par $x^2$** : le quotient tend vers $-\\dfrac{1}{2}$.\n\n::: resultat\nLa limite vaut $-\\dfrac{1}{2}$.\n:::\n\n::: attention Erreur fréquente\nRemplacer $\\ln(1 + x)$ et $\\sin x$ par leur équivalent commun $x$ : une différence d'équivalents ne donne rien, il faut les développements limités.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/b3_corrige.png",
+      "w": 414,
+      "h": 212
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Asymptote et position",
+     "partie": "Étude locale d’une fonction",
+     "enonce": "Soit $f(x) = (x + 2)\\,\\mathrm{e}^{1/x}$. Remettre dans l'ordre les étapes de l'étude de sa branche infinie en $+\\infty$.",
+     "etapes": [
+      "Développer : $\\mathrm{e}^{1/x} = 1 + \\dfrac{1}{x} + \\dfrac{1}{2x^2} + o\\left(\\dfrac{1}{x^2}\\right).$",
+      "Multiplier par $x + 2$ : $f(x) = x + 3 + \\dfrac{5}{2x} + o\\left(\\dfrac{1}{x}\\right).$",
+      "Lire l'asymptote : la droite d'équation $y = x + 3$.",
+      "Conclure : $f(x) - (x + 3) \\sim \\dfrac{5}{2x} \\gt 0$, la courbe est au-dessus."
+     ],
+     "explication": "1. **Poser $u = \\dfrac{1}{x} \\to 0^+$** : $\\mathrm{e}^{u} = 1 + u + \\dfrac{u^2}{2} + o\\left(u^2\\right)$ ; l'ordre $2$ suffit, car on multiplie ensuite par $x + 2$, de l'ordre de $x$.\n2. **Produit** : $(x + 2)\\left(1 + \\dfrac{1}{x} + \\dfrac{1}{2x^2}\\right)$ $= x + 1 + \\dfrac{1}{2x} + 2 + \\dfrac{2}{x} + \\dfrac{1}{x^2}$, d'où $f(x) = x + 3 + \\dfrac{5}{2x} + o\\left(\\dfrac{1}{x}\\right)$.\n3. **Lecture** : $f(x) - (x + 3) \\longrightarrow 0$, donc la droite $y = x + 3$ est asymptote, et l'écart, équivalent à $\\dfrac{5}{2x}$, est positif : la courbe est au-dessus (figure).\n\n::: resultat\nDévelopper $\\mathrm{e}^{1/x}$, multiplier par $x + 2$, lire l'asymptote $y = x + 3$, conclure : la courbe est au-dessus en $+\\infty$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à l'ordre $1$ pour $\\mathrm{e}^{1/x}$ : on obtient bien $x + 3$, mais avec un reste $o(1)$ qui ne dit rien de la position.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/b4_corrige.png",
+      "w": 400,
+      "h": 381
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Tangente, extremum et signe",
+     "partie": "Étude locale d’une fonction",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "Si $f(1 + h) = 2 - h + 3h^2 + o\\left(h^2\\right)$, la courbe de $f$ est au-dessus de sa tangente au point d'abscisse $1$.",
+      "Si $f(h) = 1 + 2h^3 + o\\left(h^3\\right)$, $f$ admet un minimum local en $0$.",
+      "Si $f'(a) = f''(a) = 0$, $f$ n'admet pas d'extremum local en $a$.",
+      "La fonction $x \\mapsto \\cos x + \\dfrac{x^2}{2}$ admet un minimum local strict en $0$.",
+      "Au voisinage de $0$, $\\sin x - x \\sim -\\dfrac{x^3}{6}$ ; donc $\\sin x \\lt x$ pour $x \\gt 0$ voisin de $0$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Position** : l'écart à la tangente $y = 2 - (x - 1)$ est équivalent à $3h^2 \\gt 0$ : la courbe est au-dessus. Pour $1 + 2h^3$, l'écart $2h^3$ change de signe en $0$ : point d'inflexion, pas d'extremum.\n2. **L'ordre $2$ ne décide pas toujours** : $x^4$ vérifie $f'(0) = f''(0) = 0$ et admet pourtant un minimum ; de même, $\\cos x + \\dfrac{x^2}{2} = 1 + \\dfrac{x^4}{24} + o\\left(x^4\\right)$ : le premier terme non nul après la constante est de degré pair et de coefficient positif, d'où un minimum local strict (figure).\n3. **Signe** : deux fonctions équivalentes ont le même signe près du point ; $-\\dfrac{x^3}{6} \\lt 0$ pour $x \\gt 0$, donc $\\sin x - x \\lt 0$.\n\n::: resultat\nJustes : la courbe au-dessus de sa tangente en $1$ ; le minimum local strict de $\\cos x + \\dfrac{x^2}{2}$ en $0$ ; $\\sin x \\lt x$ pour $x \\gt 0$ voisin de $0$.\n:::\n\n::: attention Erreur fréquente\nConclure dès que $f''(a) = 0$ : on pousse le développement jusqu'au premier terme non nul ; s'il est de degré pair, c'est un extremum.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/b5_corrige.png",
+      "w": 326,
+      "h": 282
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Suites et développements asymptotiques",
+   "intro": "Croissances comparées des suites, quantité conjuguée, intégrales de Wallis, vitesse de convergence, Stirling et réciproques.",
+   "duree": 8,
+   "parties": [
+    "Relations de comparaison : cas des suites",
+    "Développements asymptotiques"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Croissances comparées des suites",
+     "partie": "Relations de comparaison : cas des suites",
+     "enonce": "On note $u_n \\ll v_n$ lorsque $u_n = o(v_n)$. Quel est le bon classement au voisinage de $+\\infty$ ?",
+     "choix": [
+      "$(\\ln n)^{20} \\ll n^5 \\ll 3^n \\ll n!$",
+      "$n^5 \\ll (\\ln n)^{20} \\ll 3^n \\ll n!$",
+      "$(\\ln n)^{20} \\ll 3^n \\ll n^5 \\ll n!$",
+      "$(\\ln n)^{20} \\ll n^5 \\ll n! \\ll 3^n$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Logarithme et puissance** : $(\\ln n)^\\beta = o\\left(n^\\alpha\\right)$ pour tous $\\alpha \\gt 0$ et $\\beta \\gt 0$, donc $(\\ln n)^{20} = o\\left(n^5\\right)$, malgré le grand exposant $20$.\n2. **Puissance, suite géométrique, factorielle** : $n^5 = o\\left(3^n\\right)$, car $3 \\gt 1$, et $3^n = o(n!)$.\n3. **Attention aux petites valeurs** : pour $n = 10$, $(\\ln n)^{20} \\approx 1{,}8 \\times 10^7$ dépasse $10! \\approx 3{,}6 \\times 10^6$ ; l'ordre ne s'établit qu'à la limite (figure).\n\n::: resultat\n$(\\ln n)^{20} \\ll n^5 \\ll 3^n \\ll n!$.\n:::\n\n::: attention Erreur fréquente\nClasser d'après les premières valeurs : pour $n = 10$, l'ordre observé est tout autre ; les croissances comparées décrivent la limite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/c1_corrige.png",
+      "w": 373,
+      "h": 222
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Quantité conjuguée",
+     "partie": "Relations de comparaison : cas des suites",
+     "enonce": "$\\sqrt{n^2 + 1} - n \\sim \\dfrac{1}{2n}$.",
+     "reponse": true,
+     "explication": "1. **Quantité conjuguée** : $\\sqrt{n^2 + 1} - n = \\dfrac{\\left(n^2 + 1\\right) - n^2}{\\sqrt{n^2 + 1} + n}$ $= \\dfrac{1}{\\sqrt{n^2 + 1} + n}$.\n2. **Équivalent du dénominateur** : $\\sqrt{n^2 + 1} = n\\sqrt{1 + \\dfrac{1}{n^2}} \\sim n$, donc $\\sqrt{n^2 + 1} + n = 2n + o(n) \\sim 2n$.\n3. **Quotient** : $\\sqrt{n^2 + 1} - n \\sim \\dfrac{1}{2n}$ ; le quotient des deux suites vaut déjà environ $0{,}997\\,5$ pour $n = 10$ (figure).\n\n::: resultat\nVrai : $\\sqrt{n^2 + 1} - n \\sim \\dfrac{1}{2n}$.\n:::\n\n::: attention Erreur fréquente\nConclure de $\\sqrt{n^2 + 1} \\sim n$ que la différence est « équivalente à $0$ » : on ne soustrait pas des équivalents, on passe par la quantité conjuguée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/c2_corrige.png",
+      "w": 330,
+      "h": 174
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Intégrales de Wallis",
+     "partie": "Développements asymptotiques",
+     "enonce": "Avec $W_n = \\displaystyle\\int_0^{\\pi/2} \\sin^n t\\,\\mathrm{d}t$, que vaut $W_5$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "8/15"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur exacte",
+     "explication": "1. **La relation de récurrence** : $W_{n+2} = \\dfrac{n + 1}{n + 2}\\,W_n$, obtenue par une intégration par parties.\n2. **Les indices impairs** : on part de $W_1 = 1$ ; $W_3 = \\dfrac{2}{3}\\,W_1 = \\dfrac{2}{3}$, puis $W_5 = \\dfrac{4}{5}\\,W_3$ (figure).\n3. **Le calcul** : $W_5 = \\dfrac{4}{5} \\times \\dfrac{2}{3} = \\dfrac{8}{15}$. Contrôle avec $(n + 1)\\,W_{n+1}W_n = \\dfrac{\\pi}{2}$ pour $n = 4$ : $5 \\times \\dfrac{8}{15} \\times \\dfrac{3\\pi}{16} = \\dfrac{\\pi}{2}$.\n\n::: resultat\n$W_5 = \\dfrac{8}{15}$.\n:::\n\n::: attention Erreur fréquente\nPartir de $W_0 = \\dfrac{\\pi}{2}$ : la relation relie $W_n$ à $W_{n+2}$, donc les indices impairs se déduisent de $W_1 = 1$, sans $\\pi$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/c3_corrige.png",
+      "w": 428,
+      "h": 130
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Vitesse de convergence",
+     "partie": "Développements asymptotiques",
+     "enonce": "Chaque suite converge vers la limite $\\ell$ indiquée, avec $u_n \\ne \\ell$ pour tout $n$ ; on note $e_n = u_n - \\ell$. Associer chaque suite à un équivalent de $e_{n+1}$.",
+     "gauche": [
+      "$u_{n+1} = \\dfrac{u_n}{2} + \\dfrac{2}{u_n}$, $\\ell = 2$",
+      "$u_{n+1} = \\dfrac{2}{1 + u_n}$, $\\ell = 1$",
+      "$u_{n+1} = \\sqrt{2 + u_n}$, $\\ell = 2$",
+      "$u_{n+1} = 3 - \\dfrac{2}{u_n}$, $\\ell = 2$"
+     ],
+     "droite": [
+      "$\\dfrac{e_n^2}{4}$",
+      "$-\\dfrac{e_n}{2}$",
+      "$\\dfrac{e_n}{4}$",
+      "$\\dfrac{e_n}{2}$"
+     ],
+     "explication": "1. **Le théorème** : si $f'(\\ell) \\ne 0$, $e_{n+1} \\sim f'(\\ell)\\,e_n$ ; si $f'(\\ell) = 0$ et $f''(\\ell) \\ne 0$, $e_{n+1} \\sim \\dfrac{f''(\\ell)}{2}\\,e_n^2$.\n2. **Les dérivées en $\\ell$** : pour $\\dfrac{2}{1 + x}$, $f'(1) = -\\dfrac{2}{4} = -\\dfrac{1}{2}$ ; pour $\\sqrt{2 + x}$, $f'(2) = \\dfrac{1}{2\\sqrt{4}} = \\dfrac{1}{4}$ ; pour $3 - \\dfrac{2}{x}$, $f'(2) = \\dfrac{2}{4} = \\dfrac{1}{2}$ (figure).\n3. **Le cas quadratique** : pour $\\dfrac{x}{2} + \\dfrac{2}{x}$ (méthode de Newton appliquée à $x^2 - 4$), $f'(2) = \\dfrac{1}{2} - \\dfrac{2}{4} = 0$ et $f''(2) = \\dfrac{4}{8} = \\dfrac{1}{2}$, d'où $e_{n+1} \\sim \\dfrac{e_n^2}{4}$.\n\n::: resultat\n$\\dfrac{u_n}{2} + \\dfrac{2}{u_n} \\to \\dfrac{e_n^2}{4}$ ; $\\dfrac{2}{1 + u_n} \\to -\\dfrac{e_n}{2}$ ; $\\sqrt{2 + u_n} \\to \\dfrac{e_n}{4}$ ; $3 - \\dfrac{2}{u_n} \\to \\dfrac{e_n}{2}$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe de $f'(\\ell)$ : pour $\\dfrac{2}{1 + u_n}$, $f'(1) \\lt 0$, et les erreurs changent de signe à chaque itération (convergence en escargot).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/c4_corrige.png",
+      "w": 331,
+      "h": 272
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Stirling, réciproque et vitesse",
+     "partie": "Développements asymptotiques",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$\\ln(n!) = n\\ln n - n + O(\\ln n)$.",
+      "$n! \\sim \\left(\\dfrac{n}{\\mathrm{e}}\\right)^n$.",
+      "La réciproque $g$ de $x \\mapsto x - x^3$ au voisinage de $0$ vérifie $g(y) = y + y^3 + o\\left(y^3\\right)$.",
+      "$\\dfrac{n^n}{n!} \\sim \\dfrac{\\mathrm{e}^n}{\\sqrt{2\\pi n}}$.",
+      "Si $u_{n+1} = f(u_n) \\longrightarrow \\ell$ avec $f'(\\ell) = \\dfrac{1}{10}$, on gagne environ deux décimales exactes par itération."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Stirling** : $n! \\sim \\sqrt{2\\pi n}\\left(\\dfrac{n}{\\mathrm{e}}\\right)^n$ ; le facteur $\\sqrt{2\\pi n}$ tend vers $+\\infty$, on ne peut pas l'omettre (figure). En passant à l'inverse, $\\dfrac{n^n}{n!} \\sim \\dfrac{\\mathrm{e}^n}{\\sqrt{2\\pi n}}$ ; et $\\ln(n!)$ $= n\\ln n - n + \\dfrac{1}{2}\\ln n + O(1)$ $= n\\ln n - n + O(\\ln n)$.\n2. **Réciproque** : $x \\mapsto x - x^3$ a pour dérivée $1$ en $0$ ; sa réciproque locale $g$ est de classe $\\mathcal{C}^\\infty$ et impaire : $g(y) = y + by^3 + o\\left(y^3\\right)$. L'égalité $g(y) - g(y)^3 = y$ donne $y + (b - 1)\\,y^3 + o\\left(y^3\\right) = y$, donc $b = 1$.\n3. **Vitesse** : $e_{n+1} \\sim \\dfrac{e_n}{10}$ ; chaque itération divise l'erreur par $10$ environ : on gagne **une** décimale, car $-\\log_{10}\\dfrac{1}{10} = 1$.\n\n::: resultat\nJustes : $\\ln(n!) = n\\ln n - n + O(\\ln n)$ ; $g(y) = y + y^3 + o\\left(y^3\\right)$ ; $\\dfrac{n^n}{n!} \\sim \\dfrac{\\mathrm{e}^n}{\\sqrt{2\\pi n}}$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $n! \\sim \\left(\\dfrac{n}{\\mathrm{e}}\\right)^n$ : le quotient $n! \\Big/ \\left(\\dfrac{n}{\\mathrm{e}}\\right)^n$ est équivalent à $\\sqrt{2\\pi n}$, qui tend vers $+\\infty$, et non vers $1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/c5_corrige.png",
+      "w": 352,
+      "h": 206
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : une fonction, sa réciproque et une suite implicite",
+   "intro": "Une épreuve en 8 questions : équivalent en +∞, équivalent d'une suite, dérivée lue sur un développement, point d'inflexion, tangentes, réciproque par identification et développement asymptotique d'une suite définie par une équation.",
+   "duree": 25,
+   "parties": [
+    "Relations de comparaison : cas des fonctions",
+    "Développements limités",
+    "Étude locale d’une fonction",
+    "Relations de comparaison : cas des suites",
+    "Développements asymptotiques"
+   ],
+   "contexte": "On considère la fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = x + \\ln\\left(1 + x^2\\right)$. Sa dérivée $f'(x) = \\dfrac{(1 + x)^2}{1 + x^2}$ est positive et ne s'annule qu'en $-1$ : $f$ est une bijection strictement croissante de $\\mathbb{R}$ sur $\\mathbb{R}$.\nL'épreuve étudie $f$ en $+\\infty$, en $0$ et en $-1$, sa réciproque $g$ au voisinage de $0$, puis la suite $(x_n)$ définie, pour tout entier $n \\ge 1$, par $f(x_n) = n$.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Équivalent d'un logarithme en +∞",
+     "partie": "Relations de comparaison : cas des fonctions",
+     "enonce": "Quel est un équivalent simple de $f(x) - x = \\ln\\left(1 + x^2\\right)$ quand $x \\to +\\infty$ ?",
+     "choix": [
+      "$2\\ln x$",
+      "$\\ln x$",
+      "$x^2$",
+      "$2x$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Factoriser le terme prépondérant** : pour $x \\gt 0$, $1 + x^2 = x^2\\left(1 + \\dfrac{1}{x^2}\\right)$, donc $\\ln\\left(1 + x^2\\right) = 2\\ln x + \\ln\\left(1 + \\dfrac{1}{x^2}\\right)$.\n2. **Comparer les deux termes** : $\\ln\\left(1 + \\dfrac{1}{x^2}\\right) \\longrightarrow 0$, alors que $2\\ln x \\longrightarrow +\\infty$ ; les deux courbes se rejoignent (figure).\n3. **Conclure** : $\\dfrac{\\ln\\left(1 + x^2\\right)}{2\\ln x}$ $= 1 + \\dfrac{\\ln\\left(1 + 1/x^2\\right)}{2\\ln x} \\longrightarrow 1$.\n\n::: resultat\n$\\ln\\left(1 + x^2\\right) \\underset{x \\to +\\infty}{\\sim} 2\\ln x$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $\\ln(1 + u) \\sim u$ avec $u = x^2$ : cet équivalent n'est valable que si $u \\to 0$ ; ici $u \\to +\\infty$, et l'on trouverait à tort $x^2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x1_corrige.png",
+      "w": 382,
+      "h": 338
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Équivalent d'une suite par substitution",
+     "partie": "Relations de comparaison : cas des suites",
+     "enonce": "La suite de terme général $n\\,f\\left(\\dfrac{1}{n}\\right) - 1$ est équivalente à $\\dfrac{1}{n}$.",
+     "reponse": true,
+     "explication": "1. **Simplifier** : $n\\,f\\left(\\dfrac{1}{n}\\right) = n\\left(\\dfrac{1}{n} + \\ln\\left(1 + \\dfrac{1}{n^2}\\right)\\right)$ $= 1 + n\\ln\\left(1 + \\dfrac{1}{n^2}\\right)$.\n2. **Substituer** : $\\ln(1 + u) \\sim u$ en $0$ et $\\dfrac{1}{n^2} \\longrightarrow 0$, donc $\\ln\\left(1 + \\dfrac{1}{n^2}\\right) \\sim \\dfrac{1}{n^2}$.\n3. **Multiplier par $n$** (produit d'équivalents) : $n\\,f\\left(\\dfrac{1}{n}\\right) - 1 \\sim n \\times \\dfrac{1}{n^2} = \\dfrac{1}{n}$ ; le quotient des deux suites vaut déjà environ $0{,}995$ pour $n = 10$ (figure).\n\n::: resultat\nVrai : $n\\,f\\left(\\dfrac{1}{n}\\right) - 1 \\sim \\dfrac{1}{n}$.\n:::\n\n::: attention Erreur fréquente\nRemplacer $f\\left(\\dfrac{1}{n}\\right)$ par son équivalent $\\dfrac{1}{n}$ avant de retrancher $1$ : on écrirait « $n\\,f\\left(\\dfrac{1}{n}\\right) - 1 \\sim 0$ », ce qui n'a pas de sens ; on ne soustrait pas des équivalents.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x2_corrige.png",
+      "w": 312,
+      "h": 171
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Dérivée lue sur un développement limité",
+     "partie": "Développements limités",
+     "enonce": "La fonction $f$ est de classe $\\mathcal{C}^\\infty$ sur $\\mathbb{R}$. Quelle est la valeur de $f^{(4)}(0)$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "-12"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur",
+     "explication": "1. **Le développement en $0$** : $\\ln(1 + u) = u - \\dfrac{u^2}{2} + o\\left(u^2\\right)$ avec $u = x^2$ donne $\\ln\\left(1 + x^2\\right) = x^2 - \\dfrac{x^4}{2} + o\\left(x^4\\right)$, donc $f(x) = x + x^2 - \\dfrac{x^4}{2} + o\\left(x^4\\right)$.\n2. **Taylor-Young** : par unicité du développement, le coefficient de $x^4$ vaut $\\dfrac{f^{(4)}(0)}{4!}$, donc $\\dfrac{f^{(4)}(0)}{24} = -\\dfrac{1}{2}$ (figure).\n3. **Le calcul** : $f^{(4)}(0) = 24 \\times \\left(-\\dfrac{1}{2}\\right) = -12$.\n\n::: resultat\n$f^{(4)}(0) = -12$.\n:::\n\n::: attention Erreur fréquente\nDonner le coefficient $-\\dfrac{1}{2}$ lui-même : le coefficient de $x^k$ vaut $\\dfrac{f^{(k)}(0)}{k!}$, il faut encore multiplier par $k!$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x3_corrige.png",
+      "w": 330,
+      "h": 236
+     }
+    },
+    {
+     "id": "x4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Le point critique −1",
+     "partie": "Étude locale d’une fonction",
+     "enonce": "Remettre dans l'ordre les étapes de l'étude locale de $f$ au point d'abscisse $-1$.",
+     "etapes": [
+      "Poser $x = -1 + h$ : $1 + x^2 = 2\\left(1 - h + \\dfrac{h^2}{2}\\right).$",
+      "Développer : $\\ln\\left(1 - h + \\dfrac{h^2}{2}\\right)$ $= -h + \\dfrac{h^3}{6} + o\\left(h^3\\right).$",
+      "Ajouter $x = -1 + h$ : $f(-1 + h)$ $= \\ln 2 - 1 + \\dfrac{h^3}{6} + o\\left(h^3\\right).$",
+      "Conclure : tangente horizontale, que la courbe traverse (point d'inflexion)."
+     ],
+     "explication": "1. **Se ramener en $0$** : avec $x = -1 + h$, $f(-1 + h)$ $= -1 + h + \\ln 2 + \\ln(1 + u)$, où $u = -h + \\dfrac{h^2}{2} \\longrightarrow 0$.\n2. **Composer** : $u = O(h)$, donc l'ordre $3$ suffit : $\\ln(1 + u) = u - \\dfrac{u^2}{2} + \\dfrac{u^3}{3} + o\\left(h^3\\right)$, avec $u^2 = h^2 - h^3 + o\\left(h^3\\right)$ et $u^3 = -h^3 + o\\left(h^3\\right)$ ; les termes en $h^2$ se compensent et il reste $-h + \\dfrac{h^3}{6}$.\n3. **Lire** : $f(-1 + h)$ $= \\ln 2 - 1 + \\dfrac{h^3}{6} + o\\left(h^3\\right)$ ; il n'y a pas de terme en $h$ (tangente horizontale $y = \\ln 2 - 1$), et l'écart, équivalent à $\\dfrac{h^3}{6}$, change de signe en $0$ : la courbe traverse sa tangente (figure).\n\n::: resultat\nPoser $x = -1 + h$, développer le logarithme, ajouter $x$, conclure : le point d'abscisse $-1$ est un point d'inflexion à tangente horizontale.\n:::\n\n::: attention Erreur fréquente\nConclure à un extremum parce que $f'(-1) = 0$ : le premier terme non nul après la constante est de degré $3$, impair, donc ce n'est pas un extremum.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x4_corrige.png",
+      "w": 358,
+      "h": 376
+     }
+    },
+    {
+     "id": "x5",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Tangentes et position de la courbe",
+     "partie": "Étude locale d’une fonction",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "La tangente à la courbe de $f$ au point d'abscisse $0$ est la droite $y = x$, et la courbe est au-dessus de cette tangente près de $0$.",
+      "$f$ admet un extremum local en $-1$.",
+      "$f'(-1) = f''(-1) = 0$.",
+      "$f''(0) = 1$.",
+      "La courbe de $f$ admet en $+\\infty$ une asymptote d'équation $y = x + b$, avec $b$ réel."
+     ],
+     "bonnes": [
+      0,
+      2
+     ],
+     "explication": "1. **En $0$** : $f(x) = x + x^2 + o\\left(x^2\\right)$ ; la tangente est $y = x$ et l'écart $f(x) - x \\sim x^2$ est positif : la courbe est au-dessus (figure). Par Taylor-Young, $\\dfrac{f''(0)}{2} = 1$, donc $f''(0) = 2$, et non $1$.\n2. **En $-1$** : $f(-1 + h)$ $= \\ln 2 - 1 + \\dfrac{h^3}{6} + o\\left(h^3\\right)$ n'a ni terme en $h$ ni terme en $h^2$, donc $f'(-1) = 0$ et $\\dfrac{f''(-1)}{2} = 0$ ; l'écart à la tangente change de signe : pas d'extremum.\n3. **En $+\\infty$** : $f(x) - x = \\ln\\left(1 + x^2\\right) \\longrightarrow +\\infty$ ; aucune droite $y = x + b$ n'est asymptote, bien que $f(x) \\sim x$.\n\n::: resultat\nJustes : la tangente $y = x$ en $0$, avec la courbe au-dessus ; $f'(-1) = f''(-1) = 0$.\n:::\n\n::: attention Erreur fréquente\nConfondre $f''(0)$ avec le coefficient de $x^2$ : ce coefficient vaut $\\dfrac{f''(0)}{2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x5_corrige.png",
+      "w": 406,
+      "h": 318
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Réciproque par identification",
+     "partie": "Développements asymptotiques",
+     "enonce": "La réciproque $g$ de $f$ est de classe $\\mathcal{C}^\\infty$ au voisinage de $0$, avec $g(0) = 0$, et $g(y) = y - y^2 + c\\,y^3 + o\\left(y^3\\right)$. Que vaut $c$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2"
+     ],
+     "tolerance": 0,
+     "placeholder": "valeur de c",
+     "explication": "1. **Existence** : $f'(0) = 1 \\ne 0$, donc $g$ est de classe $\\mathcal{C}^\\infty$ près de $0$ ; Taylor-Young donne $g(y) = ay + by^2 + cy^3 + o\\left(y^3\\right)$.\n2. **Identification** : $f\\big(g(y)\\big) = y$ et $f(x) = x + x^2 + o\\left(x^3\\right)$ ; comme $g(y)^2 = a^2y^2 + 2ab\\,y^3 + o\\left(y^3\\right)$, on obtient $ay + \\left(b + a^2\\right)y^2 + (c + 2ab)\\,y^3 + o\\left(y^3\\right)$ $= y$ (figure).\n3. **Résolution** : par unicité, $a = 1$, $b + a^2 = 0$ donc $b = -1$, et $c + 2ab = 0$ donc $c = 2$.\n\n::: resultat\n$c = 2$ : $g(y) = y - y^2 + 2y^3 + o\\left(y^3\\right)$.\n:::\n\n::: attention Erreur fréquente\nOublier le double produit $2ab\\,y^3$ dans $g(y)^2$ : on trouverait $c = 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x6_corrige.png",
+      "w": 414,
+      "h": 176
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Développement asymptotique d'une suite",
+     "partie": "Développements asymptotiques",
+     "enonce": "Pour $n \\ge 1$, $x_n$ est l'unique réel tel que $f(x_n) = n$. Cocher les affirmations vraies.",
+     "choix": [
+      "$x_n \\le n$ pour tout $n \\ge 1$.",
+      "$x_n \\sim n$.",
+      "$x_n - n \\longrightarrow 0$.",
+      "$x_n = n - 2\\ln n + o(1)$.",
+      "$x_n = n - \\ln n + o(\\ln n)$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Encadrer** : $x_n = n - \\ln\\left(1 + x_n^2\\right) \\le n$ ; de plus $x_n \\gt 0$, car $f(x_n) = n \\gt 0 = f(0)$, donc $\\ln\\left(1 + x_n^2\\right) \\le \\ln\\left(1 + n^2\\right)$ et $n - \\ln\\left(1 + n^2\\right) \\le x_n \\le n$. Comme $\\ln\\left(1 + n^2\\right) = o(n)$, $x_n \\sim n$.\n2. **Réinjecter** : $\\ln\\left(1 + x_n^2\\right)$ $= 2\\ln x_n + \\ln\\left(1 + \\dfrac{1}{x_n^2}\\right)$ et $\\ln x_n = \\ln n + \\ln\\dfrac{x_n}{n}$ $= \\ln n + o(1)$, car $\\dfrac{x_n}{n} \\longrightarrow 1$ ; donc $x_n = n - 2\\ln n + o(1)$.\n3. **Lire** : $x_n - n \\sim -2\\ln n \\longrightarrow -\\infty$ (figure) ; l'écriture $n - \\ln n + o(\\ln n)$ donnerait $x_n - n \\sim -\\ln n$, ce qui est faux.\n\n::: resultat\nJustes : $x_n \\le n$ ; $x_n \\sim n$ ; $x_n = n - 2\\ln n + o(1)$.\n:::\n\n::: attention Erreur fréquente\nDéduire $x_n - n \\longrightarrow 0$ de $x_n \\sim n$ : l'équivalence ne contrôle que le quotient ; ici, la différence tend vers $-\\infty$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x7_corrige.png",
+      "w": 356,
+      "h": 170
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Le terme suivant du développement",
+     "partie": "Développements asymptotiques",
+     "enonce": "On écrit $x_n = n - 2\\ln n + t_n$, avec $t_n \\longrightarrow 0$. Quel est un équivalent de $t_n$ ?",
+     "choix": [
+      "$\\dfrac{4\\ln n}{n}$",
+      "$-\\dfrac{4\\ln n}{n}$",
+      "$\\dfrac{2\\ln n}{n}$",
+      "$\\dfrac{4}{n}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'équation vérifiée par $t_n$** : $x_n = n - \\ln\\left(1 + x_n^2\\right)$ donne $t_n$ $= 2\\ln n - 2\\ln x_n - \\ln\\left(1 + \\dfrac{1}{x_n^2}\\right)$ $= -2\\ln\\dfrac{x_n}{n} - \\ln\\left(1 + \\dfrac{1}{x_n^2}\\right)$.\n2. **Réinjecter** : $\\dfrac{x_n}{n} = 1 - \\dfrac{2\\ln n}{n} + \\dfrac{t_n}{n}$ tend vers $1$, donc $\\ln\\dfrac{x_n}{n} \\sim -\\dfrac{2\\ln n}{n}$ ; et $\\ln\\left(1 + \\dfrac{1}{x_n^2}\\right) \\sim \\dfrac{1}{n^2}$, négligeable devant $\\dfrac{\\ln n}{n}$.\n3. **Conclure** : $t_n = \\dfrac{4\\ln n}{n} + o\\left(\\dfrac{\\ln n}{n}\\right)$ ; numériquement, le quotient de $t_n$ par $\\dfrac{4\\ln n}{n}$ vaut environ $1{,}005$ pour $n = 1\\,000$ (figure).\n\n::: resultat\n$t_n \\sim \\dfrac{4\\ln n}{n}$ : $x_n = n - 2\\ln n + \\dfrac{4\\ln n}{n} + o\\left(\\dfrac{\\ln n}{n}\\right)$.\n:::\n\n::: attention Erreur fréquente\nPerdre le signe du facteur $-2$ devant $\\ln\\dfrac{x_n}{n}$ : $t_n$ est positif, car $x_n$ dépasse légèrement $n - 2\\ln n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/468/x8_corrige.png",
+      "w": 312,
+      "h": 170
+     }
+    }
+   ]
+  }
+ ]
+}

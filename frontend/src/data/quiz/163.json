@@ -1,0 +1,545 @@
+{
+ "notion": 163,
+ "titre": "Algorithmes du programme de Première",
+ "parties": [
+  "Les outils",
+  "Suites numériques",
+  "Fonctions : tableau de valeurs et balayage",
+  "Dérivation : coefficients directeurs des sécantes",
+  "Fonction exponentielle",
+  "Trigonométrie : approximation de $\\pi$",
+  "Probabilités : simuler une expérience aléatoire"
+ ],
+ "quiz": [
+  {
+   "titre": "Les outils et les suites",
+   "intro": "Bornes de range, choisir sa boucle, terme d'une suite, somme de termes, algorithme de seuil et boucle infinie.",
+   "duree": 8,
+   "parties": [
+    "Les outils",
+    "Suites numériques"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Bornes de range",
+     "partie": "Les outils",
+     "enonce": "Dans la boucle `for k in range(3, 9):`, la variable `k` prend la valeur $9$ au dernier tour.",
+     "reponse": false,
+     "explication": "1. **Règle** : `range(a, b)` donne les entiers de $a$ à $b - 1$ : la borne $b$ est exclue.\n2. **Valeurs de `k`** : $3$, $4$, $5$, $6$, $7$, $8$, soit $9 - 3 = 6$ tours (figure).\n\n::: resultat\nFaux : au dernier tour, `k` vaut $8$.\n:::\n\n::: attention Erreur fréquente\nCroire que la borne de droite est atteinte : `range(3, 9)` s'arrête à $8$ ; pour aller jusqu'à $9$, il faut écrire `range(3, 10)`.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/a1_corrige.png",
+      "w": 350,
+      "h": 112
+     }
+    },
+    {
+     "id": "a2",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Choisir sa boucle",
+     "partie": "Les outils",
+     "enonce": "Associer chaque calcul à la structure de programme qui convient.",
+     "gauche": [
+      "Calculer $u_{20}$ pour une suite définie par récurrence",
+      "Trouver le premier rang $n$ tel que $u_n > 1000$ (suite croissante)",
+      "Estimer la fréquence de « pile » sur $500$ lancers simulés",
+      "Calculer le produit $1 \\times 2 \\times \\dots \\times 15$"
+     ],
+     "droite": [
+      "boucle `for` de $20$ tours",
+      "boucle `while u <= 1000:` et un compteur de rangs",
+      "boucle `for` de $500$ tours et un compteur `c`",
+      "`p = 1`, puis `p = p * k`"
+     ],
+     "explication": "1. **Nombre de tours connu** : pour $u_{20}$, on applique $20$ fois la relation de récurrence, d'où une boucle `for` de $20$ tours.\n2. **Nombre de tours inconnu** : pour un seuil, on répète **tant que** le seuil n'est pas dépassé : `while u <= 1000:`, en comptant les rangs.\n3. **Simulation** : $500$ expériences demandent une boucle `for` de $500$ tours ; un compteur `c` compte les « pile », puis on calcule `c / 500`.\n4. **Produit** : un produit s'initialise à $1$ **avant** la boucle, puis on multiplie par `k` à chaque tour.\n\n::: resultat\n$u_{20}$ → `for` de $20$ tours ; seuil → `while u <= 1000:` ; fréquence → `for` de $500$ tours et un compteur ; produit → `p = 1` puis `p = p * k`.\n:::\n\n::: attention Erreur fréquente\nInitialiser un produit à $0$ : le résultat vaudrait toujours $0$. Un produit commence à $1$, une somme et un compteur à $0$.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Terme d'une suite",
+     "partie": "Suites numériques",
+     "enonce": "On considère la fonction suivante.\n\n```python\ndef terme(n):\n    u = 1\n    for k in range(n):\n        u = 3 * u + 2\n    return u\n```\n\nQue renvoie l'appel `terme(4)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "161"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Départ** : avant la boucle, `u` vaut $u_0 = 1$.\n2. **Quatre tours** : `range(4)` fait $4$ tours ; à chaque tour, `u` est remplacé par $3u + 2$ : $1 \\to 5 \\to 17 \\to 53 \\to 161$ (figure).\n3. **Lien avec la suite** : `terme(n)` renvoie $u_n$ pour la suite définie par $u_0 = 1$ et $u_{n+1} = 3u_n + 2$.\n\n::: resultat\n`terme(4)` renvoie $161$, c'est-à-dire $u_4$.\n:::\n\n::: attention Erreur fréquente\nS'arrêter à $53$ en faisant un tour de moins : avec `range(4)`, la boucle fait bien $4$ tours, et l'on obtient $u_4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/a3_corrige.png",
+      "w": 352,
+      "h": 129
+     }
+    },
+    {
+     "id": "a4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Somme de termes",
+     "partie": "Suites numériques",
+     "enonce": "On veut calculer $S = 1 + 4 + 7 + \\dots + 31$, somme des termes $u_0 = 1$ à $u_{10} = 31$ de la suite définie par $u_{k+1} = u_k + 3$.\n\n```python\ns = 0\nu = 1\nfor k in …:\n    s = s + u\n    u = u + 3\n```\n\nPar quoi faut-il remplacer les points de suspension ?",
+     "choix": [
+      "`range(11)`",
+      "`range(10)`",
+      "`range(1, 11)`",
+      "`range(31)`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Nombre de termes** : de $u_0$ à $u_{10}$, il y a $10 + 1 = 11$ termes (figure).\n2. **Un terme par tour** : chaque tour ajoute le terme courant à `s`, puis passe au terme suivant : il faut $11$ tours, donc `range(11)`.\n3. **Contrôle** : la boucle donne $S = 176$ ; en effet, pour une suite arithmétique, $S = 11 \\times \\dfrac{1 + 31}{2} = 176$.\n\n::: resultat\n`range(11)` : $11$ tours, et $S = 176$.\n:::\n\n::: attention Erreur fréquente\nChoisir `range(10)` ou `range(1, 11)` : ces deux boucles ne font que $10$ tours et oublient le dernier terme $31$ (on trouverait $145$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/a4_corrige.png",
+      "w": 408,
+      "h": 128
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Seuil et boucle infinie",
+     "partie": "Suites numériques",
+     "enonce": "La suite $(u_n)$ est définie par $u_0 = 0$ et $u_{n+1} = 0{,}6\\,u_n + 4$ ; elle est croissante. On considère la fonction suivante.\n\n```python\ndef seuil(A):\n    n = 0\n    u = 0\n    while u <= A:\n        u = 0.6 * u + 4\n        n = n + 1\n    return n\n```\n\nCocher les affirmations justes.",
+     "choix": [
+      "`seuil(9)` renvoie $5$",
+      "`seuil(12)` ne se termine jamais",
+      "`seuil(10)` renvoie un rang",
+      "Avec `while u > A:`, l'appel `seuil(9)` renverrait aussi $5$",
+      "`seuil(9)` renvoie environ $9{,}22$"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "1. **Expression de $u_n$** : posons $v_n = u_n - 10$. Alors $v_{n+1} = 0{,}6\\,u_n + 4 - 10$ $= 0{,}6\\,(u_n - 10) = 0{,}6\\,v_n$ et $v_0 = -10$ : $(v_n)$ est géométrique, donc $u_n = 10 - 10 \\times 0{,}6^n$.\n2. **Seuil $9$** : $u_4 = 8{,}704 \\leqslant 9$ et $u_5 = 9{,}2224 > 9$ : la boucle fait $5$ tours et `seuil(9)` renvoie le **rang** $5$, pas le terme $9{,}22$ (figure).\n3. **Seuils $10$ et $12$** : $u_n < 10$ pour tout $n$, donc la condition `u <= A` reste toujours vraie pour $A = 10$ comme pour $A = 12$ : la boucle est infinie.\n4. **Condition contraire** : avec `while u > A:`, la condition est fausse dès le départ ($u_0 = 0 \\leqslant 9$) : la fonction renverrait $0$.\n\n::: resultat\nJustes : `seuil(9)` renvoie $5$ ; `seuil(12)` ne se termine jamais.\n:::\n\n::: attention Erreur fréquente\nLancer un algorithme de seuil sans vérifier que la suite dépasse le seuil : ici $u_n$ reste sous $10$, et la boucle ne s'arrête jamais dès que $A \\geqslant 10$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/a5_corrige.png",
+      "w": 412,
+      "h": 386
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Fonctions, dérivation et exponentielle",
+   "intro": "Tableau de valeurs, balayage, coefficient directeur d'une sécante, méthode de Newton, méthode d'Euler.",
+   "duree": 8,
+   "parties": [
+    "Fonctions : tableau de valeurs et balayage",
+    "Dérivation : coefficients directeurs des sécantes",
+    "Fonction exponentielle"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Lire un tableau de valeurs",
+     "partie": "Fonctions : tableau de valeurs et balayage",
+     "enonce": "Le programme ci-dessous affiche un tableau de valeurs de la fonction $f(x) = 2x^2 - 3x - 4$.\n\n```python\ndef f(x):\n    return 2*x**2 - 3*x - 4\n\nfor x in range(-2, 4):\n    print(x, f(x))\n```\n\nL'affichage est reproduit dans ce tableau :\n\n| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|---|---|\n| $f(x)$ | $10$ | $1$ | $-4$ | $-5$ | $-2$ | $5$ |\n\nAffirmation : l'équation $f(x) = 0$ a une solution comprise entre $2$ et $3$.",
+     "reponse": true,
+     "explication": "1. **Changement de signe** : $f(2) = -2 < 0$ et $f(3) = 5 > 0$ : la courbe passe sous l'axe des abscisses puis au-dessus entre $2$ et $3$ (figure).\n2. **Variations** : $f$ est un polynôme du second degré avec $a = 2 > 0$ et un sommet d'abscisse $\\dfrac{3}{4}$ : $f$ est croissante sur $\\left[\\dfrac{3}{4}\\,;+\\infty\\right[$, donc la solution entre $2$ et $3$ est unique.\n3. **Autre solution** : $f(-1) = 1 > 0$ et $f(0) = -4 < 0$ : une seconde solution se trouve entre $-1$ et $0$.\n\n::: resultat\nVrai : $f$ change de signe entre $2$ et $3$.\n:::\n\n::: attention Erreur fréquente\nChercher dans le tableau une valeur où $f(x) = 0$ : il n'y en a aucune, car les solutions ne sont pas entières. On repère un **changement de signe** entre deux valeurs consécutives.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/b1_corrige.png",
+      "w": 422,
+      "h": 344
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Balayage",
+     "partie": "Fonctions : tableau de valeurs et balayage",
+     "enonce": "La fonction $f(x) = x^2 - 7$ est croissante sur $[2\\,;3]$, avec $f(2) < 0$ et $f(3) > 0$.\n\n```python\ndef f(x):\n    return x**2 - 7\n\ndef balayage(a, pas):\n    x = a\n    while f(x + pas) < 0:\n        x = x + pas\n    b = x + pas\n    return round(x, 6), round(b, 6)\n```\n\nL'appel `balayage(2, 0.01)` renvoie un encadrement $(a\\,;b)$ de la solution de $f(x) = 0$. Que vaut $a$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "2,64"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Principe** : à partir de $2$, on avance de $0{,}01$ en $0{,}01$ **tant que** $f(x + 0{,}01) < 0$.\n2. **Arrêt** : $f(2{,}64) = 6{,}9696 - 7$ $= -0{,}0304 < 0$ et $f(2{,}65) = 7{,}0225 - 7$ $= 0{,}0225 > 0$ : la boucle s'arrête quand `x` vaut $2{,}64$ (figure : même principe au pas de $0{,}1$).\n3. **Résultat renvoyé** : `(2.64, 2.65)` ; en effet, la solution est $\\sqrt{7} \\approx 2{,}6458$.\n\n::: resultat\n$a = 2{,}64$, et $2{,}64 < \\sqrt{7} < 2{,}65$.\n:::\n\n::: attention Erreur fréquente\nRépondre $2{,}65$ : c'est la borne supérieure. La boucle s'arrête dès que le **point suivant** donne $f \\geqslant 0$ ; `x` reste sur la dernière valeur où $f < 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/b2_corrige.png",
+      "w": 439,
+      "h": 356
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Coefficient directeur d'une sécante",
+     "partie": "Dérivation : coefficients directeurs des sécantes",
+     "enonce": "Pour $f(x) = x^2 + 3x$, on exécute le programme suivant.\n\n```python\ndef f(x):\n    return x**2 + 3*x\n\nh = 0.01\nt = (f(2 + h) - f(2)) / h\nprint(round(t, 6))\n```\n\nQuelle valeur s'affiche ?",
+     "choix": [
+      "$7{,}01$",
+      "$7$",
+      "$0{,}0701$",
+      "$6{,}99$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Taux de variation** : `t` est le coefficient directeur de la sécante qui passe par les points de la courbe d'abscisses $2$ et $2 + h$ (figure).\n2. **Calcul** : $\\dfrac{(2 + h)^2 + 3(2 + h) - 10}{h}$ $= \\dfrac{7h + h^2}{h} = 7 + h$.\n3. **Valeur** : avec $h = 0{,}01$, on obtient $7{,}01$, proche du nombre dérivé $f'(2) = 2 \\times 2 + 3 = 7$.\n\n::: resultat\nLe programme affiche $7{,}01$.\n:::\n\n::: attention Erreur fréquente\nRépondre $7$ : c'est $f'(2)$, la **limite** du taux quand $h$ tend vers $0$ ; avec $h = 0{,}01$, le taux vaut $7 + h$. Autre piège : oublier de diviser par $h$ (on trouverait $0{,}0701$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/b3_corrige.png",
+      "w": 398,
+      "h": 396
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Méthode de Newton",
+     "partie": "Dérivation : coefficients directeurs des sécantes",
+     "enonce": "Pour approcher $\\sqrt{5}$, solution positive de $x^2 - 5 = 0$, on applique la méthode de Newton à $f(x) = x^2 - 5$ en partant de $x_0 = 3$. Remettre dans l'ordre les étapes de la méthode.",
+     "etapes": [
+      "Placer le point $M_0$ de la courbe de $f$ d'abscisse $x_0 = 3$ : $M_0(3\\,;4)$",
+      "Tracer la tangente à la courbe en $M_0$, de coefficient directeur $f'(3) = 6$",
+      "Prendre pour $x_1$ l'abscisse du point où cette tangente coupe l'axe des abscisses : $x_1 = \\dfrac{7}{3}$",
+      "Recommencer à partir de $x_1$ ; en Python, `x = x - f(x) / fp(x)` à chaque tour"
+     ],
+     "explication": "1. **Point de départ** : $f(3) = 9 - 5 = 4$, d'où $M_0(3\\,;4)$ (étape 1 de la figure).\n2. **Tangente** : $f'(x) = 2x$, donc la tangente en $M_0$ a pour coefficient directeur $6$ et pour équation $y = 6(x - 3) + 4 = 6x - 14$ (étape 2).\n3. **Nouvelle valeur** : $6x - 14 = 0$ donne $x_1 = \\dfrac{7}{3} \\approx 2{,}333$, c'est-à-dire $x_0 - \\dfrac{f(x_0)}{f'(x_0)} = 3 - \\dfrac{4}{6}$ (étape 3).\n4. **Itération** : on recommence depuis $M_1$, point de la courbe d'abscisse $x_1$ (étape 4) : $x_2 \\approx 2{,}2381$, déjà proche de $\\sqrt{5} \\approx 2{,}2361$.\n\n::: resultat\nOrdre : point $M_0$ → tangente en $M_0$ → intersection de la tangente avec l'axe des abscisses → on recommence à partir de $x_1$.\n:::\n\n::: attention Erreur fréquente\nCouper la **courbe** avec l'axe des abscisses au lieu de la tangente : c'est justement la solution cherchée, inconnue. On la remplace par l'intersection de la tangente avec l'axe, facile à calculer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/b4_corrige.png",
+      "w": 412,
+      "h": 344
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Méthode d'Euler",
+     "partie": "Fonction exponentielle",
+     "enonce": "On applique la méthode d'Euler à la fonction exponentielle ($f' = f$ et $f(0) = 1$) avec le pas $h = 0{,}2$.\n\n```python\nh = 0.2\nx = 0\ny = 1\nfor k in range(5):\n    x = x + h\n    y = y + h * y\n```\n\nCocher les affirmations justes.",
+     "choix": [
+      "À la fin, `x` vaut $1$ et `y` est une valeur approchée de $e$",
+      "À la fin, `y` vaut $1{,}2^5 \\approx 2{,}488$",
+      "La valeur obtenue est supérieure à $e$",
+      "Avec `h = 0.1` et `range(10)`, on obtient une valeur plus proche de $e$",
+      "La ligne `y = y + h * y` peut être remplacée par `y = y + h`"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Un tour** : d'après l'approximation affine, $f(x + h) \\approx f(x) + h\\,f'(x)$ $= f(x) + h\\,f(x)$ car $f' = f$ ; la ligne `y = y + h * y` multiplie donc `y` par $1 + h = 1{,}2$.\n2. **Cinq tours** : `x` passe de $0$ à $5 \\times 0{,}2 = 1$ et `y` vaut $1{,}2^5 = 2{,}48832$, valeur approchée de $\\exp(1) = e$ (figure).\n3. **Valeur par défaut** : la courbe de l'exponentielle est au-dessus de ses tangentes, donc $2{,}488 < e \\approx 2{,}718$.\n4. **Pas plus petit** : avec $h = 0{,}1$ et $10$ tours, `y` vaut $1{,}1^{10} \\approx 2{,}594$, plus proche de $e$.\n\n::: resultat\nJustes : `x` vaut $1$ et `y` approche $e$ ; `y` vaut $1{,}2^5 \\approx 2{,}488$ ; le pas $0{,}1$ donne une meilleure valeur.\n:::\n\n::: attention Erreur fréquente\nÉcrire `y = y + h` : cela revient à prendre une pente égale à $1$ partout (une droite). Pour $f' = f$, la pente au point d'ordonnée $y$ vaut $y$, d'où la montée $h \\times y$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/b5_corrige.png",
+      "w": 402,
+      "h": 360
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Approximation de $\\pi$ et simulations",
+   "intro": "Bornes de randint, méthode d'Archimède, fréquence d'un événement, méthode de Monte-Carlo, deux épreuves successives.",
+   "duree": 8,
+   "parties": [
+    "Trigonométrie : approximation de $\\pi$",
+    "Probabilités : simuler une expérience aléatoire"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Bornes de randint",
+     "partie": "Probabilités : simuler une expérience aléatoire",
+     "enonce": "L'instruction `randint(0, 9)` du module `random` peut renvoyer $10$ valeurs différentes.",
+     "reponse": true,
+     "explication": "1. **Règle** : `randint(a, b)` renvoie un entier au hasard entre $a$ et $b$, **les deux bornes incluses**.\n2. **Valeurs possibles** : $0$, $1$, …, $9$, soit $10$ valeurs (figure).\n\n::: resultat\nVrai : $10$ valeurs, de $0$ à $9$.\n:::\n\n::: attention Erreur fréquente\nRaisonner comme avec `range(0, 9)`, qui s'arrête à $8$ : contrairement à `range`, la fonction `randint` inclut sa borne de droite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/c1_corrige.png",
+      "w": 407,
+      "h": 142
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Méthode d'Archimède",
+     "partie": "Trigonométrie : approximation de $\\pi$",
+     "enonce": "On adapte la méthode d'Archimède en partant du **carré** inscrit dans un cercle de rayon $1$, de côté $c_4 = \\sqrt{2}$ (figure). La formule $c_{2n} = \\sqrt{2 - \\sqrt{4 - c_n^2}}$ donne le côté $c_8$ de l'octogone régulier inscrit. Calculer son demi-périmètre $p_8 = \\dfrac{8\\,c_8}{2}$, arrondi au centième.",
+     "figure": {
+      "src": "/quiz/163/c2_enonce.png",
+      "w": 334,
+      "h": 324
+     },
+     "nature": "nombre",
+     "reponses": [
+      "3,06"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.005,
+     "explication": "1. **Côté de l'octogone** : $c_8 = \\sqrt{2 - \\sqrt{4 - 2}} = \\sqrt{2 - \\sqrt{2}}$ $\\approx 0{,}7654$ (figure).\n2. **Demi-périmètre** : $p_8 = \\dfrac{8 \\times c_8}{2} = 4\\,c_8 \\approx 3{,}06$.\n3. **Comparaison** : $p_4 = \\dfrac{4\\sqrt{2}}{2} \\approx 2{,}83 < p_8$ $\\approx 3{,}06 < \\pi$ ; en continuant avec `c = sqrt(2 - sqrt(4 - c**2))` et `n = 2 * n`, on obtient $p_{16} \\approx 3{,}12$.\n\n::: resultat\n$p_8 \\approx 3{,}06$ : une valeur approchée de $\\pi$ par défaut.\n:::\n\n::: attention Erreur fréquente\nRépondre $2{,}83$, demi-périmètre du **carré**, ou oublier la racine extérieure en calculant $2 - \\sqrt{2} \\approx 0{,}59$ au lieu de $\\sqrt{2 - \\sqrt{2}}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/c2_corrige.png",
+      "w": 350,
+      "h": 372
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Fréquence d'un événement",
+     "partie": "Probabilités : simuler une expérience aléatoire",
+     "enonce": "On lance deux dés équilibrés à $4$ faces, numérotées de $1$ à $4$.\n\n```python\nfrom random import randint\n\ndef frequence(N):\n    c = 0\n    for i in range(N):\n        d1 = randint(1, 4)\n        d2 = randint(1, 4)\n        if d1 == d2:\n            c = c + 1\n    return c / N\n```\n\nAutour de quelle valeur se trouve le plus souvent `frequence(100000)` ?",
+     "choix": [
+      "$0{,}25$",
+      "$0{,}0625$",
+      "$0{,}5$",
+      "$0{,}75$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Issues** : le couple $(d_1\\,;d_2)$ a $4 \\times 4 = 16$ issues équiprobables (figure).\n2. **Événement** : $d_1 = d_2$ est réalisé par $(1\\,;1)$, $(2\\,;2)$, $(3\\,;3)$ et $(4\\,;4)$, soit $4$ issues : $P = \\dfrac{4}{16} = 0{,}25$.\n3. **Fréquence** : pour $N = 100\\,000$, la fréquence `c / N` est proche de la probabilité $0{,}25$.\n\n::: resultat\n`frequence(100000)` est proche de $0{,}25$.\n:::\n\n::: attention Erreur fréquente\nRépondre $\\dfrac{1}{16} = 0{,}0625$, probabilité d'**un seul** double, par exemple $(4\\,;4)$ : l'événement $d_1 = d_2$ regroupe les $4$ doubles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/c3_corrige.png",
+      "w": 406,
+      "h": 198
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Méthode de Monte-Carlo",
+     "partie": "Probabilités : simuler une expérience aléatoire",
+     "enonce": "On tire au hasard un grand nombre de points $M(x\\,;y)$ dans le carré de côté $1$ (`x = random()` et `y = random()`) et l'on calcule la fréquence des points qui vérifient une condition. Associer chaque condition à la valeur dont cette fréquence est proche.",
+     "gauche": [
+      "`x + y <= 1`",
+      "`y <= x / 2`",
+      "`x <= 0.4`",
+      "`x**2 + y**2 <= 0.25`"
+     ],
+     "droite": [
+      "environ $0{,}5$",
+      "environ $0{,}25$",
+      "environ $0{,}4$",
+      "environ $0{,}2$"
+     ],
+     "explication": "1. **Principe** : la fréquence des points qui vérifient la condition est proche de l'**aire** de la zone correspondante du carré (figure).\n2. **Triangles** : `x + y <= 1` désigne les points sous la droite $y = 1 - x$, triangle d'aire $\\dfrac{1 \\times 1}{2} = 0{,}5$ ; `y <= x / 2` donne le triangle de sommets $(0\\,;0)$, $(1\\,;0)$ et $(1\\,;0{,}5)$, d'aire $\\dfrac{1 \\times 0{,}5}{2} = 0{,}25$.\n3. **Bande** : `x <= 0.4` donne un rectangle de côtés $0{,}4$ et $1$, d'aire $0{,}4$.\n4. **Quart de disque** : $x^2 + y^2 \\leqslant 0{,}25$ signifie $OM \\leqslant 0{,}5$ : quart de disque de rayon $0{,}5$, d'aire $\\dfrac{\\pi \\times 0{,}5^2}{4} = \\dfrac{\\pi}{16} \\approx 0{,}196$.\n\n::: resultat\n`x + y <= 1` → $0{,}5$ ; `y <= x / 2` → $0{,}25$ ; `x <= 0.4` → $0{,}4$ ; `x**2 + y**2 <= 0.25` → $0{,}2$.\n:::\n\n::: attention Erreur fréquente\nPrendre $0{,}25$ pour le rayon dans `x**2 + y**2 <= 0.25` : le rayon vaut $\\sqrt{0{,}25} = 0{,}5$, d'où une aire d'environ $0{,}2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/c4_corrige.png",
+      "w": 334,
+      "h": 352
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Deux épreuves successives",
+     "partie": "Probabilités : simuler une expérience aléatoire",
+     "enonce": "Un élève va au lycée en bus avec la probabilité $0{,}7$, sinon à vélo. En bus, il est en retard avec la probabilité $0{,}2$ ; à vélo, avec la probabilité $0{,}5$. La fonction ci-dessous simule un trajet et renvoie `True` si l'élève est en retard.\n\n```python\nfrom random import random\n\ndef retard():\n    if random() < 0.7:\n        return random() < 0.2\n    else:\n        return random() < 0.5\n```\n\nCocher les affirmations justes.",
+     "choix": [
+      "Le test `random() < 0.7` simule l'événement « il prend le bus », de probabilité $0{,}7$",
+      "La probabilité que `retard()` renvoie `True` vaut $0{,}29$",
+      "Cette probabilité vaut $0{,}2 + 0{,}5 = 0{,}7$",
+      "Sur $10\\,000$ appels, la fréquence des retards vaut exactement $0{,}29$",
+      "Le second test dépend du résultat du premier, comme les branches d'un arbre"
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Première épreuve** : `random() < 0.7` est vrai avec la probabilité $0{,}7$ : c'est le bus ($B$) ; sinon, le vélo ($V$).\n2. **Seconde épreuve** : selon le premier résultat, le test de retard utilise $0{,}2$ ou $0{,}5$ : c'est un arbre pondéré (figure).\n3. **Probabilités totales** : $P(R) = 0{,}7 \\times 0{,}2 + 0{,}3 \\times 0{,}5$ $= 0{,}14 + 0{,}15 = 0{,}29$.\n4. **Simulation** : la fréquence observée change à chaque exécution ; pour un grand nombre d'appels, elle est seulement **proche** de $0{,}29$.\n\n::: resultat\nJustes : le test du bus, $P(R) = 0{,}29$, et la dépendance entre les deux épreuves.\n:::\n\n::: attention Erreur fréquente\nAdditionner les probabilités conditionnelles $0{,}2 + 0{,}5$ : chaque branche doit être pondérée par la probabilité du moyen de transport.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/c5_corrige.png",
+      "w": 358,
+      "h": 228
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le temps de doublement d'une culture",
+   "intro": "Une épreuve en 8 questions : méthode d'Euler, algorithme de seuil, balayage, méthode de Newton et comparaison des algorithmes.",
+   "duree": 30,
+   "parties": [
+    "Les outils",
+    "Suites numériques",
+    "Fonctions : tableau de valeurs et balayage",
+    "Dérivation : coefficients directeurs des sécantes",
+    "Fonction exponentielle"
+   ],
+   "contexte": "Dans un laboratoire, la masse d'une culture de bactéries, en grammes, est modélisée par une fonction $f$ du temps $t$, en heures : $f$ est dérivable, $f' = f$ et $f(0) = 1$. Ainsi, $f$ est la fonction exponentielle : $f(t) = e^t$ (figure).\n\nOn cherche le **temps de doublement** $\\alpha$, solution de l'équation $e^t = 2$, à l'aide de plusieurs algorithmes. En Python, `exp(t)` (module `math`) calcule $e^t$.",
+   "contexte_figure": {
+    "src": "/quiz/163/ex_enonce.png",
+    "w": 376,
+    "h": 298
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Principe de la méthode d'Euler",
+     "partie": "Fonction exponentielle",
+     "enonce": "Pour $h$ proche de $0$, $f(t + h) \\approx f(t) + h\\,f'(t)$. Dans un programme qui applique la méthode d'Euler à $f$ (pas `h`, abscisse `t`, ordonnée `y`), quelle instruction calcule la nouvelle ordonnée ?",
+     "choix": [
+      "`y = y + h * y`",
+      "`y = y + h`",
+      "`y = h * y`",
+      "`y = y + h * t`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Approximation affine** : $f(t + h) \\approx f(t) + h\\,f'(t)$.\n2. **Équation $f' = f$** : au point d'ordonnée $y$, la pente vaut $f'(t) = f(t) = y$, donc $f(t + h) \\approx y + h \\times y$ (figure).\n3. **Instruction** : `y = y + h * y`, accompagnée de `t = t + h`.\n\n::: resultat\n`y = y + h * y`.\n:::\n\n::: attention Erreur fréquente\nÉcrire `y = y + h` : cela revient à prendre une pente égale à $1$ partout. Ici, la pente est $f'(t) = f(t) = y$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/x1_corrige.png",
+      "w": 368,
+      "h": 321
+     }
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Découverte",
+     "theme": "Trois pas d'Euler",
+     "partie": "Fonction exponentielle",
+     "enonce": "On part de $t = 0$ et $y = 1$, puis on fait $3$ pas de la méthode d'Euler avec $h = 0{,}1$. Quelle valeur de $y$ obtient-on ?",
+     "nature": "nombre",
+     "reponses": [
+      "1,331"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Un pas** : `y = y + 0.1 * y` multiplie `y` par $1{,}1$.\n2. **Trois pas** : $1 \\to 1{,}1 \\to 1{,}21 \\to 1{,}331$ (figure), soit $y = 1{,}1^3$.\n3. **Comparaison** : la vraie valeur $f(0{,}3) = e^{0{,}3} \\approx 1{,}350$ est un peu au-dessus.\n\n::: resultat\n$y = 1{,}1^3 = 1{,}331$.\n:::\n\n::: attention Erreur fréquente\nAjouter $0{,}1$ à chaque pas (on trouverait $1{,}3$) : on ajoute $0{,}1 \\times y$, une quantité qui grandit avec $y$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/x2_corrige.png",
+      "w": 349,
+      "h": 351
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Algorithme de seuil",
+     "partie": "Suites numériques",
+     "enonce": "La fonction suivante prolonge la méthode d'Euler jusqu'à ce que la masse dépasse $2$ g.\n\n```python\ndef doublement(h):\n    t = 0\n    y = 1\n    k = 0\n    while y <= 2:\n        t = t + h\n        y = y + h * y\n        k = k + 1\n    return k\n```\n\nQue renvoie l'appel `doublement(0.1)` ?",
+     "nature": "nombre",
+     "reponses": [
+      "8"
+     ],
+     "placeholder": "un nombre",
+     "explication": "1. **Suite des ordonnées** : à chaque tour, $y$ est multiplié par $1{,}1$ ; après $k$ tours, $y_k = 1{,}1^k$ (suite géométrique de raison $1{,}1$).\n2. **Algorithme de seuil** : on répète tant que $y \\leqslant 2$ ; $y_7 = 1{,}1^7 \\approx 1{,}949 \\leqslant 2$ et $y_8 = 1{,}1^8 \\approx 2{,}144 > 2$ (figure).\n3. **Valeur renvoyée** : la boucle fait $8$ tours, donc `doublement(0.1)` renvoie $8$ : dans ce modèle, la masse double à $t = 8 \\times 0{,}1 = 0{,}8$ h.\n\n::: resultat\n`doublement(0.1)` renvoie $8$.\n:::\n\n::: attention Erreur fréquente\nRépondre $7$, dernier rang où $y \\leqslant 2$ : la boucle fait encore un tour, et `k` vaut $8$ à la sortie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/x3_corrige.png",
+      "w": 411,
+      "h": 337
+     }
+    },
+    {
+     "id": "x4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Euler : valeurs par défaut",
+     "partie": "Fonction exponentielle",
+     "enonce": "Le modèle d'Euler au pas $0{,}1$ donne un temps de doublement de $0{,}8$ h, **plus court** que le vrai temps de doublement $\\alpha$.",
+     "reponse": false,
+     "explication": "1. **Position** : la courbe de l'exponentielle est au-dessus de ses tangentes ; la ligne d'Euler, faite de petits morceaux de tangentes, reste en dessous (figure).\n2. **Conséquence** : les valeurs d'Euler étant trop petites, elles atteignent $2$ **plus tard** que $e^t$.\n3. **Contrôle** : $e^{0{,}7} \\approx 2{,}014 > 2$, donc $\\alpha < 0{,}7 < 0{,}8$ : le modèle d'Euler **surestime** le temps de doublement.\n\n::: resultat\nFaux : $0{,}8$ h est plus long que $\\alpha \\approx 0{,}69$ h.\n:::\n\n::: attention Erreur fréquente\nCroire que la méthode d'Euler donne ici des valeurs trop grandes : pour l'exponentielle, elle donne des valeurs **par défaut**, donc un seuil atteint trop tard.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/x4_corrige.png",
+      "w": 390,
+      "h": 350
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Balayage",
+     "partie": "Fonctions : tableau de valeurs et balayage",
+     "enonce": "On encadre $\\alpha$ par balayage.\n\n```python\nfrom math import exp\n\ndef balayage(a, pas):\n    t = a\n    while exp(t + pas) < 2:\n        t = t + pas\n    b = t + pas\n    return round(t, 6), round(b, 6)\n```\n\nQue renvoie l'appel `balayage(0, 0.01)` ?",
+     "choix": [
+      "`(0.69, 0.7)`",
+      "`(0.7, 0.71)`",
+      "`(0.6, 0.7)`",
+      "`(0.68, 0.69)`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Principe** : la fonction exponentielle est croissante ; on avance de $0{,}01$ tant que $e^{t + 0{,}01} < 2$.\n2. **Arrêt** : $e^{0{,}69} \\approx 1{,}994 < 2$ et $e^{0{,}70} \\approx 2{,}014 > 2$ : la boucle s'arrête avec `t` égal à $0{,}69$ (figure).\n3. **Encadrement** : $0{,}69 < \\alpha < 0{,}70$, d'amplitude $0{,}01$.\n\n::: resultat\n`balayage(0, 0.01)` renvoie `(0.69, 0.7)`.\n:::\n\n::: attention Erreur fréquente\nRépondre `(0.6, 0.7)`, résultat au pas de $0{,}1$, ou `(0.7, 0.71)` en croyant que `t` dépasse $\\alpha$ avant l'arrêt : la boucle teste le point **suivant** et s'arrête juste avant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/x5_corrige.png",
+      "w": 384,
+      "h": 352
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un tour de Newton",
+     "partie": "Dérivation : coefficients directeurs des sécantes",
+     "enonce": "On applique la méthode de Newton à $g(t) = e^t - 2$, dont la dérivée est $g'(t) = e^t$.\n\n```python\nfrom math import exp\n\ndef newton(t, n):\n    for k in range(n):\n        t = t - (exp(t) - 2) / exp(t)\n    return t\n```\n\nDonner la valeur de `newton(1, 1)`, arrondie au centième.",
+     "nature": "nombre",
+     "reponses": [
+      "0,74"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0.005,
+     "explication": "1. **Un tour** : `t` devient $1 - \\dfrac{g(1)}{g'(1)} = 1 - \\dfrac{e - 2}{e}$.\n2. **Simplification** : $1 - \\dfrac{e - 2}{e} = \\dfrac{e - (e - 2)}{e} = \\dfrac{2}{e}$ $\\approx 0{,}7358$.\n3. **Interprétation** : c'est l'abscisse du point où la tangente à la courbe de $g$ au point d'abscisse $1$ coupe l'axe des abscisses (figure).\n\n::: resultat\n`newton(1, 1)` vaut $\\dfrac{2}{e} \\approx 0{,}74$.\n:::\n\n::: attention Erreur fréquente\nDiviser par $e - 2$ au lieu de $e$ : la dérivée de $e^t - 2$ est $e^t$, car la constante disparaît en dérivant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/163/x6_corrige.png",
+      "w": 358,
+      "h": 294
+     }
+    },
+    {
+     "id": "x7",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Comparer les algorithmes",
+     "partie": "Les outils",
+     "enonce": "Associer chaque appel au nombre de tours de boucle qu'il effectue.",
+     "gauche": [
+      "`doublement(0.1)` (Euler, jusqu'à dépasser $2$)",
+      "`balayage(0, 0.01)`",
+      "`balayage(0, 0.001)`, qui renvoie `(0.693, 0.694)`",
+      "`newton(1, 3)`, qui donne $\\alpha$ à $10^{-6}$ près"
+     ],
+     "droite": [
+      "$8$ tours",
+      "$69$ tours",
+      "$693$ tours",
+      "$3$ tours"
+     ],
+     "explication": "1. **Euler** : `doublement(0.1)` fait $8$ tours (question 3).\n2. **Balayage au pas de $0{,}01$** : `t` passe de $0$ à $0{,}69$ par sauts de $0{,}01$, soit $\\dfrac{0{,}69}{0{,}01} = 69$ tours.\n3. **Balayage au pas de $0{,}001$** : de $0$ à $0{,}693$, soit $693$ tours pour une seule décimale de plus.\n4. **Newton** : `range(3)` fait $3$ tours, et `newton(1, 3)` vaut déjà $0{,}693\\,148$.\n\n| Appel | Tours | Résultat |\n|---|---|---|\n| `doublement(0.1)` | $8$ | $0{,}8$ h (modèle approché) |\n| `balayage(0, 0.01)` | $69$ | $0{,}69 < \\alpha < 0{,}70$ |\n| `balayage(0, 0.001)` | $693$ | $0{,}693 < \\alpha < 0{,}694$ |\n| `newton(1, 3)` | $3$ | $\\alpha$ à $10^{-6}$ près |\n\n::: resultat\nEuler → $8$ tours ; pas de $0{,}01$ → $69$ tours ; pas de $0{,}001$ → $693$ tours ; Newton → $3$ tours.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un balayage plus fin coûte à peine plus : chaque décimale supplémentaire multiplie le nombre de tours par $10$, alors que la méthode de Newton est beaucoup plus rapide dans les cas favorables.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Méthode de Newton : bilan",
+     "partie": "Dérivation : coefficients directeurs des sécantes",
+     "enonce": "On poursuit la méthode de Newton à partir de $t_0 = 1$ ; les valeurs suivantes sont $t_1 \\approx 0{,}735\\,759$, $t_2 \\approx 0{,}694\\,042$ et $t_3 \\approx 0{,}693\\,148$. Cocher les affirmations justes.",
+     "choix": [
+      "À chaque tour, `t` est remplacé par l'abscisse du point où la tangente à la courbe de $g$ coupe l'axe des abscisses",
+      "Les valeurs $t_1$, $t_2$ et $t_3$ sont toutes supérieures à $\\alpha$",
+      "La ligne `t = t - (exp(t) - 2) / exp(t)` utilise $g'(t) = e^t - 2$",
+      "`newton(1, 3)` demande plus de tours que `balayage(0, 0.01)`",
+      "`newton(1, 2)` donne déjà $\\alpha$ à $10^{-6}$ près"
+     ],
+     "bonnes": [
+      0,
+      1
+     ],
+     "explication": "1. **Principe** : `t - g(t) / g'(t)` est l'abscisse du point où la tangente au point d'abscisse `t` coupe l'axe des abscisses, avec $g'(t) = e^t$ (la constante $-2$ disparaît en dérivant).\n2. **Position par rapport à $\\alpha$** : la courbe de $g$ est au-dessus de ses tangentes, comme celle de l'exponentielle. La tangente s'annule en $t_{n+1}$, donc $g(t_{n+1}) \\geqslant 0$, c'est-à-dire $t_{n+1} \\geqslant \\alpha$ car $g$ est croissante : les valeurs restent supérieures à $\\alpha$ (figure de la question 6).\n3. **Efficacité** : $3$ tours de Newton contre $69$ tours de balayage (question 7).\n4. **Précision** : $t_2 \\approx 0{,}694\\,042$ diffère encore de $\\alpha$ d'environ $0{,}0009$ ; c'est $t_3$ qui donne $\\alpha$ à $10^{-6}$ près.\n\n::: resultat\nJustes : le principe de la tangente ; les valeurs restent supérieures à $\\alpha$.\n:::\n\n::: attention Erreur fréquente\nCroire que $2$ tours suffisent pour $6$ décimales : $t_2$ ne donne que $\\alpha \\approx 0{,}69$. Il faut le $3^\\text{e}$ tour pour obtenir $0{,}693\\,148$.\n:::"
+    }
+   ]
+  }
+ ]
+}

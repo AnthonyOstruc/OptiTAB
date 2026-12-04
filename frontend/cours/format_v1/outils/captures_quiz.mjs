@@ -48,6 +48,22 @@ const problemes = []
 async function photo(nom) {
   await page.waitForTimeout(500)
   await page.evaluate(async () => { if (window.MathJax?.startup?.promise) await window.MathJax.startup.promise })
+  // images en chargement différé (loading="lazy") : la capture pleine page ne fait pas défiler ;
+  // on amène chaque image à l'écran comme le ferait l'élève, on attend son décodage, puis retour en haut
+  const cassees = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('img')]
+    for (const im of imgs) {
+      im.scrollIntoView({ block: 'center' })
+      await new Promise((ok) => setTimeout(ok, 120))
+      if (!im.complete || !im.naturalWidth) {
+        await new Promise((ok) => { im.addEventListener('load', ok, { once: true }); im.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000) })
+      }
+      try { await im.decode() } catch { /* image cassée : signalée ci-dessous */ }
+    }
+    window.scrollTo(0, 0)
+    return imgs.filter((im) => !im.naturalWidth).map((im) => im.getAttribute('src'))
+  })
+  if (cassees.length) problemes.push(`${nom} : image non affichée ${cassees.join(' | ')}`)
   await page.waitForTimeout(300)
   const audit = await page.evaluate(() => ({
     deborde: document.documentElement.scrollWidth > window.innerWidth + 1,
@@ -98,7 +114,11 @@ for (let numero = 1; numero <= nbQuiz; numero += 1) {
       await (await page.$$('.qq-vf .qq-option'))[bien ? 0 : 1].click()
     } else if (await page.$('.qq-saisie')) {
       const expression = /calculatrice/.test(await page.innerText('.qq-consigne'))
-      await page.fill('.qq-champ input', expression ? (bien ? 'xe^x' : 'e^2x') : (bien ? '3' : '1/2'))
+      // variable de la question (placeholder « une expression en h ») : x par défaut
+      const ph = (await page.getAttribute('.qq-champ input', 'placeholder')) || ''
+      const v = (ph.match(/expression en ([a-z])\b/) || [])[1] || 'x'
+      const essai = v === 'x' ? (bien ? 'xe^x' : 'e^2x') : (bien ? `2${v}+7` : `${v}^2`)
+      await page.fill('.qq-champ input', expression ? essai : (bien ? '3' : '1/2'))
       await page.waitForTimeout(400)
       await photo(`quiz${numero}_q${j}_saisie`)
     } else if (await page.$('.qq-assoc')) {

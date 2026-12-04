@@ -1,0 +1,586 @@
+{
+ "notion": 175,
+ "titre": "Modéliser le hasard, calculer des probabilités",
+ "parties": [
+  "Expérience aléatoire, univers, événements",
+  "Opérations sur les événements",
+  "Loi de probabilité",
+  "Calculer avec le contraire, la réunion et l’intersection",
+  "Expériences à deux ou trois épreuves",
+  "Modèle et réalité",
+  "Probabilités conditionnelles",
+  "Arbres pondérés",
+  "Tests de dépistage",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Univers, événements et loi de probabilité",
+   "intro": "Écrire un événement, utiliser « et », « ou » et le contraire, compléter et reconnaître une loi de probabilité.",
+   "duree": 8,
+   "parties": [
+    "Expérience aléatoire, univers, événements",
+    "Opérations sur les événements",
+    "Loi de probabilité"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Écrire un événement",
+     "partie": "Expérience aléatoire, univers, événements",
+     "enonce": "Une urne contient $12$ boules numérotées de $1$ à $12$ ; on en tire une au hasard. Quel est l'événement $A$ « obtenir un multiple de $4$ » ?",
+     "choix": [
+      "$A = \\{4\\,;8\\,;12\\}$",
+      "$A = \\{4\\,;8\\}$",
+      "$A = \\{1\\,;2\\,;4\\}$",
+      "$A = \\{4\\,;8\\,;12\\,;16\\}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'univers** : $\\Omega = \\{1\\,;2\\,;\\ldots\\,;12\\}$, les $12$ numéros possibles.\n2. **Les multiples de $4$** : $4 = 4 \\times 1$, $8 = 4 \\times 2$, $12 = 4 \\times 3$ ; le suivant, $16$, n'est pas dans $\\Omega$.\n3. **L'événement** : $A$ est l'ensemble des issues qui conviennent, $A = \\{4\\,;8\\,;12\\}$ (figure).\n\n::: resultat\n$A = \\{4\\,;8\\,;12\\}$.\n:::\n\n::: attention Erreur fréquente\nConfondre multiples et diviseurs ($\\{1\\,;2\\,;4\\}$) ou écrire une issue qui n'est pas dans l'univers ($16$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/a1_corrige.png",
+      "w": 330,
+      "h": 203
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Deux événements incompatibles",
+     "partie": "Opérations sur les événements",
+     "enonce": "On lance un dé équilibré à six faces. Soit $A$ « obtenir un nombre inférieur ou égal à $2$ » et $B$ « obtenir un multiple de $3$ ». Les événements $A$ et $B$ sont incompatibles.",
+     "reponse": true,
+     "explication": "1. **Les deux événements** : $A = \\{1\\,;2\\}$ et $B = \\{3\\,;6\\}$.\n2. **L'intersection** : aucune issue n'est à la fois dans $A$ et dans $B$, donc $A \\cap B = \\varnothing$ (figure).\n3. **Conclusion** : $A$ et $B$ ne peuvent pas se réaliser en même temps : ils sont incompatibles.\n\n::: resultat\nVrai : $A \\cap B = \\varnothing$.\n:::\n\n::: attention Erreur fréquente\nConfondre « incompatibles » et « contraires » : $A$ et $B$ sont incompatibles sans être contraires, car $4$ et $5$ ne sont ni dans $A$ ni dans $B$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/a2_corrige.png",
+      "w": 324,
+      "h": 168
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compléter une loi et l'utiliser",
+     "partie": "Loi de probabilité",
+     "enonce": "Un dé à six faces est truqué ; sa loi de probabilité est donnée dans le tableau (figure), où la probabilité de la face $6$ a été effacée. Quelle est la probabilité d'obtenir un nombre pair ?",
+     "figure": {
+      "src": "/quiz/175/a3_enonce.png",
+      "w": 385,
+      "h": 78
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0,55"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité",
+     "explication": "1. **La face $6$** : la somme des probabilités vaut $1$, donc $P(\\{6\\})$ $= 1 - (0{,}1 + 0{,}15 + 0{,}2 + 0{,}1 + 0{,}15)$ $= 1 - 0{,}7 = 0{,}3$.\n2. **L'événement** : « pair » $= \\{2\\,;4\\,;6\\}$ (figure).\n3. **La somme** : $P = 0{,}15 + 0{,}1 + 0{,}3 = 0{,}55$.\n\n::: resultat\nLa probabilité d'obtenir un nombre pair est $0{,}55$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}5$ comme pour un dé équilibré : le dé est truqué, on additionne les probabilités des issues de l'événement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/a3_corrige.png",
+      "w": 385,
+      "h": 122
+     }
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Intersection, réunion, contraire",
+     "partie": "Opérations sur les événements",
+     "enonce": "On tire au hasard une carte parmi $8$ cartes numérotées de $1$ à $8$. Soit $A$ « le nombre est impair » et $B$ « le nombre est supérieur ou égal à $5$ ». Associer chaque événement à ses issues.",
+     "gauche": [
+      "$A \\cap B$",
+      "$A \\cup B$",
+      "$\\overline{A}$",
+      "$\\overline{A \\cup B}$"
+     ],
+     "droite": [
+      "$\\{5\\,;7\\}$",
+      "$\\{1\\,;3\\,;5\\,;6\\,;7\\,;8\\}$",
+      "$\\{2\\,;4\\,;6\\,;8\\}$",
+      "$\\{2\\,;4\\}$"
+     ],
+     "explication": "1. **Les événements** : $A = \\{1\\,;3\\,;5\\,;7\\}$ et $B = \\{5\\,;6\\,;7\\,;8\\}$ (figure).\n2. **« Et », « ou »** : $A \\cap B = \\{5\\,;7\\}$ (dans les deux) ; $A \\cup B = \\{1\\,;3\\,;5\\,;6\\,;7\\,;8\\}$ (dans l'un au moins).\n3. **Contraires** : $\\overline{A} = \\{2\\,;4\\,;6\\,;8\\}$ ; $\\overline{A \\cup B}$ contient les issues qui ne sont ni dans $A$ ni dans $B$ : $\\{2\\,;4\\}$.\n\n::: resultat\n$A \\cap B = \\{5\\,;7\\}$ ; $A \\cup B = \\{1\\,;3\\,;5\\,;6\\,;7\\,;8\\}$ ; $\\overline{A} = \\{2\\,;4\\,;6\\,;8\\}$ ; $\\overline{A \\cup B} = \\{2\\,;4\\}$.\n:::\n\n::: attention Erreur fréquente\nPrendre « ou » au sens exclusif et retirer $5$ et $7$ de $A \\cup B$ : en probabilités, « $A$ ou $B$ » contient les issues communes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/a4_corrige.png",
+      "w": 375,
+      "h": 184
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Reconnaître une loi de probabilité",
+     "partie": "Loi de probabilité",
+     "enonce": "L'univers est $\\Omega = \\{a\\,;b\\,;c\\}$. Cocher les lignes qui définissent une loi de probabilité ($p_a$ ; $p_b$ ; $p_c$).",
+     "choix": [
+      "$0{,}2$ ; $0{,}5$ ; $0{,}3$",
+      "$0{,}4$ ; $0{,}4$ ; $0{,}4$",
+      "$\\dfrac{1}{2}$ ; $\\dfrac{1}{3}$ ; $\\dfrac{1}{6}$",
+      "$0{,}7$ ; $-0{,}1$ ; $0{,}4$",
+      "$0$ ; $1$ ; $0$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Deux conditions** : chaque $p_i$ est entre $0$ et $1$, et la somme vaut $1$.\n2. **Sommes** : $0{,}2 + 0{,}5 + 0{,}3 = 1$ ; $\\dfrac{1}{2} + \\dfrac{1}{3} + \\dfrac{1}{6} = \\dfrac{3 + 2 + 1}{6} = 1$ ; $0 + 1 + 0 = 1$ : trois lois (figure).\n3. **Les pièges** : $0{,}4 \\times 3 = 1{,}2 \\ne 1$ ; $0{,}7 - 0{,}1 + 0{,}4 = 1$ mais $-0{,}1 \\lt 0$ n'est pas une probabilité.\n\n::: resultat\nLois de probabilité : $0{,}2$ ; $0{,}5$ ; $0{,}3$, puis $\\dfrac{1}{2}$ ; $\\dfrac{1}{3}$ ; $\\dfrac{1}{6}$, et $0$ ; $1$ ; $0$.\n:::\n\n::: attention Erreur fréquente\nNe vérifier que la somme : une « probabilité » négative est impossible, même si le total fait $1$ ; une probabilité nulle, elle, est permise.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/a5_corrige.png",
+      "w": 370,
+      "h": 260
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Calculs, expériences à deux épreuves et modèles",
+   "intro": "Utiliser le contraire et la réunion, compter avec un tableau à double entrée, comparer fréquence et probabilité.",
+   "duree": 8,
+   "parties": [
+    "Calculer avec le contraire, la réunion et l’intersection",
+    "Expériences à deux ou trois épreuves",
+    "Modèle et réalité"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'événement contraire",
+     "partie": "Calculer avec le contraire, la réunion et l’intersection",
+     "enonce": "Un joueur de basket réussit un lancer franc avec la probabilité $0{,}72$. Quelle est la probabilité qu'il manque son prochain lancer franc ?",
+     "choix": [
+      "$0{,}28$",
+      "$0{,}72$",
+      "$1{,}72$",
+      "$0{,}5$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le contraire** : « manquer » est le contraire de « réussir ».\n2. **La formule** : $P(\\overline{A}) = 1 - P(A)$.\n3. **Le calcul** : $1 - 0{,}72 = 0{,}28$ (figure).\n\n::: resultat\nLa probabilité de manquer le lancer franc est $0{,}28$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}5$ parce qu'il n'y a que deux résultats : réussir et manquer ne sont pas équiprobables.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/b1_corrige.png",
+      "w": 352,
+      "h": 142
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Sommes de deux dés",
+     "partie": "Expériences à deux ou trois épreuves",
+     "enonce": "On lance deux dés équilibrés à six faces et on additionne les deux faces. La somme $4$ et la somme $10$ ont la même probabilité.",
+     "reponse": true,
+     "explication": "1. **Les issues** : le tableau à double entrée compte $6 \\times 6 = 36$ couples équiprobables (figure).\n2. **Somme $4$** : $(1\\,;3)$, $(2\\,;2)$, $(3\\,;1)$, soit $3$ cases ; **somme $10$** : $(4\\,;6)$, $(5\\,;5)$, $(6\\,;4)$, soit $3$ cases.\n3. **Les probabilités** : toutes deux valent $\\dfrac{3}{36} = \\dfrac{1}{12}$.\n\n::: resultat\nVrai : $P(\\text{« somme } 4\\text{ »})$ $= P(\\text{« somme } 10\\text{ »}) = \\dfrac{3}{36}$ $= \\dfrac{1}{12}$.\n:::\n\n::: attention Erreur fréquente\nOublier un couple, par exemple ne compter qu'une fois $(1\\,;3)$ et $(3\\,;1)$ : les deux dés sont distincts, ces deux cases sont deux issues.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/b2_corrige.png",
+      "w": 380,
+      "h": 244
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Probabilité d'une réunion",
+     "partie": "Calculer avec le contraire, la réunion et l’intersection",
+     "enonce": "On choisit un élève au hasard dans un lycée. On note $S$ « il fait du sport en club » et $M$ « il joue d'un instrument de musique ». On sait que $P(S) = 0{,}45$, $P(M) = 0{,}3$ et $P(S \\cap M) = 0{,}12$. Calculer $P(S \\cup M)$.",
+     "nature": "nombre",
+     "reponses": [
+      "0,63"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité",
+     "explication": "1. **La formule** : $P(S \\cup M) = P(S) + P(M) - P(S \\cap M)$.\n2. **Le calcul** : $0{,}45 + 0{,}3 - 0{,}12 = 0{,}63$.\n3. **Lecture sur le diagramme** : $0{,}33 + 0{,}12 + 0{,}18 = 0{,}63$, et $0{,}37$ pour les élèves qui ne font ni l'un ni l'autre (figure).\n\n::: resultat\n$P(S \\cup M) = 0{,}63$.\n:::\n\n::: attention Erreur fréquente\nAdditionner $0{,}45 + 0{,}3 = 0{,}75$ : les élèves qui font les deux sont alors comptés deux fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/b3_corrige.png",
+      "w": 333,
+      "h": 184
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Un tableau à double entrée",
+     "partie": "Expériences à deux ou trois épreuves",
+     "enonce": "On tire au hasard un jeton dans un sac contenant $5$ jetons numérotés de $1$ à $5$, puis on lance un dé équilibré à $6$ faces ; on multiplie les deux nombres obtenus. Remettre dans l'ordre le calcul de la probabilité que le produit soit pair.",
+     "etapes": [
+      "Tableau à double entrée : $5 \\times 6 = 30$ issues équiprobables",
+      "Contraire : le produit est impair si les deux nombres sont impairs",
+      "Issues du contraire : $3 \\times 3 = 9$",
+      "$P(\\text{« impair »}) = \\dfrac{9}{30} = \\dfrac{3}{10}$",
+      "$P(\\text{« pair »}) = 1 - \\dfrac{3}{10} = \\dfrac{7}{10}$"
+     ],
+     "explication": "1. **Les issues** : chaque case du tableau ($5$ lignes pour le jeton, $6$ colonnes pour le dé) est un couple, soit $30$ issues équiprobables (figure).\n2. **Passer par le contraire** : un produit est impair seulement si ses deux facteurs sont impairs : $3$ jetons ($1$, $3$ ou $5$) et $3$ faces ($1$, $3$ ou $5$), soit $3 \\times 3 = 9$ cases.\n3. **Conclusion** : $P(\\text{« impair »}) = \\dfrac{9}{30} = \\dfrac{3}{10}$, donc $P(\\text{« pair »}) = 1 - \\dfrac{3}{10} = \\dfrac{7}{10}$.\n\n::: resultat\nLa probabilité que le produit soit pair est $\\dfrac{7}{10} = 0{,}7$.\n:::\n\n::: attention Erreur fréquente\nCroire que « pair » et « impair » sont équiprobables ($\\dfrac{1}{2}$) : il suffit d'un facteur pair pour que le produit soit pair.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/b4_corrige.png",
+      "w": 316,
+      "h": 245
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Modèle et réalité",
+     "partie": "Modèle et réalité",
+     "enonce": "On lance $500$ fois un dé à six faces et l'on obtient $140$ fois la face $6$. Cocher les affirmations vraies.",
+     "choix": [
+      "La fréquence observée de la face $6$ est $0{,}28$",
+      "La probabilité d'obtenir $6$ avec ce dé vaut exactement $0{,}28$",
+      "Ces résultats laissent penser que le dé n'est pas équilibré",
+      "Avec un dé équilibré, on obtiendrait toujours exactement une face $6$ sur six lancers",
+      "Sur $500$ nouveaux lancers, on peut obtenir une fréquence différente de $0{,}28$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Fréquence** : $\\dfrac{140}{500} = 0{,}28$ : vrai ; c'est une observation, qui peut servir à **estimer** la probabilité, pas à la connaître exactement : faux.\n2. **Comparer au modèle équilibré** : $\\dfrac{1}{6} \\approx 0{,}17$, soit environ $83$ faces $6$ sur $500$ lancers ; $140$, c'est beaucoup plus sur un grand nombre de lancers : le dé semble truqué (figure).\n3. **Variabilité** : une fréquence change d'une série à l'autre (vrai) ; même avec un dé équilibré, six lancers ne donnent pas toujours exactement un $6$ (faux).\n\n::: resultat\nVraies : la fréquence est $0{,}28$ ; le dé semble ne pas être équilibré ; une autre série peut donner une autre fréquence.\n:::\n\n::: attention Erreur fréquente\nPrendre une fréquence observée pour la probabilité exacte : la fréquence est une valeur mesurée, la probabilité une valeur du modèle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/b5_corrige.png",
+      "w": 420,
+      "h": 154
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Probabilités conditionnelles, arbres et tests",
+   "intro": "Calculer une probabilité « parmi », utiliser un arbre pondéré, interpréter un test de dépistage, éviter les pièges.",
+   "duree": 8,
+   "parties": [
+    "Probabilités conditionnelles",
+    "Arbres pondérés",
+    "Tests de dépistage",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Probabilité sachant un événement",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "Le tableau (figure) répartit les $400$ spectateurs d'une séance de cinéma. On choisit au hasard un spectateur **parmi les enfants**. Quelle est la probabilité qu'il ait acheté du pop-corn ?",
+     "figure": {
+      "src": "/quiz/175/c1_enonce.png",
+      "w": 352,
+      "h": 138
+     },
+     "choix": [
+      "$0{,}6$",
+      "$0{,}225$",
+      "$0{,}5625$",
+      "$0{,}375$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La population de référence** : « parmi les enfants » : on se place dans la ligne des $150$ enfants (figure).\n2. **Les cas favorables** : $90$ enfants ont acheté du pop-corn.\n3. **Le calcul** : $P_E(\\text{pop-corn}) = \\dfrac{90}{150} = 0{,}6$.\n\n::: resultat\nLa probabilité cherchée est $0{,}6$.\n:::\n\n::: attention Erreur fréquente\nDiviser par l'effectif total ($\\dfrac{90}{400} = 0{,}225$) ou par le nombre d'acheteurs de pop-corn ($\\dfrac{90}{160} = 0{,}5625$) au lieu du nombre d'enfants.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/c1_corrige.png",
+      "w": 352,
+      "h": 180
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La probabilité d'un chemin",
+     "partie": "Arbres pondérés",
+     "enonce": "On considère l'arbre pondéré de la figure. Alors $P(A \\cap B) = 0{,}42$.",
+     "figure": {
+      "src": "/quiz/175/c2_enonce.png",
+      "w": 246,
+      "h": 216
+     },
+     "reponse": true,
+     "explication": "1. **Le chemin** : $A \\cap B$ correspond au chemin qui passe par $A$ puis par $B$ (figure).\n2. **Les poids** : $P(A) = 0{,}6$ et $P_A(B) = 0{,}7$.\n3. **Règle du chemin** : $P(A \\cap B) = P(A) \\times P_A(B)$ $= 0{,}6 \\times 0{,}7 = 0{,}42$.\n\n::: resultat\nVrai : $P(A \\cap B) = 0{,}6 \\times 0{,}7 = 0{,}42$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les poids ($0{,}6 + 0{,}7 = 1{,}3$) ou répondre $P_A(B) = 0{,}7$ : sur un chemin, on multiplie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/c2_corrige.png",
+      "w": 362,
+      "h": 246
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Additionner deux chemins",
+     "partie": "Arbres pondérés",
+     "enonce": "Un jardinier plante des bulbes : $70\\,\\%$ sont des tulipes, les autres des jonquilles. Parmi les tulipes, $80\\,\\%$ fleurissent ; parmi les jonquilles, $90\\,\\%$ fleurissent. On choisit un bulbe au hasard. Quelle est la probabilité qu'il fleurisse ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,83"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité",
+     "explication": "1. **L'arbre** : premier niveau $T$ ($0{,}7$) et $J$ ($0{,}3$) ; second niveau $P_T(F) = 0{,}8$ et $P_J(F) = 0{,}9$, complétés par $0{,}2$ et $0{,}1$ (figure).\n2. **Les chemins qui mènent à $F$** : $0{,}7 \\times 0{,}8 = 0{,}56$ et $0{,}3 \\times 0{,}9 = 0{,}27$.\n3. **On additionne** ces deux chemins, qui ne peuvent pas se produire en même temps : $0{,}56 + 0{,}27 = 0{,}83$.\n\n::: resultat\nLa probabilité qu'un bulbe fleurisse est $0{,}83$.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne de $0{,}8$ et $0{,}9$ ($0{,}85$) : il y a plus de tulipes que de jonquilles, chaque chemin compte avec son poids.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/c3_corrige.png",
+      "w": 366,
+      "h": 265
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Un test de dépistage",
+     "partie": "Tests de dépistage",
+     "enonce": "Une maladie touche $5\\,\\%$ d'une population de $2\\,000$ personnes. Un test a une sensibilité de $96\\,\\%$ et une spécificité de $92\\,\\%$. Associer chaque grandeur à sa valeur.",
+     "gauche": [
+      "Nombre de faux positifs",
+      "Nombre de faux négatifs",
+      "Nombre de tests positifs",
+      "$P_T(M)$, arrondie au centième"
+     ],
+     "droite": [
+      "$152$",
+      "$4$",
+      "$248$",
+      "$0{,}39$"
+     ],
+     "explication": "1. **Malades** : $0{,}05 \\times 2\\,000 = 100$ ; la sensibilité donne $0{,}96 \\times 100 = 96$ tests positifs, donc $4$ faux négatifs (figure).\n2. **Non-malades** : $1\\,900$ ; la spécificité donne $0{,}92 \\times 1\\,900 = 1\\,748$ tests négatifs, donc $152$ faux positifs.\n3. **Parmi les positifs** : $96 + 152 = 248$ tests positifs, dont $96$ chez des malades : $P_T(M) = \\dfrac{96}{248} \\approx 0{,}39$.\n\n::: resultat\n$152$ faux positifs ; $4$ faux négatifs ; $248$ tests positifs ; $P_T(M) \\approx 0{,}39$.\n:::\n\n::: attention Erreur fréquente\nConfondre la sensibilité $P_M(T) = 0{,}96$ et $P_T(M) \\approx 0{,}39$ : comme la maladie est rare, les faux positifs sont plus nombreux que les vrais positifs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/c4_corrige.png",
+      "w": 450,
+      "h": 260
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les réflexes du chapitre",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "On suppose $P(A) = 0{,}5$, $P(B) = 0{,}4$ et $P(A \\cap B) = 0{,}2$. Cocher les affirmations vraies.",
+     "choix": [
+      "$P_A(B) = 0{,}4$",
+      "$P_B(A) = 0{,}4$",
+      "$P(A \\cup B) = 0{,}9$",
+      "$P_A(\\overline{B}) = 0{,}6$",
+      "Si deux événements $C$ et $D$ sont incompatibles, avec $P(C) \\ne 0$, alors $P_C(D) = 0$"
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Les deux conditionnements** : $P_A(B) = \\dfrac{0{,}2}{0{,}5} = 0{,}4$ : vrai ; $P_B(A) = \\dfrac{0{,}2}{0{,}4} = 0{,}5$ : faux (figure).\n2. **Réunion et contraire** : $P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7$, pas $0{,}9$ : faux ; $P_A(\\overline{B}) = 1 - P_A(B) = 0{,}6$ : vrai.\n3. **Incompatibles** : $C \\cap D = \\varnothing$, donc $P(C \\cap D) = 0$ et $P_C(D) = \\dfrac{0}{P(C)} = 0$ : vrai.\n\n::: resultat\nVraies : $P_A(B) = 0{,}4$ ; $P_A(\\overline{B}) = 0{,}6$ ; $P_C(D) = 0$ si $C$ et $D$ sont incompatibles.\n:::\n\n::: attention Erreur fréquente\nInverser le conditionnement : $P_A(B)$ divise par $P(A)$, $P_B(A)$ divise par $P(B)$ ; ici $0{,}4 \\ne 0{,}5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/c5_corrige.png",
+      "w": 390,
+      "h": 238
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le jeu de la kermesse",
+   "intro": "Une épreuve en 8 questions : loi équiprobable, arbre pondéré, probabilités des chemins, événement contraire, modèle et fréquence observée, probabilité conditionnelle, deux épreuves, bilan.",
+   "duree": 30,
+   "parties": [
+    "Loi de probabilité",
+    "Calculer avec le contraire, la réunion et l’intersection",
+    "Expériences à deux ou trois épreuves",
+    "Modèle et réalité",
+    "Probabilités conditionnelles",
+    "Arbres pondérés",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "contexte": "À une kermesse, un jeu se joue en deux temps (figure). On fait d'abord tourner une roue équilibrée partagée en $5$ secteurs de même taille : $2$ rouges et $3$ bleus. Si la roue s'arrête sur un secteur rouge, on tire au hasard une boule dans l'urne R, qui contient $3$ boules gagnantes et $1$ perdante ; sinon, on tire au hasard une boule dans l'urne B, qui contient $1$ boule gagnante et $3$ perdantes. On note $R$ « la roue s'arrête sur rouge », $\\overline{R}$ son contraire et $G$ « la boule tirée est gagnante ».",
+   "contexte_figure": {
+    "src": "/quiz/175/ex_enonce.png",
+    "w": 356,
+    "h": 206
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une situation d'équiprobabilité",
+     "partie": "Loi de probabilité",
+     "enonce": "Quelle est la probabilité $P(R)$ que la roue s'arrête sur rouge ?",
+     "choix": [
+      "$0{,}4$",
+      "$0{,}5$",
+      "$\\dfrac{2}{3}$",
+      "$0{,}2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Équiprobabilité** : la roue est équilibrée et ses $5$ secteurs ont la même taille ; chaque secteur a la probabilité $\\dfrac{1}{5}$.\n2. **Issues favorables** : $2$ secteurs sur $5$ sont rouges (figure).\n3. **Le calcul** : $P(R) = \\dfrac{2}{5} = 0{,}4$.\n\n::: resultat\n$P(R) = 0{,}4$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}5$ parce qu'il y a deux couleurs : les couleurs ne sont pas équiprobables, ce sont les secteurs qui le sont.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x1_corrige.png",
+      "w": 334,
+      "h": 158
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le poids d'une branche",
+     "partie": "Arbres pondérés",
+     "enonce": "Sur l'arbre pondéré de ce jeu, la branche qui va de $R$ à $G$ porte la probabilité $0{,}75$.",
+     "reponse": true,
+     "explication": "1. **Ce que porte la branche** : au second niveau, la branche de $R$ vers $G$ porte la probabilité conditionnelle $P_R(G)$.\n2. **Sachant $R$** : on tire dans l'urne R, où $3$ boules sur $4$ sont gagnantes, donc $P_R(G) = \\dfrac{3}{4} = 0{,}75$.\n3. **Contrôle** : la branche de $R$ vers $\\overline{G}$ porte $0{,}25$ et $0{,}75 + 0{,}25 = 1$ (figure).\n\n::: resultat\nVrai : la branche de $R$ vers $G$ porte $P_R(G) = 0{,}75$.\n:::\n\n::: attention Erreur fréquente\nÉcrire sur cette branche $P(R \\cap G)$, le produit $0{,}4 \\times 0{,}75$ : un poids du second niveau est une probabilité **sachant** le premier événement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x2_corrige.png",
+      "w": 390,
+      "h": 260
+     }
+    },
+    {
+     "id": "x3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Les quatre chemins",
+     "partie": "Arbres pondérés",
+     "enonce": "Associer chaque événement à sa probabilité.",
+     "gauche": [
+      "$R \\cap G$",
+      "$R \\cap \\overline{G}$",
+      "$\\overline{R} \\cap G$",
+      "$\\overline{R} \\cap \\overline{G}$"
+     ],
+     "droite": [
+      "$0{,}3$",
+      "$0{,}1$",
+      "$0{,}15$",
+      "$0{,}45$"
+     ],
+     "explication": "1. **Les poids** : $P(R) = 0{,}4$, $P(\\overline{R}) = 0{,}6$ ; $P_R(G) = 0{,}75$, $P_R(\\overline{G}) = 0{,}25$ ; $P_{\\overline{R}}(G) = 0{,}25$, $P_{\\overline{R}}(\\overline{G}) = 0{,}75$.\n2. **Règle du chemin** : on multiplie les poids rencontrés : $0{,}4 \\times 0{,}75 = 0{,}3$ et $0{,}4 \\times 0{,}25 = 0{,}1$ (figure).\n3. **Les deux autres chemins** : $0{,}6 \\times 0{,}25 = 0{,}15$ et $0{,}6 \\times 0{,}75 = 0{,}45$ ; contrôle : $0{,}3 + 0{,}1 + 0{,}15 + 0{,}45 = 1$.\n\n::: resultat\n$R \\cap G$ : $0{,}3$ ; $R \\cap \\overline{G}$ : $0{,}1$ ; $\\overline{R} \\cap G$ : $0{,}15$ ; $\\overline{R} \\cap \\overline{G}$ : $0{,}45$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les poids le long d'un chemin ($0{,}4 + 0{,}75 = 1{,}15$, plus que $1$) : sur un chemin, on **multiplie**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x3_corrige.png",
+      "w": 374,
+      "h": 245
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La probabilité de perdre",
+     "partie": "Calculer avec le contraire, la réunion et l’intersection",
+     "enonce": "Quelle est la probabilité de perdre, c'est-à-dire $P(\\overline{G})$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,55"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité",
+     "explication": "1. **Gagner** : $G$ est formé de deux chemins, $P(G) = 0{,}3 + 0{,}15 = 0{,}45$.\n2. **Le contraire** : $P(\\overline{G}) = 1 - P(G) = 1 - 0{,}45$ $= 0{,}55$.\n3. **Contrôle par les chemins perdants** : $0{,}1 + 0{,}45 = 0{,}55$ (figure).\n\n::: resultat\n$P(\\overline{G}) = 0{,}55$.\n:::\n\n::: attention Erreur fréquente\nRépondre $0{,}5$ en faisant la moyenne des deux urnes : on ne choisit pas les urnes avec la même probabilité ($0{,}4$ et $0{,}6$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x4_corrige.png",
+      "w": 297,
+      "h": 246
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Fréquence observée et modèle",
+     "partie": "Modèle et réalité",
+     "enonce": "Pendant la kermesse, $200$ parties ont été jouées et $96$ ont été gagnées. Que peut-on en dire ?",
+     "choix": [
+      "La fréquence observée, $0{,}48$, est proche de la probabilité $0{,}45$ : un tel écart est normal",
+      "Le modèle est faux, car $0{,}48 \\ne 0{,}45$",
+      "Il aurait fallu exactement $90$ parties gagnées",
+      "Désormais, la probabilité de gagner vaut $0{,}48$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La fréquence observée** : $\\dfrac{96}{200} = 0{,}48$.\n2. **Le modèle** : $P(G) = 0{,}45$, soit en moyenne $0{,}45 \\times 200 = 90$ parties gagnées (figure).\n3. **Modèle et réalité** : une fréquence varie d'une série de parties à l'autre ; un écart de $0{,}03$ sur $200$ parties ne remet pas en cause le modèle et ne change pas la probabilité.\n\n::: resultat\nLa fréquence $0{,}48$ est proche de $0{,}45$ : l'écart est dû au hasard de l'échantillon.\n:::\n\n::: attention Erreur fréquente\nConfondre fréquence et probabilité : la fréquence est une observation qui change à chaque série, la probabilité est une valeur fixe du modèle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x5_corrige.png",
+      "w": 403,
+      "h": 142
+     }
+    },
+    {
+     "id": "x6",
+     "type": "ordre",
+     "niveau": "Approfondissement",
+     "theme": "Une probabilité conditionnelle inversée",
+     "partie": "Probabilités conditionnelles",
+     "enonce": "Un joueur vient de gagner. Remettre dans l'ordre le calcul de la probabilité que la roue se soit arrêtée sur rouge.",
+     "etapes": [
+      "On cherche $P_G(R)$, la probabilité de $R$ sachant $G$",
+      "$P(R \\cap G) = 0{,}4 \\times 0{,}75 = 0{,}3$",
+      "$P(G) = 0{,}3 + 0{,}15 = 0{,}45$",
+      "$P_G(R) = \\dfrac{P(R \\cap G)}{P(G)} = \\dfrac{0{,}3}{0{,}45}$",
+      "$P_G(R) = \\dfrac{2}{3} \\approx 0{,}67$"
+     ],
+     "explication": "1. **L'événement connu** : « le joueur a gagné » ; la population de référence est $G$, on cherche $P_G(R)$.\n2. **Les deux ingrédients** : $P(R \\cap G) = 0{,}3$ (chemin vert) et $P(G) = 0{,}3 + 0{,}15 = 0{,}45$ (les deux chemins gagnants, figure).\n3. **La formule** : $P_G(R) = \\dfrac{0{,}3}{0{,}45} = \\dfrac{2}{3} \\approx 0{,}67$ : deux gagnants sur trois sont passés par le rouge.\n\n::: resultat\n$P_G(R) = \\dfrac{2}{3} \\approx 0{,}67$.\n:::\n\n::: attention Erreur fréquente\nRépondre $P_R(G) = 0{,}75$ : c'est la probabilité de gagner **sachant** rouge, pas celle d'avoir eu rouge sachant qu'on a gagné.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x6_corrige.png",
+      "w": 292,
+      "h": 264
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Deux tours de roue",
+     "partie": "Expériences à deux ou trois épreuves",
+     "enonce": "Pour une variante du jeu, on fait tourner la roue deux fois de suite et on note les deux secteurs obtenus. Quelle est la probabilité d'obtenir au moins une fois rouge ?",
+     "nature": "nombre",
+     "reponses": [
+      "0,64"
+     ],
+     "tolerance": 0,
+     "placeholder": "probabilité",
+     "explication": "1. **Les issues** : un tableau à double entrée $5 \\times 5$ (premier secteur, second secteur) donne $25$ issues équiprobables (figure).\n2. **Le contraire** : « au moins une fois rouge » a pour contraire « bleu les deux fois », soit $3 \\times 3 = 9$ issues.\n3. **Le calcul** : $1 - \\dfrac{9}{25} = \\dfrac{16}{25} = 0{,}64$.\n\n::: resultat\n$P(\\text{« au moins une fois rouge »})$ $= \\dfrac{16}{25} = 0{,}64$.\n:::\n\n::: attention Erreur fréquente\nAdditionner $0{,}4 + 0{,}4 = 0{,}8$ : l'issue « rouge les deux fois » est alors comptée deux fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x7_corrige.png",
+      "w": 376,
+      "h": 220
+     }
+    },
+    {
+     "id": "x8",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Bilan sur le jeu",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "$P_R(G) = 0{,}75$ mais $P_G(R) \\approx 0{,}67$ : ces deux probabilités sont différentes",
+      "La probabilité de gagner est la moyenne de $0{,}75$ et $0{,}25$, soit $0{,}5$",
+      "Si l'urne B contenait $2$ boules gagnantes et $2$ perdantes, la probabilité de gagner deviendrait $0{,}6$",
+      "Les événements $R$ et $G$ sont incompatibles",
+      "Sur $1\\,000$ parties, on peut s'attendre à environ $450$ parties gagnées"
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Conditionnement** : $P_R(G) = 0{,}75$ et $P_G(R) = \\dfrac{2}{3}$ : on ne peut pas inverser le conditionnement : vrai ; $P(G) = 0{,}45$, pas $0{,}5$ : faux.\n2. **Autre urne B** : $P(G) = 0{,}4 \\times 0{,}75 + 0{,}6 \\times 0{,}5$ $= 0{,}3 + 0{,}3 = 0{,}6$ : vrai (figure).\n3. **Incompatibles ?** $P(R \\cap G) = 0{,}3 \\ne 0$ : on peut avoir rouge et gagner : faux ; sur $1\\,000$ parties, $0{,}45 \\times 1\\,000 = 450$ gains en moyenne : vrai.\n\n::: resultat\nVraies : $P_R(G) \\ne P_G(R)$ ; avec $2$ boules gagnantes dans B, $P(G) = 0{,}6$ ; environ $450$ gains sur $1\\,000$ parties.\n:::\n\n::: attention Erreur fréquente\nFaire la moyenne des deux urnes : chaque urne compte avec la probabilité d'y tirer, $0{,}4$ ou $0{,}6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/175/x8_corrige.png",
+      "w": 413,
+      "h": 248
+     }
+    }
+   ]
+  }
+ ]
+}

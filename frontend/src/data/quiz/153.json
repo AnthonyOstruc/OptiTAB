@@ -1,0 +1,490 @@
+{
+ "notion": 153,
+ "titre": "Suites numériques",
+ "parties": [
+  "Généralités",
+  "Sens de variation",
+  "Suites arithmétiques",
+  "Suites géométriques",
+  "Comportement quand $n$ devient grand",
+  "Méthodes et erreurs fréquentes"
+ ],
+ "quiz": [
+  {
+   "titre": "Générer une suite, sens de variation",
+   "intro": "Terme suivant, relation de récurrence, lecture d'un nuage de points, variations d'une suite récurrente et plus petit terme.",
+   "duree": 8,
+   "parties": [
+    "Généralités",
+    "Sens de variation"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Terme suivant",
+     "partie": "Généralités",
+     "enonce": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n = 4n - 1$. Affirmation : pour tout $n$, $u_{n+1} = u_n + 1$.",
+     "reponse": false,
+     "explication": "1. **Calculer $u_{n+1}$** : on remplace $n$ par $n + 1$ dans la formule : $u_{n+1} = 4(n + 1) - 1 = 4n + 3$.\n2. **Calculer $u_n + 1$** : $u_n + 1 = (4n - 1) + 1 = 4n$.\n3. **Comparer** : $4n + 3 \\neq 4n$. En revanche $u_{n+1} - u_n$ $= (4n + 3) - (4n - 1) = 4$, donc $u_{n+1} = u_n + 4$.\n4. **Contrôle** : $u_0 = -1$, $u_1 = 3$, $u_2 = 7$, $u_3 = 11$ : on ajoute $4$ d'un rang au suivant, pas $1$ (figure).\n\n::: resultat\nFaux : $u_{n+1} = 4n + 3 = u_n + 4$.\n:::\n\n::: attention Erreur fréquente\nConfondre $u_{n+1}$, le terme de rang $n + 1$, et $u_n + 1$, le terme de rang $n$ augmenté de $1$. Pour obtenir $u_{n+1}$, c'est $n$ que l'on remplace par $n + 1$ dans la formule.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/a1_corrige.png",
+      "w": 412,
+      "h": 280
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Relation de récurrence",
+     "partie": "Généralités",
+     "enonce": "La suite $(w_n)$ est définie par $w_0 = 5$ et, pour tout entier naturel $n$, $w_{n+1} = 2w_n - 4$. Calculer $w_3$.",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "placeholder": "w₃ = …",
+     "tolerance": 0,
+     "explication": "1. **Principe** : une relation de récurrence donne chaque terme à partir du précédent ; on calcule donc $w_1$, puis $w_2$, puis $w_3$.\n2. **Rang $1$** : $w_1 = 2w_0 - 4 = 2 \\times 5 - 4 = 6$.\n3. **Rang $2$** : $w_2 = 2w_1 - 4 = 2 \\times 6 - 4 = 8$.\n4. **Rang $3$** : $w_3 = 2w_2 - 4 = 2 \\times 8 - 4 = 12$.\n\n::: resultat\n$w_3 = 12$.\n:::\n\n::: attention Erreur fréquente\nRemplacer $n$ par $3$ comme dans une formule explicite ($2 \\times 3 - 4 = 2$), ou s'arrêter à $w_2 = 8$. Avec une récurrence, on part de $w_0$ et on calcule tous les termes jusqu'au rang demandé.\n:::"
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Lire un nuage de points",
+     "partie": "Généralités",
+     "enonce": "Le nuage de points représente les premiers termes d'une suite $(u_n)$ (figure). Parmi les formules suivantes, laquelle peut définir cette suite ?",
+     "figure": {
+      "src": "/quiz/153/a3_enonce.png",
+      "w": 414,
+      "h": 279
+     },
+     "choix": [
+      "$u_n = n^2 - 5n + 4$",
+      "$u_n = n^2 - 4n + 4$",
+      "$u_n = -n^2 + 5n + 4$",
+      "$u_n = 4 - 2n$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Lecture du nuage** : $u_0 = 4$, $u_1 = 0$, $u_2 = -2$, $u_3 = -2$, $u_4 = 0$, $u_5 = 4$, $u_6 = 10$.\n2. **Premier tri** : les quatre formules donnent $u_0 = 4$ ; ce point ne permet pas de choisir, il faut tester d'autres rangs.\n3. **Rang $1$** : $1 - 4 + 4 = 1$, $-1 + 5 + 4 = 8$ et $4 - 2 = 2$ ne valent pas $0$ ; seule $1^2 - 5 \\times 1 + 4 = 0$ convient.\n4. **Vérification** : avec $u_n = n^2 - 5n + 4$, on trouve $u_2 = 4 - 10 + 4 = -2$, $u_3 = 9 - 15 + 4 = -2$, $u_6 = 36 - 30 + 4 = 10$ : tous les points sont retrouvés. Ils sont sur la parabole de la fonction $x \\mapsto x^2 - 5x + 4$ (en pointillés), mais la suite n'est formée que des points d'abscisse entière (figure).\n\n::: resultat\n$u_n = n^2 - 5n + 4$.\n:::\n\n::: attention Erreur fréquente\nValider une formule sur un seul point : ici, les quatre formules donnent $u_0 = 4$. Une formule se contrôle sur plusieurs rangs, et une seule valeur fausse suffit à l'éliminer.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/a3_corrige.png",
+      "w": 414,
+      "h": 279
+     }
+    },
+    {
+     "id": "a4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Récurrence et variations",
+     "partie": "Sens de variation",
+     "enonce": "On pose $f(x) = 0{,}5x + 1$. La suite $(u_n)$ est définie par $u_0 = 6$ et, pour tout entier naturel $n$, $u_{n+1} = f(u_n)$. Cocher les affirmations exactes.",
+     "choix": [
+      "La fonction $f$ est croissante sur $\\mathbb{R}$.",
+      "$u_1 = 4$ et $u_2 = 3$.",
+      "Comme $f$ est croissante, la suite $(u_n)$ est croissante.",
+      "La suite $(u_n)$ est décroissante.",
+      "La suite $(u_n)$ est arithmétique de raison $0{,}5$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **La fonction** : $f$ est affine de coefficient $0{,}5 \\gt 0$, donc croissante sur $\\mathbb{R}$ : exact.\n2. **Premiers termes** : $u_1 = 0{,}5 \\times 6 + 1 = 4$, $u_2 = 0{,}5 \\times 4 + 1 = 3$, puis $u_3 = 2{,}5$ : exact.\n3. **Le piège** : $u_0 \\gt u_1 \\gt u_2 \\gt u_3$ alors que $f$ est croissante. Pour une suite définie par $u_{n+1} = f(u_n)$, les variations de $f$ ne donnent pas celles de la suite : affirmation fausse (figure : l'escalier descend).\n4. **Décroissance** : $u_{n+1} - u_n = 0{,}5u_n + 1 - u_n$ $= 0{,}5(2 - u_n)$. Or $u_{n+1} - 2 = 0{,}5(u_n - 2)$ : l'écart à $2$ est multiplié par $0{,}5$ à chaque rang et vaut $4$ au départ, donc $u_n - 2 = 4 \\times 0{,}5^n \\gt 0$. Ainsi $u_{n+1} - u_n \\lt 0$ : la suite est décroissante, exact.\n5. **Arithmétique ?** $u_1 - u_0 = -2$ mais $u_2 - u_1 = -1$ : la différence n'est pas constante, affirmation fausse.\n\n::: resultat\nSont exactes : $f$ est croissante ; $u_1 = 4$ et $u_2 = 3$ ; la suite $(u_n)$ est décroissante.\n:::\n\n::: attention Erreur fréquente\nAppliquer « $f$ croissante, donc suite croissante » à une suite définie par récurrence. Cette méthode ne vaut que pour une forme explicite $u_n = f(n)$ ; ici $f$ est croissante et la suite décroît.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/a4_corrige.png",
+      "w": 386,
+      "h": 342
+     }
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Plus petit terme",
+     "partie": "Sens de variation",
+     "enonce": "La suite $(u_n)$ est définie par $u_0 = 10$ et, pour tout entier naturel $n$, $u_{n+1} = u_n + 2n - 8$. Quel est le plus petit terme de la suite ?",
+     "nature": "nombre",
+     "reponses": [
+      "-10"
+     ],
+     "placeholder": "valeur du terme",
+     "tolerance": 0,
+     "explication": "1. **Signe de la différence** : $u_{n+1} - u_n = 2n - 8$ est négatif pour $n \\lt 4$, nul pour $n = 4$ et positif pour $n \\gt 4$.\n2. **Variations** : la suite décroît de $u_0$ à $u_4$, puis $u_5 = u_4$, puis elle croît. Le plus petit terme est donc $u_4$ (égal à $u_5$).\n3. **Calcul** : $u_1 = 10 - 8 = 2$, $u_2 = 2 - 6 = -4$, $u_3 = -4 - 4 = -8$, $u_4 = -8 - 2 = -10$, $u_5 = -10 + 0 = -10$.\n4. **Contrôle** : $u_6 = -10 + 2 = -8$ et $u_7 = -8 + 4 = -4$ : les termes remontent (figure).\n\n::: resultat\nLe plus petit terme est $u_4 = u_5 = -10$.\n:::\n\n::: attention Erreur fréquente\nRépondre le rang ($4$) au lieu de la valeur du terme, ou conclure que la suite est décroissante au vu des premiers termes : le signe de $2n - 8$ change à partir de $n = 4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/a5_corrige.png",
+      "w": 421,
+      "h": 280
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Suites arithmétiques et géométriques",
+   "intro": "Raison et premier terme, terme général, taux réciproque, somme de termes arithmétiques et géométriques.",
+   "duree": 8,
+   "parties": [
+    "Suites arithmétiques",
+    "Suites géométriques"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Raison d'une suite arithmétique",
+     "partie": "Suites arithmétiques",
+     "enonce": "La suite définie pour tout entier naturel $n$ par $u_n = 7 - 4n$ est arithmétique de raison $7$.",
+     "reponse": false,
+     "explication": "1. **Méthode** : on calcule $u_{n+1} - u_n$ pour un entier $n$ quelconque.\n2. **Calcul** : $u_{n+1} - u_n$ $= 7 - 4(n + 1) - (7 - 4n)$ $= -4$.\n3. **Conclusion** : la différence ne dépend pas de $n$ : la suite est arithmétique de **raison $-4$** et de **premier terme** $u_0 = 7$. Comme $-4 \\lt 0$, elle est strictement décroissante.\n4. **Contrôle** : $u_0 = 7$, $u_1 = 3$, $u_2 = -1$ : on retire $4$ à chaque rang.\n\n::: resultat\nFaux : la raison est $-4$ ; $7$ est le premier terme $u_0$.\n:::\n\n::: attention Erreur fréquente\nConfondre premier terme et raison. Dans $u_n = u_0 + nr$, la raison est le coefficient de $n$ (ici $-4$) et le nombre seul est $u_0$ (ici $7$).\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Terme général",
+     "partie": "Suites arithmétiques",
+     "enonce": "$(u_n)$ est une suite arithmétique telle que $u_3 = 11$ et $u_{10} = 32$. Calculer $u_{25}$.",
+     "nature": "nombre",
+     "reponses": [
+      "77"
+     ],
+     "placeholder": "u₂₅ = …",
+     "tolerance": 0,
+     "explication": "1. **Raison** : de $u_3$ à $u_{10}$, on ajoute $10 - 3 = 7$ fois la raison : $u_{10} = u_3 + 7r$, donc $7r = 32 - 11 = 21$ et $r = 3$.\n2. **Formule** : $u_n = u_p + (n - p)r$ avec $p = 10$ : $u_{25} = u_{10} + 15r$.\n3. **Calcul** : $u_{25} = 32 + 15 \\times 3 = 77$.\n4. **Contrôle** : $u_0 = u_3 - 3r = 11 - 9 = 2$, et $u_0 + 25r = 2 + 75 = 77$ (figure).\n\n::: resultat\n$u_{25} = 77$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $u_{25} = u_{10} + 25r$, ce qui donne $107$, ou diviser $21$ par $10$ au lieu de $7$ : entre les rangs $p$ et $n$, il y a $n - p$ pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/b2_corrige.png",
+      "w": 432,
+      "h": 298
+     }
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Taux réciproque",
+     "partie": "Suites géométriques",
+     "enonce": "Le prix d'un casque audio baisse de $15\\,\\%$ pendant les soldes. Quelle hausse faudrait-il ensuite appliquer pour qu'il revienne à son prix de départ ?",
+     "choix": [
+      "Une hausse de $15\\,\\%$",
+      "Une hausse d'environ $17{,}6\\,\\%$",
+      "Une hausse d'environ $13{,}0\\,\\%$",
+      "Une hausse de $85\\,\\%$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Coefficient de la baisse** : baisser de $15\\,\\%$, c'est multiplier par $k = 1 - \\dfrac{15}{100} = 0{,}85$.\n2. **Taux réciproque** : pour revenir au prix de départ, on multiplie par $\\dfrac{1}{k} = \\dfrac{1}{0{,}85} \\approx 1{,}176$.\n3. **Traduction** : multiplier par $1{,}176$, c'est augmenter d'environ $17{,}6\\,\\%$ (figure, avec un prix de départ de $100$ €).\n4. **Contrôle** : une hausse de $15\\,\\%$ ne suffit pas, car $0{,}85 \\times 1{,}15 = 0{,}977\\,5$ : le prix resterait $2{,}25\\,\\%$ en dessous du prix de départ.\n\n::: resultat\nUne hausse d'environ $17{,}6\\,\\%$.\n:::\n\n::: attention Erreur fréquente\nCroire qu'une hausse de $15\\,\\%$ compense une baisse de $15\\,\\%$. Les coefficients se multiplient, les pourcentages ne s'ajoutent pas ; la hausse s'applique à un prix plus petit, il faut donc un pourcentage plus grand.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/b3_corrige.png",
+      "w": 468,
+      "h": 132
+     }
+    },
+    {
+     "id": "b4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Somme de termes consécutifs",
+     "partie": "Suites arithmétiques",
+     "enonce": "Calculer la somme $S = 5 + 9 + 13 + \\cdots + 81$, dans laquelle chaque terme s'obtient en ajoutant $4$ au précédent.",
+     "nature": "nombre",
+     "reponses": [
+      "860"
+     ],
+     "placeholder": "S = …",
+     "tolerance": 0,
+     "explication": "1. **Nature** : on ajoute toujours $4$ ; ce sont des termes consécutifs d'une suite arithmétique de raison $4$, de premier terme $5$ et de dernier terme $81$.\n2. **Nombre de termes** : de $5$ à $81$, on ajoute $4$ exactement $\\dfrac{81 - 5}{4} = 19$ fois ; il y a donc $19 + 1 = 20$ termes.\n3. **Formule** : $S = N \\times \\dfrac{a + b}{2} = 20 \\times \\dfrac{5 + 81}{2}$ $= 20 \\times 43$.\n4. **Calcul** : $S = 860$. La figure montre pourquoi : écrite à l'endroit puis à l'envers, la somme forme $20$ colonnes qui valent toutes $86$, donc $2S = 20 \\times 86 = 1\\,720$.\n\n::: resultat\n$S = 860$.\n:::\n\n::: attention Erreur fréquente\nCompter $19$ termes au lieu de $20$ (on oublie le premier), ce qui donne $817$. Le nombre de termes vaut « nombre de pas $+ 1$ ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/b4_corrige.png",
+      "w": 450,
+      "h": 295
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Somme de termes géométriques",
+     "partie": "Suites géométriques",
+     "enonce": "Un cycliste parcourt $200\\ \\mathrm{km}$ le premier mois de son entraînement, puis il augmente sa distance de $10\\,\\%$ chaque mois. On note $u_0 = 200$ la distance du premier mois et $u_n$ celle du mois numéro $n + 1$. Quelle distance totale aura-t-il parcourue sur les $8$ premiers mois ? Arrondir au kilomètre.",
+     "nature": "nombre",
+     "reponses": [
+      "2287.18"
+     ],
+     "placeholder": "en km",
+     "tolerance": 0.5,
+     "explication": "1. **Modèle** : une hausse de $10\\,\\%$ multiplie par $1{,}1$ ; $(u_n)$ est géométrique de raison $q = 1{,}1$ et de premier terme $u_0 = 200$.\n2. **Nombre de termes** : les $8$ premiers mois correspondent à $u_0$, $u_1$, …, $u_7$, soit $8$ termes.\n3. **Formule** : $u_0 + u_1 + \\cdots + u_7 = u_0 \\times \\dfrac{1 - q^{8}}{1 - q}$ $= 200 \\times \\dfrac{1 - 1{,}1^8}{1 - 1{,}1}$.\n4. **Calcul** : $1{,}1^8 \\approx 2{,}143\\,6$, donc la somme vaut $200 \\times \\dfrac{-1{,}143\\,6}{-0{,}1} \\approx 2\\,287{,}2$, soit environ $2\\,287\\ \\mathrm{km}$ (figure : les huit distances mensuelles).\n\n::: resultat\nEnviron $2\\,287\\ \\mathrm{km}$.\n:::\n\n::: attention Erreur fréquente\nMettre l'exposant $7$ (rang du dernier terme) au lieu de $8$ (nombre de termes), ce qui donne environ $1\\,897\\ \\mathrm{km}$, ou prendre $q = 0{,}1$ au lieu de $1{,}1$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/b5_corrige.png",
+      "w": 390,
+      "h": 340
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Comportement, algorithmes et méthodes",
+   "intro": "Conjecturer un comportement, construire un escalier, algorithme de seuil, reconnaître un modèle et valeur d'équilibre.",
+   "duree": 8,
+   "parties": [
+    "Comportement quand $n$ devient grand",
+    "Méthodes et erreurs fréquentes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Conjecturer un comportement",
+     "partie": "Comportement quand $n$ devient grand",
+     "enonce": "La suite $(u_n)$ est définie pour tout entier naturel $n$ par $u_n = 3 - 2 \\times 0{,}5^n$. Affirmation : quand $n$ devient grand, les termes $u_n$ se rapprochent de $3$.",
+     "reponse": true,
+     "explication": "1. **Puissances** : $0 \\lt 0{,}5 \\lt 1$, donc les termes $0{,}5^n$ se rapprochent de $0$ quand $n$ devient grand.\n2. **Conséquence** : $2 \\times 0{,}5^n$ se rapproche aussi de $0$, donc $u_n = 3 - 2 \\times 0{,}5^n$ se rapproche de $3$.\n3. **Tableau de valeurs** : $u_0 = 1$, $u_1 = 2$, $u_2 = 2{,}5$, $u_5 = 2{,}937\\,5$, $u_{10} \\approx 2{,}998$ (figure).\n4. **Précision** : on retire toujours un nombre positif à $3$ ; les termes restent donc inférieurs à $3$, mais s'en approchent autant qu'on veut.\n\n::: resultat\nVrai : les termes se rapprochent de $3$, en restant inférieurs à $3$.\n:::\n\n::: attention Erreur fréquente\nPenser que $u_n$ se rapproche de $0$, comme $0{,}5^n$ : c'est $2 \\times 0{,}5^n$ qui devient petit, pas $u_n$. En Première, ce comportement est conjecturé à partir des valeurs ; il n'est pas démontré.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/c1_corrige.png",
+      "w": 404,
+      "h": 298
+     }
+    },
+    {
+     "id": "c2",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Représentation en escalier",
+     "partie": "Comportement quand $n$ devient grand",
+     "enonce": "On veut représenter en « escalier » les premiers termes de la suite définie par $u_0 = 0$ et $u_{n+1} = 0{,}6u_n + 2$. Remettre les étapes dans l'ordre.",
+     "etapes": [
+      "Tracer la droite représentant $f(x) = 0{,}6x + 2$ et la droite d'équation $y = x$",
+      "Placer $u_0 = 0$ sur l'axe des abscisses",
+      "Monter verticalement jusqu'à la courbe de $f$ : l'ordonnée obtenue est $u_1 = 2$",
+      "Se déplacer horizontalement jusqu'à la droite $y = x$",
+      "Lire $u_1$ sur l'axe des abscisses, puis remonter jusqu'à la courbe de $f$ pour obtenir $u_2$"
+     ],
+     "explication": "1. **Les deux tracés** : la courbe de $f$ sert à calculer $f(u_n)$ ; la droite $y = x$ sert à reporter un nombre de l'axe des ordonnées sur l'axe des abscisses.\n2. **Départ** : $u_0 = 0$ est placé sur l'axe des abscisses.\n3. **Image** : en montant jusqu'à la courbe, on lit $u_1 = f(u_0) = 2$ en ordonnée.\n4. **Report** : en allant horizontalement jusqu'à $y = x$, on arrive au point d'abscisse $2$ : $u_1$ passe en abscisse.\n5. **On recommence** : depuis ce point, on remonte jusqu'à la courbe : $u_2 = 3{,}2$, puis $u_3 = 3{,}92$… Les marches se resserrent vers $5$, abscisse du point d'intersection : $0{,}6x + 2 = x \\iff x = 5$ (figure).\n\n::: resultat\nTracer les deux droites, placer $u_0$, monter jusqu'à la courbe, aller horizontalement jusqu'à $y = x$, lire $u_1$ et recommencer.\n:::\n\n::: attention Erreur fréquente\nOublier la droite $y = x$ et redescendre directement depuis la courbe : on retomberait sur $u_0$. C'est le passage par $y = x$ qui transforme l'ordonnée $u_1$ en abscisse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/c2_corrige.png",
+      "w": 386,
+      "h": 334
+     }
+    },
+    {
+     "id": "c3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Algorithme de seuil",
+     "partie": "Comportement quand $n$ devient grand",
+     "enonce": "On exécute le programme suivant. Qu'affiche-t-il ?\n\n```python\nu = 50\nn = 0\nwhile u < 200:\n    u = 2 * u - 10\n    n = n + 1\nprint(n, u)\n```",
+     "choix": [
+      "`3 330`",
+      "`2 170`",
+      "`4 650`",
+      "`3 170`"
+     ],
+     "bonne": 0,
+     "explication": "1. **Rôle de la boucle** : tant que $u \\lt 200$, on remplace $u$ par $2u - 10$ et on augmente $n$ de $1$.\n2. **Déroulé** : le couple $(n\\,;u)$ prend successivement les valeurs $(0\\,;50)$, $(1\\,;90)$, $(2\\,;170)$, $(3\\,;330)$.\n3. **Arrêt** : comme $330 \\ge 200$, la condition $u \\lt 200$ devient fausse ; la boucle s'arrête avec $n = 3$ et $u = 330$.\n4. **Interprétation** : $3$ est le premier rang pour lequel $u_n \\ge 200$, avec $u_0 = 50$ et $u_{n+1} = 2u_n - 10$.\n\n::: resultat\nLe programme affiche `3 330`.\n:::\n\n::: attention Erreur fréquente\nRépondre la dernière valeur inférieure au seuil ($170$, au rang $2$). La boucle fait encore un passage tant que la condition est vraie : c'est le premier terme qui atteint le seuil qui est affiché.\n:::"
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Reconnaître le bon modèle",
+     "partie": "Méthodes et erreurs fréquentes",
+     "enonce": "Dans chaque situation, $u_n$ désigne la quantité au bout de $n$ périodes. Associer chaque situation à la relation qui la modélise.",
+     "gauche": [
+      "Un abonnement coûte $25$ € de plus chaque année",
+      "Une population d'abeilles augmente de $1{,}5\\,\\%$ chaque année",
+      "La quantité d'un médicament dans le sang diminue de $6\\,\\%$ chaque heure",
+      "Une citerne perd $6$ litres d'eau chaque jour"
+     ],
+     "droite": [
+      "$u_{n+1} = u_n + 25$",
+      "$u_{n+1} = 1{,}015\\,u_n$",
+      "$u_{n+1} = 0{,}94\\,u_n$",
+      "$u_{n+1} = u_n - 6$"
+     ],
+     "explication": "1. **Abonnement** : on ajoute toujours $25$ € : accroissement constant, suite arithmétique de raison $25$.\n2. **Abeilles** : une hausse de $1{,}5\\,\\%$ multiplie par $1 + \\dfrac{1{,}5}{100} = 1{,}015$ : suite géométrique de raison $1{,}015$.\n3. **Médicament** : une baisse de $6\\,\\%$ multiplie par $1 - \\dfrac{6}{100} = 0{,}94$ : suite géométrique de raison $0{,}94$.\n4. **Citerne** : on retire toujours $6$ litres : suite arithmétique de raison $-6$.\n\n::: resultat\nAbonnement : $u_{n+1} = u_n + 25$ ; abeilles : $u_{n+1} = 1{,}015\\,u_n$ ; médicament : $u_{n+1} = 0{,}94\\,u_n$ ; citerne : $u_{n+1} = u_n - 6$.\n:::\n\n::: attention Erreur fréquente\nTraduire une baisse de $6\\,\\%$ par $u_n - 6$ ou par $0{,}06\\,u_n$. Un pourcentage constant donne une suite **géométrique** de raison $1 \\pm \\dfrac{t}{100}$ ; une quantité constante donne une suite **arithmétique**.\n:::"
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Valeur d'équilibre",
+     "partie": "Comportement quand $n$ devient grand",
+     "enonce": "La suite $(u_n)$ est définie par $u_0 = 4$ et, pour tout entier naturel $n$, $u_{n+1} = 0{,}75u_n + 6$. Ses termes se rapprochent d'un nombre $\\ell$ quand $n$ devient grand. Conjecturer la valeur de $\\ell$.",
+     "nature": "nombre",
+     "reponses": [
+      "24"
+     ],
+     "placeholder": "ℓ = …",
+     "tolerance": 0,
+     "explication": "1. **Premiers termes** : $u_1 = 0{,}75 \\times 4 + 6 = 9$, $u_2 = 12{,}75$, $u_3 = 15{,}562\\,5$ : la suite croît et les écarts entre termes diminuent.\n2. **Méthode de l'escalier** : les termes se rapprochent de l'abscisse du point d'intersection de la droite $y = 0{,}75x + 6$ et de la droite $y = x$.\n3. **Équation** : $0{,}75x + 6 = x \\iff 6$ $= 0{,}25x \\iff x = 24$.\n4. **Contrôle** : $u_{n+1} - 24 = 0{,}75(u_n - 24)$ ; l'écart à $24$ est multiplié par $0{,}75$ à chaque rang et vaut $-20$ au départ, donc $u_n = 24 - 20 \\times 0{,}75^n$, qui se rapproche bien de $24$ (figure ; $u_{15} \\approx 23{,}73$).\n\n::: resultat\nLes termes se rapprochent de $\\ell = 24$.\n:::\n\n::: attention Erreur fréquente\nRépondre $6$ en pensant que le terme $0{,}75u_n$ « disparaît » : c'est l'écart $u_n - 24$ qui est multiplié par $0{,}75$ et se rapproche de $0$, pas le terme $u_n$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/c5_corrige.png",
+      "w": 412,
+      "h": 298
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : deux plans d'économies d'énergie",
+   "intro": "Une épreuve en 8 questions : reconnaître les modèles, calculer des termes et des sommes, comparer les deux plans, lire un algorithme de seuil et interpréter le comportement à long terme.",
+   "duree": 25,
+   "parties": [
+    "Sens de variation",
+    "Suites arithmétiques",
+    "Suites géométriques",
+    "Comportement quand $n$ devient grand"
+   ],
+   "contexte": "En $2025$, un lycée a consommé $480\\ \\mathrm{MWh}$ d'électricité. Le conseil d'administration hésite entre deux plans d'économies (figure) :\n\n- **Plan A** : réduire la consommation de $15\\ \\mathrm{MWh}$ chaque année ;\n- **Plan B** : réduire la consommation de $4\\,\\%$ chaque année.\n\nOn note $a_n$ et $b_n$ la consommation, en $\\mathrm{MWh}$, prévue l'année $2025 + n$ avec le plan A et avec le plan B ; ainsi $a_0 = b_0 = 480$.",
+   "contexte_figure": {
+    "src": "/quiz/153/ex_enonce.png",
+    "w": 436,
+    "h": 202
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Reconnaître les modèles",
+     "partie": "Suites arithmétiques",
+     "enonce": "Quelle est la nature des suites $(a_n)$ et $(b_n)$ ?",
+     "choix": [
+      "$(a_n)$ est arithmétique de raison $-15$ et $(b_n)$ est géométrique de raison $0{,}96$.",
+      "$(a_n)$ est arithmétique de raison $15$ et $(b_n)$ est géométrique de raison $0{,}04$.",
+      "$(a_n)$ est géométrique de raison $-15$ et $(b_n)$ est arithmétique de raison $-4$.",
+      "$(a_n)$ est arithmétique de raison $-15$ et $(b_n)$ est géométrique de raison $-0{,}04$."
+     ],
+     "bonne": 0,
+     "explication": "1. **Plan A** : chaque année, on retire $15\\ \\mathrm{MWh}$ : $a_{n+1} = a_n - 15$. On ajoute toujours le même nombre $-15$ : suite arithmétique de raison $-15$.\n2. **Plan B** : une baisse de $4\\,\\%$ multiplie par $1 - \\dfrac{4}{100} = 0{,}96$ : $b_{n+1} = 0{,}96\\,b_n$, suite géométrique de raison $0{,}96$.\n3. **Formules explicites** : $a_n = 480 - 15n$ et $b_n = 480 \\times 0{,}96^n$.\n4. **Contrôle** : $a_1 = 465$ et $b_1 = 480 \\times 0{,}96 = 460{,}8$, comme sur la figure.\n\n::: resultat\n$(a_n)$ est arithmétique de raison $-15$, $(b_n)$ est géométrique de raison $0{,}96$ ; les deux ont pour premier terme $480$.\n:::\n\n::: attention Erreur fréquente\nPrendre $0{,}04$ ou $-0{,}04$ comme raison de $(b_n)$ : le taux de baisse n'est pas le coefficient multiplicateur. Baisser de $4\\,\\%$, c'est garder $96\\,\\%$, donc multiplier par $0{,}96$.\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Terme d'une suite arithmétique",
+     "partie": "Suites arithmétiques",
+     "enonce": "Avec le plan A, quelle consommation est prévue en $2035$ ? Donner la réponse en $\\mathrm{MWh}$.",
+     "nature": "nombre",
+     "reponses": [
+      "330"
+     ],
+     "placeholder": "en MWh",
+     "tolerance": 0,
+     "explication": "1. **Rang** : $2035 = 2025 + 10$ ; on cherche donc $a_{10}$.\n2. **Formule** : $a_n = a_0 + nr = 480 - 15n$.\n3. **Calcul** : $a_{10} = 480 - 15 \\times 10 = 330$.\n\n::: resultat\n$a_{10} = 330\\ \\mathrm{MWh}$.\n:::\n\n::: attention Erreur fréquente\nUtiliser $a_0 + (n - 1)r$ avec le premier terme $a_0$ : on obtiendrait $a_9 = 345$. Le rang $n$ correspond à l'année $2025 + n$, et $a_n = a_0 + nr$.\n:::"
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Terme d'une suite géométrique",
+     "partie": "Suites géométriques",
+     "enonce": "Avec le plan B, quelle consommation est prévue en $2035$ ? Arrondir au $\\mathrm{MWh}$.",
+     "nature": "nombre",
+     "reponses": [
+      "319.12"
+     ],
+     "placeholder": "en MWh",
+     "tolerance": 0.5,
+     "explication": "1. **Rang** : on cherche $b_{10}$.\n2. **Formule** : $b_n = b_0 \\times q^n = 480 \\times 0{,}96^n$.\n3. **Calcul** : $0{,}96^{10} \\approx 0{,}664\\,8$, donc $b_{10} \\approx 480 \\times 0{,}664\\,8 \\approx 319{,}1$, soit environ $319\\ \\mathrm{MWh}$.\n4. **Comparaison** : en $2035$, le plan B ($319\\ \\mathrm{MWh}$) fait mieux que le plan A ($330\\ \\mathrm{MWh}$).\n\n::: resultat\n$b_{10} \\approx 319\\ \\mathrm{MWh}$.\n:::\n\n::: attention Erreur fréquente\nRetirer dix fois $4\\,\\%$ de $480$, soit $480 - 10 \\times 19{,}2 = 288$ : chaque année, les $4\\,\\%$ s'appliquent à une consommation qui a déjà baissé. On multiplie par $0{,}96$ à chaque fois.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Comparer les deux plans",
+     "partie": "Sens de variation",
+     "enonce": "Cocher les affirmations exactes.",
+     "choix": [
+      "Les suites $(a_n)$ et $(b_n)$ sont strictement décroissantes.",
+      "En $2026$ et en $2027$, le plan B prévoit une consommation plus faible que le plan A.",
+      "Le plan B prévoit toujours une consommation plus faible que le plan A.",
+      "À partir de $2039$, le plan A prévoit une consommation plus faible que le plan B.",
+      "Chaque année, le plan B fait baisser la consommation de $19{,}2\\ \\mathrm{MWh}$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Variations** : $(a_n)$ est arithmétique de raison $-15 \\lt 0$ ; $(b_n)$ est géométrique de premier terme positif et de raison $0{,}96$, comprise entre $0$ et $1$. Les deux sont strictement décroissantes : exact.\n2. **Premières années** : $a_1 = 465 \\gt b_1 = 460{,}8$ et $a_2 = 450 \\gt b_2 \\approx 442{,}4$ : exact.\n3. **Croisement** : $a_{13} = 285 \\gt b_{13} \\approx 282{,}3$, mais $a_{14} = 270 \\lt b_{14} \\approx 271{,}0$ ; le plan B n'est donc pas toujours le meilleur : faux (figure).\n4. **À partir de $2039$** : $2039 = 2025 + 14$. Dès $n = 14$, $a_n \\lt b_n$, et l'écart ne fait que grandir : le plan A retire toujours $15\\ \\mathrm{MWh}$, alors que la baisse du plan B ($4\\,\\%$ d'une consommation inférieure à $375\\ \\mathrm{MWh}$) est plus petite que $15\\ \\mathrm{MWh}$ : exact.\n5. **Baisse du plan B** : $19{,}2\\ \\mathrm{MWh}$ ($4\\,\\%$ de $480$) seulement la première année ; la deuxième, $b_1 - b_2 = 18{,}432\\ \\mathrm{MWh}$ : faux.\n\n::: resultat\nSont exactes : les deux suites sont strictement décroissantes ; le plan B est meilleur en $2026$ et $2027$ ; le plan A est meilleur à partir de $2039$.\n:::\n\n::: attention Erreur fréquente\nGénéraliser une comparaison faite sur les premières années. Une baisse à taux constant est forte au début puis de plus en plus faible : une baisse constante finit toujours par la dépasser.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/x4_corrige.png",
+      "w": 409,
+      "h": 318
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Somme de termes arithmétiques",
+     "partie": "Suites arithmétiques",
+     "enonce": "Avec le plan A, quelle serait la consommation totale du lycée sur les dix années de $2025$ à $2034$ incluses ? Donner la réponse en $\\mathrm{MWh}$.",
+     "nature": "nombre",
+     "reponses": [
+      "4125"
+     ],
+     "placeholder": "en MWh",
+     "tolerance": 0,
+     "explication": "1. **Termes concernés** : de $2025$ à $2034$, ce sont $a_0$, $a_1$, …, $a_9$, soit $10$ termes.\n2. **Dernier terme** : $a_9 = 480 - 15 \\times 9 = 345$.\n3. **Formule** : $S = N \\times \\dfrac{a + b}{2}$ $= 10 \\times \\dfrac{480 + 345}{2}$ $= 10 \\times 412{,}5$.\n4. **Calcul** : $S = 4\\,125\\ \\mathrm{MWh}$.\n\n::: resultat\n$a_0 + a_1 + \\cdots + a_9 = 4\\,125\\ \\mathrm{MWh}$.\n:::\n\n::: attention Erreur fréquente\nSe tromper dans le nombre de termes : de $a_0$ à $a_9$, il y en a $9 - 0 + 1 = 10$. En allant jusqu'en $2035$ ($11$ termes), on trouverait $4\\,455$.\n:::"
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Somme de termes géométriques",
+     "partie": "Suites géométriques",
+     "enonce": "Avec le plan B, quelle serait la consommation totale sur ces mêmes dix années ? Arrondir au $\\mathrm{MWh}$.",
+     "nature": "nombre",
+     "reponses": [
+      "4022.01"
+     ],
+     "placeholder": "en MWh",
+     "tolerance": 0.5,
+     "explication": "1. **Termes** : $b_0 + b_1 + \\cdots + b_9$, soit $10$ termes d'une suite géométrique de raison $q = 0{,}96$.\n2. **Formule** : $b_0 + \\cdots + b_9 = b_0 \\times \\dfrac{1 - q^{10}}{1 - q}$ $= 480 \\times \\dfrac{1 - 0{,}96^{10}}{1 - 0{,}96}$.\n3. **Calcul** : $\\dfrac{1 - 0{,}664\\,8}{0{,}04} \\approx 8{,}379$, donc la somme vaut environ $480 \\times 8{,}379 \\approx 4\\,022\\ \\mathrm{MWh}$.\n4. **Comparaison** : sur ces dix années, le plan B consomme environ $4\\,125 - 4\\,022 = 103\\ \\mathrm{MWh}$ de moins que le plan A.\n\n::: resultat\nEnviron $4\\,022\\ \\mathrm{MWh}$ : sur ces dix années, le plan B est le plus économe.\n:::\n\n::: attention Erreur fréquente\nMettre l'exposant $9$ (rang du dernier terme) au lieu de $10$ (nombre de termes) : on trouverait environ $3\\,690\\ \\mathrm{MWh}$. La formule $\\dfrac{1 - q^{n+1}}{1 - q}$ porte sur $n + 1$ termes.\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Algorithme de seuil",
+     "partie": "Comportement quand $n$ devient grand",
+     "enonce": "Le lycée veut savoir en quelle année le plan B fera passer sa consommation sous $300\\ \\mathrm{MWh}$. Qu'affiche le programme suivant ?\n\n```python\nb = 480\nannee = 2025\nwhile b >= 300:\n    b = 0.96 * b\n    annee = annee + 1\nprint(annee)\n```",
+     "choix": [
+      "$2036$",
+      "$2037$",
+      "$2038$",
+      "$12$"
+     ],
+     "bonne": 1,
+     "explication": "1. **Rôle du programme** : tant que la consommation est d'au moins $300\\ \\mathrm{MWh}$, on passe à l'année suivante en multipliant `b` par $0{,}96$.\n2. **Valeurs utiles** : $b_{11} = 480 \\times 0{,}96^{11} \\approx 306{,}4$ $\\ge 300$, puis $b_{12} \\approx 294{,}1 \\lt 300$.\n3. **Arrêt** : la boucle s'arrête après $12$ passages, avec `annee` égal à $2025 + 12 = 2037$.\n4. **Interprétation** : avec le plan B, la consommation passe sous $300\\ \\mathrm{MWh}$ en $2037$.\n\n::: resultat\nLe programme affiche $2037$.\n:::\n\n::: attention Erreur fréquente\nRépondre $12$ (le rang) au lieu de l'année, ou $2036$ (dernière année au-dessus du seuil). La variable `annee` part de $2025$ et augmente de $1$ à chaque passage dans la boucle.\n:::"
+    },
+    {
+     "id": "x8",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Comportement à long terme",
+     "partie": "Comportement quand $n$ devient grand",
+     "enonce": "Affirmation : si l'on prolongeait les deux plans, le plan A conduirait à une consommation nulle en $2057$, puis négative, ce qui est impossible ; le plan B donnerait des consommations toujours positives, qui se rapprochent de $0$.",
+     "reponse": true,
+     "explication": "1. **Plan A** : $a_n = 0 \\iff 480 - 15n = 0 \\iff n$ $= 32$, soit l'année $2025 + 32 = 2057$. Ensuite $a_{33} = -15$ : une consommation négative n'a pas de sens, le modèle n'est plus valable.\n2. **Plan B** : $b_n = 480 \\times 0{,}96^n$ est un produit de nombres positifs, donc toujours strictement positif.\n3. **Comportement** : $0 \\lt 0{,}96 \\lt 1$, donc $0{,}96^n$ se rapproche de $0$, et $b_n$ aussi (figure).\n4. **Bilan** : une baisse constante finit par rendre le modèle absurde ; une baisse à taux constant ne fait jamais tomber la consommation à $0$.\n\n::: resultat\nVrai : $a_{32} = 0$ (en $2057$), puis $a_n \\lt 0$ ; $b_n \\gt 0$ pour tout $n$ et se rapproche de $0$.\n:::\n\n::: attention Erreur fréquente\nPenser qu'une suite décroissante finit toujours par devenir négative, ou qu'elle « atteint » $0$ : $(b_n)$ décroît et se rapproche de $0$ sans jamais l'atteindre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/153/x8_corrige.png",
+      "w": 418,
+      "h": 304
+     }
+    }
+   ]
+  }
+ ]
+}

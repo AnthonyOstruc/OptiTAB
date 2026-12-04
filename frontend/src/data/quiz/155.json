@@ -1,0 +1,495 @@
+{
+ "notion": 155,
+ "titre": "Dérivation, variations et courbes représentatives",
+ "parties": [
+  "Taux de variation et nombre dérivé",
+  "Tangente à une courbe",
+  "Fonction dérivée",
+  "Opérations sur les fonctions dérivables",
+  "Dérivée et variations",
+  "Fonctions paires et impaires",
+  "Automatismes"
+ ],
+ "quiz": [
+  {
+   "titre": "Nombre dérivé, tangente et dérivées usuelles",
+   "intro": "Lire l'équation d'une tangente, simplifier un taux de variation, lire un nombre dérivé, dérivées des fonctions usuelles, équation d'une tangente.",
+   "duree": 8,
+   "parties": [
+    "Taux de variation et nombre dérivé",
+    "Tangente à une courbe",
+    "Fonction dérivée"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Lire l'équation d'une tangente",
+     "partie": "Tangente à une courbe",
+     "enonce": "La tangente à la courbe d'une fonction $f$ au point d'abscisse $2$ a pour équation $y = -3x + 4$. On peut en déduire que $f(2) = -3$.",
+     "reponse": false,
+     "explication": "1. **Ce que contient l'équation** : la tangente en $2$ s'écrit $y = f'(2)(x - 2) + f(2)$ ; son coefficient directeur est $f'(2)$ et elle passe par le point de contact $A(2\\,;f(2))$.\n2. **Coefficient directeur** : le coefficient de $x$ vaut $-3$, donc $f'(2) = -3$.\n3. **Ordonnée du point de contact** : on remplace $x$ par $2$ dans l'équation : $f(2) = -3 \\times 2 + 4 = -2$.\n4. **Conclusion** : $f(2) = -2$ ; c'est $f'(2)$, et non $f(2)$, qui vaut $-3$ (figure).\n\n::: resultat\nFaux : $f(2) = -2$ et $f'(2) = -3$.\n:::\n\n::: attention Erreur fréquente\nConfondre $f(2)$ et $f'(2)$, ou prendre l'ordonnée à l'origine $4$ pour $f(2)$. Le coefficient de $x$ donne la pente $f'(2)$ ; l'image $f(2)$ est l'ordonnée de la tangente pour $x = 2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/a1_corrige.png",
+      "w": 430,
+      "h": 352
+     }
+    },
+    {
+     "id": "a2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Taux de variation",
+     "partie": "Taux de variation et nombre dérivé",
+     "enonce": "Soit $f(x) = 2x^2 - x$. Pour $h \\ne 0$, simplifier le taux de variation de $f$ entre $2$ et $2 + h$ : $\\dfrac{f(2 + h) - f(2)}{h}$. Écrire le résultat en fonction de $h$.",
+     "nature": "expression",
+     "variable": "h",
+     "reponses": [
+      "7+2h"
+     ],
+     "placeholder": "une expression en h",
+     "explication": "1. **Image de $2 + h$** : $f(2 + h) = 2(2 + h)^2 - (2 + h)$ $= 2(4 + 4h + h^2) - 2 - h$ $= 2h^2 + 7h + 6$.\n2. **Différence** : $f(2) = 8 - 2 = 6$, donc $f(2 + h) - f(2) = 2h^2 + 7h$ $= h(2h + 7)$.\n3. **Simplification** : comme $h \\ne 0$, $\\dfrac{h(2h + 7)}{h} = 7 + 2h$.\n4. **Nombre dérivé** : quand $h$ tend vers $0$, $7 + 2h$ tend vers $7$ : $f'(2) = 7$, pente de la tangente en $A(2\\,;6)$. Contrôle : $f'(x) = 4x - 1$ donne bien $f'(2) = 7$ (figure).\n\n::: resultat\n$\\dfrac{f(2 + h) - f(2)}{h} = 7 + 2h$, d'où $f'(2) = 7$.\n:::\n\n::: attention Erreur fréquente\nDévelopper $(2 + h)^2$ en $4 + h^2$, ou oublier de soustraire $f(2)$. Bon contrôle : le numérateur $f(2 + h) - f(2)$ doit valoir $0$ pour $h = 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/a2_corrige.png",
+      "w": 382,
+      "h": 352
+     }
+    },
+    {
+     "id": "a3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Lire un nombre dérivé",
+     "partie": "Tangente à une courbe",
+     "enonce": "La figure montre la courbe d'une fonction $f$ et sa tangente au point $A$ d'abscisse $2$. Que vaut $f'(2)$ ?",
+     "figure": {
+      "src": "/quiz/155/a3_enonce.png",
+      "w": 400,
+      "h": 280
+     },
+     "choix": [
+      "$-\\dfrac{1}{2}$",
+      "$-2$",
+      "$3$",
+      "$4$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode** : $f'(2)$ est le coefficient directeur de la tangente en $A$ ; on le lit avec deux points de la tangente situés sur des nœuds du quadrillage.\n2. **Deux points** : $A(2\\,;3)$ et $B(4\\,;2)$ sont sur la tangente.\n3. **Calcul** : $f'(2) = \\dfrac{y_B - y_A}{x_B - x_A} = \\dfrac{2 - 3}{4 - 2} = -\\dfrac{1}{2}$ : on avance de $2$, on descend de $1$ (figure).\n4. **Contrôle** : la tangente descend de gauche à droite, sa pente est bien négative.\n\n::: resultat\n$f'(2) = -\\dfrac{1}{2}$.\n:::\n\n::: attention Erreur fréquente\nRépondre $3$ (c'est $f(2)$, l'ordonnée de $A$), $4$ (l'ordonnée à l'origine de la tangente) ou $-2$ (quotient inversé : écart horizontal sur écart vertical).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/a3_corrige.png",
+      "w": 408,
+      "h": 316
+     }
+    },
+    {
+     "id": "a4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Dérivées des fonctions usuelles",
+     "partie": "Fonction dérivée",
+     "enonce": "Cocher les égalités justes (chaque fonction est dérivée sur un intervalle où elle est dérivable).",
+     "choix": [
+      "$(x^6)' = 6x^5$",
+      "$\\left(\\dfrac{1}{x}\\right)' = \\dfrac{1}{x^2}$",
+      "$(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$ pour $x \\gt 0$",
+      "$\\left(\\dfrac{1}{x^3}\\right)' = -\\dfrac{3}{x^4}$",
+      "$(x^2 + 7)' = 2x + 7$"
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Puissance** : $(x^n)' = nx^{n-1}$, donc $(x^6)' = 6x^5$ : juste.\n2. **Inverse** : $\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2}$ : il manque le signe moins, faux.\n3. **Racine carrée** : $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$ sur ${]0\\,;+\\infty[}$ ($\\sqrt{\\phantom{x}}$ n'est pas dérivable en $0$) : juste.\n4. **Exposant négatif** : $\\dfrac{1}{x^3} = x^{-3}$, de dérivée $-3x^{-4} = -\\dfrac{3}{x^4}$ : juste.\n5. **Constante** : la dérivée d'une constante est nulle, donc $(x^2 + 7)' = 2x$ : faux.\n\n::: resultat\nJustes : $(x^6)' = 6x^5$, $(\\sqrt{x})' = \\dfrac{1}{2\\sqrt{x}}$ et $\\left(\\dfrac{1}{x^3}\\right)' = -\\dfrac{3}{x^4}$.\n:::\n\n::: attention Erreur fréquente\nGarder la constante en dérivant ($7$ ne devient pas $7$ mais $0$), ou oublier le signe moins de $\\left(\\dfrac{1}{x}\\right)' = -\\dfrac{1}{x^2}$.\n:::"
+    },
+    {
+     "id": "a5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Équation d'une tangente",
+     "partie": "Tangente à une courbe",
+     "enonce": "Soit $f(x) = \\sqrt{x}$ sur $[0\\,;+\\infty[$. Donner l'équation réduite de la tangente à la courbe de $f$ au point d'abscisse $4$ (écrire seulement l'expression en $x$ qui suit $y =$).",
+     "nature": "expression",
+     "variable": "x",
+     "reponses": [
+      "x/4+1"
+     ],
+     "placeholder": "par exemple 2x-3",
+     "explication": "1. **Formule** : $T : y = f'(4)(x - 4) + f(4)$.\n2. **Image** : $f(4) = \\sqrt{4} = 2$.\n3. **Nombre dérivé** : $f'(x) = \\dfrac{1}{2\\sqrt{x}}$, donc $f'(4) = \\dfrac{1}{2 \\times 2} = \\dfrac{1}{4}$.\n4. **Équation réduite** : $y = \\dfrac{1}{4}(x - 4) + 2 = \\dfrac{1}{4}x - 1 + 2$ $= \\dfrac{1}{4}x + 1$ (figure).\n\n::: resultat\n$T : y = \\dfrac{1}{4}x + 1$.\n:::\n\n::: attention Erreur fréquente\nInverser les rôles et écrire $y = 2(x - 4) + \\dfrac{1}{4}$ : la pente est le nombre dérivé $f'(4) = \\dfrac{1}{4}$, et $f(4) = 2$ est l'ordonnée du point de contact.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/a5_corrige.png",
+      "w": 382,
+      "h": 334
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Règles de calcul et variations",
+   "intro": "Dérivée d'un produit et d'un quotient, signe de la dérivée et extremum, minimum sur un intervalle.",
+   "duree": 8,
+   "parties": [
+    "Opérations sur les fonctions dérivables",
+    "Dérivée et variations"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Dérivée d'un produit",
+     "partie": "Opérations sur les fonctions dérivables",
+     "enonce": "La fonction $f(x) = x^2(x + 3)$ a pour dérivée $f'(x) = 2x \\times 1 = 2x$.",
+     "reponse": false,
+     "explication": "1. **Méthode** : $f = uv$ avec $u(x) = x^2$ et $v(x) = x + 3$ ; on applique $(uv)' = u'v + uv'$.\n2. **Dérivées** : $u'(x) = 2x$ et $v'(x) = 1$.\n3. **Calcul** : $f'(x) = 2x(x + 3) + x^2 \\times 1$ $= 2x^2 + 6x + x^2 = 3x^2 + 6x$.\n4. **Contrôle** : en développant d'abord, $f(x) = x^3 + 3x^2$, d'où $f'(x) = 3x^2 + 6x$.\n\n::: resultat\nFaux : $f'(x) = 3x^2 + 6x$.\n:::\n\n::: attention Erreur fréquente\nDériver un produit en multipliant les dérivées : $(uv)' \\ne u'v'$. La bonne formule est $(uv)' = u'v + uv'$.\n:::"
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Dérivée d'un produit",
+     "partie": "Opérations sur les fonctions dérivables",
+     "enonce": "Soit $f(x) = (3x - 2)(x^2 + 1)$ sur $\\mathbb{R}$. Écrire $f'(x)$ sous forme développée.",
+     "nature": "expression",
+     "variable": "x",
+     "reponses": [
+      "9x^2-4x+3"
+     ],
+     "placeholder": "par exemple 2x^2+x-1",
+     "explication": "1. **Méthode** : $f = uv$ avec $u(x) = 3x - 2$ et $v(x) = x^2 + 1$.\n2. **Dérivées** : $u'(x) = 3$ et $v'(x) = 2x$.\n3. **Formule** : $f'(x) = u'v + uv'$ $= 3(x^2 + 1) + (3x - 2) \\times 2x$.\n4. **Développement** : $3x^2 + 3 + 6x^2 - 4x = 9x^2 - 4x + 3$.\n5. **Contrôle** : $f(x) = 3x^3 - 2x^2 + 3x - 2$ donne directement $f'(x) = 9x^2 - 4x + 3$.\n\n::: resultat\n$f'(x) = 9x^2 - 4x + 3$.\n:::\n\n::: attention Erreur fréquente\nÉcrire $f'(x) = u'(x)v'(x)$ $= 3 \\times 2x = 6x$, ou perdre le signe en développant : $(3x - 2) \\times 2x = 6x^2 - 4x$.\n:::"
+    },
+    {
+     "id": "b3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Dérivée d'un quotient",
+     "partie": "Opérations sur les fonctions dérivables",
+     "enonce": "Soit $f(x) = \\dfrac{2x + 1}{x - 3}$ sur ${]3\\,;+\\infty[}$. Quelle est l'expression de $f'(x)$ ?",
+     "choix": [
+      "$\\dfrac{-7}{(x - 3)^2}$",
+      "$\\dfrac{7}{(x - 3)^2}$",
+      "$2$",
+      "$\\dfrac{-5}{(x - 3)^2}$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Méthode** : $f = \\dfrac{u}{v}$ avec $u(x) = 2x + 1$ et $v(x) = x - 3$, non nul sur ${]3\\,;+\\infty[}$ : $\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}$.\n2. **Dérivées** : $u'(x) = 2$ et $v'(x) = 1$.\n3. **Numérateur** : $2(x - 3) - (2x + 1) \\times 1$ $= 2x - 6 - 2x - 1 = -7$.\n4. **Résultat** : $f'(x) = \\dfrac{-7}{(x - 3)^2}$, toujours négatif : $f$ est décroissante sur ${]3\\,;+\\infty[}$.\n\n::: resultat\n$f'(x) = \\dfrac{-7}{(x - 3)^2}$.\n:::\n\n::: attention Erreur fréquente\nInverser l'ordre du numérateur ($uv' - u'v$ donne $+7$) ou oublier la parenthèse : $-(2x + 1) = -2x - 1$, et non $-2x + 1$ (on trouverait $-5$).\n:::"
+    },
+    {
+     "id": "b4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Signe de la dérivée et extremum",
+     "partie": "Dérivée et variations",
+     "enonce": "Chaque expression donne $f'(x)$ pour tout réel $x$, où $f$ est une fonction dérivable sur $\\mathbb{R}$. Associer chaque dérivée à la conclusion qu'elle donne sur $f$.",
+     "gauche": [
+      "$f'(x) = -2(x - 2)$",
+      "$f'(x) = 3(x - 2)$",
+      "$f'(x) = 3(x - 2)^2$",
+      "$f'(x) = -(x - 2)^2 - 1$"
+     ],
+     "droite": [
+      "$f$ admet un maximum local en $2$",
+      "$f$ admet un minimum local en $2$",
+      "$f$ est croissante sur $\\mathbb{R}$, sans extremum",
+      "$f$ est strictement décroissante sur $\\mathbb{R}$"
+     ],
+     "explication": "1. **$f'(x) = -2(x - 2)$** : positive pour $x \\lt 2$, négative pour $x \\gt 2$ ; $f$ croît puis décroît : maximum local en $2$.\n2. **$f'(x) = 3(x - 2)$** : négative puis positive ; $f$ décroît puis croît : minimum local en $2$.\n3. **$f'(x) = 3(x - 2)^2$** : s'annule en $2$ mais reste positive ou nulle, sans changer de signe : pas d'extremum, $f$ est croissante sur $\\mathbb{R}$.\n4. **$f'(x) = -(x - 2)^2 - 1$** : toujours inférieure ou égale à $-1$, donc strictement négative : $f$ est strictement décroissante (figure).\n\n::: resultat\n$-2(x - 2)$ : maximum local en $2$ ; $3(x - 2)$ : minimum local en $2$ ; $3(x - 2)^2$ : croissante sans extremum ; $-(x - 2)^2 - 1$ : strictement décroissante.\n:::\n\n::: attention Erreur fréquente\nConclure à un extremum dès que $f'(2) = 0$ : il faut que $f'$ **change de signe** en $2$. Avec $3(x - 2)^2$, la dérivée s'annule sans changer de signe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/b4_corrige.png",
+      "w": 388,
+      "h": 429
+     }
+    },
+    {
+     "id": "b5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Extremum sur un intervalle",
+     "partie": "Dérivée et variations",
+     "enonce": "Soit $f(x) = x^3 - 12x + 5$ sur l'intervalle $[0\\,;4]$. Quelle est la valeur minimale de $f$ sur cet intervalle ?",
+     "nature": "nombre",
+     "reponses": [
+      "-11"
+     ],
+     "placeholder": "valeur du minimum",
+     "tolerance": 0,
+     "explication": "1. **Dérivée** : $f'(x) = 3x^2 - 12 = 3(x^2 - 4)$ $= 3(x - 2)(x + 2)$.\n2. **Signe sur $[0\\,;4]$** : $x + 2 \\gt 0$, donc $f'(x)$ a le signe de $x - 2$ : négative sur $[0\\,;2[$, positive sur ${]2\\,;4]}$.\n3. **Variations** : $f$ décroît sur $[0\\,;2]$ puis croît sur $[2\\,;4]$ : le minimum est atteint en $x = 2$.\n4. **Valeur** : $f(2) = 8 - 24 + 5 = -11$ ; aux bornes, $f(0) = 5$ et $f(4) = 21$ sont plus grands (figure).\n\n::: resultat\nLe minimum de $f$ sur $[0\\,;4]$ vaut $-11$ ; il est atteint en $x = 2$.\n:::\n\n::: attention Erreur fréquente\nRépondre $2$ (l'abscisse du minimum, pas sa valeur), ou garder la racine $-2$ de $f'$, qui n'appartient pas à $[0\\,;4]$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/b5_corrige.png",
+      "w": 382,
+      "h": 352
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Parité, approximation et optimisation",
+   "intro": "Fonction impaire, approximation affine, problème d'optimisation, lecture de la courbe de f′, minimum d'une fonction.",
+   "duree": 8,
+   "parties": [
+    "Dérivée et variations",
+    "Fonctions paires et impaires",
+    "Automatismes"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Fonction impaire",
+     "partie": "Fonctions paires et impaires",
+     "enonce": "La fonction $f$ définie sur $\\mathbb{R}$ par $f(x) = x^3 - 6x$ est impaire.",
+     "reponse": true,
+     "explication": "1. **Ensemble de définition** : $\\mathbb{R}$ est symétrique par rapport à $0$.\n2. **Calcul de $f(-x)$** : $f(-x) = (-x)^3 - 6(-x)$ $= -x^3 + 6x$.\n3. **Comparaison** : $-f(x) = -(x^3 - 6x) = -x^3 + 6x$, donc $f(-x) = -f(x)$ pour tout réel $x$.\n4. **Interprétation** : la courbe est symétrique par rapport à l'origine $O$ ; par exemple $f(2) = -4$ et $f(-2) = 4$ (figure).\n\n::: resultat\nVrai : $f(-x) = -f(x)$ pour tout $x$, donc $f$ est impaire.\n:::\n\n::: attention Erreur fréquente\nConclure avec un seul exemple : $f(-2) = -f(2)$ ne prouve pas que $f$ est impaire ; il faut le calcul pour **tout** $x$. Un exemple suffit seulement pour prouver qu'une fonction n'est **pas** impaire.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/c1_corrige.png",
+      "w": 382,
+      "h": 326
+     }
+    },
+    {
+     "id": "c2",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Approximation affine",
+     "partie": "Automatismes",
+     "enonce": "Une fonction $f$ dérivable vérifie $f(3) = 5$ et $f'(3) = -2$. Quelle valeur approchée de $f(3{,}02)$ donne l'approximation affine ?",
+     "choix": [
+      "$4{,}96$",
+      "$5{,}04$",
+      "$4{,}98$",
+      "$4{,}6$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Formule** : pour $h$ proche de $0$, $f(a + h) \\approx f(a) + f'(a)\\,h$.\n2. **Valeurs** : $a = 3$ et $h = 3{,}02 - 3 = 0{,}02$.\n3. **Calcul** : $f(3{,}02) \\approx 5 + (-2) \\times 0{,}02$ $= 5 - 0{,}04 = 4{,}96$.\n4. **Contrôle** : $f'(3) \\lt 0$, donc $f$ diminue près de $3$ : la valeur approchée doit être un peu inférieure à $5$.\n\n::: resultat\n$f(3{,}02) \\approx 4{,}96$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe de $f'(3)$ ($5{,}04$), oublier de multiplier par $f'(3)$ ($4{,}98$) ou prendre $h = 0{,}2$ ($4{,}6$).\n:::"
+    },
+    {
+     "id": "c3",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Problème d'optimisation",
+     "partie": "Dérivée et variations",
+     "enonce": "Dans une plaque carrée de $12\\ \\mathrm{cm}$ de côté, on découpe un carré de côté $x$ à chaque coin, puis on plie les bords pour obtenir une boîte sans couvercle (figure). Remettre dans l'ordre les étapes de la recherche du volume maximal.",
+     "figure": {
+      "src": "/quiz/155/c3_enonce.png",
+      "w": 279,
+      "h": 284
+     },
+     "etapes": [
+      "Choisir la variable : $x$, en centimètres, avec $0 \\lt x \\lt 6$",
+      "Exprimer le volume : $V(x) = x(12 - 2x)^2$",
+      "Dériver : $V'(x) = 12(x - 2)(x - 6)$",
+      "Étudier le signe : $V'(x) \\gt 0$ sur ${]0\\,;2[}$ et $V'(x) \\lt 0$ sur ${]2\\,;6[}$",
+      "Conclure : volume maximal $V(2) = 128\\ \\mathrm{cm^3}$"
+     ],
+     "explication": "1. **Variable** : on découpe $x$ de chaque côté, et il faut $12 - 2x \\gt 0$ : $0 \\lt x \\lt 6$.\n2. **Volume** : le fond est un carré de côté $12 - 2x$ et la hauteur vaut $x$ : $V(x) = x(12 - 2x)^2$ $= 4x^3 - 48x^2 + 144x$.\n3. **Dérivée** : $V'(x) = 12x^2 - 96x + 144$ $= 12(x^2 - 8x + 12)$ $= 12(x - 2)(x - 6)$.\n4. **Signe** : sur ${]0\\,;6[}$, $x - 6 \\lt 0$ ; $V'(x)$ est positive avant $2$, négative après : $V$ croît puis décroît.\n5. **Conclusion** : maximum en $x = 2$, boîte de $8 \\times 8 \\times 2$ : $V(2) = 128\\ \\mathrm{cm^3}$ (figure).\n\n::: resultat\nVariable, volume, dérivée, signe, conclusion : volume maximal $128\\ \\mathrm{cm^3}$, pour $x = 2\\ \\mathrm{cm}$.\n:::\n\n::: attention Erreur fréquente\nOublier l'intervalle $0 \\lt x \\lt 6$ et garder la racine $x = 6$ de $V'$ : elle donne une boîte de volume nul.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/c3_corrige.png",
+      "w": 324,
+      "h": 336
+     }
+    },
+    {
+     "id": "c4",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Lire la courbe de la dérivée",
+     "partie": "Dérivée et variations",
+     "enonce": "La figure représente la courbe de la **dérivée** $f'$ d'une fonction $f$ définie sur $\\mathbb{R}$. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/155/c4_enonce.png",
+      "w": 382,
+      "h": 284
+     },
+     "choix": [
+      "$f$ est croissante sur $[-1\\,;3]$",
+      "$f$ admet un maximum local en $-1$",
+      "$f$ admet un minimum local en $1$",
+      "$f$ est décroissante sur $[-1\\,;3]$",
+      "$f$ admet un minimum local en $3$"
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Ce qu'on lit** : la courbe est celle de $f'$ ; on y lit le **signe** de $f'$ (au-dessus ou au-dessous de l'axe), pas les variations de $f$.\n2. **Signe de $f'$** : $f'$ s'annule en $-1$ et en $3$ ; elle est positive sur ${]{-\\infty}\\,;-1[}$, négative sur ${]{-1}\\,;3[}$, positive sur ${]3\\,;+\\infty[}$.\n3. **Variations de $f$** : $f$ croît, puis décroît sur $[-1\\,;3]$, puis croît.\n4. **Extremums** : en $-1$, $f'$ passe de $+$ à $-$ : maximum local ; en $3$, de $-$ à $+$ : minimum local. En $1$, $f'$ est minimale mais reste négative : pas d'extremum de $f$ (figure).\n\n::: resultat\nJustes : maximum local en $-1$, décroissante sur $[-1\\,;3]$, minimum local en $3$.\n:::\n\n::: attention Erreur fréquente\nLire la courbe de $f'$ comme si c'était celle de $f$ : son point le plus bas, en $1$, est le minimum de $f'$, pas un minimum de $f$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/c4_corrige.png",
+      "w": 406,
+      "h": 381
+     }
+    },
+    {
+     "id": "c5",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Minimum d'une fonction",
+     "partie": "Dérivée et variations",
+     "enonce": "Soit $g(x) = x^2 + \\dfrac{16}{x}$ sur ${]0\\,;+\\infty[}$. Quelle est la valeur minimale de $g$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "placeholder": "valeur du minimum",
+     "tolerance": 0,
+     "explication": "1. **Dérivée** : $g'(x) = 2x - \\dfrac{16}{x^2} = \\dfrac{2x^3 - 16}{x^2}$ $= \\dfrac{2(x^3 - 8)}{x^2}$.\n2. **Signe** : $x^2 \\gt 0$ ; $x^3 - 8$ a le signe de $x - 2$ (la fonction cube est croissante et $2^3 = 8$) : $g' \\lt 0$ sur ${]0\\,;2[}$ et $g' \\gt 0$ sur ${]2\\,;+\\infty[}$.\n3. **Variations** : $g$ décroît sur ${]0\\,;2]}$ puis croît sur $[2\\,;+\\infty[$ : minimum en $x = 2$.\n4. **Valeur** : $g(2) = 4 + \\dfrac{16}{2} = 12$ (figure).\n\n::: resultat\nLe minimum de $g$ vaut $12$ ; il est atteint en $x = 2$.\n:::\n\n::: attention Erreur fréquente\nMal dériver $\\dfrac{16}{x}$ (en $16$ ou en $\\dfrac{16}{x^2}$) : $\\left(\\dfrac{16}{x}\\right)' = 16 \\times \\left(-\\dfrac{1}{x^2}\\right) = -\\dfrac{16}{x^2}$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/c5_corrige.png",
+      "w": 450,
+      "h": 333
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la location de trottinettes",
+   "intro": "Une épreuve en 7 questions : dériver, étudier les variations, bénéfice maximal, nombre dérivé, tangente, approximation affine et seuil de rentabilité.",
+   "duree": 25,
+   "parties": [
+    "Taux de variation et nombre dérivé",
+    "Tangente à une courbe",
+    "Opérations sur les fonctions dérivables",
+    "Dérivée et variations"
+   ],
+   "contexte": "Une entreprise loue des trottinettes électriques dans une ville. Pour $x$ centaines de trottinettes mises en service, avec $1 \\le x \\le 12$, son bénéfice mensuel, en milliers d'euros, est modélisé par\n$$B(x) = -x^3 + 15x^2 - 48x - 10.$$\nLa figure donne la courbe de $B$ sur $[1\\,;12]$.",
+   "contexte_figure": {
+    "src": "/quiz/155/ex_enonce.png",
+    "w": 419,
+    "h": 302
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Dériver un polynôme",
+     "partie": "Opérations sur les fonctions dérivables",
+     "enonce": "Quelle est l'expression de $B'(x)$ ?",
+     "choix": [
+      "$B'(x) = -3x^2 + 30x - 48$",
+      "$B'(x) = -3x^2 + 30x - 58$",
+      "$B'(x) = -x^2 + 15x - 48$",
+      "$B'(x) = -3x^2 + 15x - 48$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Règles** : la dérivée d'une somme est la somme des dérivées ; $(x^n)' = nx^{n-1}$, $(kx)' = k$ et une constante a pour dérivée $0$.\n2. **Terme à terme** : $(-x^3)' = -3x^2$, $(15x^2)' = 30x$, $(-48x)' = -48$ et $(-10)' = 0$.\n3. **Résultat** : $B'(x) = -3x^2 + 30x - 48$.\n4. **Forme factorisée** (utile pour la suite) : $B'(x) = -3(x^2 - 10x + 16)$ $= -3(x - 2)(x - 8)$.\n\n::: resultat\n$B'(x) = -3x^2 + 30x - 48$.\n:::\n\n::: attention Erreur fréquente\nGarder la constante ($-48 - 10 = -58$) ou oublier de multiplier par l'exposant ($15x$ au lieu de $30x$, $-x^2$ au lieu de $-3x^2$).\n:::"
+    },
+    {
+     "id": "x2",
+     "type": "multi",
+     "niveau": "Entraînement",
+     "theme": "Variations",
+     "partie": "Dérivée et variations",
+     "enonce": "On admet que $B'(x) = -3(x - 2)(x - 8)$. Cocher les affirmations justes sur $[1\\,;12]$.",
+     "choix": [
+      "$B$ est décroissante sur $[1\\,;2]$",
+      "$B$ est croissante sur $[2\\,;8]$",
+      "$B$ admet un maximum en $x = 2$",
+      "$B$ est décroissante sur $[8\\,;12]$",
+      "$B'(x) \\gt 0$ sur $[1\\,;2[$"
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Signe d'un trinôme** : $B'(x) = -3(x - 2)(x - 8)$ a pour racines $2$ et $8$, et $a = -3 \\lt 0$ : $B'$ est négative à l'extérieur des racines, positive entre elles.\n2. **Sur $[1\\,;12]$** : $B' \\lt 0$ sur $[1\\,;2[$, $B' \\gt 0$ sur ${]2\\,;8[}$, $B' \\lt 0$ sur ${]8\\,;12]}$.\n3. **Variations** : $B$ décroît sur $[1\\,;2]$, croît sur $[2\\,;8]$, puis décroît sur $[8\\,;12]$.\n4. **Extremums** : en $2$, $B'$ passe de $-$ à $+$ : c'est un **minimum** local, $B(2) = -54$ ; le maximum est en $8$ (figure).\n\n::: resultat\nJustes : décroissante sur $[1\\,;2]$, croissante sur $[2\\,;8]$, décroissante sur $[8\\,;12]$.\n:::\n\n::: attention Erreur fréquente\nOublier le signe de $a = -3$ : le trinôme a le signe de $a$ à l'extérieur des racines, donc il est négatif avant $2$. D'où un minimum, et non un maximum, en $2$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/x2_corrige.png",
+      "w": 419,
+      "h": 374
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Bénéfice maximal",
+     "partie": "Dérivée et variations",
+     "enonce": "Quel est le bénéfice mensuel maximal, en milliers d'euros ?",
+     "nature": "nombre",
+     "reponses": [
+      "54"
+     ],
+     "placeholder": "un nombre",
+     "unite": "milliers d'euros",
+     "tolerance": 0,
+     "explication": "1. **Variations** : $B$ décroît sur $[1\\,;2]$, croît sur $[2\\,;8]$, puis décroît sur $[8\\,;12]$.\n2. **Candidats** : le maximum est atteint en $x = 8$ ou en $x = 1$ (début de l'intervalle) ; $B(1) = -1 + 15 - 48 - 10 = -44$.\n3. **Calcul** : $B(8)$ $= -512 + 960 - 384 - 10$ $= 54$, plus grand que $B(1)$.\n4. **Interprétation** : $x = 8$ centaines, soit $800$ trottinettes, donnent un bénéfice maximal de $54$ milliers d'euros, c'est-à-dire $54\\,000$ euros.\n\n::: resultat\nBénéfice maximal : $54$ milliers d'euros, pour $800$ trottinettes.\n:::\n\n::: attention Erreur fréquente\nDonner l'abscisse $8$ (ou $800$) au lieu de la valeur du maximum $B(8)$, ou répondre en euros ($54\\,000$) alors que l'unité demandée est le millier d'euros.\n:::"
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Nombre dérivé",
+     "partie": "Taux de variation et nombre dérivé",
+     "enonce": "Calculer $B'(4)$.",
+     "nature": "nombre",
+     "reponses": [
+      "24"
+     ],
+     "placeholder": "un nombre",
+     "tolerance": 0,
+     "explication": "1. **Calcul** : $B'(4)$ $= -3 \\times 4^2 + 30 \\times 4 - 48$ $= -48 + 120 - 48 = 24$.\n2. **Contrôle** avec la forme factorisée : $-3(4 - 2)(4 - 8)$ $= -3 \\times 2 \\times (-4) = 24$.\n3. **Interprétation** : $B'(4)$ est la limite du taux de variation de $B$ autour de $4$ ; vers $400$ trottinettes, le bénéfice augmente d'environ $24$ milliers d'euros par centaine de trottinettes en plus.\n4. **Graphiquement** : c'est le coefficient directeur de la tangente au point d'abscisse $4$ (question suivante).\n\n::: resultat\n$B'(4) = 24$.\n:::\n\n::: attention Erreur fréquente\nCalculer $B(4) = -26$ au lieu de $B'(4)$, ou calculer $-3 \\times 4^2$ comme $(-3 \\times 4)^2 = 144$ : la puissance passe avant la multiplication.\n:::"
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Équation d'une tangente",
+     "partie": "Tangente à une courbe",
+     "enonce": "Donner l'équation réduite de la tangente $T$ à la courbe de $B$ au point d'abscisse $4$ (écrire seulement l'expression en $x$ qui suit $y =$).",
+     "nature": "expression",
+     "variable": "x",
+     "reponses": [
+      "24x-122"
+     ],
+     "placeholder": "par exemple 5x-12",
+     "explication": "1. **Formule** : $T : y = B'(4)(x - 4) + B(4)$.\n2. **Image** : $B(4) = -64 + 240 - 192 - 10$ $= -26$.\n3. **Pente** : $B'(4) = 24$ (question précédente).\n4. **Équation réduite** : $y = 24(x - 4) - 26$ $= 24x - 96 - 26 = 24x - 122$ (figure).\n\n::: resultat\n$T : y = 24x - 122$.\n:::\n\n::: attention Erreur fréquente\nOublier le terme $(x - 4)$ et écrire $y = 24x - 26$ : cette droite a la bonne pente mais ne passe pas par le point de contact $(4\\,;-26)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/x5_corrige.png",
+      "w": 419,
+      "h": 350
+     }
+    },
+    {
+     "id": "x6",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Approximation affine",
+     "partie": "Tangente à une courbe",
+     "enonce": "En utilisant la tangente $T$, quelle valeur approchée obtient-on pour $B(4{,}1)$ ?",
+     "choix": [
+      "$-23{,}6$",
+      "$-28{,}4$",
+      "$-26{,}1$",
+      "$72{,}4$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Approximation affine** : près de $4$, la courbe est proche de sa tangente : $B(4 + h) \\approx B(4) + B'(4)\\,h$.\n2. **Valeurs** : $h = 0{,}1$, $B(4) = -26$ et $B'(4) = 24$.\n3. **Calcul** : $B(4{,}1) \\approx -26 + 24 \\times 0{,}1$ $= -26 + 2{,}4 = -23{,}6$ ; avec $T$ : $24 \\times 4{,}1 - 122 = -23{,}6$.\n4. **Contrôle** : la valeur exacte est $B(4{,}1) = -23{,}571$ ; l'approximation est très bonne.\n\n::: resultat\n$B(4{,}1) \\approx -23{,}6$.\n:::\n\n::: attention Erreur fréquente\nMultiplier $B'(4)$ par $4{,}1$ au lieu de l'écart $h = 0{,}1$ (on trouve $72{,}4$), se tromper de signe ($-28{,}4$) ou ajouter $h$ sans le multiplier par $B'(4)$ ($-26{,}1$).\n:::"
+    },
+    {
+     "id": "x7",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Seuil de rentabilité",
+     "partie": "Dérivée et variations",
+     "enonce": "Affirmation : $B(5) = 0$, et le bénéfice est positif ou nul exactement pour $x$ dans $[5\\,;5 + 3\\sqrt{3}]$.",
+     "reponse": true,
+     "explication": "1. **Racine** : $B(5)$ $= -125 + 375 - 240 - 10$ $= 0$.\n2. **Factorisation** : on vérifie en développant que $B(x) = -(x - 5)(x^2 - 10x - 2)$.\n3. **Autres racines** : pour $x^2 - 10x - 2$, $\\Delta = 100 + 8 = 108$ et $\\sqrt{108} = 6\\sqrt{3}$, d'où $x = 5 \\pm 3\\sqrt{3}$ ; seule $5 + 3\\sqrt{3} \\approx 10{,}2$ appartient à $[1\\,;12]$.\n4. **Signe avec les variations** : sur $[1\\,;2]$, $B$ décroît de $-44$ à $-54$ ; sur $[2\\,;8]$, elle croît de $-54$ à $54$ en s'annulant en $5$ ; sur $[8\\,;12]$, elle décroît de $54$ à $-154$ en s'annulant en $5 + 3\\sqrt{3}$. Donc $B(x) \\ge 0$ exactement sur $[5\\,;5 + 3\\sqrt{3}]$ (figure).\n\n::: resultat\nVrai : l'entreprise est rentable de $500$ à environ $1\\,020$ trottinettes.\n:::\n\n::: attention Erreur fréquente\nGarder la racine $5 - 3\\sqrt{3} \\approx -0{,}2$, hors de $[1\\,;12]$, ou croire que le bénéfice est positif dès qu'il augmente : sur $[2\\,;5[$, $B$ croît mais reste négatif.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/155/x7_corrige.png",
+      "w": 419,
+      "h": 371
+     }
+    }
+   ]
+  }
+ ]
+}

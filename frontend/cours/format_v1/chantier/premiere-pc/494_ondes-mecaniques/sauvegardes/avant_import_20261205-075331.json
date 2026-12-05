@@ -1,0 +1,491 @@
+{
+ "notion": 494,
+ "dossier": "C:\\Users\\SWEELCO-AT\\Desktop\\SWINDER\\OptiTABV2\\frontend\\cours\\format_v1\\chantier\\premiere-pc\\494_ondes-mecaniques",
+ "date": "2026-12-05T07:53:30",
+ "cours": [
+  {
+   "id": 496,
+   "contenu": "<!-- optitab:1 -->\n::: objectifs\nDécrire la propagation d’une perturbation mécanique dans un milieu ; exploiter la relation entre distance, durée de propagation et célérité, notamment pour localiser une source ; distinguer périodicité temporelle et périodicité spatiale d’une onde sinusoïdale ; exploiter la relation $\\lambda = v T$ ; représenter et simuler une onde périodique avec Python.\n:::\n\n::: prerequis\n- Vitesse moyenne : distance parcourue divisée par la durée.\n- Signaux sonores : fréquence, période, domaine audible (programme de Seconde).\n- Lecture de graphiques ; fonctions sinus et cosinus.\n:::\n\nUne pierre tombe dans l’eau et des rides s’éloignent en cercles ; un tremblement de terre secoue des villes situées à des centaines de kilomètres ; le son d’une guitare traverse une salle de concert. Dans tous ces cas, une **perturbation** se propage de proche en proche dans un milieu matériel. Pourtant, la feuille posée sur l’eau ne part pas avec les rides : elle monte et descend sur place. C’est la propriété essentielle des ondes : elles transportent de l’énergie, sans transporter de matière.\n\n## I. Onde mécanique progressive\n\n### 1. Définition\n\n::: definition Onde mécanique progressive\nUne **onde mécanique progressive** est le phénomène de propagation d’une perturbation dans un milieu matériel, sans transport de matière, mais avec transport d’énergie. Chaque point du milieu reproduit le mouvement de la source, avec un **retard** qui augmente avec la distance.\n:::\n\n[IMAGE_1]\n\n::: remarque Un modèle qualitatif\nOn peut se représenter le milieu comme une chaîne de petites masses reliées par des ressorts : quand la première est déplacée, elle tire ou pousse sa voisine, qui entraîne la suivante, et ainsi de suite. La perturbation avance, mais chaque masse revient à sa position initiale après le passage de l’onde.\n:::\n\n::: propriete Ondes transversales et longitudinales\n- Une onde est **transversale** si les points du milieu se déplacent perpendiculairement à la direction de propagation : onde le long d’une corde, ondulation à la surface de l’eau.\n- Une onde est **longitudinale** si les points du milieu se déplacent parallèlement à la direction de propagation : son dans l’air (suite de compressions et de dilatations), compression d’un ressort.\n:::\n\n::: exemple La « ola » dans un stade\nLes spectateurs se lèvent puis se rassoient chacun à leur tour : la vague fait le tour du stade, mais chaque spectateur reste à sa place. C’est une image fidèle d’une onde transversale : la perturbation se propage, la matière ne se déplace pas.\n:::\n\n::: exemple Le son, une onde longitudinale\nLa membrane d’un haut-parleur avance puis recule : elle comprime puis détend la couche d’air voisine, qui comprime à son tour la suivante. Une succession de compressions et de dilatations se propage jusqu’à l’oreille, alors que chaque « tranche » d’air ne fait qu’osciller de quelques micromètres autour de sa position.\n:::\n\n::: remarque Pas d’onde mécanique dans le vide\nUne onde mécanique a besoin d’un milieu matériel pour se propager. Le son ne traverse pas le vide : dans l’espace, aucune explosion ne s’entend. La lumière, au contraire, se propage dans le vide : ce n’est pas une onde mécanique.\n:::\n\n::: remarque Une onde transporte de l’énergie\nUne onde peut transporter beaucoup d’énergie sans déplacer la matière sur de grandes distances : un tsunami, né d’un séisme sous-marin, traverse un océan entier et libère sur les côtes une énergie considérable, alors que l’eau du large ne fait qu’osciller sur place au passage de l’onde.\n:::\n\n::: attention\nErreur fréquente : penser qu’une onde transporte la matière du milieu. Un bouchon sur l’eau monte et descend au passage des vagues, mais il n’avance pas avec elles ; c’est l’énergie qui se propage.\n:::\n\n## II. Célérité et retard\n\n::: definition Célérité\nLa **célérité** $v$ d’une onde est la vitesse de propagation de la perturbation. Si la perturbation parcourt la distance $d$ pendant la durée $\\Delta t$ :\n$$v = \\dfrac{d}{\\Delta t}$$\navec $v$ en $\\mathrm{m \\cdot s^{-1}}$, $d$ en mètres et $\\Delta t$ en secondes.\n:::\n\n::: propriete Retard\nUn point $N$ situé à la distance $d$ d’un point $M$, dans le sens de propagation, reproduit le mouvement de $M$ avec le retard :\n$$\\tau = \\dfrac{d}{v}$$\n:::\n\n[IMAGE_2]\n\n::: remarque Quelques célérités\nLa célérité dépend du milieu, pas de la forme de la perturbation. Son dans l’air à $20\\ °\\mathrm{C}$ : environ $340\\ \\mathrm{m \\cdot s^{-1}}$ ; son dans l’eau : environ $1\\,500\\ \\mathrm{m \\cdot s^{-1}}$ ; son dans l’acier : environ $5\\,000\\ \\mathrm{m \\cdot s^{-1}}$ ; ondes sismiques : de $3$ à $8\\ \\mathrm{km \\cdot s^{-1}}$ ; vagues en haute mer : quelques mètres à quelques dizaines de mètres par seconde.\n:::\n\n::: exemple Une perturbation le long d’une corde\nSur deux photographies prises à $0{,}40$ s d’intervalle, le sommet d’une bosse qui se propage le long d’une corde s’est déplacé de $1{,}2$ m. Sa célérité vaut $v = \\dfrac{1{,}2}{0{,}40} = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$. Un point de la corde situé $0{,}60$ m plus loin reproduira le mouvement d’un point donné avec un retard $\\tau = \\dfrac{0{,}60}{3{,}0} = 0{,}20$ s.\n:::\n\n::: remarque De quoi dépend la célérité ?\nPour une corde, la célérité est d’autant plus grande que la corde est tendue et légère : c’est en tendant ses cordes qu’on accorde une guitare. Pour le son dans l’air, la célérité augmente avec la température : environ $331\\ \\mathrm{m \\cdot s^{-1}}$ à $0\\ °\\mathrm{C}$ et $343\\ \\mathrm{m \\cdot s^{-1}}$ à $20\\ °\\mathrm{C}$. En revanche, elle ne dépend ni de l’amplitude ni de la forme de la perturbation.\n:::\n\n::: methode Mesurer une célérité ou une distance\n1. **Repérer** deux instants correspondant au même point de la perturbation (début, sommet…) en deux endroits, ou à l’émission et à la réception.\n2. **Mesurer** la distance $d$ entre ces deux endroits et le retard $\\tau$ entre ces deux instants.\n3. **Calculer** $v = \\dfrac{d}{\\tau}$, ou bien $d = v \\times \\tau$ si la célérité est connue.\n:::\n\n::: exemple Localiser un orage\nOn voit un éclair, puis on entend le tonnerre $6{,}0$ s plus tard. La lumière arrive pratiquement instantanément ; le son a donc mis $6{,}0$ s pour parcourir la distance $d = 340 \\times 6{,}0 \\approx 2{,}0 \\times 10^{3}$ m. L’orage est à environ $2$ km : environ $1$ km tous les $3$ secondes.\n:::\n\n::: exemple Mesurer la célérité du son au laboratoire\nDeux microphones sont placés à $1{,}02$ m l’un de l’autre, alignés avec un haut-parleur qui émet un bref claquement. Un système d’acquisition enregistre les deux signaux : le second arrive avec un retard de $3{,}0$ ms. La célérité vaut $v = \\dfrac{1{,}02}{3{,}0 \\times 10^{-3}} = 340\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: exemple Le sondeur d’un bateau\nUn sondeur émet une brève impulsion ultrasonore vers le fond ; l’écho revient $0{,}040$ s plus tard. Le son a fait l’aller et le retour, à $1\\,500\\ \\mathrm{m \\cdot s^{-1}}$ dans l’eau :\n$$2 d = 1\\,500 \\times 0{,}040 = 60\\ \\mathrm{m}$$\nLa profondeur vaut donc $d = 30$ m.\n:::\n\n::: exemple Les ondes sismiques\nUn séisme émet des ondes P, à $6{,}0\\ \\mathrm{km \\cdot s^{-1}}$, et des ondes S, à $3{,}5\\ \\mathrm{km \\cdot s^{-1}}$. Une station située à $210$ km reçoit les ondes P après $35$ s et les ondes S après $60$ s : l’écart de $25$ s entre les deux arrivées permet aux sismologues d’estimer la distance du foyer.\n:::\n\n::: remarque L’écholocation\nLes chauves-souris et les dauphins émettent des ultrasons et analysent les échos renvoyés par leur environnement : la durée de l’aller-retour leur donne la distance d’un obstacle ou d’une proie. Les sonars des navires, les radars de recul des voitures et l’échographie médicale reposent sur le même principe.\n:::\n\n::: attention\nErreur fréquente : confondre la célérité de l’onde et la vitesse des points du milieu. Les points d’une corde montent et descendent avec une vitesse qui varie sans cesse ; c’est la perturbation qui avance à la célérité $v$, constante dans un milieu donné.\n:::\n\n::: attention\nErreur fréquente : oublier l’aller-retour dans une mesure par écho. La durée mesurée correspond à deux fois la distance cherchée.\n:::\n\n## III. Ondes périodiques sinusoïdales\n\n### 1. Périodicité temporelle\n\n::: definition Onde périodique\nUne onde est **périodique** si la source reproduit le même mouvement à intervalles de temps égaux. La **période** $T$ est la plus petite durée au bout de laquelle le mouvement d’un point se reproduit identique ; la **fréquence** vaut $f = \\dfrac{1}{T}$, en hertz (Hz). Une onde **sinusoïdale** est une onde périodique dont l’élongation varie comme une fonction sinus du temps.\n:::\n\n[IMAGE_3]\n\n::: exemple Mesurer une période sur un enregistrement\nSur l’enregistrement d’un son, on compte $4$ périodes complètes sur une durée de $10$ ms. La période vaut $T = \\dfrac{10}{4} = 2{,}5$ ms, et la fréquence $f = \\dfrac{1}{2{,}5 \\times 10^{-3}} = 400$ Hz. Mesurer plusieurs périodes d’un coup rend la mesure plus précise.\n:::\n\n### 2. Périodicité spatiale\n\n::: definition Longueur d’onde\nÀ un instant donné, l’aspect du milieu se répète dans l’espace. La **longueur d’onde** $\\lambda$ est la plus petite distance séparant deux points du milieu qui vibrent en phase, c’est-à-dire qui ont, à chaque instant, le même mouvement. C’est aussi la distance parcourue par l’onde pendant une période.\n:::\n\n[IMAGE_4]\n\n::: propriete Relation entre longueur d’onde, période et célérité\n$$\\lambda = v \\times T = \\dfrac{v}{f}$$\navec $\\lambda$ en mètres, $v$ en $\\mathrm{m \\cdot s^{-1}}$, $T$ en secondes et $f$ en hertz.\n:::\n\n::: methode Exploiter les deux représentations d’une onde\n1. **Sur le graphique en fonction du temps** (un point, tous les instants) : mesurer la période $T$, en lisant plusieurs périodes pour plus de précision.\n2. **Sur le graphique en fonction de la position** (tous les points, un instant) : mesurer la longueur d’onde $\\lambda$, de la même façon.\n3. **Relier** les deux par $\\lambda = v T$ pour obtenir la célérité, ou la grandeur manquante.\n:::\n\n::: exemple La houle\nAu large, des crêtes de vagues successives sont séparées de $\\lambda = 80$ m et un bateau à l’ancre monte et descend avec une période $T = 8{,}0$ s. La célérité de la houle vaut :\n$$v = \\dfrac{\\lambda}{T} = \\dfrac{80}{8{,}0} = 10\\ \\mathrm{m \\cdot s^{-1}}$$\n:::\n\n::: exemple Une corde agitée par un vibreur\nL’extrémité d’une longue corde est fixée à un vibreur de fréquence $50$ Hz. Sur une photographie, on mesure $1{,}20$ m pour trois longueurs d’onde, donc $\\lambda = 0{,}40$ m. La célérité de l’onde vaut $v = \\lambda f = 0{,}40 \\times 50 = 20\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: exemple Le la du diapason\nUn diapason émet un son de fréquence $f = 440$ Hz. Dans l’air, sa longueur d’onde vaut $\\lambda = \\dfrac{340}{440} \\approx 0{,}77$ m. Dans l’eau, où le son va plus vite, la même fréquence donnerait $\\lambda = \\dfrac{1\\,500}{440} \\approx 3{,}4$ m : la fréquence est fixée par la source, la longueur d’onde dépend du milieu.\n:::\n\n::: exemple Les ultrasons d’un radar de recul\nLe capteur d’un radar de recul émet des ultrasons de fréquence $40$ kHz, inaudibles. Dans l’air, leur longueur d’onde vaut $\\lambda = \\dfrac{340}{40 \\times 10^{3}} = 8{,}5 \\times 10^{-3}$ m, soit $8{,}5$ mm. Une longueur d’onde aussi courte permet de détecter des obstacles de petite taille.\n:::\n\n::: remarque Le rôle de l’amplitude\nL’amplitude d’une onde sinusoïdale est la valeur maximale de l’élongation. Elle traduit l’énergie transportée (un son fort, une vague haute), mais elle ne change ni la période, ni la longueur d’onde, ni la célérité : sur les graphiques, elle modifie seulement la hauteur des courbes.\n:::\n\n::: remarque Deux points qui vibrent en phase ou en opposition de phase\nDeux points distants d’un nombre entier de longueurs d’onde vibrent en phase. Deux points distants d’une demi-longueur d’onde (ou de $1{,}5\\lambda$, $2{,}5\\lambda$…) vibrent en **opposition de phase** : quand l’un est au plus haut, l’autre est au plus bas.\n:::\n\n::: exemple Deux points de la corde\nSur la corde agitée à $50$ Hz, où $\\lambda = 0{,}40$ m, deux points distants de $0{,}80$ m vibrent en phase ($0{,}80 = 2\\lambda$), alors que deux points distants de $0{,}20$ m vibrent en opposition de phase ($0{,}20 = \\lambda / 2$).\n:::\n\n::: attention\nErreur fréquente : confondre la période $T$, lue sur un graphique en fonction du temps, et la longueur d’onde $\\lambda$, lue sur un graphique en fonction de la position. Il faut toujours regarder la grandeur portée en abscisse.\n:::\n\n## IV. Ondes et programmation\n\n::: methode Lire un programme de calcul de longueurs d’onde\n1. **Repérer** la donnée commune : la célérité du son dans l’air.\n2. **Repérer** la boucle : pour chaque fréquence, le programme calcule $\\lambda = \\dfrac{v}{f}$.\n3. **Lire** l’affichage : la fréquence en hertz, puis la longueur d’onde en mètres, arrondie.\n:::\n\nLe programme suivant calcule la longueur d’onde dans l’air des sons situés aux limites et au milieu du domaine audible par l’être humain.\n\n```python\nv = 340\nfor f in [20, 440, 20000]:\n    lam = v / f\n    print(f, round(lam, 3))\n```\n\n```console\n20 17.0\n440 0.773\n20000 0.017\n```\n\nLes sons audibles ont des longueurs d’onde comprises entre $1{,}7$ cm et $17$ m environ : du même ordre que les objets qui nous entourent, ce qui explique que le son contourne facilement les obstacles.\n\n::: remarque Simuler une onde sinusoïdale\nPour une onde sinusoïdale qui se propage dans le sens de l’axe $(Ox)$, l’élongation d’un point d’abscisse $x$ à l’instant $t$ peut s’écrire $y = A \\sin\\left(2\\pi\\left(\\dfrac{t}{T} - \\dfrac{x}{\\lambda}\\right)\\right)$. En faisant calculer cette expression pour de nombreuses valeurs de $x$, à des instants successifs, un programme peut afficher l’aspect de la corde qui se déplace : c’est ainsi que l’on anime la propagation d’une onde à l’écran.\n:::\n\n::: retenir\n- Onde mécanique progressive : propagation d’une perturbation dans un milieu matériel, avec transport d’énergie mais sans transport de matière.\n- Célérité $v = d / \\Delta t$ ; retard $\\tau = d / v$ ; écho : la durée correspond à l’aller-retour.\n- Onde sinusoïdale : période $T$ (dans le temps), longueur d’onde $\\lambda$ (dans l’espace), $\\lambda = v T = v / f$.\n- Fiche de synthèse dans l’onglet Fiches !\n:::"
+  }
+ ],
+ "fiches": [
+  {
+   "id": 434,
+   "summary": "<!-- optitab:1 -->\n::: objectifs\nRetenir l’essentiel : onde mécanique progressive, célérité et retard, mesures par écho, ondes périodiques sinusoïdales, période, longueur d’onde et relation $\\lambda = v T$. Programme de Première, spécialité physique-chimie.\n:::\n\n## I. Onde mécanique progressive\n\n- Propagation d’une perturbation dans un milieu matériel : transport d’énergie, sans transport de matière.\n- Chaque point reproduit le mouvement de la source avec un retard.\n- Transversale (corde, surface de l’eau) ou longitudinale (son, ressort comprimé) ; pas d’onde mécanique dans le vide.\n\n## II. Célérité et retard\n\n- Célérité : $v = \\dfrac{d}{\\Delta t}$ ; retard d’un point situé à la distance $d$ : $\\tau = \\dfrac{d}{v}$.\n- Elle dépend du milieu : son dans l’air $\\approx 340\\ \\mathrm{m \\cdot s^{-1}}$, dans l’eau $\\approx 1\\,500\\ \\mathrm{m \\cdot s^{-1}}$.\n- Écho : la durée mesurée correspond à l’aller-retour, $2 d = v \\times \\Delta t$.\n\n## III. Ondes périodiques sinusoïdales\n\n- Période $T$ : lue sur un graphique en fonction du temps ; fréquence $f = \\dfrac{1}{T}$.\n- Longueur d’onde $\\lambda$ : lue sur un graphique en fonction de la position ; distance parcourue en une période.\n- $\\lambda = v T = \\dfrac{v}{f}$ ; la fréquence dépend de la source, la longueur d’onde du milieu.\n- Points distants de $k\\lambda$ : en phase ; de $\\lambda / 2$ : en opposition de phase.\n\n[IMAGE_1]\n\n## IV. Les pièges à éviter\n\n::: attention Les 5 erreurs classiques\n1. Croire qu’une onde transporte la matière du milieu.\n2. Oublier l’aller-retour dans une mesure par écho.\n3. Confondre la célérité de l’onde et la vitesse des points du milieu.\n4. Lire une période sur un graphique en fonction de la position, ou l’inverse.\n5. Oublier de convertir les ms en s ou les kHz en Hz dans $\\lambda = v / f$.\n:::"
+  }
+ ],
+ "exercices": [
+  {
+   "id": 6331,
+   "question": "<!-- optitab:1 -->\nPendant un orage, on voit un éclair, puis on entend le tonnerre $4{,}5$ s plus tard. Le son et la lumière sont émis au même instant par la décharge électrique.\n\n[IMAGE_1]\n\nDonnées : célérité du son dans l’air : $340\\ \\mathrm{m \\cdot s^{-1}}$ ; vitesse de la lumière : $3{,}0 \\times 10^{8}\\ \\mathrm{m \\cdot s^{-1}}$.\n\n1. Pourquoi voit-on l’éclair avant d’entendre le tonnerre ?\n2. L’orage est à environ $1{,}5$ km. Calculer la durée de propagation de la lumière et justifier qu’on puisse la négliger.\n3. Calculer la distance de l’orage à partir de la durée mesurée.\n4. Justifier la règle pratique : « $1$ km tous les $3$ secondes ».\n5. Au coup de tonnerre suivant, l’écart n’est plus que de $1{,}5$ s. Que peut-on en conclure ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Éclair et tonnerre\n\n::: methode\nOn compare les vitesses de propagation de la lumière et du son.\n:::\n\n::: etape Comparaison\nLa lumière va à $3{,}0 \\times 10^{8}\\ \\mathrm{m \\cdot s^{-1}}$, le son à $340\\ \\mathrm{m \\cdot s^{-1}}$ : près d’un million de fois moins vite.\n:::\n\n::: etape Conséquence\nLes deux signaux partent ensemble, mais le son arrive bien plus tard.\n:::\n\n::: resultat\nLa lumière est beaucoup plus rapide que le son : on voit l’éclair d’abord.\n:::\n\n::: attention Erreur fréquente\nCroire que le tonnerre est produit après l’éclair. Les deux sont émis en même temps ; c’est la propagation qui crée l’écart.\n:::\n\n## Question 2 : Durée de propagation de la lumière\n\n::: methode\n$\\Delta t = \\dfrac{d}{c}$, avec $d$ en mètres.\n:::\n\n::: etape Calcul\n$\\Delta t = \\dfrac{1\\,500}{3{,}0 \\times 10^{8}} = 5{,}0 \\times 10^{-6}$ s.\n:::\n\n::: etape Comparaison\n$5\\ \\mu$s, contre $4{,}5$ s pour le son : un écart d’un facteur un million.\n:::\n\n::: resultat\nLa lumière met environ $5 \\times 10^{-6}$ s : on peut considérer qu’elle arrive instantanément.\n:::\n\n::: attention Erreur fréquente\nGarder la distance en kilomètres : on trouverait $5 \\times 10^{-9}$, une valeur fausse d’un facteur mille.\n:::\n\n## Question 3 : Distance de l’orage\n\n::: methode\nLe son met $4{,}5$ s pour arriver : $d = v_{son} \\times \\Delta t$.\n:::\n\n::: etape Calcul\n$d = 340 \\times 4{,}5 = 1\\,530$ m.\n:::\n\n::: etape Arrondi\nAvec deux chiffres significatifs : $1{,}5 \\times 10^{3}$ m.\n:::\n\n[IMAGE_2]\n\n::: resultat\nL’orage est à environ $1{,}5$ km.\n:::\n\n::: attention Erreur fréquente\nDiviser $340$ par $4{,}5$ : on obtiendrait une grandeur en $\\mathrm{m \\cdot s^{-2}}$, sans signification ici.\n:::\n\n## Question 4 : La règle pratique\n\n::: methode\nOn calcule la distance parcourue par le son en $3$ s.\n:::\n\n::: etape Calcul\n$340 \\times 3 = 1\\,020$ m, soit environ $1$ km.\n:::\n\n::: etape Application\n$4{,}5$ s correspondent à $\\dfrac{4{,}5}{3} = 1{,}5$ km : on retrouve le résultat précédent.\n:::\n\n::: resultat\nLe son parcourt environ $1$ km en $3$ s : il suffit de diviser le nombre de secondes par $3$.\n:::\n\n::: attention Erreur fréquente\nAppliquer la règle « $1$ km par seconde ». Le son est bien plus lent : il lui faut $3$ secondes par kilomètre.\n:::\n\n## Question 5 : L’orage suivant\n\n::: methode\nOn recalcule la distance avec le nouvel écart, puis on compare.\n:::\n\n::: etape Calcul\n$d' = 340 \\times 1{,}5 = 510$ m.\n:::\n\n::: etape Comparaison\n$510$ m $< 1\\,530$ m : la nouvelle décharge est trois fois plus proche.\n:::\n\n::: resultat\nL’orage se rapproche : il est maintenant à environ $500$ m.\n:::\n\n::: attention Erreur fréquente\nConclure que l’orage s’éloigne parce que l’écart diminue. Un écart plus court signifie une distance plus courte.\n:::\n\n::: retenir\n- Distance d’une source : $d = v \\times \\Delta t$, avec $\\Delta t$ la durée de propagation.\n- La lumière arrive quasi instantanément ; le son parcourt environ $1$ km en $3$ s.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. La lumière est beaucoup plus rapide que le son.\n2. Environ $5 \\times 10^{-6}$ s : négligeable.\n3. $d \\approx 1{,}5$ km.\n4. $340 \\times 3 \\approx 1\\,000$ m.\n5. L’orage se rapproche (environ $500$ m).",
+   "titre": "Découverte - À quelle distance est l’orage ?",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nPendant un orage, on voit un éclair, puis on entend le tonnerre $4{,}5$ s plus tard. Le son et la lumière sont émis au même instant par la décharge électrique.\n\n[IMAGE_1]\n\nDonnées : célérité du son dans l’air : $340\\ \\mathrm{m \\cdot s^{-1}}$ ; vitesse de la lumière : $3{,}0 \\times 10^{8}\\ \\mathrm{m \\cdot s^{-1}}$.\n\n1. Pourquoi voit-on l’éclair avant d’entendre le tonnerre ?\n2. L’orage est à environ $1{,}5$ km. Calculer la durée de propagation de la lumière et justifier qu’on puisse la négliger.\n3. Calculer la distance de l’orage à partir de la durée mesurée.\n4. Justifier la règle pratique : « $1$ km tous les $3$ secondes ».\n5. Au coup de tonnerre suivant, l’écart n’est plus que de $1{,}5$ s. Que peut-on en conclure ?"
+  },
+  {
+   "id": 6329,
+   "question": "<!-- optitab:1 -->\nDans un stade, les spectateurs font la « ola » : chacun se lève puis se rassoit, un peu après son voisin de gauche. Le schéma montre une rangée de spectateurs à deux instants séparés de $0{,}25$ s ; les sièges sont espacés de $50$ cm. Le tour du stade mesure $360$ m.\n\n[IMAGE_1]\n\n1. La ola est-elle une onde ? Est-elle transversale ou longitudinale ?\n2. De quelle distance la vague s’est-elle déplacée entre les deux instants ?\n3. Calculer la célérité de la vague.\n4. Combien de temps faut-il à la vague pour faire le tour du stade ?\n5. Un spectateur fait-il le tour du stade ? Combien de temps reste-t-il debout, sachant que la vague occupe $4$ sièges ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Une onde ?\n\n::: methode\nUne onde est la propagation d’une perturbation sans transport de matière. Elle est transversale si le mouvement des « points » est perpendiculaire à la direction de propagation.\n:::\n\n::: etape Propagation sans transport de matière\nLa perturbation (être debout) passe d’un spectateur au suivant, mais chaque spectateur reste devant son siège.\n:::\n\n::: etape Direction du mouvement\nLes spectateurs se déplacent verticalement, alors que la vague avance horizontalement le long des gradins.\n:::\n\n::: resultat\nC’est une onde, transversale.\n:::\n\n::: attention Erreur fréquente\nDire que la ola n’est pas une onde parce que ce sont des personnes qui bougent. Ce qui compte, c’est qu’une perturbation se propage sans que la « matière » avance avec elle.\n:::\n\n## Question 2 : Déplacement de la vague\n\n::: methode\nOn repère la même partie de la vague (par exemple le premier spectateur debout) sur les deux schémas, et on compte les sièges qui les séparent.\n:::\n\n::: etape Comptage\nLe groupe de spectateurs debout s’est décalé de $6$ sièges vers la droite.\n:::\n\n::: etape Conversion\n$6 \\times 0{,}50 = 3{,}0$ m.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLa vague s’est déplacée de $3{,}0$ m.\n:::\n\n::: attention Erreur fréquente\nCompter les spectateurs debout ($4$) au lieu du décalage entre les deux instants : la largeur de la vague n’est pas la distance parcourue.\n:::\n\n## Question 3 : Célérité\n\n::: methode\n$v = \\dfrac{d}{\\Delta t}$.\n:::\n\n::: etape Calcul\n$v = \\dfrac{3{,}0}{0{,}25} = 12\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Ordre de grandeur\n$12\\ \\mathrm{m \\cdot s^{-1}}$, soit environ $43\\ \\mathrm{km \\cdot h^{-1}}$ : la vague va bien plus vite qu’un coureur.\n:::\n\n::: resultat\n$v = 12\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser la durée par la distance : $\\dfrac{0{,}25}{3{,}0}$ donne des secondes par mètre, pas une vitesse.\n:::\n\n## Question 4 : Tour du stade\n\n::: methode\n$\\Delta t = \\dfrac{d}{v}$.\n:::\n\n::: etape Calcul\n$\\Delta t = \\dfrac{360}{12} = 30$ s.\n:::\n\n::: etape Vérification\n$12\\ \\mathrm{m \\cdot s^{-1}} \\times 30$ s $= 360$ m : on retrouve la longueur du tour.\n:::\n\n::: resultat\nLa vague fait le tour du stade en $30$ s.\n:::\n\n::: attention Erreur fréquente\nMultiplier $360$ par $12$ : on obtiendrait une grandeur sans signification.\n:::\n\n## Question 5 : Le spectateur\n\n::: methode\nUn spectateur reste debout pendant que la vague « passe » devant lui : durée $=$ largeur de la vague divisée par sa célérité.\n:::\n\n::: etape Le spectateur ne voyage pas\nChaque spectateur reste à sa place : seule la perturbation fait le tour du stade.\n:::\n\n::: etape Durée debout\nLa vague occupe $4 \\times 0{,}50 = 2{,}0$ m ; elle passe en $\\dfrac{2{,}0}{12} \\approx 0{,}17$ s.\n:::\n\n::: resultat\nNon, il reste à sa place ; il est debout pendant environ $0{,}17$ s.\n:::\n\n::: attention Erreur fréquente\nPenser que la vague transporte les spectateurs. Une onde transporte de l’énergie et de l’information, pas de la matière.\n:::\n\n::: retenir\n- Une onde est la propagation d’une perturbation, sans transport de matière.\n- Célérité : $v = d / \\Delta t$, en repérant la même partie de la perturbation à deux instants.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Oui, une onde transversale.\n2. $3{,}0$ m.\n3. $v = 12\\ \\mathrm{m \\cdot s^{-1}}$.\n4. $30$ s.\n5. Non ; environ $0{,}17$ s.",
+   "titre": "Découverte - La ola dans un stade",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nDans un stade, les spectateurs font la « ola » : chacun se lève puis se rassoit, un peu après son voisin de gauche. Le schéma montre une rangée de spectateurs à deux instants séparés de $0{,}25$ s ; les sièges sont espacés de $50$ cm. Le tour du stade mesure $360$ m.\n\n[IMAGE_1]\n\n1. La ola est-elle une onde ? Est-elle transversale ou longitudinale ?\n2. De quelle distance la vague s’est-elle déplacée entre les deux instants ?\n3. Calculer la célérité de la vague.\n4. Combien de temps faut-il à la vague pour faire le tour du stade ?\n5. Un spectateur fait-il le tour du stade ? Combien de temps reste-t-il debout, sachant que la vague occupe $4$ sièges ?"
+  },
+  {
+   "id": 6330,
+   "question": "<!-- optitab:1 -->\nOn secoue brièvement l’extrémité gauche d’une longue corde tendue. Le schéma représente la corde à deux instants : $t_1 = 0$ et $t_2 = 0{,}25$ s. L’axe $(Ox)$ est gradué en mètres.\n\n[IMAGE_1]\n\n1. De quelle distance le sommet de la perturbation s’est-il déplacé entre $t_1$ et $t_2$ ?\n2. Calculer la célérité de la perturbation.\n3. À quel instant le sommet de la perturbation atteindra-t-il le point d’abscisse $x = 3{,}0$ m ?\n4. Avec quel retard un point d’abscisse $2{,}0$ m reproduit-il le mouvement du point d’abscisse $0{,}50$ m ?\n5. L’onde est-elle transversale ou longitudinale ? Comment se déplace un point de la corde au passage de la perturbation ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Distance parcourue\n\n::: methode\nOn lit l’abscisse du sommet sur chaque schéma, puis on fait la différence.\n:::\n\n::: etape Lectures\nÀ $t_1$, le sommet est en $x_1 = 0{,}70$ m ; à $t_2$, il est en $x_2 = 1{,}45$ m.\n:::\n\n::: etape Différence\n$d = 1{,}45 - 0{,}70 = 0{,}75$ m.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe sommet s’est déplacé de $0{,}75$ m.\n:::\n\n::: attention Erreur fréquente\nMesurer la hauteur de la bosse. La propagation se lit le long de la corde, sur l’axe horizontal.\n:::\n\n## Question 2 : Célérité\n\n::: methode\n$v = \\dfrac{d}{t_2 - t_1}$.\n:::\n\n::: etape Calcul\n$v = \\dfrac{0{,}75}{0{,}25} = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Unités\nDes mètres divisés par des secondes : la célérité est bien en $\\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: resultat\n$v = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser l’abscisse $1{,}45$ m par $0{,}25$ s. Il faut la distance parcourue entre les deux instants, pas la position.\n:::\n\n## Question 3 : Arrivée en $x = 3{,}0$ m\n\n::: methode\nLe sommet doit encore parcourir $3{,}0 - 1{,}45$ m après $t_2$ ; durée $=$ distance divisée par la célérité.\n:::\n\n::: etape Durée supplémentaire\n$\\dfrac{3{,}0 - 1{,}45}{3{,}0} = \\dfrac{1{,}55}{3{,}0} \\approx 0{,}52$ s.\n:::\n\n::: etape Instant\n$t = 0{,}25 + 0{,}52 \\approx 0{,}77$ s.\n:::\n\n::: resultat\nLe sommet atteint $x = 3{,}0$ m à environ $t = 0{,}77$ s.\n:::\n\n::: attention Erreur fréquente\nOublier d’ajouter $t_2$ : la durée calculée commence à l’instant $t_2$, pas à $t = 0$.\n:::\n\n## Question 4 : Retard\n\n::: methode\n$\\tau = \\dfrac{d}{v}$, avec $d$ la distance entre les deux points.\n:::\n\n::: etape Distance\n$d = 2{,}0 - 0{,}50 = 1{,}5$ m.\n:::\n\n::: etape Retard\n$\\tau = \\dfrac{1{,}5}{3{,}0} = 0{,}50$ s.\n:::\n\n::: resultat\nLe point d’abscisse $2{,}0$ m reproduit le mouvement de celui d’abscisse $0{,}50$ m avec $0{,}50$ s de retard.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{2{,}0}{3{,}0}$ : c’est le retard par rapport à la source, pas par rapport au point d’abscisse $0{,}50$ m.\n:::\n\n## Question 5 : Nature de l’onde\n\n::: methode\nOn compare la direction du mouvement des points de la corde à la direction de propagation.\n:::\n\n::: etape Mouvement d’un point\nAu passage de la bosse, un point de la corde monte puis redescend, verticalement, et revient à sa position initiale.\n:::\n\n::: etape Comparaison\nLa perturbation se propage horizontalement : les deux directions sont perpendiculaires.\n:::\n\n::: resultat\nL’onde est transversale ; chaque point monte puis redescend sur place.\n:::\n\n::: attention Erreur fréquente\nPenser que les points de la corde avancent avec la bosse. Ils restent à la même abscisse : seule la forme se déplace.\n:::\n\n::: retenir\n- Célérité : distance parcourue par une même partie de la perturbation, divisée par la durée.\n- Retard entre deux points : $\\tau = d / v$, avec $d$ la distance entre ces points.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $0{,}75$ m.\n2. $v = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n3. Vers $t = 0{,}77$ s.\n4. $\\tau = 0{,}50$ s.\n5. Transversale ; chaque point monte et descend sur place.",
+   "titre": "Découverte - Une perturbation le long d’une corde",
+   "difficulty": "easy",
+   "contenu": "<!-- optitab:1 -->\nOn secoue brièvement l’extrémité gauche d’une longue corde tendue. Le schéma représente la corde à deux instants : $t_1 = 0$ et $t_2 = 0{,}25$ s. L’axe $(Ox)$ est gradué en mètres.\n\n[IMAGE_1]\n\n1. De quelle distance le sommet de la perturbation s’est-il déplacé entre $t_1$ et $t_2$ ?\n2. Calculer la célérité de la perturbation.\n3. À quel instant le sommet de la perturbation atteindra-t-il le point d’abscisse $x = 3{,}0$ m ?\n4. Avec quel retard un point d’abscisse $2{,}0$ m reproduit-il le mouvement du point d’abscisse $0{,}50$ m ?\n5. L’onde est-elle transversale ou longitudinale ? Comment se déplace un point de la corde au passage de la perturbation ?"
+  },
+  {
+   "id": 6335,
+   "question": "<!-- optitab:1 -->\nUne onde sinusoïdale se propage le long d’une corde. Le premier graphique représente l’élongation $y_M$ d’un point $M$ de la corde en fonction du temps ; le second représente l’élongation de tous les points de la corde, à un instant donné, en fonction de leur position $x$.\n\n[IMAGE_1]\n\n[IMAGE_2]\n\n1. Lequel des deux graphiques permet de mesurer la période ? Mesurer la période $T$ et l’amplitude.\n2. Mesurer la longueur d’onde $\\lambda$ sur l’autre graphique.\n3. Calculer la célérité de l’onde.\n4. Calculer la fréquence de l’onde.\n5. Comment vibrent deux points de la corde séparés de $0{,}60$ m ? De $2{,}4$ m ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Période et amplitude\n\n::: methode\nLa période se lit sur le graphique en fonction du temps ; pour plus de précision, on mesure plusieurs périodes d’un coup.\n:::\n\n::: etape Lecture\nSur le premier graphique, $2{,}5$ périodes occupent $1{,}0$ s : $T = \\dfrac{1{,}0}{2{,}5} = 0{,}40$ s.\n:::\n\n::: etape Amplitude\nL’élongation varie entre $-2{,}0$ cm et $+2{,}0$ cm : l’amplitude vaut $2{,}0$ cm.\n:::\n\n::: resultat\n$T = 0{,}40$ s ; amplitude $2{,}0$ cm.\n:::\n\n::: attention Erreur fréquente\nPrendre l’écart entre le maximum et le minimum ($4{,}0$ cm) pour l’amplitude : l’amplitude se mesure depuis la position de repos.\n:::\n\n## Question 2 : Longueur d’onde\n\n::: methode\nLa longueur d’onde se lit sur le graphique en fonction de la position, de la même façon.\n:::\n\n::: etape Lecture\nSur le second graphique, $2{,}5$ longueurs d’onde occupent $3{,}0$ m : $\\lambda = \\dfrac{3{,}0}{2{,}5} = 1{,}2$ m.\n:::\n\n::: etape Vérification\nDeux maximums successifs sont bien séparés de $1{,}2$ m.\n:::\n\n[IMAGE_3]\n\n::: resultat\n$\\lambda = 1{,}2$ m.\n:::\n\n::: attention Erreur fréquente\nLire une « période » de $1{,}2$ m : sur un graphique en fonction de la position, on lit une longueur d’onde, en mètres.\n:::\n\n## Question 3 : Célérité\n\n::: methode\n$v = \\dfrac{\\lambda}{T}$.\n:::\n\n::: etape Calcul\n$v = \\dfrac{1{,}2}{0{,}40} = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Interprétation\nEn une période, l’onde avance d’une longueur d’onde.\n:::\n\n::: resultat\n$v = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nDiviser $T$ par $\\lambda$ : on obtiendrait des secondes par mètre.\n:::\n\n## Question 4 : Fréquence\n\n::: methode\n$f = \\dfrac{1}{T}$.\n:::\n\n::: etape Calcul\n$f = \\dfrac{1}{0{,}40} = 2{,}5$ Hz.\n:::\n\n::: etape Vérification\n$\\lambda f = 1{,}2 \\times 2{,}5 = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$ : on retrouve la célérité.\n:::\n\n::: resultat\n$f = 2{,}5$ Hz.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{1}{\\lambda}$ : l’inverse de la longueur d’onde n’est pas la fréquence.\n:::\n\n## Question 5 : Points en phase ou en opposition\n\n::: methode\nOn compare la distance à la longueur d’onde : un nombre entier de $\\lambda$ donne des points en phase ; un nombre impair de $\\lambda/2$, des points en opposition de phase.\n:::\n\n::: etape $0{,}60$ m\n$0{,}60 = \\dfrac{1{,}2}{2} = \\dfrac{\\lambda}{2}$ : opposition de phase.\n:::\n\n::: etape $2{,}4$ m\n$2{,}4 = 2 \\times 1{,}2 = 2\\lambda$ : en phase.\n:::\n\n::: resultat\nSéparés de $0{,}60$ m, les points vibrent en opposition de phase ; séparés de $2{,}4$ m, ils vibrent en phase.\n:::\n\n::: attention Erreur fréquente\nPenser que deux points éloignés ne peuvent pas vibrer en phase. Seule compte la distance comparée à $\\lambda$.\n:::\n\n::: retenir\n- Graphique en fonction du temps : période ; graphique en fonction de la position : longueur d’onde.\n- $v = \\lambda / T = \\lambda f$.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Le premier ; $T = 0{,}40$ s ; amplitude $2{,}0$ cm.\n2. $\\lambda = 1{,}2$ m.\n3. $v = 3{,}0\\ \\mathrm{m \\cdot s^{-1}}$.\n4. $f = 2{,}5$ Hz.\n5. Opposition de phase ; en phase.",
+   "titre": "Entraînement - Deux représentations d’une onde",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUne onde sinusoïdale se propage le long d’une corde. Le premier graphique représente l’élongation $y_M$ d’un point $M$ de la corde en fonction du temps ; le second représente l’élongation de tous les points de la corde, à un instant donné, en fonction de leur position $x$.\n\n[IMAGE_1]\n\n[IMAGE_2]\n\n1. Lequel des deux graphiques permet de mesurer la période ? Mesurer la période $T$ et l’amplitude.\n2. Mesurer la longueur d’onde $\\lambda$ sur l’autre graphique.\n3. Calculer la célérité de l’onde.\n4. Calculer la fréquence de l’onde.\n5. Comment vibrent deux points de la corde séparés de $0{,}60$ m ? De $2{,}4$ m ?"
+  },
+  {
+   "id": 6334,
+   "question": "<!-- optitab:1 -->\nLe schéma représente, à un instant donné, le profil de la surface de la mer au large. Un bateau à l’ancre monte et descend au passage des vagues : il effectue une oscillation complète toutes les $6{,}2$ s.\n\n[IMAGE_1]\n\n1. Mesurer la longueur d’onde de la houle.\n2. Quelle est la période de la houle ? Calculer sa fréquence.\n3. Calculer la célérité de la houle, en $\\mathrm{m \\cdot s^{-1}}$ puis en $\\mathrm{km \\cdot h^{-1}}$.\n4. Combien de temps faut-il à une crête pour parcourir $1{,}0$ km ?\n5. Le bateau avance-t-il avec les vagues ? Justifier.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde\n\n::: methode\nSur un profil à un instant donné, la longueur d’onde est la distance entre deux crêtes successives ; on utilise l’échelle.\n:::\n\n::: etape Mesure\nDeux crêtes successives sont séparées de $3{,}0$ cm sur le schéma.\n:::\n\n::: etape Échelle\n$1$ cm représente $20$ m : $\\lambda = 3{,}0 \\times 20 = 60$ m.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\lambda = 60$ m.\n:::\n\n::: attention Erreur fréquente\nMesurer la distance entre une crête et le creux voisin : c’est une demi-longueur d’onde.\n:::\n\n## Question 2 : Période et fréquence\n\n::: methode\nLa période est la durée d’une oscillation complète d’un point du milieu ; $f = \\dfrac{1}{T}$.\n:::\n\n::: etape Période\nLe bateau, qui suit le mouvement de l’eau, fait une oscillation en $6{,}2$ s : $T = 6{,}2$ s.\n:::\n\n::: etape Fréquence\n$f = \\dfrac{1}{6{,}2} \\approx 0{,}16$ Hz.\n:::\n\n::: resultat\n$T = 6{,}2$ s et $f \\approx 0{,}16$ Hz.\n:::\n\n::: attention Erreur fréquente\nCroire qu’une fréquence est forcément supérieure à $1$ Hz. Une vague qui passe toutes les $6$ s a une fréquence très faible.\n:::\n\n## Question 3 : Célérité\n\n::: methode\n$\\lambda = v T$, donc $v = \\dfrac{\\lambda}{T}$.\n:::\n\n::: etape Calcul\n$v = \\dfrac{60}{6{,}2} \\approx 9{,}7\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Conversion\n$9{,}7 \\times 3{,}6 \\approx 35\\ \\mathrm{km \\cdot h^{-1}}$.\n:::\n\n::: resultat\n$v \\approx 9{,}7\\ \\mathrm{m \\cdot s^{-1}}$, soit environ $35\\ \\mathrm{km \\cdot h^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\lambda \\times T$ : on obtient des $\\mathrm{m \\cdot s}$, pas une vitesse.\n:::\n\n## Question 4 : Parcours d’un kilomètre\n\n::: methode\n$\\Delta t = \\dfrac{d}{v}$.\n:::\n\n::: etape Calcul\n$\\Delta t = \\dfrac{1\\,000}{9{,}68} \\approx 103$ s.\n:::\n\n::: etape Conversion\n$103$ s, soit environ $1$ min $43$ s.\n:::\n\n::: resultat\nEnviron $1{,}0 \\times 10^{2}$ s, soit un peu moins de $2$ minutes.\n:::\n\n::: attention Erreur fréquente\nUtiliser $1{,}0$ au lieu de $1\\,000$ m : il faut convertir les kilomètres en mètres pour rester cohérent avec $\\mathrm{m \\cdot s^{-1}}$.\n:::\n\n## Question 5 : Le bateau\n\n::: methode\nUne onde ne transporte pas la matière du milieu : un objet flottant suit le mouvement local de l’eau.\n:::\n\n::: etape Mouvement de l’eau\nAu passage de la houle, l’eau monte et descend (et oscille un peu d’avant en arrière), sans avancer avec les crêtes.\n:::\n\n::: etape Le bateau\nLe bateau suit ce mouvement : il monte et descend sur place, en plus d’être retenu par son ancre.\n:::\n\n::: resultat\nNon : le bateau oscille sur place ; c’est l’énergie de la houle qui se propage, pas l’eau.\n:::\n\n::: attention Erreur fréquente\nConfondre la houle et le courant. Un courant déplace l’eau ; la houle est une onde qui la fait seulement osciller.\n:::\n\n::: retenir\n- Sur un profil à un instant donné : distance entre deux crêtes $= \\lambda$.\n- $v = \\lambda / T$ ; une onde ne transporte pas la matière.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = 60$ m.\n2. $T = 6{,}2$ s ; $f \\approx 0{,}16$ Hz.\n3. $v \\approx 9{,}7\\ \\mathrm{m \\cdot s^{-1}} \\approx 35\\ \\mathrm{km \\cdot h^{-1}}$.\n4. Environ $1{,}0 \\times 10^{2}$ s.\n5. Non, il oscille sur place.",
+   "titre": "Entraînement - La houle au large",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe schéma représente, à un instant donné, le profil de la surface de la mer au large. Un bateau à l’ancre monte et descend au passage des vagues : il effectue une oscillation complète toutes les $6{,}2$ s.\n\n[IMAGE_1]\n\n1. Mesurer la longueur d’onde de la houle.\n2. Quelle est la période de la houle ? Calculer sa fréquence.\n3. Calculer la célérité de la houle, en $\\mathrm{m \\cdot s^{-1}}$ puis en $\\mathrm{km \\cdot h^{-1}}$.\n4. Combien de temps faut-il à une crête pour parcourir $1{,}0$ km ?\n5. Le bateau avance-t-il avec les vagues ? Justifier."
+  },
+  {
+   "id": 6332,
+   "question": "<!-- optitab:1 -->\nUn séisme produit deux types d’ondes : les ondes P, de célérité $v_P = 6{,}0\\ \\mathrm{km \\cdot s^{-1}}$, et les ondes S, de célérité $v_S = 3{,}5\\ \\mathrm{km \\cdot s^{-1}}$. Une station sismique enregistre le sismogramme ci-dessous ; l’origine des temps est l’instant du séisme.\n\n[IMAGE_1]\n\n1. Lire sur le sismogramme les instants d’arrivée des ondes P et S. Quelles ondes arrivent en premier ? Pourquoi ?\n2. Calculer la distance entre le foyer du séisme et la station, à partir des ondes P.\n3. Vérifier ce résultat à partir des ondes S.\n4. En général, l’instant du séisme n’est pas connu. Montrer qu’on peut calculer la distance à partir du seul écart $\\Delta t$ entre les deux arrivées.\n5. Une autre station mesure un écart de $30$ s. À quelle distance du foyer se trouve-t-elle ? Combien de stations faut-il pour localiser l’épicentre ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Lecture du sismogramme\n\n::: methode\nOn repère le début de chaque train d’ondes, là où l’enregistrement quitte brusquement sa ligne de base.\n:::\n\n::: etape Lectures\nLes ondes P arrivent à $t_P = 28$ s et les ondes S à $t_S = 48$ s.\n:::\n\n::: etape Explication\nLes ondes P sont plus rapides ($6{,}0$ contre $3{,}5\\ \\mathrm{km \\cdot s^{-1}}$) : elles parcourent la même distance en moins de temps.\n:::\n\n::: resultat\n$t_P = 28$ s et $t_S = 48$ s ; les ondes P, plus rapides, arrivent en premier.\n:::\n\n::: attention Erreur fréquente\nPenser que les ondes de plus grande amplitude sont les plus rapides. L’amplitude ne renseigne pas sur la célérité.\n:::\n\n## Question 2 : Distance avec les ondes P\n\n::: methode\n$d = v_P \\times t_P$, avec des unités cohérentes ($\\mathrm{km \\cdot s^{-1}}$ et s donnent des km).\n:::\n\n::: etape Calcul\n$d = 6{,}0 \\times 28 = 168$ km.\n:::\n\n::: etape Ordre de grandeur\nEnviron $170$ km : la station est dans la même région que le séisme.\n:::\n\n::: resultat\n$d \\approx 168$ km.\n:::\n\n::: attention Erreur fréquente\nConvertir seulement la célérité en $\\mathrm{m \\cdot s^{-1}}$ et donner le résultat en km. Il faut rester cohérent : km avec $\\mathrm{km \\cdot s^{-1}}$, ou m avec $\\mathrm{m \\cdot s^{-1}}$.\n:::\n\n## Question 3 : Vérification avec les ondes S\n\n::: methode\nMême calcul : $d = v_S \\times t_S$.\n:::\n\n::: etape Calcul\n$d = 3{,}5 \\times 48 = 168$ km.\n:::\n\n::: etape Comparaison\nOn retrouve exactement la même distance.\n:::\n\n::: resultat\nLes ondes S donnent aussi $168$ km : les deux mesures concordent.\n:::\n\n::: attention Erreur fréquente\nUtiliser $t_S - t_P$ avec la célérité des ondes S. L’écart entre les arrivées n’est la durée de propagation d’aucune des deux ondes.\n:::\n\n## Question 4 : Distance à partir de l’écart\n\n::: methode\nOn écrit $t_P = \\dfrac{d}{v_P}$ et $t_S = \\dfrac{d}{v_S}$, puis $\\Delta t = t_S - t_P$, et on isole $d$.\n:::\n\n::: etape Expression\n$\\Delta t = d\\left(\\dfrac{1}{v_S} - \\dfrac{1}{v_P}\\right)$, donc $d = \\dfrac{\\Delta t}{\\frac{1}{v_S} - \\frac{1}{v_P}}$.\n:::\n\n::: etape Application\n$\\dfrac{1}{3{,}5} - \\dfrac{1}{6{,}0} \\approx 0{,}286 - 0{,}167 = 0{,}119$ s par km, donc $d = \\dfrac{20}{0{,}119} \\approx 168$ km.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$d = \\dfrac{\\Delta t}{1/v_S - 1/v_P}$ ; avec $\\Delta t = 20$ s, on retrouve $168$ km sans connaître l’instant du séisme.\n:::\n\n::: attention Erreur fréquente\nÉcrire $d = \\Delta t \\times (v_P - v_S)$. Ce sont les durées de propagation qui se soustraient, pas les vitesses.\n:::\n\n## Question 5 : Autre station\n\n::: methode\nMême relation, avec $\\Delta t = 30$ s.\n:::\n\n::: etape Calcul\n$d = \\dfrac{30}{0{,}119} \\approx 252$ km.\n:::\n\n::: etape Localisation\nUne station donne seulement la distance : l’épicentre est sur un cercle. Avec trois stations, les trois cercles se coupent en un point : l’épicentre.\n:::\n\n::: resultat\nEnviron $2{,}5 \\times 10^{2}$ km ; il faut au moins trois stations pour localiser l’épicentre.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une seule station suffit à situer le séisme. Elle ne donne que la distance, pas la direction.\n:::\n\n::: retenir\n- Distance d’une source : $d = v \\times \\Delta t$, avec la durée de propagation.\n- Deux ondes de célérités différentes permettent de calculer la distance à partir de l’écart de leurs arrivées.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $t_P = 28$ s, $t_S = 48$ s ; les ondes P, plus rapides, arrivent d’abord.\n2. $d \\approx 168$ km.\n3. $3{,}5 \\times 48 = 168$ km.\n4. $d = \\Delta t / (1/v_S - 1/v_P) \\approx 168$ km.\n5. Environ $252$ km ; trois stations.",
+   "titre": "Entraînement - Les ondes d’un séisme",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn séisme produit deux types d’ondes : les ondes P, de célérité $v_P = 6{,}0\\ \\mathrm{km \\cdot s^{-1}}$, et les ondes S, de célérité $v_S = 3{,}5\\ \\mathrm{km \\cdot s^{-1}}$. Une station sismique enregistre le sismogramme ci-dessous ; l’origine des temps est l’instant du séisme.\n\n[IMAGE_1]\n\n1. Lire sur le sismogramme les instants d’arrivée des ondes P et S. Quelles ondes arrivent en premier ? Pourquoi ?\n2. Calculer la distance entre le foyer du séisme et la station, à partir des ondes P.\n3. Vérifier ce résultat à partir des ondes S.\n4. En général, l’instant du séisme n’est pas connu. Montrer qu’on peut calculer la distance à partir du seul écart $\\Delta t$ entre les deux arrivées.\n5. Une autre station mesure un écart de $30$ s. À quelle distance du foyer se trouve-t-elle ? Combien de stations faut-il pour localiser l’épicentre ?"
+  },
+  {
+   "id": 6333,
+   "question": "<!-- optitab:1 -->\nUn haut-parleur émet un bref claquement. Deux microphones, alignés avec lui, sont placés à $d = 0{,}85$ m l’un de l’autre, le micro 1 étant le plus proche du haut-parleur. Un système d’acquisition enregistre les deux signaux.\n\n[IMAGE_1]\n\n1. Pourquoi le signal du micro 2 est-il décalé par rapport à celui du micro 1 ?\n2. Mesurer le retard $\\tau$ du signal du micro 2 sur celui du micro 1.\n3. Calculer la célérité du son dans l’air.\n4. Le retard est lu à $0{,}1$ ms près. Entre quelles valeurs la célérité est-elle comprise ? Comment améliorer la précision ?\n5. On recule le micro 2 de $0{,}34$ m. Quel retard mesurera-t-on ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Le décalage\n\n::: methode\nChaque point du milieu reproduit la perturbation avec un retard qui augmente avec la distance à la source.\n:::\n\n::: etape Distances\nLe micro 2 est $0{,}85$ m plus loin du haut-parleur que le micro 1.\n:::\n\n::: etape Conséquence\nLe son met un certain temps à parcourir ces $0{,}85$ m : il atteint le micro 2 plus tard.\n:::\n\n::: resultat\nLe son doit parcourir $0{,}85$ m de plus pour atteindre le micro 2 : son signal est retardé.\n:::\n\n::: attention Erreur fréquente\nAttribuer le décalage aux appareils. Les deux micros enregistrent le même son ; seul le temps de propagation diffère.\n:::\n\n## Question 2 : Mesure du retard\n\n::: methode\nOn repère le même point des deux signaux (le début du claquement) et on lit l’écart de temps entre eux.\n:::\n\n::: etape Lectures\nLe signal commence à $1{,}0$ ms sur le micro 1 et à $3{,}5$ ms sur le micro 2.\n:::\n\n::: etape Retard\n$\\tau = 3{,}5 - 1{,}0 = 2{,}5$ ms.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\tau = 2{,}5$ ms $= 2{,}5 \\times 10^{-3}$ s.\n:::\n\n::: attention Erreur fréquente\nComparer le début d’un signal au sommet de l’autre. Il faut repérer le même point sur les deux enregistrements.\n:::\n\n## Question 3 : Célérité\n\n::: methode\n$v = \\dfrac{d}{\\tau}$, avec $\\tau$ en secondes.\n:::\n\n::: etape Calcul\n$v = \\dfrac{0{,}85}{2{,}5 \\times 10^{-3}} = 340\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Comparaison\nC’est la valeur attendue pour le son dans l’air à température ambiante.\n:::\n\n::: resultat\n$v = 340\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nLaisser $\\tau$ en millisecondes : $\\dfrac{0{,}85}{2{,}5} = 0{,}34$, mille fois trop petit.\n:::\n\n## Question 4 : Précision\n\n::: methode\nOn recalcule $v$ avec les valeurs extrêmes du retard : $2{,}4$ ms et $2{,}6$ ms.\n:::\n\n::: etape Valeurs extrêmes\n$\\dfrac{0{,}85}{2{,}6 \\times 10^{-3}} \\approx 327\\ \\mathrm{m \\cdot s^{-1}}$ et $\\dfrac{0{,}85}{2{,}4 \\times 10^{-3}} \\approx 354\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Amélioration\nUne erreur de $0{,}1$ ms pèse moins sur un retard plus long : il faut éloigner davantage les micros.\n:::\n\n::: resultat\nLa célérité est comprise entre environ $327$ et $354\\ \\mathrm{m \\cdot s^{-1}}$ ; on améliore la précision en augmentant la distance entre les micros.\n:::\n\n::: attention Erreur fréquente\nPenser qu’un écart de $0{,}1$ ms est négligeable. Sur $2{,}5$ ms, il représente $4\\ \\%$ de la mesure.\n:::\n\n## Question 5 : Micro reculé\n\n::: methode\nNouvelle distance $d' = 0{,}85 + 0{,}34$ m, puis $\\tau' = \\dfrac{d'}{v}$.\n:::\n\n::: etape Distance\n$d' = 1{,}19$ m.\n:::\n\n::: etape Retard\n$\\tau' = \\dfrac{1{,}19}{340} = 3{,}5 \\times 10^{-3}$ s.\n:::\n\n::: resultat\nLe retard sera de $3{,}5$ ms : $1$ ms de plus pour $34$ cm de plus.\n:::\n\n::: attention Erreur fréquente\nCalculer seulement le retard dû aux $0{,}34$ m ajoutés ($1{,}0$ ms) et l’annoncer comme retard total.\n:::\n\n::: retenir\n- Retard entre deux points : $\\tau = d / v$ ; il se mesure entre deux points identiques des signaux.\n- Plus la distance est grande, plus la mesure de la célérité est précise.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Le micro 2 est plus loin : le son y arrive plus tard.\n2. $\\tau = 2{,}5$ ms.\n3. $v = 340\\ \\mathrm{m \\cdot s^{-1}}$.\n4. Entre environ $327$ et $354\\ \\mathrm{m \\cdot s^{-1}}$ ; éloigner les micros.\n5. $\\tau' = 3{,}5$ ms.",
+   "titre": "Entraînement - Mesurer la célérité du son",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn haut-parleur émet un bref claquement. Deux microphones, alignés avec lui, sont placés à $d = 0{,}85$ m l’un de l’autre, le micro 1 étant le plus proche du haut-parleur. Un système d’acquisition enregistre les deux signaux.\n\n[IMAGE_1]\n\n1. Pourquoi le signal du micro 2 est-il décalé par rapport à celui du micro 1 ?\n2. Mesurer le retard $\\tau$ du signal du micro 2 sur celui du micro 1.\n3. Calculer la célérité du son dans l’air.\n4. Le retard est lu à $0{,}1$ ms près. Entre quelles valeurs la célérité est-elle comprise ? Comment améliorer la précision ?\n5. On recule le micro 2 de $0{,}34$ m. Quel retard mesurera-t-on ?"
+  },
+  {
+   "id": 6336,
+   "question": "<!-- optitab:1 -->\nLe sonar d’un bateau de pêche émet de brèves impulsions d’ultrasons, de fréquence $50$ kHz, vers le fond. Il enregistre deux échos : l’un $12$ ms après l’émission, l’autre $40$ ms après.\n\n[IMAGE_1]\n\nDonnée : célérité des ultrasons dans l’eau de mer : $1\\,500\\ \\mathrm{m \\cdot s^{-1}}$.\n\n1. Expliquer pourquoi la durée mesurée correspond au double de la distance cherchée.\n2. Le premier écho provient d’un banc de poissons. À quelle profondeur se trouve-t-il ?\n3. Le second écho provient du fond. Calculer la profondeur.\n4. Calculer la longueur d’onde des ultrasons dans l’eau.\n5. Pour ne pas confondre les échos, une impulsion n’est émise qu’après le retour de l’écho du fond. Combien d’impulsions au maximum le sonar peut-il émettre par seconde ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Aller-retour\n\n::: methode\nOn suit le trajet de l’impulsion, de l’émetteur à l’obstacle puis de l’obstacle au récepteur.\n:::\n\n::: etape Trajet\nL’impulsion descend jusqu’à l’obstacle, s’y réfléchit, puis remonte jusqu’au bateau.\n:::\n\n::: etape Distance totale\nElle parcourt donc deux fois la profondeur $d$ : $2 d = v \\times \\Delta t$.\n:::\n\n::: resultat\nLa durée mesurée correspond à un aller-retour : $d = \\dfrac{v \\Delta t}{2}$.\n:::\n\n::: attention Erreur fréquente\nCalculer $v \\times \\Delta t$ et l’annoncer comme profondeur : on obtiendrait le double de la vraie valeur.\n:::\n\n## Question 2 : Le banc de poissons\n\n::: methode\n$d = \\dfrac{v \\Delta t}{2}$, avec $\\Delta t$ en secondes.\n:::\n\n::: etape Conversion\n$\\Delta t = 12$ ms $= 0{,}012$ s.\n:::\n\n::: etape Calcul\n$d = \\dfrac{1\\,500 \\times 0{,}012}{2} = 9{,}0$ m.\n:::\n\n::: resultat\nLe banc de poissons est à $9{,}0$ m de profondeur.\n:::\n\n::: attention Erreur fréquente\nLaisser la durée en millisecondes : on trouverait $9\\,000$ m, une profondeur absurde ici.\n:::\n\n## Question 3 : Le fond\n\n::: methode\nMême méthode avec $\\Delta t = 40$ ms.\n:::\n\n::: etape Calcul\n$d = \\dfrac{1\\,500 \\times 0{,}040}{2} = 30$ m.\n:::\n\n::: etape Cohérence\n$30$ m $> 9{,}0$ m : le fond est bien plus profond que les poissons, et son écho arrive plus tard.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe fond est à $30$ m de profondeur.\n:::\n\n::: attention Erreur fréquente\nSoustraire les deux durées : $40 - 12 = 28$ ms donnerait la distance entre les poissons et le fond, pas la profondeur du fond.\n:::\n\n## Question 4 : Longueur d’onde\n\n::: methode\n$\\lambda = \\dfrac{v}{f}$, avec $f$ en hertz.\n:::\n\n::: etape Conversion\n$f = 50$ kHz $= 5{,}0 \\times 10^{4}$ Hz.\n:::\n\n::: etape Calcul\n$\\lambda = \\dfrac{1\\,500}{5{,}0 \\times 10^{4}} = 3{,}0 \\times 10^{-2}$ m.\n:::\n\n::: resultat\n$\\lambda = 3{,}0$ cm.\n:::\n\n::: attention Erreur fréquente\nDiviser par $50$ sans convertir les kilohertz : on trouverait $30$ m, mille fois trop.\n:::\n\n## Question 5 : Cadence maximale\n\n::: methode\nUne nouvelle impulsion ne peut partir qu’après $40$ ms ; le nombre d’impulsions par seconde est donc au plus $\\dfrac{1}{0{,}040}$.\n:::\n\n::: etape Calcul\n$\\dfrac{1}{0{,}040} = 25$.\n:::\n\n::: etape Interprétation\nSi le fond était plus profond, les échos reviendraient plus tard, et la cadence devrait encore diminuer.\n:::\n\n::: resultat\nAu plus $25$ impulsions par seconde.\n:::\n\n::: attention Erreur fréquente\nUtiliser la durée de l’écho des poissons ($12$ ms) : l’écho du fond, plus tardif, arriverait alors après l’impulsion suivante et fausserait la mesure.\n:::\n\n::: retenir\n- Écho : $2 d = v \\Delta t$, donc $d = v \\Delta t / 2$.\n- $\\lambda = v / f$, avec $f$ en hertz.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. L’impulsion fait l’aller et le retour.\n2. $9{,}0$ m.\n3. $30$ m.\n4. $\\lambda = 3{,}0$ cm.\n5. Au plus $25$ impulsions par seconde.",
+   "titre": "Problème - Le sonar d’un bateau de pêche",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nLe sonar d’un bateau de pêche émet de brèves impulsions d’ultrasons, de fréquence $50$ kHz, vers le fond. Il enregistre deux échos : l’un $12$ ms après l’émission, l’autre $40$ ms après.\n\n[IMAGE_1]\n\nDonnée : célérité des ultrasons dans l’eau de mer : $1\\,500\\ \\mathrm{m \\cdot s^{-1}}$.\n\n1. Expliquer pourquoi la durée mesurée correspond au double de la distance cherchée.\n2. Le premier écho provient d’un banc de poissons. À quelle profondeur se trouve-t-il ?\n3. Le second écho provient du fond. Calculer la profondeur.\n4. Calculer la longueur d’onde des ultrasons dans l’eau.\n5. Pour ne pas confondre les échos, une impulsion n’est émise qu’après le retour de l’écho du fond. Combien d’impulsions au maximum le sonar peut-il émettre par seconde ?"
+  },
+  {
+   "id": 6338,
+   "question": "<!-- optitab:1 -->\nL’extrémité $S$ d’une longue corde est animée, à partir de $t = 0$, d’un mouvement sinusoïdal d’amplitude $2{,}0$ cm et de période $0{,}50$ s. L’onde se propage le long de la corde à $2{,}4\\ \\mathrm{m \\cdot s^{-1}}$. Pour un point d’abscisse $x$ déjà atteint par l’onde, l’élongation à l’instant $t$ vaut $y = A \\sin\\left(2\\pi\\left(\\dfrac{t}{T} - \\dfrac{x}{\\lambda}\\right)\\right)$.\n\n[IMAGE_1]\n\n```python\nfrom math import sin, pi\nA, T, lam = 2.0, 0.50, 1.20\nt = 1.1\nfor i in range(7):\n    x = 0.3 * i\n    y = A * sin(2*pi*(t/T - x/lam))\n    print(round(x, 1), round(y, 2))\n```\n\n1. Vérifier la valeur de la longueur d’onde utilisée. Jusqu’où l’onde est-elle arrivée à $t = 1{,}1$ s ? Le calcul est-il valable pour tous les points étudiés ?\n2. Le programme affiche les valeurs ci-dessous. Que représentent-elles ?\n3. Comparer les élongations des points d’abscisses $0$ et $1{,}2$ m, puis $0$ et $0{,}6$ m. Interpréter.\n4. On remplace `t = 1.1` par `t = 1.35`. Que deviennent les valeurs affichées ?\n5. Pourquoi la formule ne donnerait-elle pas l’élongation du point d’abscisse $1{,}8$ m à $t = 0{,}50$ s ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Longueur d’onde et front de l’onde\n\n::: methode\n$\\lambda = v T$ ; à l’instant $t$, le front de l’onde a parcouru $v t$ depuis la source.\n:::\n\n::: etape Longueur d’onde\n$\\lambda = 2{,}4 \\times 0{,}50 = 1{,}2$ m : c’est bien la valeur `lam = 1.20`.\n:::\n\n::: etape Front de l’onde\n$x_{front} = 2{,}4 \\times 1{,}1 = 2{,}64$ m.\n:::\n\n::: resultat\n$\\lambda = 1{,}2$ m ; à $t = 1{,}1$ s, l’onde a atteint $2{,}64$ m : tous les points étudiés, jusqu’à $1{,}8$ m, sont en mouvement, et la formule s’applique.\n:::\n\n::: attention Erreur fréquente\nConfondre la longueur d’onde avec la distance parcourue par l’onde depuis le départ. $\\lambda$ est la distance parcourue en une seule période.\n:::\n\n## Question 2 : Ce qu’affiche le programme\n\n::: methode\nLa boucle calcule, pour $7$ points régulièrement espacés de $0{,}30$ m, l’élongation à l’instant $t = 1{,}1$ s.\n:::\n\n```console\n0.0 1.9\n0.3 -0.62\n0.6 -1.9\n0.9 0.62\n1.2 1.9\n1.5 -0.62\n1.8 -1.9\n```\n\n::: etape Lecture\nChaque ligne donne l’abscisse d’un point (en m) et son élongation (en cm) au même instant.\n:::\n\n[IMAGE_2]\n\n::: resultat\nCe sont les points de l’aspect de la corde à $t = 1{,}1$ s : une sinusoïde de longueur d’onde $1{,}2$ m.\n:::\n\n::: attention Erreur fréquente\nCroire que le programme montre le mouvement d’un seul point au cours du temps : ici, l’instant est fixé et c’est la position qui varie.\n:::\n\n## Question 3 : Points en phase et en opposition\n\n::: methode\nOn compare les élongations, puis la distance entre les points à la longueur d’onde.\n:::\n\n::: etape $0$ et $1{,}2$ m\nMême élongation ($1{,}9$ cm) ; distance $1{,}2$ m $= \\lambda$ : ces points vibrent en phase.\n:::\n\n::: etape $0$ et $0{,}6$ m\nÉlongations opposées ($1{,}9$ et $-1{,}9$ cm) ; distance $0{,}6$ m $= \\lambda / 2$ : opposition de phase.\n:::\n\n::: resultat\nDeux points distants de $\\lambda$ vibrent en phase ; deux points distants de $\\lambda / 2$ vibrent en opposition de phase.\n:::\n\n::: attention Erreur fréquente\nConclure de deux élongations égales à un seul instant que deux points vibrent en phase. Il faut que ce soit vrai à chaque instant, ce qu’assure une distance égale à $\\lambda$.\n:::\n\n## Question 4 : Une demi-période plus tard\n\n::: methode\n$1{,}35 - 1{,}1 = 0{,}25$ s $= T / 2$ : chaque point a effectué une demi-oscillation.\n:::\n\n::: etape Effet sur chaque point\nAprès une demi-période, un point qui était à $+1{,}9$ cm est à $-1{,}9$ cm, et inversement.\n:::\n\n::: etape Valeurs\nLe programme afficherait les mêmes valeurs changées de signe : $-1{,}9$ ; $0{,}62$ ; $1{,}9$ ; $-0{,}62$…\n:::\n\n::: resultat\nToutes les élongations changent de signe : la sinusoïde s’est décalée d’une demi-longueur d’onde.\n:::\n\n::: attention Erreur fréquente\nPenser que les valeurs ne changent pas. Seul un décalage d’une période entière redonne exactement les mêmes valeurs.\n:::\n\n## Question 5 : Validité de la formule\n\n::: methode\nLa formule ne s’applique qu’aux points déjà atteints par l’onde, c’est-à-dire tels que $x \\leq v t$.\n:::\n\n::: etape Front à $0{,}50$ s\n$v t = 2{,}4 \\times 0{,}50 = 1{,}2$ m.\n:::\n\n::: etape Conclusion\nÀ $t = 0{,}50$ s, le point d’abscisse $1{,}8$ m n’a pas encore été atteint : il est au repos, $y = 0$.\n:::\n\n::: resultat\nL’onde n’est arrivée qu’à $1{,}2$ m : le point d’abscisse $1{,}8$ m est encore immobile, et la formule ne le décrit pas.\n:::\n\n::: attention Erreur fréquente\nAppliquer la formule partout sans tenir compte du retard. Un point ne commence à vibrer qu’après l’arrivée du front de l’onde.\n:::\n\n::: retenir\n- Pour un instant fixé, l’élongation en fonction de $x$ donne l’aspect de la corde, de période spatiale $\\lambda$.\n- Une demi-période plus tard, toutes les élongations changent de signe.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $\\lambda = 1{,}2$ m ; front à $2{,}64$ m ; formule valable.\n2. L’aspect de la corde à $t = 1{,}1$ s.\n3. En phase (distance $\\lambda$) ; opposition de phase (distance $\\lambda / 2$).\n4. Les valeurs changent de signe.\n5. L’onde n’a atteint que $1{,}2$ m : le point est au repos.",
+   "titre": "Problème - Simuler une onde avec Python",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nL’extrémité $S$ d’une longue corde est animée, à partir de $t = 0$, d’un mouvement sinusoïdal d’amplitude $2{,}0$ cm et de période $0{,}50$ s. L’onde se propage le long de la corde à $2{,}4\\ \\mathrm{m \\cdot s^{-1}}$. Pour un point d’abscisse $x$ déjà atteint par l’onde, l’élongation à l’instant $t$ vaut $y = A \\sin\\left(2\\pi\\left(\\dfrac{t}{T} - \\dfrac{x}{\\lambda}\\right)\\right)$.\n\n[IMAGE_1]\n\n```python\nfrom math import sin, pi\nA, T, lam = 2.0, 0.50, 1.20\nt = 1.1\nfor i in range(7):\n    x = 0.3 * i\n    y = A * sin(2*pi*(t/T - x/lam))\n    print(round(x, 1), round(y, 2))\n```\n\n1. Vérifier la valeur de la longueur d’onde utilisée. Jusqu’où l’onde est-elle arrivée à $t = 1{,}1$ s ? Le calcul est-il valable pour tous les points étudiés ?\n2. Le programme affiche les valeurs ci-dessous. Que représentent-elles ?\n3. Comparer les élongations des points d’abscisses $0$ et $1{,}2$ m, puis $0$ et $0{,}6$ m. Interpréter.\n4. On remplace `t = 1.1` par `t = 1.35`. Que deviennent les valeurs affichées ?\n5. Pourquoi la formule ne donnerait-elle pas l’élongation du point d’abscisse $1{,}8$ m à $t = 0{,}50$ s ?"
+  },
+  {
+   "id": 6337,
+   "question": "<!-- optitab:1 -->\nUn séisme sous-marin déclenche un tsunami. En eau profonde, comparée à sa longueur d’onde, la célérité de l’onde ne dépend que de la profondeur $h$ : $v = \\sqrt{g h}$. La période de l’onde, fixée par le séisme, vaut $T = 15$ min.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\n1. Calculer la célérité du tsunami au large, où la profondeur vaut $4\\,000$ m. L’exprimer en $\\mathrm{km \\cdot h^{-1}}$.\n2. Calculer sa longueur d’onde au large. Pourquoi un navire en haute mer ne remarque-t-il presque rien ?\n3. Combien de temps le tsunami met-il pour atteindre une côte située à $3\\,000$ km ?\n4. Près de la côte, la profondeur n’est plus que de $10$ m. Calculer la nouvelle célérité et la nouvelle longueur d’onde.\n5. Expliquer pourquoi la vague devient haute et dangereuse en arrivant sur la côte.",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Célérité au large\n\n::: methode\nOn applique $v = \\sqrt{g h}$, avec $h$ en mètres.\n:::\n\n::: etape Calcul\n$v = \\sqrt{9{,}8 \\times 4\\,000} = \\sqrt{39\\,200} \\approx 198\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Conversion\n$198 \\times 3{,}6 \\approx 713\\ \\mathrm{km \\cdot h^{-1}}$.\n:::\n\n::: resultat\n$v \\approx 198\\ \\mathrm{m \\cdot s^{-1}}$, soit environ $710\\ \\mathrm{km \\cdot h^{-1}}$ : la vitesse d’un avion de ligne.\n:::\n\n::: attention Erreur fréquente\nOublier la racine carrée : $9{,}8 \\times 4\\,000 = 39\\,200$ n’est pas une vitesse, mais son carré.\n:::\n\n## Question 2 : Longueur d’onde au large\n\n::: methode\n$\\lambda = v T$, avec $T$ en secondes.\n:::\n\n::: etape Conversion\n$T = 15 \\times 60 = 900$ s.\n:::\n\n::: etape Calcul\n$\\lambda = 198 \\times 900 \\approx 1{,}78 \\times 10^{5}$ m, soit environ $178$ km.\n:::\n\n::: resultat\n$\\lambda \\approx 178$ km : la vague est si longue et si peu haute au large qu’un navire monte et descend très lentement, sans s’en apercevoir.\n:::\n\n::: attention Erreur fréquente\nLaisser la période en minutes : on trouverait $\\lambda \\approx 3$ km, soixante fois trop peu.\n:::\n\n## Question 3 : Durée de la traversée\n\n::: methode\n$\\Delta t = \\dfrac{d}{v}$, avec $d$ en mètres.\n:::\n\n::: etape Calcul\n$\\Delta t = \\dfrac{3{,}0 \\times 10^{6}}{198} \\approx 1{,}5 \\times 10^{4}$ s.\n:::\n\n::: etape Conversion\n$\\dfrac{1{,}52 \\times 10^{4}}{3\\,600} \\approx 4{,}2$ h.\n:::\n\n::: resultat\nEnviron $4$ h : c’est le délai dont disposent les systèmes d’alerte pour faire évacuer les côtes.\n:::\n\n::: attention Erreur fréquente\nUtiliser $3\\,000$ (en km) avec une célérité en $\\mathrm{m \\cdot s^{-1}}$ : les unités doivent être cohérentes.\n:::\n\n## Question 4 : Près de la côte\n\n::: methode\nMême formule avec $h = 10$ m ; la période ne change pas, car elle est fixée par la source.\n:::\n\n::: etape Célérité\n$v' = \\sqrt{9{,}8 \\times 10} \\approx 9{,}9\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Longueur d’onde\n$\\lambda' = 9{,}9 \\times 900 \\approx 8{,}9 \\times 10^{3}$ m, soit environ $8{,}9$ km.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$v' \\approx 9{,}9\\ \\mathrm{m \\cdot s^{-1}}$ et $\\lambda' \\approx 8{,}9$ km : l’onde ralentit et sa longueur d’onde diminue fortement.\n:::\n\n::: attention Erreur fréquente\nGarder la même longueur d’onde qu’au large. C’est la période qui reste la même ; $\\lambda = v T$ diminue avec la célérité.\n:::\n\n## Question 5 : Pourquoi la vague grossit\n\n::: methode\nOn raisonne sur l’énergie transportée : elle ne disparaît pas quand l’onde ralentit.\n:::\n\n::: etape Compression de l’onde\nLa longueur d’onde passe de $178$ km à moins de $9$ km : l’énergie de l’onde se trouve concentrée sur une longueur vingt fois plus courte.\n:::\n\n::: etape Conséquence\nL’eau, moins profonde, doit transporter cette énergie sur une faible épaisseur : l’amplitude de la vague augmente fortement.\n:::\n\n::: resultat\nEn ralentissant, l’onde se « tasse » : la même énergie, concentrée sur une longueur et une profondeur plus faibles, fait grandir la hauteur de la vague.\n:::\n\n::: attention Erreur fréquente\nPenser que le tsunami gagne de l’énergie près de la côte. Il garde la même énergie, mais elle se concentre.\n:::\n\n::: retenir\n- La fréquence est fixée par la source ; la célérité, donc la longueur d’onde, dépend du milieu.\n- $\\lambda = v T$, avec $T$ en secondes.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $v \\approx 198\\ \\mathrm{m \\cdot s^{-1}} \\approx 710\\ \\mathrm{km \\cdot h^{-1}}$.\n2. $\\lambda \\approx 178$ km ; vague très longue et peu haute.\n3. Environ $4{,}2$ h.\n4. $v' \\approx 9{,}9\\ \\mathrm{m \\cdot s^{-1}}$ ; $\\lambda' \\approx 8{,}9$ km.\n5. L’énergie se concentre : la vague grandit.",
+   "titre": "Problème - Un tsunami traverse l’océan",
+   "difficulty": "medium",
+   "contenu": "<!-- optitab:1 -->\nUn séisme sous-marin déclenche un tsunami. En eau profonde, comparée à sa longueur d’onde, la célérité de l’onde ne dépend que de la profondeur $h$ : $v = \\sqrt{g h}$. La période de l’onde, fixée par le séisme, vaut $T = 15$ min.\n\n[IMAGE_1]\n\nDonnée : $g = 9{,}8\\ \\mathrm{m \\cdot s^{-2}}$.\n\n1. Calculer la célérité du tsunami au large, où la profondeur vaut $4\\,000$ m. L’exprimer en $\\mathrm{km \\cdot h^{-1}}$.\n2. Calculer sa longueur d’onde au large. Pourquoi un navire en haute mer ne remarque-t-il presque rien ?\n3. Combien de temps le tsunami met-il pour atteindre une côte située à $3\\,000$ km ?\n4. Près de la côte, la profondeur n’est plus que de $10$ m. Calculer la nouvelle célérité et la nouvelle longueur d’onde.\n5. Expliquer pourquoi la vague devient haute et dangereuse en arrivant sur la côte."
+  },
+  {
+   "id": 6339,
+   "question": "<!-- optitab:1 -->\n**Durée conseillée : 30 minutes. Barème : 10 points.**\n\nDans une cuve à ondes, une pointe $S$ frappe la surface de l’eau à la fréquence $f = 20$ Hz. On photographie la surface, vue de dessus, à l’échelle $1$ ; les lignes représentent les crêtes des rides.\n\n[IMAGE_1]\n\n**Partie A : eau de profondeur constante**\n\n1. (2 points) Pourquoi les crêtes forment-elles des cercles centrés sur $S$ ?\n2. (2 points) Mesurer la longueur d’onde des rides, le plus précisément possible.\n3. (2 points) Calculer la célérité des rides.\n\n**Partie B : influence de la profondeur**\n\n4. (2 points) Dans une partie de la cuve moins profonde, on mesure une longueur d’onde de $0{,}80$ cm, la fréquence étant inchangée. Calculer la célérité. Conclure.\n5. (2 points) Combien de temps une ride met-elle pour aller de $S$ au bord de la cuve, situé à $30$ cm, dans la partie profonde ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Des cercles\n\n::: methode\nUne onde issue d’une source ponctuelle, dans un milieu où la célérité est la même dans toutes les directions, atteint au même instant tous les points situés à la même distance de la source.\n:::\n\n::: etape Source ponctuelle\nLa pointe frappe l’eau en un seul point $S$.\n:::\n\n::: etape Milieu homogène\nLa profondeur est constante : la célérité est la même dans toutes les directions.\n:::\n\n::: resultat\nLes crêtes sont des cercles centrés sur $S$ : l’onde progresse à la même vitesse dans toutes les directions.\n:::\n\n::: attention Erreur fréquente\nPenser que l’eau se déplace en cercles autour de $S$. L’eau oscille sur place ; ce sont les crêtes qui s’éloignent.\n:::\n\n## Question 2 : Longueur d’onde\n\n::: methode\nOn mesure la distance couvrant plusieurs longueurs d’onde, puis on divise : l’erreur de lecture est ainsi répartie.\n:::\n\n::: etape Mesure\nEntre la première et la cinquième crête, on mesure $4{,}8$ cm, ce qui correspond à $4$ longueurs d’onde.\n:::\n\n::: etape Calcul\n$\\lambda = \\dfrac{4{,}8}{4} = 1{,}2$ cm.\n:::\n\n[IMAGE_2]\n\n::: resultat\n$\\lambda = 1{,}2$ cm $= 1{,}2 \\times 10^{-2}$ m.\n:::\n\n::: attention Erreur fréquente\nDiviser par $5$ parce qu’il y a $5$ crêtes : entre $5$ crêtes, il n’y a que $4$ intervalles.\n:::\n\n## Question 3 : Célérité\n\n::: methode\n$v = \\lambda f$, avec $\\lambda$ en mètres.\n:::\n\n::: etape Calcul\n$v = 1{,}2 \\times 10^{-2} \\times 20 = 0{,}24\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Ordre de grandeur\n$24$ cm par seconde : les rides avancent lentement, on peut les suivre à l’œil.\n:::\n\n::: resultat\n$v = 0{,}24\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: attention Erreur fréquente\nGarder $\\lambda$ en centimètres et annoncer $24\\ \\mathrm{m \\cdot s^{-1}}$ : le résultat serait alors en $\\mathrm{cm \\cdot s^{-1}}$.\n:::\n\n## Question 4 : Eau moins profonde\n\n::: methode\nLa fréquence, imposée par la source, ne change pas : $v' = \\lambda' f$.\n:::\n\n::: etape Calcul\n$v' = 0{,}80 \\times 10^{-2} \\times 20 = 0{,}16\\ \\mathrm{m \\cdot s^{-1}}$.\n:::\n\n::: etape Conclusion\n$0{,}16 < 0{,}24\\ \\mathrm{m \\cdot s^{-1}}$ : la célérité a diminué avec la profondeur.\n:::\n\n::: resultat\n$v' = 0{,}16\\ \\mathrm{m \\cdot s^{-1}}$ : la célérité des rides dépend de la profondeur de l’eau ; elle est plus faible en eau peu profonde.\n:::\n\n::: attention Erreur fréquente\nPenser que la fréquence change avec la profondeur. Elle est fixée par la pointe qui frappe l’eau ; c’est la longueur d’onde qui s’adapte.\n:::\n\n## Question 5 : Jusqu’au bord\n\n::: methode\n$\\Delta t = \\dfrac{d}{v}$, avec $d$ en mètres.\n:::\n\n::: etape Calcul\n$\\Delta t = \\dfrac{0{,}30}{0{,}24} = 1{,}25$ s.\n:::\n\n::: etape Interprétation\nPendant ce temps, la pointe a frappé l’eau $1{,}25 \\times 20 = 25$ fois : il y a environ $25$ crêtes entre $S$ et le bord.\n:::\n\n::: resultat\nEnviron $1{,}3$ s.\n:::\n\n::: attention Erreur fréquente\nUtiliser $30$ cm avec une célérité en $\\mathrm{m \\cdot s^{-1}}$ sans convertir : on trouverait $125$ s.\n:::\n\n::: retenir\n- Pour mesurer $\\lambda$ avec précision, on mesure plusieurs longueurs d’onde et on divise par le nombre d’intervalles.\n- La fréquence est imposée par la source ; la célérité dépend du milieu, ici de la profondeur.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. Source ponctuelle et célérité identique dans toutes les directions.\n2. $\\lambda = 1{,}2$ cm.\n3. $v = 0{,}24\\ \\mathrm{m \\cdot s^{-1}}$.\n4. $v' = 0{,}16\\ \\mathrm{m \\cdot s^{-1}}$ : la célérité diminue avec la profondeur.\n5. Environ $1{,}3$ s.",
+   "titre": "Type bac - La cuve à ondes",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Durée conseillée : 30 minutes. Barème : 10 points.**\n\nDans une cuve à ondes, une pointe $S$ frappe la surface de l’eau à la fréquence $f = 20$ Hz. On photographie la surface, vue de dessus, à l’échelle $1$ ; les lignes représentent les crêtes des rides.\n\n[IMAGE_1]\n\n**Partie A : eau de profondeur constante**\n\n1. (2 points) Pourquoi les crêtes forment-elles des cercles centrés sur $S$ ?\n2. (2 points) Mesurer la longueur d’onde des rides, le plus précisément possible.\n3. (2 points) Calculer la célérité des rides.\n\n**Partie B : influence de la profondeur**\n\n4. (2 points) Dans une partie de la cuve moins profonde, on mesure une longueur d’onde de $0{,}80$ cm, la fréquence étant inchangée. Calculer la célérité. Conclure.\n5. (2 points) Combien de temps une ride met-elle pour aller de $S$ au bord de la cuve, situé à $30$ cm, dans la partie profonde ?"
+  },
+  {
+   "id": 6340,
+   "question": "<!-- optitab:1 -->\n**Durée conseillée : 30 minutes. Barème : 10 points.**\n\nUn radar de recul de voiture contient un émetteur et un récepteur d’ultrasons de fréquence $40$ kHz. Il émet une brève salve d’ultrasons et mesure la durée $\\Delta t$ qui sépare l’émission de la réception de l’écho renvoyé par un obstacle. Lors d’une manœuvre, il mesure $\\Delta t = 5{,}0$ ms.\n\n[IMAGE_1]\n\nDonnées : dans l’air, la célérité du son dépend de la température : $v \\approx 331 + 0{,}6\\,\\theta$, avec $v$ en $\\mathrm{m \\cdot s^{-1}}$ et $\\theta$ en $°\\mathrm{C}$. Le calculateur du radar utilise $v = 340\\ \\mathrm{m \\cdot s^{-1}}$.\n\n**Partie A : la mesure**\n\n1. (2 points) Calculer la distance de l’obstacle affichée par le radar.\n2. (2 points) Calculer la longueur d’onde des ultrasons émis.\n3. (2 points) Le radar déclenche un bip continu quand l’obstacle est à moins de $30$ cm. Quelle durée $\\Delta t$ correspond à ce seuil ?\n\n**Partie B : l’influence de la température**\n\n4. (2 points) À quelle température la célérité vaut-elle $340\\ \\mathrm{m \\cdot s^{-1}}$ ? Quelle est la vraie distance de l’obstacle par une matinée d’hiver à $0\\ °\\mathrm{C}$ ?\n5. (2 points) L’erreur commise est-elle gênante pour l’usage d’un radar de recul ?",
+   "etapes": "<!-- optitab:1 -->\n## Question 1 : Distance affichée\n\n::: methode\nÉcho : $2 d = v \\Delta t$, donc $d = \\dfrac{v \\Delta t}{2}$, avec $\\Delta t$ en secondes.\n:::\n\n::: etape Conversion\n$\\Delta t = 5{,}0$ ms $= 5{,}0 \\times 10^{-3}$ s.\n:::\n\n::: etape Calcul\n$d = \\dfrac{340 \\times 5{,}0 \\times 10^{-3}}{2} = 0{,}85$ m.\n:::\n\n[IMAGE_2]\n\n::: resultat\nLe radar affiche $d = 0{,}85$ m.\n:::\n\n::: attention Erreur fréquente\nOublier de diviser par $2$ : on trouverait $1{,}70$ m, la distance aller-retour.\n:::\n\n## Question 2 : Longueur d’onde\n\n::: methode\n$\\lambda = \\dfrac{v}{f}$, avec $f$ en hertz.\n:::\n\n::: etape Calcul\n$\\lambda = \\dfrac{340}{40 \\times 10^{3}} = 8{,}5 \\times 10^{-3}$ m.\n:::\n\n::: etape Ordre de grandeur\n$8{,}5$ mm : une longueur d’onde courte, adaptée à la détection d’obstacles proches et de petite taille.\n:::\n\n::: resultat\n$\\lambda = 8{,}5$ mm.\n:::\n\n::: attention Erreur fréquente\nDiviser par $40$ au lieu de $40\\,000$ Hz : on trouverait $8{,}5$ m.\n:::\n\n## Question 3 : Seuil d’alerte\n\n::: methode\nOn inverse la relation : $\\Delta t = \\dfrac{2 d}{v}$.\n:::\n\n::: etape Calcul\n$\\Delta t = \\dfrac{2 \\times 0{,}30}{340} \\approx 1{,}8 \\times 10^{-3}$ s.\n:::\n\n::: etape Interprétation\nDès que l’écho revient en moins de $1{,}8$ ms environ, le bip devient continu.\n:::\n\n::: resultat\n$\\Delta t \\approx 1{,}8$ ms.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{0{,}30}{340}$ : on oublie que l’écho fait l’aller et le retour.\n:::\n\n## Question 4 : Influence de la température\n\n::: methode\nOn résout $331 + 0{,}6\\,\\theta = 340$ ; puis on recalcule la distance avec la vraie célérité à $0\\ °\\mathrm{C}$.\n:::\n\n::: etape Température de réglage\n$0{,}6\\,\\theta = 9$, donc $\\theta = 15\\ °\\mathrm{C}$.\n:::\n\n::: etape Distance réelle à $0\\ °\\mathrm{C}$\n$v = 331\\ \\mathrm{m \\cdot s^{-1}}$, donc $d = \\dfrac{331 \\times 5{,}0 \\times 10^{-3}}{2} \\approx 0{,}83$ m.\n:::\n\n::: resultat\nLe radar est réglé pour $15\\ °\\mathrm{C}$ ; à $0\\ °\\mathrm{C}$, l’obstacle est en réalité à $0{,}83$ m, et non à $0{,}85$ m.\n:::\n\n::: attention Erreur fréquente\nPenser que la durée mesurée change avec la température et que la distance affichée reste juste. Le radar mesure bien la durée, mais la convertit avec une célérité fausse.\n:::\n\n## Question 5 : Gravité de l’erreur\n\n::: methode\nOn calcule l’écart, puis l’écart relatif, et on le compare à l’usage.\n:::\n\n::: etape Écart\n$0{,}85 - 0{,}83 = 0{,}02$ m, soit $2$ cm.\n:::\n\n::: etape Écart relatif\n$\\dfrac{0{,}02}{0{,}83} \\approx 2\\ \\%$.\n:::\n\n::: resultat\nUne erreur d’environ $2$ cm, soit $2\\ \\%$ : elle est sans conséquence pour se garer, d’autant que le radar prévient bien avant le contact.\n:::\n\n::: attention Erreur fréquente\nJuger une erreur sans la comparer à la grandeur mesurée et à l’usage : $2$ cm seraient énormes pour mesurer une pièce mécanique, mais pas pour une manœuvre.\n:::\n\n::: retenir\n- Mesure par écho : $d = v \\Delta t / 2$.\n- La célérité du son dépend de la température de l’air, ce qui limite la précision d’un télémètre.\n:::",
+   "reponse_correcte": "<!-- optitab:1 -->\n1. $d = 0{,}85$ m.\n2. $\\lambda = 8{,}5$ mm.\n3. $\\Delta t \\approx 1{,}8$ ms.\n4. $15\\ °\\mathrm{C}$ ; environ $0{,}83$ m.\n5. Erreur d’environ $2$ cm ($2\\ \\%$) : sans gravité.",
+   "titre": "Type bac - Le radar de recul",
+   "difficulty": "hard",
+   "contenu": "<!-- optitab:1 -->\n**Durée conseillée : 30 minutes. Barème : 10 points.**\n\nUn radar de recul de voiture contient un émetteur et un récepteur d’ultrasons de fréquence $40$ kHz. Il émet une brève salve d’ultrasons et mesure la durée $\\Delta t$ qui sépare l’émission de la réception de l’écho renvoyé par un obstacle. Lors d’une manœuvre, il mesure $\\Delta t = 5{,}0$ ms.\n\n[IMAGE_1]\n\nDonnées : dans l’air, la célérité du son dépend de la température : $v \\approx 331 + 0{,}6\\,\\theta$, avec $v$ en $\\mathrm{m \\cdot s^{-1}}$ et $\\theta$ en $°\\mathrm{C}$. Le calculateur du radar utilise $v = 340\\ \\mathrm{m \\cdot s^{-1}}$.\n\n**Partie A : la mesure**\n\n1. (2 points) Calculer la distance de l’obstacle affichée par le radar.\n2. (2 points) Calculer la longueur d’onde des ultrasons émis.\n3. (2 points) Le radar déclenche un bip continu quand l’obstacle est à moins de $30$ cm. Quelle durée $\\Delta t$ correspond à ce seuil ?\n\n**Partie B : l’influence de la température**\n\n4. (2 points) À quelle température la célérité vaut-elle $340\\ \\mathrm{m \\cdot s^{-1}}$ ? Quelle est la vraie distance de l’obstacle par une matinée d’hiver à $0\\ °\\mathrm{C}$ ?\n5. (2 points) L’erreur commise est-elle gênante pour l’usage d’un radar de recul ?"
+  }
+ ],
+ "images": [
+  {
+   "modele": "CoursImage",
+   "id": 2641,
+   "proprietaire": 496,
+   "position": 1,
+   "image": "cours_images/v1_n494_co496_1_c_corde.png",
+   "legende": null,
+   "alt_text": "Corde à deux instants t1 et t2 : la bosse s’est déplacée de d = v (t2 − t1) vers la droite ; le point M monte sur place",
+   "title_text": "",
+   "width": 503,
+   "height": 167
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2642,
+   "proprietaire": 496,
+   "position": 2,
+   "image": "cours_images/v1_n494_co496_2_c_retard.png",
+   "legende": null,
+   "alt_text": "Élongation en fonction du temps en deux points M et N : même forme, N décalé du retard τ = d / v",
+   "title_text": "",
+   "width": 484,
+   "height": 267
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2643,
+   "proprietaire": 496,
+   "position": 3,
+   "image": "cours_images/v1_n494_co496_3_c_sinus_t.png",
+   "legende": null,
+   "alt_text": "Élongation d’un point en fonction du temps : sinusoïde, période T entre deux maximums, amplitude A",
+   "title_text": "",
+   "width": 438,
+   "height": 261
+  },
+  {
+   "modele": "CoursImage",
+   "id": 2644,
+   "proprietaire": 496,
+   "position": 4,
+   "image": "cours_images/v1_n494_co496_4_c_sinus_x.png",
+   "legende": null,
+   "alt_text": "Aspect de la corde à un instant donné : sinusoïde en fonction de la position, longueur d’onde λ entre deux maximums",
+   "title_text": "",
+   "width": 436,
+   "height": 261
+  },
+  {
+   "modele": "SynthesisImage",
+   "id": 871,
+   "proprietaire": 434,
+   "position": 1,
+   "image": "synthesis_images/v1_n494_fi434_1_c_sinus_x.png",
+   "legende": null,
+   "alt_text": "Aspect de la corde à un instant donné : sinusoïde en fonction de la position, longueur d’onde λ entre deux maximums",
+   "title_text": "",
+   "width": 436,
+   "height": 261
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8968,
+   "proprietaire": 6331,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6331_1_en3_orage.png",
+   "legende": null,
+   "alt_text": "Éclair au loin et maison : tonnerre entendu 4,5 s après l’éclair ; distance d inconnue",
+   "title_text": "",
+   "width": 390,
+   "height": 172
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8969,
+   "proprietaire": 6331,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6331_2_ex3_cor.png",
+   "legende": null,
+   "alt_text": "Axe des temps : éclair vu presque instantanément, tonnerre entendu 4,5 s plus tard ; d = 340 × 4,5 ≈ 1,5 km",
+   "title_text": "",
+   "width": 411,
+   "height": 124
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8964,
+   "proprietaire": 6329,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6329_1_en1_ola.png",
+   "legende": null,
+   "alt_text": "Rangée de spectateurs à deux instants séparés de 0,25 s : les spectateurs debout se sont décalés vers la droite",
+   "title_text": "",
+   "width": 536,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8965,
+   "proprietaire": 6329,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6329_2_ex1_cor.png",
+   "legende": null,
+   "alt_text": "La ola : le groupe de spectateurs debout s’est décalé de 6 sièges, soit 3,0 m, en 0,25 s",
+   "title_text": "",
+   "width": 536,
+   "height": 199
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8966,
+   "proprietaire": 6330,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6330_1_en2_corde.png",
+   "legende": null,
+   "alt_text": "Corde à t1 = 0 et à t2 = 0,25 s, avec un axe gradué en mètres : sommet de la bosse à 0,70 m puis à 1,45 m",
+   "title_text": "",
+   "width": 485,
+   "height": 152
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8967,
+   "proprietaire": 6330,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6330_2_ex2_cor.png",
+   "legende": null,
+   "alt_text": "Déplacement du sommet de la bosse entre les deux instants : 0,75 m",
+   "title_text": "",
+   "width": 485,
+   "height": 158
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8976,
+   "proprietaire": 6335,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6335_1_en7_yt.png",
+   "legende": null,
+   "alt_text": "Élongation du point M en fonction du temps : sinusoïde d’amplitude 2,0 cm, 2,5 périodes en 1,0 s",
+   "title_text": "",
+   "width": 466,
+   "height": 267
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8977,
+   "proprietaire": 6335,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6335_2_en7_yx.png",
+   "legende": null,
+   "alt_text": "Aspect de la corde à un instant donné : sinusoïde d’amplitude 2,0 cm, 2,5 longueurs d’onde sur 3,0 m",
+   "title_text": "",
+   "width": 466,
+   "height": 267
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8978,
+   "proprietaire": 6335,
+   "position": 3,
+   "image": "exercice_images/v1_n494_ex6335_3_ex7_cor.png",
+   "legende": null,
+   "alt_text": "Longueur d’onde mesurée sur l’aspect de la corde : λ = 1,2 m",
+   "title_text": "",
+   "width": 466,
+   "height": 267
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8974,
+   "proprietaire": 6334,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6334_1_en6_houle.png",
+   "legende": null,
+   "alt_text": "Profil de la mer à un instant donné, échelle 1 cm pour 20 m, bateau sur une crête",
+   "title_text": "",
+   "width": 356,
+   "height": 176
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8975,
+   "proprietaire": 6334,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6334_2_ex6_cor.png",
+   "legende": null,
+   "alt_text": "Profil de la houle : deux crêtes successives séparées de λ = 60 m",
+   "title_text": "",
+   "width": 356,
+   "height": 176
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8970,
+   "proprietaire": 6332,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6332_1_en4_sismo.png",
+   "legende": null,
+   "alt_text": "Sismogramme : arrivée des ondes P à 28 s, puis des ondes S, plus amples, à 48 s",
+   "title_text": "",
+   "width": 434,
+   "height": 230
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8971,
+   "proprietaire": 6332,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6332_2_ex4_cor.png",
+   "legende": null,
+   "alt_text": "Sismogramme annoté : écart de 20 s entre l’arrivée des ondes P et celle des ondes S",
+   "title_text": "",
+   "width": 434,
+   "height": 230
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8972,
+   "proprietaire": 6333,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6333_1_en5_micros.png",
+   "legende": null,
+   "alt_text": "Signaux enregistrés par deux microphones : claquement à 1,0 ms sur le micro 1, à 3,5 ms sur le micro 2",
+   "title_text": "",
+   "width": 431,
+   "height": 248
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8973,
+   "proprietaire": 6333,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6333_2_ex5_cor.png",
+   "legende": null,
+   "alt_text": "Retard du micro 2 sur le micro 1 : τ = 2,5 ms",
+   "title_text": "",
+   "width": 431,
+   "height": 248
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8979,
+   "proprietaire": 6336,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6336_1_en8_sonar.png",
+   "legende": null,
+   "alt_text": "Bateau équipé d’un sonar à ultrasons de 50 kHz, banc de poissons et fond de la mer",
+   "title_text": "",
+   "width": 377,
+   "height": 198
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8980,
+   "proprietaire": 6336,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6336_2_ex8_cor.png",
+   "legende": null,
+   "alt_text": "Axe des temps du sonar : émission à 0, écho des poissons à 12 ms, écho du fond à 40 ms",
+   "title_text": "",
+   "width": 509,
+   "height": 132
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8983,
+   "proprietaire": 6338,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6338_1_en10_corde.png",
+   "legende": null,
+   "alt_text": "Corde au repos tendue depuis la source S, axe x gradué en mètres ; amplitude 2,0 cm, période 0,50 s, célérité 2,4 m/s",
+   "title_text": "",
+   "width": 509,
+   "height": 138
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8984,
+   "proprietaire": 6338,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6338_2_ex10_cor.png",
+   "legende": null,
+   "alt_text": "Aspect de la corde à t = 1,1 s : sinusoïde de longueur d’onde 1,2 m passant par les sept points calculés par le programme",
+   "title_text": "",
+   "width": 466,
+   "height": 267
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8981,
+   "proprietaire": 6337,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6337_1_en9_tsunami.png",
+   "legende": null,
+   "alt_text": "Coupe de l’océan : tsunami au large, où la profondeur vaut 4 000 m, se dirigeant vers une côte où la profondeur vaut 10 m",
+   "title_text": "",
+   "width": 370,
+   "height": 201
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8982,
+   "proprietaire": 6337,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6337_2_ex9_cor.png",
+   "legende": null,
+   "alt_text": "Célérité et longueur d’onde du tsunami : 198 m/s et 178 km au large, 9,9 m/s et 8,9 km près de la côte",
+   "title_text": "",
+   "width": 407,
+   "height": 230
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8985,
+   "proprietaire": 6339,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6339_1_en11_cuve.png",
+   "legende": null,
+   "alt_text": "Cuve à ondes vue de dessus, à l’échelle 1 : crêtes circulaires autour de la source S, règle graduée en centimètres",
+   "title_text": "",
+   "width": 428,
+   "height": 288
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8986,
+   "proprietaire": 6339,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6339_2_ex11_cor.png",
+   "legende": null,
+   "alt_text": "Mesure de la longueur d’onde : 4 longueurs d’onde entre la première et la cinquième crête, soit 4,8 cm",
+   "title_text": "",
+   "width": 444,
+   "height": 288
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8987,
+   "proprietaire": 6340,
+   "position": 1,
+   "image": "exercice_images/v1_n494_ex6340_1_en12_recul.png",
+   "legende": null,
+   "alt_text": "Voiture équipée d’un capteur à ultrasons à l’arrière, mur à une distance d",
+   "title_text": "",
+   "width": 366,
+   "height": 146
+  },
+  {
+   "modele": "ExerciceImage",
+   "id": 8988,
+   "proprietaire": 6340,
+   "position": 2,
+   "image": "exercice_images/v1_n494_ex6340_2_ex12_cor.png",
+   "legende": null,
+   "alt_text": "Signaux d’émission et de réception du radar de recul : écart de 5,0 ms",
+   "title_text": "",
+   "width": 431,
+   "height": 239
+  }
+ ],
+ "images_creees": [],
+ "exercices_crees": []
+}

@@ -1,0 +1,622 @@
+{
+ "notion": 290,
+ "titre": "Algorithmique et programmation",
+ "parties": [
+  "Algorithme, programme et script",
+  "Variables et programmes de calcul",
+  "Instructions conditionnelles",
+  "Les boucles",
+  "Déplacer le lutin et tracer",
+  "Blocs personnalisés",
+  "Événements et messages"
+ ],
+ "quiz": [
+  {
+   "titre": "Scripts, variables et programmes de calcul",
+   "intro": "Reconnaître les familles de blocs, assembler un script, suivre les variables d'un programme de calcul.",
+   "duree": 8,
+   "parties": [
+    "Algorithme, programme et script",
+    "Variables et programmes de calcul"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Les familles de blocs",
+     "partie": "Algorithme, programme et script",
+     "enonce": "Dans Scratch, chaque famille de blocs a sa couleur (figure). Associer chaque bloc à sa famille.",
+     "figure": {
+      "src": "/quiz/290/a1_enonce.png",
+      "w": 250,
+      "h": 308
+     },
+     "gauche": [
+      "« quand le drapeau est cliqué »",
+      "« répéter 8 fois »",
+      "« ajouter 1 à score »",
+      "« stylo en position d'écriture »"
+     ],
+     "droite": [
+      "Événements",
+      "Contrôle",
+      "Variables",
+      "Stylo"
+     ],
+     "explication": "1. **Le chapeau jaune** « quand le drapeau est cliqué » est un événement : il déclenche le script (figure).\n2. **Les blocs orange** : « répéter 8 fois », en forme de C, est un bloc de contrôle ; « ajouter 1 à score », orange plus foncé, modifie une variable.\n3. **Le bloc vert foncé** « stylo en position d'écriture » appartient à la famille Stylo : le lutin trace quand il se déplace.\n\n::: resultat\nDrapeau : Événements ; répéter : Contrôle ; ajouter à score : Variables ; stylo : Stylo.\n:::\n\n::: attention Erreur fréquente\nConfondre Contrôle et Variables, deux familles orange : « répéter » et « si » sont des blocs de contrôle, « mettre » et « ajouter » agissent sur une variable.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/a1_corrige.png",
+      "w": 360,
+      "h": 308
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une affectation garde sa valeur",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "On clique sur le drapeau vert pour exécuter le script de la figure. Affirmation : « Le lutin dit $6$. »",
+     "figure": {
+      "src": "/quiz/290/a2_enonce.png",
+      "w": 270,
+      "h": 257
+     },
+     "reponse": false,
+     "explication": "1. **Les deux premiers blocs** : a $= 7$, puis b $= a + 4 = 7 + 4 = 11$ (figure).\n2. **« mettre a à 2 »** remplace la valeur de a, mais ne recalcule pas b : b a été calculé avec a $= 7$ et reste égal à $11$.\n3. **La sortie** : « dire b » affiche $11$, et non $2 + 4 = 6$ ; l'affirmation est fausse.\n\n::: resultat\nFaux : le lutin dit $11$.\n:::\n\n::: attention Erreur fréquente\nLire « mettre b à a + 4 » comme une formule qui suit a : le calcul est fait une seule fois, avec la valeur de a à ce moment-là.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/a2_corrige.png",
+      "w": 290,
+      "h": 172
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un programme de calcul avec un relatif",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "On exécute le script de la figure et on répond $-5$. Quel nombre le lutin dit-il ?",
+     "figure": {
+      "src": "/quiz/290/a3_enonce.png",
+      "w": 346,
+      "h": 344
+     },
+     "nature": "nombre",
+     "reponses": [
+      "-1"
+     ],
+     "placeholder": "nombre dit",
+     "explication": "1. **L'entrée** : la réponse $-5$ est rangée dans le bloc réponse, puis dans n (figure).\n2. **Les blocs dans l'ordre** : r $= -5 + 7 = 2$, puis r $= 2 \\times 4 = 8$, puis « ajouter −9 à r » donne r $= 8 + (-9) = -1$.\n3. **La sortie** : « dire r » affiche la dernière valeur de r, $-1$.\n\n::: resultat\nLe lutin dit $-1$.\n:::\n\n::: attention Erreur fréquente\nCalculer $-5 + 7 \\times 4 - 9 = 14$ : le script calcule d'abord n $+ 7$, puis multiplie ce résultat par $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/a3_corrige.png",
+      "w": 300,
+      "h": 180
+     }
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Assembler un script",
+     "partie": "Algorithme, programme et script",
+     "enonce": "On veut un script qui demande un nombre, le multiplie par $6$, retire $1$ au résultat et dit ce résultat. Ranger les blocs dans l'ordre, de haut en bas.",
+     "etapes": [
+      "« quand le drapeau est cliqué »",
+      "« demander Nombre de départ ? et attendre »",
+      "« mettre n à réponse »",
+      "« mettre r à n $\\ast$ 6 »",
+      "« ajouter −1 à r »",
+      "« dire r »"
+     ],
+     "explication": "1. **Le chapeau d'abord** : un script commence par l'événement qui le déclenche, ici le clic sur le drapeau vert (figure).\n2. **L'entrée avant le calcul** : « demander » range le nombre tapé dans réponse, puis « mettre n à réponse » le copie dans n ; on ne peut pas calculer avec n avant.\n3. **Le calcul, puis la sortie** : r $=$ n $\\ast$ 6, puis « ajouter −1 à r » retire $1$ ; « dire r » vient en dernier, quand r est calculé.\n\n::: resultat\nDrapeau ; demander ; mettre n à réponse ; mettre r à n $\\ast$ 6 ; ajouter −1 à r ; dire r.\n:::\n\n::: attention Erreur fréquente\nPlacer « ajouter −1 à r » avant « mettre r à n $\\ast$ 6 » : « mettre » remplace la valeur de r, et le $-1$ serait perdu.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/a4_corrige.png",
+      "w": 428,
+      "h": 359
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un résultat qui ne change pas",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "On exécute plusieurs fois le script de la figure. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/290/a5_enonce.png",
+      "w": 353,
+      "h": 357
+     },
+     "choix": [
+      "Avec $2$, le lutin dit $15$.",
+      "Avec $-4$, le lutin dit $3$.",
+      "Pour tout nombre n, le lutin dit $3(n + 5) - 3n$.",
+      "Le lutin dit toujours $15$.",
+      "Pour que le lutin dise $0$, il faut répondre $-5$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Deux essais** : avec $2$, r $= 2 + 5 = 7$, puis r $= 7 \\times 3 = 21$, puis r $= 21 - 3 \\times 2 = 15$ (vrai) ; avec $-4$, r $= 1$, puis $3$, puis $3 - 3 \\times (-4) = 3 + 12 = 15$, et non $3$ (faux) (figure).\n2. **Avec une lettre** : le script calcule $3(n + 5) - 3n$ (vrai) ; en développant, $3n + 15 - 3n = 15$.\n3. **La conclusion** : le lutin dit toujours $15$ (vrai), quel que soit le nombre ; aucune réponse ne donne $0$, pas même $-5$ (faux).\n\n::: resultat\nVraies : avec $2$, le lutin dit $15$ ; il dit $3(n + 5) - 3n$ ; il dit toujours $15$.\n:::\n\n::: attention Erreur fréquente\nConclure après deux essais seulement : seul le calcul avec la lettre n prouve que le résultat vaut $15$ pour tous les nombres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/a5_corrige.png",
+      "w": 312,
+      "h": 176
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Conditions et boucles",
+   "intro": "Exécuter un test « si … alors … sinon », compter les tours d'une boucle, repérer une boucle infinie.",
+   "duree": 8,
+   "parties": [
+    "Instructions conditionnelles",
+    "Les boucles"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une seule branche",
+     "partie": "Instructions conditionnelles",
+     "enonce": "On exécute le script de la figure et on répond $50$. Que dit le lutin ?",
+     "figure": {
+      "src": "/quiz/290/b1_enonce.png",
+      "w": 402,
+      "h": 312
+     },
+     "choix": [
+      "« Vitesse correcte »",
+      "« Trop vite ! »",
+      "« Trop vite ! », puis « Vitesse correcte »",
+      "Rien du tout."
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition** : avec la réponse $50$, le test « réponse > 50 » devient « $50 > 50$ » (figure).\n2. **La valeur frontière** : $50 > 50$ est faux ; la branche « alors » n'est pas exécutée.\n3. **La branche « sinon »** : une seule des deux branches est exécutée, ici « sinon » : le lutin dit « Vitesse correcte ».\n\n::: resultat\nLe lutin dit « Vitesse correcte ».\n:::\n\n::: attention Erreur fréquente\nLire « $>$ » comme « $\\geqslant$ » : $50$ n'est pas strictement supérieur à $50$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/b1_corrige.png",
+      "w": 324,
+      "h": 152
+     }
+    },
+    {
+     "id": "b2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Multiplier à chaque tour",
+     "partie": "Les boucles",
+     "enonce": "Quel nombre le lutin du script de la figure dit-il ?",
+     "figure": {
+      "src": "/quiz/290/b2_enonce.png",
+      "w": 285,
+      "h": 279
+     },
+     "nature": "nombre",
+     "reponses": [
+      "162"
+     ],
+     "placeholder": "nombre dit",
+     "explication": "1. **Avant la boucle** : x $= 2$ (figure).\n2. **Les quatre tours** : à chaque tour, x est multiplié par $3$ : x vaut $6$, puis $18$, puis $54$, puis $162$.\n3. **Après la boucle** : « dire x » est exécuté une seule fois, avec la dernière valeur de x.\n\n::: resultat\nLe lutin dit $162$.\n:::\n\n::: attention Erreur fréquente\nAjouter $3$ à chaque tour ($2 + 4 \\times 3 = 14$) : « mettre x à x $\\ast$ 3 » multiplie la valeur de x par $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/b2_corrige.png",
+      "w": 350,
+      "h": 104
+     }
+    },
+    {
+     "id": "b3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Une condition « ou »",
+     "partie": "Instructions conditionnelles",
+     "enonce": "On exécute le script de la figure. Affirmation : « Avec la réponse $70$, le lutin dit « Entrée gratuite ». »",
+     "figure": {
+      "src": "/quiz/290/b3_enonce.png",
+      "w": 486,
+      "h": 358
+     },
+     "reponse": false,
+     "explication": "1. **La condition composée** : « (âge < 6) ou (âge > 70) » est vraie dès que l'une des deux conditions est vraie (figure).\n2. **Avec $70$** : « $70 < 6$ » est fausse et « $70 > 70$ » est fausse aussi ; les deux sont fausses, donc la condition « ou » est fausse.\n3. **La branche exécutée** : c'est la branche « sinon », le lutin dit « Entrée payante » ; l'affirmation est fausse.\n\n::: resultat\nFaux : avec $70$, le lutin dit « Entrée payante ».\n:::\n\n::: attention Erreur fréquente\nCompter la valeur frontière $70$ dans « âge > 70 » : l'entrée n'est gratuite qu'à partir de $71$ ans.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/b3_corrige.png",
+      "w": 324,
+      "h": 176
+     }
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Une boucle « jusqu'à »",
+     "partie": "Les boucles",
+     "enonce": "Quel nombre le lutin du script de la figure dit-il ?",
+     "figure": {
+      "src": "/quiz/290/b4_enonce.png",
+      "w": 300,
+      "h": 279
+     },
+     "choix": [
+      "$67$",
+      "$60$",
+      "$55$",
+      "$79$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le test avant chaque tour** : la condition « s > 60 » est testée avant chaque passage ; la boucle s'arrête dès qu'elle est vraie (figure).\n2. **Les valeurs** : s vaut $7$, puis $19$, $31$, $43$, $55$ et $67$ ; la condition est fausse jusqu'à $55$, vraie pour $67$.\n3. **La sortie** : la boucle s'arrête avec s $= 67$, et « dire s », placé après la boucle, affiche $67$.\n\n::: resultat\nLe lutin dit $67$.\n:::\n\n::: attention Erreur fréquente\nCroire que la boucle s'arrête « à $60$ » ou juste avant : elle s'arrête à la première valeur qui rend la condition vraie, ici $67$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/b4_corrige.png",
+      "w": 318,
+      "h": 101
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une boucle qui ne s'arrête pas",
+     "partie": "Les boucles",
+     "enonce": "On étudie le script de la figure et quelques modifications. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/290/b5_enonce.png",
+      "w": 294,
+      "h": 279
+     },
+     "choix": [
+      "La boucle ne s'arrête jamais.",
+      "Avec la condition « t < 0 », le lutin dirait $-10$.",
+      "Le lutin dit $5$.",
+      "Avec « mettre t à 45 », la boucle s'arrêterait après $3$ tours.",
+      "Avec la condition « t < 0 », le bloc « ajouter −15 à t » serait exécuté $3$ fois."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Les valeurs de t** : $50$, $35$, $20$, $5$, $-10$, $-25$… ; t passe de $5$ à $-10$ sans jamais valoir $0$ : la condition « t = 0 » n'est jamais vraie, la boucle ne s'arrête jamais (vrai) et « dire t » n'est jamais atteint (faux pour $5$) (figure).\n2. **Avec « t < 0 »** : la première valeur négative est $-10$ ; la boucle s'arrête et le lutin dit $-10$ (vrai), après $4$ passages ($35$, $20$, $5$, $-10$), et non $3$ (faux).\n3. **Avec « mettre t à 45 »** : t vaut $30$, $15$ puis $0$ ; la condition « t = 0 » est vraie après $3$ tours (vrai).\n\n::: resultat\nVraies : la boucle ne s'arrête jamais ; avec « t < 0 », le lutin dirait $-10$ ; avec « mettre t à 45 », $3$ tours.\n:::\n\n::: attention Erreur fréquente\nTester l'égalité avec une valeur que la variable peut sauter : « t < 0 » arrête la boucle à coup sûr, « t = 0 » seulement si t tombe exactement sur $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/b5_corrige.png",
+      "w": 314,
+      "h": 121
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Tracés, blocs personnalisés et messages",
+   "intro": "Suivre la position du lutin, appeler un bloc avec un paramètre, déclencher des scripts par une touche ou un message.",
+   "duree": 8,
+   "parties": [
+    "Déplacer le lutin et tracer",
+    "Blocs personnalisés",
+    "Événements et messages"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Ajouter à x, ajouter à y",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Où se trouve le lutin à la fin du script de la figure ?",
+     "figure": {
+      "src": "/quiz/290/c1_enonce.png",
+      "w": 250,
+      "h": 290
+     },
+     "choix": [
+      "$(-90\\ ;\\ 30)$",
+      "$(-150\\ ;\\ 70)$",
+      "$(-120\\ ;\\ 50)$",
+      "$(-140\\ ;\\ 80)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le départ** : « aller à x : −120 y : 50 » place le lutin en $(-120\\ ;\\ 50)$ (figure).\n2. **Horizontalement** : « ajouter 30 à x » donne x $= -120 + 30 = -90$ ; y ne change pas.\n3. **Verticalement** : « ajouter −20 à y » donne y $= 50 + (-20) = 30$ ; x ne change pas.\n\n::: resultat\nLe lutin se trouve en $(-90\\ ;\\ 30)$.\n:::\n\n::: attention Erreur fréquente\nÉchanger les rôles de x et de y : « ajouter … à x » déplace le lutin horizontalement, « ajouter … à y » verticalement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/c1_corrige.png",
+      "w": 196,
+      "h": 162
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Un polygone régulier à dix côtés",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Le lutin exécute le script de la figure. Affirmation : « Le lutin trace un polygone régulier à $10$ côtés et revient à son point de départ. »",
+     "figure": {
+      "src": "/quiz/290/c2_enonce.png",
+      "w": 278,
+      "h": 392
+     },
+     "reponse": true,
+     "explication": "1. **Les côtés** : la boucle fait $10$ tours ; à chaque tour, le lutin trace un côté de $30$ pas et tourne de $36^\\circ$ (figure).\n2. **Le tour complet** : $10 \\times 36^\\circ = 360^\\circ$ ; $36 = \\dfrac{360}{10}$ est l'angle extérieur d'un polygone régulier à $10$ côtés.\n3. **La conclusion** : $10$ côtés égaux, le même virage à chaque sommet et un tour complet : la figure se referme au point de départ ; l'affirmation est vraie.\n\n::: resultat\nVrai : le lutin trace un décagone régulier et revient à son point de départ.\n:::\n\n::: attention Erreur fréquente\nCroire que l'angle dont tourne le lutin est l'angle intérieur : l'angle intérieur mesure $180^\\circ - 36^\\circ = 144^\\circ$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/c2_corrige.png",
+      "w": 344,
+      "h": 174
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un escalier",
+     "partie": "Blocs personnalisés",
+     "enonce": "Le lutin exécute le script de la figure. Quelle est son ordonnée y à la fin ?",
+     "figure": {
+      "src": "/quiz/290/c3_enonce.png",
+      "w": 280,
+      "h": 644
+     },
+     "nature": "nombre",
+     "reponses": [
+      "30"
+     ],
+     "placeholder": "ordonnée y",
+     "explication": "1. **Le paramètre** : l'appel « escalier (20) » exécute la définition avec m $= 20$ (figure).\n2. **Une marche** : « tourner ↺ de 90 degrés » tourne le lutin vers le haut, il monte de $20$ ; « tourner ↻ de 90 degrés » le remet vers la droite, il avance de $20$.\n3. **Trois marches** : y augmente de $3 \\times 20 = 60$ à partir de $-30$ : y $= -30 + 60 = 30$ (et x $= -50 + 60 = 10$).\n\n::: resultat\nÀ la fin, l'ordonnée du lutin est $30$.\n:::\n\n::: attention Erreur fréquente\nOublier le point de départ ($3 \\times 20 = 60$) : le lutin part de y $= -30$, pas de y $= 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/c3_corrige.png",
+      "w": 214,
+      "h": 246
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Piloter le lutin au clavier",
+     "partie": "Événements et messages",
+     "enonce": "Le lutin a les trois scripts de la figure et se trouve en $(0\\ ;\\ 0)$. On appuie successivement sur : flèche haut, flèche haut, flèche haut, espace, flèche bas, flèche haut, flèche bas. Où se trouve le lutin à la fin ?",
+     "figure": {
+      "src": "/quiz/290/c4_enonce.png",
+      "w": 393,
+      "h": 448
+     },
+     "choix": [
+      "$(0\\ ;\\ {-15})$",
+      "$(0\\ ;\\ 30)$",
+      "$(0\\ ;\\ 0)$",
+      "$(0\\ ;\\ 15)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Chaque touche déclenche son script** : flèche haut ajoute $15$ à y, flèche bas ajoute $-15$, espace ramène le lutin en $(0\\ ;\\ 0)$ (figure).\n2. **Avant l'espace** : trois flèches haut mènent en y $= 45$ ; la touche espace remet le lutin en $(0\\ ;\\ 0)$.\n3. **Après l'espace** : bas, haut, bas donnent y $= -15$, puis $0$, puis $-15$.\n\n::: resultat\nLe lutin se trouve en $(0\\ ;\\ {-15})$.\n:::\n\n::: attention Erreur fréquente\nOublier l'effet de la touche espace ($(0\\ ;\\ 30)$) : « aller à x : 0 y : 0 » efface les déplacements précédents.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/c4_corrige.png",
+      "w": 215,
+      "h": 278
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Envoyer un message et attendre",
+     "partie": "Événements et messages",
+     "enonce": "Le projet de la figure compte deux lutins, l'Abeille et la Fleur. On clique sur le drapeau vert. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/290/c5_enonce.png",
+      "w": 346,
+      "h": 486
+     },
+     "choix": [
+      "L'Abeille dit $50$.",
+      "Le script de la Fleur démarre au clic sur le drapeau vert.",
+      "Le bloc « mettre miel à miel $\\ast$ 2 » est exécuté avant la boucle de la Fleur.",
+      "Sans « et attendre », l'Abeille pourrait dire $20$.",
+      "Si la Fleur répétait $4$ fois, l'Abeille dirait $60$."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Le message** : au clic sur le drapeau, l'Abeille met miel à $10$ et envoie « récolte » ; c'est ce message, et non le drapeau, qui démarre le script de la Fleur (faux pour le drapeau) (figure).\n2. **« et attendre »** : l'Abeille attend la fin du script de la Fleur, qui ajoute $5$ trois fois : miel $= 25$ ; ensuite seulement, miel $= 25 \\times 2 = 50$ (vrai pour $50$, faux pour « avant la boucle »). Sans « et attendre », l'Abeille pourrait doubler miel tout de suite et dire $10 \\times 2 = 20$ (vrai).\n3. **Avec $4$ tours** : miel $= 10 + 4 \\times 5 = 30$, puis $30 \\times 2 = 60$ (vrai).\n\n::: resultat\nVraies : l'Abeille dit $50$ ; sans « et attendre », elle pourrait dire $20$ ; avec $4$ tours, elle dirait $60$.\n:::\n\n::: attention Erreur fréquente\nOublier « et attendre » quand la suite du script utilise une variable que les autres scripts modifient : le résultat dépend alors de l'ordre d'exécution.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/c5_corrige.png",
+      "w": 290,
+      "h": 214
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le rempart du château",
+   "intro": "Une épreuve en 8 questions : ordre des blocs, variable, test, boucle, tracé, bloc personnalisé et événement.",
+   "duree": 25,
+   "parties": [
+    "Algorithme, programme et script",
+    "Variables et programmes de calcul",
+    "Instructions conditionnelles",
+    "Les boucles",
+    "Déplacer le lutin et tracer",
+    "Blocs personnalisés",
+    "Événements et messages"
+   ],
+   "contexte": "Pour un jeu vidéo, Sami programme un lutin qui dessine le rempart d'un château : une suite de créneaux. Le script principal utilise le bloc personnalisé « créneau », dont la définition est écrite sous lui (figure).\n\nLe lutin ne trace que lorsque le stylo est en position d'écriture ; au départ, le stylo est relevé.",
+   "contexte_figure": {
+    "src": "/quiz/290/x_rempart.png",
+    "w": 428,
+    "h": 991
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le premier bloc exécuté",
+     "partie": "Algorithme, programme et script",
+     "enonce": "Sami clique sur le drapeau vert. Quel bloc du script principal est exécuté en premier ?",
+     "choix": [
+      "« effacer tout »",
+      "« demander Combien de créneaux ? et attendre »",
+      "« aller à x : −180 y : −40 »",
+      "« créneau (30) »"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le bloc chapeau** : « quand le drapeau est cliqué » démarre le script ; c'est un événement, pas une instruction (figure).\n2. **De haut en bas** : le lutin exécute ensuite les blocs dans l'ordre de la pile ; le premier sous le chapeau est « effacer tout ».\n3. **Les autres blocs** viennent après : la question, le test, le placement du lutin, puis la boucle qui appelle « créneau (30) ».\n\n::: resultat\nLe premier bloc exécuté est « effacer tout ».\n:::\n\n::: attention Erreur fréquente\nCroire que le bloc personnalisé passe en premier parce que sa définition est écrite à part : il n'est exécuté qu'au moment de son appel, dans la boucle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x1_corrige.png",
+      "w": 430,
+      "h": 275
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La valeur de n",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "Sami répond $3$. Affirmation : « Pendant toute la boucle, la variable n vaut $3$. »",
+     "reponse": true,
+     "explication": "1. **L'entrée** : la réponse $3$ est rangée dans le bloc réponse, puis « mettre n à réponse » donne n $= 3$ (figure).\n2. **Le test** : $3 > 6$ est faux, le bloc « mettre n à 6 » n'est pas exécuté ; n garde la valeur $3$.\n3. **La boucle** : aucun bloc de la boucle ni du bloc « créneau » ne modifie n ; n vaut $3$ à chaque tour, et la boucle fait $3$ tours.\n\n::: resultat\nVrai : n vaut $3$ pendant toute la boucle.\n:::\n\n::: attention Erreur fréquente\nPenser que n diminue à chaque tour de « répéter n fois » : la boucle compte ses tours elle-même, sans modifier la variable n.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x2_corrige.png",
+      "w": 310,
+      "h": 156
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La valeur frontière",
+     "partie": "Instructions conditionnelles",
+     "enonce": "Pour laquelle de ces réponses le bloc « mettre n à 6 » est-il exécuté ?",
+     "choix": [
+      "$7$",
+      "$6$",
+      "$4$",
+      "$1$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition** : le bloc « mettre n à 6 » n'est exécuté que si « n > 6 » est vraie (figure).\n2. **La valeur frontière** : pour $6$, « $6 > 6$ » est fausse ; pour $4$ et pour $1$, la condition est fausse aussi.\n3. **Pour $7$** : « $7 > 6$ » est vraie ; n passe de $7$ à $6$, et le lutin dessine $6$ créneaux.\n\n::: resultat\nLe bloc « mettre n à 6 » est exécuté pour la réponse $7$.\n:::\n\n::: attention Erreur fréquente\nCroire que la réponse $6$ déclenche le bloc : le signe $>$ est strict, $6 > 6$ est faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x3_corrige.png",
+      "w": 344,
+      "h": 184
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La longueur tracée",
+     "partie": "Les boucles",
+     "enonce": "Sami répond $4$. Quelle longueur totale, en pas, le lutin trace-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "480"
+     ],
+     "unite": "pas",
+     "placeholder": "longueur en pas",
+     "explication": "1. **Un créneau** : le bloc « créneau (30) » exécute $4$ fois « avancer de c » avec c $= 30$ : $4 \\times 30 = 120$ pas (figure).\n2. **La boucle** : « répéter n fois » avec n $= 4$ appelle le bloc $4$ fois, soit $4 \\times 120$.\n3. **Le total** : $4 \\times 120 = 480$ pas ; le stylo est en position d'écriture pendant chaque créneau.\n\n::: resultat\nLe lutin trace $480$ pas en tout.\n:::\n\n::: attention Erreur fréquente\nNe compter que les déplacements vers la droite ($4 \\times 60 = 240$ pas) : la montée et la descente de chaque créneau sont tracées aussi.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x4_corrige.png",
+      "w": 344,
+      "h": 151
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Suivre le lutin",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Sami répond $1$. Ranger dans l'ordre les points par lesquels passe le lutin, à partir du bloc « aller à ».",
+     "etapes": [
+      "$(-180\\ ;\\ {-40})$",
+      "$(-180\\ ;\\ {-10})$",
+      "$(-150\\ ;\\ {-10})$",
+      "$(-150\\ ;\\ {-40})$",
+      "$(-120\\ ;\\ {-40})$"
+     ],
+     "explication": "1. **Le départ** : « aller à x : −180 y : −40 » place le lutin en $(-180\\ ;\\ {-40})$ ; « s'orienter à 90 » le tourne vers la droite (figure).\n2. **La montée et le haut du créneau** : « tourner ↺ de 90 degrés » le tourne vers le haut ; « avancer de 30 pas » le mène en $(-180\\ ;\\ {-10})$ ; un quart de tour ↻ le remet vers la droite : il avance jusqu'en $(-150\\ ;\\ {-10})$.\n3. **La descente et la fin** : un quart de tour ↻ le tourne vers le bas, il descend en $(-150\\ ;\\ {-40})$ ; un quart de tour ↺ le remet vers la droite : il avance jusqu'en $(-120\\ ;\\ {-40})$.\n\n::: resultat\n$(-180\\ ;\\ {-40})$, puis $(-180\\ ;\\ {-10})$, puis $(-150\\ ;\\ {-10})$, puis $(-150\\ ;\\ {-40})$, puis $(-120\\ ;\\ {-40})$.\n:::\n\n::: attention Erreur fréquente\nFaire partir le créneau vers la droite : dans la définition, « tourner ↺ de 90 degrés » vient avant le premier « avancer », le lutin monte d'abord.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x5_corrige.png",
+      "w": 346,
+      "h": 131
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Orientation et positions",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Cocher les affirmations vraies.",
+     "choix": [
+      "À la fin d'un créneau, le lutin regarde de nouveau vers la droite.",
+      "Avec la réponse $2$, le lutin passe par le point $(-90\\ ;\\ {-10})$.",
+      "Pendant le premier « avancer de c » d'un créneau, le lutin se déplace vers la droite.",
+      "Avec la réponse $6$, le rempart dépasse le bord droit de la scène.",
+      "Avec la réponse $3$, le lutin finit au point $(0\\ ;\\ {-40})$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **L'orientation** : dans un créneau, le lutin tourne de $90^\\circ$ deux fois dans chaque sens ; il finit tourné vers la droite (vrai). Le premier « avancer de c » vient juste après « tourner ↺ de 90 degrés » : le lutin monte, il ne va pas vers la droite (faux) (figure).\n2. **Les positions** : chaque créneau décale le lutin de $2 \\times 30 = 60$ pas vers la droite. Avec $2$ créneaux, le second part de $(-120\\ ;\\ {-40})$, monte en $(-120\\ ;\\ {-10})$ et passe par $(-90\\ ;\\ {-10})$ (vrai). Avec $3$ créneaux, le lutin finit en x $= -180 + 3 \\times 60 = 0$, au point $(0\\ ;\\ {-40})$ (vrai).\n3. **Le bord de la scène** : avec $6$ créneaux, le lutin finit en x $= -180 + 6 \\times 60 = 180$ ; or l'abscisse va jusqu'à $240$ : le rempart ne dépasse pas (faux).\n\n::: resultat\nVraies : le lutin regarde de nouveau vers la droite ; avec $2$, il passe par $(-90\\ ;\\ {-10})$ ; avec $3$, il finit en $(0\\ ;\\ {-40})$.\n:::\n\n::: attention Erreur fréquente\nOublier le point de départ : le rempart commence en x $= -180$, pas en x $= 0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x6_corrige.png",
+      "w": 346,
+      "h": 167
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Choisir le paramètre",
+     "partie": "Blocs personnalisés",
+     "enonce": "Sami garde $6$ créneaux et le départ en x $= -180$. Il veut que le rempart s'arrête exactement au bord droit de la scène, en x $= 240$. Quel nombre doit-il écrire à la place de $30$ dans l'appel « créneau (30) » ?",
+     "nature": "nombre",
+     "reponses": [
+      "35"
+     ],
+     "placeholder": "valeur de c",
+     "explication": "1. **La largeur à couvrir** : de x $= -180$ à x $= 240$, il y a $240 - (-180) = 420$ pas (figure).\n2. **Le paramètre** : chaque créneau décale le lutin de $2$c vers la droite, donc $6$ créneaux le décalent de $6 \\times 2$c $= 12$c.\n3. **L'équation** : $12$c $= 420$, soit c $= \\dfrac{420}{12} = 35$.\n\n::: resultat\nSami doit écrire « créneau (35) ».\n:::\n\n::: attention Erreur fréquente\nDiviser $420$ par $6$ ($70$) : un créneau avance de deux fois c vers la droite, le haut du créneau puis le bas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x7_corrige.png",
+      "w": 362,
+      "h": 152
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Un créneau à chaque touche",
+     "partie": "Événements et messages",
+     "enonce": "Sami ajoute au lutin le script « quand la touche espace est pressée : créneau (30) ». Il clique sur le drapeau vert, répond $2$, attend la fin du dessin, puis appuie $3$ fois sur la touche espace. Où le lutin se trouve-t-il à la fin ?",
+     "choix": [
+      "$(120\\ ;\\ {-40})$",
+      "$(0\\ ;\\ {-40})$",
+      "$(-60\\ ;\\ {-40})$",
+      "$(60\\ ;\\ {-40})$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le script du drapeau** : avec la réponse $2$, le lutin dessine $2$ créneaux et s'arrête en x $= -180 + 2 \\times 60 = -60$, tourné vers la droite (figure).\n2. **Les événements** : chaque appui sur espace déclenche le nouveau script ; le lutin dessine un créneau de plus à partir de l'endroit où il se trouve.\n3. **Le total** : $3$ appuis ajoutent $3 \\times 60 = 180$ pas vers la droite : x $= -60 + 180 = 120$, et y revient à $-40$.\n\n::: resultat\nLe lutin se trouve en $(120\\ ;\\ {-40})$.\n:::\n\n::: attention Erreur fréquente\nCompter les $3$ créneaux de la touche espace à partir du point de départ ($(0\\ ;\\ {-40})$) : ce script ne contient pas « aller à », le lutin repart de l'endroit où il s'est arrêté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/290/x8_corrige.png",
+      "w": 352,
+      "h": 124
+     }
+    }
+   ]
+  }
+ ]
+}

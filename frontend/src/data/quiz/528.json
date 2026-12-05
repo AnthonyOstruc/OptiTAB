@@ -1,0 +1,571 @@
+{
+ "notion": 528,
+ "titre": "Circuits électriques : intensité et tension",
+ "parties": [
+  "Le circuit électrique",
+  "Circuits en série et en dérivation",
+  "L’intensité du courant électrique",
+  "La loi des nœuds",
+  "La tension électrique",
+  "Les dangers du courant électrique"
+ ],
+ "quiz": [
+  {
+   "titre": "Le circuit, en série et en dérivation",
+   "intro": "Sens du courant, symboles normalisés, circuits en série et en dérivation, nœuds et branche principale.",
+   "duree": 8,
+   "parties": [
+    "Le circuit électrique",
+    "Circuits en série et en dérivation"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le sens du courant",
+     "partie": "Le circuit électrique",
+     "enonce": "Par convention, dans quel sens circule le courant électrique à l’extérieur du générateur ?",
+     "choix": [
+      "De la borne $+$ vers la borne $-$.",
+      "De la borne $-$ vers la borne $+$.",
+      "Dans les deux sens à la fois.",
+      "Cela dépend des récepteurs branchés."
+     ],
+     "bonne": 0,
+     "explication": "1. **La convention** : à l’extérieur du générateur, le courant va de la borne $+$ vers la borne $-$ (figure).\n2. **Le repère sur la pile** : la borne $+$ est le trait long et fin du symbole, la borne $-$ le trait court et épais.\n3. **Sur un schéma** : on représente le courant par une flèche posée sur un fil, qui part du côté de la borne $+$.\n\n::: resultat\nÀ l’extérieur du générateur, le courant circule de la borne $+$ vers la borne $-$.\n:::\n\n::: attention Erreur fréquente\nInverser les bornes de la pile : le trait long et fin est la borne $+$, pas la borne $-$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/a1_corrige.png",
+      "w": 272,
+      "h": 192
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Une lampe grillée en série",
+     "partie": "Circuits en série et en dérivation",
+     "enonce": "Affirmation : « Trois lampes sont branchées en série sur une pile. Si la deuxième grille, la première et la troisième restent allumées. »",
+     "reponse": false,
+     "explication": "1. **Le montage** : en série, les trois lampes sont dans une seule boucle (figure).\n2. **La lampe grillée** : elle ne laisse plus passer le courant ; la boucle est ouverte en $L_2$.\n3. **Conséquence** : le courant ne circule plus nulle part, $L_1$ et $L_3$ s’éteignent aussi ; l’affirmation est fausse.\n\n::: resultat\nFaux : en série, une lampe grillée ouvre l’unique boucle et toutes les lampes s’éteignent.\n:::\n\n::: attention Erreur fréquente\nRaisonner comme en dérivation, où les autres branches continuent de fonctionner : en série, il n’y a qu’un seul chemin pour le courant.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/a2_corrige.png",
+      "w": 306,
+      "h": 226
+     }
+    },
+    {
+     "id": "a3",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Quatre symboles normalisés",
+     "partie": "Le circuit électrique",
+     "enonce": "Associer chaque symbole normalisé (figure) au dipôle qu’il représente.",
+     "figure": {
+      "src": "/quiz/528/a3_enonce.png",
+      "w": 274,
+      "h": 136
+     },
+     "gauche": [
+      "Symbole 1",
+      "Symbole 2",
+      "Symbole 3",
+      "Symbole 4"
+     ],
+     "droite": [
+      "une diode électroluminescente (DEL)",
+      "un interrupteur ouvert",
+      "une résistance",
+      "une lampe"
+     ],
+     "explication": "1. **La DEL** : un triangle suivi d’un trait, avec deux petites flèches de lumière ; c’est le symbole 1 (figure).\n2. **L’interrupteur et la résistance** : le symbole 2 a un trait levé qui ne touche pas l’autre borne, c’est un interrupteur ouvert ; le symbole 3, un simple rectangle, est une résistance.\n3. **La lampe** : un cercle avec une croix, c’est le symbole 4 (le moteur est un cercle avec la lettre M).\n\n::: resultat\nSymbole 1 : DEL ; symbole 2 : interrupteur ouvert ; symbole 3 : résistance ; symbole 4 : lampe.\n:::\n\n::: attention Erreur fréquente\nConfondre interrupteur ouvert et fermé : fermé, le trait relie les deux bornes ; ouvert, il est levé et le courant ne passe pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/a3_corrige.png",
+      "w": 290,
+      "h": 164
+     }
+    },
+    {
+     "id": "a4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Compter les nœuds",
+     "partie": "Circuits en série et en dérivation",
+     "enonce": "Trois lampes sont branchées en dérivation sur une pile (figure). Combien ce circuit compte-t-il de nœuds ?",
+     "figure": {
+      "src": "/quiz/528/a4_enonce.png",
+      "w": 268,
+      "h": 106
+     },
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "placeholder": "nombre de nœuds",
+     "explication": "1. **La définition** : un nœud est un point où se rejoignent au moins trois fils (figure).\n2. **En haut** : les fils de $L_1$ et de $L_2$ se raccordent au fil principal en deux nœuds ; le fil de $L_3$ arrive dans un coin, qui ne relie que deux fils.\n3. **En bas** : de même, deux nœuds, sous $L_1$ et sous $L_2$ ; au total $2 + 2 = 4$ nœuds.\n\n::: resultat\nLe circuit compte $4$ nœuds.\n:::\n\n::: attention Erreur fréquente\nCompter aussi les coins ($8$ points en tout) : un coin ne relie que deux fils, ce n’est pas un nœud.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/a4_corrige.png",
+      "w": 317,
+      "h": 202
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une lampe dans la branche principale",
+     "partie": "Circuits en série et en dérivation",
+     "enonce": "Une pile alimente deux lampes $L_1$, $L_2$ et un moteur $M$ (figure). Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/528/a5_enonce.png",
+      "w": 266,
+      "h": 149
+     },
+     "choix": [
+      "Si l’on dévisse $L_2$, le moteur s’arrête.",
+      "La lampe $L_1$ est dans la branche principale.",
+      "Si l’on relie les deux bornes de $L_2$ par un fil, le moteur continue de tourner.",
+      "Si l’on dévisse $L_1$, $L_2$ s’éteint et le moteur s’arrête.",
+      "Le circuit compte deux nœuds."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Les nœuds** : deux points relient trois fils, au-dessus et au-dessous de $L_2$ ; la branche qui contient la pile et $L_1$ est la branche principale (figure).\n2. **Dévisser une lampe** : $L_2$ dévissée n’ouvre que sa branche, le moteur tourne encore ; $L_1$ dévissée ouvre la branche principale, tout s’arrête.\n3. **Le fil sur $L_2$** : $L_2$ et $M$ sont reliés aux mêmes nœuds ; ce fil relie donc aussi les bornes du moteur : les deux sont court-circuités, le moteur s’arrête.\n\n::: resultat\nVraies : $L_1$ est dans la branche principale ; si l’on dévisse $L_1$, tout s’arrête ; le circuit compte deux nœuds.\n:::\n\n::: attention Erreur fréquente\nCroire qu’un court-circuit ne touche que le dipôle visé : tous les dipôles branchés entre les mêmes nœuds sont court-circuités.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/a5_corrige.png",
+      "w": 356,
+      "h": 278
+     }
+    }
+   ]
+  },
+  {
+   "titre": "L’intensité et la loi des nœuds",
+   "intro": "Brancher un ampèremètre, comparer des intensités en A et en mA, appliquer et vérifier la loi des nœuds.",
+   "duree": 8,
+   "parties": [
+    "L’intensité du courant électrique",
+    "La loi des nœuds"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Brancher un ampèremètre",
+     "partie": "L’intensité du courant électrique",
+     "enonce": "Comment faut-il brancher un ampèremètre pour mesurer l’intensité du courant qui traverse un moteur ?",
+     "choix": [
+      "En série avec le moteur, après avoir ouvert le circuit.",
+      "En dérivation, aux deux bornes du moteur.",
+      "Directement aux deux bornes de la pile.",
+      "À la place du moteur, que l’on retire."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le principe** : l’ampèremètre mesure le courant qui le traverse ; il se branche en série (figure).\n2. **La méthode** : ouvrir le circuit à l’endroit de la mesure, puis insérer l’ampèremètre, borne COM du côté de la borne $-$ de la pile.\n3. **Les dangers** : en dérivation, il court-circuiterait le moteur ; aux bornes de la pile, il provoquerait un court-circuit.\n\n::: resultat\nEn série avec le moteur, après avoir ouvert le circuit.\n:::\n\n::: attention Erreur fréquente\nLe brancher comme un voltmètre, en dérivation : l’ampèremètre se comporte presque comme un fil et court-circuite le moteur.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/b1_corrige.png",
+      "w": 322,
+      "h": 210
+     }
+    },
+    {
+     "id": "b2",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Comparer des intensités",
+     "partie": "L’intensité du courant électrique",
+     "enonce": "Ranger ces intensités de la plus petite à la plus grande : $0{,}4$ A ; $95$ mA ; $0{,}07$ A ; $210$ mA.",
+     "etapes": [
+      "0,07 A",
+      "95 mA",
+      "210 mA",
+      "0,4 A"
+     ],
+     "explication": "1. **Une seule unité** : tout convertir en milliampères, avec $1$ A $= 1\\,000$ mA (figure).\n2. **Convertir** : $0{,}07$ A $= 70$ mA et $0{,}4$ A $= 400$ mA ; $95$ mA et $210$ mA restent tels quels.\n3. **Ranger** : $70 < 95 < 210 < 400$.\n\n::: resultat\n$0{,}07$ A, $95$ mA, $210$ mA, $0{,}4$ A.\n:::\n\n::: attention Erreur fréquente\nComparer les nombres sans regarder l’unité : $0{,}4$ A semble petit, mais il vaut $400$ mA, la plus grande de ces intensités.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/b2_corrige.png",
+      "w": 359,
+      "h": 170
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L’intensité dans le moteur",
+     "partie": "La loi des nœuds",
+     "enonce": "Une pile alimente deux lampes $L_1$, $L_2$ et un moteur, branchés en dérivation (figure). Calculer l’intensité $I_3$ du courant qui traverse le moteur, en A.",
+     "figure": {
+      "src": "/quiz/528/b3_enonce.png",
+      "w": 310,
+      "h": 142
+     },
+     "nature": "nombre",
+     "reponses": [
+      "0,14"
+     ],
+     "placeholder": "intensité en A",
+     "explication": "1. **La loi des nœuds** : l’intensité dans la branche principale est la somme des intensités des branches : $I = I_1 + I_2 + I_3$ (figure).\n2. **Isoler $I_3$** : $I_3 = I - I_1 - I_2$.\n3. **Calculer** : $I_3 = 0{,}52 - 0{,}21 - 0{,}17 = 0{,}14$ A.\n\n::: resultat\nLe moteur est traversé par un courant de $0{,}14$ A.\n:::\n\n::: attention Erreur fréquente\nAdditionner toutes les valeurs ($0{,}52 + 0{,}21 + 0{,}17 = 0{,}9$) : $0{,}52$ A est déjà la somme des intensités des trois branches.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/b3_corrige.png",
+      "w": 313,
+      "h": 180
+     }
+    },
+    {
+     "id": "b4",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Vérifier la loi des nœuds",
+     "partie": "La loi des nœuds",
+     "enonce": "Au nœud N d’un circuit arrive un courant de $0{,}35$ A ; il en repart $0{,}2$ A vers une lampe et $150$ mA vers un moteur. Affirmation : « Ces mesures respectent la loi des nœuds. »",
+     "reponse": true,
+     "explication": "1. **La loi** : la somme des intensités qui arrivent à un nœud est égale à la somme des intensités qui en repartent (figure).\n2. **Convertir** : $150$ mA $= 0{,}15$ A.\n3. **Vérifier** : $0{,}2 + 0{,}15 = 0{,}35$ A, l’intensité qui arrive ; l’affirmation est vraie.\n\n::: resultat\nVrai : $0{,}2 + 0{,}15 = 0{,}35$ A.\n:::\n\n::: attention Erreur fréquente\nAdditionner sans convertir ($0{,}2 + 150 = 150{,}2$) et conclure, à tort, que la loi n’est pas respectée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/b4_corrige.png",
+      "w": 284,
+      "h": 198
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "La multiprise de l’aquarium",
+     "partie": "La loi des nœuds",
+     "enonce": "Sur la multiprise d’un aquarium sont branchés, en dérivation, une pompe ($0{,}09$ A), un chauffage ($0{,}65$ A) et un éclairage à DEL ($40$ mA). Cocher les affirmations justes.",
+     "choix": [
+      "Les trois appareils sont traversés par la même intensité.",
+      "L’intensité dans le câble de la multiprise vaut $0{,}78$ A.",
+      "En additionnant les trois valeurs affichées, on trouve l’intensité dans le câble : $40{,}74$ A.",
+      "Si l’on débranche le chauffage, l’intensité dans le câble passe à $0{,}13$ A.",
+      "L’intensité dans le câble est plus grande que celle de chacun des appareils."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Convertir** : $40$ mA $= 0{,}04$ A (figure).\n2. **La loi des nœuds** : $I = 0{,}09 + 0{,}65 + 0{,}04 = 0{,}78$ A, plus que chaque appareil ; sans le chauffage, $I = 0{,}09 + 0{,}04 = 0{,}13$ A.\n3. **Pas d’unicité ici** : l’intensité n’est la même partout qu’en série ; en dérivation, chaque appareil a la sienne.\n\n::: resultat\nVraies : l’intensité dans le câble vaut $0{,}78$ A ; sans le chauffage, elle passe à $0{,}13$ A ; elle est plus grande que celle de chacun des appareils.\n:::\n\n::: attention Erreur fréquente\nAdditionner des milliampères et des ampères ($0{,}09 + 0{,}65 + 40 = 40{,}74$) : il faut d’abord tout exprimer dans la même unité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/b5_corrige.png",
+      "w": 306,
+      "h": 170
+     }
+    }
+   ]
+  },
+  {
+   "titre": "La tension et la sécurité électrique",
+   "intro": "Tension d’un fil, additivité en série, égalité en dérivation, prise de terre, protections et bons gestes.",
+   "duree": 8,
+   "parties": [
+    "La tension électrique",
+    "Les dangers du courant électrique"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La tension d’un fil",
+     "partie": "La tension électrique",
+     "enonce": "Dans un circuit qui fonctionne, quelle est la tension aux bornes d’un fil de connexion ?",
+     "choix": [
+      "$0$ V.",
+      "La tension du générateur.",
+      "La moitié de la tension du générateur.",
+      "Elle dépend de la longueur du fil."
+     ],
+     "bonne": 0,
+     "explication": "1. **La mesure** : un voltmètre branché en dérivation aux deux extrémités d’un fil indique $0$ V (figure).\n2. **La règle** : la tension aux bornes d’un fil de connexion, comme celle d’un interrupteur fermé, est nulle.\n3. **Où est la tension** : la tension du générateur se retrouve aux bornes des récepteurs.\n\n::: resultat\nLa tension aux bornes d’un fil de connexion est nulle : $0$ V.\n:::\n\n::: attention Erreur fréquente\nConfondre tension et intensité : le fil est parcouru par un courant, mais la tension à ses bornes est nulle.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/c1_corrige.png",
+      "w": 313,
+      "h": 213
+     }
+    },
+    {
+     "id": "c2",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Trois récepteurs en série",
+     "partie": "La tension électrique",
+     "enonce": "Un générateur alimente, en série, un moteur et deux lampes $L_1$ et $L_2$ (figure). Calculer la tension $U_2$ aux bornes de $L_2$, en V.",
+     "figure": {
+      "src": "/quiz/528/c2_enonce.png",
+      "w": 280,
+      "h": 163
+     },
+     "nature": "nombre",
+     "reponses": [
+      "1,4"
+     ],
+     "placeholder": "tension en V",
+     "explication": "1. **L’additivité** : en série, la tension du générateur est la somme des tensions des récepteurs : $U_G = U_M + U_1 + U_2$ (figure).\n2. **Isoler $U_2$** : $U_2 = U_G - U_M - U_1$.\n3. **Calculer** : $U_2 = 7{,}5 - 3{,}9 - 2{,}2 = 1{,}4$ V.\n\n::: resultat\nLa tension aux bornes de $L_2$ vaut $1{,}4$ V.\n:::\n\n::: attention Erreur fréquente\nOublier un récepteur ($7{,}5 - 3{,}9 = 3{,}6$ V) : en série, les tensions de tous les récepteurs s’additionnent.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/c2_corrige.png",
+      "w": 304,
+      "h": 226
+     }
+    },
+    {
+     "id": "c3",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Le port USB",
+     "partie": "La tension électrique",
+     "enonce": "Un port USB de $5$ V alimente une lampe et un petit ventilateur branchés en dérivation. Le ventilateur est parcouru par un courant plus intense que la lampe. Affirmation : « Le ventilateur a donc une tension plus grande à ses bornes que la lampe. »",
+     "reponse": false,
+     "explication": "1. **Le montage** : la lampe et le ventilateur sont branchés en dérivation sur le port USB (figure).\n2. **La loi** : en dérivation, les dipôles ont la même tension à leurs bornes, ici $5$ V chacun.\n3. **L’intensité** : elle peut changer d’une branche à l’autre sans changer la tension ; l’affirmation est fausse.\n\n::: resultat\nFaux : la lampe et le ventilateur ont tous deux $5$ V à leurs bornes.\n:::\n\n::: attention Erreur fréquente\nMélanger les lois : en dérivation, ce sont les intensités qui diffèrent et s’additionnent ; la tension est la même pour toutes les branches.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/c3_corrige.png",
+      "w": 304,
+      "h": 186
+     }
+    },
+    {
+     "id": "c4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La prise de terre",
+     "partie": "Les dangers du courant électrique",
+     "enonce": "Quel est le rôle de la prise de terre dans une installation électrique ?",
+     "choix": [
+      "Évacuer le courant vers le sol si la carcasse métallique d’un appareil est touchée par un fil.",
+      "Couper le courant quand l’intensité devient trop grande.",
+      "Fournir la tension de $230$ V aux prises.",
+      "Mesurer l’intensité du courant dans la maison."
+     ],
+     "bonne": 0,
+     "explication": "1. **La situation** : un fil abîmé touche la carcasse métallique d’un appareil, qui se retrouve sous tension (figure).\n2. **La prise de terre** : reliée à la carcasse, elle évacue le courant vers le sol au lieu de le laisser traverser une personne.\n3. **Les autres protections** : le fusible et le disjoncteur coupent si l’intensité est trop grande ; le disjoncteur différentiel coupe en cas de fuite vers la terre.\n\n::: resultat\nLa prise de terre évacue le courant vers le sol quand la carcasse métallique d’un appareil est touchée par un fil.\n:::\n\n::: attention Erreur fréquente\nLa confondre avec le fusible ou le disjoncteur : la prise de terre ne coupe rien, elle offre au courant un chemin vers le sol.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/c4_corrige.png",
+      "w": 318,
+      "h": 178
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le lave-linge de la buanderie",
+     "partie": "Les dangers du courant électrique",
+     "enonce": "Dans une buanderie humide, un lave-linge à carcasse métallique est branché sur une prise de $230$ V. Cocher les affirmations justes.",
+     "choix": [
+      "Pour nettoyer son filtre, il suffit d’arrêter la machine avec son bouton, sans la débrancher.",
+      "Dans ce lieu humide, une tension de $30$ V peut déjà être dangereuse.",
+      "Le fusible protège une personne qui toucherait un fil dénudé, car il fond dès qu’un courant traverse son corps.",
+      "Si une personne touche la carcasse mise sous tension par un fil abîmé, le disjoncteur différentiel coupe le courant.",
+      "Un câble dont la gaine est abîmée doit être remplacé."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Le seuil de danger** : dans un lieu humide, une tension devient dangereuse dès $25$ V environ ; $30$ V dépasse ce seuil (figure).\n2. **Les protections** : le disjoncteur différentiel coupe en cas de fuite vers la terre, par exemple à travers une personne ; le fusible ne fond que si l’intensité devient trop grande, et le courant qui traverse un corps, dangereux pour la personne, reste bien trop faible pour le faire fondre.\n3. **Les bons gestes** : débrancher un appareil avant de le nettoyer ; remplacer tout câble dont la gaine est abîmée.\n\n::: resultat\nVraies : $30$ V peut déjà être dangereux dans ce lieu humide ; le disjoncteur différentiel coupe le courant si une personne touche la carcasse sous tension ; un câble à la gaine abîmée doit être remplacé.\n:::\n\n::: attention Erreur fréquente\nCompter sur le fusible pour protéger les personnes : il protège l’installation contre les intensités trop grandes ; c’est le disjoncteur différentiel qui protège les personnes.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/c5_corrige.png",
+      "w": 334,
+      "h": 153
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le robot de Lina",
+   "intro": "Une épreuve en 8 questions : sens passant d’une DEL, branches en dérivation, choix d’un calibre, loi des nœuds, tensions, sécurité et choix d’un fusible.",
+   "duree": 25,
+   "parties": [
+    "Le circuit électrique",
+    "Circuits en série et en dérivation",
+    "L’intensité du courant électrique",
+    "La loi des nœuds",
+    "La tension électrique",
+    "Les dangers du courant électrique"
+   ],
+   "contexte": "Pour un concours de robotique, Lina construit un robot. Sa batterie de $7{,}2$ V alimente, en dérivation, le moteur gauche $M_1$, le moteur droit $M_2$ et une branche « témoin » formée d’une résistance de protection $R$ et d’une DEL rouge en série. L’interrupteur général $K$ est placé dans la branche principale (figure). Robot en marche, $K$ fermé : chaque moteur est parcouru par un courant de $0{,}37$ A, la branche témoin par un courant de $14$ mA, et la tension aux bornes de la DEL allumée vaut $1{,}9$ V.",
+   "contexte_figure": {
+    "src": "/quiz/528/x_contexte.png",
+    "w": 330,
+    "h": 185
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "La DEL retournée",
+     "partie": "Le circuit électrique",
+     "enonce": "Lina retourne la DEL du témoin dans le circuit. Comment se comporte-t-elle ?",
+     "choix": [
+      "Elle reste éteinte : elle ne laisse pas passer le courant dans ce sens.",
+      "Elle éclaire normalement : une DEL fonctionne dans les deux sens.",
+      "Elle éclaire plus fort qu’avant.",
+      "Elle provoque un court-circuit de la batterie."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le sens passant** : une DEL ne laisse passer le courant que dans le sens de la pointe du triangle de son symbole (figure).\n2. **Retournée** : la pointe est maintenant opposée au sens du courant, qui sort par la borne $+$ de la batterie ; la DEL bloque le courant.\n3. **Conséquence** : la branche témoin est ouverte et la DEL reste éteinte ; les moteurs, dans d’autres branches, ne sont pas concernés.\n\n::: resultat\nLa DEL retournée reste éteinte : elle bloque le courant.\n:::\n\n::: attention Erreur fréquente\nCroire qu’une DEL fonctionne comme une lampe, dans les deux sens : branchée à l’envers, elle reste éteinte.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x1_corrige.png",
+      "w": 320,
+      "h": 184
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un fil débranché",
+     "partie": "Circuits en série et en dérivation",
+     "enonce": "Affirmation : « Si un fil de la branche du moteur gauche $M_1$ se débranche, le moteur droit $M_2$ continue de tourner. »",
+     "reponse": true,
+     "explication": "1. **Le montage** : $M_1$, $M_2$ et la branche témoin sont en dérivation ; chaque branche forme sa propre boucle avec la batterie (figure).\n2. **Le fil débranché** : seule la boucle de $M_1$ est ouverte ; $M_1$ s’arrête.\n3. **Pour $M_2$** : sa boucle (batterie, $K$, $M_2$) reste fermée, il continue de tourner ; l’affirmation est vraie.\n\n::: resultat\nVrai : en dérivation, les branches sont indépendantes ; $M_2$ continue de tourner.\n:::\n\n::: attention Erreur fréquente\nRaisonner comme en série (« un fil débranché, tout s’arrête ») : ici, seule la branche où se trouve la coupure ne fonctionne plus.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x2_corrige.png",
+      "w": 330,
+      "h": 216
+     }
+    },
+    {
+     "id": "x3",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Le bon calibre",
+     "partie": "L’intensité du courant électrique",
+     "enonce": "Lina veut mesurer précisément l’intensité dans la branche témoin, environ $14$ mA. Son multimètre possède les calibres $10$ A, $200$ mA et $20$ mA. Quel calibre doit-elle garder pour la mesure ?",
+     "choix": [
+      "$20$ mA",
+      "$200$ mA",
+      "$10$ A",
+      "N’importe lequel : l’affichage est le même."
+     ],
+     "bonne": 0,
+     "explication": "1. **La règle** : on commence par le plus grand calibre, puis on garde le plus petit calibre supérieur à la valeur mesurée (figure).\n2. **Comparer** : $14$ mA est plus petit que $20$ mA, que $200$ mA et que $10$ A $= 10\\,000$ mA : les trois calibres conviennent.\n3. **Choisir** : le plus petit, $20$ mA, affiche le plus de chiffres ; c’est la mesure la plus précise.\n\n::: resultat\nLe calibre $20$ mA.\n:::\n\n::: attention Erreur fréquente\nGarder le calibre $10$ A « par sécurité » : il convient pour commencer, mais il affiche trop peu de chiffres pour une mesure précise.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x3_corrige.png",
+      "w": 300,
+      "h": 168
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L’intensité délivrée par la batterie",
+     "partie": "La loi des nœuds",
+     "enonce": "Calculer l’intensité $I$ du courant dans la branche principale, en A.",
+     "nature": "nombre",
+     "reponses": [
+      "0,754"
+     ],
+     "placeholder": "intensité en A",
+     "explication": "1. **Les mêmes unités** : $14$ mA $= 0{,}014$ A (figure).\n2. **La loi des nœuds** : l’intensité dans la branche principale est la somme des intensités des trois branches : $I = I_{M_1} + I_{M_2} + I_{\\text{témoin}}$.\n3. **Calculer** : $I = 0{,}37 + 0{,}37 + 0{,}014 = 0{,}754$ A.\n\n::: resultat\nL’intensité dans la branche principale vaut $0{,}754$ A.\n:::\n\n::: attention Erreur fréquente\nAdditionner $14$ sans convertir ($0{,}37 + 0{,}37 + 14 = 14{,}74$) : les intensités doivent être dans la même unité.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x4_corrige.png",
+      "w": 330,
+      "h": 208
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "La tension d’un moteur",
+     "partie": "La tension électrique",
+     "enonce": "Quelle est la tension aux bornes du moteur $M_2$ ?",
+     "choix": [
+      "$7{,}2$ V",
+      "$3{,}6$ V",
+      "$2{,}4$ V",
+      "$0$ V"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le montage** : $M_2$ est branché en dérivation, entre les deux nœuds reliés aux bornes de la batterie (figure).\n2. **L’interrupteur fermé** : la tension aux bornes de $K$ fermé est nulle ; les nœuds reçoivent donc les $7{,}2$ V de la batterie.\n3. **La loi** : en dérivation, chaque branche a la même tension à ses bornes : $U_{M_2} = 7{,}2$ V.\n\n::: resultat\nLa tension aux bornes de $M_2$ vaut $7{,}2$ V.\n:::\n\n::: attention Erreur fréquente\nPartager la tension entre les branches ($7{,}2 \\div 2 = 3{,}6$ V ou $7{,}2 \\div 3 = 2{,}4$ V) : ce partage n’existe qu’en série ; en dérivation, chaque branche reçoit toute la tension.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x5_corrige.png",
+      "w": 330,
+      "h": 236
+     }
+    },
+    {
+     "id": "x6",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "La résistance de protection",
+     "partie": "La tension électrique",
+     "enonce": "Dans la branche témoin, calculer la tension $U_R$ aux bornes de la résistance de protection, en V.",
+     "nature": "nombre",
+     "reponses": [
+      "5,3"
+     ],
+     "placeholder": "tension en V",
+     "explication": "1. **La tension de la branche** : la branche témoin est en dérivation ; la tension à ses bornes vaut $7{,}2$ V (figure).\n2. **L’additivité** : dans cette branche, $R$ et la DEL sont en série : $7{,}2 = U_R + U_{\\text{DEL}}$.\n3. **Calculer** : $U_R = 7{,}2 - 1{,}9 = 5{,}3$ V.\n\n::: resultat\nLa tension aux bornes de la résistance vaut $5{,}3$ V.\n:::\n\n::: attention Erreur fréquente\nAdditionner au lieu de soustraire ($7{,}2 + 1{,}9 = 9{,}1$ V) : la tension d’un récepteur ne peut pas dépasser celle de la branche qui le contient.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x6_corrige.png",
+      "w": 254,
+      "h": 200
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Recharger en sécurité",
+     "partie": "Les dangers du courant électrique",
+     "enonce": "Lina recharge la batterie avec un chargeur branché sur une prise de $230$ V. Cocher les affirmations justes.",
+     "choix": [
+      "Toucher les deux bornes de la batterie de $7{,}2$ V avec les mains sèches est sans danger d’électrocution.",
+      "Elle peut manipuler le chargeur avec les mains mouillées, puisque la batterie n’a que $7{,}2$ V.",
+      "Relier les deux bornes de la batterie par un fil est sans risque, car sa tension est faible.",
+      "Si la gaine du câble du chargeur est abîmée, il faut remplacer ce câble.",
+      "Avant d’ouvrir le chargeur, il faut le débrancher de la prise."
+     ],
+     "bonnes": [
+      0,
+      3,
+      4
+     ],
+     "explication": "1. **Les tensions** : $7{,}2$ V est bien inférieur à $25$ V, pas de risque d’électrocution ; le chargeur, lui, est branché sur les $230$ V du secteur : jamais avec les mains mouillées (figure).\n2. **Le court-circuit** : un fil entre les bornes de la batterie court-circuite le générateur ; l’intensité devient très grande, les fils chauffent, avec un risque d’incendie, même à $7{,}2$ V.\n3. **Les bons gestes** : remplacer un câble dont la gaine est abîmée ; débrancher un appareil avant de l’ouvrir.\n\n::: resultat\nVraies : toucher les bornes de $7{,}2$ V, mains sèches, est sans danger d’électrocution ; une gaine abîmée impose de remplacer le câble ; on débranche le chargeur avant de l’ouvrir.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une faible tension rend tout sans risque : une batterie en court-circuit débite une très grande intensité et peut provoquer un incendie.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x7_corrige.png",
+      "w": 343,
+      "h": 170
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Le choix du fusible",
+     "partie": "Les dangers du courant électrique",
+     "enonce": "Lina place un fusible dans la branche principale du robot. Lequel protège le mieux le circuit, sans fondre quand le robot fonctionne normalement ?",
+     "choix": [
+      "$1{,}25$ A",
+      "$0{,}63$ A",
+      "$4$ A",
+      "$10$ A"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le rôle du fusible** : il fond et coupe le courant quand l’intensité devient trop grande (figure).\n2. **En fonctionnement normal** : $I = 0{,}754$ A ; un fusible de $0{,}63$ A fondrait dès la mise en marche.\n3. **Choisir** : parmi les fusibles qui supportent $0{,}754$ A, le plus petit, $1{,}25$ A, coupe le plus tôt en cas de surintensité ; avec $4$ A ou $10$ A, l’intensité pourrait devenir plus de cinq fois trop grande sans que rien ne coupe.\n\n::: resultat\nLe fusible de $1{,}25$ A.\n:::\n\n::: attention Erreur fréquente\nChoisir le plus gros fusible « pour être tranquille » : il ne fondrait qu’à une intensité bien trop grande et ne protégerait plus le circuit.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/528/x8_corrige.png",
+      "w": 346,
+      "h": 209
+     }
+    }
+   ]
+  }
+ ]
+}

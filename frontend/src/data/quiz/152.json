@@ -1,0 +1,522 @@
+{
+ "notion": 152,
+ "titre": "Instructions, répétitions et chemins",
+ "parties": [
+  "Instructions et séquences",
+  "Programmer un chemin",
+  "Entrée, calculs, sortie",
+  "Le lutin et ses déplacements",
+  "Répéter une séquence",
+  "Tester et corriger"
+ ],
+ "quiz": [
+  {
+   "titre": "Séquences, chemins et variables",
+   "intro": "Exécuter des instructions dans l'ordre, programmer un chemin sur un quadrillage, suivre l'entrée, les variables et la sortie d'un programme.",
+   "duree": 6,
+   "parties": [
+    "Instructions et séquences",
+    "Programmer un chemin",
+    "Entrée, calculs, sortie"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "L'ordre des instructions",
+     "partie": "Instructions et séquences",
+     "enonce": "On part du nombre $8$. L'instruction A est « multiplier par $4$ », l'instruction B est « ajouter $6$ » (figure). On exécute B, puis A. Quel nombre obtient-on ?",
+     "figure": {
+      "src": "/quiz/152/a1_enonce.png",
+      "w": 244,
+      "h": 156
+     },
+     "choix": [
+      "$56$",
+      "$38$",
+      "$18$",
+      "$32$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Exécuter B** : on ajoute $6$ au nombre de départ : $8 + 6 = 14$ (figure).\n2. **Exécuter A ensuite** : on multiplie ce résultat par $4$ : $14 \\times 4 = 56$.\n3. **Comparer avec l'autre ordre** : A puis B donne $8 \\times 4 = 32$, puis $32 + 6 = 38$ : l'ordre change le résultat.\n\n::: resultat\nOn obtient $56$.\n:::\n\n::: attention Erreur fréquente\nExécuter les instructions dans l'ordre où elles sont écrites (A, puis B) et trouver $38$ : une séquence s'exécute dans l'ordre demandé. Ajouter $4$ au lieu de multiplier donne $18$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/a1_corrige.png",
+      "w": 244,
+      "h": 191
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Le bon ordre des flèches",
+     "partie": "Programmer un chemin",
+     "enonce": "Un robot avance case par case et ne peut pas passer sur une case grise (figure). Le programme $3\\rightarrow\\ 2\\uparrow$ le conduit de D à A.",
+     "figure": {
+      "src": "/quiz/152/a2_enonce.png",
+      "w": 164,
+      "h": 135
+     },
+     "reponse": false,
+     "explication": "1. **Exécuter flèche par flèche** : depuis D, le robot avance d'une case vers la droite, puis d'une autre : cette case est grise, il est bloqué (figure).\n2. **Mêmes flèches, autre ordre** : $2\\uparrow\\ 3\\rightarrow$ monte d'abord de deux cases, puis va vers la droite sans toucher de case grise.\n3. **Vérifier l'arrivée** : $2$ cases vers le haut et $3$ vers la droite depuis D : le robot est bien sur A.\n\n::: resultat\nFaux : le robot est bloqué par une case grise ; $2\\uparrow\\ 3\\rightarrow$ convient.\n:::\n\n::: attention Erreur fréquente\nVérifier seulement l'arrivée ($3$ cases à droite, $2$ en haut) sans suivre le chemin case par case.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/a2_corrige.png",
+      "w": 180,
+      "h": 180
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une variable ne change pas toute seule",
+     "partie": "Entrée, calculs, sortie",
+     "enonce": "Voici un programme Scratch qui utilise deux variables, a et b (figure). Que dit le lutin à la fin ?",
+     "figure": {
+      "src": "/quiz/152/a3_enonce.png",
+      "w": 266,
+      "h": 297
+     },
+     "nature": "nombre",
+     "reponses": [
+      "19"
+     ],
+     "placeholder": "nombre",
+     "explication": "1. **Suivre les variables ligne par ligne** : a vaut $7$, puis b vaut $7 \\times 2 = 14$ (figure).\n2. **Quand a change** : « mettre a à $12$ » ne modifie que a ; b garde sa valeur, $14$.\n3. **L'instruction suivante modifie b** : « ajouter $5$ à b » : $14 + 5 = 19$ ; le lutin dit $19$.\n\n::: resultat\nLe lutin dit $19$.\n:::\n\n::: attention Erreur fréquente\nRecalculer b avec la nouvelle valeur de a ($12 \\times 2 + 5 = 29$) : une variable ne change que si une instruction la modifie. Dire $17$ ($12 + 5$) confond a et b ; $14$ oublie l'ajout.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/a3_corrige.png",
+      "w": 238,
+      "h": 198
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "a4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Entrée et sortie",
+     "partie": "Entrée, calculs, sortie",
+     "enonce": "Le lutin pose une question, puis calcule avec la réponse (figure). Associer chaque réponse donnée au nombre que dit le lutin.",
+     "figure": {
+      "src": "/quiz/152/a4_enonce.png",
+      "w": 322,
+      "h": 264
+     },
+     "gauche": [
+      "On répond $3{,}5$",
+      "On répond $4$",
+      "On répond $9$",
+      "On répond $12$"
+     ],
+     "droite": [
+      "Il dit $2{,}5$",
+      "Il dit $5$",
+      "Il dit $30$",
+      "Il dit $45$"
+     ],
+     "explication": "1. **Lire le programme** : l'entrée est la réponse ; r prend la valeur réponse $- 3$, puis r est multipliée par $5$ ; la sortie est r (figure).\n2. **Calculer pour chaque entrée** : $3{,}5 - 3 = 0{,}5$ et $0{,}5 \\times 5 = 2{,}5$ ; $4 - 3 = 1$ et $1 \\times 5 = 5$ ; $9 - 3 = 6$ et $6 \\times 5 = 30$ ; $12 - 3 = 9$ et $9 \\times 5 = 45$.\n3. **Vérifier un cas** : avec $12$, r vaut $9$, puis $45$ : le lutin dit $45$.\n\n::: resultat\n$3{,}5$ donne $2{,}5$ ; $4$ donne $5$ ; $9$ donne $30$ ; $12$ donne $45$.\n:::\n\n::: attention Erreur fréquente\nMultiplier d'abord par $5$, puis enlever $3$ ($4 \\times 5 - 3 = 17$) : les instructions s'exécutent dans l'ordre du programme.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/a4_corrige.png",
+      "w": 243,
+      "h": 198
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Plusieurs chemins possibles",
+     "partie": "Programmer un chemin",
+     "enonce": "Le robot doit aller de D à A sans passer sur une case grise (figure). Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/152/a5_enonce.png",
+      "w": 220,
+      "h": 135
+     },
+     "choix": [
+      "$3\\uparrow\\ 6\\rightarrow$ conduit le robot de D à A.",
+      "$6\\rightarrow\\ 3\\uparrow$ conduit le robot de D à A.",
+      "$2\\rightarrow\\ 3\\uparrow\\ 4\\rightarrow$ conduit le robot de D à A.",
+      "$1\\uparrow\\ 6\\rightarrow\\ 2\\uparrow$ conduit le robot de D à A.",
+      "Un programme qui convient compte au moins $9$ flèches."
+     ],
+     "bonnes": [
+      2,
+      3,
+      4
+     ],
+     "explication": "1. **Exécuter chaque programme à la main** : $3\\uparrow\\ 6\\rightarrow$ bute sur une case grise pendant la montée ; $6\\rightarrow\\ 3\\uparrow$ bute sur une case grise de la ligne du bas (figure).\n2. **Les chemins qui conviennent** : $2\\rightarrow\\ 3\\uparrow\\ 4\\rightarrow$ et $1\\uparrow\\ 6\\rightarrow\\ 2\\uparrow$ évitent les cases grises et arrivent en A.\n3. **Compter les flèches** : A est $6$ cases à droite et $3$ cases au-dessus de D : il faut au moins $6 + 3 = 9$ flèches ; ces deux programmes en ont $9$.\n\n::: resultat\nJustes : $2\\rightarrow\\ 3\\uparrow\\ 4\\rightarrow$ et $1\\uparrow\\ 6\\rightarrow\\ 2\\uparrow$ conduisent le robot en A ; un programme qui convient compte au moins $9$ flèches.\n:::\n\n::: attention Erreur fréquente\nCroire qu'il n'y a qu'un seul bon programme : plusieurs chemins peuvent convenir, et on vérifie chacun à la main, flèche par flèche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/a5_corrige.png",
+      "w": 229,
+      "h": 224
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Lutin, répétitions et corrections",
+   "intro": "Suivre le lutin qui avance et tourne, exécuter une répétition à la main, tester un programme et le corriger.",
+   "duree": 6,
+   "parties": [
+    "Le lutin et ses déplacements",
+    "Répéter une séquence",
+    "Tester et corriger"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Suivre le lutin",
+     "partie": "Le lutin et ses déplacements",
+     "enonce": "Le lutin exécute ce programme (figure). Où se trouve-t-il à la fin ?",
+     "figure": {
+      "src": "/quiz/152/b1_enonce.png",
+      "w": 258,
+      "h": 370
+     },
+     "choix": [
+      "$(45 ; 5)$",
+      "$(45 ; -45)$",
+      "$(70 ; -20)$",
+      "$(35 ; 15)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le départ** : le lutin va en $(10 ; -20)$ et regarde vers la droite, car il est orienté à $90$ (figure).\n2. **Avancer, puis tourner** : $35$ pas vers la droite : $x = 10 + 35 = 45$ ; tourner de $90$ degrés vers la gauche le fait regarder vers le haut, sans le déplacer.\n3. **Le déplacement suivant** : $25$ pas vers le haut : $y = -20 + 25 = 5$.\n\n::: resultat\nLe lutin finit en $(45 ; 5)$, tourné vers le haut.\n:::\n\n::: attention Erreur fréquente\nCroire que « tourner » fait avancer, ou tourner du mauvais côté : vers la droite, le lutin descendrait en $(45 ; -45)$. Sans virage, il continuerait jusqu'en $(70 ; -20)$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/b1_corrige.png",
+      "w": 300,
+      "h": 270
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un polygone avec une répétition",
+     "partie": "Répéter une séquence",
+     "enonce": "Le lutin exécute ce programme (figure). Il trace un pentagone : $5$ côtés de même longueur, soit $125$ pas de tracé en tout.",
+     "figure": {
+      "src": "/quiz/152/b2_enonce.png",
+      "w": 278,
+      "h": 392
+     },
+     "reponse": true,
+     "explication": "1. **Ce qui est répété** : « avancer de $25$ pas » puis « tourner de $72$ degrés », $5$ fois : $5$ côtés de $25$ pas (figure).\n2. **Le tour complet** : $5 \\times 72 = 360$ : après $5$ virages, le lutin a fait un tour complet et revient à son point de départ.\n3. **La longueur** : $5 \\times 25 = 125$ pas.\n\n::: resultat\nVrai : un pentagone de côté $25$ pas, soit $125$ pas de tracé.\n:::\n\n::: attention Erreur fréquente\nCompter les instructions écrites ($2$) au lieu des instructions exécutées : la répétition les fait $5$ fois chacune.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/b2_corrige.png",
+      "w": 246,
+      "h": 289
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une variable dans une répétition",
+     "partie": "Répéter une séquence",
+     "enonce": "Voici un programme Scratch (figure). Que dit le lutin à la fin ?",
+     "figure": {
+      "src": "/quiz/152/b3_enonce.png",
+      "w": 253,
+      "h": 272
+     },
+     "nature": "nombre",
+     "reponses": [
+      "47"
+     ],
+     "placeholder": "nombre",
+     "explication": "1. **Avant la répétition** : total vaut $11$ (figure).\n2. **Les $4$ tours** : chaque tour ajoute $9$ : $20$, $29$, $38$, puis $47$.\n3. **Après la répétition** : le lutin dit total, soit $11 + 4 \\times 9 = 47$.\n\n::: resultat\nLe lutin dit $47$.\n:::\n\n::: attention Erreur fréquente\nOublier la valeur de départ ($4 \\times 9 = 36$), ne faire qu'un seul tour ($11 + 9 = 20$) ou multiplier $11$ par $4$ ($44$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/b3_corrige.png",
+      "w": 294,
+      "h": 122
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Remettre les blocs dans l'ordre",
+     "partie": "Le lutin et ses déplacements",
+     "enonce": "Le lutin part de $(-30 ; -10)$, orienté à $90$ (vers la droite), stylo en position d'écriture. Il doit tracer la ligne de la figure. Ranger les instructions dans l'ordre.",
+     "figure": {
+      "src": "/quiz/152/b4_enonce.png",
+      "w": 302,
+      "h": 168
+     },
+     "etapes": [
+      "Avancer de $45$ pas.",
+      "Tourner de $90$ degrés vers la gauche.",
+      "Avancer de $20$ pas.",
+      "Tourner de $90$ degrés vers la droite.",
+      "Avancer de $15$ pas."
+     ],
+     "explication": "1. **Lire le tracé** : $45$ pas vers la droite (de $x = -30$ à $x = 15$), puis $20$ pas vers le haut, puis $15$ pas vers la droite (figure).\n2. **Un virage avant chaque changement de direction** : pour monter, le lutin tourne à gauche ; pour repartir vers la droite, il tourne à droite.\n3. **Vérifier en exécutant** : $(-30 ; -10)$, puis $(15 ; -10)$, puis $(15 ; 10)$, puis $(30 ; 10)$ : c'est le tracé demandé.\n\n::: resultat\nAvancer de $45$ pas, tourner à gauche de $90$ degrés, avancer de $20$ pas, tourner à droite de $90$ degrés, avancer de $15$ pas.\n:::\n\n::: attention Erreur fréquente\nTourner du mauvais côté : en tournant d'abord à droite, le lutin descendrait au lieu de monter.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/b4_corrige.png",
+      "w": 260,
+      "h": 451
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un rectangle raté",
+     "partie": "Tester et corriger",
+     "enonce": "Élio veut tracer un rectangle de $38$ pas sur $14$ pas avec ce programme (figure). Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/152/b5_enonce.png",
+      "w": 280,
+      "h": 432
+     },
+     "choix": [
+      "Le lutin ne trace pas un rectangle.",
+      "Il manque « tourner de $90$ degrés vers la gauche » à la fin de chaque tour.",
+      "Il suffit de remplacer « répéter $2$ fois » par « répéter $4$ fois ».",
+      "À la fin, le lutin est en $(24 ; 52)$.",
+      "Pour corriger, on change plusieurs instructions à la fois, puis on teste."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **Exécuter et observer** : $38$ pas vers la droite, virage, $14$ pas vers le haut ; au tour suivant, le lutin continue vers le haut ($38$ pas), tourne, puis fait $14$ pas vers la gauche : il finit en $(24 ; 52)$ (figure).\n2. **Trouver l'instruction qui manque** : après les $14$ pas, il faut un autre virage à gauche pour repartir dans la bonne direction.\n3. **Changer une seule chose et tester** : avec ce virage ajouté, on obtient le rectangle ; « répéter $4$ fois » sans ce virage tracerait un carré de $52$ pas de côté.\n\n::: resultat\nJustes : le lutin ne trace pas un rectangle ; il manque un virage à gauche à la fin de chaque tour ; il finit en $(24 ; 52)$.\n:::\n\n::: attention Erreur fréquente\nChanger le nombre de répétitions au hasard : on cherche d'abord l'instruction fautive, puis on ne change qu'une chose à la fois et on teste à nouveau.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/b5_corrige.png",
+      "w": 232,
+      "h": 303
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le jeu du club de programmation",
+   "intro": "Une épreuve en 8 questions : instructions, chemins, variables, lutin, répétitions et corrections autour d'un petit jeu.",
+   "duree": 15,
+   "parties": [
+    "Instructions et séquences",
+    "Programmer un chemin",
+    "Entrée, calculs, sortie",
+    "Le lutin et ses déplacements",
+    "Répéter une séquence",
+    "Tester et corriger"
+   ],
+   "contexte": "Au club de programmation du collège, Inès et Bastien préparent un petit jeu. Sur un plateau quadrillé, un robot avance case par case avec les flèches $\\rightarrow$, $\\leftarrow$, $\\uparrow$ et $\\downarrow$ pour ramasser des pièces ; il ne peut jamais passer sur une case grise. Dans Scratch, un lutin calcule les points et se déplace sur la scène.",
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une instruction précise",
+     "partie": "Instructions et séquences",
+     "enonce": "Inès écrit des consignes pour le robot, placé sur la case D (figure). Laquelle est une instruction précise ?",
+     "figure": {
+      "src": "/quiz/152/x1_enonce.png",
+      "w": 192,
+      "h": 135
+     },
+     "choix": [
+      "Avance de $2$ cases vers la droite.",
+      "Va chercher toutes les pièces.",
+      "Évite les cases grises.",
+      "Avance un peu vers le haut."
+     ],
+     "bonne": 0,
+     "explication": "1. **Ce qu'est une instruction** : un ordre précis, que le robot peut exécuter sans avoir à choisir (figure).\n2. **Tester chaque consigne** : « avance de $2$ cases vers la droite » dit combien de cases et dans quel sens ; le robot arrive sur une pièce.\n3. **Les autres consignes** : « va chercher toutes les pièces » et « évite les cases grises » ne disent pas comment faire ; « un peu » ne dit pas combien de cases.\n\n::: resultat\n« Avance de $2$ cases vers la droite » est une instruction précise.\n:::\n\n::: attention Erreur fréquente\nPrendre un but (« va chercher toutes les pièces ») pour une instruction : un but se découpe en instructions précises.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x1_corrige.png",
+      "w": 208,
+      "h": 202
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Atteindre la pièce",
+     "partie": "Programmer un chemin",
+     "enonce": "Sur ce plateau, le robot part de D (figure). Le programme $4\\rightarrow\\ 2\\uparrow$ le conduit sur la pièce P sans passer sur une case grise.",
+     "figure": {
+      "src": "/quiz/152/x2_enonce.png",
+      "w": 192,
+      "h": 135
+     },
+     "reponse": true,
+     "explication": "1. **Exécuter les $4$ flèches $\\rightarrow$** : le robot longe la ligne du bas, où il n'y a aucune case grise (figure).\n2. **Exécuter les $2$ flèches $\\uparrow$** : il monte de deux cases dans la colonne de la pièce, sans case grise.\n3. **Vérifier l'arrivée** : $4$ cases à droite et $2$ en haut depuis D : c'est la case de la pièce.\n\n::: resultat\nVrai : le programme conduit le robot sur la pièce.\n:::\n\n::: attention Erreur fréquente\nLire « $4\\rightarrow$ » comme une seule case : le nombre devant la flèche dit combien de fois on l'exécute.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x2_corrige.png",
+      "w": 210,
+      "h": 180
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le score du jeu",
+     "partie": "Entrée, calculs, sortie",
+     "enonce": "Bastien programme le calcul du score (figure). Le joueur répond $9$. Que dit le lutin ?",
+     "figure": {
+      "src": "/quiz/152/x3_enonce.png",
+      "w": 352,
+      "h": 257
+     },
+     "nature": "nombre",
+     "reponses": [
+      "46"
+     ],
+     "placeholder": "score",
+     "explication": "1. **L'entrée** : la réponse est $9$ (figure).\n2. **Les calculs dans l'ordre** : score prend la valeur $9 \\times 4 = 36$, puis on lui ajoute $10$ : $36 + 10 = 46$.\n3. **La sortie** : le lutin dit la valeur de score, $46$.\n\n::: resultat\nLe lutin dit $46$.\n:::\n\n::: attention Erreur fréquente\nAjouter $10$ avant de multiplier ($(9 + 10) \\times 4 = 76$), oublier l'ajout ($36$) ou additionner tous les nombres ($9 + 4 + 10 = 23$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x3_corrige.png",
+      "w": 244,
+      "h": 130
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "x4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Avancer après un virage",
+     "partie": "Le lutin et ses déplacements",
+     "enonce": "Le lutin est en $(10 ; 20)$, orienté à $90$, c'est-à-dire vers la droite (figure). Associer chaque programme au point où il arrive.",
+     "figure": {
+      "src": "/quiz/152/x4_enonce.png",
+      "w": 294,
+      "h": 282
+     },
+     "gauche": [
+      "Avancer de $35$ pas",
+      "Tourner à gauche de $90$ degrés, puis avancer de $35$ pas",
+      "Tourner à droite de $90$ degrés, puis avancer de $35$ pas",
+      "Tourner deux fois à gauche de $90$ degrés, puis avancer de $35$ pas"
+     ],
+     "droite": [
+      "$(45 ; 20)$",
+      "$(10 ; 55)$",
+      "$(10 ; -15)$",
+      "$(-25 ; 20)$"
+     ],
+     "explication": "1. **La direction d'abord** : sans virage, le lutin regarde vers la droite ; à gauche de $90$ degrés, vers le haut ; à droite de $90$ degrés, vers le bas ; deux fois à gauche, vers la gauche (figure).\n2. **Puis le déplacement de $35$ pas** : vers la droite, $x = 10 + 35 = 45$ ; vers le haut, $y = 20 + 35 = 55$ ; vers le bas, $y = 20 - 35 = -15$ ; vers la gauche, $x = 10 - 35 = -25$.\n3. **Vérifier** : un virage ne change pas la position du lutin, seulement sa direction ; seule l'instruction « avancer » le déplace.\n\n::: resultat\nSans virage : $(45 ; 20)$ ; à gauche : $(10 ; 55)$ ; à droite : $(10 ; -15)$ ; deux fois à gauche : $(-25 ; 20)$.\n:::\n\n::: attention Erreur fréquente\nConfondre gauche et droite : le lutin regarde vers la droite, donc tourner à gauche le fait regarder vers le haut.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x4_corrige.png",
+      "w": 294,
+      "h": 332
+     }
+    },
+    {
+     "id": "x5",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Les lettres ramassées",
+     "partie": "Répéter une séquence",
+     "enonce": "Le robot part de D et exécute « répéter $3$ fois : $2\\uparrow\\ 1\\rightarrow\\ 1\\downarrow\\ 1\\rightarrow$ » (figure). Ranger les lettres dans l'ordre où il passe dessus.",
+     "figure": {
+      "src": "/quiz/152/x5_enonce.png",
+      "w": 220,
+      "h": 164
+     },
+     "etapes": [
+      "La lettre B.",
+      "La lettre M.",
+      "La lettre K.",
+      "La lettre V."
+     ],
+     "explication": "1. **Le premier tour** : $2\\uparrow$ passe sur B ; après $1\\rightarrow$, la flèche $1\\downarrow$ arrive sur M (figure).\n2. **Le tour suivant** : il repart de la case atteinte ; $2\\uparrow$ passe sur K, puis $1\\rightarrow$ et $1\\downarrow$ arrivent sur V.\n3. **La fin du programme** : le troisième tour ne passe sur aucune lettre ; F et R ne sont jamais sur le chemin.\n\n::: resultat\nB, puis M, puis K, puis V.\n:::\n\n::: attention Erreur fréquente\nRecommencer chaque tour depuis D : un tour repart de la case où le précédent s'est arrêté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x5_corrige.png",
+      "w": 226,
+      "h": 208
+     }
+    },
+    {
+     "id": "x6",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Une répétition dans une répétition",
+     "partie": "Répéter une séquence",
+     "enonce": "Voici le programme qui compte les pièces (figure). À la fin, le lutin dit $14$.",
+     "figure": {
+      "src": "/quiz/152/x6_enonce.png",
+      "w": 288,
+      "h": 334
+     },
+     "reponse": false,
+     "explication": "1. **La répétition intérieure** : à chaque tour de la grande répétition, « ajouter $2$ à pièces » est exécuté $3$ fois, soit $6$ de plus (figure).\n2. **La répétition extérieure** : elle fait $4$ tours : $4 \\times 3 = 12$ ajouts de $2$.\n3. **Le résultat** : pièces part de $0$ : $12 \\times 2 = 24$.\n\n::: resultat\nFaux : le lutin dit $24$, pas $14$.\n:::\n\n::: attention Erreur fréquente\nAdditionner les nombres de tours ($4 + 3 = 7$, d'où $7 \\times 2 = 14$) au lieu de les multiplier : la répétition intérieure s'exécute en entier à chaque tour.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x6_corrige.png",
+      "w": 286,
+      "h": 213
+     }
+    },
+    {
+     "id": "x7",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Déboguer le chemin du robot",
+     "partie": "Tester et corriger",
+     "enonce": "Bastien veut conduire le robot de D à A avec « répéter $2$ fois : $3\\rightarrow\\ 2\\uparrow$ » (figure). Le robot est bloqué par une case grise. Cocher les affirmations justes.",
+     "figure": {
+      "src": "/quiz/152/x7_enonce.png",
+      "w": 220,
+      "h": 164
+     },
+     "choix": [
+      "Le robot est bloqué pendant le deuxième tour de la répétition.",
+      "Sans les cases grises, ce programme conduirait bien le robot de D à A.",
+      "« répéter $2$ fois : $2\\uparrow\\ 3\\rightarrow$ » conduit le robot de D à A sans toucher de case grise.",
+      "Le robot est bloqué dès le premier tour.",
+      "Pour corriger, il vaut mieux changer toutes les instructions en même temps."
+     ],
+     "bonnes": [
+      0,
+      1,
+      2
+     ],
+     "explication": "1. **Exécuter et observer** : le premier tour, $3\\rightarrow\\ 2\\uparrow$, se passe bien ; au deuxième tour, le robot repart vers la droite et tombe sur une case grise (figure).\n2. **Comparer avec ce que l'on voulait** : sans case grise, $2 \\times 3 = 6$ cases à droite et $2 \\times 2 = 4$ vers le haut mènent bien en A : seul l'ordre des flèches pose problème.\n3. **Changer une seule chose et tester** : on inverse l'ordre dans la répétition ; $2\\uparrow\\ 3\\rightarrow$, répété $2$ fois, évite les cases grises et arrive en A.\n\n::: resultat\nJustes : le robot est bloqué au deuxième tour ; sans les cases grises, le programme mènerait en A ; « répéter $2$ fois : $2\\uparrow\\ 3\\rightarrow$ » convient.\n:::\n\n::: attention Erreur fréquente\nTout réécrire d'un coup : on ne sait plus ce qui a corrigé l'erreur ; on change une seule chose, puis on teste à nouveau.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x7_corrige.png",
+      "w": 264,
+      "h": 208
+     }
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Une instruction après la répétition",
+     "partie": "Répéter une séquence",
+     "enonce": "En fin de partie, le lutin calcule les points avec ce programme (figure). Que dit-il ?",
+     "figure": {
+      "src": "/quiz/152/x8_enonce.png",
+      "w": 344,
+      "h": 318
+     },
+     "nature": "nombre",
+     "reponses": [
+      "58"
+     ],
+     "placeholder": "points",
+     "explication": "1. **Avant et pendant la répétition** : points part de $5$ ; les $4$ tours ajoutent $6$ chacun : $5 + 4 \\times 6 = 29$ (figure).\n2. **Après la répétition** : « mettre points à points $\\times 2$ » est exécuté une seule fois : $29 \\times 2 = 58$.\n3. **La sortie** : le lutin dit la valeur de points, $58$.\n\n::: resultat\nLe lutin dit $58$.\n:::\n\n::: attention Erreur fréquente\nOublier l'instruction placée après la répétition ($29$), doubler seulement le départ ($5 \\times 2 + 24 = 34$) ou oublier la valeur de départ ($24 \\times 2 = 48$).\n:::",
+     "figure_corrige": {
+      "src": "/quiz/152/x8_corrige.png",
+      "w": 254,
+      "h": 194
+     },
+     "clavier": "simple"
+    }
+   ]
+  }
+ ]
+}

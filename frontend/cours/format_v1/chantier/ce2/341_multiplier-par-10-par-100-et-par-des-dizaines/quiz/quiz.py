@@ -1,0 +1,280 @@
+# -*- coding: utf-8 -*-
+r"""Quiz du chapitre « Multiplier par 10, par 100 et par des dizaines » (CE2, notion 341).
+
+Format : format_v1/QUIZ.md ; du CM2 au CE1, 2 quiz de 5 questions qui couvrent ensemble tout le cours, sans épreuve
+de synthèse (consigne du 04/12).
+Figures : figures/figures.py (tableaux de numération : chaque chiffre glisse d'un ou de deux rangs vers la gauche,
+flèche par chiffre, zéros ajoutés en vert ; barres de dizaines rangées en groupes égaux ; boîtes et paquets d'un
+problème ; tableau des produits par 100).
+Vérifications : verif_quiz.py (chaque produit refait, rang d'arrivée de chaque chiffre recalculé, zéros intérieurs
+gardés, dizaines recomptées ; pièges recalculés : ajouter au lieu de multiplier, zéro intérieur perdu, unités et
+dizaines confondues, rang de trop).
+Parties = sections I à V du cours (cours_*.txt) ; quiz _P[0:2] et _P[2:5].
+Données différentes du cours, des exercices et de la fiche (relevé dans verif_quiz.py).
+Les choix sont mélangés à l'affichage : aucun corrigé ne cite un choix par son rang.
+"""
+
+PARTIES = [
+    "Multiplier par 10",
+    "Multiplier par 100",
+    "Multiplier par des dizaines entières",
+    "Vérifier le sens du calcul",
+    "Dans les problèmes",
+]
+
+_CHAPITRE = {
+    "notion": 341,
+    "titre": "Multiplier par 10, par 100 et par des dizaines",
+    "parties": PARTIES,
+}
+_P = PARTIES
+
+_LISTE = [
+    # ================================================================ quiz 1 : par 10 et par 100
+    {
+        "id": "q1",
+        "type": "qcm",
+        "niveau": "Découverte",
+        "theme": "Un rang vers la gauche",
+        "partie": _P[0],
+        "enonce": r"Combien vaut $736 \times 10$ ?",
+        "choix": [r"$7\,360$", r"$746$", r"$73\,600$", r"$7\,036$"],
+        "bonne": 0,
+        "explication": r"""1. **Chaque chiffre avance d'un rang** : $7$ centaines deviennent $7$ milliers, $3$ dizaines deviennent $3$ centaines, $6$ unités deviennent $6$ dizaines (figure).
+2. **Le rang vide** : les unités sont vides, on y écrit $0$.
+3. **Lire le produit** : $736 \times 10 = 7\,360$.
+
+::: resultat
+$736 \times 10 = 7\,360$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $10$ au lieu de multiplier : $736 + 10 = 746$ n'est pas dix fois plus grand.
+:::""",
+        "figure_corrige": "q1_corrige",
+    },
+    {
+        "id": "q2",
+        "type": "vf",
+        "niveau": "Découverte",
+        "theme": "Le zéro intérieur",
+        "partie": _P[0],
+        "enonce": r"$509 \times 10 = 5\,090$ : le zéro de $509$ devient le zéro des centaines.",
+        "reponse": True,
+        "explication": r"""1. **Les rangs de $509$** : $5$ centaines, $0$ dizaine, $9$ unités (figure).
+2. **Avancer d'un rang** : $5$ milliers, $0$ centaine, $9$ dizaines, et $0$ aux unités.
+3. **Lire** : $509 \times 10 = 5\,090$ ; le zéro des dizaines de $509$ est devenu celui des centaines.
+
+::: resultat
+Vrai : $509 \times 10 = 5\,090$.
+:::
+
+::: attention Erreur fréquente
+Effacer le zéro intérieur et écrire $5\,900$ : chaque chiffre avance, le zéro aussi.
+:::""",
+        "figure_corrige": "q2_corrige",
+    },
+    {
+        "id": "q3",
+        "type": "associer",
+        "niveau": "Entraînement",
+        "theme": "Deux rangs vers la gauche",
+        "partie": _P[1],
+        "enonce": r"Associer chaque produit à son résultat.",
+        "gauche": [r"$27 \times 100$", r"$308 \times 100$", r"$64 \times 100$", r"$150 \times 100$"],
+        "droite": [r"$2\,700$", r"$30\,800$", r"$6\,400$", r"$15\,000$"],
+        "explication": r"""1. **Deux rangs vers la gauche** : multiplier par $100$, c'est faire avancer chaque chiffre de deux rangs et écrire deux zéros à droite (figure).
+2. **Calculer** : $27 \times 100 = 2\,700$ ; $308 \times 100 = 30\,800$ ; $64 \times 100 = 6\,400$ ; $150 \times 100 = 15\,000$.
+3. **Les zéros déjà là** : dans $308$ et $150$, les zéros avancent avec les autres chiffres et restent écrits.
+
+::: resultat
+$27 \times 100$ : $2\,700$ ; $308 \times 100$ : $30\,800$ ; $64 \times 100$ : $6\,400$ ; $150 \times 100$ : $15\,000$.
+:::
+
+::: attention Erreur fréquente
+N'ajouter qu'un seul zéro : $64 \times 10 = 640$, mais $64 \times 100 = 6\,400$.
+:::""",
+        "figure_corrige": "q3_corrige",
+    },
+    {
+        "id": "q4",
+        "type": "vf",
+        "niveau": "Entraînement",
+        "theme": "Garder les zéros",
+        "partie": _P[1],
+        "enonce": r"Nina calcule $802 \times 100$ et trouve $8\,200$. Son résultat est juste.",
+        "reponse": False,
+        "explication": r"""1. **Les rangs de $802$** : $8$ centaines, $0$ dizaine, $2$ unités (figure).
+2. **Deux rangs vers la gauche** : $8$ dizaines de milliers, $0$ millier, $2$ centaines, puis deux zéros : $80\,200$.
+3. **Conclure** : Nina a perdu le zéro intérieur ; son nombre est dix fois trop petit.
+
+::: resultat
+Faux : $802 \times 100 = 80\,200$.
+:::
+
+::: attention Erreur fréquente
+Supprimer le zéro entre deux chiffres : il garde un rang, il avance comme les autres chiffres.
+:::""",
+        "figure_corrige": "q4_corrige",
+    },
+    {
+        "id": "q5",
+        "type": "multi",
+        "niveau": "Approfondissement",
+        "theme": "Par 100 en deux étapes",
+        "partie": _P[1],
+        "enonce": r"On calcule $48 \times 100$. Cocher les affirmations justes.",
+        "choix": [r"Le résultat est $4\,800$.",
+                  r"Le chiffre $8$ devient le chiffre des centaines.",
+                  r"On peut calculer $48 \times 10 = 480$, puis $480 \times 10$.",
+                  r"Le résultat est $148$.",
+                  r"Le chiffre $4$ devient le chiffre des centaines."],
+        "bonnes": [0, 1, 2],
+        "explication": r"""1. **Deux rangs vers la gauche** : les $8$ unités deviennent $8$ centaines, les $4$ dizaines deviennent $4$ milliers (figure).
+2. **En deux étapes** : $48 \times 10 = 480$, puis $480 \times 10 = 4\,800$.
+3. **Conclure** : $48 \times 100 = 4\,800$ ; $148$ vient d'une addition, pas d'une multiplication.
+
+::: resultat
+Justes : le résultat est $4\,800$ ; le chiffre $8$ devient le chiffre des centaines ; on peut calculer $48 \times 10 = 480$, puis $480 \times 10$.
+:::
+
+::: attention Erreur fréquente
+Faire avancer les chiffres d'un seul rang : le $4$ deviendrait un chiffre des centaines ; avec $100$, il avance de deux rangs, jusqu'aux milliers.
+:::""",
+        "figure_corrige": "q5_corrige",
+    },
+    # ================================================================ quiz 2 : dizaines, contrôle et problèmes
+    {
+        "id": "r1",
+        "type": "vf",
+        "niveau": "Découverte",
+        "theme": "Compter des dizaines",
+        "partie": _P[2],
+        "enonce": r"$7 \times 40 = 280$.",
+        "reponse": True,
+        "explication": r"""1. **Voir les dizaines** : $40$, c'est $4$ dizaines ; on prend $7$ fois $4$ dizaines (figure).
+2. **La table** : $7 \times 4 = 28$, donc $28$ dizaines.
+3. **Convertir** : $28$ dizaines font $280$ : $7 \times 40 = 280$.
+
+::: resultat
+Vrai : $7 \times 40 = 280$, soit $28$ dizaines.
+:::
+
+::: attention Erreur fréquente
+Oublier les dizaines et écrire $28$ : on a compté des dizaines, il faut les convertir en unités.
+:::""",
+        "figure_corrige": "r1_corrige",
+    },
+    {
+        "id": "r2",
+        "type": "qcm",
+        "niveau": "Découverte",
+        "theme": "Relire les rangs",
+        "partie": _P[3],
+        "enonce": r"On calcule $253 \times 10$. Quel est le chiffre des dizaines du résultat ?",
+        "choix": [r"$3$", r"$5$", r"$2$", r"$0$"],
+        "bonne": 0,
+        "explication": r"""1. **Le chiffre des unités avance** : après $\times 10$, le chiffre des unités de $253$, $3$, devient le chiffre des dizaines (figure).
+2. **Calculer** : $253 \times 10 = 2\,530$.
+3. **Relire** : dans $2\,530$, les unités valent $0$, les dizaines $3$, les centaines $5$ et les milliers $2$.
+
+::: resultat
+Le chiffre des dizaines de $2\,530$ est $3$.
+:::
+
+::: attention Erreur fréquente
+Garder le chiffre des dizaines de $253$, $5$ : après $\times 10$, chaque chiffre a avancé d'un rang.
+:::""",
+        "figure_corrige": "r2_corrige",
+    },
+    {
+        "id": "r3",
+        "type": "ordre",
+        "niveau": "Entraînement",
+        "theme": "Par des dizaines entières",
+        "partie": _P[2],
+        "enonce": r"Remettre dans l'ordre les étapes du calcul de $8 \times 60$.",
+        "etapes": [r"Voir $60$ comme $6$ dizaines.",
+                   r"Utiliser la table : $8 \times 6 = 48$, donc $48$ dizaines.",
+                   r"Convertir : $48$ dizaines font $480$ unités.",
+                   r"Vérifier dans l'autre ordre : $60 \times 8 = 480$, même produit."],
+        "explication": r"""1. **Les dizaines** : $60$, c'est $6$ dizaines ; on cherche $8$ fois $6$ dizaines (figure).
+2. **La table, puis la conversion** : $8 \times 6 = 48$, donc $48$ dizaines, soit $480$.
+3. **Vérifier** : $60 \times 8 = 480$ ; l'ordre des facteurs ne change pas le produit.
+
+::: resultat
+Voir les dizaines ; la table ; convertir ; vérifier : $8 \times 60 = 480$.
+:::
+
+::: attention Erreur fréquente
+S'arrêter à $48$ : ce sont $48$ dizaines, c'est-à-dire $480$.
+:::""",
+        "figure_corrige": "r3_corrige",
+    },
+    {
+        "id": "r4",
+        "type": "vf",
+        "niveau": "Entraînement",
+        "theme": "Multiplier n'est pas ajouter",
+        "partie": _P[3],
+        "enonce": r"Pour $32 \times 10$, Malik ajoute $10$ et trouve $42$. Son résultat est juste.",
+        "reponse": False,
+        "explication": r"""1. **Le sens du calcul** : $32 \times 10$, c'est $10$ fois $32$, un nombre dix fois plus grand (figure).
+2. **Calculer** : chaque chiffre avance d'un rang : $32 \times 10 = 320$.
+3. **Conclure** : Malik a calculé $32 + 10 = 42$, une addition.
+
+::: resultat
+Faux : $32 \times 10 = 320$.
+:::
+
+::: attention Erreur fréquente
+Confondre $\times 10$ et $+ 10$ : multiplier par $10$ rend le nombre dix fois plus grand, ajouter $10$ ne l'augmente que de $10$.
+:::""",
+        "figure_corrige": "r4_corrige",
+    },
+    {
+        "id": "r5",
+        "type": "saisie",
+        "niveau": "Approfondissement",
+        "theme": "Boîtes et paquets",
+        "partie": _P[4],
+        "enonce": r"Une école reçoit $4$ boîtes de $100$ feutres et $7$ paquets de $30$ feutres. Combien de feutres reçoit-elle en tout ?",
+        "nature": "nombre",
+        "reponses": ["610"],
+        "acceptees": ["610"],
+        "refusees": ["421", "141"],
+        "placeholder": "nombre",
+        "unite": "feutres",
+        "explication": r"""1. **Les boîtes** : $4 \times 100 = 400$ feutres (figure).
+2. **Les paquets** : $7 \times 30$ : $7 \times 3 = 21$, donc $21$ dizaines, soit $210$ feutres.
+3. **Réunir** : $400 + 210 = 610$ feutres.
+
+::: resultat
+L'école reçoit $610$ feutres en tout.
+:::
+
+::: attention Erreur fréquente
+Oublier les dizaines des paquets, $7 \times 3 = 21$ : on trouverait $400 + 21 = 421$.
+:::""",
+        "figure_corrige": "r5_corrige",
+    },
+]
+
+_Q = {q["id"]: q for q in _LISTE}
+
+QUIZ = {**_CHAPITRE, "quiz": [
+    {
+        "titre": "Par 10 et par 100",
+        "intro": "Faire avancer chaque chiffre d'un ou de deux rangs vers la gauche, écrire les zéros et garder les zéros intérieurs.",
+        "duree": 8,
+        "parties": _P[0:2],
+        "questions": [_Q[i] for i in ("q1", "q2", "q3", "q4", "q5")],
+    },
+    {
+        "titre": "Dizaines, contrôle et problèmes",
+        "intro": "Multiplier par des dizaines entières avec les tables, relire les rangs et résoudre un problème de boîtes et de paquets.",
+        "duree": 8,
+        "parties": _P[2:5],
+        "questions": [_Q[i] for i in ("r1", "r2", "r3", "r4", "r5")],
+    },
+]}

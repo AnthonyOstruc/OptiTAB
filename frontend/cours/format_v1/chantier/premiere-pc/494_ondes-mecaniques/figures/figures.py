@@ -135,7 +135,8 @@ FIGURES["c_sinus_x"] = sin_x(lab="longueur d’onde $\\lambda$")
 def ola(cor=False):
     s = "\\begin{tikzpicture}\n"
     pas = 0.32
-    for r, (y0, debout, lab) in enumerate(((0.0, range(4, 8), "$t_1$"), (-1.75, range(10, 14), "$t_1 + 0{,}25$ s"))):
+    bas = -2.2 if cor else -1.75
+    for r, (y0, debout, lab) in enumerate(((0.0, range(4, 8), "$t_1$"), (bas, range(10, 14), "$t_1 + 0{,}25$ s"))):
         s += f"\\draw[otInk!50,line width=0.6pt] (-0.1,{y0:.2f}) -- ({22 * pas:.2f},{y0:.2f});\n"
         s += f"\\node[leg,anchor=east] at (-0.15,{y0 + 0.35:.2f}) {{{lab}}};\n"
         for i in range(22):
@@ -144,11 +145,15 @@ def ola(cor=False):
             c = "otOrange!80" if i in debout else "otNavy!45"
             s += f"\\draw[{c},line width=2.2pt,line cap=round] ({x:.2f},{y0 + 0.02:.2f}) -- ({x:.2f},{y0 + h - 0.14:.2f});\n"
             s += f"\\fill[{c}] ({x:.2f},{y0 + h:.2f}) circle (0.08);\n"
-    s += "\\node[legG,anchor=north west] at (-0.1,-1.85) {un siège tous les $50$ cm ; en orange : spectateurs debout};\n"
+    s += f"\\node[legG,anchor=north west] at (-0.1,{bas - 0.1:.2f}) {{un siège tous les $50$ cm ; en orange : spectateurs debout}};\n"
     s += "\\draw[vec,otGreenDark] (5.2,1.05) -- (6.6,1.05);\n\\node[legV,anchor=south] at (5.9,1.1) {sens de la vague};\n"
     if cor:
-        s += f"\\draw[cote] ({5.5 * pas + 0.15:.2f},-0.3) -- ({11.5 * pas + 0.15:.2f},-0.3);\n"
-        s += f"\\node[leg,anchor=north,fill=white,inner sep=1pt] at ({8.5 * pas + 0.15:.2f},-0.32) {{$6$ sièges : $3{{,}}0$ m}};\n"
+        # même repère sur les deux rangées : le premier spectateur debout (siège 4 à t1, siège 10 à t1 + 0,25 s)
+        xa, xb, yc = 4 * pas + 0.15, 10 * pas + 0.15, bas + 1.05
+        s += f"\\draw[pointille] ({xa:.2f},-0.08) -- ({xa:.2f},{yc:.2f});\n"
+        s += f"\\draw[pointille] ({xb:.2f},{yc:.2f}) -- ({xb:.2f},{bas + 0.75 + 0.12:.2f});\n"
+        s += f"\\draw[otInk!75,line width=0.7pt,-{{Stealth[length=1.8mm]}}] ({xa:.2f},{yc:.2f}) -- ({xb:.2f},{yc:.2f});\n"
+        s += f"\\node[leg,anchor=south west] at ({xa + 0.1:.2f},{yc + 0.06:.2f}) {{décalage : $6$ sièges $= 3{{,}}0$ m}};\n"
     return s + "\\end{tikzpicture}"
 
 

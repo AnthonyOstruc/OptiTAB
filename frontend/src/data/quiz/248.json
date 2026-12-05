@@ -1,0 +1,618 @@
+{
+ "notion": 248,
+ "titre": "Algorithmique et programmation",
+ "parties": [
+  "Algorithme, programme et script",
+  "Variables, entrées et sorties",
+  "Instructions conditionnelles",
+  "Les boucles",
+  "Déplacer le lutin et tracer",
+  "Blocs personnalisés",
+  "Événements, messages et hasard"
+ ],
+ "quiz": [
+  {
+   "titre": "Scripts, variables et conditions",
+   "intro": "Reconnaître la forme des blocs, suivre les variables, exécuter un test « si … alors … sinon ».",
+   "duree": 8,
+   "parties": [
+    "Algorithme, programme et script",
+    "Variables, entrées et sorties",
+    "Instructions conditionnelles"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "La forme d'un bloc",
+     "partie": "Algorithme, programme et script",
+     "enonce": "Dans Scratch, la forme d'un bloc indique son rôle (figure). Associer chaque forme à son rôle.",
+     "figure": {
+      "src": "/quiz/248/a1_enonce.png",
+      "w": 204,
+      "h": 412
+     },
+     "gauche": [
+      "Le bloc chapeau",
+      "Le bloc en forme de C",
+      "Le bloc hexagonal",
+      "Le bloc arrondi"
+     ],
+     "droite": [
+      "démarre un script",
+      "contient d'autres blocs : boucle ou test",
+      "une condition, vraie ou fausse",
+      "une valeur : nombre, variable ou calcul"
+     ],
+     "explication": "1. **Le chapeau**, arrondi en haut, ne s'emboîte sous aucun bloc : il commence le script ; c'est l'événement qui le déclenche (figure).\n2. **Le bloc en C** entoure d'autres blocs : « répéter », « répéter jusqu'à », « si … alors ».\n3. **Les blocs qui se glissent dans une case** : l'hexagone est une condition, vraie ou fausse, comme « a = 5 » ; l'arrondi est une valeur, comme « a $\\ast$ 2 ».\n\n::: resultat\nChapeau : démarre un script ; bloc en C : contient d'autres blocs ; hexagone : une condition ; arrondi : une valeur.\n:::\n\n::: attention Erreur fréquente\nConfondre l'hexagone et l'arrondi : seul l'hexagone, vrai ou faux, peut servir de condition dans « si » ou dans « répéter jusqu'à ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/a1_corrige.png",
+      "w": 282,
+      "h": 506
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "« Mettre » ou « ajouter »",
+     "partie": "Variables, entrées et sorties",
+     "enonce": "On clique sur le drapeau vert pour exécuter le script de la figure. Affirmation : « Le lutin dit $17$. »",
+     "figure": {
+      "src": "/quiz/248/a2_enonce.png",
+      "w": 231,
+      "h": 250
+     },
+     "reponse": false,
+     "explication": "1. **Les deux premiers blocs** : « mettre total à 8 » donne total $= 8$ ; « ajouter 5 à total » donne total $= 8 + 5 = 13$ (figure).\n2. **« mettre total à 4 »** remplace la valeur : total vaut $4$, et $13$ est effacé.\n3. **La sortie** : le lutin dit $4$, et non $8 + 5 + 4 = 17$ ; l'affirmation est fausse.\n\n::: resultat\nFaux : le lutin dit $4$.\n:::\n\n::: attention Erreur fréquente\nLire « mettre » comme « ajouter » : « mettre total à 4 » remplace la valeur, il n'ajoute rien.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/a2_corrige.png",
+      "w": 262,
+      "h": 176
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Un programme de calcul",
+     "partie": "Variables, entrées et sorties",
+     "enonce": "On exécute le script de la figure et on répond $2{,}4$. Quel nombre le lutin dit-il ?",
+     "figure": {
+      "src": "/quiz/248/a3_enonce.png",
+      "w": 322,
+      "h": 344
+     },
+     "nature": "nombre",
+     "reponses": [
+      "9"
+     ],
+     "placeholder": "nombre dit",
+     "explication": "1. **L'entrée** : la réponse $2{,}4$ est rangée dans le bloc réponse, puis dans n (figure).\n2. **Les blocs dans l'ordre** : r $= 2{,}4 \\times 5 = 12$, puis r $= 12 + 6 = 18$, puis r $= 18 / 2 = 9$.\n3. **La sortie** : « dire r » affiche la dernière valeur de r, $9$.\n\n::: resultat\nLe lutin dit $9$.\n:::\n\n::: attention Erreur fréquente\nChanger l'ordre des calculs, par exemple diviser $6$ par $2$ avant de l'ajouter ($15$) : on suit les blocs de haut en bas, avec la dernière valeur de r.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/a3_corrige.png",
+      "w": 300,
+      "h": 180
+     }
+    },
+    {
+     "id": "a4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Deux conditions à la fois",
+     "partie": "Instructions conditionnelles",
+     "enonce": "Pour quelle réponse le lutin du script de la figure dit-il « agréable » ?",
+     "figure": {
+      "src": "/quiz/248/a4_enonce.png",
+      "w": 434,
+      "h": 358
+     },
+     "choix": [
+      "$19$",
+      "$15$",
+      "$25$",
+      "$30$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition composée** : « (t > 15) et (t < 25) » n'est vraie que si les deux conditions sont vraies (figure).\n2. **Les autres réponses** : pour $15$, $15 > 15$ est faux ; pour $25$, $25 < 25$ est faux ; pour $30$, $30 < 25$ est faux : le lutin dit « à éviter ».\n3. **Pour $19$** : $19 > 15$ et $19 < 25$ sont vraies, la branche « alors » est exécutée.\n\n::: resultat\nLe lutin dit « agréable » pour la réponse $19$.\n:::\n\n::: attention Erreur fréquente\nCroire que $15$ ou $25$ conviennent : les signes $>$ et $<$ sont stricts, les valeurs frontières sont exclues.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/a4_corrige.png",
+      "w": 295,
+      "h": 128
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Pair, impair, multiple de 6",
+     "partie": "Instructions conditionnelles",
+     "enonce": "On exécute plusieurs fois le script de la figure, en répondant chaque fois un entier différent. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/248/a5_enonce.png",
+      "w": 381,
+      "h": 506
+     },
+     "choix": [
+      "Avec $12$, le lutin dit « multiple de 6 ».",
+      "Avec $21$, le lutin dit « multiple de 6 ».",
+      "Avec $8$, le lutin dit « pair ».",
+      "Avec $15$, le lutin dit « impair ».",
+      "Avec $30$, le lutin dit « pair »."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Le premier test** : « (n modulo 2) = 0 » est vrai quand n est pair ; sinon, le lutin dit « impair », ce qui arrive avec $21$ et avec $15$ (vrai pour $15$) (figure).\n2. **Le second test**, seulement pour un n pair : « (n modulo 3) = 0 » ; $12$ et $30$ sont multiples de $3$, le lutin dit « multiple de 6 » (vrai pour $12$ ; faux pour $30$, avec lequel il ne dit pas « pair ») ; $8$ a pour reste $2$ dans la division par $3$, le lutin dit « pair » (vrai).\n3. **Le cas de $21$** : $21$ est multiple de $3$ mais impair ; le second test n'est jamais atteint et le lutin dit « impair » (faux).\n\n::: resultat\nVraies : avec $12$, « multiple de 6 » ; avec $8$, « pair » ; avec $15$, « impair ».\n:::\n\n::: attention Erreur fréquente\nTester la divisibilité par $3$ sans regarder la parité : le « si » intérieur n'est exécuté que lorsque le premier test est vrai.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/a5_corrige.png",
+      "w": 333,
+      "h": 231
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Boucles et tracés",
+   "intro": "Compter les tours d'une boucle, suivre la position et l'orientation du lutin, tracer un polygone.",
+   "duree": 8,
+   "parties": [
+    "Les boucles",
+    "Déplacer le lutin et tracer"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Une boucle de sept tours",
+     "partie": "Les boucles",
+     "enonce": "Quel nombre le lutin du script de la figure dit-il ?",
+     "figure": {
+      "src": "/quiz/248/b1_enonce.png",
+      "w": 233,
+      "h": 272
+     },
+     "choix": [
+      "$38$",
+      "$28$",
+      "$14$",
+      "$42$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Avant la boucle** : m $= 10$ (figure).\n2. **Dans la boucle** : « ajouter 4 à m » est exécuté $7$ fois, donc m $= 10 + 7 \\times 4 = 38$.\n3. **Après la boucle** : « dire m » est exécuté une seule fois, avec la dernière valeur de m.\n\n::: resultat\nLe lutin dit $38$.\n:::\n\n::: attention Erreur fréquente\nOublier la valeur de départ ($7 \\times 4 = 28$) : m commence à $10$, pas à $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/b1_corrige.png",
+      "w": 364,
+      "h": 101
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Tourner dans le sens des aiguilles",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Un lutin est orienté à $-90$. Il exécute « tourner ↻ de 90 degrés ». Affirmation : « Il regarde alors vers le bas. »",
+     "reponse": false,
+     "explication": "1. **L'orientation de départ** : à $-90$, le lutin regarde vers la gauche (figure).\n2. **Le sens** : « tourner ↻ » fait tourner dans le sens des aiguilles d'une montre ; un quart de tour à partir de la gauche mène vers le haut.\n3. **Le calcul** : $-90 + 90 = 0$, l'orientation « vers le haut » ; l'affirmation est fausse.\n\n::: resultat\nFaux : le lutin regarde vers le haut (orientation $0$).\n:::\n\n::: attention Erreur fréquente\nAssocier « sens des aiguilles d'une montre » à « vers le bas » : ce n'est vrai qu'en partant de la droite.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/b2_corrige.png",
+      "w": 278,
+      "h": 174
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une boucle « jusqu'à »",
+     "partie": "Les boucles",
+     "enonce": "Combien de fois le bloc « mettre v à v − 45 » du script de la figure est-il exécuté ?",
+     "figure": {
+      "src": "/quiz/248/b3_enonce.png",
+      "w": 300,
+      "h": 286
+     },
+     "nature": "nombre",
+     "reponses": [
+      "4"
+     ],
+     "placeholder": "nombre de fois",
+     "explication": "1. **Le test avant chaque tour** : la condition « v < 30 » est testée avant chaque passage ; la boucle s'arrête dès qu'elle est vraie (figure).\n2. **Les valeurs** : v vaut $200$, puis $155$, $110$, $65$ et $20$ ; la condition est fausse pour les quatre premières valeurs, vraie pour $20$.\n3. **Compter** : le bloc est exécuté $4$ fois, puis le lutin dit $20$.\n\n::: resultat\nLe bloc est exécuté $4$ fois.\n:::\n\n::: attention Erreur fréquente\nCompter les valeurs de v ($5$) au lieu des passages dans la boucle : la valeur de départ, $200$, ne vient d'aucun passage.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/b3_corrige.png",
+      "w": 319,
+      "h": 118
+     }
+    },
+    {
+     "id": "b4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Suivre le lutin",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Le lutin exécute le script de la figure. Ranger dans l'ordre les points par lesquels il passe.",
+     "figure": {
+      "src": "/quiz/248/b4_enonce.png",
+      "w": 250,
+      "h": 370
+     },
+     "etapes": [
+      "$(-50\\ ;\\ 40)$",
+      "$(30\\ ;\\ 40)$",
+      "$(30\\ ;\\ {-30})$",
+      "$(-30\\ ;\\ {-30})$"
+     ],
+     "explication": "1. **Le départ** : « aller à x : −50 y : 40 » place le lutin en $(-50\\ ;\\ 40)$ ; ensuite, le stylo écrit (figure).\n2. **Les déplacements** : « ajouter 80 à x » mène en $(30\\ ;\\ 40)$ ; « ajouter −70 à y » mène en $(30\\ ;\\ {-30})$.\n3. **L'orientation** : « s'orienter à −90 » tourne le lutin vers la gauche ; « avancer de 60 pas » le mène en $(30 - 60\\ ;\\ {-30})$, soit $(-30\\ ;\\ {-30})$.\n\n::: resultat\n$(-50\\ ;\\ 40)$, puis $(30\\ ;\\ 40)$, puis $(30\\ ;\\ {-30})$, puis $(-30\\ ;\\ {-30})$.\n:::\n\n::: attention Erreur fréquente\nFaire avancer le lutin vers la droite à la fin : l'orientation $-90$ le fait regarder vers la gauche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/b4_corrige.png",
+      "w": 353,
+      "h": 314
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Un polygone régulier",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Le lutin exécute le script de la figure. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/248/b5_enonce.png",
+      "w": 279,
+      "h": 392
+     },
+     "choix": [
+      "Le lutin trace un octogone régulier.",
+      "Le lutin tourne en tout de $360^\\circ$.",
+      "Chaque angle intérieur de la figure mesure $45^\\circ$.",
+      "La figure a un périmètre de $200$ pas.",
+      "À la fin, le lutin regarde vers le bas."
+     ],
+     "bonnes": [
+      0,
+      1,
+      3
+     ],
+     "explication": "1. **La figure** : $8$ côtés de $25$ pas et le même virage à chaque sommet, c'est un octogone régulier (vrai) ; son périmètre vaut $8 \\times 25 = 200$ pas (vrai) (figure).\n2. **Les virages** : $8 \\times 45^\\circ = 360^\\circ$, un tour complet (vrai) ; le lutin finit donc avec son orientation de départ, $90$ : il regarde vers la droite, pas vers le bas (faux).\n3. **Les angles** : $45^\\circ$ est l'angle extérieur ; l'angle intérieur mesure $180^\\circ - 45^\\circ = 135^\\circ$ (faux).\n\n::: resultat\nVraies : un octogone régulier ; $360^\\circ$ en tout ; un périmètre de $200$ pas.\n:::\n\n::: attention Erreur fréquente\nPrendre l'angle dont tourne le lutin pour l'angle intérieur : le lutin tourne de l'angle extérieur, $\\dfrac{360}{8} = 45^\\circ$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/b5_corrige.png",
+      "w": 318,
+      "h": 260
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Blocs personnalisés, messages et hasard",
+   "intro": "Appeler un bloc avec un paramètre, déclencher des scripts par un message, simuler un tirage.",
+   "duree": 8,
+   "parties": [
+    "Blocs personnalisés",
+    "Événements, messages et hasard"
+   ],
+   "numero": 3,
+   "questions": [
+    {
+     "id": "c1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Un bloc à paramètre",
+     "partie": "Blocs personnalisés",
+     "enonce": "Quelle figure l'appel « motif (60) » du script de la figure trace-t-il ?",
+     "figure": {
+      "src": "/quiz/248/c1_enonce.png",
+      "w": 288,
+      "h": 650
+     },
+     "choix": [
+      "Un rectangle de $60$ pas sur $30$ pas.",
+      "Un carré de côté $60$ pas.",
+      "Un rectangle de $60$ pas sur $120$ pas.",
+      "Un carré de côté $30$ pas."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le paramètre** : l'appel « motif (60) » exécute la définition avec a $= 60$ (figure).\n2. **Un tour de boucle** : avancer de a, soit $60$ pas, quart de tour, avancer de a / 2, soit $30$ pas, quart de tour.\n3. **Deux tours** : $60$, $30$, $60$, $30$ pas avec quatre quarts de tour, la figure se referme.\n\n::: resultat\nUn rectangle de $60$ pas sur $30$ pas.\n:::\n\n::: attention Erreur fréquente\nLire « a / 2 » comme « a $\\ast$ 2 » ($120$ pas) ou oublier la division : la largeur vaut la moitié de a.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/c1_corrige.png",
+      "w": 298,
+      "h": 160
+     }
+    },
+    {
+     "id": "c2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un message pour plusieurs lutins",
+     "partie": "Événements, messages et hasard",
+     "enonce": "Le projet de la figure compte trois lutins. Affirmation : « Quand on clique sur le drapeau vert, le message « go » déclenche à la fois le script du Robot et celui de la Fusée. »",
+     "figure": {
+      "src": "/quiz/248/c2_enonce.png",
+      "w": 222,
+      "h": 448
+     },
+     "reponse": true,
+     "explication": "1. **L'envoi** : au clic sur le drapeau vert, le Chef exécute « envoyer à tous go » (figure).\n2. **La réception** : « envoyer à tous » déclenche tous les scripts « quand je reçois go », de tous les lutins : celui du Robot et celui de la Fusée.\n3. **Le résultat** : le Robot dit « Je pars ! » et la Fusée dit « Décollage ! » ; l'affirmation est vraie.\n\n::: resultat\nVrai : le message déclenche les deux scripts.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un message ne va qu'à un seul lutin : « envoyer à tous » s'adresse à tous les lutins du projet.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/c2_corrige.png",
+      "w": 328,
+      "h": 188
+     }
+    },
+    {
+     "id": "c3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une spirale",
+     "partie": "Blocs personnalisés",
+     "enonce": "Quelle longueur totale, en pas, le lutin du script de la figure trace-t-il ?",
+     "figure": {
+      "src": "/quiz/248/c3_enonce.png",
+      "w": 258,
+      "h": 644
+     },
+     "nature": "nombre",
+     "reponses": [
+      "100"
+     ],
+     "unite": "pas",
+     "placeholder": "longueur en pas",
+     "explication": "1. **Le paramètre change à chaque appel** : « étape (d) » reçoit la valeur de d au moment de l'appel, puis « ajouter 10 à d » l'augmente (figure).\n2. **Les quatre appels** : étape ($10$), étape ($20$), étape ($30$), étape ($40$), soit quatre traits de $10$, $20$, $30$ et $40$ pas.\n3. **Le total** : $10 + 20 + 30 + 40 = 100$ pas.\n\n::: resultat\nLe lutin trace $100$ pas en tout.\n:::\n\n::: attention Erreur fréquente\nCroire que chaque trait mesure $10$ pas ($40$ en tout) : d augmente de $10$ après chaque appel.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/c3_corrige.png",
+      "w": 210,
+      "h": 236
+     }
+    },
+    {
+     "id": "c4",
+     "type": "associer",
+     "niveau": "Entraînement",
+     "theme": "Messages et hasard",
+     "partie": "Événements, messages et hasard",
+     "enonce": "Associer chaque bloc Scratch à ce qu'il fait.",
+     "gauche": [
+      "« envoyer à tous bonus »",
+      "« envoyer à tous bonus et attendre »",
+      "« quand je reçois bonus »",
+      "« nombre aléatoire entre 1 et 6 »"
+     ],
+     "droite": [
+      "déclenche les scripts qui reçoivent « bonus », puis continue aussitôt",
+      "déclenche ces scripts et attend qu'ils soient terminés",
+      "démarre un script à l'arrivée du message « bonus »",
+      "simule le lancer d'un dé équilibré"
+     ],
+     "explication": "1. **Sans « et attendre »** : le message part et le script qui l'envoie continue tout de suite, pendant que les scripts « quand je reçois bonus » s'exécutent (figure).\n2. **Avec « et attendre »** : le script qui envoie le message attend la fin de ces scripts avant de passer au bloc suivant.\n3. **Les deux autres blocs** : « quand je reçois bonus » est un chapeau, déclenché par le message ; « nombre aléatoire entre 1 et 6 » donne au hasard l'un des entiers de $1$ à $6$, comme un dé.\n\n::: resultat\nEnvoyer : continue aussitôt ; envoyer et attendre : attend la fin des scripts ; quand je reçois : démarre à l'arrivée du message ; nombre aléatoire entre 1 et 6 : un dé.\n:::\n\n::: attention Erreur fréquente\nEnvoyer le message sans « et attendre », puis lire une variable que les autres scripts n'ont pas fini de modifier.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/c4_corrige.png",
+      "w": 300,
+      "h": 207
+     }
+    },
+    {
+     "id": "c5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Simuler un tirage",
+     "partie": "Événements, messages et hasard",
+     "enonce": "Une urne contient $5$ boules numérotées de $1$ à $5$ ; on gagne si l'on tire la boule $1$ ou la boule $2$. Le script de la figure simule $500$ tirages. Cocher les affirmations vraies.",
+     "figure": {
+      "src": "/quiz/248/c5_enonce.png",
+      "w": 490,
+      "h": 394
+     },
+     "choix": [
+      "La probabilité de gagner est $0{,}4$.",
+      "Le lutin dit exactement $0{,}4$ à chaque exécution.",
+      "Le lutin dit une fréquence, en général proche de $0{,}4$.",
+      "On pourrait placer « mettre gains à 0 » dans la boucle.",
+      "Avec la condition « p < 2 », le script simulerait une probabilité de $0{,}2$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **La probabilité** : $2$ boules gagnantes sur $5$, qui ont toutes la même chance : $\\dfrac{2}{5} = 0{,}4$ (vrai) ; « p < 3 » correspond aux boules $1$ et $2$ (figure).\n2. **La simulation** : le lutin dit gains / 500, la fréquence des gains sur $500$ tirages ; elle change d'une exécution à l'autre et reste en général proche de $0{,}4$ (vrai), sans valoir exactement $0{,}4$ à chaque fois (faux).\n3. **Le compteur** : il est mis à $0$ une seule fois, avant la boucle ; dans la boucle, il serait remis à $0$ à chaque tirage (faux). Avec « p < 2 », seule la boule $1$ gagne : $\\dfrac{1}{5} = 0{,}2$ (vrai).\n\n::: resultat\nVraies : la probabilité vaut $0{,}4$ ; le lutin dit une fréquence proche de $0{,}4$ ; avec « p < 2 », on simule une probabilité de $0{,}2$.\n:::\n\n::: attention Erreur fréquente\nConfondre fréquence et probabilité : la fréquence observée varie d'une simulation à l'autre ; seule la probabilité vaut exactement $0{,}4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/c5_corrige.png",
+      "w": 314,
+      "h": 128
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : la guirlande d'étoiles",
+   "intro": "Une épreuve en 8 questions : événement, variables, test, boucle, tracé, bloc personnalisé et hasard.",
+   "duree": 25,
+   "parties": [
+    "Algorithme, programme et script",
+    "Variables, entrées et sorties",
+    "Instructions conditionnelles",
+    "Les boucles",
+    "Déplacer le lutin et tracer",
+    "Blocs personnalisés",
+    "Événements, messages et hasard"
+   ],
+   "contexte": "Pour une carte de vœux, Inès programme un lutin qui dessine une guirlande d'étoiles. Le script principal utilise le bloc personnalisé « étoile », dont la définition est écrite sous lui (figure).\n\nLe lutin ne trace que lorsque le stylo est en position d'écriture.",
+   "contexte_figure": {
+    "src": "/quiz/248/x_etoiles.png",
+    "w": 397,
+    "h": 933
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le départ du script",
+     "partie": "Algorithme, programme et script",
+     "enonce": "Qu'est-ce qui déclenche le script principal d'Inès ?",
+     "choix": [
+      "Un clic sur le drapeau vert.",
+      "L'appel « étoile (40) ».",
+      "La réponse tapée par Inès.",
+      "Le bloc « définir étoile »."
+     ],
+     "bonne": 0,
+     "explication": "1. **Le bloc chapeau** : un script commence par un bloc chapeau, l'événement qui le déclenche ; celui du script principal est « quand le drapeau est cliqué » (figure).\n2. **Le bloc « définir étoile »** n'est pas un événement : ses blocs ne s'exécutent qu'à chaque appel « étoile (40) », depuis la boucle du script principal.\n3. **La réponse d'Inès** arrive pendant le script, au bloc « demander » : à ce moment-là, le script a déjà démarré.\n\n::: resultat\nLe script principal démarre au clic sur le drapeau vert.\n:::\n\n::: attention Erreur fréquente\nCroire que le bloc « définir » est un script qui démarre seul : il ne s'exécute que lorsqu'on appelle le bloc.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x1_corrige.png",
+      "w": 281,
+      "h": 408
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "La variable x",
+     "partie": "Variables, entrées et sorties",
+     "enonce": "Inès répond $3$. Affirmation : « À la fin du premier tour de la boucle « répéter n fois », la variable x vaut $-120$. »",
+     "reponse": true,
+     "explication": "1. **Avant la boucle** : « mettre x à −200 » donne x $= -200$ (figure).\n2. **Le premier tour** : le lutin va en $(-200\\ ;\\ 0)$, trace une étoile, puis « ajouter 80 à x » donne x $= -200 + 80 = -120$.\n3. **Conclure** : à la fin du premier tour, x vaut $-120$ ; l'affirmation est vraie.\n\n::: resultat\nVrai : x vaut $-120$ à la fin du premier tour.\n:::\n\n::: attention Erreur fréquente\nConfondre « ajouter 80 à x » et « mettre x à 80 » : « ajouter » augmente la valeur, il ne la remplace pas.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x2_corrige.png",
+      "w": 286,
+      "h": 156
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Une réponse trop grande",
+     "partie": "Instructions conditionnelles",
+     "enonce": "Inès répond $8$. Combien d'étoiles le lutin dessine-t-il ?",
+     "nature": "nombre",
+     "reponses": [
+      "5"
+     ],
+     "placeholder": "nombre d'étoiles",
+     "explication": "1. **Le test** : « si n > 5 alors mettre n à 5 » ; avec n $= 8$, la condition $8 > 5$ est vraie (figure).\n2. **La branche exécutée** : « mettre n à 5 » remplace $8$ par $5$.\n3. **La boucle** : « répéter n fois » fait donc $5$ tours, une étoile par tour.\n\n::: resultat\nLe lutin dessine $5$ étoiles.\n:::\n\n::: attention Erreur fréquente\nOublier le test et répondre $8$ : le bloc « si » limite le nombre d'étoiles à $5$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x3_corrige.png",
+      "w": 346,
+      "h": 135
+     }
+    },
+    {
+     "id": "x4",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La valeur finale de x",
+     "partie": "Les boucles",
+     "enonce": "Inès répond $4$. Quelle est la valeur de la variable x à la fin du script ?",
+     "nature": "nombre",
+     "reponses": [
+      "120"
+     ],
+     "placeholder": "valeur de x",
+     "explication": "1. **Le nombre de tours** : $4 > 5$ est faux, n reste $4$ et la boucle fait $4$ tours (figure).\n2. **Chaque tour** ajoute $80$ à x, qui part de $-200$ : x prend les valeurs $-120$, $-40$, $40$, puis $120$.\n3. **Le calcul direct** : $-200 + 4 \\times 80 = 120$.\n\n::: resultat\nÀ la fin du script, x vaut $120$.\n:::\n\n::: attention Erreur fréquente\nCompter un tour de moins ($40$) : « ajouter 80 à x » est exécuté à chacun des $4$ tours, y compris le dernier.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x4_corrige.png",
+      "w": 314,
+      "h": 96
+     }
+    },
+    {
+     "id": "x5",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Les virages d'une étoile",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Pendant le tracé d'une étoile, de combien de degrés le lutin tourne-t-il en tout ?",
+     "choix": [
+      "$720^\\circ$",
+      "$360^\\circ$",
+      "$144^\\circ$",
+      "$540^\\circ$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les virages** : la boucle du bloc « étoile » fait $5$ tours ; à chaque tour, le lutin tourne de $144^\\circ$ dans le sens des aiguilles d'une montre (figure).\n2. **Le total** : $5 \\times 144^\\circ = 720^\\circ$.\n3. **Le sens** : $720^\\circ = 2 \\times 360^\\circ$, deux tours complets : le lutin revient à son point de départ avec sa première orientation.\n\n::: resultat\nLe lutin tourne de $720^\\circ$ en tout.\n:::\n\n::: attention Erreur fréquente\nRépondre $360^\\circ$ comme pour un polygone : pour cette étoile à cinq branches, le lutin fait deux tours complets.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x5_corrige.png",
+      "w": 360,
+      "h": 149
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Une guirlande de trois étoiles",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Inès répond $3$. Cocher les affirmations vraies.",
+     "choix": [
+      "Les points de départ des trois étoiles ont tous pour ordonnée $0$.",
+      "Deux étoiles voisines se touchent.",
+      "La troisième étoile part du point $(-40\\ ;\\ 0)$.",
+      "Le lutin trace un trait entre deux étoiles.",
+      "Après chaque étoile, le lutin regarde de nouveau vers la droite."
+     ],
+     "bonnes": [
+      0,
+      2,
+      4
+     ],
+     "explication": "1. **Les départs** : « aller à x : x y : 0 » avec x $= -200$, puis $-120$, puis $-40$ ; l'ordonnée vaut $0$ à chaque fois (vrai) et la troisième étoile part de $(-40\\ ;\\ 0)$ (vrai) (figure).\n2. **Les écarts** : une étoile mesure $40$ pas de large, de son départ au bout de son premier trait, et deux départs sont espacés de $80$ pas : il reste $40$ pas entre deux étoiles, qui ne se touchent pas (faux) ; le stylo est relevé à la fin du bloc « étoile », donc aucun trait entre deux étoiles (faux).\n3. **L'orientation** : chaque étoile fait tourner le lutin de $720^\\circ$, deux tours complets ; il regarde de nouveau vers la droite (vrai).\n\n::: resultat\nVraies : les départs ont pour ordonnée $0$ ; la troisième étoile part de $(-40\\ ;\\ 0)$ ; après chaque étoile, le lutin regarde de nouveau vers la droite.\n:::\n\n::: attention Erreur fréquente\nCroire que le lutin trace en allant d'une étoile à la suivante : « relever le stylo », à la fin du bloc, l'en empêche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x6_corrige.png",
+      "w": 336,
+      "h": 192
+     }
+    },
+    {
+     "id": "x7",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Des étoiles qui se touchent",
+     "partie": "Blocs personnalisés",
+     "enonce": "Inès veut que deux étoiles voisines se touchent exactement, pointe contre pointe. Elle ne change que le nombre écrit dans l'appel « étoile (40) ». Quel nombre doit-elle écrire ?",
+     "nature": "nombre",
+     "reponses": [
+      "80"
+     ],
+     "placeholder": "paramètre de l'appel",
+     "explication": "1. **La largeur d'une étoile** : la pointe de gauche est le départ, la pointe de droite est au bout du premier trait ; la largeur de l'étoile vaut donc le paramètre c (figure).\n2. **L'écart des départs** : « ajouter 80 à x » espace deux départs de $80$ pas, quel que soit c.\n3. **Se toucher** : la pointe de droite d'une étoile doit tomber sur le départ de la suivante, donc c $= 80$ : l'appel devient « étoile (80) ».\n\n::: resultat\nInès écrit « étoile (80) ».\n:::\n\n::: attention Erreur fréquente\nRépondre $40$, l'écart actuel entre deux étoiles : c'est la largeur de l'étoile, égale à c, qui doit atteindre $80$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x7_corrige.png",
+      "w": 308,
+      "h": 238
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Un nombre d'étoiles au hasard",
+     "partie": "Événements, messages et hasard",
+     "enonce": "Inès remplace les blocs « demander … » et « mettre n à réponse » par « mettre n à nombre aléatoire entre 1 et 8 ». Quelle est la probabilité que le lutin dessine exactement $5$ étoiles ?",
+     "choix": [
+      "$0{,}5$",
+      "$0{,}125$",
+      "$0{,}625$",
+      "$0{,}375$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Les tirages** : « nombre aléatoire entre 1 et 8 » donne l'un des $8$ entiers de $1$ à $8$, chacun avec la même probabilité $\\dfrac{1}{8}$ (figure).\n2. **Les cas favorables** : n $= 5$ donne $5$ étoiles ; n $= 6$, $7$ ou $8$ est ramené à $5$ par le test « si n > 5 » : $4$ cas sur $8$.\n3. **Le calcul** : $\\dfrac{4}{8} = 0{,}5$.\n\n::: resultat\nLa probabilité est $0{,}5$.\n:::\n\n::: attention Erreur fréquente\nNe compter que le tirage $5$ ($0{,}125$) : le test « si n > 5 » ramène aussi $6$, $7$ et $8$ à $5$ étoiles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/248/x8_corrige.png",
+      "w": 286,
+      "h": 124
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -71,6 +71,8 @@ En Terminale, la spécialité passe à 6 heures : **limites, continuité, convex
 
 Maths expertes est une option de **3 heures** en Terminale, réservée aux élèves qui gardent la spécialité maths. Elle aborde des thèmes nouveaux : **nombres complexes, arithmétique, matrices et graphes**. Elle est fortement conseillée pour les classes préparatoires scientifiques comme MPSI ou MP2I, et utile pour toutes les études où les maths pèsent lourd.
 
+Vous envisagez une école d’ingénieurs après le bac ? Découvrez [ce qui change en maths aux concours post-bac](/blog/maths-concours-ingenieurs-post-bac/).
+
 ## Maths complémentaires : garder des maths après avoir arrêté la spécialité
 
 Maths complémentaires est une option de **3 heures** en Terminale pour les élèves qui ont suivi la spécialité maths en Première mais ne la gardent pas. Elle reprend des outils utiles dans beaucoup d’études : **fonctions, logarithme et exponentielle, probabilités et statistiques, modélisation**. C’est souvent le bon choix pour la santé, l’économie, la gestion ou la psychologie.

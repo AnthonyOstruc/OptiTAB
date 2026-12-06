@@ -66,6 +66,8 @@ Pour l’épreuve passée en Première à partir de l’année scolaire 2026-202
 
 Les questions d’automatismes vérifient des savoir-faire de base à mobiliser **sans calculatrice**. Les exercices demandent de raisonner et de rédiger. La maîtrise de la langue est prise en compte à hauteur de deux points sur vingt, intégrés à la note.
 
+Le calcul sans calculatrice est aussi utile pour préparer certains [concours d’écoles d’ingénieurs après le bac](/blog/maths-concours-ingenieurs-post-bac/), dont les épreuves ont leurs propres formats.
+
 ## Les automatismes à maîtriser
 
 Les automatismes reprennent notamment des notions vues depuis le collège. Voici des exemples à travailler, à compléter avec le programme de votre parcours :

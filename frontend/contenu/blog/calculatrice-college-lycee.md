@@ -103,6 +103,8 @@ Au bac, les règles diffèrent selon l’épreuve :
 - **épreuve anticipée de maths de Première** : elle se passe entièrement **sans calculatrice** ;
 - **épreuve de spécialité maths en Terminale** : la calculatrice est autorisée **en mode examen actif**, ainsi que les calculatrices sans mémoire de type collège.
 
+Certains [concours d’écoles d’ingénieurs post-bac](/blog/maths-concours-ingenieurs-post-bac/) se déroulent également sans calculatrice : vérifiez les règles du concours et de votre session.
+
 <p class="bl-lire"><strong>Lire aussi :</strong> <a href="/blog/epreuve-anticipee-de-maths-premiere/">Épreuve anticipée de maths en Première : format, programme et méthode</a></p>
 
 ## Le mode examen, comment ça marche ?

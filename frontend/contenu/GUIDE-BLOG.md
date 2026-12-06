@@ -51,6 +51,12 @@ Articles présents dans les fichiers locaux au 29/11/2026 :
 | Exercices d'automatismes du brevet | `automatismes-brevet-maths-exercices` |
 | Exercices d'automatismes de Première | `automatismes-bac-maths-premiere-exercices` |
 | Maths aux concours d'ingénieurs post-bac (article invité de Groupe Réussite) | `maths-concours-ingenieurs-post-bac` |
+| Choisir sa prépa scientifique : MPSI, PCSI, PTSI, MP2I | `choisir-prepa-scientifique-mpsi-pcsi-ptsi-mp2i` |
+| Parcoursup 2027 : vœux de prépas et écoles d'ingénieurs | `parcoursup-ecole-ingenieur-voeux-prepas-concours` |
+| Prépa intégrée ou CPGE pour devenir ingénieur | `prepa-integree-ou-cpge-ecole-ingenieur` |
+
+Les trois derniers articles ont été préparés et validés par le propriétaire le
+06/12/2026 pour publication. Vérifier leur déploiement sur Render après le push.
 
 Préparé et envoyé au dépôt le 29/11/2026 : `reviser-bac-specialite-maths`
 (révisions de la spécialité maths de Terminale). Déploiement Render à vérifier.
@@ -146,6 +152,22 @@ prévoit des questions à réponses courtes pour les élèves de Première en 20
 Les ressources sur les pourcentages et fractions répondent déjà à des questions
 de calcul : améliorer ou relier ces pages plutôt que copier leur cours dans un
 article. La demande exacte de chaque piste reste à mesurer.
+
+### Recherche orientation — 06/12/2026
+
+Recherche web française sur « quelle prépa scientifique choisir », « MPSI PCSI
+PTSI MP2I », « Parcoursup école ingénieur vœux concours » et « prépa intégrée
+ou CPGE ». Les pages concurrentes montrent que ces questions sont traitées,
+mais ne prouvent ni un volume de recherche ni un classement. Pas de données
+Search Console, Google Trends ou outil de mots-clés accessibles pendant cette
+recherche : sujets saisonniers proposés comme **hypothèses à valider**, sans
+revendiquer qu'ils sont les plus recherchés.
+
+| Requête et public | Intention, valeur ajoutée et décision | Sources et liens OptiTAB |
+|---|---|---|
+| Quelle prépa scientifique choisir ? Lycéens de voie générale | **Créer** : comparer MPSI, PCSI, PTSI et MP2I, leur contenu et leur deuxième année ; distinct du choix de spécialité au lycée. | [Onisep MPSI](https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-scientifiques/la-prepa-mpsi-mathematiques-physique-et-sciences-de-l-ingenieur), [Onisep MP2I](https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-scientifiques/la-prepa-mp2i-mathematiques-physique-ingenierie-et-informatique) ; article spécialité maths et deux guides ci-dessous. |
+| Parcoursup école d'ingénieurs et prépas, vœux 2027. Candidats et parents | **Créer** : calendrier, décompte illustré et étapes de candidature ; distinct de l'article existant sur les épreuves de maths aux concours. Actualiser chaque session. | [Calendrier Parcoursup](https://www.parcoursup.gouv.fr/calendrier), [FAQ vœux](https://www.parcoursup.gouv.fr/faq/thematiques/fonctionnement-de-parcoursup/formuler-ses-voeux) ; article maths aux concours et deux autres guides. |
+| Prépa intégrée ou CPGE. Lycéens et parents | **Créer** : comparer le moment du choix d'école, les admissions, la validation et les frais ; distinct du choix entre filières de CPGE. | [Onisep prépas intégrées](https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-d-ingenieurs/les-prepas-integrees-en-ecole-d-ingenieurs) et [voies d'accès](https://www.onisep.fr/formation/les-principaux-domaines-de-formation/les-ecoles-d-ingenieurs/les-differentes-voies-d-acces-en-ecole-d-ingenieurs) ; article maths aux concours et deux autres guides. |
 
 ## 4. Créer un article avec exactement le même modèle
 

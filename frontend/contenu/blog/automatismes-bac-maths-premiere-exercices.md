@@ -54,6 +54,8 @@ Commencez par repérer les thèmes où vous hésitez : fractions et priorités, 
 
 Faites régulièrement une courte série sans calculatrice, avec des questions mélangées. Corrigez aussitôt, notez les erreurs et refaites les questions quelques jours plus tard. Alternez avec des exercices plus longs pour préparer aussi la seconde partie de l’épreuve.
 
+Cet entraînement consolide aussi des bases utiles pour les [concours d’ingénieurs post-bac](/blog/maths-concours-ingenieurs-post-bac/), qui demandent ensuite une préparation adaptée à leurs épreuves.
+
 Pour reprendre les bases, utilisez les ressources sur les [fractions](/ressources-gratuites/methodes/calculer-avec-des-fractions/) et les [pourcentages](/ressources-gratuites/methodes/calculer-un-pourcentage/), ainsi que les [cours de Première](/ressources-gratuites/maths/premiere/).
 
 ## S’exercer avec un sujet officiel

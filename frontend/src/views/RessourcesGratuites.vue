@@ -24,7 +24,6 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import VitrineLayout from '@/components/vitrine/VitrineLayout.vue'
 import { RACINE_BLOG, RACINE_RESSOURCES } from '@/router/ressources'
-import { vitrineMatieres } from '@/config/vitrineContent'
 
 const route = useRoute()
 const texte = computed(() => (route.path.startsWith('/blog')
@@ -37,8 +36,8 @@ const texte = computed(() => (route.path.startsWith('/blog')
     }
   : {
       kicker: 'Ressources gratuites',
-      titre: `Cours de maths gratuits, du ${vitrineMatieres[0].premiereClasse} à la Terminale`,
-      lead: 'Cette page n’est pas disponible pour le moment. Retrouve tous les cours, fiches de révision et exercices corrigés gratuits depuis l’accueil des ressources.',
+      titre: 'Ressources gratuites de maths et de physique-chimie',
+      lead: 'Cette page n’est pas disponible pour le moment. Retrouve les exercices corrigés, les formulaires de maths et de physique-chimie et les méthodes depuis l’accueil des ressources.',
       lien: RACINE_RESSOURCES,
       bouton: 'Voir les ressources gratuites'
     }))

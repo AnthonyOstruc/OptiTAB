@@ -118,6 +118,6 @@ Une table par semaine suffit, en commençant par les plus faciles. Chaque jour, 
 
 Les tables se construisent au **CE1 et au CE2** et doivent être sues par cœur **à la fin du CE2**. Elles sont ensuite entretenues au CM1 et au CM2, où elles deviennent indispensables pour la multiplication posée, la division et les fractions. Il n’est jamais trop tard pour les reprendre : un élève de 6e ou de 5e qui hésite encore gagne beaucoup à les retravailler.
 
-Pour s’entraîner avec des exercices corrigés : [construire les premières tables (CE1)](/ressources-gratuites/maths/ce1/construire-les-premieres-tables/), [construire les autres tables (CE1)](/ressources-gratuites/maths/ce1/construire-les-autres-tables/) et [tables, facteurs et multiples (CE2)](/ressources-gratuites/maths/ce2/tables-facteurs-et-multiples/).
+Pour s’entraîner : la [table de multiplication de 1 à 20](/ressources-gratuites/tables/table-de-multiplication/), avec des astuces pour la retenir, et des [multiplications posées à imprimer](/ressources-gratuites/fiches-a-imprimer/multiplications-posees-ce2/), avec leur corrigé.
 
 <p class="bl-lire"><strong>Lire aussi :</strong> <a href="/blog/comment-aider-son-enfant-en-maths/">Comment aider son enfant en maths : 8 conseils de professeurs</a></p>

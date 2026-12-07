@@ -78,7 +78,7 @@ Les automatismes reprennent notamment des notions vues depuis le collège. Voici
 - **Fonctions :** lire une image, un antécédent, un signe ou des variations sur un graphique.
 - **Statistiques et probabilités :** moyenne, fréquence, probabilité d’un événement simple.
 
-Ces savoir-faire se révisent en reprenant les chapitres de [maths de Seconde](/ressources-gratuites/maths/seconde/) et de [Première](/ressources-gratuites/maths/premiere/), avec leurs fiches et leurs exercices corrigés.
+Ces savoir-faire se révisent avec les méthodes pour [calculer un pourcentage](/ressources-gratuites/methodes/calculer-un-pourcentage/) et [calculer avec des fractions](/ressources-gratuites/methodes/calculer-avec-des-fractions/), et avec les formulaires de [factorisation](/ressources-gratuites/formulaires/factorisation/), des [équations et inéquations](/ressources-gratuites/formulaires/equations-inequations/) et des [statistiques](/ressources-gratuites/formulaires/statistiques/).
 
 <aside class="bl-encart">
 <p class="bl-encart__titre">Sans calculatrice</p>

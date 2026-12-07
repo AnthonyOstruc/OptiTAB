@@ -67,7 +67,7 @@ Ce parcours peut convenir si vous avez déjà trouvé une école et un programme
 
 Les deux demandent de la régularité. En CPGE, le rythme et la préparation aux concours structurent une grande partie du travail. En prépa intégrée, il faut aussi suivre les cours, réussir les évaluations et valider sa progression. Le programme, l’accompagnement et la pression ressentie varient selon la formation et la personne : aucune des deux voies ne garantit une scolarité facile.
 
-Pour vous préparer, consolidez vos acquis de Terminale plutôt que de chercher à apprendre tout le programme du supérieur en avance. Reprendre le calcul, les fonctions et la rédaction d’un raisonnement peut être utile. Les [ressources de maths de Terminale](/ressources-gratuites/maths/terminale/) permettent de revoir les notions étudiées au lycée.
+Pour vous préparer, consolidez vos acquis de Terminale plutôt que de chercher à apprendre tout le programme du supérieur en avance. Reprendre le calcul, les fonctions et la rédaction d’un raisonnement peut être utile. Les [formulaires de maths](/ressources-gratuites/formulaires/) et les [exercices corrigés](/ressources-gratuites/exercices-corriges/) permettent de revoir les notions étudiées au lycée.
 
 ## Cinq questions à se poser avant de candidater
 

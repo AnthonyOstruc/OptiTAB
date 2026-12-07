@@ -162,18 +162,17 @@ const ICONES = {
 
 // Valeurs : true = inclus, false = non inclus, texte = accès partiel.
 // Vérifié le 2026-11-30 sur le serveur (subscriptions/acces_contenu.py) et la base :
-// - sans compte : pages /ressources-gratuites/ = cours et fiches de maths du CE1 à la
-//   Terminale (le CP est désactivé depuis le 01/12/2026) et de physique-chimie de la 5e
-//   à la Terminale, 3 exercices corrigés par chapitre (access_scope « both ») ; rien en
-//   prépa MPSI ;
+// - sans compte : pages /ressources-gratuites/ = exercices de maths corrigés par thème,
+//   formulaires de maths et de physique-chimie, tables et méthodes ; plus aucun cours en
+//   libre accès depuis le 07/12/2026 (maths puis physique-chimie) ;
 // - compte gratuit : en plus, l'aperçu de chaque chapitre de toutes les matières, prépa
 //   comprise (début du cours, 1 exercice corrigé ; fiches verrouillées) et le suivi (XP) ;
 // - abonnement : toute la classe, dans toutes les matières.
 const COMPARATIF = [
-  { label: `Cours et fiches de maths (${vitrineMatieres[0].premiereClasse} à Terminale)`, valeurs: [true, true, true] },
-  { label: 'Cours et fiches de physique-chimie (5e à Terminale)', valeurs: [true, true, true] },
-  { label: 'Maths en prépa MPSI', valeurs: [false, 'Aperçu de chaque chapitre', true] },
-  { label: 'Exercices corrigés pas à pas', valeurs: ['3 par chapitre', '3 par chapitre', `Tous (${chiffresSite.exercices})`] },
+  { label: `Cours et fiches de maths (${vitrineMatieres[0].premiereClasse} à la prépa MPSI)`, valeurs: [false, 'Aperçu de chaque chapitre', true] },
+  { label: `Cours et fiches de physique-chimie (${vitrineMatieres[1].premiereClasse} à Terminale)`, valeurs: [false, 'Aperçu de chaque chapitre', true] },
+  { label: 'Exercices corrigés pas à pas', valeurs: ['Une sélection gratuite', 'Une sélection + 1 par chapitre', `Tous (${chiffresSite.exercices})`] },
+  { label: 'Formulaires, tables et méthodes', valeurs: [true, true, true] },
   { label: 'Suivi de progression et XP', valeurs: [false, true, true] },
   { label: 'Ordinateur, tablette et téléphone', valeurs: [true, true, true] }
 ]

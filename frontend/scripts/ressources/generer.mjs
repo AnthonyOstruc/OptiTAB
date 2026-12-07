@@ -11,16 +11,9 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { slugifier } from './catalogue.mjs'
 import { lireInstantane } from './instantane.mjs'
-import { MAX_TITRE } from './titres.mjs'
-import {
-  composerFormules, contenuEnHtml, feuilleMathJax, latexEnTexte, objectifs, preparerRendu, texteBrut
-} from './rendu.mjs'
-import {
-  RACINE, absolu, blocClassesPc, gabarit, pageAccueil, pageClasse, pageCours, pageExercices, pageFiche, pageRedirection,
-  titreExercice, urlClasse, urlCours, urlExercices, urlFiche, urlMarkdown
-} from './pages.mjs'
+import { composerFormules, feuilleMathJax, preparerRendu } from './rendu.mjs'
+import { RACINE, absolu, gabarit, pageAccueil, pageRedirection, urlClasse, urlMarkdown } from './pages.mjs'
 import {
   ANCIENNES_ADRESSES, RACINE_BLOG, indexRechercheBlog, jsonldArticle, jsonldBlog, lireArticles, llmsBlog,
   markdownArticle, metaArticle, pageArticle, pageBlog, pagesListes, urlArticle
@@ -29,10 +22,8 @@ import {
   RUBRIQUES, donneesAccueil, figuresAPublier, jsonldFormulaire, jsonldFormulaires,
   lireFormulaires, llmsFormulaires, markdownFormulaire, pageFormulaire, pageFormulaires, rendreFormulaire, urlFormulaire
 } from './formulaires.mjs'
-import {
-  FAQ, correspondances, descriptionCourte, jsonldAccueil, jsonldChapitre, jsonldClasse,
-  llmsTxt, markdownChapitre, markdownClasse, planDuSite
-} from './seo.mjs'
+import { FAQ, correspondances, jsonldAccueil, llmsTxt, planDuSite } from './seo.mjs'
+import { HUB_EXERCICES, adressesChapitre, preparerRetraits } from './retraits.mjs'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const FRONT = path.resolve(ICI, '..', '..')
@@ -90,37 +81,6 @@ function feuilleDeStyle() {
   return chemin
 }
 
-// Titres de parties (h2) : identifiant pour le sommaire et les liens directs.
-function titresEtAncres(html) {
-  const titres = []
-  const vus = new Set()
-  const sortie = html.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (tout, attributs, interieur) => {
-    const num = (interieur.match(/class="otm-h2-num"[^>]*>([\s\S]*?)<\/span>/) || [])[1]
-    const texteHtml = (interieur.match(/class="otm-h2-text"[^>]*>([\s\S]*?)<\/span>/) || [])[1] || interieur
-    const texte = latexEnTexte(texteBrut(texteHtml))
-    if (!texte || /\sid="/.test(attributs)) return tout
-    let id = slugifier(texte, 48)
-    while (vus.has(id)) id += '-2'
-    vus.add(id)
-    titres.push({ id, num: num ? texteBrut(num) : '', texte, html: texteHtml.trim() })
-    return `<h2${attributs} id="${id}">${interieur}</h2>`
-  })
-  return { html: sortie, titres }
-}
-
-const premiereImage = (...listes) => {
-  for (const l of listes) {
-    const im = (l || []).find((x) => x && x.image)
-    if (im) return im.image
-  }
-  return null
-}
-const imagesDe = (...listes) => listes.flatMap((l) => (l || []).map((x) => x && x.image).filter(Boolean))
-
-// Titre pour Google : le premier qui tient en entier (65 caractères), sinon le
-// dernier, que titreDePage raccourcit en gardant la classe.
-const premierTitre = (...candidats) => candidats.find((t) => t.length <= MAX_TITRE) || candidats[candidats.length - 1]
-
 let totalFormules = 0
 const latexRestant = []
 function finaliser(url, page) {
@@ -140,12 +100,8 @@ async function main() {
   // tout filtre, leurs liens vers les chapitres sont vérifiés sur le catalogue complet.
   const formulaires = Object.entries(RUBRIQUES).flatMap(([categorie, r]) => (
     lireFormulaires(path.join(FRONT, 'contenu', r.dossier), catalogue, categorie)))
-  // Maillage interne : chaque chapitre lié à un formulaire ou à une table affiche une carte vers lui.
-  for (const f of formulaires) {
-    for (const ch of f.chapitres) {
-      (ch.formulaires ||= []).push({ url: urlFormulaire(f), titre: f.titre, resume: f.resume, article: RUBRIQUES[f.categorie].article })
-    }
-  }
+  // Exercices corrigés par classe : pied de page de toutes les pages, bas des articles du blog.
+  catalogue.exercicesCorriges = donneesAccueil(formulaires).exercices
   if (FILTRE_CLASSES || LIMITE) {
     const filtrer = (classes) => classes
       .filter((c) => !FILTRE_CLASSES || FILTRE_CLASSES.includes(c.slug))
@@ -160,8 +116,7 @@ async function main() {
     catalogue.pc.chapitres = catalogue.pc.classes.flatMap((c) => c.chapitres)
   }
   if (!catalogue.chapitres.length) throw new Error('Aucun chapitre gratuit lu : construction arrêtée.')
-  journal(`${catalogue.classes.length} classes, ${catalogue.chapitres.length} chapitres, ${catalogue.totaux.exercicesGratuits} exercices gratuits`)
-  journal(`physique-chimie : ${catalogue.pc.classes.length} classes, ${catalogue.pc.chapitres.length} chapitres, ${catalogue.pc.totaux.exercicesGratuits} exercices gratuits`)
+  journal(`anciens cours gratuits à rediriger : maths ${catalogue.classes.length} classes et ${catalogue.chapitres.length} chapitres, physique-chimie ${catalogue.pc.classes.length} classes et ${catalogue.pc.chapitres.length} chapitres`)
 
   await preparerRendu()
   const ctx = { css: feuilleDeStyle(), ...suiviDuSite() }
@@ -176,132 +131,53 @@ async function main() {
     return
   }
 
-  for (const ch of [...catalogue.chapitres, ...catalogue.pc.chapitres]) {
-    const { classe } = ch
-    const matiere = classe.matiere.texte
-    // Physique-chimie : la matière dans le titre quand elle tient (les maths gardent leurs titres).
-    const pc = classe.matiere.slug === 'physique-chimie'
-    // Cours
-    const brutCours = contenuEnHtml(ch.cours.contenu, ch.cours.images, 'cours')
-    const { html: htmlCours, titres } = titresEtAncres(brutCours)
-    const obj = objectifs(ch.cours.contenu) || latexEnTexte(texteBrut(ch.cours.excerpt || brutCours, 400))
-    const descCours = descriptionCourte(`Cours de ${matiere} ${classe.court} : ${ch.titre}. ${obj}`)
-    const imageCours = premiereImage(ch.cours.images)
-    const nbFigures = (htmlCours.match(/<img\b/g) || []).length
-    const infos = [
-      titres.length > 1 ? `${titres.length} parties` : 'Cours complet',
-      nbFigures ? `${nbFigures} schéma${nbFigures > 1 ? 's' : ''}` : '',
-      ch.cours.lecture_duree ? `Lecture ${String(ch.cours.lecture_duree).replace('~', '≈ ')}` : '',
-      'Conforme au programme'
-    ].filter(Boolean)
-    finaliser(urlCours(ch), {
-      titre: pc
-        ? premierTitre(`${ch.titre} – Cours de physique-chimie ${classe.court}`, `${ch.titre} – Physique-chimie ${classe.court}`)
-        : `${ch.titre} – Cours de maths ${classe.court}`,
-      description: descCours,
-      contenu: pageCours(ch, { html: htmlCours, titres, infos }),
-      catalogue, ctx, type: 'article', image: imageCours, markdown: urlMarkdown(ch),
-      jsonld: jsonldChapitre(ch, 'cours', { description: descCours, image: imageCours })
-    })
-    plan.push({ chemin: urlCours(ch), modifie: ch.modifie, images: imagesDe(ch.cours.images) })
-
-    // Fiche de révision
-    if (ch.fiche) {
-      const htmlFiche = contenuEnHtml(ch.fiche.contenu, ch.fiche.images, 'fiche')
-      const descFiche = descriptionCourte(`Fiche de révision de ${matiere} ${classe.court} : ${ch.titre}. L’essentiel à retenir : définitions, propriétés et méthodes, sur une page à relire ou imprimer.`)
-      const imageFiche = premiereImage(ch.fiche.images, ch.cours.images)
-      finaliser(urlFiche(ch), {
-        titre: pc
-          ? premierTitre(`${ch.titre} – Fiche de révision de physique-chimie ${classe.court}`, `${ch.titre} – Fiche de révision ${classe.court}`)
-          : `${ch.titre} – Fiche de révision ${classe.court}`,
-        description: descFiche,
-        contenu: pageFiche(ch, { html: htmlFiche }),
-        catalogue, ctx, type: 'article', image: imageFiche, markdown: urlMarkdown(ch),
-        jsonld: jsonldChapitre(ch, 'fiche', { description: descFiche, image: imageFiche })
-      })
-      plan.push({ chemin: urlFiche(ch), modifie: ch.modifie, images: imagesDe(ch.fiche.images) })
-    }
-
-    // Exercices corrigés
-    if (ch.exercices.length) {
-      const rendus = ch.exercices.map((ex) => ({
-        ex,
-        enonce: contenuEnHtml(ex.contenu || ex.question, ex.images, 'exercice'),
-        etapes: contenuEnHtml(ex.etapes, ex.images, 'exercice'),
-        solution: contenuEnHtml(ex.solution, ex.images, 'exercice')
-      }))
-      const descExos = descriptionCourte(`${ch.exercices.length} exercices corrigés de ${matiere} ${classe.court} sur ${ch.titre.charAt(0).toLowerCase() + ch.titre.slice(1)}, avec correction détaillée pas à pas : ${ch.exercices.map(titreExercice).join(' ; ')}.`)
-      const imageExos = premiereImage(...ch.exercices.map((x) => x.images), ch.cours.images)
-      finaliser(urlExercices(ch), {
-        titre: pc
-          ? premierTitre(`${ch.titre} – Exercices corrigés de physique-chimie ${classe.court}`, `${ch.titre} – Exercices corrigés ${classe.court}`)
-          : `${ch.titre} – Exercices corrigés ${classe.court}`,
-        description: descExos,
-        contenu: pageExercices(ch, rendus),
-        catalogue, ctx, type: 'article', image: imageExos, markdown: urlMarkdown(ch),
-        jsonld: jsonldChapitre(ch, 'exercices', { description: descExos, image: imageExos })
-      })
-      plan.push({ chemin: urlExercices(ch), modifie: ch.modifie, images: imagesDe(...ch.exercices.map((x) => x.images)) })
-    }
-
-    ecrire(urlMarkdown(ch), markdownChapitre(ch))
-  }
-
-  // Pages des classes (avec les conseils du blog adaptés à chacune)
-  const articlesBlog = lireArticles(path.join(FRONT, 'contenu', 'blog'))
-  for (const classe of [...catalogue.classes, ...catalogue.pc.classes]) {
-    const { titre: Matiere, texte: matiere } = classe.matiere
-    const description = descriptionCourte(`${Matiere} ${classe.court} : cours complets, fiches de révision et exercices corrigés gratuits, chapitre par chapitre. ${classe.accroche}`)
-    finaliser(urlClasse(classe), {
-      titre: `${Matiere} ${classe.court} : cours, fiches et exercices corrigés gratuits`,
-      description,
-      contenu: pageClasse(classe, catalogue, articlesBlog),
-      catalogue, ctx,
-      jsonld: jsonldClasse(classe),
-      motsCles: `cours ${matiere} ${classe.court}, exercices corrigés ${matiere} ${classe.court}, fiche révision ${matiere} ${classe.court}`
-    })
-    ecrire(`${urlClasse(classe)}index.md`, markdownClasse(classe))
-    const dernier = classe.chapitres.map((ch) => ch.modifie).filter(Boolean).sort().pop()
-    plan.unshift({ chemin: urlClasse(classe), modifie: dernier })
-  }
-
   // Accueil des ressources
   const accueil = donneesAccueil(formulaires)
-  const descriptionAccueil = `${catalogue.totaux.cours} cours de maths, ${catalogue.totaux.fiches} fiches de révision et ${catalogue.totaux.exercicesGratuits} exercices corrigés pas à pas, du ${catalogue.classes[0].court} à la Terminale, conformes au programme. Gratuit, sans inscription.`
+  const descriptionAccueil = 'Exercices de maths corrigés pas à pas, formulaires, tables et méthodes avec calculateurs, formules de physique-chimie expliquées. Gratuit, sans inscription.'
   finaliser(RACINE, {
-    titre: `Cours de maths gratuits du ${catalogue.classes[0].court} à la Terminale : cours, fiches, exercices corrigés`,
+    titre: 'Ressources gratuites de maths et de physique-chimie',
     description: descriptionAccueil,
-    contenu: pageAccueil(catalogue, FAQ, accueil),
+    contenu: pageAccueil(FAQ, accueil),
     catalogue, ctx,
-    jsonld: jsonldAccueil(catalogue, accueil, descriptionAccueil)
+    jsonld: jsonldAccueil(accueil, descriptionAccueil)
   })
-  plan.unshift({ chemin: RACINE, modifie: new Date().toISOString() })
+  plan.unshift({ chemin: RACINE })
 
   // Index de la recherche de l'accueil : [titre, rubrique, adresse, mots en plus].
-  const index = [
-    ...catalogue.classes.map((c) => [`Maths ${c.court}`, 'Tous les chapitres de la classe', urlClasse(c), c.nom || '']),
-    ...catalogue.classes.flatMap((c) => c.chapitres.map((ch) => [ch.titre, `Maths ${c.court} · cours, fiche et exercices`, urlCours(ch), ch.theme || ''])),
-    ...catalogue.pc.classes.map((c) => [`Physique-chimie ${c.court}`, 'Tous les chapitres de la classe', urlClasse(c), `physique chimie PC ${c.nom || ''}`]),
-    ...catalogue.pc.classes.flatMap((c) => c.chapitres.map((ch) => [ch.titre, `Physique-chimie ${c.court} · cours, fiche et exercices`, urlCours(ch), `${ch.theme || ''} physique chimie`])),
-    ...formulaires.map((f) => [f.titre, RUBRIQUES[f.categorie || 'formulaire']?.court || 'Formulaire', urlFormulaire(f), [f.resume, ...f.motsCles].join(' ')])
-  ]
+  const index = formulaires.map((f) => [f.titre, RUBRIQUES[f.categorie || 'formulaire']?.court || 'Formulaire', urlFormulaire(f), [f.resume, f.theme, ...f.motsCles].filter(Boolean).join(' ')])
   ecrire(`${RACINE}recherche.json`, JSON.stringify(index))
 
-  // Anciennes pages d'accueil des ressources → nouvel accueil.
-  for (const ancien of ['cours/', 'exercices/', 'syntheses/', 'maths/']) ecrirePage(`${RACINE}${ancien}`, pageRedirection(RACINE))
-  // Classes retirées (le CP depuis le 01/12/2026) : chaque ancienne page (classe, cours,
-  // fiche, exercices) renvoie vers la page de la classe qui la remplace.
-  for (const retiree of catalogue.retirees) {
-    const cible = catalogue.classes.find((c) => c.slug === retiree.redirection)
-    if (!cible) throw new Error(`Classe retirée ${retiree.nom} : classe de remplacement « ${retiree.redirection} » introuvable`)
-    const page = pageRedirection(urlClasse(cible), `Maths ${cible.court}`)
-    ecrirePage(urlClasse(retiree), page)
-    for (const ch of retiree.chapitres) for (const url of [urlCours(ch), urlFiche(ch), urlExercices(ch)]) ecrirePage(url, page)
+  // Anciennes pages d'accueil des ressources : la liste des exercices corrigés ou l'accueil.
+  ecrirePage(`${RACINE}exercices/`, pageRedirection(HUB_EXERCICES, 'Exercices corrigés de maths'))
+  for (const ancien of ['cours/', 'syntheses/', 'maths/']) ecrirePage(`${RACINE}${ancien}`, pageRedirection(RACINE))
+  // Cours gratuits retirés le 07/12/2026, en maths puis en physique-chimie (et le CP,
+  // retiré le 01/12/2026) : chaque ancienne page (classe, cours, fiche, exercices) renvoie
+  // vers la page gratuite la plus proche (règles dans retraits.mjs) ; sa version texte (index.md) l'indique.
+  const retraits = preparerRetraits(formulaires, { chapitresPc: FILTRE_CLASSES || LIMITE ? undefined : catalogue.pc.chapitres })
+  const matiereDe = (classe) => (classe.matiere?.slug === 'physique-chimie' ? 'physique-chimie' : 'maths')
+  const versionTexte = (titre, classe, cible) => `# ${titre}\n\nCette page de cours de ${matiereDe(classe)} n’est plus en accès libre sur OptiTAB. Page gratuite la plus proche : [${retraits.nom(cible)}](${absolu(cible)})\n`
+  const nbRedirections = { maths: 0, 'physique-chimie': 0 }
+  for (const classe of [...catalogue.classes, ...catalogue.retirees, ...catalogue.pc.classes]) {
+    const matiere = matiereDe(classe)
+    const cible = retraits.pageClasse(classe)
+    ecrirePage(urlClasse(classe), pageRedirection(cible, retraits.nom(cible)))
+    ecrire(`${urlClasse(classe)}index.md`, versionTexte(`Ancienne page ${matiere === 'maths' ? 'des maths' : 'de physique-chimie'} de ${classe.court}`, classe, cible))
+    nbRedirections[matiere]++
+    for (const ch of classe.chapitres) {
+      const cibleCh = retraits.pageChapitre(ch)
+      const page = pageRedirection(cibleCh, retraits.nom(cibleCh))
+      for (const url of adressesChapitre(ch)) ecrirePage(url, page)
+      ecrire(urlMarkdown(ch), versionTexte(`${ch.titre} (${matiere} ${classe.court})`, classe, cibleCh))
+      nbRedirections[matiere] += 3
+    }
   }
+  journal(`cours gratuits retirés : ${nbRedirections.maths} anciennes adresses de maths et ${nbRedirections['physique-chimie']} de physique-chimie redirigées`)
   // Anciennes adresses de cours, fiches et exercices (lues par l'application).
-  ecrire(`${RACINE}redirections.json`, JSON.stringify(correspondances(catalogue)))
+  ecrire(`${RACINE}redirections.json`, JSON.stringify(correspondances(catalogue, retraits)))
 
-  // Blog (articles écrits dans contenu/blog/)
+  // Blog (articles écrits dans contenu/blog/) : son propre plan du site (sitemap-blog.xml),
+  // pour suivre son indexation à part dans la Search Console.
+  const planBlog = []
   const articles = lireArticles(path.join(FRONT, 'contenu', 'blog'))
   for (const a of articles) {
     const url = urlArticle(a)
@@ -309,7 +185,7 @@ async function main() {
       titre: a.titreSeo || a.titre,
       description: a.description,
       chemin: url,
-      contenu: pageArticle(a, articles),
+      contenu: pageArticle(a, articles, catalogue.exercicesCorriges),
       catalogue, ctx, type: 'article',
       image: a.image ? absolu(a.image) : undefined,
       markdown: `${url}index.md`,
@@ -318,25 +194,25 @@ async function main() {
       jsonld: jsonldArticle(a)
     }))
     ecrire(`${url}index.md`, markdownArticle(a))
-    plan.push({ chemin: url, modifie: a.modifie, images: a.image ? [absolu(a.image)] : [] })
+    planBlog.push({ chemin: url, modifie: a.modifie, images: a.image ? [absolu(a.image)] : [] })
   }
   ecrirePage(RACINE_BLOG, gabarit({
     titre: 'Blog : conseils et méthodes pour progresser en maths',
     description: 'Conseils concrets pour progresser en maths du collège au lycée : méthodes de travail, brevet, bac, aide aux parents. Écrit par un professeur de maths.',
     chemin: RACINE_BLOG,
-    contenu: pageBlog(articles),
+    contenu: pageBlog(articles, catalogue.exercicesCorriges),
     catalogue, ctx,
     image: articles[0]?.image ? absolu(articles[0].image) : undefined,
     jsonld: jsonldBlog(articles)
   }))
-  plan.push({ chemin: RACINE_BLOG, modifie: articles[0]?.modifie })
+  planBlog.unshift({ chemin: RACINE_BLOG, modifie: articles[0]?.modifie })
   // Listes découpées en pages : « Tous les articles » et une par rubrique. Seule
   // la première page de chaque liste va dans le plan du site (les suivantes sont
   // reliées par la pagination).
   const listes = pagesListes(articles)
   for (const l of listes) {
     ecrirePage(l.chemin, gabarit({ titre: l.titre, description: l.description, chemin: l.chemin, contenu: l.contenu, catalogue, ctx, jsonld: l.jsonld }))
-    if (l.page === 1) plan.push({ chemin: l.chemin, modifie: articles[0]?.modifie })
+    if (l.page === 1) planBlog.push({ chemin: l.chemin, modifie: articles[0]?.modifie })
   }
   ecrire(`${RACINE_BLOG}recherche.json`, JSON.stringify(indexRechercheBlog(articles)))
   for (const ancien of ANCIENNES_ADRESSES) ecrirePage(`${RACINE_BLOG}${ancien}`, pageRedirection(RACINE_BLOG, 'Blog'))
@@ -346,11 +222,16 @@ async function main() {
   genererFormulaires(formulaires, catalogue, ctx, plan)
   journal(`formulaires et tables : ${formulaires.length}`)
 
+  // Date de l'accueil des ressources : celle de la page la plus récente qu'il présente
+  // (pas la date de construction, sinon Google ne se fie plus aux dates du plan).
+  const accueilPlan = plan.find((x) => x.chemin === RACINE)
+  if (accueilPlan) accueilPlan.modifie = plan.map((x) => x.modifie).filter(Boolean).map(String).sort().pop()
   ecrire('sitemap-ressources.xml', planDuSite(plan))
-  ecrire('llms.txt', llmsTxt(catalogue) + llmsFormulaires(formulaires) + llmsBlog(articles))
+  ecrire('sitemap-blog.xml', planDuSite(planBlog))
+  ecrire('llms.txt', llmsTxt() + llmsFormulaires(formulaires) + llmsBlog(articles))
   retirerAnciennesAdresses()
 
-  journal(`${plan.length} pages, ${totalFormules} formules composées, en ${Math.round((Date.now() - debut) / 1000)} s → ${SORTIE}`)
+  journal(`${plan.length} pages de ressources et ${planBlog.length} pages du blog dans les plans du site, ${totalFormules} formules composées, en ${Math.round((Date.now() - debut) / 1000)} s → ${SORTIE}`)
   if (latexRestant.length) {
     journal(`ATTENTION : LaTeX non composé sur ${latexRestant.length} page(s) :`)
     latexRestant.slice(0, 15).forEach((l) => journal('   ', l))
@@ -376,7 +257,7 @@ function genererFormulaires(formulaires, catalogue, ctx, plan) {
       motsCles: f.motsCles.join(', '),
       jsonld: jsonldFormulaire(f, rendu.titres)
     })
-    ecrire(`${url}index.md`, markdownFormulaire(f))
+    ecrire(`${url}index.md`, markdownFormulaire(f, formulaires))
     plan.push({ chemin: url, modifie: f.modifie, images: figuresAPublier(f).map(([, adresse]) => absolu(adresse)) })
   }
   // Une page de liste par rubrique (formulaires, tables).
@@ -386,7 +267,7 @@ function genererFormulaires(formulaires, catalogue, ctx, plan) {
     finaliser(r.racine, {
       titre: r.titreSeo,
       description: r.description,
-      contenu: pageFormulaires(liste, categorie, categorie === 'physique' ? blocClassesPc(catalogue) : '', titresParPage),
+      contenu: pageFormulaires(liste, categorie, '', titresParPage),
       catalogue, ctx,
       jsonld: jsonldFormulaires(liste, categorie)
     })
@@ -395,7 +276,7 @@ function genererFormulaires(formulaires, catalogue, ctx, plan) {
 }
 
 // Les anciennes adresses des ressources gratuites quittent les plans du site
-// généraux : les nouvelles pages (et le blog) sont dans sitemap-ressources.xml.
+// généraux : les nouvelles pages sont dans sitemap-ressources.xml, le blog dans sitemap-blog.xml.
 function retirerAnciennesAdresses() {
   for (const nom of ['sitemap.xml']) {
     const fichier = path.join(SORTIE, nom)

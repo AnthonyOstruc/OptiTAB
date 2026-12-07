@@ -102,7 +102,7 @@ Ces règles évoluent d’une année sur l’autre : celles-ci ont été relevé
 
 ## Faut-il répondre quand on hésite ?
 
-Un petit calcul d’espérance, vu en [probabilités au lycée](/ressources-gratuites/maths/premiere/variables-aleatoires-reelles/), tranche la question. On compare ce que rapporte une réponse en moyenne avec ce que vaut une case vide.
+Un petit calcul d’espérance, vu en [probabilités au lycée](/ressources-gratuites/formulaires/lois-de-probabilite/), tranche la question. On compare ce que rapporte une réponse en moyenne avec ce que vaut une case vide.
 
 Prenons une question d’Avenir de niveau « Maîtrise », à quatre propositions, notée +1 si la réponse est juste, −1 si elle est fausse et 0 sans réponse. Cocher au hasard rapporte en moyenne 1/4 × 1 + 3/4 × (−1), soit **−0,5 point**. Mieux vaut laisser la case vide.
 

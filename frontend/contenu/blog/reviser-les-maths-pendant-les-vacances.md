@@ -130,4 +130,4 @@ Les derniers jours, on peut **découvrir le premier chapitre de la classe suivan
 <p>Imposer de longues séances, réviser seulement la veille de la rentrée, ou ne travailler que ce qui est déjà acquis. Mieux vaut peu, souvent, et sur les vraies difficultés.</p>
 </aside>
 
-Pour aller plus loin, chaque classe dispose de ses **cours, fiches de révision et exercices corrigés gratuits**, du {{classes.premiere}} à la Terminale : <a href="/ressources-gratuites/">toutes les ressources gratuites</a>.
+Pour aller plus loin, les **exercices corrigés par thème**, les formulaires et les fiches à imprimer sont gratuits : <a href="/ressources-gratuites/">toutes les ressources gratuites</a>. Sur la plateforme, chaque classe, du {{classes.premiere}} à la Terminale, a ses cours, fiches de révision et exercices corrigés.

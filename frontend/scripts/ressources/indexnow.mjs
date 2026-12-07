@@ -6,12 +6,12 @@
 // À lancer APRÈS le déploiement (les pages et la clé doivent être en ligne) :
 //   node scripts/ressources/indexnow.mjs --url /ressources-gratuites/methodes/convertisseur-d-unites/
 //   node scripts/ressources/indexnow.mjs --depuis 2026-11-20
-//   node scripts/ressources/indexnow.mjs --prefixe /ressources-gratuites/maths/ --profondeur 3
+//   node scripts/ressources/indexnow.mjs --prefixe /ressources-gratuites/exercices-corriges/ --profondeur 3
 //   node scripts/ressources/indexnow.mjs --toutes
 // Ajouter --essai pour voir la liste sans rien envoyer.
 //
-// Les adresses viennent des plans du site EN LIGNE (sitemap-ressources.xml et
-// sitemap.xml) : une adresse absente du plan est refusée, pour ne jamais signaler
+// Les adresses viennent des plans du site EN LIGNE (sitemap-ressources.xml,
+// sitemap-blog.xml et sitemap.xml) : une adresse absente du plan est refusée, pour ne jamais signaler
 // une page qui n'existe pas. Ne pas renvoyer la même page plusieurs fois par jour.
 //
 // La clé est le fichier public/<CLE>.txt (servi à la racine du site) : ne pas le
@@ -20,7 +20,7 @@
 const SITE = 'https://www.optitab.net'
 const HOTE = 'www.optitab.net'
 const CLE = '972077ebf71c7764ee5ced535382ebee'
-const PLANS = ['/sitemap-ressources.xml', '/sitemap.xml']
+const PLANS = ['/sitemap-ressources.xml', '/sitemap-blog.xml', '/sitemap.xml']
 const API = 'https://api.indexnow.org/indexnow'
 const MAX = 10000 // limite IndexNow par envoi
 

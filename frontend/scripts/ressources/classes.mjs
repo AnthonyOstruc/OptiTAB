@@ -77,13 +77,12 @@ export const CLASSE_PAR_NOM = new Map(CLASSES.map((c) => [c.nom, c]))
 
 // Classes retirées du site (le CP, désactivé le 01/12/2026 : le site commence au
 // CE1). Leurs chapitres ne sont plus publiés ; chaque ancienne adresse renvoie vers
-// la page de la classe `redirection`, pour ne casser aucun lien déjà indexé.
+// la page gratuite la plus proche (retraits.mjs : l'accueil des ressources pour le CP),
+// pour ne casser aucun lien déjà indexé.
 export const CLASSES_RETIREES = [
   {
     nom: 'CP', slug: 'cp', court: 'CP', long: 'CP', cycle: 'primaire',
     accroche: 'Nombres jusqu’à 100, premières additions et soustractions, formes et mesures.',
-    // Page de classe qui remplace ses anciennes adresses.
-    redirection: 'ce1',
     intro: 'Au CP, votre enfant apprend à lire, écrire et comparer les nombres jusqu’à 100, à additionner et soustraire, à reconnaître les formes et à mesurer. Chaque chapitre propose une leçon illustrée, une fiche à relire et des exercices corrigés à faire ensemble.'
   }
 ]

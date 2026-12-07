@@ -22,7 +22,7 @@
     ["Quand commencer à réviser le brevet de maths ?", "L’idéal est de travailler les automatismes toute l’année, quelques minutes par jour, et de commencer les révisions ciblées environ deux mois avant l’épreuve. Huit semaines permettent de reprendre chaque thème sans se presser."],
     ["Quels chapitres tombent au brevet de maths ?", "Tout le programme du cycle 4 peut être évalué : calcul numérique et littéral, équations, proportionnalité et pourcentages, fonctions, géométrie (Pythagore, Thalès, trigonométrie, transformations), aires et volumes, statistiques, probabilités et algorithmique."],
     ["La calculatrice est-elle autorisée au brevet de maths ?", "Pas dans la partie d’automatismes, qui se fait sans calculatrice. Elle est autorisée dans la seconde partie, consacrée au raisonnement et à la résolution de problèmes."],
-    ["Comment réviser les maths quand on a des lacunes ?", "En commençant par les bases du calcul (fractions, priorités opératoires, calcul littéral), qui servent dans tous les exercices. Chaque chapitre gratuit d’OptiTAB propose un cours, une fiche et des exercices corrigés pas à pas pour reprendre à son rythme."]
+    ["Comment réviser les maths quand on a des lacunes ?", "En commençant par les bases du calcul (fractions, priorités opératoires, calcul littéral), qui servent dans tous les exercices. Les exercices corrigés gratuits d’OptiTAB reprennent chaque méthode pas à pas, et la plateforme propose pour chaque chapitre un cours, une fiche et des exercices corrigés pour reprendre à son rythme."]
   ],
   "liensClasses": ["5e", "4e", "3e"],
   "lireAussi": ["comment-progresser-en-maths", "cours-de-maths-en-ligne", "cours-particuliers-de-maths"],
@@ -66,7 +66,7 @@ Le brevet porte sur tout le programme du cycle 4, de la 5e à la 3e. Les thèmes
 - **Statistiques et probabilités :** moyenne, médiane, étendue, calcul de probabilités simples.
 - **Algorithmique :** lecture et écriture de programmes simples, par exemple avec Scratch.
 
-Chaque chapitre a son cours, sa fiche de révision et ses exercices corrigés, gratuitement, dans les [ressources de maths de 3e](/ressources-gratuites/maths/3e/).
+Pour s’entraîner gratuitement, les exercices corrigés de 3e reprennent pas à pas le [calcul littéral](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) et l’[arithmétique](/ressources-gratuites/exercices-corriges/arithmetique-3e/), et le [formulaire de Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/) réunit les théorèmes de géométrie.
 
 ## Travailler les automatismes : 10 minutes par jour
 

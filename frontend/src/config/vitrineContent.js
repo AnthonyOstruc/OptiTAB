@@ -255,7 +255,8 @@ export const vitrineFormules = [
   {
     titre: 'Sans inscription',
     prix: 'Gratuit',
-    texte: `Cours et fiches de ${matieresEnTexte}, exercices corrigés et formulaires en libre accès.`
+    // Depuis le 07/12/2026, plus aucun cours en libre accès (maths et physique-chimie : seulement sur la plateforme).
+    texte: 'Exercices de maths corrigés, formulaires de maths et de physique-chimie, méthodes et calculateurs en libre accès.'
   },
   {
     titre: 'Compte gratuit',
@@ -369,7 +370,7 @@ export const vitrineFaq = [
   {
     question: 'Est-ce que je peux essayer gratuitement ?',
     answer:
-      'Oui. Crée ton compte gratuit : tu ouvres un aperçu de chaque chapitre, dans toutes les matières (le début du cours et un exercice corrigé), sans carte bancaire. Les cours et fiches de maths et de physique-chimie, des exercices corrigés et les formulaires restent aussi en libre accès dans les ressources gratuites.'
+      'Oui. Crée ton compte gratuit : tu ouvres un aperçu de chaque chapitre, dans toutes les matières (le début du cours et un exercice corrigé), sans carte bancaire. Des exercices de maths corrigés, des formulaires de maths et de physique-chimie et des méthodes sont aussi en libre accès dans les ressources gratuites.'
   },
   {
     question: 'Quelle formule choisir ?',
@@ -454,9 +455,9 @@ export const vitrineFooter = {
       titre: 'Apprendre',
       liens: [
         { texte: 'Ressources gratuites', lien: '/ressources-gratuites/' },
-        { texte: 'Maths 6e', lien: '/ressources-gratuites/maths/6e/' },
-        { texte: 'Maths 3e (brevet)', lien: '/ressources-gratuites/maths/3e/' },
-        { texte: 'Maths Terminale (bac)', lien: '/ressources-gratuites/maths/terminale/' },
+        { texte: 'Exercices de maths corrigés', lien: '/ressources-gratuites/exercices-corriges/' },
+        { texte: 'Formulaires de maths', lien: '/ressources-gratuites/formulaires/' },
+        { texte: 'Méthodes de calcul', lien: '/ressources-gratuites/methodes/' },
         { texte: 'Formulaires de physique-chimie', lien: '/ressources-gratuites/physique-chimie/' }
       ]
     },

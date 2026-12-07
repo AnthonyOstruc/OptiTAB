@@ -73,4 +73,4 @@ Les résultats comptent, mais une moyenne seule ne raconte pas tout : les bullet
 4. **Comparez les établissements** : temps de trajet, internat, logement, coût de vie et cadre de travail comptent aussi.
 5. **Diversifiez vos candidatures** selon vos préférences et la sélectivité des formations. Dans notre guide [Parcoursup pour les écoles d’ingénieurs](/blog/parcoursup-ecole-ingenieur-voeux-prepas-concours/), un exemple explique les vœux et sous-vœux.
 
-Vous hésitez encore entre plusieurs parcours ? Comparez aussi [prépa intégrée et CPGE](/blog/prepa-integree-ou-cpge-ecole-ingenieur/). Pour consolider les bases qui vous serviront en Terminale, retrouvez les [cours de maths de Terminale](/ressources-gratuites/maths/terminale/).
+Vous hésitez encore entre plusieurs parcours ? Comparez aussi [prépa intégrée et CPGE](/blog/prepa-integree-ou-cpge-ecole-ingenieur/). Pour consolider les bases qui vous serviront en prépa, gardez les [formulaires de maths](/ressources-gratuites/formulaires/) sous la main et entraînez-vous avec les [exercices corrigés sur les suites](/ressources-gratuites/exercices-corriges/suites-terminale/).

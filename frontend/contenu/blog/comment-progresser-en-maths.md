@@ -21,7 +21,7 @@
     ["Peut-on vraiment progresser en maths quand on se trouve nul ?", "Oui. Les difficultés en maths viennent presque toujours de notions de base mal comprises, pas d’un manque de capacité. En reprenant ces bases une par une et en s’entraînant régulièrement, les progrès sont visibles en quelques semaines."],
     ["Combien de temps faut-il pour progresser en maths ?", "Avec deux ou trois séances de 20 à 30 minutes par semaine, la plupart des élèves voient une différence en un mois ou deux, d’abord sur les exercices d’application, puis sur les contrôles."],
     ["Faut-il apprendre le cours de maths par cœur ?", "Les définitions, les propriétés et les formules, oui : on ne peut pas raisonner sans elles. Mais il faut surtout savoir les utiliser, ce qui ne s’apprend qu’en faisant des exercices."],
-    ["Comment combler ses lacunes en maths ?", "En identifiant les notions qui manquent, souvent dans les classes précédentes, puis en reprenant chacune avec son cours, sa fiche et quelques exercices corrigés. Les ressources gratuites d’OptiTAB couvrent tous les chapitres de maths du {{classes.premiere}} à la Terminale."]
+    ["Comment combler ses lacunes en maths ?", "En identifiant les notions qui manquent, souvent dans les classes précédentes, puis en reprenant chacune avec son cours, sa fiche et quelques exercices corrigés. Sur OptiTAB, chaque chapitre de maths du {{classes.premiere}} à la Terminale a son cours, sa fiche et ses exercices corrigés, avec un aperçu gratuit."]
   ],
   "liensClasses": ["6e", "4e", "3e", "seconde", "premiere"],
   "lireAussi": ["cours-de-maths-en-ligne", "reviser-le-brevet-de-maths", "epreuve-anticipee-de-maths-premiere"],
@@ -40,7 +40,7 @@
 
 En maths, tout s’appuie sur ce qui précède. Une difficulté en Seconde vient souvent d’une notion de 4e ou de 3e jamais vraiment comprise : fractions, calcul littéral, équations. Tant que ce trou existe, les nouveaux chapitres restent fragiles.
 
-Repérez les notions qui coincent, puis reprenez-les **une par une**, avec le cours de la classe concernée. Toutes les classes sont disponibles gratuitement dans les [ressources OptiTAB](/ressources-gratuites/).
+Repérez les notions qui coincent, puis reprenez-les **une par une**, avec le cours de la classe concernée. Les [exercices corrigés gratuits](/ressources-gratuites/exercices-corriges/) et les [formulaires](/ressources-gratuites/formulaires/) aident à reprendre une notion, et la plateforme OptiTAB réunit les cours de toutes les classes.
 
 ## 2. Apprendre le cours de façon active
 

@@ -220,39 +220,71 @@ function ligneAuteur(a) {
     </div>`
 }
 
+// Article de l'école primaire (toutes ses classes liées sont en primaire) : les
+// encadrés renvoient vers les outils gratuits du primaire, sinon vers les exercices
+// corrigés (les cours de maths gratuits sont retirés depuis le 07/12/2026).
+const RACINE_RESSOURCES = '/ressources-gratuites/'
+const HUB_EXERCICES = `${RACINE_RESSOURCES}exercices-corriges/`
+const primaire = (a) => a.classes.length > 0 && a.classes.every((c) => c.cycle === 'primaire')
+const OUTILS_PRIMAIRE = [
+  ['operations/', 'Poser les opérations'],
+  ['tables/table-de-multiplication/', 'Table de multiplication'],
+  ['methodes/lire-l-heure/', 'Lire l’heure'],
+  ['fiches-a-imprimer/', 'Fiches à imprimer']
+]
+
 // Encadré d'action placé au milieu de l'article, avant la 3e partie.
-function encartMilieu() {
-  return `<aside class="bl-pause" aria-label="Essayer OptiTAB">
+function encartMilieu(a) {
+  const [titre, texte, lien, bouton] = primaire(a)
+    ? ['Des outils gratuits pour l’école primaire', 'Poser les opérations pas à pas, la table de multiplication, lire l’heure et des fiches à imprimer avec leur corrigé.', RACINE_RESSOURCES, 'Voir les ressources gratuites']
+    : ['Entraînez-vous sur de vrais exercices', 'Des exercices de maths corrigés pas à pas, classés par classe et par thème : la méthode, les étapes du calcul et l’erreur fréquente à éviter.', HUB_EXERCICES, 'Voir les exercices corrigés']
+  return `<aside class="bl-pause" aria-label="Ressources gratuites OptiTAB">
   <div>
-    <p class="bl-pause__titre">Essayez la méthode sur un vrai chapitre</p>
-    <p>Découvrez les cours, les fiches de révision et une sélection d’exercices corrigés gratuits, du ${CLASSES[0].court} à la Terminale.</p>
+    <p class="bl-pause__titre">${titre}</p>
+    <p>${texte}</p>
   </div>
-  <a class="rg-btn rg-btn--primary" href="/ressources-gratuites/" data-cta-name="free_resources" data-cta-location="blog_article_milieu">Voir les cours gratuits ${icone('fleche')}</a>
+  <a class="rg-btn rg-btn--primary" href="${lien}" data-cta-name="free_resources" data-cta-location="blog_article_milieu">${bouton} ${icone('fleche')}</a>
 </aside>`
 }
 
-function avecEncart(html) {
+function avecEncart(html, a) {
   let n = 0
-  return html.replace(/<h2 /g, (tout) => (++n === 3 ? `${encartMilieu()}\n<h2 ` : tout))
+  return html.replace(/<h2 /g, (tout) => (++n === 3 ? `${encartMilieu(a)}\n<h2 ` : tout))
 }
 
 function sommaire(a) {
   if (a.titres.length < 3) return ''
+  const [question, texte, lien, bouton] = primaire(a)
+    ? ['Besoin d’une fiche ?', 'Des opérations à poser et des fiches gratuites à imprimer.', RACINE_RESSOURCES, 'Voir les ressources']
+    : ['Une méthode qui bloque ?', 'Des exercices corrigés pas à pas, gratuits.', HUB_EXERCICES, 'Voir les exercices']
   return `<aside class="rg-toc bl-toc" aria-label="Sommaire de l’article">
     <details class="rg-toc__box" open><summary>Sommaire</summary><ol>${a.titres.map((t) => `<li><a href="#${t.id}">${e(t.texte)}</a></li>`).join('')}${a.faq.length ? '<li><a href="#questions-frequentes">Questions fréquentes</a></li>' : ''}</ol></details>
     <div class="bl-toc__cta">
-      <p><strong>Un chapitre qui bloque ?</strong> Cours, fiches et exercices corrigés gratuits.</p>
-      <a href="/ressources-gratuites/" data-cta-name="free_resources" data-cta-location="blog_sommaire">Voir les cours ${icone('fleche')}</a>
+      <p><strong>${question}</strong> ${texte}</p>
+      <a href="${lien}" data-cta-name="free_resources" data-cta-location="blog_sommaire">${bouton} ${icone('fleche')}</a>
     </div>
   </aside>`
 }
 
-function blocClasses(a) {
-  const classes = a.classes.length ? a.classes : CLASSES.filter((c) => c.cycle !== 'primaire')
+// Bas de l'article : les exercices corrigés des classes de l'article (toutes les pages
+// s'il n'y en a pas), ou les outils du primaire. exercices = donneesAccueil().exercices.
+function blocExercices(a, exercices) {
+  if (primaire(a)) {
+    return `<section class="bl-classes" aria-labelledby="bl-classes-titre">
+    <h2 id="bl-classes-titre">Outils de maths gratuits pour l’école primaire</h2>
+    <p>Des méthodes pas à pas et des fiches à imprimer avec leur corrigé, sans inscription.</p>
+    <ul>${OUTILS_PRIMAIRE.map(([chemin, titre]) => `<li><a href="${RACINE_RESSOURCES}${chemin}">${icone('livre')}${e(titre)}</a></li>`).join('')}<li><a href="${RACINE_RESSOURCES}" class="bl-classes__tout">Toutes les ressources ${icone('fleche')}</a></li></ul>
+  </section>`
+  }
+  const classes = exercices?.classes || []
+  if (!classes.length) return ''
+  const slugs = new Set(a.classes.map((c) => c.slug))
+  const choisies = classes.filter((c) => slugs.has(c.cle))
+  const pages = (choisies.length ? choisies : classes).flatMap((c) => c.pages.map((p) => ({ ...p, classe: /^\d/.test(c.cle) ? c.cle : c.titre })))
   return `<section class="bl-classes" aria-labelledby="bl-classes-titre">
-    <h2 id="bl-classes-titre">Cours de maths gratuits par classe</h2>
-    <p>Chaque chapitre du programme, avec son cours, sa fiche de révision et ses exercices corrigés.</p>
-    <ul>${classes.map((c) => `<li><a href="/ressources-gratuites/maths/${c.slug}/">${icone('livre')}Maths ${e(c.court)}</a></li>`).join('')}<li><a href="/ressources-gratuites/" class="bl-classes__tout">Toutes les classes ${icone('fleche')}</a></li></ul>
+    <h2 id="bl-classes-titre">Exercices de maths corrigés gratuits</h2>
+    <p>Par classe et par thème : la méthode, les étapes du calcul et l’erreur fréquente à éviter.</p>
+    <ul>${pages.slice(0, 8).map((p) => `<li><a href="${p.url}">${icone('livre')}${e(p.titre)} (${e(p.classe)})</a></li>`).join('')}<li><a href="${exercices.url}" class="bl-classes__tout">Tous les exercices corrigés ${icone('fleche')}</a></li></ul>
   </section>`
 }
 
@@ -336,7 +368,7 @@ function suggestions(a, articles) {
 
 // ---------- Pages ----------
 
-export function pageArticle(a, articles) {
+export function pageArticle(a, articles, exercices) {
   return `<header class="rg-chap bl-head">
   <div class="rg-wrap">
     ${filAriane(arianeArticle(a))}
@@ -352,11 +384,11 @@ export function pageArticle(a, articles) {
     ${a.image ? `<figure class="bl-cover"><img src="${a.image}" alt="${e(a.imageAlt || a.titre)}" width="1200" height="630" fetchpriority="high"></figure>` : ''}
     ${a.enBref.length ? `<section class="bl-bref" aria-label="En bref"><p class="bl-bref__titre">${icone('eclair')} L’essentiel</p><ul>${a.enBref.map((x) => `<li>${e(x)}</li>`).join('')}</ul></section>` : ''}
     <div class="bl-prose">
-${avecEncart(a.html)}
+${avecEncart(a.html, a)}
     </div>
     <section class="bl-fin" aria-label="Passer à l’action">
       <p class="bl-fin__titre">Prêt à progresser en maths ?</p>
-      <p>Commencez gratuitement : tous les cours et toutes les fiches sont en libre accès. Quand vous voulez aller plus loin, l’abonnement débloque tous les exercices corrigés et le suivi des progrès.</p>
+      <p>Commencez gratuitement : un compte gratuit ouvre un aperçu de chaque chapitre, et les exercices corrigés, formulaires et fiches des ressources gratuites sont en libre accès. Quand vous voulez aller plus loin, l’abonnement ouvre toute la classe : cours, fiches, tous les exercices corrigés et le suivi des progrès.</p>
       <div class="bl-fin__actions">
         <a class="rg-btn rg-btn--primary" href="/?compte=inscription" data-cta-name="signup" data-cta-location="blog_article_fin">Créer mon compte gratuit ${icone('fleche')}</a>
         <a class="rg-btn rg-btn--ghost" href="/tarifs" data-cta-name="pricing" data-cta-location="blog_article_fin">Voir les formules</a>
@@ -364,11 +396,11 @@ ${avecEncart(a.html)}
       <p class="bl-fin__rassurance">Sans carte bancaire · Sans engagement · Ordinateur, tablette et téléphone</p>
     </section>
     ${blocFaq(a)}
-    ${blocClasses(a)}
+    ${blocExercices(a, exercices)}
   </article>
 </div>
 ${suggestions(a, articles)}
-<div class="rg-wrap">${appelsAction(null, null, 'blog_article')}</div>`
+<div class="rg-wrap">${appelsAction('blog_article')}</div>`
 }
 
 const arianeArticle = (a) => [['Accueil', '/'], ['Blog', RACINE_BLOG], [a.rub.nom, urlRubrique(a.rub)], [a.titreCourt || a.titre, urlArticle(a)]]
@@ -386,7 +418,7 @@ function enteteBlog({ ariane, kicker, titre, lead, rubs, total, actif }) {
 </header>`
 }
 
-export function pageBlog(articles) {
+export function pageBlog(articles, exercices) {
   const rubs = rubriquesBlog(articles)
   const une = articles.find((a) => a.une) || articles[0]
   const derniers = articles.filter((a) => a !== une).slice(0, 6)
@@ -412,9 +444,9 @@ export function pageBlog(articles) {
       <a class="bl-rubcard__tout" href="${urlRubrique(r)}">${r.articles.length > 1 ? `Les ${r.articles.length} articles` : 'Voir l’article'} ${icone('fleche')}</a>
     </article>`).join('')}</div>
   </section>` : ''}
-  ${blocClasses({ classes: [] })}
+  ${blocExercices({ classes: [] }, exercices)}
 </div>
-<div class="rg-wrap">${appelsAction(null, null, 'blog_accueil')}</div>`
+<div class="rg-wrap">${appelsAction('blog_accueil')}</div>`
 }
 
 // Pages de liste : toutes les pages de « Tous les articles » et de chaque rubrique.
@@ -449,7 +481,7 @@ export function pagesListes(articles) {
   <div class="bl-grille">${morceau.map((a) => carte(a, { niveauTitre: 2 })).join('')}</div>
   ${pagination(page, total, liste.url)}
 </div>
-<div class="rg-wrap">${appelsAction(null, null, `blog_${liste.cle}`)}</div>`,
+<div class="rg-wrap">${appelsAction(`blog_${liste.cle}`)}</div>`,
         jsonld: jsonldListe({ titre: `${liste.titre}${suffixe}`, description: liste.description, chemin, articles: morceau, ariane: page > 1 ? [...liste.ariane, [`Page ${page}`, chemin]] : liste.ariane })
       })
     }

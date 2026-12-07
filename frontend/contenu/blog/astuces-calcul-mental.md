@@ -141,6 +141,6 @@ Avant de valider un résultat, on l’estime : **48 × 21 ≈ 50 × 20 = 1 000**
 <li><strong>Les exercices d’automatismes</strong> du brevet et de l’épreuve anticipée, refaits régulièrement.</li>
 </ul>
 
-Pour aller plus loin, les chapitres de calcul de chaque classe ont leurs exercices corrigés gratuits, par exemple [calculer avec les décimaux en 6e](/ressources-gratuites/maths/6e/calculer-avec-les-decimaux/) ou les [cours de maths de 3e](/ressources-gratuites/maths/3e/).
+Pour aller plus loin, les [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/) et le [calcul avec des fractions](/ressources-gratuites/methodes/calculer-avec-des-fractions/) ont leur méthode pas à pas et un calculateur pour vérifier, et les exercices corrigés de [calcul littéral en 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) font travailler le calcul étape par étape.
 
 <p class="bl-lire"><strong>Lire aussi :</strong> <a href="/blog/reviser-le-brevet-de-maths/">Brevet de maths : comment réviser efficacement (méthode et planning)</a></p>

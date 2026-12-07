@@ -58,7 +58,7 @@ Avant de commencer un planning, prenez une feuille et classez les notions étudi
 
 Appuyez-vous sur vos contrôles, vos devoirs et le programme réellement étudié. Parmi les grands thèmes à revoir figurent notamment les suites, l’analyse de fonctions, les probabilités et la géométrie dans l’espace. Ne faites pas d’impasse au seul motif qu’un chapitre est absent d’un ancien sujet.
 
-Si une difficulté remonte à la Première, prenez le temps de reprendre la base correspondante. Les [ressources de Terminale](/ressources-gratuites/maths/terminale/) et celles de [Première](/ressources-gratuites/maths/premiere/) permettent de retrouver les cours et les exercices associés.
+Si une difficulté remonte à la Première, prenez le temps de reprendre la base correspondante. Les [formulaires de maths](/ressources-gratuites/formulaires/) réunissent les formules de Première et de Terminale, et les [exercices corrigés](/ressources-gratuites/exercices-corriges/) reprennent chaque méthode pas à pas.
 
 ## Un planning de révision du bac de maths sur 8 semaines
 

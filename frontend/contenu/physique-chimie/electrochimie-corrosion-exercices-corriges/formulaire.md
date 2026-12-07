@@ -47,7 +47,7 @@
 ---
 <!-- optitab:1 -->
 ::: conseil Comment utiliser cette page
-Ces exercices s’adressent aux étudiants de BUT (génie chimique, science et génie des matériaux, mesures physiques), de BTS, de prépa et de licence. Cherchez chaque question avant de lire le corrigé : la méthode est donnée en premier, puis les étapes du calcul, le résultat et l’erreur la plus fréquente. Toutes les données sont à 25 °C. Pour revoir les bases du lycée, consultez les cours gratuits [réactions d’oxydoréduction](/ressources-gratuites/physique-chimie/premiere/reactions-d-oxydoreduction/) (Première) et [piles et oxydoréduction](/ressources-gratuites/physique-chimie/terminale/piles-et-oxydoreduction/) (Terminale).
+Ces exercices s’adressent aux étudiants de BUT (génie chimique, science et génie des matériaux, mesures physiques), de BTS, de prépa et de licence. Cherchez chaque question avant de lire le corrigé : la méthode est donnée en premier, puis les étapes du calcul, le résultat et l’erreur la plus fréquente. Toutes les données sont à 25 °C. Pour revoir les bases du lycée, gardez à côté de vous les fiches [ions courants](/ressources-gratuites/physique-chimie/ions-courants/) et [quantité de matière et concentration](/ressources-gratuites/physique-chimie/quantite-de-matiere-concentration/).
 :::
 
 ## I. L’essentiel à savoir avant les exercices {Supérieur}

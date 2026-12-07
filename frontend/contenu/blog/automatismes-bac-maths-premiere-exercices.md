@@ -56,7 +56,7 @@ Faites régulièrement une courte série sans calculatrice, avec des questions m
 
 Cet entraînement consolide aussi des bases utiles pour les [concours d’ingénieurs post-bac](/blog/maths-concours-ingenieurs-post-bac/), qui demandent ensuite une préparation adaptée à leurs épreuves.
 
-Pour reprendre les bases, utilisez les ressources sur les [fractions](/ressources-gratuites/methodes/calculer-avec-des-fractions/) et les [pourcentages](/ressources-gratuites/methodes/calculer-un-pourcentage/), ainsi que les [cours de Première](/ressources-gratuites/maths/premiere/).
+Pour reprendre les bases, utilisez les ressources sur les [fractions](/ressources-gratuites/methodes/calculer-avec-des-fractions/) et les [pourcentages](/ressources-gratuites/methodes/calculer-un-pourcentage/), ainsi que les formulaires des [équations et inéquations](/ressources-gratuites/formulaires/equations-inequations/) et du [second degré](/ressources-gratuites/formulaires/second-degre/).
 
 ## S’exercer avec un sujet officiel
 

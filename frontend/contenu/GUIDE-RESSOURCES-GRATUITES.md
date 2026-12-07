@@ -39,25 +39,54 @@ que trois pages moyennes. Ne rien inventer ; tout vérifier.
   `methodes`, `operations`, `fiches`, `maternelle`, `physique-chimie`.
 - L'adresse d'une page est `/ressources-gratuites/<racine>/<slug>/`, toujours avec
   « / » final. **Ne jamais changer l'adresse d'une page déjà en ligne.**
-- **Cours, fiches et exercices des chapitres** (maths CP → Terminale, et depuis
-  le 30/11/2026 physique-chimie 5e → Terminale) : ils ne viennent pas de
-  `contenu/<rubrique>/` mais de la base, via l'instantané versionné
+- **Cours, fiches et exercices des chapitres : PLUS PUBLIÉS depuis le 07/12/2026**
+  (maths puis physique-chimie, voir plus bas). Ils venaient de la base, via l'instantané versionné
   `contenu/ressources/catalogue.json.gz` (`npm run ressources:actualiser` le
   relit sur l'API publique, puis le commit le met en ligne). `catalogue.mjs`
   range chaque chapitre selon sa **matière** : `catalogue.classes` = maths,
   `catalogue.pc.classes` = physique-chimie (`CLASSES_PC` dans `classes.mjs`).
   Adresses : `/ressources-gratuites/maths/<classe>/<chapitre>/` et
   `/ressources-gratuites/physique-chimie/<classe>/<chapitre>/` (+ `fiche/`,
-  `exercices/`). Est gratuit ce qui a `access_scope` « both » en base (maths :
-  décision du 03/11 ; physique-chimie : 30/11, outil
-  `C:\Users\SWEELCO-AT\optitab-sauvegardes\ouvrir_gratuit_pc.py`). La prépa
-  MPSI n'est PAS ouverte (pas de décision du propriétaire).
+  `exercices/`). Ces anciennes adresses sont toutes des redirections. L'instantané
+  reste lu : il sert aux `chapitresLies` (maths) et aux renvois. **Ne pas
+  l'actualiser** (`ressources:actualiser`) après avoir refermé des chapitres en
+  base : absents de l'instantané, leurs anciennes adresses perdraient leur
+  redirection (erreur 404).
+- **Cours gratuits RETIRÉS le 07/12/2026** (décisions du propriétaire : d'abord
+  les maths, puis la physique-chimie le même jour ; les exercices corrigés par
+  thème et les fiches de formules les remplacent, les cours complets sont sur la
+  plateforme). Aucune page de classe, de cours, de fiche ou d'exercices de chapitre
+  n'est plus générée. Chaque ancienne adresse `/ressources-gratuites/maths/…`
+  (843 adresses, CP compris) devient une page de redirection (`noindex`, canonique
+  = page d'arrivée) vers la page gratuite la plus proche, règles dans
+  `scripts/ressources/retraits.mjs` (testées par `retraits.test.mjs`) :
+  exercices corrigés de la même classe liés au chapitre → formulaire, table,
+  méthode, opération, fiche ou sujet lié → exercices d'une autre classe →
+  exercices de la classe (`exercices-corriges/?classe=3e`) ou toute la liste
+  (collège, lycée) → accueil des ressources (primaire). Son `index.md` indique la
+  page la plus proche. `redirections.json` (anciennes adresses de l'application)
+  pointe directement sur la page d'arrivée. **Ne jamais remettre de lien vers
+  `/ressources-gratuites/maths/`** : le contrôle de cohérence (`npm run build`)
+  refuse la construction. Plus on écrit de pages d'exercices corrigés (avec leurs
+  `chapitresLies`), plus les anciennes adresses mènent à une page précise : rien
+  d'autre à faire, les renvois se recalculent à chaque construction.
+- **Physique-chimie** : les 345 anciennes adresses
+  `/ressources-gratuites/physique-chimie/<classe>/…` (6 classes, 113 chapitres)
+  renvoient vers la fiche de la rubrique qui traite le sujet du chapitre : table
+  `FICHES_PC` de `retraits.mjs`, faite d'après les parties de chaque fiche. Un
+  chapitre sans fiche va, en 3e, vers les formules du brevet (`FICHE_PC_DE_CLASSE`),
+  sinon vers la rubrique `/ressources-gratuites/physique-chimie/`. **Nouvelle fiche
+  de physique-chimie** : ajouter dans `FICHES_PC` les anciens chapitres qu'elle
+  traite (chacun une seule fois ; la construction s'arrête sur une fiche ou un
+  chapitre inconnus). Même contrôle de cohérence : aucun lien vers
+  `/ressources-gratuites/physique-chimie/<classe>/`. Les droits en base
+  (`access_scope`) n'ont pas été changés : l'aperçu gratuit de l'application ne
+  dépend pas de ces pages.
 - **Classe retirée** (le CP, désactivé le 01/12/2026 : le site commence au CE1) :
-  elle est dans `CLASSES_RETIREES` (`classes.mjs`) avec une classe de
-  `redirection` ; ses chapitres ne sont plus publiés, chaque ancienne adresse
-  (classe, cours, fiche, exercices) devient une page de redirection, et les
-  `chapitresLies` vers elle sont ignorés. Les textes « du CE1 à la Terminale »
-  sont calculés à partir de la première classe de `CLASSES`.
+  elle est dans `CLASSES_RETIREES` (`classes.mjs`) ; ses anciennes adresses suivent
+  les mêmes renvois (accueil des ressources) et les `chapitresLies` vers elle sont
+  ignorés. Les textes « du CE1 à la Terminale » sont calculés à partir de la
+  première classe de `CLASSES`.
 - Les outils interactifs (calculateurs, horloge, tableau périodique) sont dans
   `scripts/ressources/outils.mjs` et `scripts/ressources/outils/<nom>.js`. Un
   outil sur mesure a un champ `html` (exemples : `tableau-periodique.mjs`,
@@ -231,7 +260,9 @@ Ce que le build fait déjà, et qu'il ne faut **jamais casser** :
 - données structurées : `LearningResource`, `FAQPage`, `BreadcrumbList`, plus
   `ItemList` et `WebApplication` selon la page ; une seule organisation,
   `https://www.optitab.net/#organization` ;
-- `sitemap-ressources.xml`, avec les images et les dates de modification ;
+- `sitemap-ressources.xml` (le blog a le sien : `sitemap-blog.xml`, depuis le
+  07/12/2026), avec les images et les dates de modification ; les deux sont
+  déclarés dans `public/robots.txt` et lus par `indexnow.mjs` ;
 - `llms.txt`, plus une version Markdown `index.md` de chaque page, pour les IA ;
 - `robots.txt` ouvert à tous les robots, IA comprises. Le 19/11/2026, GPTBot,
   OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Googlebot et bingbot
@@ -248,12 +279,19 @@ Ce que le build fait déjà, et qu'il ne faut **jamais casser** :
 Maillage interne (les liens qui font monter une page) :
 - `ACCES_RAPIDE` dans `formulaires.mjs` : les 12 pages les plus demandées, mises en avant sur l'accueil ;
 - les liens `liees`, dans les deux sens ;
-- les `chapitresLies` ;
-- le bloc « Outils et fiches gratuits utiles en … » des pages de classe
-  (`OUTILS_PAR_CLASSE` dans `pages.mjs`, 3 ou 4 cartes par classe) : y ajouter
-  une nouvelle rubrique ou un nouvel outil quand il sert vraiment à cette classe ;
+- les `chapitresLies` : deux pages qui partagent un chapitre se relient seules
+  (`pagesParChapitre` dans `formulaires.mjs`) — sur un formulaire, une table ou une
+  méthode, bloc « S’entraîner : exercices corrigés » ; sur une page d'exercices,
+  bloc « Revoir les formules et les méthodes » (4 cartes au plus, sans répéter
+  « À voir aussi ») ;
+- l'accueil des ressources : bloc « Exercices de maths corrigés » par classe (sous
+  la recherche) et carte « Exercices corrigés de maths » en tête de « Toutes les
+  ressources gratuites » (`RUBRIQUES_ACCUEIL`) ;
+- en bas des articles du blog : les exercices corrigés des classes de l'article
+  (outils du primaire pour un article de l'école primaire) ;
 - la rubrique ;
-- le pied de page.
+- le pied de page (colonnes « Exercices corrigés » par classe et « Physique-chimie »,
+  liste `FICHES_PC_PIED` de `pages.mjs`).
 
 ## 9. Contrôles obligatoires avant de livrer
 
@@ -366,6 +404,19 @@ chaque nombre recalculé et retrouvé dans la page). Nouveau champ facultatif
 remplace celui de la rubrique dans les données structurées (`formulaires.mjs`).
 Lien retour ajouté sur `ions-courants`. Exercices écrits de zéro : ne jamais
 reprendre l'énoncé d'un TD fourni par un établissement.
+
+**Fait localement le 07/12/2026 (décision du propriétaire), à pousser avec son
+accord :** retrait des cours de maths gratuits (843 anciennes adresses
+redirigées, voir § 1), accueil des ressources refait (titre « Ressources
+gratuites de maths et de physique-chimie », bloc des exercices corrigés par
+classe, carte « Exercices corrigés » en tête des rubriques, FAQ), pied de page
+(colonnes Exercices corrigés, Physique-chimie, Outils gratuits, OptiTAB), blog
+(encadrés et 21 phrases d'articles), pied de page et page Tarifs de la vitrine
+(tableau : plus de cours de maths « sans compte »), contrôle de cohérence (aucun
+lien vers `/ressources-gratuites/maths/`). Puis, le même jour, retrait des cours
+de physique-chimie gratuits (345 adresses redirigées vers les fiches de formules,
+rubrique Physique-chimie, offre « Sans inscription » et ligne de la page Tarifs
+corrigées). Le plan des ressources passe de 1 246 à 120 pages, plus 29 pour le blog.
 
 **En ligne ou poussé :**
 - maths : formulaires, tables, méthodes de calcul (dont **lire l'heure**, avec

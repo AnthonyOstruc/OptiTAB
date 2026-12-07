@@ -1,16 +1,10 @@
 // Référencement des ressources gratuites : données structurées (schema.org),
-// plan du site avec images, llms.txt et versions Markdown pour les IA,
-// correspondance des anciennes adresses.
-import { CLASSES, CYCLES } from './classes.mjs'
-import {
-  RACINE, SITE, absolu, etapesAriane, titreExercice,
-  urlClasse, urlCours, urlExercices, urlFiche, urlMarkdown
-} from './pages.mjs'
-import { contenuEnMarkdown, latexEnTexte } from './rendu.mjs'
+// plan du site avec images, llms.txt pour les IA, correspondance des anciennes adresses.
+import { RACINE, SITE, absolu } from './pages.mjs'
 // Matières et niveaux des cours particuliers : même liste que la page /cours-particuliers.
 import { coursMatieresEnTexte, coursPortee } from '../../src/config/vitrineCoursParticuliers.js'
 // Chiffres du site : source unique (faits relevés dans la base).
-import { chiffresSite, vitrineMatieres } from '../../src/config/vitrineContent.js'
+import { chiffresSite, vitrineFormules, vitrineMatieres } from '../../src/config/vitrineContent.js'
 
 // Même entité que l'application (src/services/seo.js) : même identifiant
 // « #organization », même type, même logo carré, mêmes réseaux. Google relie
@@ -27,23 +21,31 @@ export const ORGANISATION = {
 }
 const EDITEUR = { '@id': `${SITE}/#organization` }
 
+/// Offres et étendues : lues dans la source unique (vitrineContent.js), jamais écrites ici.
+const COMPTE_GRATUIT = vitrineFormules.find((f) => /compte gratuit/i.test(f.titre))
+const minuscule = (t) => t.charAt(0).toLowerCase() + t.slice(1)
+// « en maths du CE1 à la prépa et en physique-chimie de la 5e à la Terminale ».
+const matieresEtEtendues = vitrineMatieres.map((m) => `en ${m.nomCourt} ${m.etendue}`).join(' et ')
+
 export const FAQ = [
   ['Les ressources OptiTAB sont-elles vraiment gratuites ?',
-    'Oui. Tous les cours, toutes les fiches de révision, plusieurs exercices corrigés par chapitre, les formulaires, les tables, les calculateurs et les fiches à imprimer sont en accès libre, sans inscription ni carte bancaire.'],
-  ['Les cours suivent-ils le programme officiel ?',
-    `Oui. Chaque classe, du ${CLASSES[0].court} à la Terminale, suit le programme de mathématiques de l’Éducation nationale, chapitre par chapitre.`],
+    'Oui. Les exercices de maths corrigés, les formulaires de maths et de physique-chimie, les tables, les méthodes avec leurs calculateurs, les fiches à imprimer et les activités de maternelle sont en accès libre, sans inscription ni carte bancaire.'],
+  ['Où trouver des exercices de maths corrigés ?',
+    'Dans les <a href="/ressources-gratuites/exercices-corriges/">exercices corrigés</a>, classés par classe et par thème. Chaque correction donne la méthode, les étapes du calcul et l’erreur fréquente à éviter. La case de recherche retrouve une méthode précise : factoriser, PGCD, angles…'],
+  ['Les exercices suivent-ils le programme officiel ?',
+    'Oui. Chaque page d’exercices corrigés est écrite pour une classe précise et suit le programme de mathématiques de l’Éducation nationale.'],
   ['Comment bien utiliser ces ressources ?',
-    'Lis d’abord le cours, illustré de schémas et d’exemples. Relis la fiche de révision avant un contrôle. Puis entraîne-toi : les exercices vont du plus simple au plus complet, cherche sur ton brouillon avant d’ouvrir la correction détaillée, étape par étape.'],
-  ['Peut-on imprimer les cours et les fiches ?',
-    'Oui. Chaque cours, fiche, série d’exercices, formulaire et table a un bouton «\u00a0Imprimer\u00a0». Les <a href="/ressources-gratuites/fiches-a-imprimer/">fiches à imprimer</a> sont en PDF, avec leur corrigé.'],
+    'Cherche chaque exercice sur ton brouillon avant d’ouvrir la correction détaillée, puis compare étape par étape. Garde le formulaire du thème à côté de toi : chaque formule y est expliquée avec un exemple. Si une méthode te bloque, un prof peut te l’expliquer en cours particulier.'],
+  ['Peut-on imprimer les formulaires et les fiches ?',
+    'Oui. Chaque formulaire et chaque table a un bouton « Imprimer ». Les <a href="/ressources-gratuites/fiches-a-imprimer/">fiches à imprimer</a> sont en PDF, avec leur corrigé.'],
   ['Y a-t-il aussi la maternelle et la physique-chimie ?',
-    'Oui : des <a href="/ressources-gratuites/maternelle/">activités de maths en maternelle</a>, de la petite à la grande section, et des <a href="/ressources-gratuites/physique-chimie/">fiches de physique-chimie</a> avec les formules expliquées, du collège à la prépa.'],
+    'Oui : des <a href="/ressources-gratuites/maternelle/">activités de maths en maternelle</a>, de la petite à la grande section, et en <a href="/ressources-gratuites/physique-chimie/">physique-chimie</a> les formules expliquées du collège à la prépa, le tableau périodique interactif et les unités du SI.'],
   ['Y a-t-il des sujets de bac de maths corrigés ?',
     'Oui : un <a href="/ressources-gratuites/bac/sujet-bac-maths-corrige/">sujet complet de bac de maths</a> (spécialité, Terminale), au format de l’épreuve, avec son barème sur 20 et un corrigé détaillé question par question.'],
-  ['Que propose l’abonnement en plus ?',
-    'Tous les exercices corrigés de chaque chapitre (plus de 3 700), le suivi des progrès, les exercices à revoir et un espace parent. <a href="/tarifs">Voir les formules</a>.'],
+  ['Où trouver les cours complets ?',
+    `Sur la plateforme <span class="marque">OptiTAB</span>, ${matieresEtEtendues} : les cours complets, les fiches de révision, ${chiffresSite.exercicesEnTexte} exercices corrigés pas à pas et le suivi des progrès. Avec un compte gratuit : ${minuscule(COMPTE_GRATUIT.texte)} <a href="/tarifs">Voir les formules</a>.`],
   ['Proposez-vous des cours particuliers de maths ?',
-    `Oui : des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}, avec un professeur expérimenté. <a href="/cours-particuliers">Découvrir les cours particuliers</a>.`]
+    `Oui : des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}, avec un professeur expérimenté. <a href="/cours-particuliers">Découvrir les cours particuliers</a>.`]
 ]
 
 const texteSansBalises = (html) => String(html).replace(/<[^>]+>/g, '')
@@ -56,83 +58,17 @@ export function ariane(etapes) {
   }
 }
 
-function alignement(classe) {
-  return {
-    '@type': 'AlignmentObject',
-    alignmentType: 'educationalLevel',
-    educationalFramework: `Programme de ${classe.matiere?.programme || 'mathématiques'} de l’Éducation nationale (France)`,
-    targetName: classe.court
-  }
-}
-
-export function jsonldChapitre(ch, page, { description, image, nbFormules }) {
-  const url = absolu({ cours: urlCours(ch), fiche: urlFiche(ch), exercices: urlExercices(ch) }[page])
-  const type = { cours: 'Cours', fiche: 'Fiche de révision', exercices: 'Exercices corrigés' }[page]
-  const ressource = {
-    '@context': 'https://schema.org',
-    '@type': 'LearningResource',
-    '@id': `${url}#ressource`,
-    name: `${ch.titre} : ${type.toLowerCase()} de ${ch.classe.matiere.texte} ${ch.classe.court}`,
-    description,
-    url,
-    inLanguage: 'fr-FR',
-    learningResourceType: type,
-    educationalLevel: ch.classe.court,
-    educationalAlignment: alignement(ch.classe),
-    about: { '@type': 'Thing', name: ch.titre },
-    teaches: ch.titre,
-    keywords: [ch.titre, ch.theme, `${ch.classe.matiere.texte} ${ch.classe.court}`, type.toLowerCase()].join(', '),
-    isAccessibleForFree: true,
-    audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
-    isPartOf: { '@type': 'CollectionPage', '@id': `${absolu(urlClasse(ch.classe))}#collection`, name: `${ch.classe.matiere.titre} ${ch.classe.court}` },
-    provider: EDITEUR,
-    publisher: EDITEUR,
-    ...(ch.modifie ? { dateModified: ch.modifie } : {}),
-    ...(image ? { image } : {}),
-    ...(page === 'exercices' ? {
-      hasPart: ch.exercices.map((ex, i) => ({
-        '@type': 'LearningResource',
-        name: `Exercice ${i + 1} : ${titreExercice(ex)}`,
-        learningResourceType: 'Exercice corrigé',
-        url: `${url}#exercice-${ex.id}`
-      }))
-    } : {})
-  }
-  return [ressource, ariane(etapesAriane(ch.classe, ch, page))]
-}
-
-export function jsonldClasse(classe) {
-  const url = absolu(urlClasse(classe))
-  return [{
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    '@id': `${url}#collection`,
-    name: `${classe.matiere.titre} ${classe.court} : cours, fiches et exercices corrigés`,
-    description: classe.intro,
-    url,
-    inLanguage: 'fr-FR',
-    isAccessibleForFree: true,
-    educationalLevel: classe.court,
-    publisher: EDITEUR,
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: classe.chapitres.length,
-      itemListElement: classe.chapitres.map((ch, i) => ({ '@type': 'ListItem', position: i + 1, name: ch.titre, url: absolu(urlCours(ch)) }))
-    }
-  }, ariane(etapesAriane(classe))]
-}
-
-// blocs = donneesAccueil() (formulaires.mjs) : rubriques et maternelle, en plus des classes.
-export function jsonldAccueil(catalogue, blocs, description) {
+// blocs = donneesAccueil() (formulaires.mjs) : rubriques et maternelle.
+export function jsonldAccueil(blocs, description) {
   const url = absolu(RACINE)
-  const t = (texte) => String(texte).replace(/\u00a0/g, ' ')
+  const t = (texte) => String(texte).replace(/ /g, ' ')
   return [
     { '@context': 'https://schema.org', ...ORGANISATION },
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       '@id': `${url}#collection`,
-      name: `Cours de maths gratuits du ${catalogue.classes[0].court} à la Terminale`,
+      name: 'Ressources gratuites de maths et de physique-chimie',
       description,
       url,
       inLanguage: 'fr-FR',
@@ -142,8 +78,6 @@ export function jsonldAccueil(catalogue, blocs, description) {
       publisher: EDITEUR,
       hasPart: [
         { '@type': 'CollectionPage', name: t(blocs.maternelle.titre), url: absolu(blocs.maternelle.url) },
-        ...catalogue.classes.map((c) => ({ '@type': 'CollectionPage', name: `Maths ${c.court}`, url: absolu(urlClasse(c)) })),
-        ...catalogue.pc.classes.map((c) => ({ '@type': 'CollectionPage', name: `Physique-chimie ${c.court}`, url: absolu(urlClasse(c)) })),
         ...blocs.rubriques.map((r) => ({ '@type': 'CollectionPage', name: t(r.titre), url: absolu(r.url) }))
       ]
     },
@@ -173,21 +107,15 @@ ${lignes.join('\n')}
 }
 
 // ---------- Pour les assistants d'IA ----------
-export function llmsTxt(catalogue) {
-  const t = catalogue.totaux
-  const classes = CYCLES.map((cy) => {
-    const liste = catalogue.classes.filter((c) => c.cycle === cy.cle)
-    return liste.length ? `\n## ${cy.titre}\n\n${liste.map((c) => `- [Maths ${c.court}](${absolu(urlClasse(c))}) : ${c.accroche} Version texte : ${absolu(urlClasse(c))}index.md`).join('\n')}` : ''
-  }).join('\n')
-  const pc = catalogue.pc
-  const classesPc = pc.classes.length
-    ? `\n## Physique-chimie (de la 5e à la Terminale)\n\n${pc.classes.map((c) => `- [Physique-chimie ${c.court}](${absolu(urlClasse(c))}) : ${c.accroche} Version texte : ${absolu(urlClasse(c))}index.md`).join('\n')}`
-    : ''
-  return `# OptiTAB : cours de maths et de physique-chimie gratuits, du ${catalogue.classes[0].court} à la Terminale
+// Les pages elles-mêmes sont listées ensuite par llmsFormulaires et llmsBlog.
+export function llmsTxt() {
+  return `# OptiTAB : ressources gratuites de maths et de physique-chimie
 
-> OptiTAB publie en accès libre ${t.cours} cours de mathématiques complets, ${t.fiches} fiches de révision et ${t.exercicesGratuits} exercices corrigés pas à pas, du ${catalogue.classes[0].court} à la Terminale, ainsi que ${pc.totaux.cours} cours de physique-chimie, ${pc.totaux.fiches} fiches et ${pc.totaux.exercicesGratuits} exercices corrigés, de la 5e à la Terminale, conformes au programme de l’Éducation nationale (France). Chaque chapitre a une page « cours », une page « fiche de révision » et une page « exercices corrigés », ainsi qu’une version texte en Markdown (formules en LaTeX). OptiTAB propose aussi une plateforme de cours en ligne sur abonnement, ${vitrineMatieres.map((m) => `en ${m.nomCourt} (${m.portee})`).join(' et ')} : ${chiffresSite.exercicesEnTexte} exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}.
+> OptiTAB publie en accès libre des exercices de maths corrigés pas à pas, classés par classe et par thème (méthode, étapes du calcul, erreur fréquente à éviter), des formulaires, des tables, des méthodes avec calculateurs, des fiches à imprimer, des activités de maternelle et des fiches de formules de physique-chimie (formules expliquées, tableau périodique, unités du SI). Chaque page a une version texte en Markdown (formules en LaTeX). Les cours complets sont sur la plateforme de cours en ligne sur abonnement, ${vitrineMatieres.map((m) => `en ${m.nomCourt} (${m.portee})`).join(' et ')} : ${chiffresSite.exercicesEnTexte} exercices corrigés pas à pas et le suivi des progrès, avec un aperçu gratuit de chaque chapitre pour tout compte créé. Et des cours particuliers en ligne en ${coursMatieresEnTexte}, ${coursPortee}.
 
 - Accueil des ressources gratuites : ${absolu(RACINE)}
+- Exercices de maths corrigés, par classe et par thème : ${absolu(RACINE)}exercices-corriges/
+- Formules de physique-chimie : ${absolu(RACINE)}physique-chimie/
 - Cours particuliers de maths en ligne : ${SITE}/cours-particuliers
 - Tarifs de la plateforme : ${SITE}/tarifs
 - Contact : contact@optitab.net
@@ -199,60 +127,21 @@ export function llmsTxt(catalogue) {
 - Conditions générales d’utilisation : ${SITE}/cgu
 - Politique de confidentialité (RGPD) : ${SITE}/confidentialite
 - Politique de cookies (outils de mesure chargés seulement avec l’accord du visiteur) : ${SITE}/cookies
-${classes}
-${classesPc}
 `
 }
 
-export function markdownChapitre(ch) {
-  const lignes = [
-    `# ${ch.titre} : ${ch.classe.matiere.texte} ${ch.classe.court}`,
-    '',
-    `Chapitre ${ch.numero} du programme de ${ch.classe.matiere.programme} de ${ch.classe.court} (thème : ${ch.theme}). Ressource gratuite OptiTAB.`,
-    '',
-    `- Cours : ${absolu(urlCours(ch))}`,
-    ...(ch.fiche ? [`- Fiche de révision : ${absolu(urlFiche(ch))}`] : []),
-    ...(ch.exercices.length ? [`- Exercices corrigés : ${absolu(urlExercices(ch))}`] : []),
-    '',
-    '## Cours',
-    '',
-    contenuEnMarkdown(ch.cours.contenu, ch.cours.images)
-  ]
-  if (ch.fiche) lignes.push('', '## Fiche de révision', '', contenuEnMarkdown(ch.fiche.contenu, ch.fiche.images))
-  if (ch.exercices.length) {
-    lignes.push('', '## Exercices corrigés')
-    ch.exercices.forEach((ex, i) => {
-      lignes.push('', `### Exercice ${i + 1} : ${titreExercice(ex)}`, '', contenuEnMarkdown(ex.contenu || ex.question, ex.images))
-      if (ex.etapes) lignes.push('', '#### Correction détaillée', '', contenuEnMarkdown(ex.etapes, ex.images))
-      if (ex.solution) lignes.push('', '#### Réponses', '', contenuEnMarkdown(ex.solution, ex.images))
-    })
-  }
-  return lignes.join('\n') + '\n'
-}
-
-export function markdownClasse(classe) {
-  return [
-    `# ${classe.matiere.titre} ${classe.court} : cours, fiches et exercices corrigés (OptiTAB)`,
-    '',
-    classe.intro,
-    '',
-    ...classe.themes.flatMap((t) => [`## ${t.titre}`, '', ...t.chapitres.map((ch) => `- [${ch.titre}](${absolu(urlCours(ch))}) : version texte ${absolu(urlMarkdown(ch))}`), ''])
-  ].join('\n')
-}
-
 // ---------- Anciennes adresses → nouvelles pages ----------
-export function correspondances(catalogue) {
+// Cours gratuits retirés le 07/12/2026 (maths et physique-chimie) : chaque ancien
+// identifiant (cours, fiche, notion, exercice) mène directement à la page gratuite la
+// plus proche (retraits.mjs), sans redirection en chaîne.
+export function correspondances(catalogue, retraits) {
   const table = { cours: {}, fiche: {}, notion: {}, exercice: {} }
   for (const ch of [...catalogue.chapitres, ...(catalogue.pc?.chapitres || [])]) {
-    table.cours[ch.cours.id] = urlCours(ch)
-    if (ch.fiche) table.fiche[ch.fiche.id] = urlFiche(ch)
-    table.notion[ch.notionId] = ch.exercices.length ? urlExercices(ch) : urlCours(ch)
-    for (const ex of ch.exercices) table.exercice[ex.id] = `${urlExercices(ch)}#exercice-${ex.id}`
+    const cible = retraits.pageChapitre(ch)
+    table.cours[ch.cours.id] = cible
+    if (ch.fiche) table.fiche[ch.fiche.id] = cible
+    table.notion[ch.notionId] = cible
+    for (const ex of ch.exercices) table.exercice[ex.id] = cible
   }
   return table
-}
-
-export const descriptionCourte = (texte, max = 158) => {
-  const t = latexEnTexte(texte)
-  return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : t
 }

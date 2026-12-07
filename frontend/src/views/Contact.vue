@@ -139,7 +139,7 @@ const scrollTo = (id) => {
 const RACCOURCIS = [
   { icone: CreditCardIcon, texte: 'Tarifs et abonnements', detail: 'Formules, paiement, résiliation', to: '/tarifs' },
   { icone: UserGroupIcon, texte: 'Cours particuliers', detail: 'Tarifs et premier échange gratuit', to: '/cours-particuliers' },
-  { icone: SparklesIcon, texte: 'Ressources gratuites', detail: 'Cours, fiches et exercices en accès libre', to: '/ressources-gratuites' },
+  { icone: SparklesIcon, texte: 'Ressources gratuites', detail: 'Exercices corrigés, formulaires et méthodes en accès libre', to: '/ressources-gratuites' },
   { icone: KeyIcon, texte: 'Mot de passe oublié', detail: 'Recevoir un lien par e-mail', action: () => openModal(MODAL_IDS.FORGOT_PASSWORD) }
 ]
 </script>

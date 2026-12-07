@@ -11,7 +11,7 @@ const DEFAULT_DESCRIPTION =
   'Plateforme de maths & cours particuliers : 6e, 5e, 4e, 3e (Brevet), 2nde, 1re, Terminale (Bac), Prepa (MPSI, MP2I, PCSI). Cours, fiches, exercices corriges.'
 const DEFAULT_KEYWORDS = [
   'cours de maths',
-  'cours de maths gratuits',
+  'cours de maths en ligne',
   'exercices corriges maths',
   'fiches de revision maths',
   'brevet maths',

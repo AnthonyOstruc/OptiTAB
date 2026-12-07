@@ -51,9 +51,14 @@ const INTERDITS = [
   [/\bMaths CP\b/, 'classe de CP présentée alors qu’elle est désactivée']
 ]
 
-// Liens interdits, cherchés dans le HTML brut (anciennes pages devenues des redirections).
+// Liens interdits, cherchés dans le texte brut de chaque fichier (anciennes pages devenues
+// des redirections). Les cours gratuits de maths (/ressources-gratuites/maths/…, CP compris)
+// et de physique-chimie (/ressources-gratuites/physique-chimie/<classe>/…) sont retirés
+// depuis le 07/12/2026 : plus aucun lien ne doit y mener (pages, versions texte, llms.txt,
+// pied de page de l'application). Les fiches de formules de physique-chimie restent.
 const LIENS_INTERDITS = [
-  [/href="(https:\/\/www\.optitab\.net)?\/ressources-gratuites\/maths\/cp\//, 'lien vers une page de CP (redirigée vers le CE1)']
+  [/\/ressources-gratuites\/maths\//, 'lien vers un cours de maths gratuit (retiré le 07/12/2026, adresse redirigée)'],
+  [/\/ressources-gratuites\/physique-chimie\/(?:\d+e|seconde|premiere|terminale)\//, 'lien vers un cours de physique-chimie gratuit (retiré le 07/12/2026, adresse redirigée)']
 ]
 
 // Chiffres et prix comparés au relevé.
@@ -98,11 +103,9 @@ for (const f of fichiers(DIST)) {
   const texte = f.endsWith('.js') ? brut : texteDe(brut)
   const rel = path.relative(DIST, f).replace(/\\/g, '/')
   lus++
-  if (f.endsWith('.html')) {
-    for (const [re, pourquoi] of LIENS_INTERDITS) {
-      const m = brut.match(re)
-      if (m) erreurs.push(`${rel} : ${pourquoi} → « ${brut.slice(m.index, m.index + 90)} »`)
-    }
+  for (const [re, pourquoi] of LIENS_INTERDITS) {
+    const m = brut.match(re)
+    if (m) erreurs.push(`${rel} : ${pourquoi} → « ${brut.slice(Math.max(0, m.index - 40), m.index + 90)} »`)
   }
   for (const [re, pourquoi] of INTERDITS) {
     const m = texte.match(re)

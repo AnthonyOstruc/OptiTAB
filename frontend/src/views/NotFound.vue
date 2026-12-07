@@ -54,7 +54,7 @@ const liens = computed(() => (connecte.value
     ]
   : [
       { to: '/', icone: HomeIcon, titre: 'Accueil', texte: 'Découvrir OptiTAB' },
-      { to: '/ressources-gratuites', icone: SparklesIcon, titre: 'Ressources gratuites', texte: 'Cours, fiches et exercices en accès libre' },
+      { to: '/ressources-gratuites', icone: SparklesIcon, titre: 'Ressources gratuites', texte: 'Exercices corrigés, formulaires et méthodes en accès libre' },
       { to: '/tarifs', icone: CreditCardIcon, titre: 'Tarifs', texte: 'Des formules simples, sans engagement' }
     ]))
 </script>

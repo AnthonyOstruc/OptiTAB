@@ -101,6 +101,6 @@ Posez-vous trois questions :
 
 Le secret n’est pas le talent mais la régularité : **apprendre le cours de façon active, s’entraîner sur des exercices corrigés, refaire ceux qui ont été ratés** quelques jours plus tard. Les automatismes de calcul, travaillés par petites séries sans calculatrice, font gagner un temps précieux en contrôle comme à l’épreuve anticipée.
 
-Pour réviser, chaque chapitre de [Première](/ressources-gratuites/maths/premiere/) et de [Terminale](/ressources-gratuites/maths/terminale/) a son cours, sa fiche et ses exercices corrigés gratuits, et les [formulaires de maths](/ressources-gratuites/formulaires/) réunissent toutes les formules du lycée. Si les difficultés s’installent, un [professeur particulier](/cours-particuliers) peut reprendre les bases et préparer les épreuves.
+Pour réviser, les [formulaires de maths](/ressources-gratuites/formulaires/) réunissent toutes les formules du lycée, et les [exercices corrigés](/ressources-gratuites/exercices-corriges/) reprennent les méthodes pas à pas. Si les difficultés s’installent, un [professeur particulier](/cours-particuliers) peut reprendre les bases et préparer les épreuves.
 
 <p class="bl-lire"><strong>Lire aussi :</strong> <a href="/blog/comment-progresser-en-maths/">Comment progresser en maths : 10 conseils qui marchent vraiment</a></p>

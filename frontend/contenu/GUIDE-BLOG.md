@@ -98,16 +98,21 @@ créer un guide complémentaire qui y renvoie, plutôt qu'un doublon.
   chapeau **si `chapo` est renseigné**, signature, date et temps de lecture.
 - Image de couverture ; bloc « L’essentiel » si `enBref` est renseigné ;
   sommaire à partir de trois titres `##` ; texte et encadrés.
-- Bouton vers les ressources dans le sommaire et encart automatique avant le
-  troisième `##`. En bas : création de compte, tarifs, FAQ, liens vers les
-  classes, articles suggérés et appels à l'action communs au site.
+- Bouton vers les exercices corrigés dans le sommaire et encart automatique
+  avant le troisième `##` (outils du primaire pour un article de l'école
+  primaire). En bas : création de compte, tarifs, FAQ, exercices corrigés des
+  classes de l'article, articles suggérés et appels à l'action communs au site.
+  Les cours de maths gratuits sont retirés depuis le 07/12/2026 : **aucun lien
+  vers `/ressources-gratuites/maths/`** (la construction le refuse) ; renvoyer
+  vers une page d'exercices corrigés, un formulaire ou une méthode.
 - FAQ affichée si `faq` est renseignée : la fournir pour chaque nouvel article.
   `lireAussi` choisit des articles existants ; les suggestions complètent si
-  nécessaire. `liensClasses` choisit les classes ; sans ce champ, le code
-  utilise toutes les classes hors primaire.
+  nécessaire. `liensClasses` choisit les classes dont on montre les exercices
+  corrigés en bas de l'article (toutes les pages s'il n'y en a pas encore pour
+  ces classes ; outils du primaire si toutes les classes sont en primaire).
 - HTML statique lisible sans JavaScript ; titre et description, canonique,
   Open Graph, `BlogPosting`, `BreadcrumbList` et `FAQPage` ; image dans
-  `sitemap-ressources.xml`, version texte `/blog/<slug>/index.md` et entrée
+  `sitemap-blog.xml`, version texte `/blog/<slug>/index.md` et entrée
   dans `llms.txt`. Contrôler le résultat construit, pas seulement la source.
 
 L'encart commun `encartMilieu()` a été corrigé dans le dépôt le 29/11/2026 :

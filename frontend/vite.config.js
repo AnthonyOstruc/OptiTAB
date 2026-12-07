@@ -14,7 +14,7 @@ function ressourcesLocales() {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const chemin = decodeURIComponent((req.url || '').split('?')[0])
-        if (!/^\/(ressources-gratuites\/|blog\/|llms\.txt$|sitemap-ressources\.xml$)/.test(chemin)) return next()
+        if (!/^\/(ressources-gratuites\/|blog\/|llms\.txt$|sitemap-(ressources|blog)\.xml$)/.test(chemin)) return next()
         const fichier = join(dossier, chemin.endsWith('/') ? `${chemin}index.html` : chemin)
         if (!existsSync(fichier) || !statSync(fichier).isFile()) return next()
         res.setHeader('Content-Type', types[extname(fichier)] || 'application/octet-stream')

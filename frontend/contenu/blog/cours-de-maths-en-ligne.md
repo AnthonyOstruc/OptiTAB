@@ -21,7 +21,7 @@
   ],
   "faq": [
     ["Les cours de maths en ligne sont-ils aussi efficaces qu’un cours en présentiel ?", "Oui, à condition de ne pas se contenter de lire ou de regarder. Ce qui fait progresser, c’est de chercher des exercices puis de comparer avec une correction détaillée. Un cours en ligne bien construit permet de le faire à son rythme, aussi souvent que nécessaire."],
-    ["Peut-on apprendre les maths gratuitement en ligne ?", "Oui. Sur OptiTAB, tous les cours, toutes les fiches de révision et plusieurs exercices corrigés par chapitre sont en accès libre, du {{classes.premiere}} à la Terminale, sans inscription. L’abonnement ajoute tous les exercices corrigés et le suivi des progrès."],
+    ["Peut-on apprendre les maths gratuitement en ligne ?", "Oui. Sur OptiTAB, des exercices corrigés par thème, les formulaires, les méthodes avec calculateurs et des fiches à imprimer sont en accès libre, sans inscription, et un compte gratuit ouvre un aperçu de chaque chapitre. L’abonnement ouvre tous les cours, toutes les fiches, tous les exercices corrigés et le suivi des progrès."],
     ["Combien coûtent des cours de maths en ligne ?", "Les ressources gratuites ne coûtent rien. La plateforme OptiTAB est accessible dès {{prix.depart}} avec le {{prix.passNom}}, et l’abonnement dès {{prix.abonnement}} par {{prix.periode}}, sans engagement. Les cours particuliers en visio commencent à partir de {{prix.coursParticuliers}} de l’heure, avec un tarif fixé selon l’élève."],
     ["Combien de temps faut-il travailler les maths chaque semaine ?", "Pour un élève de collège ou de lycée, deux à trois séances de 20 à 30 minutes par semaine, en plus des devoirs, suffisent à voir une vraie différence en quelques semaines. La régularité compte plus que la durée."],
     ["À partir de quand faut-il prendre un professeur particulier ?", "Quand les mêmes erreurs reviennent malgré l’entraînement, quand un chapitre bloque tous les suivants ou quand un examen approche (brevet, épreuve anticipée de Première, bac). Un professeur repère vite l’origine du blocage et donne un plan de travail précis."]
@@ -59,7 +59,7 @@ Les cours en ligne ne suffisent plus quand l’élève **ne sait pas par où com
 <tr><th scope="col">Formule</th><th scope="col">Pour qui ?</th><th scope="col">Ce qu’on y trouve</th><th scope="col">Prix</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Ressources gratuites</th><td>Revoir un chapitre, préparer un contrôle, découvrir la méthode</td><td>Cours complets, fiches de révision, exercices corrigés</td><td><strong>Gratuit</strong>, sans inscription</td></tr>
+<tr><th scope="row">Ressources gratuites</th><td>Revoir un chapitre, préparer un contrôle, découvrir la méthode</td><td>Exercices corrigés par thème, formulaires, méthodes, fiches à imprimer</td><td><strong>Gratuit</strong>, sans inscription</td></tr>
 <tr><th scope="row">Plateforme d’entraînement</th><td>Travailler toute l’année et suivre ses progrès</td><td>Tous les exercices corrigés pas à pas, exercices à revoir, espace parent</td><td><strong>Dès {{prix.abonnement}} par {{prix.periode}}</strong>, ou {{prix.passNom}} à {{prix.pass}}, sans engagement</td></tr>
 <tr><th scope="row">Cours particuliers en visio</th><td>Combler des lacunes, préparer un examen, reprendre confiance</td><td>Un professeur, un programme sur mesure, un suivi entre les séances</td><td><strong>Dès {{prix.coursParticuliers}}/h</strong>, selon l’élève</td></tr>
 </tbody>
@@ -68,7 +68,7 @@ Les cours en ligne ne suffisent plus quand l’élève **ne sait pas par où com
 
 ### Les ressources gratuites : pour commencer tout de suite
 
-C’est le bon réflexe avant un contrôle ou quand un chapitre n’est pas clair. Sur OptiTAB, chaque chapitre du programme, du {{classes.premiere}} à la Terminale, a **un cours complet, une fiche de révision et des exercices corrigés**, en accès libre. Pas de compte à créer, pas de carte bancaire : [voir les cours de maths gratuits](/ressources-gratuites/).
+C’est le bon réflexe avant un contrôle ou quand un chapitre n’est pas clair. Sur OptiTAB, les **exercices corrigés par thème**, les **formulaires** et les **méthodes avec calculateurs** sont en accès libre, de l’école primaire au lycée. Pas de compte à créer, pas de carte bancaire : [voir les ressources gratuites](/ressources-gratuites/).
 
 ### La plateforme : pour s’entraîner toute l’année
 

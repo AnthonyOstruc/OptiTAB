@@ -79,7 +79,7 @@ Quand un enfant bloque sur un chapitre, le problème vient souvent d’une notio
 - **au collège** : les fractions, les nombres relatifs, la [proportionnalité et le produit en croix](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/), le calcul littéral ;
 - **au lycée** : le calcul algébrique, les fonctions de référence, les équations.
 
-Toutes les classes, du {{classes.premiere}} à la Terminale, ont leurs [cours et exercices corrigés gratuits](/ressources-gratuites/) : on peut revenir sur un chapitre d’une classe précédente sans attendre que le professeur le reprenne.
+Sur la plateforme OptiTAB, toutes les classes, du {{classes.premiere}} à la Terminale, ont leurs cours, fiches et exercices corrigés : on peut revenir sur un chapitre d’une classe précédente sans attendre que le professeur le reprenne. Les [ressources gratuites](/ressources-gratuites/) (exercices corrigés, formulaires, fiches à imprimer) permettent de commencer sans compte.
 
 ## 6. Réagir à une mauvaise note sans dramatiser
 
@@ -139,4 +139,4 @@ Un professeur particulier fait alors gagner un temps précieux : il repère l’
 - **Comparer** avec un frère, une sœur ou un camarade.
 - **Réviser en catastrophe** la veille d’un contrôle, sous tension.
 
-Le plus simple pour commencer : ouvrir avec votre enfant le chapitre en cours dans les [ressources gratuites](/ressources-gratuites/), lire la fiche ensemble, puis faire deux ou trois exercices corrigés.
+Le plus simple pour commencer : chercher avec votre enfant la notion du moment dans les [ressources gratuites](/ressources-gratuites/), relire ensemble la méthode, puis faire deux ou trois exercices corrigés.

@@ -28,7 +28,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { slugifier } from './catalogue.mjs'
-import { RACINE, SITE, absolu, appelsAction, e, encartProf, filAriane, ligneAide, urlCours, urlFiche } from './pages.mjs'
+import { RACINE, SITE, absolu, appelsAction, e, encartProf, filAriane, ligneAide } from './pages.mjs'
+// Texte sur l'aperçu gratuit : source unique (vitrineContent.js).
+import { vitrineSectionMatieres } from '../../src/config/vitrineContent.js'
 import { contenuEnHtml, contenuEnMarkdown, latexEnTexte, texteBrut } from './rendu.mjs'
 import { ORGANISATION, ariane } from './seo.mjs'
 import { OUTILS, outilHtml, outilScript } from './outils.mjs'
@@ -183,12 +185,13 @@ RUBRIQUES.physique = {
   racine: `${RACINE}physique-chimie/`,
   court: 'Physique-chimie',
   titre: 'Physique-chimie',
-  titreH1: 'Physique-chimie : cours, formules et fiches gratuits',
+  titreH1: 'Physique-chimie : formules et fiches gratuites',
   kicker: 'Physique-chimie',
-  lead: 'Les cours de physique-chimie de la 5e à la Terminale, avec leur fiche de révision et des exercices corrigés pas à pas. Et les formules à connaître, expliquées une à une : le sens de chaque lettre et son unité, un exemple corrigé et le piège à éviter.',
+  // Cours gratuits de physique-chimie retirés le 07/12/2026 : la rubrique garde les fiches de formules.
+  lead: 'Les formules de physique-chimie à connaître, du collège à la prépa, expliquées une à une : le sens de chaque lettre et son unité, un exemple corrigé et le piège à éviter. Avec le tableau périodique interactif et les unités du SI.',
   accroche: 'Les formules à connaître, expliquées une à une avec leurs unités, un exemple corrigé et le piège à éviter.',
-  titreSeo: 'Physique-chimie : cours, exercices corrigés et formules gratuits',
-  description: 'Cours de physique-chimie gratuits de la 5e à la Terminale, fiches et exercices corrigés, tableau périodique interactif et formules expliquées jusqu’à la prépa.',
+  titreSeo: 'Formules de physique-chimie expliquées : collège, lycée, prépa',
+  description: 'Formules de physique-chimie expliquées du collège à la prépa : brevet, mécanique, électricité, chimie, tableau périodique interactif et unités SI. Gratuit.',
   typeRessource: ['Formulaire', 'Fiche de révision'],
   autres: 'Les autres fiches de physique-chimie',
   imprimer: 'Imprimer le formulaire',
@@ -277,6 +280,7 @@ const ICONES = {
   cours: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
   tableau: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  crayon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   prof: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'
 }
 const icone = (nom, cls = 'rg-ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONES[nom]}</svg>`
@@ -538,12 +542,33 @@ function pagesLiees(f, formulaires) {
     </section>`
 }
 
-function chapitresLies(f) {
-  if (!f.chapitres.length) return ''
+// Pages qui travaillent les mêmes chapitres (champ chapitresLies) : sur un formulaire,
+// une table, une méthode… les exercices corrigés à faire ; sur une page d'exercices,
+// les formulaires et méthodes à revoir. Les plus proches d'abord (le plus de chapitres
+// en commun), quatre au plus, sans répéter « À voir aussi ». Les cours de maths gratuits
+// vers lesquels ce bloc renvoyait sont retirés depuis le 07/12/2026.
+export function pagesParChapitre(f, pages, max = 4) {
+  if (!f.chapitres.length) return []
+  const exercices = f.categorie === 'exercices'
+  const cles = new Set(f.chapitres.map((ch) => `${ch.classe.slug}/${ch.slug}`))
+  const dejaLiees = new Set(f.liees || [])
+  return pages
+    .filter((x) => x !== f && (x.categorie === 'exercices') !== exercices && !dejaLiees.has(`${RUBRIQUES[x.categorie].dossier}/${x.slug}`))
+    .map((x) => ({ x, n: x.chapitres.filter((ch) => cles.has(`${ch.classe.slug}/${ch.slug}`)).length }))
+    .filter(({ n }) => n > 0)
+    .sort((a, b) => b.n - a.n || (a.x.ordre ?? 99) - (b.x.ordre ?? 99) || a.x.titre.localeCompare(b.x.titre, 'fr'))
+    .slice(0, max)
+    .map(({ x }) => x)
+}
+
+function chapitresLies(f, pages) {
+  const liste = pagesParChapitre(f, pages)
+  if (!liste.length) return ''
+  const titre = f.categorie === 'exercices' ? 'Revoir les formules et les méthodes' : 'S’entraîner : exercices corrigés'
   return `<section class="rg-next fm-lies" aria-labelledby="fm-lies-titre">
-      <h2 class="rg-next__title" id="fm-lies-titre">${icone('check')} ${rubrique(f).lies}</h2>
+      <h2 class="rg-next__title" id="fm-lies-titre">${icone('check')} ${titre}</h2>
       <div class="rg-next__grid">
-        ${f.chapitres.map((ch) => `<a class="rg-next__card" href="${urlCours(ch)}">${icone('cours')}<span><strong>${e(ch.titre)}</strong><small>Maths ${e(ch.classe.court)} · cours, fiche${ch.exercices.length ? ' et exercices corrigés' : ''}</small></span></a>`).join('\n        ')}
+        ${liste.map((x) => `<a class="rg-next__card" href="${urlFormulaire(x)}">${icone(x.categorie === 'exercices' ? 'crayon' : 'tableau')}<span><strong>${e(typo(x.titre))}</strong><small>${e(RUBRIQUES[x.categorie].titre)}${x.resume ? ` · ${e(x.resume)}` : ''}</small></span></a>`).join('\n        ')}
       </div>
     </section>`
 }
@@ -698,7 +723,7 @@ function ligneContact(lieu, vous = false) {
 }
 
 // Appel de fin de page : l'offre du site (abonnement et cours particuliers), ou
-// (maternelle) les maths du CP. La physique-chimie est incluse dans l'abonnement.
+// (maternelle) les maths de l'école primaire sur la plateforme. La physique-chimie est incluse dans l'abonnement.
 function appelFinal(r, lieu) {
   if (r.appel === 'physique') {
     return `<section class="rg-ctas" aria-label="Aller plus loin">
@@ -716,13 +741,13 @@ function appelFinal(r, lieu) {
   </div>
 </section>${ligneContact(lieu)}`
   }
-  if (r.appel !== 'primaire') return appelsAction(null, null, lieu) + ligneContact(lieu)
+  if (r.appel !== 'primaire') return appelsAction(lieu) + ligneContact(lieu)
   return `<section class="rg-ctas rg-ctas--seul" aria-label="Aller plus loin">
   <div class="rg-cta rg-cta--plateforme">
     <p class="rg-cta__kicker">Après la maternelle</p>
-    <h2 class="rg-cta__title">Les maths de l’école primaire, gratuites et en ligne</h2>
-    <p>Des cours illustrés, des fiches et des exercices corrigés pour accompagner votre enfant du ${CLASSES[0].court} au CM2, conformes au programme.</p>
-    <a class="rg-btn rg-btn--primary" href="${RACINE}maths/${CLASSES[0].slug}/" data-cta-name="maths_primaire" data-cta-location="${lieu}">Voir les maths du ${CLASSES[0].court} ${icone('fleche')}</a>
+    <h2 class="rg-cta__title">Les maths de l’école primaire, en ligne</h2>
+    <p>Sur la plateforme <span class="marque">OptiTAB</span>, des cours illustrés, des fiches et des exercices corrigés pour accompagner votre enfant du ${CLASSES[0].court} au CM2, conformes au programme. ${e(vitrineSectionMatieres.rassurance)} En accès libre : <a href="${RACINE}operations/">poser les opérations</a> et la <a href="${RACINE}tables/table-de-multiplication/">table de multiplication</a>.</p>
+    <a class="rg-btn rg-btn--primary" href="/?compte=inscription" data-cta-name="signup" data-cta-location="${lieu}">Créer un compte gratuit ${icone('fleche')}</a>
   </div>
 </section>${ligneContact(lieu, true)}`
 }
@@ -789,7 +814,7 @@ export function pageFormulaire(f, rendu, formulaires) {
     <div class="rg-doc__tools">${r.appel === 'physique' ? ligneAide(AIDE_PHYSIQUE, 'ressources_physique_haut') : f.categorie === 'exercices' ? ligneAide('Bloqué sur un exercice\u00a0?', 'ressources_exercices_haut') : ''}${r.imprimer ? `<button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-imprimer>${icone('imprimer')} ${r.imprimer}</button>` : ''}</div>
     <div class="sci-doc rg-sci fm-sci">${avecEncartProf(f, rendu.html)}</div>${f.outil ? `\n    ${outilScript(f.outil)}` : ''}
     ${pagesLiees(f, formulaires)}
-    ${chapitresLies(f)}
+    ${chapitresLies(f, formulaires)}
     ${blocFaq(f)}
   </article>
 </div>
@@ -862,14 +887,18 @@ const ACCES_RAPIDE = [
 ]
 
 // Rubriques de l'accueil, dans l'ordre : icône (pages.mjs) et ce qu'elles contiennent.
+// Nombre d'exercices d'une page d'exercices corrigés (un [CORRECTION] par exercice).
+export const nombreExercices = (f) => (f.contenu.match(/^\[CORRECTION\]\s*$/gm) || []).length
 const RUBRIQUES_ACCUEIL = [
+  ['exercices', 'exercices', (n, liste) => pluriel(liste.reduce((k, f) => k + nombreExercices(f), 0), 'exercice corrigé', 'exercices corrigés')],
   ['formulaire', 'formule', (n) => pluriel(n, 'formulaire', 'formulaires')],
   ['table', 'table', (n) => pluriel(n, 'table', 'tables')],
   ['methode', 'calcul', (n) => `${pluriel(n, 'méthode', 'méthodes')} et calculateurs`],
   ['operation', 'operation', (n) => pluriel(n, 'opération expliquée', 'opérations expliquées')],
   ['fiche', 'imprimer', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.telechargements || []).length, 0), 'fiche PDF', 'fiches PDF')],
   ['physique', 'physique', (n) => pluriel(n, 'fiche', 'fiches')],
-  ['bac', 'prof', (n) => pluriel(n, 'sujet corrigé', 'sujets corrigés')]
+  ['bac', 'prof', (n) => pluriel(n, 'sujet corrigé', 'sujets corrigés')],
+  ['maternelle', 'cours', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.activites || 0), 0), 'activité illustrée', 'activités illustrées')]
 ]
 
 export function donneesAccueil(pages) {
@@ -886,7 +915,7 @@ export function donneesAccueil(pages) {
     const r = RUBRIQUES[categorie]
     const liste = pages.filter((f) => f.categorie === categorie)
     if (!liste.length) return null
-    return { cle: categorie, titre: typo(r.titre), texte: typo(r.accroche), compte: compte(liste.length, liste), url: r.racine, icone: ico }
+    return { cle: categorie, titre: typo(r.titre), texte: typo(r.accroche), compte: compte(liste.length, liste), n: liste.length, url: r.racine, icone: ico }
   }).filter(Boolean)
   const m = RUBRIQUES.maternelle
   const maternelle = {
@@ -897,7 +926,23 @@ export function donneesAccueil(pages) {
       return n ? { titre, meta: pluriel(n, 'thème', 'thèmes'), url: `${m.racine}#section-${cle}` } : null
     }).filter(Boolean)
   }
-  return { acces, rubriques, maternelle }
+  // Exercices corrigés par classe (de la Terminale à la 6e) : une ligne par classe
+  // qui a des pages, chaque page avec son thème et son nombre d'exercices.
+  const ex = RUBRIQUES.exercices
+  const exercices = {
+    titre: typo(ex.titre),
+    texte: typo(ex.accroche),
+    url: ex.racine,
+    classes: ex.sections.map(([cle, titre]) => {
+      const liste = pages.filter((f) => f.categorie === 'exercices' && f.section === cle)
+      return liste.length ? {
+        cle, titre,
+        url: `${ex.racine}?classe=${encodeURIComponent(cle)}`,
+        pages: liste.map((f) => ({ titre: typo((f.theme || '').split(' · ').pop() || f.titreCourt), meta: pluriel(nombreExercices(f), 'exercice', 'exercices'), n: nombreExercices(f), url: urlFormulaire(f) }))
+      } : null
+    }).filter(Boolean)
+  }
+  return { acces, rubriques, maternelle, exercices }
 }
 
 // ---------- Référencement ----------
@@ -1007,7 +1052,8 @@ export function jsonldFormulaires(liste, categorie = 'formulaire') {
 }
 
 // Version texte (Markdown) pour les assistants d'IA.
-export function markdownFormulaire(f) {
+export function markdownFormulaire(f, pages = []) {
+  const proches = pagesParChapitre(f, pages)
   const images = f.figures.map((fig) => ({ position: fig.position, image: absolu(urlFigure(f, fig.nom)), alt_text: fig.alt }))
   const pdfs = (f.telechargements || []).map((t) => `- ${t.titre} : [fiche (PDF)](${absolu(t.pdf)})${t.corrige ? ` · [corrigé (PDF)](${absolu(t.corrige)})` : ''}`).join('\n')
   const outil = f.outil ? `> ${OUTILS[f.outil].titre} gratuit en ligne : ${absolu(urlFormulaire(f))}` : ''
@@ -1024,7 +1070,7 @@ export function markdownFormulaire(f) {
 ${rubrique(f).libelleTexte || `${rubrique(f).kicker} gratuit`} OptiTAB${f.niveaux.length ? ` (niveaux : ${f.niveaux.join(', ')})` : ''}. Mis à jour le ${dateLongue(f.modifie)}. Source : ${absolu(urlFormulaire(f))}
 
 ${corps}
-${f.chapitres.length ? `\n## Cours associés\n\n${f.chapitres.map((ch) => `- [${ch.titre} (maths ${ch.classe.court})](${absolu(urlCours(ch))}) · [fiche](${absolu(urlFiche(ch))})`).join('\n')}\n` : ''}${f.faq.length ? `\n## Questions fréquentes\n\n${f.faq.map(([q, r]) => `### ${q}\n\n${r}`).join('\n\n')}\n` : ''}`
+${proches.length ? `\n## ${f.categorie === 'exercices' ? 'Formules et méthodes à revoir' : 'Exercices corrigés pour s’entraîner'}\n\n${proches.map((x) => `- [${x.titre}](${absolu(urlFormulaire(x))})`).join('\n')}\n` : ''}${f.faq.length ? `\n## Questions fréquentes\n\n${f.faq.map(([q, r]) => `### ${q}\n\n${r}`).join('\n\n')}\n` : ''}`
 }
 
 export function llmsFormulaires(pages) {

@@ -68,7 +68,7 @@ Une bonne fiche tient sur une page et contient :
 - **un exemple résolu** pour chaque méthode ;
 - **les erreurs à éviter**, tirées de vos propres copies.
 
-Chaque chapitre des [ressources gratuites](/ressources-gratuites/) a sa fiche de révision, prête à imprimer, et les [formulaires de maths](/ressources-gratuites/formulaires/) réunissent les formules par thème.
+Les [formulaires de maths](/ressources-gratuites/formulaires/) réunissent les formules par thème, prêts à imprimer, et chaque chapitre de la plateforme OptiTAB a sa fiche de révision.
 
 ### 3. S’entraîner sur des exercices
 
@@ -125,4 +125,4 @@ Un résultat aberrant (une longueur négative, une probabilité supérieure à 1
 
 Quand la copie est rendue, ne la rangez pas tout de suite. Pour chaque erreur, notez sa cause (calcul, leçon, énoncé, méthode) dans un **carnet d’erreurs**, puis refaites les exercices ratés quelques jours plus tard. Ce carnet deviendra votre meilleure fiche pour le prochain contrôle… et pour le brevet ou le bac.
 
-Le plus simple pour démarrer : ouvrez le chapitre de votre contrôle dans les [cours de maths gratuits](/ressources-gratuites/), lisez la fiche, puis faites les exercices corrigés pas à pas.
+Le plus simple pour démarrer : cherchez la notion de votre contrôle dans les [ressources gratuites](/ressources-gratuites/), relisez le formulaire du thème, puis faites les exercices corrigés pas à pas.

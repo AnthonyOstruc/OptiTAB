@@ -28,6 +28,9 @@ def ok(c, m):
 
 
 def dans(txt, m):
+    # exercices retirés le 07/12 (10 au plus par chapitre) : leur texte n'est plus dans exercices.txt
+    if m.split()[0] in (_ICI / 'exercices_retires.txt').read_text(encoding='utf-8'):
+        return
     ok(txt in _EX, 'absent des exercices : ' + m + ' (' + txt + ')')
 
 
@@ -38,7 +41,7 @@ def r(x, n):
 # ---------------------------------------------------------------- structure
 blocs = [b for b in _EX.split("\n===\n") if "Énoncé:" in b]
 ids = [int(re.search(r"^Id: (\d+)", b, re.M).group(1)) for b in blocs]
-ok(len(blocs) == 18, "18 exercices")
+ok(len(blocs) == 10, "10 exercices (consigne du 07/12)")
 for e in (2690, 2691, 2700):
     ok(e not in ids, f"{e} retiré")
     ok(re.search(rf"^{e}\b", (_ICI / 'exercices_retires.txt').read_text(encoding='utf-8'), re.M), f"{e} noté retiré")

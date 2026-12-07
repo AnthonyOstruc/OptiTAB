@@ -18,7 +18,12 @@
 
     <template v-else>
       <!-- Abonnements : du moins cher au plus complet, la formule recommandée en évidence. -->
-      <ul :class="['vo-grille', `vo-grille--${Math.min(Math.max(abonnements.length, 1), 4)}`]">
+      <!-- Sur téléphone : carrousel à glisser (la carte voisine dépasse au bord). -->
+      <ul
+        ref="liste"
+        :class="['vo-grille', `vo-grille--${Math.min(Math.max(abonnements.length, 1), 4)}`]"
+        @scroll.passive="suivreDefilement"
+      >
         <li
           v-for="carte in abonnements"
           :key="carte.cle + carte.priceId"
@@ -58,6 +63,19 @@
         </li>
       </ul>
 
+      <!-- Points de position du carrousel (téléphone seulement). -->
+      <div v-if="abonnements.length > 1" class="vo-points-nav" role="group" aria-label="Choisir une formule">
+        <button
+          v-for="(carte, index) in abonnements"
+          :key="'point-' + carte.cle + carte.priceId"
+          type="button"
+          :class="['vo-point', { 'vo-point--actif': index === carteVisible }]"
+          :aria-label="`Voir la formule ${carte.titre}`"
+          :aria-current="index === carteVisible ? 'true' : undefined"
+          @click="allerA(index)"
+        ></button>
+      </div>
+
       <!-- Pass : paiement unique, même accès, sans renouvellement. -->
       <div v-if="passes && lesPass.length" class="vo-pass">
         <div class="vo-pass__intro">
@@ -95,6 +113,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { CheckIcon } from '@heroicons/vue/24/outline'
+import { useCarrousel } from '@/composables/useCarrousel'
 import { getPlans } from '@/api/subscriptions'
 import { vitrineOffres } from '@/config/vitrineContent'
 
@@ -163,6 +182,10 @@ const lesPass = computed(() => cartes.value.filter((c) => c.type === 'pass').sor
 
 const choisir = (carte) => emit('choisir', { priceId: carte.priceId, title: carte.titre })
 
+// Carrousel du téléphone, ouvert sur la formule recommandée.
+const { liste, carteVisible, suivreDefilement, allerA, ouvrirSur } = useCarrousel()
+const ouvrirSurRecommandee = () => ouvrirSur(abonnements.value.findIndex((c) => c.recommandee))
+
 const charger = async () => {
   chargement.value = true
   erreur.value = false
@@ -178,6 +201,7 @@ const charger = async () => {
   } finally {
     chargement.value = false
   }
+  if (!erreur.value) ouvrirSurRecommandee()
 }
 
 onMounted(charger)
@@ -508,14 +532,83 @@ onMounted(charger)
   }
 }
 
-/* ---------- Téléphone : une colonne, cartes resserrées ---------- */
+.vo-points-nav {
+  display: none;
+}
+
+/* ---------- Téléphone : carrousel à glisser, cartes resserrées ---------- */
 
 @media (max-width: 640px) {
   .vo-grille--2,
   .vo-grille--3,
   .vo-grille--4 {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 26px;
+    display: flex;
+    gap: 12px;
+    max-width: none;
+    /* La liste va d'un bord à l'autre de l'écran ; la première et la dernière
+       carte gardent la marge de la page. */
+    margin: 0 calc(50% - 50vw);
+    padding: 14px calc(50vw - 50%) 22px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 calc(50vw - 50%);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vo-grille--2::-webkit-scrollbar,
+  .vo-grille--3::-webkit-scrollbar,
+  .vo-grille--4::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* La carte voisine dépasse d'environ 12 % : on voit qu'on peut glisser. */
+  .vo-grille--2 > .vo-carte,
+  .vo-grille--3 > .vo-carte,
+  .vo-grille--4 > .vo-carte {
+    flex: 0 0 min(84%, 340px);
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .vo-points-nav {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .vo-point {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .vo-point::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--vt-line-strong);
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .vo-point--actif::before {
+    width: 22px;
+    background: var(--vt-navy);
+  }
+
+  .vo-point:focus-visible {
+    outline: 2px solid var(--vt-navy);
+    outline-offset: 2px;
+    border-radius: 999px;
   }
 
   .vo-carte {

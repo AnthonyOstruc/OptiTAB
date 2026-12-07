@@ -76,6 +76,28 @@ for mot in ("archer", "flèche", "passager", "chat", "$9$ sur $36$", "$18$ sur $
     V.ok(mot not in SOURCES, f"donnée « {mot} » absente du cours, des exercices et de la fiche")
 
 # ====================================================================== épreuve
+IDS_AD = ['x8']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\°])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Épreuve : le club de tir à l'arc")
 VA, EF = DN["arc"]
 SERIE = deplie(VA, EF)
@@ -109,7 +131,7 @@ V.cle(Q["x7"], v7)
 V.ok("$60\\ \\%$" in Q["x7"]["choix"][1] and r"$28{,}8^\circ$" in Q["x7"]["choix"][3], "x7 : 60 % et 28,8° dans les choix vrais")
 V.ok(m < F(87, 10) and et < 9, "x8 : moyennes 8,6 < 8,7 très proches ; étendues 4 < 9")
 V.cle(Q["x8"], [c.startswith("Les moyennes sont très proches, mais notre club est bien plus régulier") for c in Q["x8"]["choix"]])
-V.ok("$1$ flèche" not in Q["x8"]["explication"], "x8 : aucune borne inventée pour le club B")
+V.ok("$1$ flèche" not in Q["x8"]["explication"], "x8 : aucune borne inventée pour le club voisin")
 
 # ====================================================================== quiz 1
 V.titre("Quiz 1 : effectifs, fréquences et moyenne")

@@ -201,6 +201,28 @@ V.ok(val(r"$12{,}5\,\%$") == Fr(1, 8) and val(r"$43\,\%$") == Fr(43, 100) and re
      "contrôle du calculateur : 12,5 % = 1/8, 43 % = 0,43, et 0,4 = 4 % est bien détecté comme faux")
 
 # ================================================================ quiz 1
+IDS_AD = ['x4']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\°])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : pour cent et proportions")
 G = FM.GRILLES
 q = Q["a1"]

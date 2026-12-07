@@ -198,7 +198,14 @@ from pathlib import Path
 import sympy as sp
 
 ICI = Path(__file__).parent
-EX = (ICI / "exercices.txt").read_text(encoding="utf-8")
+EX_GARDES = (ICI / "exercices.txt").read_text(encoding="utf-8")
+# 07/12 : 10 exercices au plus par chapitre ; les contrôles relisent la copie d'avant le retrait, et les blocs gardés
+# doivent en être des copies exactes (outils/chaine/verif_apres10.py)
+_AVANT10 = sorted((ICI / "sauvegardes").glob("exercices_avant_10_*.txt"))
+EX = _AVANT10[0].read_text(encoding="utf-8") if _AVANT10 else EX_GARDES
+_BLOCS_GARDES = [b for b in __import__("re").split(r"(?m)^(?==== )", EX_GARDES) if b.startswith("=== ")]
+assert 1 <= len(_BLOCS_GARDES) <= 10 and all(b in EX for b in _BLOCS_GARDES), \
+    "exercices.txt : 10 exercices au plus, copies exactes des exercices vérifiés"
 
 # 1991 : le code de l'énoncé est exécuté tel quel
 code = re.search(r"Id: 1991\n.*?```python\n(.*?)```", EX, re.S).group(1)

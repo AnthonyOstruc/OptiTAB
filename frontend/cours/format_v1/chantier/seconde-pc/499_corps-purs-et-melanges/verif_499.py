@@ -19,7 +19,14 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 COURS = next(ICI.glob("cours_*.txt")).read_text(encoding="utf-8")
 FICHE = next(ICI.glob("fiche_*.txt")).read_text(encoding="utf-8")
-EXOS = (ICI / "exercices.txt").read_text(encoding="utf-8")
+EXOS_GARDES = (ICI / "exercices.txt").read_text(encoding="utf-8")
+# 07/12 : 10 exercices au plus par chapitre ; les contrôles relisent la copie d'avant le retrait, et les blocs gardés
+# doivent en être des copies exactes (outils/chaine/verif_apres10.py)
+_AVANT10 = sorted((ICI / "sauvegardes").glob("exercices_avant_10_*.txt"))
+EXOS = _AVANT10[0].read_text(encoding="utf-8") if _AVANT10 else EXOS_GARDES
+_BLOCS_GARDES = [b for b in __import__("re").split(r"(?m)^(?==== )", EXOS_GARDES) if b.startswith("=== ")]
+assert 1 <= len(_BLOCS_GARDES) <= 10 and all(b in EXOS for b in _BLOCS_GARDES), \
+    "exercices.txt : 10 exercices au plus, copies exactes des exercices vérifiés"
 TOUT = COURS + FICHE + EXOS
 TITRE = re.search(r"^Titre: (.+)$", COURS, re.M).group(1).strip()
 OK = [0]

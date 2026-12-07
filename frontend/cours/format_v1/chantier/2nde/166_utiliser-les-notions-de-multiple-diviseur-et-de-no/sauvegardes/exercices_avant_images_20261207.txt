@@ -1,0 +1,1559 @@
+=== Découverte - Reconnaître un multiple et lister des diviseurs
+Id: 1915
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Utiliser la définition : $a$ est un multiple de $b$ si $a=b\times k$ avec $k\in\mathbb{Z}$.
+
+**Notation :** On note aussi $b\mid a$ et on lit "$b$ divise $a$".
+
+1. Montrer que $72$ est un multiple de $9$
+2. $65$ est-il un multiple de $8$ ?
+3. Donner la liste des diviseurs positifs de $24$
+4. Trouver $k$ tel que $54 = 6k$
+5. $7$ divise-t-il $203$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $72$ est-il multiple de $9$ ?
+
+::: methode
+Chercher un entier $k$ tel que $72=9k$
+:::
+
+::: etape Calculer $72\div 9$
+- $72\div 9=8$
+:::
+
+::: etape Conclure
+- $72=9\times 8$
+:::
+
+::: resultat
+$72$ est un multiple de $9$ (donc $9\mid 72$)
+:::
+
+::: attention Erreur fréquente
+Se contenter de dire que $72$ est « dans la table de $9$ » : on écrit l’égalité $72 = 9 \times 8$, qui est la définition.
+:::
+
+## Question 2 : $65$ est-il multiple de $8$ ?
+
+::: methode
+Division euclidienne par $8$ (reste nul ou non)
+:::
+
+::: etape Encadrer par des multiples de $8$
+- $8\times 8=64$ et $8\times 9=72$
+:::
+
+::: etape Identifier le reste
+- $65=8\times 8 + 1$
+:::
+
+::: resultat
+Le reste vaut $1\neq 0$, donc $65$ n'est pas un multiple de $8$
+:::
+
+::: attention Erreur fréquente
+Conclure « oui » parce que $65$ est proche de $64 = 8 \times 8$ : $65 = 8 \times 8 + 1$, le reste n’est pas nul.
+:::
+
+## Question 3 : Diviseurs positifs de $24$
+
+::: methode
+Chercher tous les entiers naturels $d$ tels que $d\mid 24$
+:::
+
+::: etape Écrire des couples de facteurs
+- $24=1\times 24$
+- $24=2\times 12$
+- $24=3\times 8$
+- $24=4\times 6$
+:::
+
+Chaque façon de ranger $24$ carreaux en rectangle donne deux diviseurs :
+
+[IMAGE_1]
+
+::: resultat
+Les diviseurs positifs de $24$ sont $1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 12,\ 24$
+:::
+
+::: attention Erreur fréquente
+Oublier des diviseurs en les cherchant au hasard : on les liste par couples ($1 \times 24$, $2 \times 12$, $3 \times 8$, $4 \times 6$), sans oublier $1$ et le nombre lui-même.
+:::
+
+## Question 4 : Trouver $k$ tel que $54=6k$
+
+::: methode
+Diviser par $6$
+:::
+
+::: etape Calculer
+- $k=\dfrac{54}{6}=9$
+:::
+
+::: resultat
+$54=6\times 9$, donc $k=9$
+:::
+
+::: attention Erreur fréquente
+Répondre $k = 48$ ou $k = 6$ : on cherche le facteur manquant, $54 \div 6 = 9$.
+:::
+
+## Question 5 : $7$ divise-t-il $203$ ?
+
+::: methode
+Chercher un entier $k$ tel que $203=7k$
+:::
+
+::: etape Tester un produit simple
+- $7\times 29=203$
+:::
+
+::: resultat
+$203$ est un multiple de $7$ (donc $7\mid 203$)
+:::
+
+::: attention Erreur fréquente
+Confondre « $7$ divise $203$ » et « $203$ divise $7$ » : on cherche si $203 = 7 \times k$, ce qui est vrai avec $k = 29$.
+:::
+
+::: retenir
+- $a$ est un multiple de $b$ (ou $b$ divise $a$) s’il existe un entier $k$ tel que $a = k \times b$.
+- Les diviseurs se cherchent par couples de produits.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $72=9\times 8$ donc $9\mid 72$
+2. $65=8\times 8+1$ donc $65$ n'est pas multiple de $8$
+3. $1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 12,\ 24$
+4. $k=9$
+5. $203=7\times 29$ donc $7\mid 203$
+
+===
+
+=== Découverte - Division euclidienne et plus grand multiple
+Id: 1916
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Effectuer des divisions euclidiennes et utiliser le fait : $a$ est un multiple de $b$ si et seulement si le reste de la division de $a$ par $b$ vaut $0$.
+
+1. Faire la division euclidienne de $125$ par $7$
+2. $156$ est-il un multiple de $12$ ?
+3. Trouver le quotient et le reste de la division euclidienne de $83$ par $9$
+4. Quel est le plus grand multiple de $8$ inférieur ou égal à $70$ ?
+5. Donner le reste de la division euclidienne de $2024$ par $9$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Division euclidienne de $125$ par $7$
+
+::: methode
+Chercher $q$ et $r$ tels que $125=7q+r$ avec $0\le r<7$
+:::
+
+::: etape Trouver le quotient
+- $7\times 17=119$ et $7\times 18=126>125$
+- Donc $q=17$
+:::
+
+::: etape Calculer le reste
+- $r=125-119=6$
+:::
+
+::: point Vérification
+$0\le 6<7$ : la condition $0\le r<b$ est bien respectée
+:::
+
+::: resultat
+$$125=7\times 17+6$$
+:::
+
+::: attention Erreur fréquente
+Garder un reste supérieur ou égal au diviseur : pour $125$ divisé par $7$, un quotient de $16$ laisserait un reste de $13$, qui n’est pas inférieur à $7$. Le reste doit toujours vérifier $0 \le r \lt b$.
+:::
+
+## Question 2 : $156$ est-il multiple de $12$ ?
+
+::: methode
+Calculer le reste de la division par $12$
+:::
+
+::: etape Division euclidienne
+- $12\times 13=156$
+:::
+
+::: resultat
+Le reste est $0$, donc $156$ est un multiple de $12$
+:::
+
+::: attention Erreur fréquente
+Conclure « non » parce que $156$ n’est pas dans les tables apprises : on divise, $156 = 12 \times 13$, le reste est nul.
+:::
+
+## Question 3 : Division euclidienne de $83$ par $9$
+
+::: methode
+$83=9q+r$ avec $0\le r<9$
+:::
+
+::: etape Trouver $q$
+- $9\times 9=81$ et $9\times 10=90>83$
+- Donc $q=9$
+:::
+
+::: etape Reste
+- $r=83-81=2$
+:::
+
+::: resultat
+$$83=9\times 9+2$$
+:::
+
+::: attention Erreur fréquente
+Garder un reste supérieur au diviseur, comme $83 = 9 \times 8 + 11$ : le reste doit être inférieur à $9$, d’où $83 = 9 \times 9 + 2$.
+:::
+
+## Question 4 : Plus grand multiple de $8$ inférieur ou égal à $70$
+
+::: methode
+Division euclidienne de $70$ par $8$
+:::
+
+::: etape Calculer le quotient
+- $8\times 8=64$ et $8\times 9=72>70$
+- Donc le quotient est $8$
+:::
+
+::: etape En déduire le multiple
+- Plus grand multiple : $8\times 8=64$
+:::
+
+[IMAGE_1]
+
+::: resultat
+Le plus grand multiple de $8$ inférieur ou égal à $70$ est $64$.
+:::
+
+::: attention Erreur fréquente
+Répondre $72$ : c’est un multiple de $8$, mais il dépasse $70$ ; le plus grand qui ne dépasse pas est $8 \times 8 = 64$.
+:::
+
+## Question 5 : Reste de la division de $2024$ par $9$
+
+::: methode
+Chercher $q$ et $r$ tels que $2024=9q+r$
+:::
+
+::: etape Approcher un multiple de $9$
+- $9\times 224=2016$
+:::
+
+::: etape Calculer le reste
+- $r=2024-2016=8$
+:::
+
+::: resultat
+Le reste est $8$ (donc $2024=9\times 224+8$)
+:::
+
+::: attention Erreur fréquente
+Prendre la partie décimale affichée par la calculatrice ($224{,}88\ldots$) pour le reste : le reste est un entier, $2\,024 - 9 \times 224 = 8$.
+:::
+
+::: retenir
+- Division euclidienne : $a = b \times q + r$ avec $0 \le r \lt b$.
+- $a$ est un multiple de $b$ si et seulement si le reste est nul.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $125=7\times 17+6$
+2. Oui, $156=12\times 13$
+3. $83=9\times 9+2$
+4. $64$
+5. Reste $8$
+
+===
+
+=== Découverte - La somme de deux multiples est un multiple
+Id: 1914
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Rappel : un entier $m$ est un **multiple** de l’entier $a$ s’il existe un entier $k$ tel que $m = k \times a$.
+
+1. Vérifier que $35$ et $56$ sont des multiples de $7$, puis que leur somme en est un aussi.
+2. Démontrer que la somme de deux multiples de $7$ est toujours un multiple de $7$.
+3. Soit $a$ un entier. Démontrer que la somme de deux multiples de $a$ est un multiple de $a$.
+4. Sans poser de division, montrer que $7\,007 + 140$ et $7\,007 - 140$ sont des multiples de $7$.
+5. Le nombre $3 + 4$ est-il un multiple de $7$ ? Les nombres $3$ et $4$ le sont-ils ? Que peut-on en conclure ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Vérifier sur $35$ et $56$
+
+::: methode
+Écrire chaque nombre sous la forme $k \times 7$ avec $k$ entier.
+:::
+
+::: etape Les deux nombres
+- $35 = 7 \times 5$ : $35$ est un multiple de $7$.
+- $56 = 7 \times 8$ : $56$ est un multiple de $7$.
+:::
+
+::: etape Leur somme
+$35 + 56 = 91 = 7 \times 13$.
+:::
+
+::: resultat
+$35$, $56$ et leur somme $91$ sont des multiples de $7$.
+:::
+
+::: attention Erreur fréquente
+Se contenter de « $91$ est dans la table de $7$ » : on écrit $35 = 7 \times 5$, $56 = 7 \times 8$ et $91 = 7 \times 13$.
+:::
+
+## Question 2 : Démontrer pour deux multiples de $7$
+
+::: methode
+Écrire les deux multiples avec deux entiers **quelconques** $k$ et $k'$, puis factoriser la somme par $7$.
+:::
+
+::: etape Écrire les deux multiples
+Soient $m$ et $n$ deux multiples de $7$ : il existe des entiers $k$ et $k'$ tels que $m = 7k$ et $n = 7k'$.
+:::
+
+::: etape Factoriser la somme
+$$m + n = 7k + 7k' = 7(k + k')$$
+:::
+
+::: resultat
+$k + k'$ est un entier, donc $m + n$ est un multiple de $7$.
+:::
+
+La figure le montre sur l’exemple de la question 1 : $5$ colonnes de $7$ carreaux plus $8$ colonnes de $7$ carreaux font $13$ colonnes de $7$ carreaux.
+
+[IMAGE_1]
+
+::: attention Erreur fréquente
+Vérifier sur un ou plusieurs exemples ne démontre rien : il faut raisonner avec des entiers $k$ et $k'$ quelconques.
+:::
+
+## Question 3 : Cas général
+
+::: methode
+Même raisonnement en remplaçant $7$ par $a$ : c’est la démonstration du cours.
+:::
+
+::: etape Écrire et factoriser
+Soient $m = k \times a$ et $n = k' \times a$ deux multiples de $a$, avec $k$ et $k'$ entiers :
+$$m + n = k \times a + k' \times a = (k + k') \times a$$
+:::
+
+::: resultat
+$k + k'$ est un entier : la somme de deux multiples de $a$ est un multiple de $a$.
+:::
+
+::: attention Erreur fréquente
+Refaire la démonstration avec $7$ : elle doit être valable pour un entier $a$ quelconque, sans valeur particulière.
+:::
+
+## Question 4 : $7\,007 + 140$ et $7\,007 - 140$
+
+::: methode
+Reconnaître deux multiples de $7$, puis appliquer la question 3 (et son analogue pour la différence).
+:::
+
+::: etape Deux multiples de $7$
+$7\,007 = 7 \times 1\,001$ et $140 = 7 \times 20$.
+:::
+
+::: etape Somme
+$$
+\begin{aligned}
+7\,007 + 140 &= 7 \times (1\,001 + 20) \\
+&= 7 \times 1\,021
+\end{aligned}
+$$
+:::
+
+::: etape Différence
+$$
+\begin{aligned}
+7\,007 - 140 &= 7 \times (1\,001 - 20) \\
+&= 7 \times 981
+\end{aligned}
+$$
+:::
+
+::: resultat
+$7\,147 = 7 \times 1\,021$ et $6\,867 = 7 \times 981$ sont des multiples de $7$ : la différence de deux multiples de $a$ est aussi un multiple de $a$.
+:::
+
+::: attention Erreur fréquente
+Calculer $7\,147 \div 7$ à la main : on demande de ne pas poser de division ; on utilise $7\,007 = 7 \times 1\,001$ et $140 = 7 \times 20$.
+:::
+
+## Question 5 : Et la réciproque ?
+
+::: methode
+Tester l’affirmation « si une somme est un multiple de $7$, alors ses deux termes le sont » sur l’exemple $3 + 4$.
+:::
+
+::: etape Tester
+- $3 + 4 = 7 = 7 \times 1$ : la somme est un multiple de $7$.
+- $3$ et $4$ ne sont pas des multiples de $7$ (ils sont compris strictement entre $0$ et $7$).
+:::
+
+::: resultat
+La réciproque est fausse : une somme peut être un multiple de $7$ sans que ses termes le soient. L’exemple $3 + 4$ est un **contre-exemple**.
+:::
+
+::: retenir
+Un seul contre-exemple suffit pour montrer qu’une affirmation est fausse ; pour montrer qu’elle est vraie, il faut une démonstration générale.
+:::
+
+::: attention Erreur fréquente
+Démontrer avec le même entier pour les deux multiples ($7k + 7k$) : on ne traite alors que le cas de deux nombres égaux. Il faut deux entiers $k$ et $k'$ quelconques.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $35 = 7 \times 5$, $56 = 7 \times 8$ et $35 + 56 = 91 = 7 \times 13$.
+2. $7k + 7k' = 7(k + k')$ avec $k + k'$ entier.
+3. $k \times a + k' \times a = (k + k') \times a$ avec $k + k'$ entier.
+4. $7\,007 + 140 = 7 \times 1\,021$ et $7\,007 - 140 = 7 \times 981$.
+5. $3 + 4 = 7$ est multiple de $7$, mais ni $3$ ni $4$ : la réciproque est fausse.
+
+===
+
+=== Entraînement - Utiliser les critères de divisibilité
+Id: 1918
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Utiliser les critères de divisibilité par $2,3,4,5,6,9,10$ pour répondre rapidement.
+
+**Rappel des critères :**
+
+- Par $2$ : dernier chiffre pair
+
+- Par $3$ : somme des chiffres divisible par $3$
+
+- Par $4$ : deux derniers chiffres forment un nombre divisible par $4$
+
+- Par $5$ : dernier chiffre $0$ ou $5$
+
+- Par $6$ : divisible par $2$ ET par $3$
+
+- Par $9$ : somme des chiffres divisible par $9$
+
+- Par $10$ : dernier chiffre $0$
+
+1. Parmi $2,3,4,5,6,9,10$, par lesquels $7290$ est-il divisible ?
+2. Dire si $1428$ est divisible par $4$, par $6$ et par $9$
+3. On note $24a$ le nombre à trois chiffres. Quelles valeurs de $a$ (chiffre) rendent $24a$ divisible par $3$ ?
+4. On note $3b5$ le nombre à trois chiffres. Quelle valeur de $b$ (chiffre) rend $3b5$ divisible par $9$ ?
+5. Dire si $5040$ est divisible par $4$, par $6$ et par $10$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Diviseurs de $7290$
+
+::: methode
+Tester chaque critère : dernier chiffre, somme des chiffres, deux derniers chiffres.
+:::
+
+::: etape Divisibilité par $2$, $5$, $10$
+- $7290$ se termine par $0$, donc il est divisible par $2$, $5$ et $10$.
+:::
+
+::: etape Divisibilité par $3$ et $9$
+- Somme des chiffres : $7+2+9+0=18$
+- $18$ est divisible par $3$ et par $9$
+:::
+
+::: etape Divisibilité par $6$
+- Divisible par $2$ et par $3$ donc divisible par $6$
+:::
+
+::: etape Divisibilité par $4$
+- Deux derniers chiffres : $90$ n'est pas divisible par $4$
+:::
+
+::: resultat
+$7290$ est divisible par $2,3,5,6,9,10$ mais pas par $4$
+:::
+
+::: attention Erreur fréquente
+Dire que $7\,290$ est divisible par $4$ parce qu’il est pair : pour $4$, on regarde $90$, qui n’est pas divisible par $4$.
+:::
+
+## Question 2 : $1428$ divisible par $4$, $6$, $9$ ?
+
+::: methode
+Utiliser les critères
+:::
+
+::: etape Par $4$
+- Deux derniers chiffres : $28$ est divisible par $4$ donc $1428$ est divisible par $4$
+:::
+
+::: etape Par $3$ puis $6$
+- Somme des chiffres : $1+4+2+8=15$, divisible par $3$
+- $1428$ est pair donc divisible par $2$
+- Donc $1428$ est divisible par $6$
+:::
+
+::: etape Par $9$
+- $15$ n'est pas divisible par $9$ donc $1428$ n'est pas divisible par $9$
+:::
+
+::: resultat
+Divisible par $4$ et $6$, mais pas par $9$
+:::
+
+::: attention Erreur fréquente
+Appliquer à $4$ le critère du dernier chiffre : $7290$ et $1428$ sont tous deux pairs, mais seul $1428$ est divisible par $4$. Pour $4$, on regarde le nombre formé par les **deux** derniers chiffres.
+:::
+
+## Question 3 : Valeurs de $a$ pour que $24a$ soit divisible par $3$
+
+::: methode
+Un nombre est divisible par $3$ si la somme de ses chiffres est divisible par $3$
+:::
+
+::: etape Somme des chiffres
+- $2+4+a=6+a$
+:::
+
+::: etape Condition
+- $6$ est un multiple de $3$ : $6+a$ est divisible par $3$ exactement quand $a$ l’est.
+- $a$ est un chiffre (de $0$ à $9$) : $a = 0$, $3$, $6$ ou $9$.
+:::
+
+::: resultat
+$a\in\{0,3,6,9\}$ : les nombres $240$, $243$, $246$ et $249$ sont divisibles par $3$.
+:::
+
+::: attention Erreur fréquente
+Ne donner qu’une valeur de $a$ : $2 + 4 + a = 6 + a$ doit être un multiple de $3$, d’où $a \in \{0\,;3\,;6\,;9\}$.
+:::
+
+## Question 4 : Valeur de $b$ pour que $3b5$ soit divisible par $9$
+
+::: methode
+Divisible par $9$ si la somme des chiffres est divisible par $9$
+:::
+
+::: etape Somme des chiffres
+- $3+b+5=8+b$
+:::
+
+::: etape Condition
+- $b$ est un chiffre, donc $8 \le 8+b \le 17$.
+- Le seul multiple de $9$ entre $8$ et $17$ est $9$ : il faut $8+b=9$, donc $b=1$.
+:::
+
+::: point Vérification
+$3+1+5=9$ : $315 = 9 \times 35$ est bien divisible par $9$.
+:::
+
+::: resultat
+$b=1$ (le nombre est $315$)
+:::
+
+::: attention Erreur fréquente
+Oublier de vérifier les autres chiffres : $8 + b$ vaut au plus $17$, donc seul $8 + b = 9$ convient, soit $b = 1$.
+:::
+
+## Question 5 : $5040$ divisible par $4$, $6$, $10$ ?
+
+::: methode
+Appliquer les critères de divisibilité par $10$, $4$ et $6$.
+:::
+
+::: etape Par $10$
+- $5040$ se termine par $0$, donc il est divisible par $10$.
+:::
+
+::: etape Par $4$
+- Deux derniers chiffres : $40$ est divisible par $4$
+:::
+
+::: etape Par $6$
+- $5040$ est pair donc divisible par $2$
+- Somme des chiffres : $5+0+4+0=9$, divisible par $3$
+- Donc divisible par $6$
+:::
+
+::: resultat
+$5040$ est divisible par $4$, $6$ et $10$
+:::
+
+::: attention Erreur fréquente
+Conclure pour $6$ avec le seul critère de $3$ : il faut être divisible par $2$ **et** par $3$ ; $5\,040$ est pair et $5 + 0 + 4 + 0 = 9$.
+:::
+
+::: retenir
+- Critères : $2$ et $5$ (dernier chiffre), $4$ (deux derniers chiffres), $3$ et $9$ (somme des chiffres), $6$ (par $2$ et par $3$).
+- Un critère de divisibilité évite de poser la division.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $7290$ est divisible par $2,3,5,6,9,10$ (pas par $4$)
+2. $1428$ est divisible par $4$ et $6$ (pas par $9$)
+3. $a\in\{0,3,6,9\}$
+4. $b=1$
+5. Oui : $5040$ est divisible par $4$, $6$ et $10$
+
+===
+
+=== Entraînement - Démontrer avec des nombres pairs et impairs
+Id: 1917
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Rappels : $n$ est pair $\iff n=2k$ ; $n$ est impair $\iff n=2k+1$ (avec $k\in\mathbb{Z}$). Justifier à l'aide de ces écritures.
+
+1. Écrire $38$ sous la forme $2k$ et préciser si 38 est pair ou impair
+2. Écrire $57$ sous la forme $2k+1$ et préciser si 57 est pair ou impair
+3. Si $n$ est pair, que peut-on dire de $n+1$ ? Justifier
+4. Démontrer que la somme de deux nombres impairs est paire
+5. Démontrer que le carré d'un nombre impair est impair
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : $38$ sous la forme $2k$
+
+::: methode
+Calculer $k=\dfrac{38}{2}$
+:::
+
+::: etape Calculer
+- $k=\dfrac{38}{2}=19$
+:::
+
+::: resultat
+$38=2\times 19$ donc $38$ est pair
+:::
+
+::: attention Erreur fréquente
+Écrire $38 = 2 \times 19$ sans conclure : c’est la forme $2k$ avec $k = 19$ entier qui prouve que $38$ est pair.
+:::
+
+## Question 2 : $57$ sous la forme $2k+1$
+
+::: methode
+Trouver $k$ tel que $57=2k+1$
+:::
+
+::: etape Isoler $k$
+- $57=2k+1 \Rightarrow 56=2k \Rightarrow k=28$
+:::
+
+::: resultat
+$57=2\times 28+1$ donc $57$ est impair
+:::
+
+::: attention Erreur fréquente
+Écrire $57 = 2 \times 28{,}5$ : $k$ doit être entier ; $57 = 2 \times 28 + 1$.
+:::
+
+## Question 3 : Si $n$ est pair, quelle est la parité de $n+1$ ?
+
+::: methode
+Écrire $n=2k$
+:::
+
+::: etape Ajouter $1$
+- $n+1=2k+1$
+:::
+
+::: resultat
+$n+1$ est impair
+:::
+
+::: attention Erreur fréquente
+Répondre avec un exemple ($4 + 1 = 5$) : on écrit $n = 2k$, donc $n + 1 = 2k + 1$, impair pour tout $k$.
+:::
+
+## Question 4 : Somme de deux impairs
+
+::: methode
+Écrire deux impairs sous la forme $2k+1$ et $2k'+1$
+:::
+
+::: etape Écrire les deux nombres
+- $a=2k+1$ et $b=2k'+1$ avec $k$ et $k'$ entiers
+:::
+
+::: etape Additionner
+- $a+b=(2k+1)+(2k'+1)=2(k+k'+1)$
+:::
+
+Sur un exemple : chaque impair est formé de paires et d’un point isolé ; les deux points isolés forment une nouvelle paire.
+
+[IMAGE_1]
+
+::: resultat
+$a+b=2(k+k'+1)$ avec $k+k'+1\in\mathbb{Z}$ : la somme de deux impairs est paire.
+:::
+
+::: attention Erreur fréquente
+Utiliser la même lettre pour deux nombres impairs différents : $(2k + 1) + (2k + 1)$ ne traite que le cas de deux nombres égaux. On écrit $2k + 1$ et $2k' + 1$, avec deux entiers $k$ et $k'$ quelconques.
+:::
+
+## Question 5 : Carré d'un impair
+
+::: methode
+Partir de $n=2k+1$ puis développer $n^2$
+:::
+
+::: etape Écrire $n$ impair
+- $n=2k+1$ avec $k\in\mathbb{Z}$
+:::
+
+::: etape Calculer $n^2$
+- $n^2=(2k+1)^2=4k^2+4k+1$
+:::
+
+::: etape Mettre sous la forme $2K+1$
+- $4k^2+4k+1=2(2k^2+2k)+1$
+:::
+
+::: resultat
+$n^2$ est de la forme $2K+1$, donc $n^2$ est impair
+:::
+
+::: attention Erreur fréquente
+Développer $(2k + 1)^2$ en $4k^2 + 1$ : on a $(2k + 1)^2 = 4k^2 + 4k + 1$.
+:::
+
+::: retenir
+- Pair : $n = 2k$ ; impair : $n = 2k + 1$, avec $k$ entier.
+- Deux nombres quelconques : deux lettres différentes, $k$ et $k'$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $38=2\times 19$ donc 38 est pair
+2. $57=2\times 28+1$ donc 57 est impair
+3. Si $n=2k$, alors $n+1=2k+1$ donc $n+1$ est impair
+4. $(2k+1)+(2k'+1)=2(k+k'+1)$ : la somme de deux impairs est paire.
+5. Si $n=2k+1$, alors $n^2=2(2k^2+2k)+1$ donc $n^2$ est impair
+
+===
+
+=== Entraînement - Démontrer des propriétés de divisibilité
+Id: 1924
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Justifier des propriétés de divisibilité en utilisant des écritures du type $n=ak$ (avec $k\in\mathbb{Z}$) et des critères (par $3$, $4$, $12$).
+
+1. Montrer que le produit d’un multiple de $3$ et d’un multiple de $4$ est un multiple de $12$.
+2. Un nombre est dit parfait s’il est égal à la somme de ses diviseurs positifs strictement inférieurs à lui-même. Montrer que $6$ est un nombre parfait.
+3. On considère le nombre dont l’écriture décimale est $7a2b$ (avec $a$ et $b$ des chiffres). Déterminer les valeurs possibles de $a$ et $b$ pour qu’il soit divisible par $12$.
+4. On considère un entier naturel $n$ tel que $n-1$ soit divisible par $4$. Montrer que $n^2-1$ est divisible par $8$.
+5. Montrer que si $n$ est divisible par $3$, alors $n^2$ est divisible par $9$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Produit d’un multiple de $3$ et d’un multiple de $4$
+
+::: methode
+Utiliser les définitions de « multiple »
+:::
+
+::: etape Écrire les deux nombres
+- Si $a$ est multiple de $3$, alors $a=3m$ avec $m\in\mathbb{Z}$
+- Si $b$ est multiple de $4$, alors $b=4p$ avec $p\in\mathbb{Z}$
+:::
+
+::: etape Calculer le produit
+- $ab=(3m)\times(4p)=12mp$
+:::
+
+::: resultat
+Comme $mp\in\mathbb{Z}$, $ab$ est un multiple de $12$.
+:::
+
+::: attention Erreur fréquente
+Écrire $a = 3k$ et $b = 4k$ avec le même $k$ : les deux nombres sont quelconques, on prend $a = 3m$ et $b = 4p$.
+:::
+
+## Question 2 : Montrer que $6$ est un nombre parfait
+
+::: methode
+Lister les diviseurs positifs (autres que lui-même) puis additionner
+:::
+
+::: etape Diviseurs positifs de $6$
+- $1,\ 2,\ 3,\ 6$
+:::
+
+::: etape Somme des diviseurs strictement inférieurs à $6$
+- $1+2+3=6$
+:::
+
+::: resultat
+$6$ est un nombre parfait
+:::
+
+::: attention Erreur fréquente
+Compter $6$ parmi les diviseurs à additionner : on additionne les diviseurs strictement inférieurs à $6$, $1 + 2 + 3 = 6$.
+:::
+
+## Question 3 : Divisibilité de $7a2b$ par $12$
+
+::: methode
+$12=3\times 4$ donc divisible par $12 \iff$ divisible par $3$ et par $4$
+:::
+
+::: etape Condition « divisible par $4$ »
+- Les deux derniers chiffres sont $2b$
+- $20,\ 24,\ 28$ sont divisibles par $4$ donc $b\in\{0,4,8\}$
+:::
+
+::: etape Condition « divisible par $3$ »
+- Somme des chiffres : $7+a+2+b=9+a+b$
+- Il faut $9+a+b$ divisible par $3 \iff a+b$ divisible par $3$
+:::
+
+::: etape Lister les possibilités
+| $b$ | $a+b$ multiple de $3$ | $a$ possibles |
+|---|---|---|
+| $0$ | $a \in \{0, 3, 6, 9\}$ | $0$, $3$, $6$, $9$ |
+| $4$ | $a+4 \in \{6, 9, 12\}$ | $2$, $5$, $8$ |
+| $8$ | $a+8 \in \{9, 12, 15\}$ | $1$, $4$, $7$ |
+:::
+
+::: resultat
+Il y a $10$ nombres possibles : $7020$, $7320$, $7620$, $7920$, $7224$, $7524$, $7824$, $7128$, $7428$ et $7728$.
+:::
+
+::: attention Erreur fréquente
+Tester la divisibilité par $2$ et par $6$ ne suffit pas pour $12$ : $6$ est divisible par $2$ et par $6$, mais pas par $12$. On teste par $3$ et par $4$, car $12 = 3 \times 4$ et ces deux nombres n’ont aucun diviseur commun autre que $1$.
+:::
+
+## Question 4 : Si $4\mid(n-1)$, montrer que $8\mid(n^2-1)$
+
+::: methode
+Factoriser $n^2-1$ et utiliser l’écriture $n-1=4k$
+:::
+
+::: etape Écrire $n-1$ comme un multiple de $4$
+- $n-1=4k$ avec $k\in\mathbb{Z}$
+:::
+
+::: etape Factoriser
+- $n^2-1=(n-1)(n+1)$
+:::
+
+::: etape Montrer que le produit est un multiple de $8$
+- $n+1=(n-1)+2=4k+2=2(2k+1)$
+- Donc :
+$$
+\begin{aligned}
+n^2-1 &= (n-1)(n+1) \\
+&= 4k\times 2(2k+1) \\
+&= 8k(2k+1)
+\end{aligned}
+$$
+:::
+
+::: resultat
+$k(2k+1)$ est un entier, donc $n^2-1=8\times k(2k+1)$ est divisible par $8$.
+:::
+
+::: attention Erreur fréquente
+Développer $n^2 - 1$ sans utiliser l’hypothèse : avec $n = 4k + 1$, $n^2 - 1 = 16k^2 + 8k = 8k(2k + 1)$.
+:::
+
+## Question 5 : Si $3\mid n$, montrer que $9\mid n^2$
+
+::: methode
+Écrire $n=3k$ puis élever au carré
+:::
+
+::: etape Écriture
+- $n=3k$ avec $k\in\mathbb{Z}$
+:::
+
+::: etape Carré
+- $n^2=(3k)^2=9k^2$
+:::
+
+::: resultat
+$k^2$ est un entier, donc $n^2=9k^2$ est divisible par $9$.
+:::
+
+::: attention Erreur fréquente
+Conclure seulement que $n^2$ est divisible par $3$ : $n = 3k$ donne $n^2 = 9k^2$, divisible par $9$.
+:::
+
+::: retenir
+- Pour démontrer une divisibilité : écrire les nombres sous la forme $n = ak$ et calculer.
+- Divisible par $12$ : par $3$ et par $4$ (et non par $2$ et par $6$).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Si $a=3m$ et $b=4p$, alors $ab=12mp$ : c’est un multiple de $12$.
+2. $1+2+3=6$ donc $6$ est parfait.
+3. $b=0$ et $a\in\{0,3,6,9\}$ ; $b=4$ et $a\in\{2,5,8\}$ ; $b=8$ et $a\in\{1,4,7\}$ (soit $10$ nombres).
+4. $n^2-1=(n-1)(n+1)=8k(2k+1)$ donc divisible par $8$
+5. $n=3k \Rightarrow n^2=9k^2$ donc divisible par $9$
+
+===
+
+=== Entraînement - Rendre une fraction irréductible
+Id: 1921
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Le **PGCD** de deux entiers est leur plus grand diviseur commun. Pour rendre une fraction irréductible, on divise son numérateur et son dénominateur par leur PGCD (ou on simplifie les facteurs premiers communs).
+
+1. Simplifier $\dfrac{84}{126}$
+2. Simplifier $\dfrac{45}{60}$
+3. Calculer $\mathrm{PGCD}(72,120)$
+4. Simplifier $\dfrac{150}{210}$
+5. Simplifier $\dfrac{168}{252}$
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Simplifier $\dfrac{84}{126}$
+
+::: methode
+Diviser numérateur et dénominateur par leur PGCD
+:::
+
+::: etape Trouver le PGCD
+- $84=2^2\times 3\times 7$
+- $126=2\times 3^2\times 7$
+- Facteurs communs : $2\times 3\times 7=42$
+- Donc $\mathrm{PGCD}(84,126)=42$
+:::
+
+::: etape Simplifier
+$$
+\begin{aligned}
+\frac{84}{126} &= \frac{84\div 42}{126\div 42} \\
+&= \frac{2}{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\frac{84}{126}=\frac{2}{3}$$
+:::
+
+::: attention Erreur fréquente
+Simplifier par un diviseur commun qui n’est pas le plus grand, puis s’arrêter : diviser $84$ et $126$ par $2$ donne $\dfrac{42}{63}$, qui se simplifie encore. En divisant par le PGCD, on obtient directement la fraction irréductible.
+:::
+
+## Question 2 : Simplifier $\dfrac{45}{60}$
+
+::: methode
+Décomposition puis simplification
+:::
+
+::: etape Décomposer
+- $45=3^2\times 5$
+- $60=2^2\times 3\times 5$
+:::
+
+::: etape Simplifier les facteurs communs
+$$
+\begin{aligned}
+\frac{45}{60} &= \frac{3^2\times 5}{2^2\times 3\times 5} \\
+&= \frac{3}{4}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\frac{45}{60}=\frac{3}{4}$$
+:::
+
+::: attention Erreur fréquente
+Simplifier par $5$ et s’arrêter à $\dfrac{9}{12}$ : on peut encore diviser par $3$, d’où $\dfrac{3}{4}$.
+:::
+
+## Question 3 : Calculer $\mathrm{PGCD}(72,120)$
+
+::: methode
+Décomposition en facteurs premiers
+:::
+
+::: etape Décomposer
+- $72=2^3\times 3^2$
+- $120=2^3\times 3\times 5$
+:::
+
+::: etape Garder les facteurs communs avec les plus petits exposants
+- Commun : $2^3\times 3=8\times 3=24$
+:::
+
+::: resultat
+$$\mathrm{PGCD}(72,120)=24$$
+:::
+
+::: attention Erreur fréquente
+Prendre un diviseur commun qui n’est pas le plus grand, comme $12$ : $24$ divise aussi $72$ et $120$.
+:::
+
+## Question 4 : Simplifier $\dfrac{150}{210}$
+
+::: methode
+Utiliser le PGCD
+:::
+
+::: etape Décomposer
+- $150=2\times 3\times 5^2$
+- $210=2\times 3\times 5\times 7$
+:::
+
+::: etape Simplifier
+$$
+\begin{aligned}
+\frac{150}{210} &= \frac{2\times 3\times 5^2}{2\times 3\times 5\times 7} \\
+&= \frac{5}{7}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\frac{150}{210}=\frac{5}{7}$$
+:::
+
+::: attention Erreur fréquente
+Simplifier seulement les zéros, $\dfrac{15}{21}$, et s’arrêter : on divise encore par $3$, d’où $\dfrac{5}{7}$.
+:::
+
+## Question 5 : Simplifier $\dfrac{168}{252}$
+
+::: methode
+Simplifier par le PGCD
+:::
+
+::: etape Décomposer
+- $168=2^3\times 3\times 7$
+- $252=2^2\times 3^2\times 7$
+:::
+
+::: etape Facteurs communs
+- $2^2\times 3\times 7=84$
+:::
+
+::: etape Simplifier
+$$
+\begin{aligned}
+\frac{168}{252} &= \frac{168\div 84}{252\div 84} \\
+&= \frac{2}{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+$$\frac{168}{252}=\frac{2}{3}$$
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $\dfrac{84}{126}$ après une première division par $2$ : il faut continuer jusqu’à la fraction irréductible $\dfrac{2}{3}$.
+:::
+
+::: retenir
+- Fraction irréductible : on divise numérateur et dénominateur par leur plus grand diviseur commun.
+- On vérifie qu’il ne reste plus de diviseur commun autre que $1$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $\dfrac{84}{126}=\dfrac{2}{3}$
+2. $\dfrac{45}{60}=\dfrac{3}{4}$
+3. $\mathrm{PGCD}(72,120)=24$
+4. $\dfrac{150}{210}=\dfrac{5}{7}$
+5. $\dfrac{168}{252}=\dfrac{2}{3}$
+
+===
+
+=== Entraînement - QCM d’automatismes : multiples, diviseurs et parité (sans calculatrice)
+Id: 7199
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour chaque question, une seule réponse est exacte. Répondre sans calculatrice, puis justifier.
+
+1. Le reste de la division euclidienne de $47$ par $6$ est : a) $7$ ; b) $5$ ; c) $1$ ; d) $41$.
+2. Lequel de ces nombres est un multiple de $9$ ? a) $1\,234$ ; b) $4\,512$ ; c) $7\,281$ ; d) $5\,005$.
+3. Pour tout entier $n$, le nombre $2n + 7$ est : a) toujours pair ; b) toujours impair ; c) pair ou impair selon $n$ ; d) un multiple de $7$.
+4. Le nombre $36$ a : a) $6$ diviseurs positifs ; b) $8$ diviseurs positifs ; c) $9$ diviseurs positifs ; d) $12$ diviseurs positifs.
+5. La fraction irréductible égale à $\dfrac{48}{72}$ est : a) $\dfrac{24}{36}$ ; b) $\dfrac{2}{3}$ ; c) $\dfrac{4}{6}$ ; d) $\dfrac{3}{2}$.
+6. Le plus grand multiple de $7$ inférieur ou égal à $100$ est : a) $98$ ; b) $105$ ; c) $91$ ; d) $14$.
+7. Si $a$ et $b$ sont des multiples de $5$, alors $a - b$ est : a) toujours un multiple de $5$ ; b) jamais un multiple de $5$ ; c) toujours un multiple de $10$ ; d) toujours nul.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Division euclidienne de $47$ par $6$
+
+::: methode
+On cherche le plus grand multiple de $6$ inférieur ou égal à $47$ ; le reste doit vérifier $0 \le r \lt 6$.
+:::
+
+::: etape Calcul
+$6 \times 7 = 42 \le 47 \lt 48 = 6 \times 8$, donc $47 = 6 \times 7 + 5$.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Réponse **b)** : le reste est $5$.
+:::
+
+::: attention Erreur fréquente
+Répondre $7$ : c’est le **quotient** ; le reste est ce qu’il reste après les $7$ paquets de $6$.
+:::
+
+## Question 2 : Critère de divisibilité par $9$
+
+::: methode
+Un nombre est divisible par $9$ lorsque la somme de ses chiffres l’est.
+:::
+
+::: etape Sommes des chiffres
+$1 + 2 + 3 + 4 = 10$ ; $4 + 5 + 1 + 2 = 12$ ; $7 + 2 + 8 + 1 = 18$ ; $5 + 0 + 0 + 5 = 10$.
+:::
+
+::: resultat
+Réponse **c)** : $7\,281$, car $18$ est un multiple de $9$.
+:::
+
+::: attention Erreur fréquente
+Choisir $4\,512$ parce que $12$ est un multiple de $3$ : c’est le critère de divisibilité par $3$ ; pour $9$, la somme doit être un multiple de $9$.
+:::
+
+## Question 3 : Parité de $2n + 7$
+
+::: methode
+On écrit le nombre sous la forme $2k + 1$ avec $k$ entier.
+:::
+
+::: etape Écriture
+$2n + 7 = 2n + 6 + 1 = 2(n + 3) + 1$, et $n + 3$ est un entier.
+:::
+
+::: resultat
+Réponse **b)** : $2n + 7$ est toujours impair.
+:::
+
+::: attention Erreur fréquente
+Croire que la parité dépend de $n$ : $2n$ est toujours pair, et ajouter $7$, impair, donne toujours un impair.
+:::
+
+## Question 4 : Diviseurs de $36$
+
+::: methode
+On liste les diviseurs par couples de produits égaux à $36$.
+:::
+
+::: etape Couples
+$1 \times 36$, $2 \times 18$, $3 \times 12$, $4 \times 9$ et $6 \times 6$ : diviseurs $1$, $2$, $3$, $4$, $6$, $9$, $12$, $18$, $36$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Réponse **c)** : $36$ a $9$ diviseurs positifs.
+:::
+
+::: attention Erreur fréquente
+Compter deux fois le $6$ du couple $6 \times 6$ : il ne compte qu’une fois, d’où un nombre impair de diviseurs.
+:::
+
+## Question 5 : Fraction irréductible
+
+::: methode
+On simplifie par des diviseurs communs jusqu’à ne plus en trouver.
+:::
+
+::: etape Simplifications
+$\dfrac{48}{72} = \dfrac{24}{36} = \dfrac{2}{3}$, en divisant par $2$, puis par $12$.
+:::
+
+::: resultat
+Réponse **b)** : $\dfrac{2}{3}$.
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $\dfrac{24}{36}$ ou à $\dfrac{4}{6}$ : ces fractions se simplifient encore ; $2$ et $3$ n’ont plus de diviseur commun autre que $1$.
+:::
+
+## Question 6 : Plus grand multiple de $7$ inférieur ou égal à $100$
+
+::: methode
+Division euclidienne de $100$ par $7$ : le plus grand multiple cherché est $7 \times q$.
+:::
+
+::: etape Calcul
+$100 = 7 \times 14 + 2$, donc $7 \times 14 = 98 \le 100$.
+:::
+
+::: resultat
+Réponse **a)** : $98$.
+:::
+
+::: attention Erreur fréquente
+Choisir $105$ : c’est un multiple de $7$, mais il dépasse $100$.
+:::
+
+## Question 7 : Différence de deux multiples de $5$
+
+::: methode
+On écrit $a = 5k$ et $b = 5k'$ avec $k$ et $k'$ entiers, puis on factorise.
+:::
+
+::: etape Calcul
+$a - b = 5k - 5k' = 5(k - k')$, avec $k - k'$ entier.
+:::
+
+::: resultat
+Réponse **a)** : $a - b$ est toujours un multiple de $5$.
+:::
+
+::: attention Erreur fréquente
+Choisir « multiple de $10$ » : $15 - 10 = 5$ n’est pas un multiple de $10$ ; seul le facteur $5$ est garanti.
+:::
+
+::: retenir
+- Division euclidienne : $a = bq + r$ avec $0 \le r \lt b$ ; le reste est nul pour un multiple.
+- Divisibilité par $9$ : somme des chiffres ; pour démontrer, on factorise.
+- Un nombre de la forme $2k + 1$ est impair ; une fraction est irréductible quand on ne peut plus simplifier.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. b) $5$.
+2. c) $7\,281$.
+3. b) toujours impair.
+4. c) $9$ diviseurs.
+5. b) $\dfrac{2}{3}$.
+6. a) $98$.
+7. a) toujours un multiple de $5$.
+
+===
+
+=== Problème - Organiser une kermesse avec diviseurs et multiples
+Id: 1925
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Pour une kermesse, on prépare des sachets et on organise des animations.
+
+- On dispose de $84$ biscuits et de $126$ jus.
+
+- Deux guirlandes lumineuses clignotent : la première toutes les $12$ s, la seconde toutes les $18$ s (elles démarrent ensemble).
+
+- On veut fabriquer un code de ticket (nombre à 3 chiffres) divisible à la fois par $9$ et par $10$.
+
+1. Quel est le nombre maximum de sachets identiques que l'on peut préparer sans reste ?
+2. Combien y a-t-il de biscuits et de jus dans chaque sachet ?
+3. Au bout de combien de secondes les deux guirlandes clignotent-elles ensemble à nouveau ?
+4. En $3$ minutes, combien de fois clignotent-elles ensemble ? (On compte le clignotement de départ à $t=0$.)
+5. Quel est le plus petit code à 3 chiffres divisible par $9$ et par $10$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Nombre maximum de sachets identiques
+
+::: methode
+Le nombre de sachets doit diviser $84$ et $126$ : le plus grand possible est leur plus grand diviseur commun (PGCD).
+:::
+
+::: etape Décomposer
+- $84=2^2\times 3\times 7$
+- $126=2\times 3^2\times 7$
+:::
+
+::: etape Facteurs communs
+- $2\times 3\times 7=42$
+:::
+
+::: resultat
+$\mathrm{PGCD}(84,126)=42$ donc on peut faire au maximum $42$ sachets
+:::
+
+::: attention Erreur fréquente
+Prendre un diviseur commun quelconque, comme $6$ : on demande le **plus grand**, $42$.
+:::
+
+## Question 2 : Contenu d'un sachet
+
+::: methode
+Diviser par le nombre de sachets
+:::
+
+::: etape Biscuits par sachet
+- $84\div 42=2$
+:::
+
+::: etape Jus par sachet
+- $126\div 42=3$
+:::
+
+::: resultat
+$2$ biscuits et $3$ jus par sachet
+:::
+
+::: attention Erreur fréquente
+Inverser biscuits et jus : $84 \div 42 = 2$ biscuits et $126 \div 42 = 3$ jus par sachet.
+:::
+
+## Question 3 : Synchronisation des guirlandes
+
+::: methode
+Les guirlandes clignotent ensemble aux instants multiples de $12$ et de $18$ : le premier après le départ est $\mathrm{PPCM}(12,18)$.
+:::
+
+::: etape Décomposer
+- $12=2^2\times 3$
+- $18=2\times 3^2$
+:::
+
+::: etape PPCM
+- $\mathrm{PPCM}(12,18)=2^2\times 3^2=36$
+:::
+
+::: resultat
+Elles clignotent ensemble toutes les $36$ secondes
+:::
+
+::: attention Erreur fréquente
+Calculer $12 \times 18 = 216$ : c’est un multiple commun, mais pas le plus petit, qui est $36$.
+:::
+
+## Question 4 : Nombre de clignotements communs en $3$ minutes
+
+::: methode
+$3$ minutes font $180$ s, et les clignotements communs ont lieu toutes les $36$ s.
+:::
+
+::: etape Calculer le nombre d'intervalles
+- $180\div 36=5$
+:::
+
+::: etape Compter en incluant le départ
+- Instants : $0$, $36$, $72$, $108$, $144$ et $180$ s.
+- Cela fait $6$ clignotements communs.
+:::
+
+[IMAGE_1]
+
+::: resultat
+En $3$ minutes, les guirlandes clignotent ensemble $6$ fois (départ compris).
+:::
+
+::: attention Erreur fréquente
+Oublier le clignotement de départ : $180 \div 36 = 5$ compte les intervalles de $36$ s ; avec l’instant $t = 0$, cela fait $6$ clignotements communs.
+:::
+
+## Question 5 : Plus petit code à 3 chiffres divisible par $9$ et $10$
+
+::: methode
+Chercher $\mathrm{PPCM}(9,10)$ puis le plus petit multiple à 3 chiffres
+:::
+
+::: etape PPCM
+- $9=3^2$ et $10=2\times 5$ donc $\mathrm{PPCM}(9,10)=90$
+:::
+
+::: etape Premier multiple à 3 chiffres
+- $90\times 1=90$ (2 chiffres)
+- $90\times 2=180$ (3 chiffres)
+:::
+
+::: resultat
+Le plus petit code possible est $180$.
+:::
+
+::: attention Erreur fréquente
+Proposer $90$ : il n’a que deux chiffres ; le plus petit multiple de $90$ à trois chiffres est $180$.
+:::
+
+::: retenir
+- Partage maximal : plus grand diviseur commun ; rendez-vous périodique : plus petit multiple commun.
+- On compte les instants sans oublier l’instant de départ.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $42$ sachets
+2. $2$ biscuits et $3$ jus par sachet
+3. $36$ s
+4. $6$ fois (en comptant $t=0$)
+5. $180$
+
+===
+
+=== DS - Multiples, diviseurs, parité et problèmes
+Id: 7200
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+1. Effectuer la division euclidienne de $250$ par $12$. En déduire le plus grand multiple de $12$ inférieur ou égal à $250$.
+2. Montrer que, pour tout entier $n$, le nombre $6n + 15$ est un multiple de $3$. Est-il un multiple de $6$ ?
+3. Démontrer que la somme d’un nombre pair et d’un nombre impair est impaire.
+4. Démontrer que, pour tout entier $n$, le nombre $n^2 + n$ est pair.
+5. Rendre irréductible la fraction $\dfrac{210}{294}$.
+6. Deux phares s’allument ensemble à minuit ; le premier toutes les $8$ secondes, le second toutes les $14$ secondes. Au bout de combien de secondes s’allument-ils de nouveau ensemble ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Division euclidienne de $250$ par $12$
+
+::: methode
+On cherche $q$ et $r$ entiers tels que $250 = 12q + r$ avec $0 \le r \lt 12$.
+:::
+
+::: etape Calcul
+$12 \times 20 = 240 \le 250 \lt 252 = 12 \times 21$, donc $250 = 12 \times 20 + 10$.
+:::
+
+::: resultat
+$250 = 12 \times 20 + 10$ ; le plus grand multiple de $12$ inférieur ou égal à $250$ est $240$.
+:::
+
+::: attention Erreur fréquente
+Écrire $250 = 12 \times 19 + 22$ : le reste $22$ dépasse le diviseur $12$, la division n’est pas terminée.
+:::
+
+## Question 2 : Le nombre $6n + 15$
+
+::: methode
+On factorise par $3$ ; pour $6$, on cherche le reste de la division par $6$.
+:::
+
+::: etape Multiple de $3$
+$6n + 15 = 3(2n + 5)$, et $2n + 5$ est un entier.
+:::
+
+::: etape Multiple de $6$ ?
+$6n + 15 = 6(n + 2) + 3$ : le reste de la division par $6$ vaut $3$, il n’est pas nul. D’ailleurs $6n + 15 = 2(3n + 7) + 1$ est impair.
+:::
+
+::: resultat
+$6n + 15$ est toujours un multiple de $3$, mais jamais un multiple de $6$.
+:::
+
+::: attention Erreur fréquente
+Conclure « multiple de $6$ » parce que $6n$ en est un : $15$ n’est pas un multiple de $6$, et la somme ne l’est pas non plus.
+:::
+
+## Question 3 : Pair plus impair
+
+::: methode
+On écrit les deux nombres avec deux lettres différentes, puis on cherche la forme $2K + 1$.
+:::
+
+::: etape Calcul
+Soient $a = 2k$ et $b = 2k' + 1$, avec $k$ et $k'$ entiers : $a + b = 2k + 2k' + 1 = 2(k + k') + 1$.
+:::
+
+::: resultat
+$k + k'$ est un entier : la somme d’un nombre pair et d’un nombre impair est impaire.
+:::
+
+::: attention Erreur fréquente
+Vérifier sur des exemples ($2 + 3 = 5$, $4 + 7 = 11$) : quelques exemples ne prouvent pas une propriété vraie pour **tous** les entiers.
+:::
+
+## Question 4 : $n^2 + n$ est pair
+
+::: methode
+On factorise $n^2 + n = n(n + 1)$ : c’est le produit de deux entiers consécutifs. On peut aussi distinguer les cas $n$ pair et $n$ impair.
+:::
+
+::: etape Cas $n = 2k$
+$n^2 + n = 4k^2 + 2k = 2(2k^2 + k)$ : pair.
+:::
+
+::: etape Cas $n = 2k + 1$
+$n^2 + n = 4k^2 + 4k + 1 + 2k + 1 = 4k^2 + 6k + 2$, soit $2(2k^2 + 3k + 1)$ : pair.
+:::
+
+::: resultat
+Dans les deux cas, $n^2 + n$ est un nombre pair.
+:::
+
+::: attention Erreur fréquente
+Ne traiter que le cas $n$ pair : il faut aussi le cas $n$ impair pour conclure « pour tout entier $n$ ».
+:::
+
+## Question 5 : Fraction irréductible
+
+::: methode
+On simplifie par des diviseurs communs repérés avec les critères de divisibilité, jusqu’à ne plus en trouver.
+:::
+
+::: etape Simplifications
+$\dfrac{210}{294} = \dfrac{105}{147} = \dfrac{35}{49} = \dfrac{5}{7}$, en divisant par $2$, puis par $3$, puis par $7$.
+:::
+
+::: resultat
+$\dfrac{210}{294} = \dfrac{5}{7}$, fraction irréductible : $5$ et $7$ n’ont pas d’autre diviseur commun que $1$.
+:::
+
+::: attention Erreur fréquente
+S’arrêter à $\dfrac{35}{49}$ : $35$ et $49$ sont encore tous deux divisibles par $7$.
+:::
+
+## Question 6 : Les deux phares
+
+::: methode
+Les instants d’allumage communs sont les multiples communs de $8$ et de $14$ ; on cherche le plus petit non nul, en listant les multiples de $14$.
+:::
+
+::: etape Multiples de $14$
+$14$, $28$, $42$, $56$… : $14$, $28$ et $42$ ne sont pas des multiples de $8$ ; $56 = 8 \times 7$ en est un.
+:::
+
+[IMAGE_1]
+
+::: resultat
+Les deux phares s’allument de nouveau ensemble au bout de $56$ secondes.
+:::
+
+::: attention Erreur fréquente
+Répondre $8 \times 14 = 112$ s : c’est un multiple commun, mais pas le plus petit ; ils se sont déjà allumés ensemble à $56$ s.
+:::
+
+::: retenir
+- Pour démontrer une propriété des entiers : lettres, calcul, factorisation, conclusion « entier ».
+- Partage maximal : plus grand diviseur commun ; rendez-vous : plus petit multiple commun.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $250 = 12 \times 20 + 10$ ; plus grand multiple : $240$.
+2. $6n + 15 = 3(2n + 5)$ : multiple de $3$ ; jamais multiple de $6$ (reste $3$).
+3. $a + b = 2(k + k') + 1$ : impair.
+4. $n^2 + n$ est pair dans les deux cas.
+5. $\dfrac{5}{7}$.
+6. Au bout de $56$ s.

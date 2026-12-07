@@ -46,7 +46,8 @@ EXERCICE_DUREE_MAX = 30
 # De la 6e au CE1 : 2 quiz de cours seulement, puis l'épreuve de synthèse (consignes du 2026-12-03,
 # 6e ajoutée le 2026-12-04). L'épreuve garde toujours le numéro 4 (serveur : 1, 2, 3 = 5 questions,
 # 4 = épreuve de 10 questions au plus) : un chapitre à 2 quiz a donc les numéros 1, 2 et 4.
-NIVEAUX_DEUX_QUIZ = {"6e", "cm2", "cm1", "ce2", "ce1"}
+# 5e (maths et physique-chimie) ajoutée le 2026-12-05 : 2 quiz de cours + l'épreuve de synthèse.
+NIVEAUX_DEUX_QUIZ = {"6e", "5e", "5e-pc", "cm2", "cm1", "ce2", "ce1"}
 # Du CM2 au CE1 : les 2 quiz de cours seulement, sans épreuve de synthèse ni exercice complet
 # (consigne du propriétaire du 2026-12-04, 22 h 30). La 6e garde son épreuve.
 NIVEAUX_SANS_EPREUVE = {"cm2", "cm1", "ce2", "ce1"}

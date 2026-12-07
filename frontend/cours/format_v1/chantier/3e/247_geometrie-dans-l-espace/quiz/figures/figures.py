@@ -57,7 +57,7 @@ DONNEES = {   # relues par verif_quiz.py
     "K": (0, 72),
     "cone_c3": {"V": 640, "k": (3, 4)},
     "pave_c4": (4, 2, 3),
-    "points_c4": {"A": (4, 0, 0), "B": (0, 2, 3), "C": (4, 2, 3), "I": (2, 1, 3)},
+    "points_c4": {"E": (4, 0, 0), "F": (0, 2, 3), "G": (4, 2, 3), "I": (2, 1, 3)},
     "cyl_c5": {"r": 2.5, "h": 4, "k": 3},
     "ballon": {"R": 6.5, "d": 6, "k": 1.2, "thetaM": 30},
     "vol": {"D": (47, -0.4), "A": (47, 0.3)},
@@ -663,13 +663,13 @@ def c4(corrige):
         L += [rf"\draw[guide] {Q(P3(x, 0, z))} -- {Q(P3(x, y, z))} -- {Q(P3(0, y, z))};",
               rf"\draw[guide] {Q(P3(x, 0, 0))} -- {Q(P3(x, 0, z))};"]
         L.append(rf"\draw[otGreenDark,line width=1.4pt] {Q(P3(0, 0, 0))} -- {Q(P3(Lx, 0, 0))};")
-    anc = {"A": "south east", "B": "south", "C": "south west", "I": "west"}
+    anc = {"E": "south east", "F": "south", "G": "south west", "I": "west"}
     for nom, p in pts.items():
         L += point(P3(*p), coul=N, r=1.9)
         L.append(rf"\node[anchor={anc[nom]},text=otNavy,inner sep=2.5pt] at {Q(P3(*p))} {{${nom}$}};")
     if corrige:
-        L += notes(4.05, 2.35, [(r"$A(4\ ;\ 0\ ;\ 0)$", "noteV"), (r"$B(0\ ;\ 2\ ;\ 3)$", "noteV"),
-                                (r"$C(4\ ;\ 2\ ;\ 3)$", "noteV"), (r"$I(2\ ;\ 1\ ;\ 3)$", "noteV")], dy=.5)
+        L += notes(4.05, 2.35, [(r"$E(4\ ;\ 0\ ;\ 0)$", "noteV"), (r"$F(0\ ;\ 2\ ;\ 3)$", "noteV"),
+                                (r"$G(4\ ;\ 2\ ;\ 3)$", "noteV"), (r"$I(2\ ;\ 1\ ;\ 3)$", "noteV")], dy=.5)
         L += notes(4.05, .3, [(r"ordre : $(x\ ;\ y\ ;\ z)$", "noteN")])
     return tikz(L)
 

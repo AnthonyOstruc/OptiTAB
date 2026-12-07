@@ -196,6 +196,28 @@ V.ok(not [d_ for d_ in DON if nu(d_) in nu(tout)] and not [d_ for d_ in DEJA if 
      "mêmes contrôles avec les unités écrites comme dans les sources (cm², m) : aucune donnée reprise")
 
 # ================================================================ quiz 1
+IDS_AD = ['a1']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : comparer, mesurer et convertir")
 for n_ in ("a1_enonce", "a1_corrige"):
     u_, A_, B_ = FM.PIECES[n_]
@@ -204,7 +226,7 @@ for n_ in ("a1_enonce", "a1_corrige"):
     aB = sum(w_ * h_ for w_, h_ in dims[1])
     colles = (abs(A_[0][3] - A_[1][1]) < 1e-9 and abs(B_[0][2] - B_[1][0]) < 1e-9 and abs(B_[0][1] - B_[1][1]) < 1e-9)
     V.ok(dims[0] == dims[1] == [(4, 2), (4, 2)] and aA == aB == 16 and colles and inter(A_[0], A_[1]) < 1e-9 and inter(B_[0], B_[1]) < 1e-9,
-         f"{n_} : mêmes morceaux 4 × 2 dans A et B, bord à bord, sans chevauchement ; 16 carreaux chacun")
+         f"{n_} : mêmes morceaux 4 × 2 dans E et F, bord à bord, sans chevauchement ; 16 carreaux chacun")
 V.cle(Q["a1"], [aA == aB, aB > aA, aA > aB, False])
 V.vf(Q["a2"], Fr(18, 3) == 54)
 ok2, n2, R2 = ok_pavage("a2_corrige")

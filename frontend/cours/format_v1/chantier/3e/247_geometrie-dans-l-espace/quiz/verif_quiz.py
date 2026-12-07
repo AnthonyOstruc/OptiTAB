@@ -86,6 +86,28 @@ V.ok("cylindrique de rayon $2$ cm et de hauteur $5$ cm" in SOURCES.replace("\u00
      and not any("rayon $2$ cm" in q["enonce"] or "4\\pi" in q["enonce"] for q in V.QUESTIONS),
      "boîte 2-5 des exercices non reprise (le quiz prend 2,5-4 et 3,5-9)")
 
+IDS_AD = ['c4']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : solides, perspective, patrons")
 n = len(DN["prisme"]["pentagone"])
 faces, aretes, sommets = 2 + n, 3 * n, 2 * n
@@ -206,10 +228,10 @@ V.saisies(Q["c3"], C3["V"] * k3 ** 3)
 V.ok([R(x) for x in Q["c3"]["refusees"]] == [C3["V"] * k3, C3["V"] * k3 ** 2] and C3["V"] * k3 ** 3 == 270, "c3 : 270 ; refusées 480 (× k), 360 (× k²)")
 L4, W4, H4 = DN["pave_c4"]
 pts = DN["points_c4"]
-V.ok(pts["A"] == (L4, 0, 0) and pts["B"] == (0, W4, H4) and pts["C"] == (L4, W4, H4) and pts["I"] == (L4 / 2, W4 / 2, H4),
-     "c4 : A sur l'axe des abscisses, B en haut au fond, C opposé à O, I centre de la face du dessus")
-V.ok([re.sub(r"\D+", " ", t).split() for t in Q["c4"]["droite"]] == [[str(int(c)) for c in pts[k]] for k in "ABCI"]
-     and Q["c4"]["gauche"] == ["$A$", "$B$", "$C$", "$I$"], "c4 : chaque point associé à ses coordonnées")
+V.ok(pts["E"] == (L4, 0, 0) and pts["F"] == (0, W4, H4) and pts["G"] == (L4, W4, H4) and pts["I"] == (L4 / 2, W4 / 2, H4),
+     "c4 : E sur l'axe des abscisses, F en haut au fond, G opposé à O, I centre de la face du dessus")
+V.ok([re.sub(r"\D+", " ", t).split() for t in Q["c4"]["droite"]] == [[str(int(c)) for c in pts[k]] for k in "EFGI"]
+     and Q["c4"]["gauche"] == ["$E$", "$F$", "$G$", "$I$"], "c4 : chaque point associé à ses coordonnées")
 V.ok(len({tuple(p) for p in pts.values()}) == 4, "c4 : quatre triplets distincts")
 C5c = DN["cyl_c5"]
 r5, h5, k5 = R(C5c["r"]), R(C5c["h"]), R(C5c["k"])

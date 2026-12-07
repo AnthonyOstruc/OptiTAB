@@ -287,21 +287,21 @@ Faux : un tel graphe n'existe pas.
         "niveau": "Entraînement",
         "theme": "Compter des chemins",
         "partie": "Matrice d'adjacence et chemins",
-        "enonce": r"Dans le graphe orienté $K$ ci-dessous, combien de chemins de longueur $2$ vont de $A$ à $D$ ?",
+        "enonce": r"Dans le graphe orienté $K$ ci-dessous, combien de chemins de longueur $2$ vont de $E$ à $H$ ?",
         "figure": "c3_enonce",
         "nature": "nombre",
         "reponses": ["2"],
         "placeholder": "un entier",
         "acceptees": ["2"],
         "refusees": ["1", "3", "0", "4"],
-        "explication": r"""Un chemin de longueur $2$ de $A$ à $D$ passe par un sommet intermédiaire $k$ avec des arcs $A \to k$ et $k \to D$. De $A$ partent les arcs vers $B$ et $C$, et les deux mènent à $D$.
+        "explication": r"""Un chemin de longueur $2$ de $E$ à $H$ passe par un sommet intermédiaire $k$ avec des arcs $E \to k$ et $k \to H$. De $E$ partent les arcs vers $F$ et $G$, et les deux mènent à $H$.
 
 ::: resultat
-$2$ chemins : $A \to B \to D$ et $A \to C \to D$ (c'est le coefficient ligne $A$, colonne $D$ de $M^2$).
+$2$ chemins : $E \to F \to H$ et $E \to G \to H$ (c'est le coefficient ligne $E$, colonne $H$ de $M^2$).
 :::
 
 ::: attention Erreur fréquente
-Compter les arcs dans le mauvais sens : $D \to A$ ne permet pas d'aller de $A$ à $D$.
+Compter les arcs dans le mauvais sens : $H \to E$ ne permet pas d'aller de $E$ à $H$.
 :::""",
         "figure_corrige": "c3_corrige",
     },
@@ -311,16 +311,16 @@ Compter les arcs dans le mauvais sens : $D \to A$ ne permet pas d'aller de $A$ �
         "niveau": "Entraînement",
         "theme": "Lignes de M²",
         "partie": "Matrice d'adjacence et chemins",
-        "enonce": r"$M = " + _m((0, 1, 1, 0), (0, 0, 1, 1), (0, 0, 0, 1), (1, 0, 0, 0)) + r"$ est la matrice d'adjacence du graphe $K$ (ordre $A$, $B$, $C$, $D$). Associer chaque ligne de $M^2$ à sa valeur.",
-        "gauche": [r"ligne $A$ de $M^2$", r"ligne $B$ de $M^2$", r"ligne $C$ de $M^2$", r"ligne $D$ de $M^2$"],
+        "enonce": r"$M = " + _m((0, 1, 1, 0), (0, 0, 1, 1), (0, 0, 0, 1), (1, 0, 0, 0)) + r"$ est la matrice d'adjacence du graphe $K$ (ordre $E$, $F$, $G$, $H$). Associer chaque ligne de $M^2$ à sa valeur.",
+        "gauche": [r"ligne $E$ de $M^2$", r"ligne $F$ de $M^2$", r"ligne $G$ de $M^2$", r"ligne $H$ de $M^2$"],
         "droite": [r"$\begin{pmatrix} 0 & 0 & 1 & 2 \end{pmatrix}$", r"$\begin{pmatrix} 1 & 0 & 0 & 1 \end{pmatrix}$",
                    r"$\begin{pmatrix} 1 & 0 & 0 & 0 \end{pmatrix}$", r"$\begin{pmatrix} 0 & 1 & 1 & 0 \end{pmatrix}$"],
         "explication": r"""La ligne $i$ de $M^2$ est la somme des lignes de $M$ des sommets atteints depuis $i$ :
 
-- $A \to B, C$ : ligne $B$ + ligne $C$ $= (0\ 0\ 1\ 2)$ ;
-- $B \to C, D$ : ligne $C$ + ligne $D$ $= (1\ 0\ 0\ 1)$ ;
-- $C \to D$ : ligne $D$ $= (1\ 0\ 0\ 0)$ ;
-- $D \to A$ : ligne $A$ $= (0\ 1\ 1\ 0)$.
+- $E \to F, G$ : ligne $F$ + ligne $G$ $= (0\ 0\ 1\ 2)$ ;
+- $F \to G, H$ : ligne $G$ + ligne $H$ $= (1\ 0\ 0\ 1)$ ;
+- $G \to H$ : ligne $H$ $= (1\ 0\ 0\ 0)$ ;
+- $H \to E$ : ligne $E$ $= (0\ 1\ 1\ 0)$.
 
 ::: resultat
 $(0\ 0\ 1\ 2)$ ; $(1\ 0\ 0\ 1)$ ; $(1\ 0\ 0\ 0)$ ; $(0\ 1\ 1\ 0)$.
@@ -339,17 +339,17 @@ Additionner des **colonnes** de $M$ : ligne $=$ départ, colonne $=$ arrivée.
         "enonce": r"Cocher les affirmations **vraies** ($K$ et $M$ sont ceux des questions précédentes).",
         "choix": [
             r"La matrice d'adjacence d'un graphe non orienté est symétrique.",
-            r"Il existe exactement $2$ chemins de longueur $3$ de $A$ vers $A$ dans $K$.",
-            r"Le coefficient de $M^2$ ligne $C$, colonne $A$ vaut $0$.",
+            r"Il existe exactement $2$ chemins de longueur $3$ de $E$ vers $E$ dans $K$.",
+            r"Le coefficient de $M^2$ ligne $G$, colonne $E$ vaut $0$.",
             r"Un graphe non orienté à $7$ arêtes a une somme des degrés égale à $7$.",
             r"Dans $K$, on peut aller de tout sommet à tout autre par un chemin.",
         ],
         "bonnes": [0, 1, 4],
         "explication": r"""- Une arête entre $i$ et $j$ donne $m_{ij} = m_{ji} = 1$.
-- $A \to B \to D \to A$ et $A \to C \to D \to A$ : $(M^3)_{AA} = 2$.
-- Faux : $C \to D \to A$ est un chemin de longueur $2$, le coefficient vaut $1$.
+- $E \to F \to H \to E$ et $E \to G \to H \to E$ : $(M^3)_{EE} = 2$.
+- Faux : $G \to H \to E$ est un chemin de longueur $2$, le coefficient vaut $1$.
 - Faux : la somme des degrés vaut $2 \times 7 = 14$.
-- $A \to B \to C \to D \to A$ passe par tous les sommets et revient : $K$ est fortement connexe.
+- $E \to F \to G \to H \to E$ passe par tous les sommets et revient : $K$ est fortement connexe.
 
 ::: resultat
 Vraies : la symétrie, les $2$ chemins de longueur $3$, et la forte connexité.

@@ -460,7 +460,7 @@ def f_c3():
 
 FIGURES["c3_corrige"] = f_c3()
 
-C4_POINTS = {"C": Fr(3, 11), "A": Fr(5, 13), "D": Fr(8, 13), "B": Fr(13, 15)}
+C4_POINTS = {"G": Fr(3, 11), "E": Fr(5, 13), "H": Fr(8, 13), "F": Fr(13, 15)}
 
 
 def droite_c4(corrige):

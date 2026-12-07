@@ -373,7 +373,7 @@ Répondre $\dfrac{4}{9}$ : c'est une fraction du reste, pas du budget total ; on
         "niveau": "Entraînement",
         "theme": "Placer des fractions",
         "partie": _P[4],
-        "enonce": r"Les points $A$, $B$, $C$ et $D$ de la droite graduée ont pour abscisses $\dfrac{3}{11}$, $\dfrac{5}{13}$, $\dfrac{8}{13}$ et $\dfrac{13}{15}$, dans le désordre. Associer chaque fraction à son point.",
+        "enonce": r"Les points $E$, $F$, $G$ et $H$ de la droite graduée ont pour abscisses $\dfrac{3}{11}$, $\dfrac{5}{13}$, $\dfrac{8}{13}$ et $\dfrac{13}{15}$, dans le désordre. Associer chaque fraction à son point.",
         "figure": "c4_enonce",
         "gauche": [
             r"$\dfrac{3}{11}$",
@@ -382,17 +382,17 @@ Répondre $\dfrac{4}{9}$ : c'est une fraction du reste, pas du budget total ; on
             r"$\dfrac{13}{15}$",
         ],
         "droite": [
-            r"le point $C$",
-            r"le point $A$",
-            r"le point $D$",
-            r"le point $B$",
+            r"le point $G$",
+            r"le point $E$",
+            r"le point $H$",
+            r"le point $F$",
         ],
         "explication": r"""1. **Comparer à $\dfrac{1}{2}$** : $\dfrac{3}{11}$ et $\dfrac{5}{13}$ sont inférieurs à $\dfrac{1}{2}$ (numérateur inférieur à la moitié du dénominateur), $\dfrac{8}{13}$ et $\dfrac{13}{15}$ lui sont supérieurs (figure).
 2. **Même dénominateur** : $\dfrac{3}{11} = \dfrac{39}{143} \lt \dfrac{55}{143} = \dfrac{5}{13}$ et $\dfrac{8}{13} = \dfrac{120}{195} \lt \dfrac{169}{195} = \dfrac{13}{15}$.
-3. **Ranger** : $\dfrac{3}{11} \lt \dfrac{5}{13} \lt \dfrac{8}{13} \lt \dfrac{13}{15}$ ; de gauche à droite, les points sont $C$, $A$, $D$ et $B$.
+3. **Ranger** : $\dfrac{3}{11} \lt \dfrac{5}{13} \lt \dfrac{8}{13} \lt \dfrac{13}{15}$ ; de gauche à droite, les points sont $G$, $E$, $H$ et $F$.
 
 ::: resultat
-$\dfrac{3}{11}$ : $C$ ; $\dfrac{5}{13}$ : $A$ ; $\dfrac{8}{13}$ : $D$ ; $\dfrac{13}{15}$ : $B$.
+$\dfrac{3}{11}$ : $G$ ; $\dfrac{5}{13}$ : $E$ ; $\dfrac{8}{13}$ : $H$ ; $\dfrac{13}{15}$ : $F$.
 :::
 
 ::: attention Erreur fréquente

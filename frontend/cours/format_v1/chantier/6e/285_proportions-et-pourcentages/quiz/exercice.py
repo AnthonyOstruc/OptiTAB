@@ -104,18 +104,18 @@ Donner la remise ($4{,}80\ \text{€}$) au lieu du prix payé, ou enlever $15\ \
             "partie": _IV,
             "enonce": r"Le tableau donne, pour quatre classes, le nombre de coureurs et le nombre de qualifiés pour la finale (figure). Associer chaque classe à son pourcentage de qualifiés.",
             "figure": "x4_enonce",
-            "gauche": [r"6e A", r"6e B", r"6e C", r"6e D"],
+            "gauche": [r"6e E", r"6e F", r"6e G", r"6e H"],
             "droite": [r"$75\,\%$", r"$40\,\%$", r"$35\,\%$", r"$65\,\%$"],
-            "explication": r"""1. **Partie sur tout** : 6e A : $\dfrac{9}{12}$ ; 6e B : $\dfrac{14}{35}$ ; 6e C : $\dfrac{7}{20}$ ; 6e D : $\dfrac{13}{20}$ (figure).
+            "explication": r"""1. **Partie sur tout** : 6e E : $\dfrac{9}{12}$ ; 6e F : $\dfrac{14}{35}$ ; 6e G : $\dfrac{7}{20}$ ; 6e H : $\dfrac{13}{20}$ (figure).
 2. **Simplifier si besoin** : $\dfrac{9}{12} = \dfrac{3}{4}$ et $\dfrac{14}{35} = \dfrac{2}{5}$.
 3. **Dénominateur $100$** : $\dfrac{3}{4} = \dfrac{75}{100}$ ; $\dfrac{2}{5} = \dfrac{40}{100}$ ; $\dfrac{7}{20} = \dfrac{35}{100}$ ; $\dfrac{13}{20} = \dfrac{65}{100}$.
 
 ::: resultat
-6e A : $75\,\%$ ; 6e B : $40\,\%$ ; 6e C : $35\,\%$ ; 6e D : $65\,\%$.
+6e E : $75\,\%$ ; 6e F : $40\,\%$ ; 6e G : $35\,\%$ ; 6e H : $65\,\%$.
 :::
 
 ::: attention Erreur fréquente
-Comparer les nombres de qualifiés : la 6e B en a le plus ($14$), mais c'est sur $35$ coureurs, soit seulement $40\,\%$.
+Comparer les nombres de qualifiés : la 6e F en a le plus ($14$), mais c'est sur $35$ coureurs, soit seulement $40\,\%$.
 :::""",
             "figure_corrige": "x4_corrige",
         },

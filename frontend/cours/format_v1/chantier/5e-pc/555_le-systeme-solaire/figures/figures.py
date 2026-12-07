@@ -688,9 +688,15 @@ SOLEIL_C = "yellow!75!orange"
 
 
 def astre(x, y, r, col, anneau=False):
-    s = f"\\filldraw[fill={col},draw=otInk!60,line width=0.5pt] ({x:.3f},{y:.3f}) circle ({r:.3f});\n"
-    if anneau:
-        s += f"\\draw[brown!50!black,line width=0.7pt] ({x:.3f},{y:.3f}) ellipse ({r * 1.7:.3f} and {r * 0.4:.3f});\n"
+    """Astre ; avec anneau (Saturne), la moitié arrière de l'anneau est tracée avant le disque, qui la cache, et la
+    moitié avant après, devant le disque (correction du 07/12 : l'anneau passait tout entier devant la planète)."""
+    disque = f"\\filldraw[fill={col},draw=otInk!60,line width=0.5pt] ({x:.3f},{y:.3f}) circle ({r:.3f});\n"
+    if not anneau:
+        return disque
+    a, b, st = r * 1.7, r * 0.4, "brown!50!black,line width=0.7pt"
+    s = f"\\draw[{st}] ({x + a:.3f},{y:.3f}) arc[start angle=0,end angle=180,x radius={a:.3f},y radius={b:.3f}];\n"
+    s += disque
+    s += f"\\draw[{st}] ({x - a:.3f},{y:.3f}) arc[start angle=180,end angle=360,x radius={a:.3f},y radius={b:.3f}];\n"
     return s
 
 

@@ -156,7 +156,7 @@ FIGURES["x7_corrige"] = tz(arc(vert=(3, 4), valeurs="vert"),
 
 _t, _w, _b = tableau([["", "moyenne", "étendue"],
                       ["notre club", r"$8{,}6$", r"$4$"],
-                      ["club B", r"$8{,}7$", r"$9$"]],
+                      ["club voisin", r"$8{,}7$", r"$9$"]],
                      [2.0, 1.7, 1.7], h=.6, verts={(1, 2), (2, 2)}, entete_col=True)
 FIGURES["x8_corrige"] = tz(_t, notes(0, _b - .2, [(r"position : moyennes presque égales", "noteN"),
                                                   (r"dispersion : $4 < 9$, notre club est plus régulier", "noteV")]))

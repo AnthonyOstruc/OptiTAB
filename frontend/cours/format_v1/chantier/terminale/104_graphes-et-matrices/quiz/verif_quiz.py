@@ -114,6 +114,28 @@ for aretes in itertools.chain.from_iterable(itertools.combinations(list(itertool
     existe = existe or deg == [1, 2, 3, 3]
 V.vf(Q["c2"], existe)
 
+IDS_AD = ['c4']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("c3, c4, c5 — graphe K")
 S_ = POINTS["K"]["sommets"]
 arcs = set(POINTS["K"]["arcs"])
@@ -127,8 +149,8 @@ def chemins(u, v, n):
             if all((a, b) in arcs for a, b in zip((u,) + c, c + (v,)))]
 
 
-ch = chemins("A", "D", 2)
-V.ok(len(ch) == 2 == (Mk ** 2)[0, 3] and set(ch) == {("B",), ("C",)}, f"chemins A→D de longueur 2 : {ch}")
+ch = chemins("E", "H", 2)
+V.ok(len(ch) == 2 == (Mk ** 2)[0, 3] and set(ch) == {("F",), ("G",)}, f"chemins E→H de longueur 2 : {ch}")
 V.saisies(Q["c3"], len(ch))
 V.ok(all(len(chemins(u, v, n)) == (Mk ** n)[S_.index(u), S_.index(v)] for u in S_ for v in S_ for n in (1, 2, 3, 4)),
      "théorème : (M^n)ij = nombre de chemins (n ≤ 4, tous les couples)")
@@ -136,7 +158,7 @@ M2 = Mk ** 2
 V.ok([list(M2.row(i)) for i in range(4)] == [list(une(d)) for d in Q["c4"]["droite"]], f"lignes de M² : {M2.tolist()}")
 fort = all(any((Mk ** n)[i, j] > 0 for n in range(1, 5)) for i in range(4) for j in range(4))
 V.cle(Q["c5"], [True, (Mk ** 3)[0, 0] == 2, M2[2, 0] == 0, False, fort])
-V.ok(len(chemins("A", "A", 3)) == 2, "2 chemins A → A de longueur 3 (énumérés)")
+V.ok(len(chemins("E", "E", 3)) == 2, "2 chemins E → E de longueur 3 (énumérés)")
 
 # ---------------------------------------------------------------- épreuve de synthèse
 V.titre("épreuve — u(n+2) = 3u(n+1) - 2u(n)")

@@ -81,18 +81,18 @@ Plier sans superposer les bords : les parts deviennent inégales et toutes les m
         "partie": _P[1],
         "enonce": r"Les quatre rubans partent du zéro d'une règle partagée en huitièmes. Associer chaque ruban à sa longueur.",
         "figure": "y3_enonce",
-        "gauche": [r"Ruban A", r"Ruban B", r"Ruban C", r"Ruban D"],
+        "gauche": [r"Ruban E", r"Ruban F", r"Ruban G", r"Ruban H"],
         "droite": [r"$1u+\dfrac{7}{8}u$", r"$1u+\dfrac{1}{8}u$", r"$\dfrac{7}{8}u$", r"$\dfrac{3}{8}u$"],
-        "explication": r"""1. **Les unités entières** : les rubans A et B dépassent le repère $1$ : ils couvrent $1$ unité entière ; C et D s'arrêtent avant (figure).
-2. **Les parts de l'unité suivante** : on compte les huitièmes après le dernier repère dépassé : $7$ pour A, $1$ pour B, $7$ pour C, $3$ pour D.
+        "explication": r"""1. **Les unités entières** : les rubans E et F dépassent le repère $1$ : ils couvrent $1$ unité entière ; G et H s'arrêtent avant (figure).
+2. **Les parts de l'unité suivante** : on compte les huitièmes après le dernier repère dépassé : $7$ pour E, $1$ pour F, $7$ pour G, $3$ pour H.
 3. **Écrire** : unités entières, puis fraction d'unité, chacune suivie de $u$.
 
 ::: resultat
-A : $1u+\dfrac{7}{8}u$ ; B : $1u+\dfrac{1}{8}u$ ; C : $\dfrac{7}{8}u$ ; D : $\dfrac{3}{8}u$.
+E : $1u+\dfrac{7}{8}u$ ; F : $1u+\dfrac{1}{8}u$ ; G : $\dfrac{7}{8}u$ ; H : $\dfrac{3}{8}u$.
 :::
 
 ::: attention Erreur fréquente
-Oublier l'unité entière : les rubans A et C finissent tous deux sept huitièmes après un repère, mais A a déjà couvert une unité.
+Oublier l'unité entière : les rubans E et G finissent tous deux sept huitièmes après un repère, mais E a déjà couvert une unité.
 :::""",
         "figure_corrige": "y3_corrige",
     },

@@ -44,7 +44,14 @@
         <p>Aucune offre disponible pour le moment.</p>
       </div>
 
-      <div v-else class="pricing-grid" :class="gridSizeClass">
+      <!-- Sur téléphone : carrousel à glisser (la carte voisine dépasse au bord). -->
+      <div
+        v-else
+        ref="liste"
+        class="pricing-grid"
+        :class="gridSizeClass"
+        @scroll.passive="suivreDefilement"
+      >
         <article
           v-for="card in displayedCards"
           :key="card.key"
@@ -103,13 +110,27 @@
             : 'Paiement sécurisé · Annulable à tout moment' }}</p>
         </article>
       </div>
+
+      <!-- Points de position du carrousel (téléphone seulement). -->
+      <div v-if="displayedCards.length > 1" class="carrousel-points" role="group" aria-label="Choisir une formule">
+        <button
+          v-for="(card, index) in displayedCards"
+          :key="'point-' + card.key"
+          type="button"
+          :class="['carrousel-point', { 'is-active': index === carteVisible }]"
+          :aria-label="`Voir la formule ${card.title}`"
+          :aria-current="index === carteVisible ? 'true' : undefined"
+          @click="allerA(index)"
+        ></button>
+      </div>
     </template>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { getPlans } from '@/api/subscriptions'
+import { useCarrousel } from '@/composables/useCarrousel'
 import { DEFAULT_PLANS } from '@/config/subscriptions'
 import GoogleReviewsCompact from '@/components/home/GoogleReviewsCompact.vue'
 
@@ -325,6 +346,12 @@ const gridSizeClass = computed(
   () => `pricing-grid--${Math.min(Math.max(displayedCards.value.length, 2), 4)}`
 )
 
+// Carrousel du téléphone : il s'ouvre sur la formule recommandée, au chargement
+// comme à chaque changement d'onglet (Abonnements / Pass).
+const { liste, carteVisible, suivreDefilement, allerA, ouvrirSur } = useCarrousel()
+const ouvrirSurRecommandee = () => ouvrirSur(displayedCards.value.findIndex((c) => c.recommended))
+watch(activeTab, ouvrirSurRecommandee)
+
 const isCurrentPlan = (card) => {
   if (!props.showCurrentPlan || !props.currentPriceId) return false
   return card.priceId === props.currentPriceId && props.levelAlreadyUnlocked
@@ -360,6 +387,7 @@ const loadPlans = async () => {
   } finally {
     loading.value = false
   }
+  if (!loadError.value) ouvrirSurRecommandee()
 }
 
 onMounted(loadPlans)
@@ -624,5 +652,90 @@ onMounted(loadPlans)
   margin-top: 0.875rem;
   color: #9ca3af;
   font-size: 0.8rem;
+}
+
+.carrousel-points {
+  display: none;
+}
+
+/* ---------- Téléphone : carrousel à glisser ---------- */
+
+@media (max-width: 640px) {
+  .pricing-grid,
+  .pricing-grid--2,
+  .pricing-grid--3,
+  .pricing-grid--4 {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    max-width: none;
+    /* Place pour l'ombre des cartes, que le défilement couperait sinon. */
+    padding: 4px 4px 20px;
+    margin: -4px -4px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pricing-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* La carte voisine dépasse : on voit qu'on peut glisser. */
+  .pricing-card {
+    box-sizing: border-box;
+    flex: 0 0 min(86%, 340px);
+    min-width: 0;
+    height: auto;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .pricing-card:hover {
+    transform: none;
+  }
+
+  .carrousel-points {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .carrousel-point {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .carrousel-point::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    transition: width 0.2s ease, background-color 0.2s ease;
+  }
+
+  .carrousel-point.is-active::before {
+    width: 22px;
+    background: #1b3c8e;
+  }
+
+  .carrousel-point:focus-visible {
+    outline: 2px solid #1b3c8e;
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
 }
 </style>

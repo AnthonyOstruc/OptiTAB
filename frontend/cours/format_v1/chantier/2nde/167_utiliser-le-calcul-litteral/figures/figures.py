@@ -346,3 +346,123 @@ def racine_somme_triangle():
 
 
 FIGURES["cours_racine_somme"] = racine_somme_triangle()
+
+
+# =================================================================== images des corrigés (07/12)
+import math as _m
+
+
+def rectangle_disque():
+    """1906 Q1-Q2 : P = 2(L + l), le demi-périmètre L + l en orange ; S = pi r^2."""
+    L = [r"\begin{tikzpicture}"]
+    L.append(r"\fill[otSky] (0,0) rectangle (3,1.6);")
+    L.append(r"\draw[geoTrait] (0,0) rectangle (3,1.6);")
+    L.append(r"\draw[otOrange,line width=2.4pt,line cap=round,line join=round] (0,1.6) -- (3,1.6) -- (3,0);")
+    L.append(r"\coordinate (R0) at (0,0); \coordinate (R1) at (0,1.6); \coordinate (R2) at (3,1.6);")
+    L.append(r"\cote[0.42]{R1}{R2}{$L$}")
+    L.append(r"\cote[0.42]{R0}{R1}{$\ell$}")
+    L.append(r"\node[anchor=west,text=otOrange!85!black] at (3.2,0.8) {$\dfrac{P}{2}=L+\ell$};")
+    L.append(r"\node[anchor=north,text=otInk] at (1.5,-0.3) {$P=2(L+\ell)$};")
+    cx, cy, r = 6.6, 0.8, 0.95
+    L.append(r"\filldraw[fill=otSky,draw=otNavy,line width=.9pt] (%s,%s) circle (%s);" % (f(cx), f(cy), f(r)))
+    L.append(r"\draw[otGreenDark,line width=1.4pt] (%s,%s) -- (%s,%s);" % (f(cx), f(cy), f(cx + r), f(cy)))
+    L.append(r"\fill[otNavy] (%s,%s) circle (1.8pt);" % (f(cx), f(cy)))
+    L.append(r"\node[anchor=south,text=otGreenDark] at (%s,%s) {$r$};" % (f(cx + r / 2), f(cy + 0.05)))
+    L.append(r"\node[anchor=north,text=otInk] at (%s,-0.3) {$S=\pi r^2$};" % f(cx))
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+def parabole_droite_4x():
+    """3736 Q4 : x^2 <= 4x ; la parabole est sous la droite y = 4x entre 0 et 4 (bornes incluses)."""
+    return r"""
+\begin{tikzpicture}
+\begin{axis}[otWeb, width=6.6cm, height=5.6cm, xmin=-1.6, xmax=5.6, ymin=-3, ymax=22,
+  xtick={-1,1,2,3,4,5}, ytick={4,8,12,16,20}]
+  \addplot[courbe, domain=-1.4:4.65] {x^2};
+  \addplot[courbe2, domain=-0.7:5.3] {4*x};
+  \addplot[otGreenDark, line width=2.4pt, domain=0:4] {x^2};
+  \guides{4}{16}
+  \draw[guide] (axis cs:4,0) -- (axis cs:4,-7);
+  \draw[guide] (axis cs:0,-3) -- (axis cs:0,-7);
+  \draw[otMuted,line width=.6pt] (axis cs:-1.6,-7) -- (axis cs:5.6,-7);
+  \draw[otGreen,line width=3pt,line cap=butt,opacity=0.9] (axis cs:0,-7) -- (axis cs:4,-7);
+  \fill[otGreenDark] (axis cs:0,-7) circle (2.5pt);
+  \fill[otGreenDark] (axis cs:4,-7) circle (2.5pt);
+  \node[text=otGreenDark,anchor=north,yshift=-3pt] at (axis cs:0,-7) {$0$};
+  \node[text=otGreenDark,anchor=north,yshift=-3pt] at (axis cs:4,-7) {$4$};
+  \node[text=otGreenDark,anchor=west] at (axis cs:5.7,-7) {$x^2\le 4x$};
+  \pnt[otGreenDark]{0}{0} \pnt[otGreenDark]{4}{16}
+  \node[etiq,text=otGreenDark,anchor=north west] at (axis cs:4.2,15.4) {$(4\,;16)$};
+  \node[etiq,text=otNavy,anchor=east] at (axis cs:4.45,21.4) {$y=x^2$};
+  \node[etiq,text=otGreenDark,anchor=west] at (axis cs:5.35,21.2) {$y=4x$};
+\end{axis}
+\end{tikzpicture}"""
+
+
+def inegalite_fois_moins3():
+    """7201 Q6 : x < 4 donne -3x > -12 ; deux droites graduées, flèches x -> -3x qui se croisent."""
+    s = [r"\begin{tikzpicture}[x=0.82cm]"]
+    yh = 2.0
+    # droite du haut : valeurs de x, de -1 à 5 ; x < 4
+    s.append(r"\draw[bande,otGreen!85] (-1.45,%s) -- (4,%s);" % (f(yh), f(yh)))
+    s.append(r"\draw[axe] (-1.5,%s) -- (5.7,%s);" % (f(yh), f(yh)))
+    for t in range(-1, 6):
+        s.append(r"\draw[grad] (%d,%s) -- (%d,%s);" % (t, f(yh - .07), t, f(yh + .07)))
+        s.append(r"\node[gradTexte] at (%d,%s) {$%s$};" % (t, f(yh - .3), str(t) if t >= 0 else "-%d" % -t))
+    s.append(crochet(4, yh, +1))
+    s.append(r"\node[anchor=east,text=otGreenDark,font=\large] at (-1.75,%s) {$x<4$};" % f(yh))
+    # droite du bas : valeurs de -3x, de -15 à 3 (position p <-> valeur 3p - 12) ; -3x > -12
+    s.append(r"\draw[bande,otGreen!85] (0,0) -- (5.65,0);")
+    s.append(r"\draw[axe] (-1.5,0) -- (5.7,0);")
+    for p in range(-1, 6):
+        v = 3 * p - 12
+        s.append(r"\draw[grad] (%d,-.07) -- (%d,.07);" % (p, p))
+        s.append(r"\node[gradTexte] at (%d,-.3) {$%s$};" % (p, str(v) if v >= 0 else "-%d" % -v))
+    s.append(crochet(0, 0, -1))
+    s.append(r"\node[anchor=east,text=otGreenDark,font=\large] at (-1.75,0) {$-3x>-12$};")
+    # x = 1 donne -3 ; x = 4 donne -12 : les flèches se croisent, l'ordre est inversé
+    s.append(r"\draw[otOrange,line width=1pt,dash pattern=on 3.5pt off 2pt,-{Stealth[length=2.4mm]}] (1,1.36) -- (3,0.26);")
+    s.append(r"\draw[otOrange,line width=1pt,dash pattern=on 3.5pt off 2pt,-{Stealth[length=2.4mm]}] (4,1.36) -- (0,0.26);")
+    s.append(r"\node[anchor=west,text=otOrange!85!black,align=left] at (3.55,0.7) {$\times(-3)$ :\\l'ordre s'inverse};")
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+def cone_hauteur():
+    """7202 Q1 : cône de rayon r et de hauteur h ; génératrices tangentes à l'ellipse de base,
+    arc arrière, hauteur et rayon cachés en pointillés."""
+    a, b, H = 1.5, 0.42, 3.0
+    t0 = _m.degrees(_m.asin(b / H))          # points de tangence des génératrices
+    xt, yt = a * _m.cos(_m.radians(t0)), b * _m.sin(_m.radians(t0))
+    L = [r"\begin{tikzpicture}[line cap=round]"]
+    L.append(r"\fill[otSky] (%s,%s) -- (0,%s) -- (%s,%s) arc[start angle=%s,end angle=%s,x radius=%s,y radius=%s] -- cycle;"
+             % (f(-xt), f(yt), f(H), f(xt), f(yt), f(t0), f(-180 - t0), f(a), f(b)))
+    # arc arrière caché, puis arc avant visible
+    L.append(r"\draw[otNavy,line width=.8pt,dash pattern=on 3pt off 2.2pt] (%s,%s) arc[start angle=%s,end angle=%s,x radius=%s,y radius=%s];"
+             % (f(xt), f(yt), f(t0), f(180 - t0), f(a), f(b)))
+    L.append(r"\draw[geoTrait] (%s,%s) arc[start angle=%s,end angle=%s,x radius=%s,y radius=%s];"
+             % (f(-xt), f(yt), f(180 - t0), f(360 + t0), f(a), f(b)))
+    L.append(r"\draw[geoTrait] (%s,%s) -- (0,%s) -- (%s,%s);" % (f(-xt), f(yt), f(H), f(xt), f(yt)))
+    # hauteur et rayon (à l'intérieur du solide : pointillés)
+    L.append(r"\draw[otOrange!90!black,line width=1.2pt,dash pattern=on 3.5pt off 2.2pt] (0,%s) -- (0,0);" % f(H))
+    L.append(r"\draw[otGreenDark,line width=1.2pt,dash pattern=on 3.5pt off 2.2pt] (0,0) -- (%s,0);" % f(a))
+    L.append(r"\draw[otNavy,line width=.6pt] (0.2,0) -- (0.2,0.2) -- (0,0.2);")
+    L.append(r"\fill[otNavy] (0,0) circle (1.6pt); \fill[otNavy] (0,%s) circle (1.6pt);" % f(H))
+    L.append(r"\node[anchor=east,text=otOrange!85!black] at (-0.08,%s) {$h$};" % f(H * 0.42))
+    L.append(r"\node[anchor=south,text=otGreenDark] at (%s,0.03) {$r$};" % f(a * 0.42))
+    L.append(r"\node[anchor=west,text=otInk] at (2.3,2.15) {$V=\dfrac{1}{3}\pi r^2 h$};")
+    L.append(r"\node[anchor=west,text=otGreenDark] at (2.3,0.95) {$h=\dfrac{3V}{\pi r^2}$};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(L)
+
+
+TOLERE.update({
+    "ex_rectangle_disque": "longueurs L et ℓ sur leurs flèches de cote, fond blanc (usage normal d'une cote)",
+})
+FIGURES.update({
+    "ex_rectangle_disque": rectangle_disque(),
+    "ex_x2_4x_corrige": parabole_droite_4x(),
+    "ex_inegalite_moins3": inegalite_fois_moins3(),
+    "ex_cone_hauteur": cone_hauteur(),
+})

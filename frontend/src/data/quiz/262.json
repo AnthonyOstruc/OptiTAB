@@ -1,0 +1,429 @@
+{
+ "notion": 262,
+ "titre": "Multiples, diviseurs et partages",
+ "parties": [
+  "La division euclidienne",
+  "Multiples et diviseurs",
+  "Les critères de divisibilité",
+  "Les nombres premiers",
+  "Partages et regroupements"
+ ],
+ "quiz": [
+  {
+   "titre": "Division euclidienne, multiples et diviseurs",
+   "intro": "Écrire une division euclidienne, trouver un reste, reconnaître un multiple ou un diviseur, lister tous les diviseurs.",
+   "duree": 6,
+   "parties": [
+    "La division euclidienne",
+    "Multiples et diviseurs"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Des crayons dans des pots",
+     "partie": "La division euclidienne",
+     "enonce": "On range $59$ crayons dans des pots de $8$. Quelle égalité est la division euclidienne de $59$ par $8$ ?",
+     "choix": [
+      "$59 = 8 \\times 7 + 3$",
+      "$59 = 8 \\times 6 + 11$",
+      "$59 = 8 \\times 8 - 5$",
+      "$59 = 3 \\times 19 + 2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Remplir les pots** : $8 \\times 7 = 56$ crayons remplissent $7$ pots ; un $8^\\text{e}$ pot demanderait $64$ crayons (figure).\n2. **Le reste** : $59 - 56 = 3$ crayons restent, et $3 < 8$.\n3. **L’égalité** : $59 = 8 \\times 7 + 3$, avec un quotient $7$ et un reste $3$ plus petit que le diviseur $8$.\n\n::: resultat\n$59 = 8 \\times 7 + 3$\n:::\n\n::: attention Erreur fréquente\nChoisir $59 = 8 \\times 6 + 11$ : l’égalité est juste, mais avec $11$ crayons restants on peut encore remplir un pot ; le reste doit être plus petit que $8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/a1_corrige.png",
+      "w": 304,
+      "h": 158
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un diviseur",
+     "partie": "Multiples et diviseurs",
+     "enonce": "$6$ est un diviseur de $78$.",
+     "reponse": true,
+     "explication": "1. **La division** : on divise $78$ par $6$ (figure).\n2. **Le reste** : $78 = 6 \\times 13 + 0$ : le reste est nul.\n3. **La conclusion** : $78 = 6 \\times 13$, donc $6$ divise $78$ ($78$ est un multiple de $6$) : l’affirmation est vraie.\n\n::: resultat\nVrai : $78 = 6 \\times 13$.\n:::\n\n::: attention Erreur fréquente\nInverser les mots : $6$ est un **diviseur** de $78$, et c’est $78$ qui est un **multiple** de $6$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/a2_corrige.png",
+      "w": 239,
+      "h": 223
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le reste d’une division",
+     "partie": "La division euclidienne",
+     "enonce": "Quel est le reste de la division euclidienne de $317$ par $8$ ?",
+     "nature": "nombre",
+     "reponses": [
+      "5"
+     ],
+     "placeholder": "reste",
+     "explication": "1. **Poser la division** : dans $31$, il y a $3$ fois $8$ ($24$), reste $7$ ; on abaisse le $7$ : dans $77$, il y a $9$ fois $8$ ($72$), reste $5$ (figure).\n2. **Contrôler** : $8 \\times 39 + 5 = 312 + 5 = 317$.\n3. **Vérifier le reste** : $5 < 8$ : c’est bien la division euclidienne ; le quotient est $39$, le reste $5$.\n\n::: resultat\nLe reste est $5$ : $317 = 8 \\times 39 + 5$.\n:::\n\n::: attention Erreur fréquente\nDonner le quotient ($39$) au lieu du reste, ou poursuivre après la virgule ($39{,}625$) : la division euclidienne s’arrête aux unités.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/a3_corrige.png",
+      "w": 246,
+      "h": 226
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Tous les diviseurs de 40",
+     "partie": "Multiples et diviseurs",
+     "enonce": "Remettre dans l’ordre les étapes pour trouver tous les diviseurs de $40$.",
+     "etapes": [
+      "Tester $1$ et $2$ : $40 = 1 \\times 40$ et $40 = 2 \\times 20.$",
+      "Tester $3$, $4$ et $5$ : $3$ ne divise pas $40$, mais $40 = 4 \\times 10$ et $40 = 5 \\times 8.$",
+      "Tester $6$ et $7$ : ils ne divisent pas $40$ ; le suivant, $8$, figure déjà dans $5 \\times 8.$",
+      "Conclure : les diviseurs de $40$ sont $1$ ; $2$ ; $4$ ; $5$ ; $8$ ; $10$ ; $20$ ; $40.$"
+     ],
+     "explication": "1. **Tester dans l’ordre** : $1$, $2$, $3$… ; chaque diviseur trouvé donne une paire : $1 \\times 40$, $2 \\times 20$, $4 \\times 10$, $5 \\times 8$ (figure).\n2. **S’arrêter** : après $7$, on arrive à $8$, déjà dans la paire $5 \\times 8$ : les paires recommencent.\n3. **Lister** : $1$ ; $2$ ; $4$ ; $5$ ; $8$ ; $10$ ; $20$ ; $40$, soit $8$ diviseurs.\n\n::: resultat\nDiviseurs de $40$ : $1$ ; $2$ ; $4$ ; $5$ ; $8$ ; $10$ ; $20$ ; $40$.\n:::\n\n::: attention Erreur fréquente\nOublier le second nombre de chaque paire ($10$, $20$, $40$) : chaque produit donne deux diviseurs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/a4_corrige.png",
+      "w": 305,
+      "h": 222
+     }
+    },
+    {
+     "id": "a5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Multiple ou diviseur ?",
+     "partie": "Multiples et diviseurs",
+     "enonce": "On sait que $108 = 12 \\times 9$. Cocher toutes les affirmations justes.",
+     "choix": [
+      "$108$ est un multiple de $12$.",
+      "$12$ est un multiple de $108$.",
+      "$9$ est un diviseur de $108$.",
+      "$108$ est un diviseur de $216$.",
+      "$5$ est un diviseur de $108$."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Lire l’égalité** : $108 = 12 \\times 9$, donc $108$ est un multiple de $12$ et de $9$ ; $12$ et $9$ sont des diviseurs de $108$ (figure).\n2. **Le double** : $216 = 108 \\times 2$ : $216$ est un multiple de $108$, donc $108$ divise $216$ ; en revanche, $12$ est plus petit que $108$ et n’en est pas un multiple.\n3. **Le cas de 5** : $108$ se termine par $8$ : $108 = 5 \\times 21 + 3$, le reste n’est pas nul, $5$ ne divise pas $108$.\n\n::: resultat\nVraies : $108$ multiple de $12$ ; $9$ diviseur de $108$ ; $108$ diviseur de $216$.\n:::\n\n::: attention Erreur fréquente\nInverser les mots : dans $108 = 12 \\times 9$, le grand nombre $108$ est le **multiple**, les facteurs $12$ et $9$ sont les **diviseurs**.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/a5_corrige.png",
+      "w": 316,
+      "h": 188
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Critères, nombres premiers et partages",
+   "intro": "Utiliser les critères de divisibilité, reconnaître un nombre premier, partager sans reste.",
+   "duree": 6,
+   "parties": [
+    "Les critères de divisibilité",
+    "Les nombres premiers",
+    "Partages et regroupements"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "associer",
+     "niveau": "Découverte",
+     "theme": "Les critères de divisibilité",
+     "partie": "Les critères de divisibilité",
+     "enonce": "Associer chaque divisibilité au critère qui permet de la reconnaître.",
+     "gauche": [
+      "Divisible par $4$",
+      "Divisible par $9$",
+      "Divisible par $5$",
+      "Divisible par $10$"
+     ],
+     "droite": [
+      "Les deux derniers chiffres forment un multiple de $4$",
+      "La somme des chiffres est un multiple de $9$",
+      "Le chiffre des unités est $0$ ou $5$",
+      "Le chiffre des unités est $0$"
+     ],
+     "explication": "1. **Le dernier chiffre** : il suffit pour $5$ ($0$ ou $5$) et pour $10$ ($0$ seulement) (figure).\n2. **Les deux derniers chiffres** : pour $4$, on regarde le nombre qu’ils forment, par exemple $16$ dans $2\\,316$.\n3. **La somme des chiffres** : pour $9$ (comme pour $3$), on additionne tous les chiffres : $4 + 7 + 4 + 3 = 18$ pour $4\\,743$.\n\n::: resultat\nPar $4$ : les deux derniers chiffres ; par $9$ : la somme des chiffres ; par $5$ : unités $0$ ou $5$ ; par $10$ : unités $0$.\n:::\n\n::: attention Erreur fréquente\nJuger la divisibilité par $4$ sur le seul chiffre des unités : $34$ se termine par $4$ mais n’est pas divisible par $4$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/b1_corrige.png",
+      "w": 333,
+      "h": 238
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un nombre premier ?",
+     "partie": "Les nombres premiers",
+     "enonce": "$83$ est un nombre premier.",
+     "reponse": true,
+     "explication": "1. **La méthode** : $83$ est inférieur à $100$ ; on teste $2$, $3$, $5$ et $7$ (figure).\n2. **Les tests** : $83$ est impair ; $8 + 3 = 11$ n’est pas un multiple de $3$ ; il ne se termine ni par $0$ ni par $5$ ; $83 = 7 \\times 11 + 6$.\n3. **La conclusion** : aucun de ces nombres ne divise $83$ : ses seuls diviseurs sont $1$ et $83$, il est premier ; l’affirmation est vraie.\n\n::: resultat\nVrai : $83$ est premier.\n:::\n\n::: attention Erreur fréquente\nS’arrêter au premier test : un nombre impair n’est pas forcément premier ($81 = 9 \\times 9$) ; il faut tester aussi $3$, $5$ et $7$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/b2_corrige.png",
+      "w": 295,
+      "h": 209
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le chiffre manquant",
+     "partie": "Les critères de divisibilité",
+     "enonce": "Le nombre $52\\square6$ est divisible par $9$. Quel chiffre remplace le carré ?",
+     "nature": "nombre",
+     "reponses": [
+      "5"
+     ],
+     "placeholder": "chiffre",
+     "explication": "1. **Le critère de 9** : la somme des chiffres doit être un multiple de $9$ (figure).\n2. **La somme connue** : $5 + 2 + 6 = 13$ ; avec le chiffre manquant, la somme va de $13$ à $22$.\n3. **Le seul multiple de 9 possible** : $18$, donc le chiffre est $18 - 13 = 5$ : $5\\,256 = 9 \\times 584$.\n\n::: resultat\nLe chiffre est $5$ : $5\\,256$.\n:::\n\n::: attention Erreur fréquente\nRépondre $14$ (pour atteindre $27$) : un chiffre va de $0$ à $9$ ; seule la somme $18$ est possible.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/b3_corrige.png",
+      "w": 339,
+      "h": 170
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "L’intrus",
+     "partie": "Les nombres premiers",
+     "enonce": "Lequel de ces nombres n’est **pas** premier ?",
+     "choix": [
+      "$69$",
+      "$61$",
+      "$67$",
+      "$73$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le critère de 3** : $6 + 9 = 15$ est un multiple de $3$, donc $69 = 3 \\times 23$ : $69$ n’est pas premier (figure).\n2. **Les autres nombres** : $61$, $67$ et $73$ sont impairs, leur somme des chiffres ($7$, $13$, $10$) n’est pas un multiple de $3$, ils ne se terminent ni par $0$ ni par $5$.\n3. **Le test de 7** : $61 = 7 \\times 8 + 5$, $67 = 7 \\times 9 + 4$, $73 = 7 \\times 10 + 3$ : ils sont premiers.\n\n::: resultat\n$69 = 3 \\times 23$ n’est pas premier.\n:::\n\n::: attention Erreur fréquente\nCroire que tous ces nombres impairs sont premiers : on teste toujours $3$ avec la somme des chiffres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/b4_corrige.png",
+      "w": 300,
+      "h": 183
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les bouquets du fleuriste",
+     "partie": "Partages et regroupements",
+     "enonce": "Un fleuriste a $45$ tulipes et $75$ roses. Il veut faire des bouquets identiques en utilisant toutes les fleurs. Cocher toutes les affirmations justes.",
+     "choix": [
+      "Il peut faire $10$ bouquets.",
+      "Il peut faire $5$ bouquets.",
+      "Il peut faire au maximum $15$ bouquets.",
+      "Avec $5$ bouquets, chacun a $15$ tulipes et $9$ roses.",
+      "Avec $15$ bouquets, chacun a $3$ tulipes et $5$ roses."
+     ],
+     "bonnes": [
+      1,
+      2,
+      4
+     ],
+     "explication": "1. **Les diviseurs communs** : le nombre de bouquets doit diviser $45$ et $75$ : diviseurs communs $1$ ; $3$ ; $5$ ; $15$ (figure).\n2. **Les cas proposés** : $5$ convient ; $10$ ne divise pas $45$ ; le plus grand diviseur commun est $15$.\n3. **Les compositions** : avec $5$ bouquets, $45 \\div 5 = 9$ tulipes et $75 \\div 5 = 15$ roses (et non l’inverse) ; avec $15$ bouquets, $3$ tulipes et $5$ roses.\n\n::: resultat\nVraies : $5$ bouquets possibles ; au maximum $15$ ; avec $15$ bouquets, $3$ tulipes et $5$ roses.\n:::\n\n::: attention Erreur fréquente\nInverser les quantités dans un bouquet : on divise **chaque** quantité par le nombre de bouquets, les tulipes d’un côté, les roses de l’autre.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/b5_corrige.png",
+      "w": 338,
+      "h": 184
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : le tournoi de basket de Lina",
+   "intro": "Une épreuve en 8 questions : division euclidienne, multiples et diviseurs, critères de divisibilité, nombres premiers, partage sans reste et rendez-vous.",
+   "duree": 25,
+   "parties": [
+    "La division euclidienne",
+    "Multiples et diviseurs",
+    "Les critères de divisibilité",
+    "Les nombres premiers",
+    "Partages et regroupements"
+   ],
+   "contexte": "Le club de basket de Lina organise un tournoi (figure) : $154$ joueurs sont inscrits, $90$ bouteilles d’eau et $132$ barres de céréales sont à répartir, et les premiers matchs commencent à $14$ h sur deux terrains, A et B.",
+   "contexte_figure": {
+    "src": "/quiz/262/x_contexte.png",
+    "w": 342,
+    "h": 174
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Former les équipes",
+     "partie": "La division euclidienne",
+     "enonce": "Les $154$ joueurs forment des équipes de $5$. Quelle égalité est la division euclidienne de $154$ par $5$ ?",
+     "choix": [
+      "$154 = 5 \\times 30 + 4$",
+      "$154 = 5 \\times 29 + 9$",
+      "$154 = 5 \\times 31 - 1$",
+      "$154 = 4 \\times 38 + 2$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le quotient** : $5 \\times 30 = 150 \\leqslant 154 < 155$ $= 5 \\times 31$, donc $q = 30$ (figure).\n2. **Le reste** : $r = 154 - 150 = 4$, et $4 < 5$ : on ne peut plus former d’équipe complète.\n3. **L’égalité** : $154 = 5 \\times 30 + 4$ : $30$ équipes complètes et $4$ joueurs restants.\n\n::: resultat\n$154 = 5 \\times 30 + 4$\n:::\n\n::: attention Erreur fréquente\nGarder $154 = 5 \\times 29 + 9$ : l’égalité est juste, mais le reste $9$ dépasse $5$ ; on peut encore former une équipe.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x1_corrige.png",
+      "w": 297,
+      "h": 226
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Des équipes de 8 ?",
+     "partie": "Multiples et diviseurs",
+     "enonce": "$154$ est un multiple de $8$ : on pourrait former des équipes de $8$ joueurs sans laisser personne.",
+     "reponse": false,
+     "explication": "1. **La division par 8** : on cherche le reste de la division euclidienne de $154$ par $8$ (figure).\n2. **Le calcul** : $154 = 8 \\times 19 + 2$, avec $2 < 8$ : le reste n’est pas nul.\n3. **La conclusion** : $154$ n’est pas un multiple de $8$ ; $2$ joueurs resteraient sans équipe : l’affirmation est fausse.\n\n::: resultat\nFaux : $154 = 8 \\times 19 + 2$, le reste vaut $2$.\n:::\n\n::: attention Erreur fréquente\nConclure trop vite parce que $154$ est pair : être divisible par $2$ ne suffit pas pour être divisible par $8$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x2_corrige.png",
+      "w": 341,
+      "h": 226
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Les bouteilles en rectangle",
+     "partie": "Multiples et diviseurs",
+     "enonce": "Pour ranger les $90$ bouteilles en rectangle complet (rangées toutes égales), Lina cherche tous les diviseurs de $90$. Combien en trouve-t-elle ?",
+     "nature": "nombre",
+     "reponses": [
+      "12"
+     ],
+     "placeholder": "nombre de diviseurs",
+     "explication": "1. **Les produits par paires** : $90 = 1 \\times 90 = 2 \\times 45 = 3 \\times 30$ $= 5 \\times 18 = 6 \\times 15 = 9 \\times 10$ (figure).\n2. **Les tests** : $4$, $7$ et $8$ ne divisent pas $90$ ; après $9$, on retrouverait $10 \\times 9$ : les paires recommencent, on s’arrête.\n3. **Le compte** : $6$ paires de deux nombres différents, soit $12$ diviseurs : $1$ ; $2$ ; $3$ ; $5$ ; $6$ ; $9$ ; $10$ ; $15$ ; $18$ ; $30$ ; $45$ ; $90$.\n\n::: resultat\n$12$ diviseurs.\n:::\n\n::: attention Erreur fréquente\nCompter les paires ($6$) au lieu des diviseurs : chaque paire apporte deux diviseurs.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x3_corrige.png",
+      "w": 332,
+      "h": 150
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Les barres de céréales",
+     "partie": "Les critères de divisibilité",
+     "enonce": "Par lequel de ces nombres $132$ est-il divisible ?",
+     "choix": [
+      "$4$",
+      "$5$",
+      "$9$",
+      "$10$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le chiffre des unités** : c’est $2$, ni $0$ ni $5$ : $132$ n’est divisible ni par $5$ ni par $10$ (figure).\n2. **Les deux derniers chiffres** : $32 = 4 \\times 8$ : $132$ est divisible par $4$.\n3. **La somme des chiffres** : $1 + 3 + 2 = 6$, pas un multiple de $9$ : $132$ n’est pas divisible par $9$.\n\n::: resultat\nPar $4$ : $132 = 4 \\times 33$.\n:::\n\n::: attention Erreur fréquente\nTester $4$ sur le seul chiffre des unités ($2$) : le critère porte sur le nombre formé par les deux derniers chiffres.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x4_corrige.png",
+      "w": 212,
+      "h": 175
+     }
+    },
+    {
+     "id": "x5",
+     "type": "vf",
+     "niveau": "Entraînement",
+     "theme": "Le maillot de Lina",
+     "partie": "Les nombres premiers",
+     "enonce": "Le numéro du maillot de Lina, $39$, est un nombre premier.",
+     "reponse": false,
+     "explication": "1. **La définition** : un nombre premier a exactement deux diviseurs, $1$ et lui-même (figure).\n2. **Le critère de 3** : $3 + 9 = 12$ est un multiple de $3$, donc $3$ divise $39$ : $39 = 3 \\times 13$.\n3. **La conclusion** : $39$ a quatre diviseurs, $1$ ; $3$ ; $13$ ; $39$ : il n’est pas premier ; l’affirmation est fausse.\n\n::: resultat\nFaux : $39 = 3 \\times 13$.\n:::\n\n::: attention Erreur fréquente\nCroire qu’un nombre impair est premier : $39$ est impair mais divisible par $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x5_corrige.png",
+      "w": 330,
+      "h": 180
+     }
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Les dossards de l’équipe",
+     "partie": "Les nombres premiers",
+     "enonce": "Dans l’équipe de Lina, les dossards portent les numéros $1$, $33$, $53$ et $65$. Cocher toutes les affirmations vraies.",
+     "choix": [
+      "Le dossard $1$ est un nombre premier.",
+      "Le dossard $53$ est un nombre premier.",
+      "Le dossard $33$ est un nombre premier.",
+      "Un nombre premier autre que $2$ est toujours impair.",
+      "$65 = 5 \\times 13$, donc $65$ n’est pas premier."
+     ],
+     "bonnes": [
+      1,
+      3,
+      4
+     ],
+     "explication": "1. **Le cas de 1** : $1$ n’a qu’un seul diviseur, lui-même : il n’est pas premier (figure).\n2. **Les autres dossards** : $33 = 3 \\times 11$ et $65 = 5 \\times 13$ ne sont pas premiers ; $53$ n’est divisible ni par $2$, ni par $3$, ni par $5$, ni par $7$ : il est premier.\n3. **Les nombres pairs** : un nombre pair plus grand que $2$ est divisible par $2$, donc n’est pas premier : tout nombre premier autre que $2$ est impair.\n\n::: resultat\nVraies : $53$ est premier ; un premier autre que $2$ est impair ; $65 = 5 \\times 13$ n’est pas premier.\n:::\n\n::: attention Erreur fréquente\nCompter $1$ parmi les nombres premiers : il faut **exactement deux** diviseurs, et $1$ n’en a qu’un.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x6_corrige.png",
+      "w": 328,
+      "h": 186
+     }
+    },
+    {
+     "id": "x7",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Des sacs identiques",
+     "partie": "Partages et regroupements",
+     "enonce": "Lina veut répartir les $90$ bouteilles et les $132$ barres dans des sacs identiques, en utilisant tout. Quel est le plus grand nombre de sacs possible ?",
+     "choix": [
+      "$6$ sacs",
+      "$3$ sacs",
+      "$12$ sacs",
+      "$18$ sacs"
+     ],
+     "bonne": 0,
+     "explication": "1. **La condition** : le nombre de sacs doit diviser $90$ **et** $132$ : on cherche les diviseurs communs (figure).\n2. **Les diviseurs communs** : ceux de $90$ et de $132$ ont en commun $1$ ; $2$ ; $3$ ; $6$ ; $12$ divise $132$ mais pas $90$, et $18$ divise $90$ mais pas $132$.\n3. **Le maximum** : $6$ sacs, chacun avec $90 \\div 6 = 15$ bouteilles et $132 \\div 6 = 22$ barres.\n\n::: resultat\n$6$ sacs de $15$ bouteilles et $22$ barres.\n:::\n\n::: attention Erreur fréquente\nNe tester qu’un des deux nombres : $12$ divise $132$, mais $90 = 12 \\times 7 + 6$ : il resterait $6$ bouteilles.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x7_corrige.png",
+      "w": 292,
+      "h": 257
+     }
+    },
+    {
+     "id": "x8",
+     "type": "saisie",
+     "niveau": "Approfondissement",
+     "theme": "Les coups d’envoi",
+     "partie": "Partages et regroupements",
+     "enonce": "Sur le terrain A, un nouveau match commence toutes les $12$ min ; sur le terrain B, toutes les $18$ min. Les deux premiers matchs commencent ensemble à $14$ h. Au bout de combien de minutes deux matchs recommenceront-ils ensemble pour la première fois ?",
+     "nature": "nombre",
+     "reponses": [
+      "36"
+     ],
+     "placeholder": "durée en minutes",
+     "explication": "1. **Les multiples** : terrain A, $12$ ; $24$ ; $36$ ; $48$… ; terrain B, $18$ ; $36$ ; $54$… minutes après $14$ h (figure).\n2. **Le premier multiple commun** : $36$ est le plus petit nombre (non nul) qui est à la fois dans les deux listes.\n3. **L’heure** : les coups d’envoi coïncident de nouveau au bout de $36$ min, à $14$ h $36$, puis toutes les $36$ min.\n\n::: resultat\nAu bout de $36$ min (à $14$ h $36$).\n:::\n\n::: attention Erreur fréquente\nAdditionner les durées ($12 + 18 = 30$) : $30$ n’est un multiple ni de $12$ ni de $18$ ; un rendez-vous demande un multiple commun.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/262/x8_corrige.png",
+      "w": 346,
+      "h": 196
+     },
+     "clavier": "simple"
+    }
+   ]
+  }
+ ]
+}

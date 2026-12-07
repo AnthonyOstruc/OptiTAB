@@ -1,0 +1,148 @@
+[
+{
+ "model": "curriculum.exercice",
+ "pk": 6624,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-23T14:11:24.735Z",
+  "date_modification": "2026-11-23T14:11:24.735Z",
+  "titre": "Type examen - Le thermomètre d’une serre",
+  "contenu": "<!-- optitab:1 -->\n**Durée conseillée : 25 minutes. Barème : 10 points.**\n\n**Document.** Dans une serre, une thermistance CTN est reliée à un microcontrôleur qui commande le chauffage : il l’allume si la température est inférieure à $15$ °C. Pour tester le système, on mesure l’intensité qui traverse la thermistance et la tension à ses bornes ; on dispose aussi de sa courbe d’étalonnage.\n\n[IMAGE_1]\n\n[IMAGE_2]\n\n1. (2 points) Quel appareil mesure l’intensité, lequel mesure la tension ? Comment sont-ils branchés ?\n2. (2 points) Calculer la résistance de la thermistance.\n3. (2 points) En déduire la température de la serre.\n4. (2 points) Le chauffage s’allume-t-il ? Décrire le raisonnement du microcontrôleur.\n5. (2 points) Plus tard, on mesure $U = 1{,}1$ V et $I = 0{,}50$ mA. Que fait alors le chauffage ?",
+  "difficulty": "hard",
+  "notion": 515,
+  "question": "<!-- optitab:1 -->\n**Durée conseillée : 25 minutes. Barème : 10 points.**\n\n**Document.** Dans une serre, une thermistance CTN est reliée à un microcontrôleur qui commande le chauffage : il l’allume si la température est inférieure à $15$ °C. Pour tester le système, on mesure l’intensité qui traverse la thermistance et la tension à ses bornes ; on dispose aussi de sa courbe d’étalonnage.\n\n[IMAGE_1]\n\n[IMAGE_2]\n\n1. (2 points) Quel appareil mesure l’intensité, lequel mesure la tension ? Comment sont-ils branchés ?\n2. (2 points) Calculer la résistance de la thermistance.\n3. (2 points) En déduire la température de la serre.\n4. (2 points) Le chauffage s’allume-t-il ? Décrire le raisonnement du microcontrôleur.\n5. (2 points) Plus tard, on mesure $U = 1{,}1$ V et $I = 0{,}50$ mA. Que fait alors le chauffage ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. A en série ($0{,}60$ mA) ; V en dérivation ($2{,}4$ V).\n2. $R = 4{,}0$ k$\\Omega$.\n3. Environ $12$ °C.\n4. Oui : $12$ °C $< 15$ °C.\n5. $R = 2{,}2$ k$\\Omega$, $25$ °C : chauffage éteint.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : Les appareils\n\n::: methode\nAmpèremètre en série, voltmètre en dérivation.\n:::\n\n::: etape L’ampèremètre\nL’ampèremètre A, sur le fil du haut, est en série avec la thermistance : il mesure l’intensité qui la traverse, $0{,}60$ mA.\n:::\n\n::: etape Le voltmètre\nLe voltmètre V est branché aux bornes de la thermistance, en dérivation : il mesure la tension à ses bornes, $2{,}4$ V.\n:::\n\n::: resultat\nA, en série, mesure $I = 0{,}60$ mA ; V, en dérivation, mesure $U = 2{,}4$ V.\n:::\n\n::: attention Erreur fréquente\nInverser les rôles : un ampèremètre en dérivation provoquerait un court-circuit.\n:::\n\n## Question 2 : La résistance\n\n::: methode\nPour la thermistance, à cet instant, $R = \\dfrac{U}{I}$ avec $I$ en ampères.\n:::\n\n::: etape Conversion\n$I = 0{,}60$ mA $= 0{,}000\\,60$ A.\n:::\n\n::: etape Calcul\n$R = \\dfrac{2{,}4}{0{,}000\\,60} = 4\\,000$ $\\Omega$ $= 4{,}0$ k$\\Omega$.\n:::\n\n::: resultat\n$R = 4{,}0$ k$\\Omega$.\n:::\n\n::: attention Erreur fréquente\nCalculer $\\dfrac{2{,}4}{0{,}60} = 4{,}0$ $\\Omega$ : il manque la conversion des milliampères.\n:::\n\n## Question 3 : La température\n\n::: methode\nOn lit la courbe d’étalonnage : résistance sur l’axe vertical, température sur l’axe horizontal.\n:::\n\n::: etape Lecture\nOn part de $4{,}0$ k$\\Omega$, on rejoint la courbe horizontalement, puis on descend sur l’axe des températures.\n:::\n\n::: etape Valeur\nOn lit environ $12$ °C, entre les points mesurés à $10$ °C ($4{,}4$ k$\\Omega$) et à $15$ °C ($3{,}5$ k$\\Omega$).\n:::\n\n[IMAGE_3]\n\n::: resultat\nLa serre est à environ $12$ °C.\n:::\n\n::: attention Erreur fréquente\nLire la courbe dans le mauvais sens et chercher $4{,}0$ sur l’axe des températures.\n:::\n\n## Question 4 : Le chauffage\n\n::: methode\nLe programme compare la température calculée à la consigne de $15$ °C.\n:::\n\n::: etape Comparaison\n$12$ °C $< 15$ °C : la serre est trop froide.\n:::\n\n::: etape Décision\nLa condition « température inférieure à $15$ °C » est vraie : le microcontrôleur allume le chauffage.\n:::\n\n[IMAGE_4]\n\n::: resultat\nOui, le chauffage s’allume : mesure de $R$, conversion en température ($12$ °C), comparaison à $15$ °C, action.\n:::\n\n::: attention Erreur fréquente\nComparer directement $4{,}0$ k$\\Omega$ à $15$ °C : on ne compare que des grandeurs de même nature.\n:::\n\n## Question 5 : Plus tard\n\n::: methode\nMême démarche : calcul de $R$, lecture de la température, comparaison.\n:::\n\n::: etape Résistance\n$R = \\dfrac{1{,}1}{0{,}000\\,50} = 2\\,200$ $\\Omega$ $= 2{,}2$ k$\\Omega$.\n:::\n\n::: etape Température et décision\nSur la courbe, $2{,}2$ k$\\Omega$ correspond à $25$ °C, au-dessus de $15$ °C : la condition est fausse.\n:::\n\n[IMAGE_5]\n\n::: resultat\nLa serre est à $25$ °C : le chauffage est éteint.\n:::\n\n::: attention Erreur fréquente\nConclure que la température a baissé parce que la résistance a diminué : pour une CTN, une résistance plus faible signifie une température plus élevée.\n:::\n\n::: retenir\n- $R = \\dfrac{U}{I}$, intensité en ampères.\n- Courbe d’étalonnage : de la résistance à la température.\n- Le microcontrôleur compare et décide ; CTN : $R$ diminue quand $\\theta$ augmente.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exercice",
+ "pk": 6617,
+ "fields": {
+  "est_actif": true,
+  "date_creation": "2026-11-23T14:11:21.086Z",
+  "date_modification": "2026-11-23T14:11:21.087Z",
+  "titre": "Entraînement - Utiliser la loi d’Ohm",
+  "contenu": "<!-- optitab:1 -->\nUn conducteur ohmique porte l’indication $R = 470$ $\\Omega$. On le branche sur un générateur réglable, avec un ampèremètre et un voltmètre ; pour un premier réglage, on lit $7{,}0$ mA et $3{,}3$ V.\n\n[IMAGE_1]\n\n1. Énoncer la loi d’Ohm en précisant les unités.\n2. Calculer la tension à ses bornes quand il est traversé par un courant de $12$ mA.\n3. Calculer l’intensité qui le traverse quand la tension à ses bornes vaut $9{,}0$ V.\n4. La mesure du schéma est-elle compatible avec l’indication $470$ $\\Omega$ ?\n5. Les trois couples $(I ; U)$ des questions 2, 3 et 4 sont-ils sur une même droite ? Laquelle ?",
+  "difficulty": "medium",
+  "notion": 515,
+  "question": "<!-- optitab:1 -->\nUn conducteur ohmique porte l’indication $R = 470$ $\\Omega$. On le branche sur un générateur réglable, avec un ampèremètre et un voltmètre ; pour un premier réglage, on lit $7{,}0$ mA et $3{,}3$ V.\n\n[IMAGE_1]\n\n1. Énoncer la loi d’Ohm en précisant les unités.\n2. Calculer la tension à ses bornes quand il est traversé par un courant de $12$ mA.\n3. Calculer l’intensité qui le traverse quand la tension à ses bornes vaut $9{,}0$ V.\n4. La mesure du schéma est-elle compatible avec l’indication $470$ $\\Omega$ ?\n5. Les trois couples $(I ; U)$ des questions 2, 3 et 4 sont-ils sur une même droite ? Laquelle ?",
+  "reponse_correcte": "<!-- optitab:1 -->\n1. $U = R \\times I$ ($U$ en V, $I$ en A, $R$ en $\\Omega$).\n2. $U \\approx 5{,}6$ V.\n3. $I \\approx 19$ mA.\n4. $R \\approx 471$ $\\Omega$ : compatible.\n5. Oui, sur la droite $U = 470 \\times I$.",
+  "etapes": "<!-- optitab:1 -->\n## Question 1 : La loi d’Ohm\n\n::: methode\nOn écrit la relation et on précise l’unité de chaque grandeur.\n:::\n\n::: etape La relation\nPour un conducteur ohmique, la tension est proportionnelle à l’intensité : $U = R \\times I$.\n:::\n\n::: etape Les unités\n$U$ en volts (V), $I$ en ampères (A), $R$ en ohms ($\\Omega$).\n:::\n\n::: resultat\n$U = R \\times I$, avec $U$ en V, $I$ en A et $R$ en $\\Omega$.\n:::\n\n::: attention Erreur fréquente\nOublier que l’intensité doit être en ampères : avec des milliampères, le résultat est mille fois trop grand.\n:::\n\n## Question 2 : La tension pour $12$ mA\n\n::: methode\nOn convertit l’intensité en ampères, puis on applique $U = R \\times I$.\n:::\n\n::: etape Conversion\n$I = 12$ mA $= 0{,}012$ A.\n:::\n\n::: etape Calcul\n$U = 470 \\times 0{,}012 = 5{,}64$ V.\n:::\n\n::: resultat\n$U \\approx 5{,}6$ V.\n:::\n\n::: attention Erreur fréquente\nCalculer $470 \\times 12 = 5\\,640$ V : une tension absurde pour un circuit de lycée, signe d’un oubli de conversion.\n:::\n\n## Question 3 : L’intensité pour $9{,}0$ V\n\n::: methode\nOn isole $I$ : $I = \\dfrac{U}{R}$.\n:::\n\n::: etape Calcul\n$I = \\dfrac{9{,}0}{470} \\approx 0{,}019\\,1$ A.\n:::\n\n::: etape Conversion\n$0{,}019\\,1$ A $= 19{,}1$ mA, soit environ $19$ mA.\n:::\n\n::: resultat\n$I \\approx 19$ mA.\n:::\n\n::: attention Erreur fréquente\nÉcrire $I = R \\times U$ ou $I = \\dfrac{R}{U}$ : on vérifie toujours en remplaçant dans $U = R \\times I$.\n:::\n\n## Question 4 : Vérifier la mesure\n\n::: methode\nOn calcule $R = \\dfrac{U}{I}$ avec les valeurs mesurées et on compare à l’indication.\n:::\n\n::: etape Conversion\n$I = 7{,}0$ mA $= 0{,}007\\,0$ A ; $U = 3{,}3$ V.\n:::\n\n::: etape Calcul\n$R = \\dfrac{3{,}3}{0{,}007\\,0} \\approx 471$ $\\Omega$.\n:::\n\n::: resultat\nOn trouve environ $471$ $\\Omega$, très proche de $470$ $\\Omega$ : la mesure est compatible avec l’indication.\n:::\n\n::: attention Erreur fréquente\nExiger une égalité parfaite : les appareils de mesure et la fabrication du composant ont toujours une petite incertitude.\n:::\n\n## Question 5 : Une seule droite\n\n::: methode\nLa caractéristique d’un conducteur ohmique est une droite passant par l’origine, de coefficient directeur $R$.\n:::\n\n::: etape Les trois points\n$(12$ mA $; 5{,}6$ V$)$, $(19$ mA $; 9{,}0$ V$)$ et $(7{,}0$ mA $; 3{,}3$ V$)$ vérifient tous $U = 470 \\times I$.\n:::\n\n::: etape La droite\nIls sont donc alignés sur la droite d’équation $U = 470 \\times I$, qui passe par l’origine : c’est la caractéristique du conducteur ohmique.\n:::\n\n[IMAGE_2]\n\n::: resultat\nOui : les trois points sont sur la caractéristique $U = 470 \\times I$, droite passant par l’origine.\n:::\n\n::: attention Erreur fréquente\nPenser qu’une droite qui ne passe pas par l’origine traduit aussi la loi d’Ohm : la proportionnalité exige que $U = 0$ quand $I = 0$.\n:::\n\n::: retenir\n- Loi d’Ohm : $U = R \\times I$ ($U$ en V, $I$ en A, $R$ en $\\Omega$).\n- $I = \\dfrac{U}{R}$ et $R = \\dfrac{U}{I}$.\n- Toujours convertir les mA en A.\n:::",
+  "access_scope": "paid"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10131,
+ "fields": {
+  "exercice": 6624,
+  "image": "exercice_images/v1_n515_ex6624_1_en12_montage.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Thermistance CTN alimentée par un générateur, avec un ampèremètre en série qui indique 0,60 mA et un voltmètre en dérivation qui indique 2,4 V",
+  "title_text": "",
+  "width": 322,
+  "height": 175,
+  "date_creation": "2026-11-23T14:11:24.893Z",
+  "date_modification": "2026-11-27T11:39:10.090Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10132,
+ "fields": {
+  "exercice": 6624,
+  "image": "exercice_images/v1_n515_ex6624_2_en12_courbe.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Courbe d’étalonnage de la thermistance de la serre : la résistance diminue de 7,3 kiloohms à 0 °C à 1,2 kiloohm à 40 °C",
+  "title_text": "",
+  "width": 346,
+  "height": 290,
+  "date_creation": "2026-11-23T14:11:25.050Z",
+  "date_modification": "2026-11-27T11:39:10.250Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10133,
+ "fields": {
+  "exercice": 6624,
+  "image": "exercice_images/v1_n515_ex6624_3_ex12_cor.png",
+  "position": 3,
+  "legende": null,
+  "alt_text": "Lecture sur la courbe : une résistance de 4,0 kiloohms correspond à environ 12 °C",
+  "title_text": "",
+  "width": 346,
+  "height": 290,
+  "date_creation": "2026-11-23T14:11:25.203Z",
+  "date_modification": "2026-11-27T11:39:10.409Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10134,
+ "fields": {
+  "exercice": 6624,
+  "image": "exercice_images/v1_n515_ex6624_4_ex12_cor2.png",
+  "position": 4,
+  "legende": null,
+  "alt_text": "Décision du microcontrôleur : la température de 12 °C est inférieure à la consigne de 15 °C, le chauffage est allumé",
+  "title_text": "",
+  "width": 248,
+  "height": 266,
+  "date_creation": "2026-11-23T14:11:25.366Z",
+  "date_modification": "2026-11-27T11:39:10.563Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10135,
+ "fields": {
+  "exercice": 6624,
+  "image": "exercice_images/v1_n515_ex6624_5_ex12_cor3.png",
+  "position": 5,
+  "legende": null,
+  "alt_text": "Lecture sur la courbe : une résistance de 2,2 kiloohms correspond à 25 °C, le chauffage est éteint",
+  "title_text": "",
+  "width": 346,
+  "height": 290,
+  "date_creation": "2026-11-23T14:11:25.525Z",
+  "date_modification": "2026-11-27T11:39:10.723Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10109,
+ "fields": {
+  "exercice": 6617,
+  "image": "exercice_images/v1_n515_ex6617_1_en5_circuit.png",
+  "position": 1,
+  "legende": null,
+  "alt_text": "Conducteur ohmique de 470 ohms avec un ampèremètre qui indique 7,0 mA et un voltmètre qui indique 3,3 V",
+  "title_text": "",
+  "width": 322,
+  "height": 175,
+  "date_creation": "2026-11-23T14:11:21.237Z",
+  "date_modification": "2026-11-27T11:39:08.305Z"
+ }
+},
+{
+ "model": "curriculum.exerciceimage",
+ "pk": 10110,
+ "fields": {
+  "exercice": 6617,
+  "image": "exercice_images/v1_n515_ex6617_2_ex5_cor.png",
+  "position": 2,
+  "legende": null,
+  "alt_text": "Caractéristique U égale 470 fois I : les points à 12 mA, 19 mA et 7,0 mA sont sur la même droite passant par l’origine",
+  "title_text": "",
+  "width": 402,
+  "height": 317,
+  "date_creation": "2026-11-23T14:11:21.395Z",
+  "date_modification": "2026-11-27T11:39:08.473Z"
+ }
+}
+]

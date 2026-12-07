@@ -39,18 +39,18 @@ _LISTE = [
         "partie": _P[0],
         "enonce": r"Les quatre bandes ont la même longueur. Sur quelle bande la partie coloriée représente-t-elle $\dfrac{1}{4}$ de la bande ?",
         "figure": "u1_enonce",
-        "choix": [r"La bande B", r"La bande A", r"La bande C", r"La bande D"],
+        "choix": [r"La bande F", r"La bande E", r"La bande G", r"La bande H"],
         "bonne": 0,
-        "explication": r"""1. **Des parts égales** : la bande A a $4$ morceaux de longueurs différentes : ce ne sont pas des quarts (figure).
-2. **Le dénominateur** : les bandes B et D ont $4$ parts égales ; la bande C en a $5$, ce sont des cinquièmes.
-3. **Le numérateur** : la bande B a $1$ part coloriée sur $4$ ; la bande D en a $3$, soit $\dfrac{3}{4}$.
+        "explication": r"""1. **Des parts égales** : la bande E a $4$ morceaux de longueurs différentes : ce ne sont pas des quarts (figure).
+2. **Le dénominateur** : les bandes F et H ont $4$ parts égales ; la bande G en a $5$, ce sont des cinquièmes.
+3. **Le numérateur** : la bande F a $1$ part coloriée sur $4$ ; la bande H en a $3$, soit $\dfrac{3}{4}$.
 
 ::: resultat
-La bande B : $1$ part coloriée sur $4$ parts égales.
+La bande F : $1$ part coloriée sur $4$ parts égales.
 :::
 
 ::: attention Erreur fréquente
-Compter les morceaux sans vérifier qu'ils sont égaux : la bande A a $4$ morceaux, mais pas $4$ quarts.
+Compter les morceaux sans vérifier qu'ils sont égaux : la bande E a $4$ morceaux, mais pas $4$ quarts.
 :::""",
         "figure_corrige": "u1_corrige",
     },

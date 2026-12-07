@@ -2041,7 +2041,7 @@ def premieres(k_, fill):
 
 # ---------------------------------------------------------------- u1 : quelle bande montre un quart ?
 U1_L, U1_H, U1_P = 4.8, .4, .74
-U1_A = [.14, .4, .28, .18]           # morceaux de la bande A (fractions de la longueur), le morceau 1 colorié
+U1_A = [.14, .4, .28, .18]           # morceaux de la bande E (fractions de la longueur), le morceau 1 colorié
 
 
 def fig_u1(corr):
@@ -2053,8 +2053,8 @@ def fig_u1(corr):
     s += bande(nom, 0, -p, L, h, 4, premieres(1, FILL_V if corr else FILL_N))
     s += bande(nom, 0, -2 * p, L, h, 5, premieres(1, FILL_N))
     s += bande(nom, 0, -3 * p, L, h, 4, premieres(3, FILL_N))
-    for i, t_ in enumerate("ABCD"):
-        s.append(g_(0, -i * p + h / 2, r"\strut " + t_, V6 if (corr and t_ == "B") else "otNavy"))
+    for i, t_ in enumerate("EFGH"):
+        s.append(g_(0, -i * p + h / 2, r"\strut " + t_, V6 if (corr and t_ == "F") else "otNavy"))
     if corr:
         s.append(d_(L, h / 2, r"inégales", O6))
         s.append(d_(L, -p + h / 2, fr_(1, 4), V6))

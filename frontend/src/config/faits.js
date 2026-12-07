@@ -2,7 +2,7 @@
 // Source unique des chiffres et des prix affichés sur tout le site (relevé de la base).
 // Mise à jour : backend\venv\Scripts\python.exe frontend\scripts\faits\actualiser_faits.py
 export const FAITS = {
-  "releve": "2026-12-02 09:12",
+  "releve": "2026-12-07 10:07",
   "classes": {
     "maths": {
       "1ère": {
@@ -11,15 +11,15 @@ export const FAITS = {
       },
       "2nde": {
         "chapitres": 16,
-        "exercices": 209
+        "exercices": 160
       },
       "3ème": {
         "chapitres": 19,
-        "exercices": 344
+        "exercices": 190
       },
       "4ème": {
         "chapitres": 18,
-        "exercices": 298
+        "exercices": 180
       },
       "5ème": {
         "chapitres": 20,
@@ -61,11 +61,11 @@ export const FAITS = {
       },
       "2nde": {
         "chapitres": 18,
-        "exercices": 216
+        "exercices": 180
       },
       "3ème": {
         "chapitres": 17,
-        "exercices": 204
+        "exercices": 170
       },
       "4ème": {
         "chapitres": 15,

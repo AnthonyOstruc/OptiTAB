@@ -9,6 +9,10 @@ Titre: Échantillonnage
 - Lire et écrire en Python une fonction de simulation.
 :::
 
+::: remarque Programme de Seconde 2026 : un chapitre d’approfondissement
+Depuis la rentrée 2026, la partie « Échantillonnage » ne figure plus au programme de Seconde. Ce chapitre est gardé comme **approfondissement** : il prolonge le chapitre de probabilités, entraîne à la simulation en Python et prépare l’étude des lois de probabilité et de l’estimation en Première et en Terminale.
+:::
+
 ## I. Échantillon et fréquence
 
 On s’intéresse à une expérience aléatoire à **deux issues** : « succès » (de probabilité $p$) et « échec » (de probabilité $1 - p$).
@@ -34,6 +38,18 @@ Deux échantillons de même taille donnent en général des fréquences différe
 La fréquence $f$ est **observée** : elle change d’un échantillon à l’autre. La probabilité $p$ est **théorique** : elle est fixe. Ne pas confondre les deux.
 :::
 
+::: methode Calculer une fréquence
+1. Identifier la **taille** $n$ de l’échantillon (le nombre total d’observations) et le **nombre de succès** $k$.
+2. Calculer $f = \frac{k}{n}$ : c’est un nombre entre $0$ et $1$, que l’on peut écrire en pourcentage.
+3. Dans l’autre sens, si l’on connaît $f$ et $n$, le nombre de succès est $k = f \times n$.
+
+Exemple : $72$ élèves sur $200$ viennent en bus, donc $f = \frac{72}{200} = 0{,}36$, soit $36\,\%$.
+:::
+
+::: exemple La fluctuation entre deux échantillons
+Deux élèves lancent chacun une pièce équilibrée $20$ fois. Le premier obtient $11$ « pile » ($f = 0{,}55$), le second $8$ « pile » ($f = 0{,}4$). Les deux fréquences sont différentes, alors que la probabilité est la même : c’est la fluctuation d’échantillonnage, d’autant plus forte que l’échantillon est petit.
+:::
+
 ## II. Loi des grands nombres
 
 ::: propriete Loi des grands nombres (admise)
@@ -50,6 +66,10 @@ Quand $p$ est inconnue (punaise qui retombe pointe en haut, dé truqué…), on 
 
 ::: attention
 Les lancers sont indépendants : après cinq « pile » de suite, « face » n’est pas plus probable. La loi des grands nombres ne « compense » pas les résultats passés ; elle décrit seulement ce qui se passe quand $n$ devient grand.
+:::
+
+::: exemple La punaise
+On lance une punaise $10\,000$ fois. Après $10$ lancers, la fréquence de « pointe en haut » vaut $0{,}9$ ; après $100$ lancers, $0{,}66$ ; après $1\,000$, $0{,}642$ ; après $10\,000$, $0{,}620$. Les premières fréquences varient beaucoup, puis elles se stabilisent : on estime la probabilité à environ $0{,}62$.
 :::
 
 ## III. Écart entre fréquence et probabilité
@@ -97,6 +117,14 @@ Comme $0{,}056 \gt 0{,}033$, on peut douter que le dé soit équilibré.
 Ce n’est jamais une certitude. Même avec un dé équilibré, quelques échantillons sur cent s’écartent de plus de $\frac{1}{\sqrt{n}}$ : la conclusion comporte un **risque d’erreur** (de l’ordre de $5\,\%$ au plus). Et un résultat compatible ne **prouve** pas que le modèle est vrai.
 :::
 
+::: remarque Un écart qui diminue lentement
+L’écart $\frac{1}{\sqrt{n}}$ diminue quand $n$ augmente, mais lentement : il vaut $0{,}1$ pour $n = 100$, $0{,}05$ pour $n = 400$ et $0{,}01$ pour $n = 10\,000$. Il faut donc beaucoup d’observations pour obtenir une fréquence très proche de la probabilité.
+:::
+
+::: exemple Une pièce équilibrée ?
+On lance $400$ fois une pièce et l’on obtient $236$ « pile ». Si la pièce est équilibrée, $p = 0{,}5$. On a $f = \frac{236}{400} = 0{,}59$, $|f - p| = 0{,}09$ et $\frac{1}{\sqrt{400}} = 0{,}05$. Comme $0{,}09 \gt 0{,}05$, le résultat n’est pas compatible avec une pièce équilibrée : on peut douter de l’équilibre de la pièce, avec un risque d’erreur d’environ $5\,\%$.
+:::
+
 ## IV. Estimer une proportion inconnue
 
 ::: propriete Principe de l’estimation
@@ -116,6 +144,17 @@ On estime que la proportion $p$ de personnes qui connaissent la marque dans tout
 
 ::: remarque
 Plus l’échantillon est grand, plus l’intervalle est étroit : l’estimation est plus précise.
+:::
+
+::: methode Construire un intervalle d’estimation
+1. Calculer la fréquence observée $f = \frac{k}{n}$.
+2. Calculer l’écart $\frac{1}{\sqrt{n}}$.
+3. Écrire l’intervalle $\left[f - \frac{1}{\sqrt{n}}\,;\,f + \frac{1}{\sqrt{n}}\right]$, en le ramenant dans $[0\,;1]$ si besoin, et en arrondissant la borne de gauche par défaut et celle de droite par excès.
+4. Conclure : « dans au moins $95\,\%$ des cas environ, la proportion $p$ appartient à cet intervalle ».
+:::
+
+::: exemple
+Sur $1\,600$ pièces contrôlées, $256$ sont défectueuses : $f = 0{,}16$ et $\frac{1}{\sqrt{1\,600}} = \frac{1}{40} = 0{,}025$. L’intervalle d’estimation est $[0{,}135\,;0{,}185]$. Une proportion de $20\,\%$ annoncée par le fabricant est donc peu plausible.
 :::
 
 ## V. Simuler en Python
@@ -153,10 +192,74 @@ def proche(N, n, p):
 Six appels de `proche(1000, 100, 0.5)` ont renvoyé : $0{,}973$ ; $0{,}969$ ; $0{,}966$ ; $0{,}975$ ; $0{,}959$ ; $0{,}964$. Le résultat change à chaque exécution (simulation), mais reste toujours au-dessus de $0{,}95$ environ : on retrouve le constat du III.
 :::
 
+::: methode Lire un programme de simulation
+1. Repérer ce que simule **un** tirage (souvent le test `random() < p`, vrai avec la probabilité $p$).
+2. Repérer la boucle qui répète les tirages : son nombre de tours est la taille $n$ de l’échantillon.
+3. Repérer le compteur de succès et ce qui est renvoyé : un nombre de succès `k`, ou une fréquence `k / n`.
+4. S’il y a une seconde boucle, elle répète des échantillons : on compte alors des échantillons, et l’on renvoie une proportion d’échantillons.
+:::
+
+## VI. Choisir la taille d’un échantillon
+
+::: propriete Précision et taille
+L’amplitude de l’intervalle d’estimation vaut $\frac{2}{\sqrt{n}}$. Pour que l’écart $\frac{1}{\sqrt{n}}$ soit au plus égal à $e$, il faut $\sqrt{n} \geq \frac{1}{e}$, c’est-à-dire $n \geq \frac{1}{e^2}$.
+:::
+
+::: exemple
+- Pour $e = 0{,}05$ : $n \geq \frac{1}{0{,}0025} = 400$.
+- Pour $e = 0{,}01$ : $n \geq 10\,000$.
+- Pour $e = 0{,}03$ : $n \geq 1\,111{,}1\ldots$, donc $n = 1\,112$ au minimum.
+:::
+
+::: remarque Le prix de la précision
+Pour diviser l’écart par $2$, il faut multiplier la taille de l’échantillon par $4$ ; pour le diviser par $10$, il faut la multiplier par $100$. C’est pourquoi les sondages utilisent souvent un échantillon d’environ $1\,000$ personnes : l’écart vaut alors environ $0{,}03$, soit $3$ points.
+:::
+
+::: exemple Un sondage serré
+Sur $1\,000$ personnes interrogées, $520$ déclarent voter pour le candidat A : $f = 0{,}52$ et $\frac{1}{\sqrt{1\,000}} \approx 0{,}032$. L’intervalle d’estimation est environ $[0{,}488\,;0{,}552]$ : il contient des valeurs inférieures à $0{,}5$, donc ce sondage ne permet pas d’affirmer que A obtiendra la majorité.
+:::
+
+## VII. Méthodes et erreurs fréquentes
+
+::: methode Fluctuation ou estimation ?
+- La proportion $p$ est **connue** (on teste un modèle) : on utilise l’intervalle de fluctuation, centré sur $p$, et l’on regarde si la fréquence observée $f$ lui appartient.
+- La proportion $p$ est **inconnue** (on veut l’estimer) : on utilise l’intervalle d’estimation, centré sur la fréquence observée $f$.
+- Dans les deux cas, l’écart vaut $\frac{1}{\sqrt{n}}$ et le niveau de confiance est d’environ $95\,\%$.
+:::
+
+::: exemple Lire un nuage de fréquences
+On simule $50$ échantillons de taille $100$ avec $p = 0{,}4$ et l’on place la fréquence de chacun. La bande $[0{,}3\,;0{,}5]$ contient $47$ points : $\frac{47}{50} = 94\,\%$ des échantillons, ce qui est conforme au constat « environ $95\,\%$ ». Avec seulement $50$ échantillons, un résultat de $94\,\%$ ou de $96\,\%$ est normal.
+:::
+
+::: methode Rédiger une conclusion
+- Si $|f - p| \leq \frac{1}{\sqrt{n}}$ : « le résultat est **compatible** avec le modèle » ; cela ne prouve pas que le modèle est juste.
+- Si $|f - p| \gt \frac{1}{\sqrt{n}}$ : « on peut **douter** du modèle, avec un risque d’erreur d’environ $5\,\%$ » ; cela ne prouve pas non plus qu’il est faux.
+- Pour une estimation : « dans au moins $95\,\%$ des cas environ, $p$ appartient à l’intervalle ».
+:::
+
+::: methode Vrai ou faux ? Les réflexes du chapitre
+- « Deux échantillons de même taille donnent la même fréquence » : **faux** ; c’est la fluctuation d’échantillonnage.
+- « Quand $n$ augmente, la fréquence devient égale à la probabilité » : **faux** ; elle s’en rapproche et fluctue moins.
+- « L’écart à retenir est $\frac{1}{n}$ » : **faux** ; c’est $\frac{1}{\sqrt{n}}$.
+- « Une fréquence observée hors de l’intervalle prouve que le modèle est faux » : **faux** ; on peut seulement en douter.
+- « Pour estimer une proportion inconnue, on centre l’intervalle sur la fréquence observée » : **vrai**.
+- « Un échantillon de $25$ personnes donne une estimation à $0{,}2$ près » : **vrai** ; $\frac{1}{\sqrt{25}} = 0{,}2$, ce qui est peu précis.
+- « Pour doubler la précision, on double la taille de l’échantillon » : **faux** ; il faut la multiplier par $4$.
+:::
+
+::: attention Les pièges des calculs
+- Diviser par le nombre d’échecs au lieu du nombre total d’observations.
+- Oublier la racine carrée : $\frac{1}{\sqrt{400}} = 0{,}05$, alors que $\frac{1}{400} = 0{,}0025$.
+- Garder une borne négative ou supérieure à $1$ : une proportion est comprise entre $0$ et $1$.
+:::
+
 ::: retenir
 - Fréquence : $f = \frac{k}{n}$ ; elle varie d’un échantillon à l’autre (fluctuation).
 - Quand $n$ augmente, $f$ se rapproche de $p$ (loi des grands nombres).
 - Dans au moins $95\,\%$ des cas environ : $|f - p| \le \frac{1}{\sqrt{n}}$.
 - Si $|f - p| \gt \frac{1}{\sqrt{n}}$, on peut douter du modèle (avec un risque d’erreur).
 - Estimation : $p$ appartient à $\left[f - \frac{1}{\sqrt{n}}\,;\, f + \frac{1}{\sqrt{n}}\right]$ dans au moins $95\,\%$ des cas environ.
+- Écart au plus $e$ : $n \geq \frac{1}{e^2}$ ; diviser l’écart par $2$ demande $4$ fois plus d’observations.
+
+Fiche de synthèse dans l’onglet Fiches !
 :::

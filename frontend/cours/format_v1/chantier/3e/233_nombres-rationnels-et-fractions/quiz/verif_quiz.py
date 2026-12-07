@@ -148,6 +148,28 @@ V.cle(Q["x8"], [lou == ines, ines < malo < sacha, -malo < -sacha, round(float(ma
 V.ok(DN["x8"] == {"positifs": (6, 7, 8), "negatifs": (-8, -7)}, "x8 : figure 6/27, 7/27, 8/27 et −8/27, −7/27")
 
 # ====================================================================== quiz 1
+IDS_AD = ['c4']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : rationnels, sommes et différences")
 V.ok(math.isqrt(11) ** 2 != 11 and Fr("0.36") == Fr(9, 25), "a1 : 11 n'est pas un carré ; 0,36 = 9/25")
 V.cle(Q["a1"], [c == r"$\sqrt{11}$" for c in Q["a1"]["choix"]])
@@ -207,8 +229,8 @@ V.ok([nb(r) for r in Q["c3"]["refusees"]] == [Fr(4, 9), Fr(4, 9) * Fr(2, 11), Fr
 V.ok(DN["c3"] == {"parts": 11, "salle": 2, "materiel": 4}, "c3 : figure 2 + 4 parts sur 11")
 pts = MF.C4_POINTS
 ordre = sorted(pts, key=lambda k: pts[k])
-V.ok(ordre == ["C", "A", "D", "B"] and pts["A"] < Fr(1, 2) < pts["D"], "c4 : de gauche à droite C, A, D, B ; 1/2 entre A et D")
-V.ok(Fr(39, 143) == pts["C"] and Fr(55, 143) == pts["A"] and Fr(120, 195) == pts["D"] and Fr(169, 195) == pts["B"], "c4 : 39/143 < 55/143 ; 120/195 < 169/195")
+V.ok(ordre == ["G", "E", "H", "F"] and pts["E"] < Fr(1, 2) < pts["H"], "c4 : de gauche à droite G, E, H, F ; 1/2 entre E et H")
+V.ok(Fr(39, 143) == pts["G"] and Fr(55, 143) == pts["E"] and Fr(120, 195) == pts["H"] and Fr(169, 195) == pts["F"], "c4 : 39/143 < 55/143 ; 120/195 < 169/195")
 ga = [Fr(3, 11), Fr(5, 13), Fr(8, 13), Fr(13, 15)]
 V.ok([pts[d.split("$")[1]] for d in Q["c4"]["droite"]] == ga, "c4 : chaque fraction associée au bon point")
 U, x0 = DN["c4"]["U"], DN["c4"]["x0"]

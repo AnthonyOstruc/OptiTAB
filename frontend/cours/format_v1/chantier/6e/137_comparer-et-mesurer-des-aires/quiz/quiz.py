@@ -36,21 +36,21 @@ _LISTE = [
         "niveau": "Découverte",
         "theme": "Découper et recoller",
         "partie": _P[0],
-        "enonce": r"Le carré $A$ est découpé le long du trait pointillé en deux rectangles. On recolle les deux morceaux bout à bout, sans trou ni chevauchement : on obtient la bande $B$ (figure). Que peut-on dire de leurs aires ?",
+        "enonce": r"Le carré $E$ est découpé le long du trait pointillé en deux rectangles. On recolle les deux morceaux bout à bout, sans trou ni chevauchement : on obtient la bande $F$ (figure). Que peut-on dire de leurs aires ?",
         "figure": "a1_enonce",
         "choix": [
-            r"Le carré $A$ et la bande $B$ ont la même aire",
-            r"La bande $B$ a une plus grande aire, car elle est plus longue",
-            r"Le carré $A$ a une plus grande aire, car il est plus haut",
+            r"Le carré $E$ et la bande $F$ ont la même aire",
+            r"La bande $F$ a une plus grande aire, car elle est plus longue",
+            r"Le carré $E$ a une plus grande aire, car il est plus haut",
             r"On ne peut pas les comparer sans les mesurer",
         ],
         "bonne": 0,
-        "explication": r"""1. **Les mêmes morceaux** : la bande $B$ est formée exactement des deux rectangles découpés dans le carré $A$ (figure).
+        "explication": r"""1. **Les mêmes morceaux** : la bande $F$ est formée exactement des deux rectangles découpés dans le carré $E$ (figure).
 2. **Sans trou ni chevauchement** : rien n'a été ajouté, rien n'a été retiré ; seule la forme a changé.
 3. **Conclure** : découper et recoller ne change pas l'aire ; le quadrillage le confirme, avec $16$ carreaux dans chaque figure.
 
 ::: resultat
-Le carré $A$ et la bande $B$ ont la même aire.
+Le carré $E$ et la bande $F$ ont la même aire.
 :::
 
 ::: attention Erreur fréquente

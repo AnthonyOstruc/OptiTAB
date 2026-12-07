@@ -37,18 +37,18 @@ _LISTE = [
         "partie": _P[0],
         "enonce": r"On tourne cette roue et on annonce la lettre désignée par la flèche. Quelle liste donne toutes les issues, sans oubli ni doublon ?",
         "figure": "r1_enonce",
-        "choix": [r"A, B, C, D", r"A, B, C, B, D", r"A, B, C", r"A, B, C, D, E"],
+        "choix": [r"E, F, G, H", r"E, F, G, F, H", r"E, F, G", r"E, F, G, H, I"],
         "bonne": 0,
-        "explication": r"""1. **Lire chaque secteur** : les secteurs portent A, B, C, B et D ; la lettre B est écrite sur deux secteurs (figure).
-2. **Sans doublon** : B est une seule issue, même si deux secteurs la portent.
-3. **Sans oubli** : on garde chaque lettre présente sur la roue : A, B, C et D ; aucun secteur ne porte E.
+        "explication": r"""1. **Lire chaque secteur** : les secteurs portent E, F, G, F et H ; la lettre F est écrite sur deux secteurs (figure).
+2. **Sans doublon** : F est une seule issue, même si deux secteurs la portent.
+3. **Sans oubli** : on garde chaque lettre présente sur la roue : E, F, G et H ; aucun secteur ne porte I.
 
 ::: resultat
-Les issues sont A, B, C et D.
+Les issues sont E, F, G et H.
 :::
 
 ::: attention Erreur fréquente
-Écrire B deux fois parce que deux secteurs le portent : une issue s'écrit une seule fois dans la liste.
+Écrire F deux fois parce que deux secteurs le portent : une issue s'écrit une seule fois dans la liste.
 :::""",
         "figure_corrige": "r1_corrige",
     },
@@ -176,14 +176,14 @@ Comparer les billes jaunes à toutes les billes, $6$ et $12$ : on compare les bi
         "partie": _P[3],
         "enonce": r"Sur ce segment, l'impossible est à gauche et le certain à droite. On tire une carte parmi $10$ cartes numérotées de $1$ à $10$. Où placer « tirer un numéro plus petit que $11$ » ?",
         "figure": "s2_enonce",
-        "choix": [r"au point D", r"au point C", r"au point B", r"au point A"],
+        "choix": [r"au point H", r"au point G", r"au point F", r"au point E"],
         "bonne": 0,
         "explication": r"""1. **Chercher les issues** : les dix cartes portent toutes un numéro plus petit que $11$ (figure).
 2. **Toutes les issues** : l'évènement est certain.
-3. **Placer** : le certain est tout à droite du segment, au point D.
+3. **Placer** : le certain est tout à droite du segment, au point H.
 
 ::: resultat
-On place cet évènement au point D.
+On place cet évènement au point H.
 :::
 
 ::: attention Erreur fréquente

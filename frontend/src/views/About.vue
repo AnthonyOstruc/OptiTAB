@@ -53,14 +53,22 @@
 
         <div v-reveal="100" class="ab-story__text">
           <p class="vt-kicker ab-story__kicker">Notre histoire</p>
-          <h2 class="vt-title ab-story__title">Né en classe, pensé pour chaque élève</h2>
+          <h2 class="vt-title ab-story__title">Tout est parti d’une salle de classe</h2>
 
-          <blockquote class="ab-quote">
-            <p>
-              Quand un élève bloque, c’est rarement par manque de travail. Il lui manque une explication claire, une méthode,
-              et des exercices bien corrigés pour s’entraîner.
-            </p>
-          </blockquote>
+          <figure class="ab-quote">
+            <svg class="ab-quote__mark" viewBox="0 0 32 24" aria-hidden="true" focusable="false">
+              <path
+                d="M0 24V14.4C0 6.4 4.3 1.6 12.2 0l1.3 3.4C9 4.8 6.9 7.5 6.6 11.2H12.8V24H0Zm19.2 0V14.4c0-8 4.3-12.8 12.2-14.4l1.3 3.4c-4.5 1.4-6.6 4.1-6.9 7.8H32V24H19.2Z"
+              />
+            </svg>
+            <blockquote>
+              <p>
+                Un élève qui bloque n’a pas besoin de travailler plus.
+                <strong>Il a besoin qu’on lui explique mieux.</strong>
+              </p>
+            </blockquote>
+            <figcaption>Anthony Tabet, fondateur</figcaption>
+          </figure>
 
           <p class="ab-story__para">
             OptiTAB a été fondé par Anthony Tabet, titulaire d’un double diplôme d’ingénieur
@@ -430,20 +438,64 @@ const OFFRES = [
   color: #fff;
 }
 
-/* Citation : le constat à l'origine d'OptiTAB. */
+/* Citation : le constat à l'origine d'OptiTAB, dans une carte translucide. */
 .ab-quote {
   position: relative;
-  margin: 28px 0 0;
-  padding: 0 0 0 24px;
-  border-left: 3px solid var(--vt-green);
+  margin: 32px 0 0;
+  padding: 30px 32px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  box-shadow: 0 20px 40px rgba(5, 14, 40, 0.18);
+}
+
+.ab-quote__mark {
+  display: block;
+  width: 30px;
+  height: 22px;
+  margin-bottom: 18px;
+  fill: var(--vt-green-300);
+}
+
+.ab-quote blockquote {
+  margin: 0;
 }
 
 .ab-quote p {
   margin: 0;
-  font-size: 21px;
+  font-size: clamp(19px, 1.75vw, 23px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
+}
+
+/* La seconde phrase porte le message : elle passe en vert, à la ligne. */
+.ab-quote strong {
+  display: block;
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--vt-green-300);
+}
+
+.ab-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.55;
-  color: #fff;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.ab-quote figcaption::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--vt-green);
 }
 
 .ab-story__para {
@@ -706,7 +758,14 @@ const OFFRES = [
   }
 
   .ab-quote {
-    padding-left: 18px;
+    padding: 22px 20px 20px;
+    border-radius: 16px;
+  }
+
+  .ab-quote__mark {
+    width: 24px;
+    height: 18px;
+    margin-bottom: 14px;
   }
 
   .ab-quote p {

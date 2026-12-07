@@ -263,6 +263,23 @@ FO = FM.FORMES
 scan_relations(4)
 
 # ================================================================ quiz 1
+IDS_AD = ['k2']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + textes(FIG[_id + "_enonce"]) + textes(FIG[_id + "_corrige"])),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : pliage, axe vertical, axe horizontal")
 q = Q["k1"]
 F1 = FO["k1_corrige"]
@@ -272,11 +289,11 @@ V.ok(proche(refl(F1["A"], a1, b1), F1["A'"]) and not proche(F1["A"], F1["A'"]), 
 
 q = Q["k2"]
 K = FO["k2_enonce"]
-image = (2 * K["axe"] - K["A"][0], K["A"][1])
+image = (2 * K["axe"] - K["M"][0], K["M"][1])
 V.cle(q, [proche(image, K[c_.strip("$")]) for c_ in q["choix"]])
-V.ok(K["axe"] - K["A"][0] == 3 and K["C"][0] - K["axe"] == 4 and K["D"][1] != K["A"][1] and K["largeur"] - K["E"][0] == K["A"][0]
-     and FO["k2_corrige"] == K, "k2 : A à 3 intervalles de l'axe ; C à 4 ; D sur une autre ligne ; E à la même distance du bord que A (piège)")
-V.ok(len({K[n_] for n_ in "ABCDE"}) == 5, "k2 : cinq points distincts")
+V.ok(K["axe"] - K["M"][0] == 3 and K["R"][0] - K["axe"] == 4 and K["S"][1] != K["M"][1] and K["largeur"] - K["T"][0] == K["M"][0]
+     and FO["k2_corrige"] == K, "k2 : M à 3 intervalles de l'axe ; R à 4 ; S sur une autre ligne ; T à la même distance du bord que M (piège)")
+V.ok(len({K[n_] for n_ in "MNRST"}) == 5, "k2 : cinq points distincts")
 
 q = Q["k3"]
 d3 = nombres(q["enonce"])[0]

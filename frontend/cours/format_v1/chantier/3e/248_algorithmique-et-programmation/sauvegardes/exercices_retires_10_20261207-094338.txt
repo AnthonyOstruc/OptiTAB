@@ -1,0 +1,1071 @@
+=== Découverte - Se repérer sur la scène
+Id: 2447
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Sur la scène, l'abscisse x va de $-240$ à $240$ et l'ordonnée y de $-180$ à $180$. L'orientation $0$ est vers le haut, $90$ vers la droite, $180$ vers le bas et $-90$ vers la gauche. Au départ, le stylo est relevé.
+
+[IMAGE_1]
+
+1. Où se trouve le lutin après le bloc « aller à x : −100 y : 50 » ? On appelle $A$ ce point. Ce déplacement est-il tracé ?
+2. Vers où le lutin regarde-t-il après « s'orienter à 90 » ? Quelles sont ses coordonnées après « avancer de 80 pas » (point $B$) ?
+3. Quelles sont ses coordonnées après « ajouter −90 à y » (point $C$) ? Ce déplacement est-il horizontal ou vertical ?
+4. Où se trouve-t-il à la fin du script (point $D$) ?
+5. Calculer la longueur totale du tracé, puis le représenter dans un repère.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le point A
+
+::: methode
+« aller à » place le lutin directement au point donné.
+:::
+
+::: etape « aller à x : −100 y : 50 »
+Le lutin est placé au point d'abscisse $-100$ et d'ordonnée $50$. Le stylo n'est mis en position d'écriture qu'**après** ce bloc : le déplacement n'est pas tracé.
+:::
+
+::: resultat
+$A(-100\ ;\ 50)$ ; ce déplacement n'est pas tracé.
+:::
+
+::: attention Erreur fréquente
+Croire que ce déplacement est tracé : le stylo n’est posé qu’après.
+:::
+
+## Question 2 : Le point B
+
+::: methode
+Orientation $90$ : le lutin regarde vers la droite. Avancer vers la droite augmente l'abscisse, l'ordonnée ne change pas.
+:::
+
+::: etape Calcul
+$x = -100 + 80 = -20$ et $y = 50$.
+:::
+
+::: resultat
+Le lutin regarde vers la droite ; $B(-20\ ;\ 50)$.
+:::
+
+::: attention Erreur fréquente
+Ajouter $80$ à y : orienté à $90$, le lutin avance vers la droite.
+:::
+
+## Question 3 : Le point C
+
+::: methode
+« ajouter −90 à y » change seulement l’ordonnée.
+:::
+
+::: etape « ajouter −90 à y »
+Seule l'ordonnée change : $y = 50 + (-90) = -40$ ; l'abscisse reste $-20$. Le stylo est baissé : ce segment vertical est tracé.
+:::
+
+::: resultat
+$C(-20\ ;\ -40)$ ; le déplacement est vertical, vers le bas.
+:::
+
+::: attention Erreur fréquente
+Changer l’abscisse : « y » est l’ordonnée.
+:::
+
+## Question 4 : Le point D
+
+::: methode
+Orienté à $-90$, le lutin avance vers la gauche : seule l’abscisse change.
+:::
+
+::: etape « s'orienter à −90 », puis « avancer de 60 pas »
+Le lutin regarde vers la gauche : l'abscisse diminue de $60$, soit $x = -20 - 60 = -80$ ; $y$ reste $-40$.
+:::
+
+::: resultat
+$D(-80\ ;\ -40)$, le lutin regardant vers la gauche.
+:::
+
+::: attention Erreur fréquente
+Ajouter $60$ à l’abscisse : vers la gauche, elle diminue.
+:::
+
+## Question 5 : Le tracé
+
+::: methode
+On additionne les longueurs des segments tracés : $AB + BC + CD$.
+:::
+
+::: etape Les positions successives
+- « aller à x : −100 y : 50 » : $A(-100\ ;\ 50)$, déplacement non tracé.
+- « avancer de 80 pas » : $B(-20\ ;\ 50)$, segment de longueur $80$.
+- « ajouter −90 à y » : $C(-20\ ;\ -40)$, segment de longueur $90$.
+- « avancer de 60 pas » : $D(-80\ ;\ -40)$, segment de longueur $60$.
+:::
+
+::: etape Longueur totale
+$$80 + 90 + 60 = 230$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le tracé est la ligne brisée $ABCD$ (en vert), de longueur $230$.
+:::
+
+::: attention Erreur fréquente
+Penser que « avancer » augmente toujours x : le lutin avance dans la direction où il **regarde** ; avec l'orientation $-90$, l'abscisse diminue.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $A(-100\ ;\ 50)$ ; non tracé
+2. Vers la droite ; $B(-20\ ;\ 50)$
+3. $C(-20\ ;\ -40)$ ; vertical
+4. $D(-80\ ;\ -40)$
+5. $230$
+
+===
+
+=== Découverte - Une somme cumulée
+Id: 2449
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+On considère le script suivant, qui utilise deux variables s et n.
+
+[IMAGE_1]
+
+1. Donner les valeurs de s et de n à la fin de chacun des cinq tours.
+2. Quelle valeur le lutin dit-il ?
+3. Quelle est la valeur de n à la fin du script ?
+4. Quel calcul ce script effectue-t-il ?
+5. Quelle valeur dirait-il avec « répéter 10 fois » ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le tableau des valeurs
+
+::: methode
+Au départ, s vaut $0$ et n vaut $1$. À chaque tour, on ajoute n à s, **puis** on augmente n de $1$ : on respecte cet ordre.
+:::
+
+::: etape Tableau d'exécution
+| Tour | s | n |
+|---|---|---|
+| départ | $0$ | $1$ |
+| 1 | $0 + 1 = 1$ | $2$ |
+| 2 | $1 + 2 = 3$ | $3$ |
+| 3 | $3 + 3 = 6$ | $4$ |
+| 4 | $6 + 4 = 10$ | $5$ |
+| 5 | $10 + 5 = 15$ | $6$ |
+:::
+
+[IMAGE_2]
+
+::: resultat
+s vaut $1$, $3$, $6$, $10$, $15$ et n vaut $2$, $3$, $4$, $5$, $6$.
+:::
+
+::: attention Erreur fréquente
+Augmenter n avant d’ajouter n à s : l’ordre des blocs compte.
+:::
+
+## Question 2 : La valeur dite
+
+::: methode
+« dire s » est après la boucle : valeur de s à la fin du dernier tour.
+:::
+
+::: etape
+Le bloc « dire s » est après la boucle : on lit la dernière valeur de s dans le tableau.
+:::
+
+::: resultat
+Le lutin dit $15$.
+:::
+
+::: attention Erreur fréquente
+Répondre $5$ : c’est le nombre de tours.
+:::
+
+## Question 3 : La valeur finale de n
+
+::: methode
+n part de $1$ et augmente de $1$ à chacun des $5$ tours.
+:::
+
+::: etape
+n part de $1$ et augmente de $1$ à chacun des $5$ tours : $1 + 5 = 6$.
+:::
+
+::: resultat
+n vaut $6$.
+:::
+
+::: attention Erreur fréquente
+Répondre $5$ : n augmente encore à la fin du $5^{\text{e}}$ tour.
+:::
+
+## Question 4 : Le calcul effectué
+
+::: methode
+On relit le tableau : s reçoit successivement $1$, $2$, $3$, $4$ et $5$.
+:::
+
+::: etape
+À chaque tour, on ajoute à s la valeur de n : $1$, puis $2$, $3$, $4$ et $5$.
+:::
+
+::: resultat
+Le script calcule la somme $1 + 2 + 3 + 4 + 5 = 15$.
+:::
+
+::: attention Erreur fréquente
+Dire « $5 \times 5$ » : on additionne des nombres différents.
+:::
+
+## Question 5 : Avec 10 tours
+
+::: methode
+s cumule alors les entiers de $1$ à $10$ ; on les regroupe par paires de somme $11$.
+:::
+
+::: etape Calcul
+$$(1 + 10) + (2 + 9) + (3 + 8) + (4 + 7) + (5 + 6) = 5 \times 11 = 55$$
+:::
+
+::: resultat
+Le lutin dirait $55$.
+:::
+
+::: attention Erreur fréquente
+Inverser les deux blocs de la boucle : si n augmente **avant** d'être ajouté, le script calcule $2 + 3 + 4 + 5 + 6 = 20$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. s : $1$ ; $3$ ; $6$ ; $10$ ; $15$ — n : $2$ ; $3$ ; $4$ ; $5$ ; $6$
+2. $15$
+3. $6$
+4. $1 + 2 + 3 + 4 + 5$
+5. $55$
+
+===
+
+=== Entraînement - Reconnaître un multiple
+Id: 2451
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+Dans le script suivant, « a modulo b » donne le reste de la division euclidienne de $a$ par $b$.
+
+[IMAGE_1]
+
+1. Que dit le lutin si l'on répond $18$ ?
+2. Que dit-il si l'on répond $19$ ?
+3. Quels entiers ce script reconnaît-il, c'est-à-dire pour quels entiers dit-il $1$ ?
+4. Que dit-il pour $0$ ? Est-ce cohérent ?
+5. Comment modifier le script pour qu'il reconnaisse les nombres pairs ? Que dirait-il alors pour $35$ et pour $36$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Réponse 18
+
+::: methode
+On calcule le reste de la division par $3$ ; s'il vaut $0$, la condition est vraie et y prend la valeur $1$, sinon y garde la valeur $0$.
+:::
+
+::: etape Division euclidienne
+$18 = 3 \times 6 + 0$ : le reste est $0$, la condition « (x modulo 3) = 0 » est vraie, y prend la valeur $1$.
+:::
+
+::: resultat
+Le lutin dit $1$.
+:::
+
+::: attention Erreur fréquente
+Confondre reste et quotient : $18 \div 3 = 6$, reste $0$.
+:::
+
+## Question 2 : Réponse 19
+
+::: methode
+$19 = 3 \times 6 + 1$ : le reste vaut $1$.
+:::
+
+::: etape Division euclidienne
+$19 = 3 \times 6 + 1$ : le reste est $1$, la condition est fausse, y reste égal à $0$.
+:::
+
+::: resultat
+Le lutin dit $0$.
+:::
+
+::: attention Erreur fréquente
+Dire $1$ parce que le reste n’est pas nul.
+:::
+
+## Question 3 : Les entiers reconnus
+
+::: methode
+Le lutin dit $1$ quand le reste de la division par $3$ est nul.
+:::
+
+::: etape
+Le lutin dit $1$ exactement quand le reste de la division par $3$ est nul, c'est-à-dire quand x est divisible par $3$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Les multiples de $3$ : $0$, $3$, $6$, $9$, $12$…
+:::
+
+::: attention Erreur fréquente
+Oublier $0$ : c’est aussi un multiple de $3$.
+:::
+
+## Question 4 : Réponse 0
+
+::: methode
+$0 = 3 \times 0$ : le reste est nul.
+:::
+
+::: etape
+$0 = 3 \times 0 + 0$ : le reste est $0$.
+:::
+
+::: resultat
+Il dit $1$ : c'est cohérent, car $0 = 3 \times 0$ est un multiple de $3$.
+:::
+
+::: attention Erreur fréquente
+Croire qu’on ne peut pas diviser $0$ : c’est diviser par $0$ qui est impossible.
+:::
+
+## Question 5 : Les nombres pairs
+
+::: methode
+Un nombre est pair quand le reste de sa division par $2$ est nul : on remplace « x modulo 3 » par « x modulo 2 ».
+:::
+
+[IMAGE_3]
+
+::: etape Avec 35 et 36
+$35 = 2 \times 17 + 1$ (reste $1$) et $36 = 2 \times 18 + 0$ (reste $0$).
+:::
+
+::: resultat
+On remplace $3$ par $2$ (en vert) ; le script dit alors $0$ pour $35$ et $1$ pour $36$.
+:::
+
+::: retenir
+« n est divisible par d » se programme avec la condition « (n modulo d) = 0 ».
+:::
+
+::: attention Erreur fréquente
+Confondre le quotient et le reste : « 18 modulo 3 » vaut $0$ (le reste), et non $6$ (le quotient).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $1$
+2. $0$
+3. Les multiples de $3$
+4. $1$ : $0$ est un multiple de $3$.
+5. « x modulo 2 » ; $0$ pour $35$, $1$ pour $36$
+
+===
+
+=== Entraînement - Énumérer les diviseurs d'un entier
+Id: 2452
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+On considère le script suivant.
+
+[IMAGE_1]
+
+1. Quelles valeurs de d sont testées ?
+2. Quelles valeurs le lutin dit-il, dans l'ordre ?
+3. Pourquoi commence-t-on avec d = $1$ et non avec d = $0$ ?
+4. Que représentent les nombres dits ? Combien y en a-t-il ?
+5. On remplace $12$ par $13$ dans les deux blocs. Que dit le lutin ? Que peut-on en conclure pour $13$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Les valeurs testées
+
+::: methode
+d part de $1$ et augmente de $1$ à chacun des $12$ tours.
+:::
+
+::: etape
+d part de $1$ et augmente de $1$ à la fin de chacun des $12$ tours.
+:::
+
+::: resultat
+d prend les valeurs $1$, $2$, $3$, …, $12$.
+:::
+
+::: attention Erreur fréquente
+Oublier la dernière valeur : au $12^{\text{e}}$ tour, d vaut $12$.
+:::
+
+## Question 2 : Les valeurs dites
+
+::: methode
+À chaque tour, le lutin dit d seulement si « (n modulo d) = 0 », c'est-à-dire si le reste de la division de $12$ par d est nul.
+:::
+
+::: etape Tableau d'exécution
+| d | Reste de $12$ par d | Dit ? |
+|---|---|---|
+| $1$ | $0$ | oui |
+| $2$ | $0$ | oui |
+| $3$ | $0$ | oui |
+| $4$ | $0$ | oui |
+| $5$ | $2$ | non |
+| $6$ | $0$ | oui |
+| $7$ | $5$ | non |
+| $8$ | $4$ | non |
+| $9$ | $3$ | non |
+| $10$ | $2$ | non |
+| $11$ | $1$ | non |
+| $12$ | $0$ | oui |
+
+Par exemple : $12 = 5 \times 2 + 2$ (reste $2$) et $12 = 6 \times 2 + 0$ (reste $0$).
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le lutin dit $1$, $2$, $3$, $4$, $6$, $12$.
+:::
+
+::: attention Erreur fréquente
+Dire tous les nombres de $1$ à $12$ : le lutin ne parle que si le reste est nul.
+:::
+
+## Question 3 : Pourquoi pas 0
+
+::: methode
+Le reste d’une division par $0$ n’existe pas.
+:::
+
+::: etape
+« 12 modulo 0 » demanderait de diviser $12$ par $0$, ce qui est impossible.
+:::
+
+::: resultat
+On ne peut pas diviser par $0$ : on commence donc à $1$.
+:::
+
+::: attention Erreur fréquente
+Croire que commencer à $0$ ajoute seulement un tour : la division par $0$ est impossible.
+:::
+
+## Question 4 : Les nombres dits
+
+::: methode
+Un nombre d qui donne un reste nul divise $12$.
+:::
+
+::: etape
+Les nombres dits sont exactement ceux qui divisent $12$ (reste nul).
+:::
+
+::: resultat
+Ce sont les diviseurs de $12$ ; il y en a $6$.
+:::
+
+::: attention Erreur fréquente
+Compter aussi les nombres non dits.
+:::
+
+## Question 5 : Avec 13
+
+::: methode
+$13$ n’est divisible que par $1$ et par lui-même.
+:::
+
+::: etape
+Pour d allant de $1$ à $13$, seuls $1$ et $13$ donnent un reste nul dans la division de $13$.
+:::
+
+::: resultat
+Le lutin dit $1$ et $13$ : $13$ a exactement deux diviseurs, c'est un nombre premier.
+:::
+
+::: retenir
+Une boucle et un test « modulo » permettent d'énumérer les diviseurs d'un entier.
+:::
+
+::: attention Erreur fréquente
+Arrêter la boucle avant $12$ (par exemple à d $= 11$) : on oublierait le diviseur $12$. Un entier est toujours divisible par lui-même.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. De $1$ à $12$
+2. $1$ ; $2$ ; $3$ ; $4$ ; $6$ ; $12$
+3. Division par $0$ impossible.
+4. Les $6$ diviseurs de $12$
+5. $1$ et $13$ : $13$ est premier.
+
+===
+
+=== Problème - Un programme de calcul mystère
+Id: 2458
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On considère le script suivant.
+
+[IMAGE_1]
+
+1. Quel résultat obtient-on en choisissant $5$ ?
+2. Et en choisissant $-3$ ?
+3. Et en choisissant $2{,}5$ ? Quelle conjecture peut-on faire ?
+4. Démontrer cette conjecture pour un nombre $n$ quelconque.
+5. Par quel nombre faut-il remplacer $8$ pour que le résultat soit toujours $5$ ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Avec 5
+
+::: methode
+On suit les blocs dans l'ordre : r reçoit n × 4, puis on ajoute $8$, on divise par $4$ et on soustrait n.
+:::
+
+::: etape Tableau d'exécution
+| Bloc exécuté | Calcul | r |
+|---|---|---|
+| mettre r à n × 4 | $5 \times 4$ | $20$ |
+| ajouter 8 à r | $20 + 8$ | $28$ |
+| mettre r à r / 4 | $28 \div 4$ | $7$ |
+| mettre r à r − n | $7 - 5$ | $2$ |
+:::
+
+::: resultat
+Le lutin dit $2$.
+:::
+
+::: attention Erreur fréquente
+Diviser seulement $8$ par $4$ : on divise tout le résultat, $28 \div 4$.
+:::
+
+## Question 2 : Avec −3
+
+::: methode
+On suit les blocs avec $-3$ : $-12$, $-4$, $-1$, puis $-1 - (-3)$.
+:::
+
+::: etape Calculs
+$-3 \times 4 = -12$ ; $-12 + 8 = -4$ ; $-4 \div 4 = -1$ ; $-1 - (-3) = -1 + 3 = 2$.
+:::
+
+::: resultat
+Le lutin dit $2$.
+:::
+
+::: attention Erreur fréquente
+Oublier que retrancher $-3$ revient à ajouter $3$.
+:::
+
+## Question 3 : Avec 2,5
+
+::: methode
+Même calcul avec $2{,}5$ : $10$, $18$, $4{,}5$, puis $4{,}5 - 2{,}5$.
+:::
+
+::: etape Calculs
+$2{,}5 \times 4 = 10$ ; $10 + 8 = 18$ ; $18 \div 4 = 4{,}5$ ; $4{,}5 - 2{,}5 = 2$.
+:::
+
+::: resultat
+On obtient encore $2$. Conjecture : le résultat est toujours égal à $2$.
+:::
+
+::: attention Erreur fréquente
+Conclure après un seul essai : une conjecture s’appuie sur plusieurs essais.
+:::
+
+## Question 4 : La démonstration
+
+::: methode
+Trois exemples ne suffisent pas : on fait le calcul avec une lettre, valable pour tous les nombres.
+:::
+
+::: etape Calcul littéral
+$$
+\begin{aligned}
+r &= \frac{4n + 8}{4} - n \\
+&= \frac{4n}{4} + \frac{8}{4} - n \\
+&= n + 2 - n \\
+&= 2
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Pour tout nombre $n$, le résultat vaut $2$ : la conjecture est démontrée.
+:::
+
+::: attention Erreur fréquente
+Vérifier encore sur des exemples : une démonstration utilise une lettre.
+:::
+
+## Question 5 : Obtenir toujours 5
+
+::: methode
+Avec $a$ à la place de $8$, le résultat vaut $\dfrac{a}{4}$ : on résout $\dfrac{a}{4} = 5$.
+:::
+
+::: etape Avec un nombre $a$ à la place de 8
+$$\frac{4n + a}{4} - n = n + \frac{a}{4} - n = \frac{a}{4}$$
+:::
+
+::: etape Résoudre
+$$\frac{a}{4} = 5 \quad \text{donc} \quad a = 20$$
+:::
+
+::: resultat
+Il faut remplacer $8$ par $20$.
+:::
+
+::: attention Erreur fréquente
+Considérer que trois exemples **prouvent** la conjecture : seul le calcul littéral la démontre pour tous les nombres.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2$
+2. $2$
+3. $2$ ; le résultat est toujours $2$.
+4. $\dfrac{4n + 8}{4} - n = n + 2 - n = 2$
+5. $20$
+
+===
+
+=== Problème - Un escalier
+Id: 2459
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+« tourner ↺ » tourne dans le sens inverse des aiguilles d'une montre, « tourner ↻ » dans le sens des aiguilles d'une montre.
+
+[IMAGE_1]
+
+1. Quelle est la position du lutin à la fin du premier tour de boucle ?
+2. Quelle est son orientation à la fin de chaque tour ?
+3. Quelle est sa position finale ?
+4. Quelle est la longueur totale tracée ?
+5. Sur quelle droite se trouvent les « nez de marche » $(20\ ;\ 20)$, $(40\ ;\ 40)$… ? Que faut-il modifier pour tracer $8$ marches de $15$ ? Où arrive alors le lutin ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le premier tour
+
+::: methode
+Avancer de $20$ vers la droite, quart de tour à gauche, avancer de $20$ vers le haut.
+:::
+
+::: etape Le premier tour, bloc par bloc
+- Départ : $(0\ ;\ 0)$, vers la droite (orientation $90$).
+- « avancer de 20 pas » : $(20\ ;\ 0)$.
+- « tourner ↺ de 90 degrés » : vers le haut (orientation $0$).
+- « avancer de 20 pas » : $(20\ ;\ 20)$.
+- « tourner ↻ de 90 degrés » : de nouveau vers la droite (orientation $90$).
+:::
+
+[IMAGE_2]
+
+::: resultat
+$(20\ ;\ 20)$.
+:::
+
+::: attention Erreur fréquente
+Oublier le deuxième « avancer » du tour.
+:::
+
+## Question 2 : L'orientation
+
+::: methode
+Un quart de tour à gauche puis un à droite : l’orientation revient à $90$.
+:::
+
+::: etape
+Dans chaque tour, le lutin tourne de $90^\circ$ dans un sens, puis de $90^\circ$ dans l'autre : les deux rotations se compensent.
+:::
+
+::: resultat
+À la fin de chaque tour, il regarde vers la droite (orientation $90$).
+:::
+
+::: attention Erreur fréquente
+Additionner les deux rotations au lieu de les compenser.
+:::
+
+## Question 3 : La position finale
+
+::: methode
+Chaque tour ajoute $20$ à x et $20$ à y : $5 \times 20$.
+:::
+
+::: etape
+Chaque tour ajoute $20$ à x et $20$ à y ; il y a $5$ tours : $5 \times 20 = 100$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$(100\ ;\ 100)$.
+:::
+
+::: attention Erreur fréquente
+Compter $4$ tours au lieu de $5$.
+:::
+
+## Question 4 : La longueur tracée
+
+::: methode
+$5$ tours de $2$ segments de $20$ : $5 \times 2 \times 20$.
+:::
+
+::: etape
+Chaque tour trace deux segments de $20$ :
+$$5 \times (20 + 20) = 200$$
+:::
+
+::: resultat
+La longueur tracée est $200$.
+:::
+
+::: attention Erreur fréquente
+Compter un seul segment par tour.
+:::
+
+## Question 5 : La droite et la modification
+
+::: methode
+Les « nez de marche » ont une abscisse égale à leur ordonnée.
+:::
+
+::: etape Les nez de marche
+Les points $(20\ ;\ 20)$, $(40\ ;\ 40)$, …, $(100\ ;\ 100)$ ont une ordonnée égale à leur abscisse : ils sont sur la droite d'équation $y = x$.
+:::
+
+::: etape 8 marches de 15
+On remplace « répéter 5 fois » par « répéter 8 fois », et $20$ par $15$ dans les deux blocs « avancer ». Arrivée : $8 \times 15 = 120$.
+:::
+
+::: resultat
+Droite d'équation $y = x$ ; avec « répéter 8 fois » et « avancer de 15 pas » (deux fois), le lutin arrive en $(120\ ;\ 120)$.
+:::
+
+::: retenir
+Pour suivre un lutin, noter à chaque étape sa **position** et son **orientation**.
+:::
+
+::: attention Erreur fréquente
+Tourner deux fois dans le même sens : le lutin ferait demi-tour au lieu de reprendre la direction de départ, et le tracé ne serait plus un escalier.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $(20\ ;\ 20)$
+2. Vers la droite (orientation $90$)
+3. $(100\ ;\ 100)$
+4. $200$
+5. $y = x$ ; « répéter 8 fois » et « avancer de 15 pas » ; arrivée en $(120\ ;\ 120)$
+
+===
+
+=== Problème - Le jeu du nombre secret
+Id: 2461
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Dans ce jeu, l'ordinateur choisit un nombre secret que le joueur doit deviner.
+
+[IMAGE_1]
+
+1. Quel est le rôle du bloc « mettre secret à nombre aléatoire entre 1 et 100 » ?
+2. Le nombre secret est $37$. Le joueur propose $50$, puis $25$, puis $37$. Quels messages le lutin dit-il ?
+3. Quelle valeur le lutin dit-il à la fin de cette partie ? Que représente-t-elle ?
+4. Un joueur propose un nombre au hasard entre $1$ et $100$. Quelle est la probabilité qu'il trouve du premier coup ?
+5. Un joueur propose toujours le nombre situé au milieu des nombres encore possibles. Expliquer pourquoi $7$ essais lui suffisent toujours.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le nombre secret
+
+::: methode
+On regarde où est placé le bloc : avant la boucle, il n'est exécuté qu'une seule fois.
+:::
+
+::: etape Son effet
+Il range dans secret un entier tiré au hasard entre $1$ et $100$.
+:::
+
+::: resultat
+Ce bloc, exécuté une seule fois avant la boucle, choisit au hasard un entier entre $1$ et $100$ : c'est le nombre à deviner.
+:::
+
+::: attention Erreur fréquente
+Croire que le secret change à chaque essai : le bloc est avant la boucle.
+:::
+
+## Question 2 : Les messages
+
+::: methode
+À chaque tour : le joueur propose un nombre (réponse), essais augmente de $1$, puis on compare réponse au secret.
+:::
+
+::: etape Tour par tour (secret = 37)
+- Proposition $50$ : essais vaut $1$ ; $50 < 37$ est faux, $50 > 37$ est vrai : « Plus petit ! ».
+- Proposition $25$ : essais vaut $2$ ; $25 < 37$ est vrai : « Plus grand ! ».
+- Proposition $37$ : essais vaut $3$ ; les deux conditions sont fausses : aucun message. Avant le tour suivant, réponse $=$ secret est vrai : la boucle s'arrête.
+:::
+
+[IMAGE_2]
+
+::: resultat
+« Plus petit ! », puis « Plus grand ! » ; pour $37$, aucun message, et la boucle s'arrête car réponse $=$ secret.
+:::
+
+::: attention Erreur fréquente
+Oublier qu’aucun message n’est dit pour la bonne réponse.
+:::
+
+## Question 3 : La valeur finale
+
+::: methode
+essais augmente de $1$ à chaque proposition : $3$ propositions.
+:::
+
+::: etape
+Après la boucle, le lutin dit essais, qui a augmenté de $1$ à chaque proposition.
+:::
+
+::: resultat
+Le lutin dit $3$ : c'est le nombre d'essais du joueur.
+:::
+
+::: attention Erreur fréquente
+Confondre le nombre d’essais avec le nombre secret.
+:::
+
+## Question 4 : Du premier coup
+
+::: methode
+$100$ issues équiprobables, une seule favorable.
+:::
+
+::: etape
+Les $100$ nombres de $1$ à $100$ ont la même chance d'être proposés, et un seul est le secret.
+:::
+
+::: resultat
+$\dfrac{1}{100}$.
+:::
+
+::: attention Erreur fréquente
+Répondre $\dfrac{1}{2}$ : trouver ou non ne sont pas deux cas équiprobables.
+:::
+
+## Question 5 : La stratégie du milieu
+
+::: methode
+Si l'essai est faux, le message indique de quel côté chercher : il reste au plus la **moitié** des nombres encore possibles.
+:::
+
+::: etape Nombres encore possibles après chaque essai raté
+$$100 \to 50 \to 25 \to 12 \to 6 \to 3 \to 1$$
+Après $6$ essais ratés, il reste au plus un nombre : le $7$e essai est forcément le bon.
+:::
+
+::: resultat
+$7$ essais suffisent toujours. Cela vient de $2^6 = 64 < 100 \leq 2^7 = 128$.
+:::
+
+::: retenir
+Couper en deux à chaque étape (la **dichotomie**) est la stratégie la plus rapide.
+:::
+
+::: attention Erreur fréquente
+Lire le message à l'envers : « Plus petit ! » décrit le nombre **secret** par rapport à la proposition. Pour $50$, le secret est plus petit que $50$.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Choisir le nombre secret au hasard
+2. « Plus petit ! » ; « Plus grand ! » ; aucun message
+3. $3$, le nombre d'essais
+4. $\dfrac{1}{100}$
+5. Chaque essai raté divise au moins par deux les possibilités : $100 \to 50 \to 25 \to 12 \to 6 \to 3 \to 1$.
+
+===
+
+=== Type brevet - Une frise de triangles
+Id: 2462
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+On a écrit le bloc personnalisé « triangle » et le script principal ci-dessous.
+
+[IMAGE_1]
+
+1. Que trace l'instruction « triangle (20) » ? Pourquoi le lutin tourne-t-il de $120^\circ$ à chaque sommet ?
+2. Quelles sont la valeur de longueur et la position du lutin à la fin du premier passage dans la boucle ?
+3. Parmi les trois dessins ci-dessous, lequel le script produit-il ? Justifier.
+
+[IMAGE_2]
+
+4. Quelle est la longueur totale tracée ?
+5. Où se trouve le lutin à la fin du script ? Que vaut alors longueur ?
+6. Quelle modification du script permet d'obtenir le dessin C ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le bloc « triangle »
+
+::: methode
+Le bloc répète $3$ fois « avancer ; tourner de $120^\circ$ ».
+:::
+
+::: etape Le tracé de « triangle (20) »
+Le bloc répète $3$ fois « avancer de 20 pas ; tourner ↺ de 120 degrés » : trois côtés de longueur $20$, et le lutin revient à son point de départ après $3 \times 120^\circ = 360^\circ$.
+:::
+
+::: etape L'angle de 120°
+Les angles d'un triangle équilatéral mesurent $60^\circ$ ; le lutin tourne de l'angle extérieur : $180^\circ - 60^\circ = 120^\circ$.
+:::
+
+::: resultat
+Un triangle équilatéral de côté $20$ ; le lutin tourne de $120^\circ = \dfrac{360}{3}$, l'angle extérieur.
+:::
+
+::: attention Erreur fréquente
+Tourner de $60^\circ$ : c’est l’angle intérieur.
+:::
+
+## Question 2 : Le premier passage dans la boucle
+
+::: methode
+Le triangle ramène le lutin en $(-150\ ;\ 0)$ ; il avance de $20 + 10$, puis longueur augmente de $20$.
+:::
+
+::: etape Bloc par bloc
+- « aller à x : −150 y : 0 » : le lutin est en $(-150\ ;\ 0)$.
+- « mettre longueur à 20 » : longueur vaut $20$.
+- « triangle (longueur) » : triangle de côté $20$ ; le lutin revient en $(-150\ ;\ 0)$.
+- « avancer de longueur + 10 » : il avance de $20 + 10 = 30$, jusqu'en $(-120\ ;\ 0)$.
+- « ajouter 20 à longueur » : longueur vaut $20 + 20 = 40$.
+:::
+
+::: resultat
+longueur vaut $40$ et le lutin est en $(-120\ ;\ 0)$.
+:::
+
+::: attention Erreur fréquente
+Augmenter longueur avant d’avancer : l’ordre des blocs compte.
+:::
+
+## Question 3 : Le bon dessin
+
+::: methode
+On compare la taille des triangles et l'espace entre eux avec ce que fait le script.
+:::
+
+::: etape Deux observations
+- longueur augmente de $20$ à chaque passage : les triangles **grandissent** ($20$, $40$, $60$, $80$). Le dessin C, aux triangles égaux, ne convient pas.
+- Entre deux triangles, le lutin avance de longueur $+ 10$ : il dépasse le triangle de $10$, donc il reste un **espace** de $10$. Le dessin A, aux triangles accolés, ne convient pas.
+:::
+
+[IMAGE_3]
+
+::: resultat
+C'est le dessin B.
+:::
+
+::: attention Erreur fréquente
+Choisir des triangles égaux : longueur augmente de $20$ à chaque passage.
+:::
+
+## Question 4 : La longueur tracée
+
+::: methode
+$3 \times (20 + 40 + 60 + 80)$.
+:::
+
+::: etape
+Les quatre triangles ont pour côtés $20$, $40$, $60$ et $80$ ; chacun a trois côtés :
+$$3 \times (20 + 40 + 60 + 80) = 3 \times 200 = 600$$
+:::
+
+::: resultat
+La longueur tracée est $600$.
+:::
+
+::: attention Erreur fréquente
+Compter un seul côté par triangle.
+:::
+
+## Question 5 : La fin du script
+
+::: methode
+x augmente de $30$, $50$, $70$ et $90$ : $-150 + 240$.
+:::
+
+::: etape Les déplacements stylo relevé
+Le lutin avance de $20 + 10$, $40 + 10$, $60 + 10$ et $80 + 10$ :
+$$-150 + 30 + 50 + 70 + 90 = 90$$
+:::
+
+::: resultat
+Le lutin finit en $(90\ ;\ 0)$ ; longueur vaut $20 + 4 \times 20 = 100$.
+:::
+
+::: attention Erreur fréquente
+Oublier le dernier « avancer » après le quatrième triangle.
+:::
+
+## Question 6 : Obtenir le dessin C
+
+::: methode
+Sans « ajouter 20 à longueur », les quatre triangles ont le même côté.
+:::
+
+::: etape
+Dans le dessin C, les triangles ont tous le côté $20$ et sont espacés de $10$ : longueur ne doit plus changer.
+:::
+
+::: resultat
+Il suffit de supprimer le bloc « ajouter 20 à longueur ».
+:::
+
+::: attention Erreur fréquente
+Oublier que longueur change à chaque passage : à chaque tour, il faut utiliser la **nouvelle** valeur de longueur, à la fois pour le triangle et pour le déplacement.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Un triangle équilatéral de côté $20$ ; $120^\circ$ est l'angle extérieur ($3 \times 120^\circ = 360^\circ$).
+2. longueur $= 40$ ; $(-120\ ;\ 0)$
+3. Le dessin B
+4. $600$
+5. $(90\ ;\ 0)$ ; longueur $= 100$
+6. Supprimer « ajouter 20 à longueur »
+
+===
+

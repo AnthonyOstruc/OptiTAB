@@ -216,7 +216,9 @@ def blocs(nom):
 ns = {}
 exec(blocs("cours_225.txt")[0], ns)
 ok(repr(ns["maximum"](lambda t: -t**2 + 4 * t, 0, 5, 100)) == "4.0", "exec cours : maximum(f, 0, 5, 100) renvoie 4.0")
-prog2024 = next(b for b in blocs("exercices.txt") if "a, b, n = 0, 4, 4" in b)
+# 07/12 : 2024 retiré (10 exercices au plus) ; son programme reste vérifié dans la copie d'avant le retrait
+_AV10 = sorted((ICI / "sauvegardes").glob("exercices_avant_10_*.txt"))
+prog2024 = next(b for b in blocs(str(_AV10[0].relative_to(ICI)) if _AV10 else "exercices.txt") if "a, b, n = 0, 4, 4" in b)
 for n, attendu in ((4, "2.0 6.0\n"), (8, "2.5 6.25\n")):
     code = prog2024.replace("a, b, n = 0, 4, 4", f"a, b, n = 0, 4, {n}")
     buf = io.StringIO()

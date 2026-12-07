@@ -394,3 +394,33 @@ def intervalle_sondage():
 
 
 FIGURES["cours_intervalle_sondage"] = intervalle_sondage()
+
+
+# ---------------------------------------------------------------- 2010 Q3 (corrigé, 07/12) : |f - 0,5| <= 0,1
+def intervalle_2010():
+    """2010 Q3 : n = 100, p = 0,5, e = 1/racine(100) = 0,1 ; la condition |f - p| <= e signifie f dans [0,4 ; 0,6]."""
+    u = 15.0
+    X = lambda v: (v - 0.3) * u
+    s = [r"\begin{tikzpicture}", STY]
+    s.append(r"\draw[axe,-{Stealth[length=2mm]}] (0,0) -- (%.3f,0);" % (X(0.7) + 0.4))
+    for k in range(9):
+        v = 0.3 + 0.05 * k
+        s.append(r"\draw[tic] (%.3f,-.08) -- (%.3f,.08);" % (X(v), X(v)))
+        if k % 2 == 0:
+            s.append(r"\node[grad,anchor=north] at (%.3f,-.14) {$%s$};" % (X(v), frv(round(v, 2))))
+    s.append(r"\draw[otGreen,line width=4pt,opacity=.9] (%.3f,0) -- (%.3f,0);" % (X(0.4), X(0.6)))
+    for v in (0.4, 0.6):
+        s.append(r"\draw[otGreenDark,line width=1.2pt] (%.3f,-.2) -- (%.3f,.2);" % (X(v), X(v)))
+    s.append(r"\draw[otOrange!90!black,line width=.9pt,dash pattern=on 3pt off 2pt] (%.3f,-.05) -- (%.3f,1.25);" % (X(0.5), X(0.5)))
+    s.append(r"\node[anchor=south,text=otOrange!90!black,inner sep=1.5pt] at (%.3f,1.27) {$p=0{,}5$};" % X(0.5))
+    s.append(r"\draw[cote] (%.3f,.6) -- (%.3f,.6);" % (X(0.4), X(0.5)))
+    s.append(r"\draw[cote] (%.3f,.6) -- (%.3f,.6);" % (X(0.5), X(0.6)))
+    s.append(r"\node[anchor=south,text=otInk,inner sep=1.5pt] at (%.3f,.64) {$e=0{,}1$};" % X(0.45))
+    s.append(r"\node[anchor=south,text=otInk,inner sep=1.5pt] at (%.3f,.64) {$e=0{,}1$};" % X(0.55))
+    s.append(r"\node[anchor=north,text=otGreenDark] at (%.3f,-.62) {$|f-0{,}5|\le 0{,}1 \iff 0{,}4\le f\le 0{,}6$};" % X(0.5))
+    s.append(r"\node[anchor=north,text=otInk] at (%.3f,-1.22) {$c$ compte les échantillons dont $f$ est dans cet intervalle};" % X(0.5))
+    s.append(r"\end{tikzpicture}")
+    return "\n".join(s)
+
+
+FIGURES["e2010_intervalle"] = intervalle_2010()

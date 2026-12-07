@@ -1,0 +1,1235 @@
+=== Découverte - Plier une feuille de papier
+Id: 2528
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Une feuille de papier a une épaisseur de $0{,}1$ mm. À chaque fois qu'on la plie en deux, le nombre de couches double.
+
+[IMAGE_1]
+
+1. Combien de couches obtient-on après $3$ pliages ? Écrire ce nombre comme une puissance de $2$, puis donner l'épaisseur obtenue.
+2. Même question après $7$ pliages.
+3. Même question après $10$ pliages.
+4. Exprimer le nombre de couches, puis l'épaisseur en millimètres, après $n$ pliages.
+5. Combien de pliages faudrait-il, en théorie, pour que l'épaisseur dépasse $1$ m ?
+6. Après $42$ pliages, on obtiendrait environ $4{,}4 \times 10^{12}$ couches. Calculer l'épaisseur en kilomètres et la comparer à la distance Terre – Lune, environ $384\,000$ km.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Trois pliages
+
+::: methode
+Chaque pliage multiplie le nombre de couches par $2$.
+:::
+
+::: etape Compter les couches
+$1 \to 2 \to 4 \to 8$ couches, et $8 = 2 \times 2 \times 2 = 2^3$.
+:::
+
+[IMAGE_2]
+
+::: etape Calculer l'épaisseur
+Épaisseur $=$ nombre de couches $\times$ épaisseur d'une couche : $8 \times 0{,}1 = 0{,}8$ mm.
+:::
+
+::: resultat
+Après $3$ pliages : $2^3 = 8$ couches, soit une épaisseur de $0{,}8$ mm.
+:::
+
+::: attention Erreur fréquente
+Ajouter $2$ couches à chaque pliage au lieu de **doubler** : après $3$ pliages, on n'a pas $6$ couches, mais $2 \times 2 \times 2 = 8$.
+:::
+
+## Question 2 : Sept pliages
+
+::: methode
+Nombre de couches $= 2^{\text{nombre de pliages}}$, puis $\times 0{,}1$ mm.
+:::
+
+::: etape Nombre de couches
+On multiplie $7$ fois par $2$ : $2^7 = 128$ couches.
+:::
+
+::: etape Épaisseur
+$128 \times 0{,}1 = 12{,}8$ mm.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Après $7$ pliages : $2^7 = 128$ couches, soit $12{,}8$ mm.
+:::
+
+::: attention Erreur fréquente
+Calculer $2 \times 7$ au lieu de $2^7$.
+:::
+
+## Question 3 : Dix pliages
+
+::: methode
+Même méthode avec $10$ pliages.
+:::
+
+::: etape Nombre de couches
+$2^{10} = 2^7 \times 2 \times 2 \times 2 = 128 \times 8 = 1\,024$ couches.
+:::
+
+::: etape Épaisseur
+$1\,024 \times 0{,}1 = 102{,}4$ mm, soit environ $10$ cm.
+:::
+
+::: resultat
+Après $10$ pliages : $2^{10} = 1\,024$ couches, soit $102{,}4$ mm.
+:::
+
+::: attention Erreur fréquente
+Oublier de multiplier par l’épaisseur $0{,}1$ mm.
+:::
+
+## Question 4 : Le cas général
+
+::: methode
+Après $n$ pliages, on a multiplié $n$ fois le nombre de couches par $2$.
+:::
+
+::: etape Nombre de couches
+$\underbrace{2 \times 2 \times \cdots \times 2}_{n \text{ facteurs}} = 2^n$.
+:::
+
+::: resultat
+Après $n$ pliages : $2^n$ couches et une épaisseur de $0{,}1 \times 2^n$ mm.
+:::
+
+::: attention Erreur fréquente
+Écrire $2n$ au lieu de $2^n$.
+:::
+
+## Question 5 : Dépasser un mètre
+
+::: methode
+On convertit $1$ m en millimètres, puis on cherche $n$ par essais successifs.
+:::
+
+::: etape Traduire la condition
+$1$ m $= 1\,000$ mm. Il faut $0{,}1 \times 2^n \gt 1\,000$, c'est-à-dire $2^n \gt 10\,000$.
+:::
+
+::: etape Essais en doublant
+$2^{10} = 1\,024$ ; $2^{11} = 2\,048$ ; $2^{12} = 4\,096$ ; $2^{13} = 8\,192$ ; $2^{14} = 16\,384$.
+
+$2^{13} = 8\,192 \lt 10\,000$ ne suffit pas, mais $2^{14} = 16\,384 \gt 10\,000$ convient.
+:::
+
+::: point Vérification
+Avec $14$ pliages, l'épaisseur vaut $0{,}1 \times 16\,384 = 1\,638{,}4$ mm, soit environ $1{,}64$ m.
+:::
+
+[IMAGE_4]
+
+::: resultat
+Il faudrait $14$ pliages.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir $1$ m en mm.
+:::
+
+## Question 6 : Jusqu'à la Lune ?
+
+::: methode
+On exprime l'épaisseur d'une couche en mètres avec une puissance de $10$, puis on multiplie.
+:::
+
+::: etape Épaisseur d'une couche en mètres
+$0{,}1$ mm $= 0{,}000\,1$ m $= 10^{-4}$ m.
+:::
+
+::: etape Épaisseur totale
+$$
+\begin{aligned}
+4{,}4 \times 10^{12} \times 10^{-4} &= 4{,}4 \times 10^{12 + (-4)} \\
+&= 4{,}4 \times 10^{8} \text{ m}
+\end{aligned}
+$$
+:::
+
+::: etape Conversion en kilomètres
+$1$ km $= 10^3$ m, donc on divise par $10^3$ : $4{,}4 \times 10^{8 - 3} = 4{,}4 \times 10^{5}$ km $= 440\,000$ km.
+:::
+
+::: resultat
+L'épaisseur serait d'environ $440\,000$ km : plus que la distance Terre – Lune ($384\,000$ km) !
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir l’épaisseur en mètres.
+:::
+
+::: retenir
+Doubler, c'est multiplier par $2$ : les puissances de $2$ grandissent extrêmement vite. En pratique, on ne réussit pas à plier une feuille plus de $7$ ou $8$ fois.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $2^3 = 8$ couches ; $0{,}8$ mm
+2. $2^7 = 128$ couches ; $12{,}8$ mm
+3. $2^{10} = 1\,024$ couches ; $102{,}4$ mm
+4. $2^n$ couches ; $0{,}1 \times 2^n$ mm
+5. $14$ pliages
+6. $4{,}4 \times 10^{5}$ km, plus que $384\,000$ km
+
+===
+
+=== Découverte - Déplacer la virgule avec une puissance de 10
+Id: 2530
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Multiplier par $10^n$ décale la virgule de $n$ rangs vers la droite ; multiplier par $10^{-n}$ la décale de $n$ rangs vers la gauche.
+
+[IMAGE_1]
+
+1. Calculer $3{,}45 \times 10^2$.
+2. Calculer $3{,}45 \times 10^{-2}$.
+3. Calculer $72 \times 10^{-3}$.
+4. Calculer $0{,}6 \times 10^4$.
+5. Trouver l'entier $n$ tel que $4{,}7 \times 10^n = 47\,000$.
+6. Trouver l'entier $n$ tel que $2{,}5 \times 10^n = 0{,}000\,25$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Vers la droite
+
+::: methode
+L'exposant $2$ est positif : la virgule avance de $2$ rangs vers la droite.
+:::
+
+::: etape Déplacer la virgule
+$3{,}45 \to 34{,}5 \to 345$.
+:::
+
+::: resultat
+$3{,}45 \times 10^2 = 345$
+:::
+
+::: attention Erreur fréquente
+Faire reculer la virgule : l’exposant est positif.
+:::
+
+## Question 2 : Vers la gauche
+
+::: methode
+L'exposant $-2$ est négatif : la virgule recule de $2$ rangs vers la gauche, et on complète par des zéros.
+:::
+
+::: etape Déplacer la virgule
+$3{,}45 \to 0{,}345 \to 0{,}034\,5$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+$3{,}45 \times 10^{-2} = 0{,}034\,5$
+:::
+
+::: attention Erreur fréquente
+Faire avancer la virgule : l’exposant est négatif.
+:::
+
+## Question 3 : Un entier multiplié par une puissance négative
+
+::: methode
+Un entier a une virgule cachée à sa droite : $72 = 72{,}0$.
+:::
+
+::: etape Déplacer la virgule
+La virgule recule de $3$ rangs : $72{,}0 \to 7{,}2 \to 0{,}72 \to 0{,}072$.
+:::
+
+::: point Vérification
+$72 \times 10^{-3} = \dfrac{72}{1\,000} = 0{,}072$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$72 \times 10^{-3} = 0{,}072$
+:::
+
+::: attention Erreur fréquente
+Oublier que $72 = 72{,}0$ : la virgule est après le $2$.
+:::
+
+## Question 4 : Un décimal multiplié par $10^4$
+
+::: methode
+$\times 10^4$ : la virgule avance de $4$ rangs.
+:::
+
+::: etape Déplacer la virgule
+La virgule avance de $4$ rangs, en complétant par des zéros : $0{,}6 \to 6 \to 60 \to 600 \to 6\,000$.
+:::
+
+[IMAGE_4]
+
+::: resultat
+$0{,}6 \times 10^4 = 6\,000$
+:::
+
+::: attention Erreur fréquente
+Écrire $0{,}6000$ : il faut compléter par des zéros à droite de l’entier.
+:::
+
+## Question 5 : Retrouver un exposant positif
+
+::: methode
+On compte de combien de rangs la virgule s'est déplacée, et dans quel sens.
+:::
+
+::: etape Compter les rangs
+De $4{,}7$ à $47\,000$, la virgule avance de $4$ rangs vers la droite : $4{,}7 \to 47 \to 470 \to 4\,700 \to 47\,000$.
+:::
+
+[IMAGE_5]
+
+::: resultat
+$n = 4$ : $4{,}7 \times 10^4 = 47\,000$.
+:::
+
+::: attention Erreur fréquente
+Compter les zéros de $47\,000$ : $3$, au lieu des rangs.
+:::
+
+## Question 6 : Retrouver un exposant négatif
+
+::: methode
+On compte de combien de rangs recule la virgule.
+:::
+
+::: etape Compter les rangs
+De $2{,}5$ à $0{,}000\,25$, la virgule recule de $4$ rangs vers la gauche : $2{,}5 \to 0{,}25 \to 0{,}025 \to 0{,}002\,5 \to 0{,}000\,25$.
+:::
+
+[IMAGE_6]
+
+::: resultat
+$n = -4$ : $2{,}5 \times 10^{-4} = 0{,}000\,25$.
+:::
+
+::: attention Erreur fréquente
+Compter seulement les zéros après la virgule : $0{,}000\,25$ en a $3$, mais l'exposant est $-4$. On compte les rangs parcourus par la virgule pour aller se placer juste après le premier chiffre non nul.
+:::
+
+::: retenir
+Un résultat plus grand que le nombre de départ correspond à un exposant positif ; un résultat plus petit, à un exposant négatif.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $345$
+2. $0{,}034\,5$
+3. $0{,}072$
+4. $6\,000$
+5. $n = 4$
+6. $n = -4$
+
+===
+
+=== Découverte - Calculer et comparer en notation scientifique
+Id: 2533
+Difficulté: easy
+
+Énoncé:
+<!-- optitab:1 -->
+Pour multiplier ou diviser des nombres en notation scientifique, on regroupe les premiers facteurs d'un côté et les puissances de $10$ de l'autre.
+
+1. Calculer $(3 \times 10^4) \times (2 \times 10^5)$.
+2. Calculer $(4 \times 10^3) \times (5 \times 10^{-7})$ et donner le résultat en notation scientifique.
+3. Calculer $\dfrac{9 \times 10^8}{3 \times 10^2}$.
+4. Calculer $\dfrac{1{,}2 \times 10^{-3}}{4 \times 10^5}$ et donner le résultat en notation scientifique.
+5. Comparer $3{,}1 \times 10^5$ et $9{,}8 \times 10^4$.
+6. Ranger dans l'ordre croissant : $2 \times 10^{-3}$ ; $5 \times 10^{-4}$ ; $1{,}5 \times 10^{-3}$.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Un premier produit
+
+::: methode
+Dans un produit, on peut changer l'ordre des facteurs : on multiplie les premiers facteurs entre eux et les puissances de $10$ entre elles.
+:::
+
+::: etape Regrouper
+$$
+\begin{aligned}
+(3 \times 10^4) \times (2 \times 10^5) &= (3 \times 2) \times (10^4 \times 10^5) \\
+&= 6 \times 10^{9}
+\end{aligned}
+$$
+:::
+
+[IMAGE_1]
+
+::: resultat
+$(3 \times 10^4) \times (2 \times 10^5) = 6 \times 10^9$
+:::
+
+::: attention Erreur fréquente
+Multiplier les exposants : $10^{20}$.
+:::
+
+## Question 2 : Un produit à corriger
+
+::: methode
+On multiplie les nombres, puis les puissances de $10$ ; on ajuste.
+:::
+
+::: etape Regrouper
+$$
+\begin{aligned}
+(4 \times 10^3) \times (5 \times 10^{-7}) &= (4 \times 5) \times 10^{3 + (-7)} \\
+&= 20 \times 10^{-4}
+\end{aligned}
+$$
+:::
+
+::: etape Corriger le premier facteur
+$20 = 2 \times 10^1$, donc $20 \times 10^{-4} = 2 \times 10^{1 + (-4)} = 2 \times 10^{-3}$.
+:::
+
+::: resultat
+$(4 \times 10^3) \times (5 \times 10^{-7}) = 2 \times 10^{-3}$
+:::
+
+::: attention Erreur fréquente
+S'arrêter à $20 \times 10^{-4}$ : le calcul est juste, mais ce n'est pas une notation scientifique, car $20 \geq 10$.
+:::
+
+## Question 3 : Un quotient
+
+::: methode
+On divise les premiers facteurs entre eux et les puissances de $10$ entre elles.
+:::
+
+::: etape Séparer
+$$
+\begin{aligned}
+\frac{9 \times 10^8}{3 \times 10^2} &= \frac{9}{3} \times \frac{10^8}{10^2} \\
+&= 3 \times 10^{8 - 2} \\
+&= 3 \times 10^6
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+$\dfrac{9 \times 10^8}{3 \times 10^2} = 3 \times 10^6$
+:::
+
+::: attention Erreur fréquente
+Diviser les exposants : $10^4$.
+:::
+
+## Question 4 : Un quotient à corriger
+
+::: methode
+On divise les nombres, puis les puissances de $10$ ; on ajuste.
+:::
+
+::: etape Séparer
+$$
+\begin{aligned}
+\frac{1{,}2 \times 10^{-3}}{4 \times 10^5} &= \frac{1{,}2}{4} \times 10^{-3 - 5} \\
+&= 0{,}3 \times 10^{-8}
+\end{aligned}
+$$
+:::
+
+::: etape Corriger le premier facteur
+$0{,}3 = 3 \times 10^{-1}$, donc $0{,}3 \times 10^{-8} = 3 \times 10^{-1 + (-8)} = 3 \times 10^{-9}$.
+:::
+
+::: resultat
+$\dfrac{1{,}2 \times 10^{-3}}{4 \times 10^5} = 3 \times 10^{-9}$
+:::
+
+::: attention Erreur fréquente
+Laisser $0{,}3 \times 10^{-8}$.
+:::
+
+## Question 5 : Comparer deux nombres
+
+::: methode
+On compare d'abord les exposants : le plus grand exposant donne le plus grand nombre.
+:::
+
+::: etape Comparer les exposants
+$5 \gt 4$, donc $3{,}1 \times 10^5 \gt 9{,}8 \times 10^4$.
+:::
+
+::: point Vérification
+$3{,}1 \times 10^5 = 310\,000$ et $9{,}8 \times 10^4 = 98\,000$.
+:::
+
+::: resultat
+$3{,}1 \times 10^5 \gt 9{,}8 \times 10^4$
+:::
+
+::: attention Erreur fréquente
+Comparer seulement les premiers facteurs ($3{,}1 \lt 9{,}8$) sans regarder les exposants : on conclurait à tort que le premier nombre est le plus petit.
+:::
+
+## Question 6 : Ranger trois nombres
+
+::: methode
+On compare d’abord les exposants, puis les nombres.
+:::
+
+::: etape Le plus petit exposant
+$5 \times 10^{-4}$ a l'exposant le plus petit ($-4 \lt -3$) : c'est le plus petit des trois.
+:::
+
+::: etape À exposant égal
+$2 \times 10^{-3}$ et $1{,}5 \times 10^{-3}$ ont le même exposant : on compare $1{,}5 \lt 2$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+$5 \times 10^{-4} \lt 1{,}5 \times 10^{-3} \lt 2 \times 10^{-3}$
+:::
+
+::: attention Erreur fréquente
+Ranger selon les premiers facteurs seulement.
+:::
+
+::: retenir
+En notation scientifique, l'exposant indique la « taille » du nombre : on le regarde en premier, puis on compare les premiers facteurs.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $6 \times 10^9$
+2. $2 \times 10^{-3}$
+3. $3 \times 10^6$
+4. $3 \times 10^{-9}$
+5. $3{,}1 \times 10^5 \gt 9{,}8 \times 10^4$
+6. $5 \times 10^{-4} \lt 1{,}5 \times 10^{-3} \lt 2 \times 10^{-3}$
+
+===
+
+=== Entraînement - Comparer des densités de population
+Id: 2539
+Difficulté: medium
+
+Énoncé:
+<!-- optitab:1 -->
+La densité de population d'un territoire est le nombre moyen d'habitants par km². On donne les valeurs suivantes (arrondies).
+
+| Territoire | Population | Superficie (km²) |
+|---|---|---|
+| France | $6{,}8 \times 10^{7}$ | $5{,}5 \times 10^{5}$ |
+| Inde | $1{,}44 \times 10^{9}$ | $3{,}29 \times 10^{6}$ |
+| Monde (terres émergées) | $8{,}1 \times 10^{9}$ | $1{,}49 \times 10^{8}$ |
+
+[IMAGE_1]
+
+1. Combien de fois la population mondiale est-elle plus grande que celle de la France ? Arrondir à l'unité.
+2. Calculer la densité de population de la France, arrondie à l'unité.
+3. Calculer la densité de population moyenne du monde, arrondie à l'unité.
+4. Calculer la densité de population de l'Inde, arrondie à l'unité.
+5. Ranger les trois densités dans l'ordre croissant.
+6. Si toutes les terres émergées avaient la densité de la France, quelle serait la population mondiale ? Donner le résultat en notation scientifique, avec deux chiffres.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le monde et la France
+
+::: methode
+« Combien de fois plus » : on divise la plus grande population par la plus petite.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{8{,}1 \times 10^{9}}{6{,}8 \times 10^{7}} &= \frac{8{,}1}{6{,}8} \times 10^{9 - 7} \\
+&\approx 1{,}191 \times 10^{2}
+\end{aligned}
+$$
+:::
+
+::: resultat
+La population mondiale est environ $119$ fois plus grande que celle de la France.
+:::
+
+::: attention Erreur fréquente
+Diviser la France par le monde.
+:::
+
+## Question 2 : La densité de la France
+
+::: methode
+Densité $=$ population $:$ superficie.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{6{,}8 \times 10^{7}}{5{,}5 \times 10^{5}} &= \frac{6{,}8}{5{,}5} \times 10^{7 - 5} \\
+&\approx 1{,}236 \times 10^{2}
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+La France compte environ $124$ habitants par km².
+:::
+
+::: attention Erreur fréquente
+Diviser la superficie par la population.
+:::
+
+## Question 3 : La densité mondiale
+
+::: methode
+Densité $=$ population $:$ superficie.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{8{,}1 \times 10^{9}}{1{,}49 \times 10^{8}} &= \frac{8{,}1}{1{,}49} \times 10^{9 - 8} \\
+&\approx 5{,}436 \times 10^{1}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le monde compte en moyenne environ $54$ habitants par km².
+:::
+
+::: attention Erreur fréquente
+Oublier de soustraire les exposants.
+:::
+
+## Question 4 : La densité de l'Inde
+
+::: methode
+Densité $=$ population $:$ superficie.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{1{,}44 \times 10^{9}}{3{,}29 \times 10^{6}} &= \frac{1{,}44}{3{,}29} \times 10^{9 - 6} \\
+&\approx 0{,}437\,7 \times 10^{3}
+\end{aligned}
+$$
+:::
+
+::: resultat
+L'Inde compte environ $438$ habitants par km².
+:::
+
+::: attention Erreur fréquente
+Laisser $0{,}437\,7 \times 10^3$ sans l’ajuster.
+:::
+
+## Question 5 : Ranger les densités
+
+::: methode
+On compare les densités arrondies.
+:::
+
+::: etape Comparer
+$54 \lt 124 \lt 438$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Monde ($54$ hab./km²) $\lt$ France ($124$ hab./km²) $\lt$ Inde ($438$ hab./km²).
+:::
+
+::: attention Erreur fréquente
+Ranger selon les populations.
+:::
+
+::: retenir
+Une densité permet de comparer des territoires de tailles très différentes : l'Inde est moins étendue que le monde, mais elle est beaucoup plus densément peuplée.
+:::
+
+## Question 6 : Une Terre peuplée comme la France
+
+::: methode
+Population $=$ densité $\times$ superficie. On garde la valeur non arrondie de la densité.
+:::
+
+::: etape Écrire le calcul
+$$\text{Population} = \frac{6{,}8 \times 10^{7}}{5{,}5 \times 10^{5}} \times 1{,}49 \times 10^{8}$$
+:::
+
+::: etape Calculer
+$$
+\begin{aligned}
+\frac{6{,}8 \times 1{,}49}{5{,}5} \times 10^{7 - 5 + 8} &\approx 1{,}842 \times 10^{10} \\
+&\approx 1{,}8 \times 10^{10}
+\end{aligned}
+$$
+:::
+
+::: resultat
+La population mondiale serait d'environ $1{,}8 \times 10^{10}$ habitants, plus du double de la population actuelle.
+:::
+
+::: attention Erreur fréquente
+Arrondir trop tôt la densité (par exemple à $100$) : on trouverait $1{,}49 \times 10^{10}$, un résultat faussé de près de $20$ %.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. Environ $119$ fois
+2. Environ $124$ hab./km²
+3. Environ $54$ hab./km²
+4. Environ $438$ hab./km²
+5. Monde $\lt$ France $\lt$ Inde
+6. Environ $1{,}8 \times 10^{10}$ habitants
+
+===
+
+=== Problème - Les données d'un film en 4K
+Id: 2544
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Une image « 4K » compte $3\,840$ pixels en largeur et $2\,160$ pixels en hauteur. Chaque pixel est codé sur $3$ octets. Un film est affiché à raison de $60$ images par seconde. On rappelle que $1$ Go $= 10^{9}$ octets et $1$ To $= 10^{12}$ octets.
+
+[IMAGE_1]
+
+1. Combien de pixels une image contient-elle ? Donner une valeur approchée en notation scientifique.
+2. Quelle est la taille d'une image, en octets ?
+3. Combien d'octets faut-il pour une seconde de film ?
+4. En utilisant la valeur arrondie $1{,}5 \times 10^{9}$ octets par seconde, calculer la taille d'une heure de film non compressé, en téraoctets.
+5. Grâce à la compression, la taille est divisée par $1\,000$. Quelle est alors la taille d'une heure de film, en gigaoctets ?
+6. Une connexion Internet télécharge $6{,}25 \times 10^{6}$ octets par seconde. Combien de temps faut-il pour télécharger une heure de film compressé ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le nombre de pixels
+
+::: methode
+Les pixels forment un rectangle : nombre de pixels $=$ largeur $\times$ hauteur.
+:::
+
+::: etape Multiplier
+$3\,840 \times 2\,160 = 8\,294\,400$.
+:::
+
+[IMAGE_2]
+
+::: resultat
+Une image contient $8\,294\,400 \approx 8{,}3 \times 10^6$ pixels.
+:::
+
+::: attention Erreur fréquente
+Additionner les dimensions.
+:::
+
+## Question 2 : La taille d'une image
+
+::: methode
+Pixels $\times 3$ octets.
+:::
+
+::: etape Multiplier par $3$ octets
+$8\,294\,400 \times 3 = 24\,883\,200$ octets.
+:::
+
+::: resultat
+Une image occupe $24\,883\,200 \approx 2{,}5 \times 10^7$ octets, soit environ $25$ Mo.
+:::
+
+::: attention Erreur fréquente
+Oublier les $3$ octets par pixel.
+:::
+
+## Question 3 : Une seconde de film
+
+::: methode
+Taille d’une image $\times 60$ images.
+:::
+
+::: etape Multiplier par $60$ images
+$24\,883\,200 \times 60 = 1\,492\,992\,000$ octets.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Une seconde de film occupe environ $1{,}5 \times 10^{9}$ octets.
+:::
+
+::: attention Erreur fréquente
+Oublier les $60$ images par seconde.
+:::
+
+## Question 4 : Une heure non compressée
+
+::: methode
+On convertit une heure en secondes, puis on multiplie.
+:::
+
+::: etape Durée en secondes
+$1$ h $= 60 \times 60$ s $= 3\,600$ s $= 3{,}6 \times 10^3$ s.
+:::
+
+::: etape Multiplier
+$$
+\begin{aligned}
+1{,}5 \times 10^{9} \times 3{,}6 \times 10^{3} &= (1{,}5 \times 3{,}6) \times 10^{9 + 3} \\
+&= 5{,}4 \times 10^{12}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Une heure de film non compressé occupe environ $5{,}4 \times 10^{12}$ octets, soit $5{,}4$ To.
+:::
+
+::: attention Erreur fréquente
+Compter $60$ secondes dans une heure : une heure compte $60 \times 60 = 3\,600$ secondes.
+:::
+
+## Question 5 : Avec compression
+
+::: methode
+Taille $: 10^3$.
+:::
+
+::: etape Diviser par $10^3$
+$$\frac{5{,}4 \times 10^{12}}{10^{3}} = 5{,}4 \times 10^{9} \text{ octets}$$
+:::
+
+::: resultat
+Une heure de film compressé occupe environ $5{,}4$ Go.
+:::
+
+::: attention Erreur fréquente
+Diviser par $10$ au lieu de $1\,000$.
+:::
+
+## Question 6 : Le téléchargement
+
+::: methode
+Durée $=$ taille $:$ débit.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{5{,}4 \times 10^{9}}{6{,}25 \times 10^{6}} &= \frac{5{,}4}{6{,}25} \times 10^{9 - 6} \\
+&= 0{,}864 \times 10^{3} \\
+&= 864 \text{ s}
+\end{aligned}
+$$
+:::
+
+::: etape Convertir en minutes et secondes
+$864 = 14 \times 60 + 24$, car $14 \times 60 = 840$.
+:::
+
+::: resultat
+Le téléchargement dure $864$ s, soit $14$ min $24$ s.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir les secondes en minutes.
+:::
+
+::: retenir
+On garde les puissances de $10$ jusqu'à la fin du calcul, puis on exprime le résultat dans une unité parlante (minutes, Go…).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $8\,294\,400 \approx 8{,}3 \times 10^6$ pixels
+2. $24\,883\,200 \approx 2{,}5 \times 10^7$ octets
+3. Environ $1{,}5 \times 10^9$ octets
+4. $5{,}4 \times 10^{12}$ octets $= 5{,}4$ To
+5. $5{,}4$ Go
+6. $864$ s $= 14$ min $24$ s
+
+===
+
+=== Type brevet - Les grains de sable d'une plage
+Id: 2545
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Une plage a la forme d'un pavé droit de $3$ km de long et $50$ m de large ; la couche de sable a une épaisseur moyenne de $2$ m. On assimile un grain de sable à un petit cube de $1$ mm de côté.
+
+[IMAGE_1]
+
+On rappelle que le volume d'un pavé droit est égal à longueur $\times$ largeur $\times$ hauteur.
+
+1. Calculer le volume de sable de la plage, en m³. Donner le résultat en notation scientifique.
+2. Exprimer le volume d'un grain de sable en m³, à l'aide d'une puissance de $10$.
+3. En déduire le nombre de grains de sable de la plage.
+4. En réalité, les grains n'occupent que $60$ % du volume, car il y a de l'air entre eux. Corriger le nombre de grains.
+5. Notre galaxie, la Voie lactée, contient environ $2 \times 10^{11}$ étoiles. Combien de fois y a-t-il plus de grains de sable sur cette plage que d'étoiles dans la Voie lactée ?
+6. En comptant $10$ grains par seconde sans jamais s'arrêter, combien d'années faudrait-il pour compter les grains de cette plage ? On prendra $1$ an $\approx 3{,}15 \times 10^{7}$ s et on donnera un ordre de grandeur.
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : Le volume de sable
+
+::: methode
+On exprime les trois dimensions dans la même unité, le mètre, puis on les multiplie.
+:::
+
+::: etape Convertir
+$3$ km $= 3\,000$ m.
+:::
+
+::: etape Multiplier
+$$
+\begin{aligned}
+V &= 3\,000 \times 50 \times 2 \\
+&= 300\,000 \\
+&= 3 \times 10^{5}
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+La plage contient $3 \times 10^{5}$ m³ de sable.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir $3$ km en mètres.
+:::
+
+## Question 2 : Le volume d'un grain
+
+::: methode
+On convertit le côté en mètres, puis on calcule le volume du cube : côté $\times$ côté $\times$ côté.
+:::
+
+::: etape Côté en mètres
+$1$ mm $= 10^{-3}$ m.
+:::
+
+::: etape Volume du cube
+$$
+\begin{aligned}
+10^{-3} \times 10^{-3} \times 10^{-3} &= 10^{-3 + (-3) + (-3)} \\
+&= 10^{-9}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Un grain a un volume de $10^{-9}$ m³.
+:::
+
+::: attention Erreur fréquente
+Convertir $1$ mm³ en « $10^{-3}$ m³ » : pour un volume, on multiplie **trois fois** par $10^{-3}$. Ainsi $1$ mm³ $= 10^{-9}$ m³.
+:::
+
+## Question 3 : Le nombre de grains
+
+::: methode
+Nombre de grains $=$ volume de sable $:$ volume d'un grain.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{3 \times 10^{5}}{10^{-9}} &= 3 \times 10^{5 - (-9)} \\
+&= 3 \times 10^{14}
+\end{aligned}
+$$
+:::
+
+[IMAGE_3]
+
+::: resultat
+La plage contiendrait $3 \times 10^{14}$ grains de sable.
+:::
+
+::: attention Erreur fréquente
+Multiplier les volumes au lieu de les diviser.
+:::
+
+## Question 4 : Tenir compte de l'air
+
+::: methode
+Prendre $60$ %, c'est multiplier par $0{,}6$.
+:::
+
+::: etape Multiplier
+$$0{,}6 \times 3 \times 10^{14} = 1{,}8 \times 10^{14}$$
+:::
+
+::: resultat
+La plage contient environ $1{,}8 \times 10^{14}$ grains de sable.
+:::
+
+::: attention Erreur fréquente
+Calculer $60 + 3 \times 10^{14}$.
+:::
+
+## Question 5 : Des grains et des étoiles
+
+::: methode
+Nombre de grains $:$ nombre d’étoiles.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{1{,}8 \times 10^{14}}{2 \times 10^{11}} &= 0{,}9 \times 10^{3} \\
+&= 900
+\end{aligned}
+$$
+:::
+
+::: resultat
+Il y a environ $900$ fois plus de grains de sable sur cette plage que d'étoiles dans la Voie lactée.
+:::
+
+::: attention Erreur fréquente
+Diviser les étoiles par les grains.
+:::
+
+## Question 6 : Le temps de comptage
+
+::: methode
+Durée en secondes, puis en années.
+:::
+
+::: etape Durée en secondes
+À $10$ grains par seconde : $\dfrac{1{,}8 \times 10^{14}}{10} = 1{,}8 \times 10^{13}$ s.
+:::
+
+::: etape Durée en années
+$$
+\begin{aligned}
+\frac{1{,}8 \times 10^{13}}{3{,}15 \times 10^{7}} &\approx 0{,}571 \times 10^{6} \\
+&\approx 5{,}7 \times 10^{5}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Il faudrait environ $570\,000$ ans : l'ordre de grandeur est $10^{6}$ ans, soit environ un million d'années.
+:::
+
+::: attention Erreur fréquente
+Oublier de convertir les secondes en années.
+:::
+
+::: retenir
+Pour estimer une très grande quantité, on simplifie la situation (un grain $=$ un cube), on calcule avec des puissances de $10$, puis on corrige (l'air entre les grains).
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $3 \times 10^{5}$ m³
+2. $10^{-9}$ m³
+3. $3 \times 10^{14}$ grains
+4. $1{,}8 \times 10^{14}$ grains
+5. Environ $900$ fois
+6. Environ $5{,}7 \times 10^{5}$ ans (ordre de grandeur : $10^{6}$ ans)
+
+===
+
+=== Type brevet - L'énergie d'un réacteur nucléaire
+Id: 2547
+Difficulté: hard
+
+Énoncé:
+<!-- optitab:1 -->
+Un réacteur nucléaire a une puissance de $1{,}3$ GW. On rappelle que $1$ GW $= 10^{9}$ W et $1$ kW $= 10^{3}$ W.
+
+L'énergie produite, en kilowattheures (kWh), est égale à la puissance en kilowatts multipliée par la durée en heures. Une année compte $8\,760$ heures.
+
+[IMAGE_1]
+
+1. Exprimer la puissance du réacteur en watts, puis en kilowatts, en notation scientifique.
+2. Calculer l'énergie produite en un an par ce réacteur, en kWh. Donner le résultat en notation scientifique, avec trois chiffres.
+3. Un foyer consomme en moyenne $4{,}5 \times 10^{3}$ kWh par an. Combien de foyers ce réacteur peut-il alimenter ?
+4. La France consomme environ $4{,}5 \times 10^{11}$ kWh par an. Combien de réacteurs comme celui-ci faudrait-il, s'ils fonctionnaient toute l'année à pleine puissance ?
+5. Une ampoule LED de $8$ W est allumée $5$ heures par jour pendant $365$ jours. Calculer l'énergie consommée en kWh.
+6. Le kWh coûte $0{,}25$ €. Combien coûte l'éclairage de cette ampoule pendant un an ?
+
+Étapes:
+<!-- optitab:1 -->
+## Question 1 : La puissance du réacteur
+
+::: methode
+On remplace le préfixe giga par $10^9$, puis on divise par $10^3$ pour passer en kilowatts.
+:::
+
+::: etape En watts
+$1{,}3$ GW $= 1{,}3 \times 10^{9}$ W.
+:::
+
+::: etape En kilowatts
+$$
+\begin{aligned}
+\frac{1{,}3 \times 10^{9}}{10^{3}} &= 1{,}3 \times 10^{9 - 3} \\
+&= 1{,}3 \times 10^{6}
+\end{aligned}
+$$
+:::
+
+::: resultat
+La puissance vaut $1{,}3 \times 10^{9}$ W, soit $1{,}3 \times 10^{6}$ kW.
+:::
+
+::: attention Erreur fréquente
+Écrire $1{,}3 \times 10^6$ W : giga, c’est $10^9$.
+:::
+
+## Question 2 : L'énergie produite en un an
+
+::: methode
+Énergie $=$ puissance (en kW) $\times$ durée (en h).
+:::
+
+::: etape Multiplier
+$$
+\begin{aligned}
+1{,}3 \times 10^{6} \times 8\,760 &= 1{,}3 \times 10^{6} \times 8{,}76 \times 10^{3} \\
+&= (1{,}3 \times 8{,}76) \times 10^{9} \\
+&= 11{,}388 \times 10^{9} \\
+&= 1{,}138\,8 \times 10^{10}
+\end{aligned}
+$$
+:::
+
+[IMAGE_2]
+
+::: resultat
+Le réacteur produit environ $1{,}14 \times 10^{10}$ kWh par an.
+:::
+
+::: attention Erreur fréquente
+Oublier qu’un an compte $8\,760$ heures.
+:::
+
+## Question 3 : Le nombre de foyers
+
+::: methode
+Énergie produite $:$ consommation d’un foyer.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{1{,}138\,8 \times 10^{10}}{4{,}5 \times 10^{3}} &\approx 0{,}253 \times 10^{7} \\
+&\approx 2{,}5 \times 10^{6}
+\end{aligned}
+$$
+:::
+
+::: resultat
+Le réacteur peut alimenter environ $2{,}5 \times 10^{6}$ foyers, soit deux millions et demi.
+:::
+
+::: attention Erreur fréquente
+Diviser la consommation par l’énergie produite.
+:::
+
+## Question 4 : Le nombre de réacteurs
+
+::: methode
+Consommation de la France $:$ énergie d’un réacteur.
+:::
+
+::: etape Diviser
+$$
+\begin{aligned}
+\frac{4{,}5 \times 10^{11}}{1{,}138\,8 \times 10^{10}} &\approx 0{,}395 \times 10^{1} \\
+&\approx 39{,}5
+\end{aligned}
+$$
+:::
+
+::: etape Interpréter
+$39$ réacteurs ne suffiraient pas, car $39{,}5 \gt 39$ : il en faut $40$.
+:::
+
+[IMAGE_3]
+
+::: resultat
+Il faudrait environ $40$ réacteurs. En réalité, il en faut davantage, car un réacteur ne fonctionne pas toute l'année à pleine puissance.
+:::
+
+::: attention Erreur fréquente
+Arrondir $39{,}5$ à $39$ : il en faut $40$.
+:::
+
+## Question 5 : L'ampoule LED
+
+::: methode
+On convertit la puissance en kilowatts : $8$ W $= 8 \times 10^{-3}$ kW.
+:::
+
+::: etape Durée d'allumage
+$5 \times 365 = 1\,825$ h.
+:::
+
+::: etape Énergie
+$$8 \times 10^{-3} \times 1\,825 = 14\,600 \times 10^{-3} = 14{,}6$$
+:::
+
+::: resultat
+L'ampoule consomme $14{,}6$ kWh par an.
+:::
+
+::: attention Erreur fréquente
+Multiplier $8$ W par la durée sans convertir : on obtient $14\,600$ Wh (wattheures), et non des kWh.
+:::
+
+## Question 6 : Le coût de l'éclairage
+
+::: methode
+Énergie en kWh $\times$ prix d’un kWh.
+:::
+
+::: etape Multiplier par le prix du kWh
+$14{,}6 \times 0{,}25 = 3{,}65$.
+:::
+
+::: resultat
+L'éclairage de cette ampoule coûte $3{,}65$ € par an.
+:::
+
+::: attention Erreur fréquente
+Multiplier les watts par le prix.
+:::
+
+::: retenir
+Les préfixes (k, M, G) sont des puissances de $10$ : on convertit dans la bonne unité avant tout calcul.
+:::
+
+Solution:
+<!-- optitab:1 -->
+1. $1{,}3 \times 10^{9}$ W $= 1{,}3 \times 10^{6}$ kW
+2. Environ $1{,}14 \times 10^{10}$ kWh
+3. Environ $2{,}5 \times 10^{6}$ foyers
+4. Environ $40$ réacteurs
+5. $14{,}6$ kWh
+6. $3{,}65$ €
+
+===

@@ -248,25 +248,47 @@ def etiquettes(nom):
 
 
 # ================================================================ quiz 1
+IDS_AD = ['u1']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\°])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : lire et recouper")
 q = Q["u1"]
 cible = fr2(q["enonce"])[0]
 larg_A, col_A = PA["u1_enonce"][0]
-LU1 = {"A": None, **dict(zip("BCD", BD["u1_enonce"]))}
+LU1 = {"E": None, **dict(zip("FGH", BD["u1_enonce"]))}
 
 
 def montre(lettre):
-    if lettre == "A":
+    if lettre == "E":
         return egales(larg_A) and (len(col_A), len(larg_A)) == cible
     return lue(LU1[lettre]) == cible
 
 
-V.cle(q, [montre(re.search(r"bande ([A-D])$", c_).group(1)) for c_ in q["choix"]])
+V.cle(q, [montre(re.search(r"bande ([E-H])$", c_).group(1)) for c_ in q["choix"]])
 V.ok(not egales(larg_A) and len(larg_A) == 4 and len(col_A) == 1 and abs(larg_A[col_A[0]] / sum(larg_A) - .25) > .05
      and abs(sum(larg_A) - BD["u1_enonce"][0][2]) < 1e-3 and meme_longueur("u1_enonce")
      and [lue(b_) for b_ in BD["u1_enonce"]] == [lue(b_) for b_ in BD["u1_corrige"]] == [(1, 4), (1, 5), (3, 4)]
      and PA["u1_enonce"] == PA["u1_corrige"] and etiquettes("u1_corrige") == [(1, 4), (1, 5), (3, 4)],
-     "u1 : A = 4 morceaux inégaux (le colorié n'est pas un quart) ; B = 1/4, C = 1/5, D = 3/4 ; même longueur ; énoncé = corrigé")
+     "u1 : E = 4 morceaux inégaux (le colorié n'est pas un quart) ; F = 1/4, G = 1/5, H = 3/4 ; même longueur ; énoncé = corrigé")
 
 q = Q["u2"]
 a2, b2 = nombres(q["enonce"])[:2]

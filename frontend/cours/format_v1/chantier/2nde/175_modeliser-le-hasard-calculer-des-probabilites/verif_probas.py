@@ -200,7 +200,14 @@ eq(46 + 84 + 66 + 54, 250, "Venn 3755 : 250 élèves")
 eq([Fr(x, 1000) for x in (120, 110, 130, 115, 125, 400)],
    [Fr(12, 100), Fr(11, 100), Fr(13, 100), Fr(115, 1000), Fr(125, 1000), Fr(4, 10)], "3754 : fréquences")
 # 2002 : le code de l'énoncé est exécuté (graine fixe)
-EX = (ICI / "exercices.txt").read_text(encoding="utf-8")
+EX_GARDES = (ICI / "exercices.txt").read_text(encoding="utf-8")
+# 07/12 : 10 exercices au plus par chapitre ; les contrôles relisent la copie d'avant le retrait, et les blocs gardés
+# doivent en être des copies exactes (outils/chaine/verif_apres10.py)
+_AVANT10 = sorted((ICI / "sauvegardes").glob("exercices_avant_10_*.txt"))
+EX = _AVANT10[0].read_text(encoding="utf-8") if _AVANT10 else EX_GARDES
+_BLOCS_GARDES = [b for b in __import__("re").split(r"(?m)^(?==== )", EX_GARDES) if b.startswith("=== ")]
+assert 1 <= len(_BLOCS_GARDES) <= 10 and all(b in EX for b in _BLOCS_GARDES), \
+    "exercices.txt : 10 exercices au plus, copies exactes des exercices vérifiés"
 code = re.search(r"Id: 2002\n.*?```python\n(.*?)```", EX, re.S).group(1)
 env = {}
 exec(code, env)

@@ -370,14 +370,14 @@ Multiplier par $k = \dfrac{3}{4}$ ($480$ cm³) ou par $k^2 = \dfrac{9}{16}$ ($36
         "partie": _P[5],
         "enonce": r"Le pavé droit de la figure mesure $4$ unités selon l'axe des abscisses, $2$ selon l'axe des ordonnées et $3$ selon l'axe des altitudes ; l'origine $O$ est l'un de ses sommets. $I$ est le centre de la face du dessus. Associer chaque point à ses coordonnées.",
         "figure": "c4_enonce",
-        "gauche": [r"$A$", r"$B$", r"$C$", r"$I$"],
+        "gauche": [r"$E$", r"$F$", r"$G$", r"$I$"],
         "droite": [r"$(4\ ;\ 0\ ;\ 0)$", r"$(0\ ;\ 2\ ;\ 3)$", r"$(4\ ;\ 2\ ;\ 3)$", r"$(2\ ;\ 1\ ;\ 3)$"],
         "explication": r"""1. **L'ordre** : on lit l'abscisse $x$ (vers la droite), puis l'ordonnée $y$ (vers le fond), puis l'altitude $z$ (vers le haut) (figure).
-2. **Les sommets** : $A$ est sur l'axe des abscisses, à $4$ : $(4\ ;\ 0\ ;\ 0)$ ; $B$ est en haut, au fond, au-dessus de l'axe des ordonnées : $(0\ ;\ 2\ ;\ 3)$ ; $C$, le sommet opposé à $O$, a toutes ses coordonnées maximales : $(4\ ;\ 2\ ;\ 3)$.
+2. **Les sommets** : $E$ est sur l'axe des abscisses, à $4$ : $(4\ ;\ 0\ ;\ 0)$ ; $F$ est en haut, au fond, au-dessus de l'axe des ordonnées : $(0\ ;\ 2\ ;\ 3)$ ; $G$, le sommet opposé à $O$, a toutes ses coordonnées maximales : $(4\ ;\ 2\ ;\ 3)$.
 3. **Le centre $I$** de la face du dessus est au milieu de la longueur et de la profondeur, à l'altitude $3$ : $(2\ ;\ 1\ ;\ 3)$.
 
 ::: resultat
-$A(4\ ;\ 0\ ;\ 0)$, $B(0\ ;\ 2\ ;\ 3)$, $C(4\ ;\ 2\ ;\ 3)$ et $I(2\ ;\ 1\ ;\ 3)$.
+$E(4\ ;\ 0\ ;\ 0)$, $F(0\ ;\ 2\ ;\ 3)$, $G(4\ ;\ 2\ ;\ 3)$ et $I(2\ ;\ 1\ ;\ 3)$.
 :::
 
 ::: attention Erreur fréquente

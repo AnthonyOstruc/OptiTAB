@@ -234,14 +234,36 @@ def jetons_dessines(nom, coul):
 
 
 # ================================================================ quiz 1
+IDS_AD = ['r1', 's2']
+
+# ---------------------------------------------------------------- aucun choix nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\°])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf|widehat|overrightarrow)\b", " ", t_.replace("$", " ")))
+
+
+def _textes_ad(code):
+    """Textes des nœuds TikZ « ... at (x,y) {texte}; » d'une figure."""
+    return re.findall(r"\] at \([^()]*\) \{(.*)\};", code)
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", [])),
+     "qcm et associer : aucun choix ne contient une lettre A, B, C ou D seule (le site donne déjà ces lettres aux boutons)")
+for _id in IDS_AD:
+    V.ok(not any(_lettres_ad(t_) for t_ in [Q[_id]["enonce"], Q[_id]["explication"]] + _textes_ad(FIG.get(_id + "_enonce", "")) + _textes_ad(FIG.get(_id + "_corrige", ""))),
+         f"{_id} : aucun point ni objet nommé A, B, C ou D, ni dans l'énoncé, ni dans le corrigé, ni dans les figures")
+
 V.titre("Quiz 1 : issues et évènements")
 q = Q["r1"]
 roue1 = FO["r1_enonce"]["roue"]
 iss1 = issues(roue1)
 V.cle(q, [[x_.strip() for x_ in c_.split(",")] == sorted(iss1) for c_ in q["choix"]])
-V.ok(len(roue1) == 5 and roue1.count("B") == 2 and iss1 == ["A", "B", "C", "D"] and FO["r1_corrige"]["roue"] == roue1
+V.ok(len(roue1) == 5 and roue1.count("F") == 2 and iss1 == ["E", "F", "G", "H"] and FO["r1_corrige"]["roue"] == roue1
      and len(re.findall(r"\\fill\[white\]", FIG["r1_enonce"])) == 5,
-     f"r1 : roue de {len(roue1)} secteurs égaux {roue1} ; issues sans doublon {iss1} ; pièges : doublon B, oubli de D, E absent")
+     f"r1 : roue de {len(roue1)} secteurs égaux {roue1} ; issues sans doublon {iss1} ; pièges : doublon F, oubli de H, I absent")
 
 q = Q["r2"]
 sac2 = FO["r2_corrige"]["sacs"][0]
@@ -300,8 +322,8 @@ n2, borne = nombres(q["enonce"])[0], nombres(q["enonce"])[-1]
 certain = all(k < borne for k in range(1, n2 + 1))
 pos = 1.0 if certain else None
 V.cle(q, [P2[c_.split()[-1]] == pos for c_ in q["choix"]])
-V.ok(P2 == {"A": 0.0, "B": .25, "C": .5, "D": 1.0} and certain and FO["s2_corrige"]["points"] == P2,
-     f"s2 : numéros 1 à {n2} tous plus petits que {borne} : certain, tout à droite (D) ; C au milieu, A à gauche")
+V.ok(P2 == {"E": 0.0, "F": .25, "G": .5, "H": 1.0} and certain and FO["s2_corrige"]["points"] == P2,
+     f"s2 : numéros 1 à {n2} tous plus petits que {borne} : certain, tout à droite (H) ; G au milieu, E à gauche")
 
 q = Q["s3"]
 tot3, j3 = nombres(q["enonce"])[:2]

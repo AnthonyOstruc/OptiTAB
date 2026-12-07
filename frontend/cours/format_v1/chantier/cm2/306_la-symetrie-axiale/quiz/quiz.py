@@ -58,16 +58,16 @@ Chercher le symétrique d'un point de l'axe « de l'autre côté » : il est sur
         "niveau": "Découverte",
         "theme": "Un axe vertical",
         "partie": _P[1],
-        "enonce": r"Sur ce quadrillage, quel point est le symétrique de $A$ par rapport à l'axe vertical en pointillés ?",
+        "enonce": r"Sur ce quadrillage, quel point est le symétrique de $M$ par rapport à l'axe vertical en pointillés ?",
         "figure": "k2_enonce",
-        "choix": [r"$B$", r"$C$", r"$D$", r"$E$"],
+        "choix": [r"$N$", r"$R$", r"$S$", r"$T$"],
         "bonne": 0,
-        "explication": r"""1. **Compter jusqu'à l'axe** : depuis $A$, sur sa ligne, il y a $3$ intervalles jusqu'à l'axe (figure).
-2. **Reporter de l'autre côté** : on continue sur la même ligne, $3$ intervalles après l'axe : on arrive en $B$.
-3. **Écarter les autres points** : $C$ est à $4$ intervalles de l'axe ; $D$ n'est pas sur la même ligne ; $E$ vient d'un comptage jusqu'au bord du quadrillage.
+        "explication": r"""1. **Compter jusqu'à l'axe** : depuis $M$, sur sa ligne, il y a $3$ intervalles jusqu'à l'axe (figure).
+2. **Reporter de l'autre côté** : on continue sur la même ligne, $3$ intervalles après l'axe : on arrive en $N$.
+3. **Écarter les autres points** : $R$ est à $4$ intervalles de l'axe ; $S$ n'est pas sur la même ligne ; $T$ vient d'un comptage jusqu'au bord du quadrillage.
 
 ::: resultat
-Le symétrique de $A$ est $B$ : $3$ intervalles de chaque côté de l'axe, sur la même ligne.
+Le symétrique de $M$ est $N$ : $3$ intervalles de chaque côté de l'axe, sur la même ligne.
 :::
 
 ::: attention Erreur fréquente

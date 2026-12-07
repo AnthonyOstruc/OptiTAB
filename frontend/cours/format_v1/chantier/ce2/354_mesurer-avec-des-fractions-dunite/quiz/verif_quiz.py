@@ -241,6 +241,21 @@ def ecrit(lg, den):
 
 
 # ================================================================ quiz 1
+# ---------------------------------------------------------------- aucun objet nommé A, B, C ou D (lettres des boutons du site)
+_LETTRE_AD = re.compile(r"(?<![\w'’\\])[A-D](?![\w'’])")
+
+
+def _lettres_ad(t_):
+    return _LETTRE_AD.findall(re.sub(r"\\(?:text\w*|mathrm|mathbf)\b", " ", t_.replace("$", " ")))
+
+
+V.ok(not any(_lettres_ad(c_) for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer")
+             for c_ in q_.get("choix", []) + q_.get("gauche", []) + q_.get("droite", []) + [q_["enonce"], q_["explication"]]),
+     "qcm et associer : aucun objet nommé A, B, C ou D, ni dans les choix ni dans l'énoncé ou le corrigé (le site donne déjà ces lettres aux boutons)")
+_NOMS_FIG = [n_ for q_ in V.QUESTIONS if q_["type"] in ("qcm", "associer") for n_ in (q_.get("figure"), q_.get("figure_corrige")) if n_]
+V.ok(not any(_lettres_ad(t_) for n_ in _NOMS_FIG for t_ in textes(FIG[n_])),
+     f"qcm et associer : aucune lettre A, B, C ou D écrite dans les figures ({len(_NOMS_FIG)} figures relues)")
+
 V.titre("Quiz 1 : fabriquer une règle et lire")
 q = Q["y1"]
 (n1, d1), = fr2(q["enonce"])
@@ -259,7 +274,7 @@ V.ok([b_[0] for b_ in BD["y2_corrige"]] == [2 ** k_ for k_ in range(1, plis + 1)
 q = Q["y3"]
 R3 = RU["y3_enonce"]
 app = [[longueur(d_) == lg for d_ in q["droite"]] for _l, lg in R3]
-V.ok([l_ for l_, _g in R3] == [re.search(r"([A-D])$", g_).group(1) for g_ in q["gauche"]] and all(app[i_][i_] for i_ in range(4))
+V.ok([l_ for l_, _g in R3] == [re.search(r"([E-H])$", g_).group(1) for g_ in q["gauche"]] and all(app[i_][i_] for i_ in range(4))
      and appariements(app) == 1 and R3 == RU["y3_corrige"] and DR["y3_enonce_regle"]["den"] == 8
      and all((lg * 8).denominator == 1 and 0 < lg < 2 for _l, lg in R3)
      and [ecrit(lg, 8) for _l, lg in R3] == [(1, 7), (1, 1), (0, 7), (0, 3)],

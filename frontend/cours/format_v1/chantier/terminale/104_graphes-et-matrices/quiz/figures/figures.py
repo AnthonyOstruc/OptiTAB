@@ -89,10 +89,10 @@ FIGURES["b5_corrige"] = "\n".join([
 ])
 
 # --------------------------------------------------------------- c3, c5 : graphe orienté K (sans croisement)
-ARCS = [("A", "B"), ("A", "C"), ("B", "C"), ("B", "D"), ("C", "D"), ("D", "A")]
-POINTS["K"] = {"sommets": ["A", "B", "C", "D"], "arcs": ARCS}
-POS = {"A": (0, 0), "B": (1.9, 3.0), "D": (3.8, 0), "C": (1.9, 1.05)}
-ANCRE = {"A": "east", "B": "south", "C": None, "D": "west"}
+ARCS = [("E", "F"), ("E", "G"), ("F", "G"), ("F", "H"), ("G", "H"), ("H", "E")]
+POINTS["K"] = {"sommets": ["E", "F", "G", "H"], "arcs": ARCS}
+POS = {"E": (0, 0), "F": (1.9, 3.0), "H": (3.8, 0), "G": (1.9, 1.05)}
+ANCRE = {"E": "east", "F": "south", "G": None, "H": "west"}
 
 
 def graphe(verts=()):
@@ -103,10 +103,10 @@ def graphe(verts=()):
         st = "arcV" if (u, v) in verts else "arc"
         T.append(rf"\draw[{st}] ({u}) -- ({v});")
     if verts:
-        T.append(r"\node[legendeV,anchor=north west] at (-0.4,-0.55) {$A \to B \to D$ et $A \to C \to D$ : $2$ chemins};")
+        T.append(r"\node[legendeV,anchor=north west] at (-0.4,-0.55) {$E \to F \to H$ et $E \to G \to H$ : $2$ chemins};")
     T.append(r"\end{tikzpicture}")
     return "\n".join(T)
 
 
 FIGURES["c3_enonce"] = graphe()
-FIGURES["c3_corrige"] = graphe(verts={("A", "B"), ("B", "D"), ("A", "C"), ("C", "D")})
+FIGURES["c3_corrige"] = graphe(verts={("E", "F"), ("F", "H"), ("E", "G"), ("G", "H")})

@@ -4,7 +4,7 @@ r"""Quiz 4 « Épreuve de synthèse » du chapitre « Statistiques et diagrammes
 Consigne du 2026-12-02 : un vrai exercice type examen (une situation, questions enchaînées), 30 min au plus.
 Le club de tir à l'arc : nombre de flèches dans le cœur de la cible (sur 10) pour 25 archers, diagramme en
 bâtons 6 → 2, 7 → 3, 8 → 5, 9 → 8, 10 → 7 ; fréquence de 10 : 28 % ; moyenne 215/25 = 8,6 ; médiane
-(13e valeur) 9 ; étendue 4 ; secteur de 10 : 100,8° ; 60 % au moins 9 ; club B : moyenne 8,7, étendue 9.
+(13e valeur) 9 ; étendue 4 ; secteur de 10 : 100,8° ; 60 % au moins 9 ; club voisin : moyenne 8,7, étendue 9.
 Les cinq parties du cours dans l'ordre.
 """
 PARTIES = [
@@ -214,16 +214,16 @@ Couper l'axe vertical pour « mieux voir » : un bâton deux fois plus haut ne r
             "niveau": "Approfondissement",
             "theme": "Comparer avec un autre club",
             "partie": _TAB,
-            "enonce": r"Dans un autre club B, à la même épreuve, la moyenne est de $8{,}7$ flèches et l'étendue de $9$ flèches. Quelle conclusion est correcte ?",
+            "enonce": r"Dans un club voisin, à la même épreuve, la moyenne est de $8{,}7$ flèches et l'étendue de $9$ flèches. Quelle conclusion est correcte ?",
             "choix": [
                 r"Les moyennes sont très proches, mais notre club est bien plus régulier : étendue $4$ contre $9$.",
-                r"Le club B est meilleur en tout, car sa moyenne est plus grande.",
+                r"Le club voisin est meilleur en tout, car sa moyenne est plus grande.",
                 r"Les deux clubs sont identiques, car leurs moyennes sont presque égales.",
-                r"Le club B est plus régulier, car son étendue est plus grande.",
+                r"Le club voisin est plus régulier, car son étendue est plus grande.",
             ],
             "bonne": 0,
             "explication": r"""1. **Comparer une position** : moyennes $8{,}6$ et $8{,}7$, presque égales (figure).
-2. **Comparer une dispersion** : étendues $4$ et $9$ ; dans le club B, l'écart entre le meilleur et le moins bon archer atteint $9$ flèches, contre $4$ chez nous.
+2. **Comparer une dispersion** : étendues $4$ et $9$ ; dans le club voisin, l'écart entre le meilleur et le moins bon archer atteint $9$ flèches, contre $4$ chez nous.
 3. **Conclure** : niveaux moyens proches, mais notre club est bien plus homogène, plus régulier.
 
 ::: resultat

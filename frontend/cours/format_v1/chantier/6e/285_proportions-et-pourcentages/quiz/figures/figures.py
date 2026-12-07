@@ -2231,7 +2231,7 @@ def fig_x3(corr):
 FIGURES["x3_enonce"] = fig_x3(False)
 FIGURES["x3_corrige"] = fig_x3(True)
 
-X4 = {"6e A": (12, 9), "6e B": (35, 14), "6e C": (20, 7), "6e D": (20, 13)}
+X4 = {"6e E": (12, 9), "6e F": (35, 14), "6e G": (20, 7), "6e H": (20, 13)}
 
 
 def fig_x4(corr):

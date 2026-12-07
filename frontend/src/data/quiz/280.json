@@ -1,0 +1,479 @@
+{
+ "notion": 280,
+ "titre": "Penser et programmer par blocs",
+ "parties": [
+  "Programme, script et blocs",
+  "Variables et programmes de calcul",
+  "Déplacer le lutin et tracer",
+  "Répéter des instructions : la boucle",
+  "L'instruction conditionnelle « si … alors »",
+  "Les événements"
+ ],
+ "quiz": [
+  {
+   "titre": "Scripts, variables et déplacements du lutin",
+   "intro": "Reconnaître l'événement qui lance un script, suivre les variables, calculer avec des blocs emboîtés, placer le lutin selon son orientation.",
+   "duree": 6,
+   "parties": [
+    "Programme, script et blocs",
+    "Variables et programmes de calcul",
+    "Déplacer le lutin et tracer"
+   ],
+   "numero": 1,
+   "questions": [
+    {
+     "id": "a1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le bloc chapeau",
+     "partie": "Programme, script et blocs",
+     "enonce": "Voici un script du lutin (figure). Quand ce script s'exécute-t-il ?",
+     "figure": {
+      "src": "/quiz/280/a1_enonce.png",
+      "w": 393,
+      "h": 171
+     },
+     "choix": [
+      "À chaque appui sur la flèche haut du clavier",
+      "Quand on clique sur le drapeau vert",
+      "Une seule fois, à l'ouverture du projet",
+      "Quand le lutin dit « Je monte ! »"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le chapeau** : un script commence par un événement ; ici, c'est « quand la touche flèche haut est pressée » (figure).\n2. **Le déclenchement** : chaque appui sur la flèche haut lance le script ; « dire Je monte ! » puis « ajouter 30 à y » s'exécutent alors, de haut en bas.\n3. **Le drapeau** : ce script n'a pas le chapeau du drapeau vert, un clic sur le drapeau ne le lance donc pas ; on obtient : à chaque appui sur la flèche haut.\n\n::: resultat\nLe script s'exécute à chaque appui sur la flèche haut du clavier.\n:::\n\n::: attention Erreur fréquente\nCroire que tous les scripts démarrent avec le drapeau vert : chaque script attend l'événement écrit dans son chapeau.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/a1_corrige.png",
+      "w": 395,
+      "h": 241
+     }
+    },
+    {
+     "id": "a2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "« mettre » remplace la valeur",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "On clique sur le drapeau vert pour exécuter le script de la figure. Kylian affirme : « Le lutin dit $9$. »",
+     "figure": {
+      "src": "/quiz/280/a2_enonce.png",
+      "w": 246,
+      "h": 250
+     },
+     "reponse": false,
+     "explication": "1. **Les deux premiers blocs** : « mettre étoiles à 4 » donne $4$, puis « ajouter 3 à étoiles » donne $4 + 3 = 7$ (figure).\n2. **« mettre étoiles à 2 »** remplace la valeur $7$ par $2$ : ce bloc n'ajoute pas $2$.\n3. **La sortie** : « dire étoiles » affiche la valeur actuelle de la variable ; on obtient $2$ : Kylian se trompe.\n\n::: resultat\nFaux : le lutin dit $2$.\n:::\n\n::: attention Erreur fréquente\nAdditionner tous les nombres du script ($4 + 3 + 2 = 9$) : « mettre » remplace la valeur, seul « ajouter » l'augmente.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/a2_corrige.png",
+      "w": 282,
+      "h": 172
+     }
+    },
+    {
+     "id": "a3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Des blocs emboîtés",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "On clique sur le drapeau et on répond $9$ (figure). Quel nombre le lutin dit-il ?",
+     "figure": {
+      "src": "/quiz/280/a3_enonce.png",
+      "w": 353,
+      "h": 264
+     },
+     "nature": "nombre",
+     "reponses": [
+      "35"
+     ],
+     "placeholder": "nombre dit",
+     "explication": "1. **L'entrée** : « mettre n à réponse » range $9$ dans la variable n (figure).\n2. **Le bloc intérieur d'abord** : « n − 2 » vaut $9 - 2 = 7$ ; puis le bloc extérieur : $7 \\times 5 = 35$.\n3. **La sortie** : « dire r » affiche la valeur de r ; on obtient $35$.\n\n::: resultat\nLe lutin dit $35$.\n:::\n\n::: attention Erreur fréquente\nCommencer par $2 \\times 5$ et calculer $9 - 10 = -1$ : le bloc le plus à l'intérieur, « n − 2 », est calculé en premier ; il joue le rôle des parenthèses.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/a3_corrige.png",
+      "w": 330,
+      "h": 156
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "a4",
+     "type": "ordre",
+     "niveau": "Entraînement",
+     "theme": "Les positions du lutin",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "On clique sur le drapeau (figure). Ranger les positions du lutin dans l'ordre où il les occupe, du départ à l'arrivée.",
+     "figure": {
+      "src": "/quiz/280/a4_enonce.png",
+      "w": 258,
+      "h": 490
+     },
+     "etapes": [
+      "$(0\\ ;\\ 0).$",
+      "$(0\\ ;\\ 50).$",
+      "$(70\\ ;\\ 50).$",
+      "$(70\\ ;\\ 0).$",
+      "$(40\\ ;\\ 0).$"
+     ],
+     "explication": "1. **Le départ** : « aller à x : 0 y : 0 » puis « s'orienter à 0 » : le lutin est en $(0\\ ;\\ 0)$, tourné vers le haut ; « avancer de 50 pas » l'amène en $(0\\ ;\\ 50)$ (figure).\n2. **Les quarts de tour ↻** : orientation $90$ (droite) et $70$ pas : $(70\\ ;\\ 50)$ ; orientation $180$ (bas) et $50$ pas : $(70\\ ;\\ 0)$.\n3. **Le dernier quart de tour** : orientation $-90$ (gauche) et $30$ pas : $70 - 30 = 40$ ; on obtient l'arrivée en $(40\\ ;\\ 0)$.\n\n::: resultat\nOrdre : $(0\\ ;\\ 0)$, $(0\\ ;\\ 50)$, $(70\\ ;\\ 50)$, $(70\\ ;\\ 0)$, puis $(40\\ ;\\ 0)$.\n:::\n\n::: attention Erreur fréquente\nFaire partir le lutin vers la droite : « s'orienter à 0 » le tourne vers le haut, donc le premier déplacement change l'ordonnée.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/a4_corrige.png",
+      "w": 300,
+      "h": 154
+     }
+    },
+    {
+     "id": "a5",
+     "type": "associer",
+     "niveau": "Approfondissement",
+     "theme": "Orientation et déplacement",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Le lutin est en $(20\\ ;\\ 10)$, orienté à $90$ (figure). Chaque suite de blocs est exécutée à partir de cette position : associer chacune à son point d'arrivée.",
+     "figure": {
+      "src": "/quiz/280/a5_enonce.png",
+      "w": 276,
+      "h": 262
+     },
+     "gauche": [
+      "« s'orienter à 0 » puis « avancer de 30 pas »",
+      "« s'orienter à 180 » puis « avancer de 30 pas »",
+      "« s'orienter à −90 » puis « avancer de 30 pas »",
+      "« avancer de 30 pas » seulement"
+     ],
+     "droite": [
+      "$(20\\ ;\\ 40)$",
+      "$(20\\ ;\\ {-20})$",
+      "$(-10\\ ;\\ 10)$",
+      "$(50\\ ;\\ 10)$"
+     ],
+     "explication": "1. **Les orientations** : $0$ vers le haut, $180$ vers le bas, $-90$ vers la gauche ; sans nouveau bloc, le lutin garde l'orientation $90$, vers la droite (figure).\n2. **Vers le haut ou vers le bas** : seule l'ordonnée change : $10 + 30 = 40$ et $10 - 30 = -20$.\n3. **Vers la gauche ou vers la droite** : seule l'abscisse change : $20 - 30 = -10$ et $20 + 30 = 50$ ; on obtient les quatre points d'arrivée.\n\n::: resultat\nOrientation $0$ : $(20\\ ;\\ 40)$ ; orientation $180$ : $(20\\ ;\\ {-20})$ ; orientation $-90$ : $(-10\\ ;\\ 10)$ ; orientation $90$ gardée : $(50\\ ;\\ 10)$.\n:::\n\n::: attention Erreur fréquente\nConfondre $180$ et $-90$ : l'orientation $180$ est le bas, l'orientation $-90$ est la gauche.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/a5_corrige.png",
+      "w": 300,
+      "h": 213
+     }
+    }
+   ]
+  },
+  {
+   "titre": "Boucles, conditions et événements",
+   "intro": "Compter les tours d'une boucle, tracer un polygone régulier, tester une valeur frontière, suivre les scripts lancés par les touches.",
+   "duree": 6,
+   "parties": [
+    "Répéter des instructions : la boucle",
+    "L'instruction conditionnelle « si … alors »",
+    "Les événements"
+   ],
+   "numero": 2,
+   "questions": [
+    {
+     "id": "b1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Les blocs d'une boucle",
+     "partie": "Répéter des instructions : la boucle",
+     "enonce": "On clique sur le drapeau (figure). Combien de fois le bloc « avancer de 40 pas » est-il exécuté ?",
+     "figure": {
+      "src": "/quiz/280/b1_enonce.png",
+      "w": 278,
+      "h": 312
+     },
+     "choix": [
+      "$5$",
+      "$1$",
+      "$10$",
+      "$6$"
+     ],
+     "bonne": 0,
+     "explication": "1. **La boucle** : « répéter 5 fois » exécute $5$ fois de suite tout ce qu'elle contient (figure).\n2. **Le contenu** : à chaque tour, « avancer de 40 pas » puis « tourner ↻ de 72 degrés » : un seul « avancer » par tour.\n3. **Après la boucle** : « dire Fini ! » n'est exécuté qu'une fois ; on obtient $5$ exécutions de « avancer ».\n\n::: resultat\nLe bloc « avancer de 40 pas » est exécuté $5$ fois.\n:::\n\n::: attention Erreur fréquente\nCompter $10$ en multipliant les $2$ blocs de la boucle par $5$ : la question porte seulement sur le bloc « avancer ».\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/b1_corrige.png",
+      "w": 342,
+      "h": 156
+     }
+    },
+    {
+     "id": "b2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Un octogone régulier",
+     "partie": "Répéter des instructions : la boucle",
+     "enonce": "On clique sur le drapeau (figure). Lou affirme : « Ce script trace un octogone régulier : $8$ côtés de même longueur, et le lutin revient à son point de départ. »",
+     "figure": {
+      "src": "/quiz/280/b2_enonce.png",
+      "w": 279,
+      "h": 312
+     },
+     "reponse": true,
+     "explication": "1. **Les côtés** : la boucle fait $8$ tours ; à chaque tour, le lutin avance de $30$ pas : $8$ côtés de $30$ pas (figure).\n2. **Les rotations** : $8 \\times 45^\\circ = 360^\\circ$, un tour complet : le lutin revient à son point de départ.\n3. **La propriété** : pour un polygone régulier à $8$ côtés, on tourne de $360 \\div 8 = 45$ degrés ; on obtient un octogone régulier : Lou a raison.\n\n::: resultat\nVrai : le script trace un octogone régulier de côté $30$ pas.\n:::\n\n::: attention Erreur fréquente\nPenser qu'il faut tourner de l'angle de l'octogone ($135^\\circ$) : le lutin tourne de l'angle qui prolonge sa direction, $360 \\div 8 = 45^\\circ$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/b2_corrige.png",
+      "w": 321,
+      "h": 166
+     }
+    },
+    {
+     "id": "b3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "La valeur frontière",
+     "partie": "L'instruction conditionnelle « si … alors »",
+     "enonce": "On clique sur le drapeau et on répond $80$ (figure). Quel nombre le lutin dit-il ?",
+     "figure": {
+      "src": "/quiz/280/b3_enonce.png",
+      "w": 394,
+      "h": 326
+     },
+     "nature": "nombre",
+     "reponses": [
+      "80"
+     ],
+     "placeholder": "nombre dit",
+     "explication": "1. **La condition** : avec la réponse $80$, « réponse > 80 » devient $80 > 80$, qui est fausse (figure).\n2. **Le « si »** : le bloc intérieur n'est pas exécuté : bonus garde la valeur $0$.\n3. **La sortie** : « réponse + bonus » vaut $80 + 0 = 80$ ; on obtient $80$.\n\n::: resultat\nLe lutin dit $80$.\n:::\n\n::: attention Erreur fréquente\nRépondre $100$ en ajoutant le bonus : $80$ n'est pas strictement supérieur à $80$, la condition est fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/b3_corrige.png",
+      "w": 342,
+      "h": 152
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "b4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Des touches qui déplacent le lutin",
+     "partie": "Les événements",
+     "enonce": "On clique sur le drapeau, puis on appuie dans l'ordre sur : flèche droite, flèche droite, flèche haut, flèche droite (figure). Où se trouve le lutin à la fin ?",
+     "figure": {
+      "src": "/quiz/280/b4_enonce.png",
+      "w": 403,
+      "h": 448
+     },
+     "choix": [
+      "$(30\\ ;\\ 10)$",
+      "$(10\\ ;\\ 10)$",
+      "$(10\\ ;\\ 30)$",
+      "$(50\\ ;\\ 0)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le drapeau** : le script 1 place le lutin en $(-30\\ ;\\ 0)$ (figure).\n2. **Chaque touche lance son script** : la flèche droite ajoute $20$ à $x$ ; la flèche haut ajoute $10$ à $y$.\n3. **Le bilan** : $3$ appuis sur la flèche droite, $x = -30 + 3 \\times 20 = 30$ ; $1$ appui sur la flèche haut, $y = 10$ ; on obtient $(30\\ ;\\ 10)$.\n\n::: resultat\nLe lutin finit en $(30\\ ;\\ 10)$.\n:::\n\n::: attention Erreur fréquente\nÉchanger les rôles de $x$ et de $y$ : « ajouter à x » déplace le lutin horizontalement, « ajouter à y » verticalement.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/b4_corrige.png",
+      "w": 267,
+      "h": 194
+     }
+    },
+    {
+     "id": "b5",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le compteur de vies",
+     "partie": "Les événements",
+     "enonce": "Dans un jeu, le lutin a les deux scripts de la figure. On clique sur le drapeau, puis on appuie trois fois sur la touche espace. Cocher toutes les affirmations justes.",
+     "figure": {
+      "src": "/quiz/280/b5_enonce.png",
+      "w": 360,
+      "h": 406
+     },
+     "choix": [
+      "Après le premier appui sur espace, la variable vies vaut $2$.",
+      "Le lutin dit « Perdu ! » au troisième appui sur espace.",
+      "Le lutin dit « Perdu ! » dès le clic sur le drapeau.",
+      "Le lutin dit « Perdu ! » au deuxième appui sur espace.",
+      "Un nouveau clic sur le drapeau remet la variable vies à $3$."
+     ],
+     "bonnes": [
+      0,
+      1,
+      4
+     ],
+     "explication": "1. **Le drapeau** : le script 1 met vies à $3$ ; le script 2 attend la touche espace (figure).\n2. **Chaque appui** : « ajouter −1 à vies » donne $3 - 1 = 2$, puis $1$, puis $0$ ; le test « vies < 1 » est faux pour $2$ et pour $1$, vrai pour $0$.\n3. **Le drapeau à nouveau** : il relance le script 1, qui remet vies à $3$ ; on obtient trois affirmations justes.\n\n::: resultat\nVraies : après le premier appui, vies vaut $2$ ; le lutin dit « Perdu ! » au troisième appui ; un nouveau clic sur le drapeau remet vies à $3$.\n:::\n\n::: attention Erreur fréquente\nCroire que « Perdu ! » apparaît au deuxième appui : vies vaut alors $1$, et $1 < 1$ est faux.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/b5_corrige.png",
+      "w": 352,
+      "h": 189
+     }
+    }
+   ]
+  },
+  {
+   "exercice": true,
+   "titre": "Épreuve de synthèse : les polygones de Noa",
+   "intro": "Une épreuve en 8 questions : suivre un script de haut en bas, utiliser des variables, placer le lutin, compter les tours d'une boucle, tester une condition et comprendre les événements.",
+   "duree": 25,
+   "parties": [
+    "Programme, script et blocs",
+    "Variables et programmes de calcul",
+    "Déplacer le lutin et tracer",
+    "Répéter des instructions : la boucle",
+    "L'instruction conditionnelle « si … alors »",
+    "Les événements"
+   ],
+   "contexte": "Noa programme un lutin qui trace des polygones réguliers. Le projet contient deux scripts (figure). Le script principal demande le nombre de côtés, puis le lutin trace le polygone en partant du point $(0\\ ;\\ {-80})$ ; la variable total compte la longueur tracée, en pas. Le script 2 efface la scène quand on appuie sur la touche e du clavier.",
+   "contexte_figure": {
+    "src": "/quiz/280/x_contexte.png",
+    "w": 398,
+    "h": 833
+   },
+   "numero": 4,
+   "questions": [
+    {
+     "id": "x1",
+     "type": "qcm",
+     "niveau": "Découverte",
+     "theme": "Le premier bloc exécuté",
+     "partie": "Programme, script et blocs",
+     "enonce": "Noa clique sur le drapeau vert. Quel bloc est exécuté en premier ?",
+     "choix": [
+      "« demander Combien de côtés ? et attendre »",
+      "« effacer tout »",
+      "« aller à x : 0 y : −80 »",
+      "« répéter n fois »"
+     ],
+     "bonne": 0,
+     "explication": "1. **L'événement** : le clic sur le drapeau démarre le script principal, celui dont le chapeau est « quand le drapeau est cliqué » (figure).\n2. **De haut en bas** : le premier bloc placé sous ce chapeau est « demander Combien de côtés ? et attendre ».\n3. **Le script 2** : « effacer tout » ne s'exécute que si l'on appuie sur la touche e ; on obtient le bloc « demander » comme premier bloc exécuté.\n\n::: resultat\nLe premier bloc exécuté est « demander Combien de côtés ? et attendre ».\n:::\n\n::: attention Erreur fréquente\nChoisir « effacer tout », placé dans le script 2 : ce script attend la touche e, il ne démarre pas avec le drapeau.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x1_corrige.png",
+      "w": 422,
+      "h": 255
+     }
+    },
+    {
+     "id": "x2",
+     "type": "vf",
+     "niveau": "Découverte",
+     "theme": "Les variables avant la boucle",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "Noa répond $5$. Ilan affirme : « Juste avant la boucle, la variable n vaut $5$ et la variable total vaut $0$. »",
+     "reponse": true,
+     "explication": "1. **L'entrée** : la réponse $5$ est rangée dans le bloc réponse, puis « mettre n à réponse » donne à n la valeur $5$ (figure).\n2. **La condition** : $5 < 3$ est fausse, donc « mettre n à 3 » n'est pas exécuté ; n garde la valeur $5$.\n3. **La variable total** : « mettre total à 0 » lui donne la valeur $0$ ; on obtient : n vaut $5$ et total vaut $0$ avant la boucle : Ilan a raison.\n\n::: resultat\nVrai : juste avant la boucle, n vaut $5$ et total vaut $0$.\n:::\n\n::: attention Erreur fréquente\nCroire que « mettre n à 3 » est toujours exécuté parce qu'il est écrit dans le script : il est à l'intérieur du « si », et la condition $5 < 3$ est fausse.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x2_corrige.png",
+      "w": 324,
+      "h": 152
+     }
+    },
+    {
+     "id": "x3",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "Le nombre dit à la fin",
+     "partie": "Variables et programmes de calcul",
+     "enonce": "Noa répond $5$. Quel nombre le lutin dit-il à la fin du script ?",
+     "nature": "nombre",
+     "reponses": [
+      "250"
+     ],
+     "placeholder": "nombre dit",
+     "explication": "1. **La boucle** : n vaut $5$, donc le contenu de « répéter n fois » est exécuté $5$ fois (figure).\n2. **La variable total** : elle part de $0$ et augmente de $50$ à chaque tour : $50$, $100$, $150$, $200$, $250$.\n3. **La sortie** : « dire total » est placé après la boucle ; $5 \\times 50 = 250$ ; on obtient $250$.\n\n::: resultat\nLe lutin dit $250$.\n:::\n\n::: attention Erreur fréquente\nRépondre $50$, la valeur ajoutée en un seul tour : « ajouter 50 à total » est dans la boucle, il est exécuté $5$ fois.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x3_corrige.png",
+      "w": 314,
+      "h": 118
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "x4",
+     "type": "qcm",
+     "niveau": "Entraînement",
+     "theme": "Le premier côté",
+     "partie": "Déplacer le lutin et tracer",
+     "enonce": "Noa répond $5$. Où se trouve le lutin juste après le premier « avancer de 50 pas » ?",
+     "choix": [
+      "$(50\\ ;\\ {-80})$",
+      "$(0\\ ;\\ {-30})$",
+      "$(-50\\ ;\\ {-80})$",
+      "$(50\\ ;\\ 0)$"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le départ** : « aller à x : 0 y : −80 » place le lutin en $(0\\ ;\\ {-80})$, et « s'orienter à 90 » le tourne vers la droite (figure).\n2. **Avancer vers la droite** : $50$ pas vers la droite augmentent l'abscisse de $50$ : $0 + 50 = 50$ ; l'ordonnée ne change pas.\n3. **La position** : on obtient $(50\\ ;\\ {-80})$.\n\n::: resultat\nAprès le premier « avancer », le lutin est en $(50\\ ;\\ {-80})$.\n:::\n\n::: attention Erreur fréquente\nFaire monter le lutin, comme si l'orientation $90$ désignait le haut : $90$ est la droite, le haut est l'orientation $0$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x4_corrige.png",
+      "w": 268,
+      "h": 111
+     }
+    },
+    {
+     "id": "x5",
+     "type": "saisie",
+     "niveau": "Entraînement",
+     "theme": "L'angle de rotation",
+     "partie": "Répéter des instructions : la boucle",
+     "enonce": "Noa répond $6$. De combien de degrés le lutin tourne-t-il à chaque tour de boucle ?",
+     "nature": "nombre",
+     "reponses": [
+      "60"
+     ],
+     "unite": "degrés",
+     "placeholder": "angle",
+     "explication": "1. **Le bloc de rotation** : « tourner ↺ de 360 / n degrés » utilise la valeur de n (figure).\n2. **Le calcul** : n vaut $6$ et $360 \\div 6 = 60$.\n3. **Le tracé** : $6$ rotations de $60^\\circ$ font $360^\\circ$, un tour complet : le lutin trace un hexagone régulier ; on obtient $60^\\circ$.\n\n::: resultat\nÀ chaque tour, le lutin tourne de $60^\\circ$.\n:::\n\n::: attention Erreur fréquente\nRépondre $120^\\circ$, l'angle de l'hexagone : le lutin tourne de l'angle qui prolonge sa direction, $180^\\circ - 120^\\circ = 60^\\circ$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x5_corrige.png",
+      "w": 308,
+      "h": 140
+     },
+     "clavier": "simple"
+    },
+    {
+     "id": "x6",
+     "type": "multi",
+     "niveau": "Approfondissement",
+     "theme": "Le polygone selon la réponse",
+     "partie": "Répéter des instructions : la boucle",
+     "enonce": "Cocher toutes les affirmations justes.",
+     "choix": [
+      "Avec la réponse $4$, le lutin trace un carré de côté $50$ pas.",
+      "Avec la réponse $8$, le lutin tourne de $8$ degrés à chaque tour.",
+      "Avec la réponse $10$, le lutin dit $500$.",
+      "Quel que soit le nombre entier répondu, le lutin revient à la fin au point $(0\\ ;\\ {-80})$.",
+      "Le bloc « ajouter 50 à total » est exécuté une seule fois."
+     ],
+     "bonnes": [
+      0,
+      2,
+      3
+     ],
+     "explication": "1. **Réponse 4** : n vaut $4$ et l'angle vaut $360 \\div 4 = 90^\\circ$ : $4$ côtés de $50$ pas à angle droit, c'est un carré (figure).\n2. **Réponses 8 et 10** : avec $8$, l'angle vaut $360 \\div 8 = 45^\\circ$, et non $8^\\circ$ ; avec $10$, la boucle fait $10$ tours et $10 \\times 50 = 500$.\n3. **Le retour et le compteur** : les n rotations font $360^\\circ$, le polygone se referme au départ ; « ajouter 50 à total » est dans la boucle, il est exécuté n fois ; on obtient trois affirmations justes.\n\n::: resultat\nVraies : avec la réponse $4$, le lutin trace un carré de côté $50$ pas ; avec la réponse $10$, il dit $500$ ; quel que soit le nombre entier répondu, il revient en $(0\\ ;\\ {-80})$.\n:::\n\n::: attention Erreur fréquente\nConfondre le nombre de côtés et l'angle : avec $8$ côtés, le lutin tourne de $360 \\div 8 = 45^\\circ$ à chaque tour.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x6_corrige.png",
+      "w": 333,
+      "h": 176
+     }
+    },
+    {
+     "id": "x7",
+     "type": "vf",
+     "niveau": "Approfondissement",
+     "theme": "Une réponse trop petite",
+     "partie": "L'instruction conditionnelle « si … alors »",
+     "enonce": "Noa répond $2$. Sacha affirme : « Le lutin ne trace rien, car un polygone ne peut pas avoir $2$ côtés. »",
+     "reponse": false,
+     "explication": "1. **La condition** : n vaut $2$ et $2 < 3$ est vraie, donc le bloc « mettre n à 3 » est exécuté : n devient $3$ (figure).\n2. **La boucle** : $3$ tours, avec une rotation de $360 \\div 3 = 120^\\circ$ : le lutin trace un triangle équilatéral de côté $50$ pas.\n3. **La sortie** : total vaut $3 \\times 50 = 150$ ; on obtient un triangle, et le lutin dit $150$ : Sacha se trompe.\n\n::: resultat\nFaux : avec la réponse $2$, n devient $3$ ; le lutin trace un triangle équilatéral et dit $150$.\n:::\n\n::: attention Erreur fréquente\nLire le « si » sans tester la condition : ici elle est vraie, et c'est justement ce bloc qui remplace une réponse trop petite par $3$.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x7_corrige.png",
+      "w": 283,
+      "h": 120
+     }
+    },
+    {
+     "id": "x8",
+     "type": "qcm",
+     "niveau": "Approfondissement",
+     "theme": "Deux clics sur le drapeau",
+     "partie": "Les événements",
+     "enonce": "Noa clique sur le drapeau et répond $5$. Une fois le tracé fini, Noa clique de nouveau sur le drapeau et répond $4$, sans appuyer sur la touche e. Que voit-on sur la scène à la fin ?",
+     "choix": [
+      "Le pentagone et le carré, tracés l'un sur l'autre",
+      "Seulement le carré",
+      "Seulement le pentagone",
+      "Rien : la scène est vide"
+     ],
+     "bonne": 0,
+     "explication": "1. **Le second clic** : il relance le script principal depuis le début ; quand n vaut $4$, le lutin trace un carré de côté $50$ pas à partir de $(0\\ ;\\ {-80})$ (figure).\n2. **Effacer** : seul le script 2 contient « effacer tout », et il ne démarre que si l'on appuie sur la touche e ; le pentagone reste donc sur la scène.\n3. **La scène** : les deux figures partent du même point avec le même premier côté ; on obtient le pentagone et le carré, l'un sur l'autre.\n\n::: resultat\nOn voit le pentagone et le carré, tracés l'un sur l'autre.\n:::\n\n::: attention Erreur fréquente\nCroire qu'un clic sur le drapeau efface la scène : un dessin ne disparaît que si un bloc « effacer tout » est exécuté.\n:::",
+     "figure_corrige": {
+      "src": "/quiz/280/x8_corrige.png",
+      "w": 322,
+      "h": 152
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2043,7 +2043,7 @@ FIGURES["k1_corrige"] = fig_k1()
 
 
 # ---------------------------------------------------------------- k2 : axe vertical, cinq points sur quadrillage
-K2 = {"axe": 4, "A": (1, 2), "B": (7, 2), "C": (8, 2), "D": (7, 3), "E": (9, 2), "largeur": 10, "hauteur": 5}
+K2 = {"axe": 4, "M": (1, 2), "N": (7, 2), "R": (8, 2), "S": (7, 3), "T": (9, 2), "largeur": 10, "hauteur": 5}
 
 
 def fig_k2(nom, corrige):
@@ -2052,15 +2052,15 @@ def fig_k2(nom, corrige):
     s = grille_(0, 0, K2["largeur"], K2["hauteur"], c)
     s.append(ligne([(K2["axe"] * c, -.15), (K2["axe"] * c, K2["hauteur"] * c + .15)], AXE))
     if corrige:
-        s.append(ligne([P_(K2["A"], c), P_(K2["B"], c)], TRG))
-    for n_ in "ABCDE":
-        cl = V6 if corrige and n_ == "B" else "otNavy"
+        s.append(ligne([P_(K2["M"], c), P_(K2["N"], c)], TRG))
+    for n_ in "MNRST":
+        cl = V6 if corrige and n_ == "N" else "otNavy"
         s.append(pt_(P_(K2[n_], c), cl, .07))
         i, j = K2[n_]
-        s.append(case(i - 1 if n_ == "A" else i, j, "$%s$" % n_, cl, c))
+        s.append(case(i - 1 if n_ == "M" else i, j, "$%s$" % n_, cl, c))
     if corrige:
-        s += lignes_notes(K2["largeur"] * c / 2, -.2, [(r"$3$ intervalles jusqu'à l'axe, $3$ après : $B$", V6),
-                                                       (r"même ligne que $A$", V6)])
+        s += lignes_notes(K2["largeur"] * c / 2, -.2, [(r"$3$ intervalles jusqu'à l'axe, $3$ après : $N$", V6),
+                                                       (r"même ligne que $M$", V6)])
     return tikz6(*s)
 
 

@@ -1707,13 +1707,13 @@ def fig_a1(corr):
     s.append(ligne(rect_pts(xb, u, xb + 8 * u, 3 * u), NAVYF, True))
     s.append(r"\draw[%s] (%s,%s) -- (%s,%s);" % (FLECHE6, f7(4 * u + .2), f7(2 * u), f7(xb - .2), f7(2 * u)))
     s.append(texte((4 * u + xb) / 2, 2 * u + .1, "recoller", "otMuted", "south", PETIT))
-    s.append(texte(2 * u, 4 * u + .1, "$A$", "otInk", "south"))
-    s.append(texte(xb + 4 * u, 3 * u + .1, "$B$", "otInk", "south"))
+    s.append(texte(2 * u, 4 * u + .1, "$E$", "otInk", "south"))
+    s.append(texte(xb + 4 * u, 3 * u + .1, "$F$", "otInk", "south"))
     if corr:
         s += lignes_sous((xb + 8 * u) / 2, -.3, [
             ("mêmes morceaux, sans trou ni chevauchement", V6, TXT),
-            (r"même aire : $16$ carreaux dans $A$ et dans $B$", V6, TXT),
-            (r"$B$ est plus longue, mais son aire n'est pas plus grande", O6, PETIT)])
+            (r"même aire : $16$ carreaux dans $E$ et dans $F$", V6, TXT),
+            (r"$F$ est plus longue, mais son aire n'est pas plus grande", O6, PETIT)])
     return tikz6(*s)
 
 

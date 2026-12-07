@@ -2050,13 +2050,13 @@ def roue(nom, c, R, labels, vert=()):
 
 
 # ---------------------------------------------------------------- quiz 1
-R1 = ["A", "B", "C", "B", "D"]
+R1 = ["E", "F", "G", "F", "H"]
 
 
 def fig_r1(nom, corr):
     s = roue(nom, (0, 0), 1.7, R1, vert=(1, 3) if corr else ())
     if corr:
-        s += lignes_notes(0, -1.93, [(r"B est sur deux secteurs : une seule issue", V6), (r"issues : A, B, C et D", V6)])
+        s += lignes_notes(0, -1.93, [(r"F est sur deux secteurs : une seule issue", V6), (r"issues : E, F, G et H", V6)])
     return tikz6(*s)
 
 
@@ -2159,7 +2159,7 @@ def fig_s1(nom, corr):
 FIGURES["s1_enonce"] = fig_s1("s1_enonce", False)
 FIGURES["s1_corrige"] = fig_s1("s1_corrige", True)
 
-S2 = {"A": 0.0, "B": .25, "C": .5, "D": 1.0}
+S2 = {"E": 0.0, "F": .25, "G": .5, "H": 1.0}
 L2 = 5.2
 
 
@@ -2167,13 +2167,13 @@ def fig_s2(nom, corr):
     FORMES[nom] = {"points": dict(S2), "L": L2}
     s = [ligne([(0, 0), (L2, 0)], "otNavy,line width=1.4pt")]
     for t_, p in S2.items():
-        vert = corr and t_ == "D"
+        vert = corr and t_ == "H"
         s.append(ligne([(p * L2, -.14), (p * L2, .14)], "%s,line width=1.4pt" % (V6 if vert else "otNavy")))
         s.append(texte(p * L2, .22, t_, V6 if vert else "otNavy", "south", TXT))
     if corr:
         for p, t_ in ((0, "impossible"), (.5, r"une chance\\sur deux"), (1, "certain")):
             s.append(texte(p * L2, -.25, t_, V6 if p == 1 else "otMuted", "north", PETIT))
-        s += lignes_notes(L2 / 2, -1.25, [(r"les $10$ cartes ont un numéro plus petit que $11$ :", V6), (r"évènement certain, au point D", V6)])
+        s += lignes_notes(L2 / 2, -1.25, [(r"les $10$ cartes ont un numéro plus petit que $11$ :", V6), (r"évènement certain, au point H", V6)])
     return tikz6(*s)
 
 

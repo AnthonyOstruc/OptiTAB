@@ -377,3 +377,29 @@ def frise_deux(a, b, T, s, marques, titre_a, titre_b, rdv):
 FIGURES["n166_division"] = division_47()
 FIGURES["n166_phares"] = frise_deux(8, 14, 60, 0.12, [0, 8, 16, 24, 32, 40, 48, 56],
                                     r"phare 1 : toutes les $8$ s", r"phare 2 : toutes les $14$ s", 56)
+
+
+
+# ------------------------------------------------------------ 1921 Q1 (corrigé) : PGCD par les facteurs communs (07/12)
+def pgcd_84_126():
+    """84 = 2² × 3 × 7 et 126 = 2 × 3² × 7 : facteurs communs 2, 3, 7 au centre ; PGCD = 42."""
+    L = [r"\begin{tikzpicture}"]
+    L.append(r"\fill[otSky,opacity=.85] (-0.85,0) ellipse (1.65 and 1.05);")
+    L.append(r"\fill[otOrange!16,opacity=.85] (0.85,0) ellipse (1.65 and 1.05);")
+    L.append(r"\fill[otGreen!22] (-0.85,0) ellipse (1.65 and 1.05);" if False else "")
+    L.append(r"\begin{scope} \clip (-0.85,0) ellipse (1.65 and 1.05); \fill[otGreen!22] (0.85,0) ellipse (1.65 and 1.05); \end{scope}")
+    L.append(r"\draw[otNavy,line width=.9pt] (-0.85,0) ellipse (1.65 and 1.05);")
+    L.append(r"\draw[otOrange!85!black,line width=.9pt] (0.85,0) ellipse (1.65 and 1.05);")
+    L.append(r"\node[text=otNavy,font=\large\bfseries] at (-1.65,0) {$2$};")
+    L.append(r"\node[text=otOrange!85!black,font=\large\bfseries] at (1.65,0) {$3$};")
+    for y, n in ((0.5, 2), (0, 3), (-0.5, 7)):
+        L.append(r"\node[text=otGreenDark,font=\large\bfseries] at (0,%s) {$%d$};" % (f(y), n))
+    L.append(r"\node[anchor=south,text=otNavy] at (-1.55,1.15) {$84=2^2\times 3\times 7$};")
+    L.append(r"\node[anchor=south,text=otOrange!85!black] at (1.55,1.15) {$126=2\times 3^2\times 7$};")
+    L.append(r"\node[anchor=north,text=otGreenDark] at (0,-1.25) {facteurs communs : $\mathrm{PGCD}=2\times 3\times 7=42$};")
+    L.append(r"\node[anchor=north,text=otInk] at (0,-1.85) {$\dfrac{84}{126}=\dfrac{42\times 2}{42\times 3}=\dfrac{2}{3}$};")
+    L.append(r"\end{tikzpicture}")
+    return "\n".join(x for x in L if x)
+
+
+FIGURES["n166_pgcd_84_126"] = pgcd_84_126()

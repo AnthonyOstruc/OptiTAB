@@ -2043,8 +2043,8 @@ def fig_y2():
 
 FIGURES["y2_corrige"] = fig_y2()
 
-# ---------------------------------------------------------------- y3 : quatre rubans sur une règle en huitièmes
-Y3 = [("A", Fr(15, 8)), ("B", Fr(9, 8)), ("C", Fr(7, 8)), ("D", Fr(3, 8))]
+# ---------------------------------------------------------------- y3 : quatre rubans E, F, G, H sur une règle en huitièmes (A à D : lettres des boutons)
+Y3 = [("E", Fr(15, 8)), ("F", Fr(9, 8)), ("G", Fr(7, 8)), ("H", Fr(3, 8))]
 Y3_U = 2.6
 
 
@@ -2054,8 +2054,8 @@ def fig_y3(corr):
     for i, (l_, lg) in enumerate(Y3):
         s += ruban(nom, l_, lg, Y3_U, .35 + (len(Y3) - 1 - i) * .42, FILL_V if corr else FILL_N)
     if corr:
-        s += lignes_notes(Y3_U, -.72, [(r"A : $1u+\dfrac{7}{8}u$ ; B : $1u+\dfrac{1}{8}u$", V6),
-                                       (r"C : $\dfrac{7}{8}u$ ; D : $\dfrac{3}{8}u$", V6)])
+        s += lignes_notes(Y3_U, -.72, [(r"E : $1u+\dfrac{7}{8}u$ ; F : $1u+\dfrac{1}{8}u$", V6),
+                                       (r"G : $\dfrac{7}{8}u$ ; H : $\dfrac{3}{8}u$", V6)])
     return tikz6(*s)
 
 

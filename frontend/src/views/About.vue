@@ -43,7 +43,7 @@
       <div class="vt-container ab-story">
         <figure v-reveal class="ab-founder">
           <div class="ab-founder__frame">
-            <img src="/images/professeurs/anthony.jpg" alt="Anthony Tabet, fondateur d’OptiTAB" width="479" height="521" loading="lazy" decoding="async" />
+            <img src="/images/professeurs/anthony-studio.png" alt="Anthony Tabet, fondateur d’OptiTAB" width="1202" height="1308" loading="lazy" decoding="async" />
           </div>
           <figcaption>
             <strong>Anthony Tabet</strong>
@@ -388,10 +388,8 @@ const OFFRES = [
 
 .ab-founder__frame {
   overflow: hidden;
-  padding: 24px 24px 0;
   border-radius: 28px;
-  /* Blanc pur, comme le fond de la photo : aucun raccord visible. */
-  background: #fff;
+  background: #eee1da;
   box-shadow: 0 30px 60px rgba(5, 14, 40, 0.35);
 }
 

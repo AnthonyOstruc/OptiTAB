@@ -14,6 +14,7 @@
   "publie": "2026-11-09",
   "modifie": "2026-11-09",
   "motsCles": ["nombres complexes formules", "formulaire nombres complexes", "module et argument", "forme exponentielle", "formule d'Euler", "formule de Moivre", "conjugué d'un nombre complexe", "racines n-ièmes de l'unité"],
+  "liees": ["formulaires/division-euclidienne-polynomes"],
   "figures": [
     { "nom": "plan_complexe", "alt": "Point M d’affixe z = a + ib dans le plan complexe, à la distance r = |z| de l’origine, l’angle θ = arg z étant mesuré depuis l’axe des réels ; son conjugué est le symétrique de M par rapport à cet axe." },
     { "nom": "racines_unite", "alt": "Les six racines sixièmes de l’unité, placées sur le cercle de rayon 1 aux angles 0, π/3, 2π/3, π, 4π/3 et 5π/3, forment un hexagone régulier." }

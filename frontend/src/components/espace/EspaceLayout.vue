@@ -161,6 +161,7 @@ import {
   AcademicCapIcon,
   BookOpenIcon,
   CalculatorIcon,
+  CalendarDaysIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpDownIcon,
@@ -181,6 +182,7 @@ import {
   AcademicCapIcon as AcademicCapSolid,
   BookOpenIcon as BookOpenSolid,
   CalculatorIcon as CalculatorSolid,
+  CalendarDaysIcon as CalendarDaysSolid,
   ClockIcon as ClockSolid,
   CreditCardIcon as CreditCardSolid,
   DocumentChartBarIcon as DocumentChartBarSolid,
@@ -265,8 +267,10 @@ const ELEVES = computed(() => ({
   icon: UserGroupIcon,
   iconOn: UserGroupSolid,
   pages: [ESPACE_ROUTES.accueil, '/professeur'],
-  prefix: '/professeur/'
+  prefix: '/professeur/eleve/'
 }))
+// Cours particuliers : cours déclarés et carnet d'élèves.
+const COURS_PROF = { label: 'Cours particuliers', short: 'Cours', to: '/professeur/cours', icon: CalendarDaysIcon, iconOn: CalendarDaysSolid, prefix: '/professeur/cours/' }
 const ESPACE_PROF = { label: 'Espace professeur', to: '/professeur', icon: UserGroupIcon, iconOn: UserGroupSolid, prefix: '/professeur/' }
 
 // Professeur dans l'espace d'un élève : le même menu que l'élève (son tableau
@@ -285,7 +289,7 @@ const eleveSuivi = computed(() => {
 })
 const itemsProf = computed(() => (eleveSuivi.value
   ? [eleveSuivi.value.liste, eleveSuivi.value.accueil, eleveSuivi.value.chapitres, eleveSuivi.value.bulletin]
-  : [ELEVES.value]))
+  : [ELEVES.value, COURS_PROF]))
 
 const mainItems = computed(() => {
   if (isProf.value) return itemsProf.value

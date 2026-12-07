@@ -291,6 +291,16 @@ class LessonPayment(models.Model):
     stripe_payment_intent_id = models.CharField(
         max_length=200, unique=True, null=True, blank=True
     )
+    # Cours declare par le professeur, quand le paiement vient de son lien
+    # (/paiement/<code>). Vide pour un versement libre saisi sur /paiement.
+    cours = models.ForeignKey(
+        'CoursParticulier',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='versements',
+        verbose_name="Cours déclaré",
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
     paid_at = models.DateTimeField(null=True, blank=True, verbose_name="Paye le")
@@ -308,19 +318,102 @@ class LessonPayment(models.Model):
         return f"{self.amount}€ - {objet} ({self.get_status_display()})"
 
     def mark_paid(self, *, payment_intent_id=None, payer_email='', payer_name=''):
-        """Confirme le versement. Idempotent : un webhook rejoue ne fausse rien."""
+        """Confirme le versement. Renvoie True une seule fois.
+
+        Le retour du client sur /paiement/merci et le webhook Stripe arrivent
+        souvent en meme temps : la mise a jour conditionnelle garantit qu'un
+        seul des deux confirme (et donc qu'un seul envoie les courriels).
+        """
         if self.status == 'paid':
             return False
 
-        self.status = 'paid'
-        self.paid_at = timezone.now()
+        champs = {'status': 'paid', 'paid_at': timezone.now()}
         if payment_intent_id:
-            self.stripe_payment_intent_id = payment_intent_id
+            champs['stripe_payment_intent_id'] = payment_intent_id
         if payer_email and not self.payer_email:
-            self.payer_email = payer_email
+            champs['payer_email'] = payer_email
         if payer_name and not self.payer_name:
-            self.payer_name = payer_name
-        self.save(update_fields=[
-            'status', 'paid_at', 'stripe_payment_intent_id', 'payer_email', 'payer_name',
-        ])
+            champs['payer_name'] = payer_name
+
+        if not type(self).objects.filter(pk=self.pk).exclude(status='paid').update(**champs):
+            return False
+        for nom, valeur in champs.items():
+            setattr(self, nom, valeur)
         return True
+
+
+class EleveParticulier(models.Model):
+    """Carnet d'eleves du professeur pour les cours particuliers.
+
+    L'eleve n'a pas forcement de compte OptiTAB : on garde son nom, l'adresse
+    qui recoit le bilan et la demande de paiement (souvent celle d'un parent)
+    et le tarif horaire convenu. Rempli une fois, reutilise a chaque cours.
+    """
+
+    professeur = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='eleves_particuliers'
+    )
+    nom = models.CharField(max_length=120, verbose_name="Nom de l'élève")
+    email = models.EmailField(verbose_name="E-mail du payeur", help_text="Reçoit le bilan et le lien de paiement.")
+    tarif_horaire = models.DecimalField(max_digits=6, decimal_places=2, verbose_name="Tarif horaire (€)")
+    compte = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='+',
+        verbose_name="Compte OptiTAB de l'élève",
+    )
+    actif = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Élève (cours particuliers)"
+        verbose_name_plural = "Élèves (cours particuliers)"
+        ordering = ['nom']
+
+    def __str__(self):
+        return self.nom
+
+
+class CoursParticulier(models.Model):
+    """Cours declare par le professeur, a regler par le parent.
+
+    Le professeur remplit date, heure, duree, eleve et bilan ; le parent recoit
+    un courriel (bilan + bouton) ou le lien /paiement/<code>, voit le
+    recapitulatif et paie. Chaque tentative de paiement est un LessonPayment.
+    """
+
+    FORMATS = [('en_ligne', 'En ligne (visio)')]
+    STATUTS = [
+        ('a_regler', 'À régler'),
+        ('paye', 'Payé'),
+        ('annule', 'Annulé'),
+        ('rembourse', 'Remboursé'),
+    ]
+
+    professeur = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='cours_particuliers'
+    )
+    eleve = models.ForeignKey(EleveParticulier, on_delete=models.PROTECT, related_name='cours')
+    debut = models.DateTimeField(verbose_name="Début du cours")
+    duree_minutes = models.PositiveSmallIntegerField(verbose_name="Durée (minutes)")
+    format = models.CharField(max_length=20, choices=FORMATS, default='en_ligne')
+    bilan = models.TextField(blank=True)
+    montant = models.DecimalField(max_digits=8, decimal_places=2)
+    # Jeton de l'adresse /paiement/<code> : impossible a deviner, rien d'autre
+    # ne donne acces au recapitulatif.
+    code = models.CharField(max_length=32, unique=True, db_index=True)
+    statut = models.CharField(max_length=20, choices=STATUTS, default='a_regler', db_index=True)
+    email_envoye_le = models.DateTimeField(null=True, blank=True)
+    paye_le = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Cours particulier déclaré"
+        verbose_name_plural = "Cours particuliers déclarés"
+        ordering = ['-debut']
+
+    def __str__(self):
+        return f'{self.eleve} - {self.libelle} ({self.get_statut_display()})'
+
+    @property
+    def libelle(self):
+        from .cours_format import libelle_moment
+        return libelle_moment(self.debut, self.duree_minutes)

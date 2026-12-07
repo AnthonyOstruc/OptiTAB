@@ -14,6 +14,7 @@
   "publie": "2026-11-09",
   "modifie": "2026-11-09",
   "motsCles": ["second degré formule", "discriminant", "formule discriminant", "racines trinôme", "forme canonique", "équation du second degré", "signe d'un trinôme", "sommet parabole"],
+  "liees": ["formulaires/division-euclidienne-polynomes"],
   "figures": [
     { "nom": "trois_cas", "alt": "Trois paraboles tournées vers le haut : si Δ > 0 elle coupe l’axe des abscisses en deux racines x1 et x2, si Δ = 0 elle le touche en une racine x0, si Δ < 0 elle ne le coupe pas." },
     { "nom": "parabole_sommet", "alt": "Parabole de sommet S(α ; β), d’axe de symétrie la droite d’équation x = α, coupant l’axe des abscisses en x1 et x2." }

@@ -76,6 +76,7 @@ function feuilleDeStyle() {
     fs.readFileSync(path.join(ICI, 'ressources.css'), 'utf8'),
     fs.readFileSync(path.join(ICI, 'blog.css'), 'utf8'),
     fs.readFileSync(path.join(ICI, 'formulaires.css'), 'utf8'),
+    fs.readFileSync(path.join(ICI, 'exercices.css'), 'utf8'),
     '/* Contenus de cours (styles du site) */',
     fs.readFileSync(path.join(FRONT, 'src/styles/scientific-content.css'), 'utf8'),
     fs.readFileSync(path.join(FRONT, 'src/styles/optitab-doc.css'), 'utf8'),
@@ -358,9 +359,11 @@ async function main() {
 
 // Pages des formulaires (contenu/formulaires/) et page qui les liste.
 function genererFormulaires(formulaires, catalogue, ctx, plan) {
+  const titresParPage = new Map()
   for (const f of formulaires) {
     const url = urlFormulaire(f)
     const rendu = rendreFormulaire(f)
+    titresParPage.set(`${f.categorie}/${f.slug}`, rendu.titres)
     for (const [source, adresse] of figuresAPublier(f)) ecrire(adresse, fs.readFileSync(source))
     finaliser(url, {
       titre: f.titreSeo || f.titre,
@@ -383,7 +386,7 @@ function genererFormulaires(formulaires, catalogue, ctx, plan) {
     finaliser(r.racine, {
       titre: r.titreSeo,
       description: r.description,
-      contenu: pageFormulaires(liste, categorie, categorie === 'physique' ? blocClassesPc(catalogue) : ''),
+      contenu: pageFormulaires(liste, categorie, categorie === 'physique' ? blocClassesPc(catalogue) : '', titresParPage),
       catalogue, ctx,
       jsonld: jsonldFormulaires(liste, categorie)
     })

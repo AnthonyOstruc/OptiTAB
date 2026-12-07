@@ -1,6 +1,9 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import MainLayout from '@/components/layout/MainLayout.vue'
+import ChoixDate from '@/components/formulaire/ChoixDate.vue'
+import ChoixHeure from '@/components/formulaire/ChoixHeure.vue'
 import { createLessonPaymentSession, getLessonPaymentConfig } from '@/api/lessonPayment'
 
 // Montants proposés en un clic : couvrent les durées de cours habituelles.
@@ -13,9 +16,25 @@ const maxAmount = ref(500)
 const amount = ref('')
 const label = ref('')
 const payerName = ref('')
+const email = ref('')
+const courseDate = ref('')
+const courseTime = ref('')
 
 const submitting = ref(false)
 const errorMessage = ref('')
+
+// Retour depuis Stripe sans avoir payé (bouton « retour » de la page Stripe).
+const cancelled = useRoute().query.annule === '1'
+
+// Champs obligatoires remplis : le bouton reste grisé sinon. Le serveur
+// revalide tout (format de l'adresse, date plausible, heure).
+const detailsFilled = computed(
+  () =>
+    Boolean(payerName.value.trim()) &&
+    Boolean(email.value.trim()) &&
+    Boolean(courseDate.value) &&
+    Boolean(courseTime.value)
+)
 
 // Normalise « 42,50 » en « 42.50 » : les deux se saisissent naturellement.
 const normalizedAmount = computed(() =>
@@ -46,7 +65,11 @@ const formattedAmount = computed(() =>
 )
 
 const canSubmit = computed(
-  () => !submitting.value && Boolean(normalizedAmount.value) && !amountError.value
+  () =>
+    !submitting.value &&
+    Boolean(normalizedAmount.value) &&
+    !amountError.value &&
+    detailsFilled.value
 )
 
 function pickAmount(value) {
@@ -64,7 +87,10 @@ async function submit() {
     const { data } = await createLessonPaymentSession({
       amount: normalizedAmount.value,
       label: label.value.trim(),
-      payer_name: payerName.value.trim()
+      payer_name: payerName.value.trim(),
+      email: email.value.trim(),
+      date_cours: courseDate.value,
+      heure_cours: courseTime.value
     })
 
     // Le backend renvoie `url` (et `session_id`, non utilisé ici :
@@ -128,6 +154,10 @@ onMounted(async () => {
           </p>
         </header>
 
+        <p v-if="cancelled" class="pay__notice" role="status">
+          Paiement annulé : aucun montant n'a été débité. Vous pouvez réessayer ci-dessous.
+        </p>
+
         <form class="pay__card" @submit.prevent="submit">
           <label class="field field--amount">
             <span class="field__label">Montant</span>
@@ -159,23 +189,46 @@ onMounted(async () => {
             </button>
           </div>
 
+          <div class="field">
+            <label class="field__label" for="pay-date">Date du cours</label>
+            <ChoixDate id="pay-date" v-model="courseDate" label="la date du cours" :raccourcis="[0, -1]" :min-jours="-365" :max-jours="90" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="pay-heure">Heure du cours</label>
+            <ChoixHeure id="pay-heure" v-model="courseTime" label="l’heure du cours" />
+          </div>
+
           <label class="field">
-            <span class="field__label">
-              Objet <em>facultatif</em>
-            </span>
+            <span class="field__label">Nom de l'élève</span>
             <input
-              v-model="label"
+              v-model="payerName"
               type="text"
-              maxlength="140"
-              placeholder="Cours du 12 mars, 1h30"
+              maxlength="120"
+              autocomplete="name"
+              placeholder="Prénom Nom"
+              required
             />
           </label>
 
           <label class="field">
+            <span class="field__label">Votre e-mail</span>
+            <input
+              v-model="email"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="vous@exemple.fr"
+              required
+            />
+            <span class="field__hint">Le reçu de paiement est envoyé à cette adresse.</span>
+          </label>
+
+          <label class="field">
             <span class="field__label">
-              Votre nom <em>facultatif</em>
+              Précision <em>facultatif</em>
             </span>
-            <input v-model="payerName" type="text" maxlength="120" placeholder="Prénom Nom" />
+            <input v-model="label" type="text" maxlength="80" placeholder="1 h 30, révisions du contrôle" />
           </label>
 
           <p v-if="errorMessage" class="pay__error" role="alert">{{ errorMessage }}</p>
@@ -282,8 +335,24 @@ onMounted(async () => {
   }
 }
 
-.field input[type='text'] {
+.pay__notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #cfe0ff;
+  border-radius: 12px;
+  background: #f1f5ff;
+  color: #1e3a8a;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.field input[type='text'],
+.field input[type='email'] {
+  display: block;
   width: 100%;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
   min-height: 46px;
   padding: 0 13px;
   border: 1px solid #cbd5e1;
@@ -351,6 +420,7 @@ onMounted(async () => {
 
 .field__hint,
 .field__error {
+  display: block;
   margin: 6px 0 0;
   font-size: 0.82rem;
 }

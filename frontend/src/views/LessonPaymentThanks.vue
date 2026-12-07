@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '@/components/layout/MainLayout.vue'
-import { getLessonPaymentStatus } from '@/api/lessonPayment'
+import { getLessonPaymentStatus, urlRecuPdf } from '@/api/lessonPayment'
 import { buildWhatsappUrl } from '@/config/bioLandingContent'
 
 const route = useRoute()
@@ -11,6 +11,8 @@ const state = ref('loading') // loading | paid | pending | error
 const amount = ref(null)
 const label = ref('')
 const payerName = ref('')
+// Jeton du reçu OptiTAB (PDF et page /paiement/recu/<jeton>), donné une fois payé.
+const recu = ref('')
 
 // « 5.00 € » sur une page francaise fait negligé : on affiche « 5,00 € ».
 const formattedAmount = computed(() =>
@@ -40,6 +42,7 @@ async function check() {
     amount.value = data?.amount ?? null
     label.value = data?.label || ''
     payerName.value = data?.payer_name || ''
+    recu.value = data?.recu || ''
 
     if (data?.paid) {
       state.value = 'paid'
@@ -87,8 +90,17 @@ onBeforeUnmount(() => {
           <p v-if="amount" class="thanks__amount">{{ formattedAmount }} €</p>
           <p v-if="label" class="thanks__label">{{ label }}</p>
           <p class="thanks__text">
-            Merci{{ payerName ? `, ${payerName}` : '' }}. Un reçu vous est envoyé par e-mail.
+            Merci{{ payerName ? `, ${payerName}` : '' }}. {{ recu ? 'Votre reçu vous est aussi envoyé par e-mail.' : 'Un reçu vous est envoyé par e-mail.' }}
           </p>
+          <div v-if="recu" class="thanks__recu">
+            <a :href="urlRecuPdf(recu)" class="thanks__btn thanks__btn--recu">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="thanks__dl-icon">
+                <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Télécharger le reçu (PDF)
+            </a>
+            <router-link :to="`/paiement/recu/${recu}`" class="thanks__voir">Voir le reçu en ligne</router-link>
+          </div>
         </template>
 
         <!-- En cours de vérification -->
@@ -261,6 +273,26 @@ onBeforeUnmount(() => {
   line-height: 1.55;
 }
 
+.thanks__recu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.thanks__voir {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1b3c8e;
+}
+
+.thanks__dl-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
 .thanks__actions {
   display: flex;
   flex-direction: column;
@@ -290,6 +322,18 @@ onBeforeUnmount(() => {
     &:hover {
       background: #5fac60;
       color: #052e16;
+    }
+  }
+
+  &--recu {
+    width: 100%;
+    border: 0;
+    background: #1b3c8e;
+    color: #fff;
+
+    &:hover {
+      background: #122a66;
+      color: #fff;
     }
   }
 

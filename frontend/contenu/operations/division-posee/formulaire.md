@@ -12,8 +12,8 @@
   "niveaux": ["Primaire", "Collège"],
   "ordre": 4,
   "publie": "2026-11-16",
-  "modifie": "2026-11-16",
-  "liees": ["fiches/divisions-posees-cm1", "fiches/divisions-posees-6e"],
+  "modifie": "2026-12-06",
+  "liees": ["fiches/divisions-posees-cm1", "fiches/divisions-posees-6e", "formulaires/division-euclidienne"],
   "motsCles": ["division posée", "comment faire une division", "poser une division", "division euclidienne", "division à deux chiffres", "division avec virgule", "division décimale", "potence", "quotient et reste", "méthode de la division"],
   "figures": [
     { "nom": "division_vocabulaire", "alt": "Division posée de 1 475 par 6 : le dividende 1 475 à gauche de la potence, le diviseur 6 à droite, le quotient 245 sous le diviseur et le reste 5 en bas ; 1 475 = 6 × 245 + 5 avec 5 < 6." },
@@ -66,6 +66,8 @@ $$\text{avec} \quad \text{reste} < \text{diviseur}$$
 :::
 
 ## II. Poser une division, étape par étape {Primaire}
+
+Pour retrouver la formule, calculer le quotient et le reste en ligne ou les interpréter dans un problème, consultez le formulaire de [division euclidienne](/ressources-gratuites/formulaires/division-euclidienne/).
 
 Voici la méthode complète sur l’exemple $1\,475 \div 6$. À chaque étape, ce qui vient d’être écrit est en bleu.
 

@@ -16,9 +16,10 @@
   ],
   "ordre": 5,
   "publie": "2026-11-09",
-  "modifie": "2026-11-29",
+  "modifie": "2026-12-06",
   "liees": [
-    "tables/tableau-nombres-1-a-100"
+    "tables/tableau-nombres-1-a-100",
+    "formulaires/division-euclidienne"
   ],
   "outil": "diviseurs",
   "motsCles": [

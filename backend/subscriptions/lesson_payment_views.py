@@ -10,7 +10,9 @@ import logging
 import os
 from decimal import Decimal, InvalidOperation
 
-from django.http import JsonResponse
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.http import HttpResponse, JsonResponse
 from django.utils import timezone
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny, IsAdminUser
@@ -18,7 +20,9 @@ from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 
 from core import courriels
-from stripe_config import CANCEL_URL, FRONTEND_BASE_URL
+from stripe_config import FRONTEND_BASE_URL
+from . import recu_cours
+from .cours_format import libelle_cours, lire_date_heure
 from .models import LessonPayment
 from .stripe_client import stripe, stripe_error
 
@@ -31,6 +35,11 @@ MIN_AMOUNT = Decimal(os.getenv('LESSON_PAYMENT_MIN_EUR', '5'))
 MAX_AMOUNT = Decimal(os.getenv('LESSON_PAYMENT_MAX_EUR', '500'))
 
 SUCCESS_PATH = '/paiement/merci'
+# Abandon chez Stripe : retour au formulaire avec un message, et non sur la
+# page d'abandon des abonnements (« Revoir les formules » n'a pas de sens ici).
+CANCEL_PATH = '/paiement?annule=1'
+
+OBJET_MAX = 80  # le libelle complet (date + objet) tient dans les 140 caracteres du modele
 
 
 class LessonPaymentThrottle(AnonRateThrottle):
@@ -54,23 +63,18 @@ class LessonPaymentThrottle(AnonRateThrottle):
     rate = '30/hour'
 
 
-def _demander_recu_stripe(payment_intent_id, email):
-    """Declenche l'envoi du recu Stripe au payeur.
+def _recu_pdf(payment):
+    """Reçu OptiTAB en PDF, joint au courriel du payeur : (nom, octets) ou None.
 
-    Stripe n'envoie rien tant que `receipt_email` est vide sur le paiement :
-    Checkout collecte bien l'adresse, mais ne la reporte pas automatiquement.
-    En mode live, renseigner ce champ declenche l'envoi quels que soient les
-    reglages du Dashboard. En mode test, Stripe n'ecrit qu'a l'adresse du
-    titulaire du compte : ne pas s'inquieter de ne rien recevoir en essai.
+    Remplace le reçu Stripe (en anglais, hors de notre charte), qu'on ne
+    demande plus : le payeur ne reçoit qu'un reçu, le nôtre. Le paiement est
+    encaissé : un PDF raté ne doit rien casser, le courriel part sans lui.
     """
-    if not payment_intent_id or not email:
-        return
     try:
-        stripe.PaymentIntent.modify(payment_intent_id, receipt_email=email)
-    except stripe_error.StripeError as exc:
-        # Le paiement est encaisse : un recu non parti ne doit rien casser.
-        logger.warning('Versement cours : envoi du recu impossible (%s) : %s',
-                       payment_intent_id, exc)
+        return recu_cours.nom_fichier(payment), recu_cours.pdf_recu(payment)
+    except Exception:
+        logger.exception('Versement cours : reçu PDF non fabriqué (%s)', payment.pk)
+        return None
 
 
 def _parse_amount(raw):
@@ -97,29 +101,62 @@ def _parse_amount(raw):
     return amount, None
 
 
-@api_view(['GET'])
-@permission_classes([AllowAny])
-def lesson_payment_config(request):
-    """Bornes affichees par le formulaire. La verification reste serveur."""
-    return Response({
-        'min_amount': float(MIN_AMOUNT),
-        'max_amount': float(MAX_AMOUNT),
-        'currency': 'EUR',
-    })
+def _parse_email(raw):
+    """Renvoie (adresse, erreur). Le recu et la confirmation partent ici."""
+    email = str(raw or '').strip()
+    if not email:
+        return None, 'Indiquez votre adresse e-mail pour recevoir le reçu.'
+    try:
+        validate_email(email)
+    except ValidationError:
+        return None, 'Adresse e-mail invalide.'
+    return email[:254], None
 
 
-@api_view(['POST'])
-@permission_classes([AllowAny])
-@throttle_classes([LessonPaymentThrottle])
-def lesson_payment_create_session(request):
-    """Cree une session Stripe Checkout au montant saisi."""
-    amount, error = _parse_amount(request.data.get('amount'))
-    if error:
-        return JsonResponse({'error': error}, status=400)
+def _parse_cours(raw_date, raw_heure):
+    """Renvoie (libelle, erreur) : « Cours du lundi 7 décembre 2026 à 14 h 00 »."""
+    moment, erreur = lire_date_heure(raw_date, raw_heure)
+    if erreur:
+        return None, erreur
+    return libelle_cours(*moment), None
 
-    label = str(request.data.get('label') or '').strip()[:140]
-    payer_name = str(request.data.get('payer_name') or '').strip()[:120]
 
+def _confirmer_versement(payment, session):
+    """Confirme un versement paye : courriel au payeur (recu OptiTAB joint), alerte admin.
+
+    Appele par le retour du client (/paiement/merci) ET par le webhook : le
+    premier arrive confirme, l'autre ne fait rien (mark_paid ne renvoie True
+    qu'une fois). Avant, seul le webhook prevenait l'administration ; or le
+    client revient presque toujours avant lui, et l'alerte ne partait jamais.
+    """
+    details = session.get('customer_details') or {}
+    if not payment.mark_paid(
+        payment_intent_id=session.get('payment_intent'),
+        payer_email=details.get('email') or '',
+        payer_name=details.get('name') or '',
+    ):
+        return False
+    if payment.cours_id:
+        # Le cours declare par le professeur passe a « Paye ». Un cours annule
+        # entre-temps reste annule : l'administration voit le versement.
+        type(payment.cours).objects.filter(pk=payment.cours_id, statut='a_regler').update(
+            statut='paye', paye_le=payment.paid_at
+        )
+    courriels.versement_cours_client(
+        payment, lien_recu=recu_cours.lien_recu(payment), numero=recu_cours.numero_recu(payment),
+        recu_pdf=_recu_pdf(payment),
+    )
+    courriels.versement_cours(payment)
+    logger.info('Versement cours confirme : %s€ (%s)', payment.amount, payment.stripe_session_id)
+    return True
+
+
+def ouvrir_paiement(*, amount, label, payer_name, email, cancel_path, cours=None):
+    """Cree la session Stripe Checkout et le versement en attente.
+
+    Partage par le versement libre (/paiement) et le cours declare par le
+    professeur (/paiement/<code>). Renvoie la reponse a donner au navigateur.
+    """
     # Sur la page Stripe, le nom du produit s'affiche au-dessus du montant et
     # la description en dessous. Mettre la saisie du client en nom donnait
     # « esssss » en titre et un texte generique en sous-titre : on inverse.
@@ -147,7 +184,9 @@ def lesson_payment_create_session(request):
             success_url=(
                 f'{FRONTEND_BASE_URL}{SUCCESS_PATH}?session_id={{CHECKOUT_SESSION_ID}}'
             ),
-            cancel_url=CANCEL_URL,
+            cancel_url=f'{FRONTEND_BASE_URL}{cancel_path}',
+            # Adresse deja saisie sur notre page : Stripe la pre-remplit.
+            customer_email=email,
             locale='fr',
             # Le bouton affiche « Payer » plutot que le libelle par defaut.
             submit_type='pay',
@@ -157,6 +196,7 @@ def lesson_payment_create_session(request):
                 'kind': 'lesson_payment',
                 'label': product_name,
                 'payer_name': payer_name,
+                **({'cours': str(cours.pk)} if cours else {}),
             },
             custom_text={
                 'submit': {'message': 'Un reçu vous sera envoyé par email.'}
@@ -173,10 +213,54 @@ def lesson_payment_create_session(request):
         amount=amount,
         label=label,
         payer_name=payer_name,
+        payer_email=email,
         stripe_session_id=session.id,
+        cours=cours,
     )
 
     return JsonResponse({'url': session.url, 'session_id': session.id})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def lesson_payment_config(request):
+    """Bornes affichees par le formulaire. La verification reste serveur."""
+    return Response({
+        'min_amount': float(MIN_AMOUNT),
+        'max_amount': float(MAX_AMOUNT),
+        'currency': 'EUR',
+    })
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+@throttle_classes([LessonPaymentThrottle])
+def lesson_payment_create_session(request):
+    """Cree une session Stripe Checkout au montant saisi."""
+    amount, error = _parse_amount(request.data.get('amount'))
+    if error:
+        return JsonResponse({'error': error}, status=400)
+
+    payer_name = str(request.data.get('payer_name') or '').strip()[:120]
+    if not payer_name:
+        return JsonResponse({'error': "Indiquez le nom de l'élève."}, status=400)
+
+    email, error = _parse_email(request.data.get('email'))
+    if error:
+        return JsonResponse({'error': error}, status=400)
+
+    cours, error = _parse_cours(request.data.get('date_cours'), request.data.get('heure_cours'))
+    if error:
+        return JsonResponse({'error': error}, status=400)
+
+    # Un seul libelle, repris partout (page Stripe, recu, courriels, admin) :
+    # la date et l'heure du cours, puis la precision libre du payeur.
+    objet = str(request.data.get('label') or '').strip()[:OBJET_MAX]
+    label = f'{cours} — {objet}' if objet else cours
+
+    return ouvrir_paiement(
+        amount=amount, label=label, payer_name=payer_name, email=email, cancel_path=CANCEL_PATH
+    )
 
 
 @api_view(['GET'])
@@ -200,15 +284,7 @@ def lesson_payment_status(request):
         try:
             session = stripe.checkout.Session.retrieve(session_id)
             if session.get('payment_status') == 'paid':
-                details = session.get('customer_details') or {}
-                if payment.mark_paid(
-                    payment_intent_id=session.get('payment_intent'),
-                    payer_email=details.get('email') or '',
-                    payer_name=details.get('name') or '',
-                ):
-                    _demander_recu_stripe(
-                        payment.stripe_payment_intent_id, payment.payer_email
-                    )
+                _confirmer_versement(payment, session)
         except stripe_error.StripeError as exc:
             logger.warning('Versement cours : statut Stripe illisible (%s) : %s', session_id, exc)
 
@@ -218,7 +294,34 @@ def lesson_payment_status(request):
         'amount': float(payment.amount),
         'label': payment.label,
         'payer_name': payment.payer_name,
+        # Jeton du reçu OptiTAB (page /paiement/recu/<jeton>), une fois payé.
+        'recu': recu_cours.jeton_recu(payment) if payment.status == 'paid' else None,
     })
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def recu_versement(request, jeton):
+    """Reçu d'un versement, pour la page /paiement/recu/<jeton> du site."""
+    payment = recu_cours.paiement_du_jeton(jeton)
+    if not payment:
+        return JsonResponse({'error': 'Reçu introuvable.'}, status=404)
+    donnees = recu_cours.donnees_recu(payment)
+    donnees.pop('emetteur')  # le site l'affiche depuis sa propre source (legalInfo.js)
+    return JsonResponse({'recu': donnees})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def recu_versement_pdf(request, jeton):
+    """Le même reçu en PDF, à télécharger."""
+    payment = recu_cours.paiement_du_jeton(jeton)
+    if not payment:
+        return JsonResponse({'error': 'Reçu introuvable.'}, status=404)
+    reponse = HttpResponse(recu_cours.pdf_recu(payment), content_type='application/pdf')
+    reponse['Content-Disposition'] = f'attachment; filename="{recu_cours.nom_fichier(payment)}"'
+    reponse['Cache-Control'] = 'private, no-store'
+    return reponse
 
 
 def handle_lesson_payment_completed(session):
@@ -233,15 +336,7 @@ def handle_lesson_payment_completed(session):
         logger.warning('Versement cours : session %s inconnue en base.', session_id)
         return
 
-    details = session.get('customer_details') or {}
-    if payment.mark_paid(
-        payment_intent_id=session.get('payment_intent'),
-        payer_email=details.get('email') or '',
-        payer_name=details.get('name') or '',
-    ):
-        _demander_recu_stripe(payment.stripe_payment_intent_id, payment.payer_email)
-        courriels.versement_cours(payment)
-        logger.info('Versement cours confirme : %s€ (%s)', payment.amount, session_id)
+    _confirmer_versement(payment, session)
 
 
 @api_view(['GET'])

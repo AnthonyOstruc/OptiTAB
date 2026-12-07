@@ -103,10 +103,16 @@ def _lignes(*paires):
 
 
 # ---------------------------------------------------------------- habillage
-def _habiller(titre, paragraphes, details=(), bouton=None, liens=(), note=None, admin=False):
-    """Renvoie (texte, html) : logo, titre, texte court, tableau, un bouton, liens, note."""
+def _habiller(titre, paragraphes, details=(), bouton=None, liens=(), note=None, admin=False, encadre=None):
+    """Renvoie (texte, html) : logo, titre, texte court, encadré, tableau, un bouton, liens, note.
+
+    `encadre` = (titre, [lignes]) : bloc sur fond clair, pour un texte à lire
+    en entier (le bilan d'un cours, par exemple).
+    """
     texte = [titre, '']
     texte += [p for p in paragraphes] + ([''] if paragraphes else [])
+    if encadre:
+        texte += [encadre[0].upper()] + list(encadre[1]) + ['']
     texte += [f'{e} : {v}' for e, v in details] + ([''] if details else [])
     if bouton:
         texte += [f'{bouton[0]} : {bouton[1]}', '']
@@ -128,6 +134,11 @@ def _habiller(titre, paragraphes, details=(), bouton=None, liens=(), note=None, 
                     f'Administration{" · mode test" if mode_test() else ""}</p>')
     html.append(f'<h1 style="margin:0 0 14px;font-size:21px;line-height:1.3;color:{ENCRE};">{escape(titre)}</h1>')
     html += [f'<p style="{p_style}">{escape(p)}</p>' for p in paragraphes]
+    if encadre:
+        html.append(f'<div style="margin:4px 0 18px;padding:16px 18px;background:{FOND};border-left:3px solid {MARINE};border-radius:10px;">'
+                    f'<p style="margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:{MARINE};">{escape(encadre[0])}</p>'
+                    + ''.join(f'<p style="margin:0 0 6px;font-size:15px;line-height:1.6;color:{ENCRE};">{escape(l)}</p>' for l in encadre[1])
+                    + '</div>')
     if details:
         html.append(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;border-top:1px solid {FILET};">')
         for etiquette, valeur in details:
@@ -153,17 +164,23 @@ def _habiller(titre, paragraphes, details=(), bouton=None, liens=(), note=None, 
     return '\n'.join(texte), '\n'.join(html)
 
 
-def envoyer(a, sujet, titre=None, paragraphes=(), details=(), bouton=None, liens=(), note=None, admin=False):
-    """Envoie un courriel habillé. Ne lève jamais d'exception."""
+def envoyer(a, sujet, titre=None, paragraphes=(), details=(), bouton=None, liens=(), note=None, admin=False, encadre=None,
+            pieces=()):
+    """Envoie un courriel habillé. Ne lève jamais d'exception.
+
+    `pieces` : pièces jointes, chacune (nom du fichier, contenu en octets, type MIME).
+    """
     destinataires = [x for x in ([a] if isinstance(a, str) else list(a or [])) if x]
     if not destinataires:
         return False
     try:
-        texte, html = _habiller(titre or sujet, list(paragraphes), list(details), bouton, list(liens), note, admin)
+        texte, html = _habiller(titre or sujet, list(paragraphes), list(details), bouton, list(liens), note, admin, encadre)
         if mode_test():
             sujet = f'[TEST] {sujet}'
         message = EmailMultiAlternatives(subject=sujet, body=texte, from_email=settings.DEFAULT_FROM_EMAIL, to=destinataires)
         message.attach_alternative(html, 'text/html')
+        for nom, contenu, type_mime in pieces:
+            message.attach(nom, contenu, type_mime)
         message.send(fail_silently=False)
         return True
     except Exception:
@@ -483,8 +500,62 @@ def versement_cours(paiement, rembourse=False):
     genre = 'Versement remboursé' if rembourse else 'Versement reçu'
     return prevenir_admin(
         f'{genre} (cours particulier) : {euros(paiement.amount)}',
-        _lignes(('Montant', euros(paiement.amount)), ('Libellé', paiement.label), ('Payeur', paiement.payer_name),
-                ('E-mail', paiement.payer_email), ('Date', date_fr(paiement.paid_at or paiement.created_at, heure=True))))
+        _lignes(('Montant', euros(paiement.amount)), ('Cours', paiement.label), ('Élève', paiement.payer_name),
+                ('E-mail du payeur', paiement.payer_email),
+                ('Payé le', date_fr(paiement.paid_at or paiement.created_at, heure=True))))
+
+
+def versement_cours_client(paiement, lien_recu='', numero='', recu_pdf=None):
+    """Confirmation envoyée au payeur d'un cours particulier.
+
+    Vouvoiement, comme la page /paiement : le payeur est souvent un parent.
+    `lien_recu` = page du reçu OptiTAB sur le site ; `recu_pdf` = (nom, octets),
+    le même reçu joint en PDF. Sans PDF (fabrication ratée), le courriel part
+    quand même : il confirme le paiement à lui seul.
+    """
+    pieces = [(recu_pdf[0], recu_pdf[1], 'application/pdf')] if recu_pdf else []
+    if pieces:
+        intro = f'Nous avons bien reçu votre paiement de {euros(paiement.amount)}. Merci ! Votre reçu est joint à ce courriel.'
+    else:
+        intro = f'Nous avons bien reçu votre paiement de {euros(paiement.amount)}. Merci !'
+    return envoyer(
+        paiement.payer_email, 'Votre paiement OptiTAB est bien reçu', 'Paiement reçu',
+        paragraphes=['Bonjour,', intro],
+        details=_lignes(('Montant', euros(paiement.amount)), ('Cours', paiement.label), ('Élève', paiement.payer_name),
+                        ('Payé le', date_fr(paiement.paid_at or paiement.created_at, heure=True)), ('Reçu n°', numero)),
+        bouton=('Voir et télécharger le reçu', lien_recu) if lien_recu else None,
+        note=f'Conservez ce courriel : il confirme votre paiement. Une question ? Écrivez-nous à {ADRESSE_CONTACT}.',
+        pieces=pieces)
+
+
+def cours_a_regler(cours, lien, relance=False):
+    """Bilan d'un cours particulier et demande de règlement, au payeur.
+
+    Envoyé quand le professeur déclare le cours (ou le renvoie). Vouvoiement,
+    comme les pages de paiement : le payeur est souvent un parent.
+    """
+    from subscriptions.cours_format import duree_fr, jour_fr, heure_fr
+
+    debut = timezone.localtime(cours.debut)
+    eleve = cours.eleve.nom
+    lignes_bilan = [ligne.strip() for ligne in (cours.bilan or '').splitlines() if ligne.strip()]
+    sujet = f'Cours de {eleve} du {jour_fr(debut.date())} : ' + ('rappel de règlement' if relance else 'bilan et règlement')
+    if relance:
+        intro = f'Petit rappel : le cours de {eleve} reste à régler. Merci d’avance !'
+    elif lignes_bilan:
+        intro = f'Voici le bilan du cours de {eleve}, et le lien pour le régler.'
+    else:
+        intro = f'Le cours de {eleve} est à régler en ligne.'
+    return envoyer(
+        cours.eleve.email, sujet, 'Rappel de règlement' if relance else f'Cours du {jour_fr(debut.date())}',
+        paragraphes=['Bonjour,', intro],
+        encadre=('Bilan du cours', lignes_bilan) if lignes_bilan else None,
+        details=_lignes(('Élève', eleve), ('Date', jour_fr(debut.date()).capitalize()),
+                        ('Horaire', f'{heure_fr(debut.hour, debut.minute)} · {duree_fr(cours.duree_minutes)}'),
+                        ('Format', cours.get_format_display()), ('Montant', euros(cours.montant))),
+        bouton=(f'Régler le cours ({euros(cours.montant)})', lien),
+        note=('Paiement sécurisé par carte bancaire (Stripe). Un reçu vous est envoyé par courriel après le paiement. '
+              f'Une question ? Écrivez-nous à {ADRESSE_CONTACT}.'))
 
 
 def message_stripe_non_traite(type_evenement, identifiant, erreur):

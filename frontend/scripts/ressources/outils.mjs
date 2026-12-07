@@ -17,12 +17,64 @@ import { horlogeHtml } from './horloge.mjs'
 import { brevetHtml } from './brevet.mjs'
 import { convertisseurHtml } from './convertisseur.mjs'
 import { masseVolumiqueHtml } from './masses-volumiques.mjs'
+import { divisionPolynomesHtml } from './division-polynomes.mjs'
+import { suiteRecurrenteHtml } from './suites.mjs'
+import { developperHtml } from './developper.mjs'
+import { quadrillageHtml } from './quadrillage.mjs'
+import { anglesTriangleHtml } from './angles-triangle.mjs'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const nb = (s) => String(s).replace(/ ([?!:;%])/g, ' $1')
 
 export const OUTILS = {
+  'division-euclidienne': {
+    titre: 'Calculateur de division euclidienne',
+    intro: 'Saisissez un dividende entier et un diviseur entier positif : obtenez le quotient, le reste et leur vérification. Les dividendes négatifs sont aussi acceptés.',
+    onglets: [{
+      mode: 'calculer',
+      libelle: 'Quotient et reste',
+      phrase: ['Diviser', { k: 'a', aria: 'Dividende entier', val: '47', w: 9, texte: true }, 'par', { k: 'b', aria: 'Diviseur entier positif', val: '6', w: 7, texte: true }]
+    }],
+    exemple: { res: 'Quotient : 7\nReste : 5', calc: '47 = 6 × 7 + 5\nVérification du reste : 0 ≤ 5 < 6.\nLe plus grand multiple de 6 inférieur ou égal à 47 est 42.' }
+  },
+  // Division de polynômes à coefficients réels ou complexes, en fractions exactes :
+  // outil sur mesure (voir division-polynomes.mjs et outils/division-polynomes.js).
+  'division-polynomes': {
+    titre: 'Calculateur de division euclidienne de polynômes',
+    html: divisionPolynomesHtml
+  },
+  // Suite récurrente u(n+1) = a·u(n) + b : nature, formule explicite exacte,
+  // limite, termes, graphique et seuil (voir suites.mjs et outils/suite-recurrente.js).
+  'suite-recurrente': {
+    titre: 'Simulateur de suite récurrente',
+    html: suiteRecurrenteHtml
+  },
+  // Développer et réduire une expression pas à pas, vérifier une réponse ou une
+  // factorisation (voir developper.mjs et outils/developper-reduire.js).
+  'developper-reduire': {
+    titre: 'Développer, réduire et vérifier une expression',
+    html: developperHtml
+  },
+  // Le même outil pour la 4e : sans identités remarquables (vues en 3e), un
+  // carré se développe par double distributivité ; exemples de 4e.
+  'developper-reduire-4e': {
+    titre: 'Développer, réduire et vérifier une expression',
+    html: () => developperHtml({ niveau: '4e', nom: 'developper-reduire-4e' }),
+    script: 'developper-reduire'
+  },
+  // Quadrillage : l'élève colorie des carreaux, aire et périmètre en direct
+  // (voir quadrillage.mjs et outils/quadrillage.js).
+  quadrillage: {
+    titre: 'Aire et périmètre sur quadrillage',
+    html: quadrillageHtml
+  },
+  // Angles d'un triangle : angle manquant, calcul rédigé, nature et dessin
+  // (voir angles-triangle.mjs et outils/angles-triangle.js).
+  'angles-triangle': {
+    titre: 'Calculer les angles d’un triangle',
+    html: anglesTriangleHtml
+  },
   // Outil à HTML propre (champ « html ») : la grille des 118 éléments, voir tableau-periodique.mjs.
   'tableau-periodique': {
     titre: 'Tableau périodique interactif',
@@ -137,6 +189,26 @@ export const OUTILS = {
     ],
     exemple: { res: '3,14', calc: 'Chiffre suivant : 1 (moins de 5) : on garde le chiffre.\nArrondi au centième : 3,14' }
   },
+  'diviseurs-communs': {
+    titre: 'Diviseurs communs de deux nombres',
+    intro: 'Tapez deux nombres entiers : décompositions en facteurs premiers, diviseurs communs, plus grand diviseur commun, partage en lots et plus petit multiple commun.',
+    onglets: [
+      {
+        mode: 'deux',
+        libelle: 'Deux nombres',
+        phrase: ['Les nombres', { k: 'a', aria: 'Premier nombre entier', val: '90', w: 9 }, 'et', { k: 'b', aria: 'Second nombre entier', val: '150', w: 9 }]
+      },
+      {
+        mode: 'nombre',
+        libelle: 'Un nombre',
+        phrase: ['Le nombre', { k: 'n', aria: 'Nombre entier', val: '90', w: 9 }]
+      }
+    ],
+    exemple: {
+      res: 'Plus grand diviseur commun : 30',
+      calc: '90 = 2 × 3² × 5\n150 = 2 × 3 × 5²\nFacteurs premiers communs : 2 × 3 × 5 = 30\n8 diviseurs communs : 1 ; 2 ; 3 ; 5 ; 6 ; 10 ; 15 ; 30\nPartage en lots identiques : au plus 30 lots, avec 3 et 5 dans chaque lot.\nFraction irréductible : 90/150 = 3/5\nPlus petit multiple commun : 2 × 3² × 5² = 450'
+    }
+  },
   diviseurs: {
     titre: 'Diviseurs d’un nombre',
     intro: 'Tapez un nombre entier : critères de divisibilité, liste de ses diviseurs et décomposition en facteurs premiers.',
@@ -207,5 +279,5 @@ export function outilHtml(nom) {
 export function outilScript(nom) {
   const lire = (f) => fs.readFileSync(path.join(ICI, 'outils', f), 'utf8')
   // « ; » entre les fichiers : chacun commence par une parenthèse.
-  return `<script>${lire('commun.js')};\n${lire(`${nom}.js`)};</script>`
+  return `<script>${lire('commun.js')};\n${lire(`${(OUTILS[nom] && OUTILS[nom].script) || nom}.js`)};</script>`
 }

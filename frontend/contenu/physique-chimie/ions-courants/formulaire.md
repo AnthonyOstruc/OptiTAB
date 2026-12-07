@@ -48,7 +48,8 @@
   "liees": [
     "physique-chimie/tableau-periodique",
     "physique-chimie/quantite-de-matiere-concentration",
-    "physique-chimie/formules-physique-chimie-brevet"
+    "physique-chimie/formules-physique-chimie-brevet",
+    "physique-chimie/electrochimie-corrosion-exercices-corriges"
   ],
   "faq": [
     [

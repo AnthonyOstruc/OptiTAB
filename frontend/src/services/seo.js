@@ -910,6 +910,8 @@ const NOINDEX_ROUTE_NAMES = new Set([
   // Pages de versement : lien envoye au cas par cas, aucun interet a l'indexer.
   'LessonPayment',
   'LessonPaymentThanks',
+  'LessonPaymentCours',
+  'LessonPaymentRecu',
   // « Lien en bio » des réseaux sociaux, aide de l'outil de calcul.
   'BioLanding',
   'HelpGraphe'

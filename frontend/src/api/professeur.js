@@ -2,8 +2,15 @@ import apiClient from './client'
 
 // Espace professeur (administrateurs et comptes autorisés par un administrateur).
 
-// Élèves, les plus récemment actifs d'abord. `q` : nom, prénom ou e-mail.
-export const getEleves = (q = '') => apiClient.get('/api/users/prof/eleves/', { params: q ? { q } : {} })
+// Élèves, avec recherche, filtres et tri. `filtres` (tous facultatifs) :
+// q (nom, prénom ou e-mail), acces ('actif' | 'sans'), niveau (id de la classe),
+// inscrit (7 | 30 | 365 jours), activite (7 | 30 | 'inactifs' | 'jamais'),
+// tri ('activite' | 'inscription' | 'nom' | 'exercices'), limite (60 par défaut).
+// Réponse : { eleves, total, niveaux: [{ id, nom }] }.
+export const getEleves = (filtres = {}) => {
+  const params = Object.fromEntries(Object.entries(filtres).filter(([, v]) => v !== '' && v != null))
+  return apiClient.get('/api/users/prof/eleves/', { params })
+}
 
 // Exercices d'un chapitre avec le statut de l'élève pour chacun.
 export const getChapitreEleve = (eleveId, notionId) =>

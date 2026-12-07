@@ -34,6 +34,7 @@ import { ORGANISATION, ariane } from './seo.mjs'
 import { OUTILS, outilHtml, outilScript } from './outils.mjs'
 import { MAX_TITRE } from './titres.mjs'
 import { CLASSES, CLASSES_RETIREES } from './classes.mjs'
+import { rendreAvecLiens } from './liens-formulaires.mjs'
 
 // ---------- Rubriques ----------
 
@@ -221,6 +222,44 @@ RUBRIQUES.bac = {
   voir: 'Voir le sujet corrigé',
   accueil: 'section'
 }
+// Exercices corrigés par thème (consigne du propriétaire du 07/12/2026) : des
+// exercices écrits pour les ressources gratuites, indépendants de la plateforme,
+// classés par classe (champ « section »). Dans le texte, chaque correction est
+// entre [CORRECTION] et [FIN_CORRECTION] (repliée sous « Voir la correction
+// détaillée », ouverte à l'impression) ; [ABONNEMENT] place l'encadré
+// « s'entraîner plus » au milieu de la page.
+RUBRIQUES.exercices = {
+  dossier: 'exercices-corriges',
+  racine: `${RACINE}exercices-corriges/`,
+  court: 'Exercices corrigés',
+  titre: 'Exercices corrigés de maths',
+  kicker: 'Exercices corrigés',
+  lead: 'Des exercices de maths corrigés pas à pas, classés par classe et par thème : méthode, étapes du calcul, erreur fréquente à éviter et schémas. Gratuits et sans inscription.',
+  accroche: 'Des exercices par thème, avec une correction détaillée et des schémas.',
+  titreSeo: 'Exercices corrigés de maths gratuits, par classe et par thème',
+  description: 'Exercices de maths corrigés gratuits, classés par classe et par thème : méthode, étapes du calcul et erreur fréquente à éviter, avec schémas. Sans inscription.',
+  typeRessource: ['Exercices corrigés', 'Exercice'],
+  autres: 'Les autres exercices corrigés',
+  // Pas de bouton « Imprimer » sur ces pages (demande du propriétaire du 07/12/2026).
+  imprimer: '',
+  lies: 'Revoir le cours',
+  article: 'Les exercices',
+  lieu: 'exercices',
+  libelleTexte: 'Exercices de maths corrigés gratuits',
+  voir: 'Voir les exercices',
+  // La classe est dans le titre et le fil d'Ariane : pas de légende « Niveau de chaque partie ».
+  legende: false,
+  sections: [
+    ['terminale', 'Terminale', 'spécialité maths'],
+    ['premiere', 'Première', 'spécialité maths'],
+    ['seconde', 'Seconde', 'lycée'],
+    ['3e', 'Troisième', 'brevet'],
+    ['4e', 'Quatrième', 'collège'],
+    ['5e', 'Cinquième', 'collège'],
+    ['6e', 'Sixième', 'collège']
+  ],
+  bientot: ''
+}
 
 const rubrique = (f) => RUBRIQUES[f.categorie || 'formulaire']
 
@@ -237,7 +276,8 @@ const ICONES = {
   imprimer: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
   cours: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
   check: '<path d="m5 12 5 5L20 7"/>',
-  tableau: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>'
+  tableau: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  prof: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'
 }
 const icone = (nom, cls = 'rg-ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONES[nom]}</svg>`
 
@@ -352,7 +392,7 @@ export function rendreFormulaire(f) {
     width: fig.largeur,
     height: fig.hauteur
   }))
-  let html = contenuEnHtml(f.contenu, images, 'cours')
+  let html = rendreAvecLiens(f.contenu, (source) => contenuEnHtml(source, images, 'cours'))
     // Figures servies par le site lui-même (adresse relative).
     .split(`src="${SITE}${RACINE}`).join(`src="${RACINE}`)
     // Tableaux dont la première colonne est un libellé en mots (« Carré de
@@ -406,7 +446,47 @@ export function rendreFormulaire(f) {
     const marque = /<p\b[^>]*>\s*\[OUTIL\]\s*<\/p>/
     html = marque.test(html) ? html.replace(marque, bloc) : `${bloc}\n${html}`
   }
+  // Exercices corrigés : chaque correction, entre [CORRECTION] et [FIN_CORRECTION],
+  // est repliée sous « Voir la correction détaillée » (le texte reste dans la page,
+  // lisible par Google et les IA ; tout s'ouvre à l'impression).
+  const debut = /<p\b[^>]*>\s*\[CORRECTION\]\s*<\/p>/g
+  const fin = /<p\b[^>]*>\s*\[FIN_CORRECTION\]\s*<\/p>/g
+  const nDebut = (html.match(debut) || []).length
+  if (nDebut !== (html.match(fin) || []).length) throw new Error(`${f.categorie} ${f.slug} : [CORRECTION] et [FIN_CORRECTION] ne vont pas par paires`)
+  if (/\[(?:FIN_)?CORRECTION\]/.test(html.replace(debut, '').replace(fin, ''))) throw new Error(`${f.categorie} ${f.slug} : [CORRECTION] doit être seul sur sa ligne, entre deux lignes vides`)
+  // Sous chaque correction (exercices corrigés), une ligne courte vers l'abonnement.
+  let rang = 0
+  html = html
+    .replace(debut, '<details class="rg-correction fm-correction"><summary><span>Voir la correction détaillée</span></summary><div class="rg-correction__body">')
+    .replace(fin, () => `</div></details>${f.categorie === 'exercices' ? ligneAbonnement(f, rang++) : ''}`)
+  if (/\[ABONNEMENT\]/.test(html)) html = html.replace(/<p\b[^>]*>\s*\[ABONNEMENT\]\s*<\/p>/g, encartAbonnement(f))
   return { html, titres }
+}
+
+// Ligne sous chaque correction : la phrase change d'un exercice à l'autre, et
+// chaque bouton a son repère (ressources_exercices_exercice_3…) pour savoir
+// quel exercice amène des abonnés. Aucun chiffre ni prix écrit en dur.
+const MARQUE = '<span class="marque">OptiTAB</span>'
+const PHRASES_ABONNEMENT = [
+  `<strong>Tu as réussi ?</strong> Continue sur ${MARQUE} : d’autres exercices du même type, corrigés pas à pas, et des quiz notés.`,
+  `<strong>Pas tout compris ?</strong> Sur ${MARQUE}, le cours complet du chapitre explique chaque méthode, avec des exercices pour t’entraîner.`,
+  `<strong>Prépare ton prochain contrôle</strong> avec tous les exercices du chapitre corrigés pas à pas et le suivi de tes progrès sur ${MARQUE}.`,
+  `<strong>Envie d’aller plus loin ?</strong> Sur ${MARQUE}, chaque chapitre a son cours complet, ses exercices corrigés et ses quiz notés.`
+]
+function ligneAbonnement(f, k) {
+  const lieu = `ressources_${rubrique(f).lieu}_exercice_${k + 1}`
+  return `<aside class="fm-abo" aria-label="S’entraîner plus"><p>${PHRASES_ABONNEMENT[k % PHRASES_ABONNEMENT.length]}</p><a class="rg-btn rg-btn--primary rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Voir l’abonnement ${icone('fleche')}</a></aside>`
+}
+
+// Encadré « s'entraîner plus » au milieu d'une page d'exercices ([ABONNEMENT]) :
+// ce que la plateforme ajoute, sans chiffre ni prix écrit en dur (source unique).
+function encartAbonnement(f) {
+  const lieu = `ressources_${rubrique(f).lieu}_milieu`
+  return `<aside class="rg-encart rg-encart--abo" aria-label="S’entraîner plus">
+  <span class="rg-encart__ico">${icone('cours')}</span>
+  <div class="rg-encart__texte"><p class="rg-encart__titre">Tu veux t’entraîner plus ?</p><p>Sur la plateforme <span class="marque">OptiTAB</span> : le cours complet de chaque chapitre, tous les exercices corrigés pas à pas, des quiz notés et le suivi de tes progrès.</p></div>
+  <a class="rg-btn rg-btn--primary rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Découvrir l’abonnement ${icone('fleche')}</a>
+</aside>`
 }
 
 // ---------- Morceaux de page ----------
@@ -478,15 +558,82 @@ function blocFaq(f) {
 
 // Carte épurée : un aperçu (la figure « vignette »), le titre tel qu'on le
 // cherche sur Google, une ligne de mots-clés.
-function carte(f, niveauTitre = 3) {
+// filtre : carte de la liste des exercices corrigés, repérée par le filtre
+// (data-ex) ; la ligne .ex-trouve annonce l'exercice qui correspond à la recherche.
+function carte(f, niveauTitre = 3, filtre = false) {
   const fig = f.figures.find((x) => x.nom === f.vignette) || f.figures[0]
-  return `<a class="fm-card" href="${urlFormulaire(f)}">
+  return `<a class="fm-card" href="${urlFormulaire(f)}"${filtre ? ` data-ex="${e(f.slug)}"` : ''}>
       ${fig ? `<span class="fm-card__visuel"><img src="${urlFigure(f, fig.nom)}" alt="${e(`${f.titre} : ${fig.alt}`)}" width="${fig.largeur}" height="${fig.hauteur}" loading="lazy" decoding="async"></span>` : ''}
       <span class="fm-card__corps">
         <h${niveauTitre} class="fm-card__titre">${e(typo(f.titre))}</h${niveauTitre}>
-        ${f.resume ? `<span class="fm-card__resume">${e(f.resume)}</span>` : ''}
+        ${f.resume ? `<span class="fm-card__resume">${e(f.resume)}</span>` : ''}${filtre ? '\n        <span class="ex-trouve" hidden></span>' : ''}
       </span>
     </a>`
+}
+
+// ---------- Exercices corrigés : filtre par classe et recherche d'une méthode ----------
+// Le script (filtre-exercices.js) cherche dans un index écrit dans la page : pour
+// chaque page, sa classe, ses mots et ses exercices (ancre, titre, mots). Rien
+// trouvé : un prof peut l'expliquer en cours particulier (consigne du 07/12/2026).
+const SCRIPT_FILTRE = fs.readFileSync(new URL('./filtre-exercices.js', import.meta.url), 'utf8')
+// Mots de la classe ajoutés à l'index (le script ramène « 3ème », « troisième »… à « 3e »).
+const MOTS_CLASSE = { terminale: 'terminale', premiere: '1re', seconde: '2de', '3e': '3e brevet', '4e': '4e', '5e': '5e', '6e': '6e' }
+// Abréviations courantes, ajoutées quand la page contient la notion en toutes lettres.
+const SYNONYMES = [['plus grand diviseur commun', 'pgcd'], ['plus petit multiple commun', 'ppcm']]
+const sansAccents = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+function avecSynonymes(t) {
+  const n = sansAccents(t)
+  return [t, ...SYNONYMES.filter(([long, court]) => n.includes(long) && !n.includes(court)).map(([, court]) => court)].join(' ')
+}
+
+export function indexExercices(liste, titresParPage) {
+  return liste.map((f) => {
+    const ids = (titresParPage.get(`${f.categorie}/${f.slug}`) || []).filter((t) => /^Exercice\b/.test(t.texte))
+    const blocs = f.contenu.split(/^## (?=Exercice \d+ :)/m).slice(1)
+    if (!blocs.length || ids.length !== blocs.length) throw new Error(`exercices ${f.slug} : ${blocs.length} exercice(s) dans le texte, ${ids.length} titre(s) avec ancre`)
+    const classe = MOTS_CLASSE[f.section] || f.section
+    const exos = blocs.map((b, i) => {
+      const etiquette = (b.match(/^\*([^*\n]+)\*$/m) || [])[1] || ''
+      const questions = [...b.matchAll(/^#### (.+)$/gm)].map((m) => latexEnTexte(m[1].replace(/^Question \d+\s*:\s*/, '')))
+      // [ancre, titre, autres mots] : le script cherche dans le titre et les autres mots.
+      return [ids[i].id, ids[i].texte, avecSynonymes([etiquette, ...questions].join(' '))]
+    })
+    // Mots de la page seule : le script y ajoute ceux de ses exercices (rien d'écrit deux fois).
+    const k = avecSynonymes([f.titre, f.titreCourt, f.resume, f.theme, f.chapo, ...f.motsCles, ...f.faq.map(([q]) => q), classe].join(' '))
+    return { slug: f.slug, s: f.section, c: classe, k, x: exos }
+  })
+}
+
+function blocFiltreExercices(liste, r, titresParPage) {
+  const classes = r.sections.filter(([cle]) => liste.some((f) => f.section === cle))
+  const court = (cle, titre) => (/^\d/.test(cle) ? cle : titre)
+  const index = JSON.stringify(indexExercices(liste, titresParPage)).replace(/</g, '\\u003c')
+  return `<div class="ex-filtre" data-ex-filtre hidden>
+    <label class="rg-search__box ex-filtre__champ">
+      <span class="rg-visually-hidden">Chercher une méthode ou une notion dans les exercices corrigés</span>
+      <svg class="rg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input type="search" placeholder="Une méthode : factoriser, PGCD, angles…" autocomplete="off" enterkeyhint="search" maxlength="80">
+    </label>
+    <div class="ex-filtre__classes" role="group" aria-label="Choisir la classe">
+      <button type="button" class="ex-puce" data-classe="" data-nom="toutes les classes" aria-pressed="true">Toutes les classes</button>
+      ${classes.map(([cle, titre]) => `<button type="button" class="ex-puce" data-classe="${e(cle)}" data-nom="${e(court(cle, titre))}" aria-pressed="false">${e(court(cle, titre))}</button>`).join('\n      ')}
+    </div>
+    <p class="ex-filtre__etat" data-ex-etat role="status"></p>
+  </div>
+  <div class="ex-vide" data-ex-vide hidden>
+    <span class="ex-vide__ico">${icone('prof')}</span>
+    <div class="ex-vide__corps">
+      <p class="ex-vide__titre">Pas encore d’exercice corrigé sur <span data-ex-terme></span></p>
+      <p class="ex-vide__texte">Un prof de maths peut te l’expliquer en cours particulier, en ligne : la méthode pas à pas, avec des exemples de ta classe.</p>
+      <div class="ex-vide__actions">
+        <a class="rg-btn rg-btn--green rg-btn--sm" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="ressources_exercices_recherche">Réserver un cours particulier ${icone('fleche')}</a>
+        <button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-ex-tout="tout">Voir tous les exercices</button>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="ex-index">${index}</script>
+  <script>${SCRIPT_FILTRE}</script>`
 }
 
 // Grande carte d'une rubrique qui n'a encore qu'une page (accueil des ressources).
@@ -620,7 +767,9 @@ export function pageFormulaire(f, rendu, formulaires) {
   const [figure, figures] = r.motFigure || ['schéma', 'schémas']
   const nbFigures = f.figures.filter((fig) => !fig.carte).length
   const infos = [
-    f.activites ? pluriel(f.activites, 'activité', 'activités') : pluriel(rendu.titres.length, 'partie', 'parties'),
+    f.activites ? pluriel(f.activites, 'activité', 'activités')
+      : f.categorie === 'exercices' ? pluriel(rendu.titres.filter((t) => /^Exercice\b/.test(t.texte)).length, 'exercice corrigé', 'exercices corrigés')
+        : pluriel(rendu.titres.length, 'partie', 'parties'),
     nbFigures ? pluriel(nbFigures, figure, figures) : '',
     `Mis à jour le ${dateLongue(f.modifie)}`
   ].filter(Boolean)
@@ -637,7 +786,7 @@ export function pageFormulaire(f, rendu, formulaires) {
 <div class="rg-wrap rg-reading rg-reading--toc">
   ${sommaire(f, rendu.titres)}
   <article class="rg-doc rg-doc--fiche fm-doc fm-doc--${f.categorie}">
-    <div class="rg-doc__tools">${r.appel === 'physique' ? ligneAide(AIDE_PHYSIQUE, 'ressources_physique_haut') : ''}<button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-imprimer>${icone('imprimer')} ${r.imprimer}</button></div>
+    <div class="rg-doc__tools">${r.appel === 'physique' ? ligneAide(AIDE_PHYSIQUE, 'ressources_physique_haut') : f.categorie === 'exercices' ? ligneAide('Bloqué sur un exercice\u00a0?', 'ressources_exercices_haut') : ''}${r.imprimer ? `<button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-imprimer>${icone('imprimer')} ${r.imprimer}</button>` : ''}</div>
     <div class="sci-doc rg-sci fm-sci">${avecEncartProf(f, rendu.html)}</div>${f.outil ? `\n    ${outilScript(f.outil)}` : ''}
     ${pagesLiees(f, formulaires)}
     ${chapitresLies(f)}
@@ -652,8 +801,11 @@ export function pageFormulaire(f, rendu, formulaires) {
 
 // Page d'une rubrique (liste de ses pages).
 // avant : HTML placé en tête de la page (cours par classe de la rubrique Physique-chimie).
-export function pageFormulaires(liste, categorie = 'formulaire', avant = '') {
+// titresParPage : titres avec ancre de chaque page (« rubrique/slug »), pour le
+// filtre des exercices corrigés.
+export function pageFormulaires(liste, categorie = 'formulaire', avant = '', titresParPage = new Map()) {
   const r = RUBRIQUES[categorie]
+  const filtre = categorie === 'exercices' && liste.length > 1
   // Rubrique découpée en sections (maternelle : grande, moyenne, petite
   // section) : un titre par section qui a des pages, puis une ligne « bientôt ».
   const perdues = r.sections ? liste.filter((f) => !r.sections.some(([cle]) => cle === f.section)) : []
@@ -664,7 +816,7 @@ export function pageFormulaires(liste, categorie = 'formulaire', avant = '') {
         if (!pages.length) return ''
         return `<section class="fm-section" aria-labelledby="section-${cle}">
     <h2 class="fm-section__titre" id="section-${cle}">${e(titre)} <span>${e(age)}</span></h2>
-    <div class="fm-grille">${pages.map((f) => carte(f, 3)).join('')}</div>
+    <div class="fm-grille">${pages.map((f) => carte(f, 3, filtre)).join('')}</div>
   </section>`
       }).join('\n  ')
     : liste.length === 1 && r.accueil === 'section'
@@ -680,6 +832,7 @@ export function pageFormulaires(liste, categorie = 'formulaire', avant = '') {
 </header>
 <div class="rg-wrap fm-hub fm-hub--${categorie}">
   ${avant}
+  ${filtre ? blocFiltreExercices(liste, r, titresParPage) : ''}
   ${grille}
   ${r.bientot ? `<p class="fm-bientot">${e(r.bientot)}</p>` : ''}
   ${appelFinal(r, `ressources_${r.dossier}`)}
@@ -753,6 +906,32 @@ const ORGA = { '@type': 'EducationalOrganization', '@id': ORGANISATION['@id'], n
 
 export function jsonldFormulaire(f, titres) {
   const url = absolu(urlFormulaire(f))
+  // Exercices corrigés : la classe dans le niveau, chaque exercice comme partie
+  // de la page (avec son ancre), et des images décrites (légende, auteur) pour
+  // la recherche d'images.
+  const exos = f.categorie === 'exercices'
+  const classe = exos ? (rubrique(f).sections.find(([cle]) => cle === f.section) || [])[1] : null
+  const extra = exos ? {
+    educationalLevel: [classe, ...f.niveaux].filter(Boolean),
+    audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+    hasPart: titres.filter((t) => /^Exercice\b/.test(t.texte)).map((t) => ({
+      '@type': 'LearningResource',
+      name: t.texte,
+      url: `${url}#${t.id}`,
+      learningResourceType: 'Exercice corrigé',
+      isAccessibleForFree: true
+    })),
+    image: f.figures.filter((fig) => !fig.carte).map((fig) => ({
+      '@type': 'ImageObject',
+      contentUrl: absolu(urlFigure(f, fig.nom)),
+      caption: fig.alt,
+      width: fig.largeur,
+      height: fig.hauteur,
+      creditText: 'OptiTAB',
+      copyrightNotice: '© OptiTAB',
+      creator: ORGA
+    }))
+  } : {}
   return [
     {
       '@context': 'https://schema.org',
@@ -764,7 +943,8 @@ export function jsonldFormulaire(f, titres) {
       url,
       inLanguage: 'fr-FR',
       isAccessibleForFree: true,
-      learningResourceType: rubrique(f).typeRessource,
+      // Une page peut préciser son type (ex. : exercices corrigés dans une rubrique de formulaires).
+      learningResourceType: f.typeRessource || rubrique(f).typeRessource,
       educationalLevel: f.niveaux,
       about: { '@type': 'Thing', name: f.titreCourt },
       teaches: titres.map((t) => t.texte),
@@ -773,7 +953,8 @@ export function jsonldFormulaire(f, titres) {
       datePublished: f.publie,
       dateModified: f.modifie,
       author: ORGA,
-      publisher: ORGA
+      publisher: ORGA,
+      ...extra
     },
     f.faq.length ? {
       '@context': 'https://schema.org',
@@ -830,7 +1011,9 @@ export function markdownFormulaire(f) {
   const images = f.figures.map((fig) => ({ position: fig.position, image: absolu(urlFigure(f, fig.nom)), alt_text: fig.alt }))
   const pdfs = (f.telechargements || []).map((t) => `- ${t.titre} : [fiche (PDF)](${absolu(t.pdf)})${t.corrige ? ` · [corrigé (PDF)](${absolu(t.corrige)})` : ''}`).join('\n')
   const outil = f.outil ? `> ${OUTILS[f.outil].titre} gratuit en ligne : ${absolu(urlFormulaire(f))}` : ''
-  const corps = contenuEnMarkdown(f.contenu.replace(/^\[OUTIL\]\s*$/m, 'OUTIL_EN_LIGNE').replace(/^\[TELECHARGEMENTS\]\s*$/m, 'PDF_EN_LIGNE'), images)
+  const corps = contenuEnMarkdown(f.contenu.replace(/^\[OUTIL\]\s*$/m, 'OUTIL_EN_LIGNE').replace(/^\[TELECHARGEMENTS\]\s*$/m, 'PDF_EN_LIGNE')
+    // Exercices corrigés : la correction suit l'énoncé, sous un titre en gras.
+    .replace(/^\[CORRECTION\]\s*$/gm, '**Correction détaillée**').replace(/^\[(?:FIN_CORRECTION|ABONNEMENT)\]\s*$/gm, ''), images)
     .replace(/^.*PDF_EN_LIGNE.*$/m, pdfs)
     .replace(/^.*OUTIL_EN_LIGNE.*$/m, outil)
     .replace(/^(##\s.*?)\s*\{([^{}]+)\}\s*$/gm, '$1 ($2)')

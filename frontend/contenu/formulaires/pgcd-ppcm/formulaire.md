@@ -12,7 +12,8 @@
   "niveaux": ["Collège", "Lycée"],
   "ordre": 4,
   "publie": "2026-11-09",
-  "modifie": "2026-11-09",
+  "modifie": "2026-12-06",
+  "liees": ["formulaires/division-euclidienne"],
   "motsCles": ["PGCD", "PPCM", "calculer le PGCD", "calculer le PPCM", "algorithme d'Euclide", "PGCD et PPCM exemple", "plus grand commun diviseur", "plus petit commun multiple"],
   "figures": [
     { "nom": "partage_carres", "alt": "Un rectangle de 36 sur 24 découpé en 6 carrés identiques de côté 12 : 12 est le PGCD de 36 et de 24, le plus grand côté possible des carrés." },
@@ -65,6 +66,8 @@ $$\operatorname{PPCM}(24\,;36) = 2^3 \times 3^2 = 72$$
 :::
 
 ## III. Algorithme d’Euclide {Collège}
+
+Pour revoir le quotient, le reste et leur vérification, consultez le formulaire de [division euclidienne](/ressources-gratuites/formulaires/division-euclidienne/).
 
 ::: propriete Principe
 Si $a = bq + r$ (division euclidienne de $a$ par $b$), alors $\operatorname{PGCD}(a\,;b) = \operatorname{PGCD}(b\,;r)$. On recommence jusqu’à obtenir un reste nul : **le PGCD est le dernier reste non nul**.

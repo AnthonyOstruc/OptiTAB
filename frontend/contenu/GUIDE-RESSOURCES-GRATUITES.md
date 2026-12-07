@@ -63,6 +63,73 @@ que trois pages moyennes. Ne rien inventer ; tout vérifier.
   outil sur mesure a un champ `html` (exemples : `tableau-periodique.mjs`,
   `horloge.mjs`). Son HTML doit être **lisible sans JavaScript**.
 
+## 2 bis. Exercices corrigés par thème (rubrique créée le 07/12/2026)
+
+Décision du propriétaire : à terme, les pages « cours par classe » des
+ressources gratuites seront remplacées par des **exercices corrigés par thème**,
+écrits exprès pour ces pages (jamais copiés de la plateforme), pour attirer
+Google et les IA sans donner le contenu payant. Adresse :
+`/ressources-gratuites/exercices-corriges/<slug>/`, dossier
+`contenu/exercices-corriges/<slug>/` (`formulaire.md`, `figures/figures.py`,
+`verifier.py`). Modèle : `suites-terminale`.
+
+Règles données par le propriétaire (à respecter sans lui redemander) :
+
+1. **Choisir les thèmes les plus recherchés**, toutes classes confondues (pas
+   forcément la Terminale) : suggestions de Google (« soupe alphabétique » sur
+   « exercice corrigé <classe> … », « exercices <classe> maths … ») et pages
+   déjà classées. Une page = une classe + un thème (« calcul littéral 3e »).
+2. **6 à 8 exercices** par page : 8 pour un gros thème, 6 pour un petit, du
+   plus simple au type examen (« type brevet » seulement en 3e, « type bac »
+   au lycée). Ni plus (page trop longue), ni moins (page trop mince pour Google).
+3. **Chaque exercice** : `## Exercice k : titre {Niveau}`, une ligne en
+   italique (notion · niveau de difficulté · durée), l'énoncé, puis la
+   correction entre `[CORRECTION]` et `[FIN_CORRECTION]`. Chaque question :
+   méthode, étapes, résultat, erreur fréquente. **Un schéma dans l'énoncé**
+   (sauf calcul pur, et jamais la réponse) **et dans la correction**.
+4. La correction est **repliée** sous « Voir la correction détaillée » : l'élève
+   cherche d'abord. Son texte reste dans le HTML et dans la version `index.md`,
+   donc Google et les IA la lisent en entier (vérifié le 07/12).
+5. **Abonnement** : une ligne sobre « Voir l'abonnement » sous **chaque**
+   correction (automatique, phrase différente à chaque exercice, repère
+   `ressources_exercices_exercice_k`), et un encadré `[ABONNEMENT]` au milieu
+   de la page. Jamais de grand encadré sous chaque exercice. Aucun chiffre ni
+   prix écrit en dur.
+6. **Pas de bouton « Imprimer »** sur ces pages (demande du 07/12).
+7. **Introduction sous le titre (`chapo`) : 1 à 2 lignes** avec les mots que
+   les élèves tapent ; le tableau des exercices dit le reste.
+8. **Un outil interactif** quand le thème s'y prête (exemple : simulateur de
+   suite), son résultat écrit dans la page sans JavaScript, et vérifié.
+9. **Schémas** : noms de fichiers en mots séparés par des tirets (adresse de
+   l'image = recherche Google Images), texte alternatif précis ; le JSON-LD
+   déclare chaque exercice (`hasPart`) et chaque image (`ImageObject`).
+10. `verifier.py` recalcule tous les nombres de l'énoncé et du corrigé, et
+    contrôle l'outil ; captures 390 / 820 / 1 440 px sans débordement.
+    **Aucune formule rétrécie sur téléphone** :
+    `node scripts/ressources/controle-formules-telephone.mjs <adresse>` doit
+    répondre « Aucune formule rétrécie ». Une longue chaîne d'égalités
+    s'écrit sur plusieurs lignes (`\begin{aligned}`), jamais sur une seule.
+11. Le propriétaire a donné son accord pour enchaîner les pages sans attendre
+    son « go » ; **toujours aucun commit ni push sans son accord**.
+12. **Recherche et filtre par classe** sur la page de liste (demande du
+    07/12) : case « Une méthode : … », une puce par classe qui a des pages,
+    et, si rien ne correspond, l'encadré « Un prof de maths peut te
+    l'expliquer en cours particulier » (bouton vers `/cours-particuliers`,
+    repère `ressources_exercices_recherche`). Une carte trouvée annonce
+    l'exercice ciblé et y mène directement (ancre). L'index est fabriqué à la
+    construction (titre, résumé, mots-clés, questions de la FAQ, titres des
+    exercices et des questions) : **rien à faire quand on ajoute une page**,
+    sinon de bons titres d'exercices et de questions, avec les mots des
+    élèves. Code : `scripts/ressources/filtre-exercices.js` ; abréviations
+    (PGCD, PPCM…) : `SYNONYMES` dans `formulaires.mjs`. Contrôle :
+    `node --test scripts/ressources/filtre-exercices.test.mjs` (après la
+    génération) ; chaque exemple de la case doit trouver une page.
+13. Pièges : texte barré interdit dans les schémas (le détecteur le refuse :
+    entourer en couleur plutôt que barrer) ; jamais de Python avec des
+    antislashs dans un « heredoc » bash (ils disparaissent : utiliser l'outil
+    d'édition, ou `chr(92)`) ; les valeurs de départ d'un outil ne donnent
+    jamais une réponse de la page (contrôlé dans `verifier.py`).
+
 ## 3. Choisir le sujet : la demande réelle
 
 1. Partir de ce que les gens tapent vraiment. Exemples : « tableau périodique »,
@@ -151,6 +218,11 @@ que trois pages moyennes. Ne rien inventer ; tout vérifier.
   `tableau-periodique/generer.py`, avec `pdftoppm`).
 
 ## 8. Indexation et visibilité dans les IA
+
+Les textes des ressources acceptent aussi les liens `[libellé](adresse)` :
+adresse interne commençant par `/` (avec `/` final pour une page) ou source
+externe en `https://`. Le libellé est du texte simple ; le HTML libre reste
+interdit. Les liens `liees` restent nécessaires pour les cartes de navigation.
 
 Ce que le build fait déjà, et qu'il ne faut **jamais casser** :
 
@@ -262,6 +334,38 @@ Supprimer ensuite `figures/build`, `figures/__pycache__` et les planches.
   elle tourne en boucle (corrigé le 20/11/2026). Les liens du site ont toujours le « / » final.
 
 ## 12. Où en est le chantier (20/11/2026)
+
+**Préparé localement le 06/12/2026, à valider avant publication :** formulaire
+`formulaires/division-euclidienne` (formule et conditions, quotient/reste,
+boîtes et bus, divisibilité, durées et dividende négatif). Complète la page
+`operations/division-posee`, consacrée à la technique opératoire. Calculateur
+`division-euclidienne` dans `outils.mjs` et `outils/division-euclidienne.js` :
+dividende entier, diviseur entier positif, calcul exact en BigInt ;
+`verifier.py` recalcule les exemples. Liens réciproques avec division posée,
+PGCD/PPCM, nombres premiers et calcul de durée ; carte sur les pages CM2 et 6e.
+
+**Préparé localement le 07/12/2026, à valider avant publication :** formulaire
+`formulaires/division-euclidienne-polynomes` (théorème dans ℝ[X] et ℂ[X], division
+posée, Horner, équation de degré 3 dans ℂ, coefficients complexes, restes sans
+poser la division ; 6 schémas). Calculateur `division-polynomes` (`outils.mjs` et
+`outils/division-polynomes.js`) : coefficients réels ou complexes en fractions
+exactes (BigInt), étapes affichées. `verifier.py` recalcule les exemples avec
+sympy et compare le calculateur à sympy sur 2 007 divisions. Il renvoie vers
+`formulaires/division-euclidienne` : **les deux pages doivent partir ensemble**
+(sinon le build refuse le lien `liees`). Liens retour ajoutés sur nombres
+complexes, second degré, factorisation et division euclidienne.
+
+**Préparé localement le 07/12/2026, à valider avant publication :** page
+`physique-chimie/electrochimie-corrosion-exercices-corriges` (niveau Supérieur :
+BUT, BTS, prépa, licence). 8 exercices originaux corrigés (Nernst et électrodes
+de référence, pile cuivre-argent, règle du gamma et K°, diagramme E-pH du nickel,
+acier galvanisé et loi de Faraday, diagramme d'Evans et inhibiteur, anodes
+sacrificielles, rapport des surfaces), 12 schémas, `verifier.py` (62 contrôles :
+chaque nombre recalculé et retrouvé dans la page). Nouveau champ facultatif
+`typeRessource` dans le bloc d'informations (ici « Exercices corrigés ») : il
+remplace celui de la rubrique dans les données structurées (`formulaires.mjs`).
+Lien retour ajouté sur `ions-courants`. Exercices écrits de zéro : ne jamais
+reprendre l'énoncé d'un TD fourni par un établissement.
 
 **En ligne ou poussé :**
 - maths : formulaires, tables, méthodes de calcul (dont **lire l'heure**, avec

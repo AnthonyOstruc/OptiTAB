@@ -12,8 +12,9 @@
   "niveaux": ["Collège", "Lycée"],
   "ordre": 6,
   "publie": "2026-11-09",
-  "modifie": "2026-11-09",
+  "modifie": "2026-12-07",
   "motsCles": ["factorisation", "factoriser une expression", "comment factoriser", "facteur commun", "factoriser avec une identité remarquable", "factoriser a²−b²", "factoriser un trinôme", "factorisation formule"],
+  "liees": ["formulaires/division-euclidienne-polynomes"],
   "figures": [
     { "nom": "facteur_commun", "alt": "Un rectangle de largeur k et de longueur a + b est partagé en deux rectangles d’aires ka et kb : ka + kb = k(a + b)." },
     { "nom": "difference_carres", "alt": "Un carré de côté a privé d’un carré de côté b : la partie restante, découpée et recollée, forme un rectangle de côtés a − b et a + b, donc a² − b² = (a − b)(a + b)." }
@@ -140,6 +141,8 @@ Si $1$ est racine, l’autre racine vaut $\dfrac{c}{a}$ (produit des racines). P
 ::: propriete Racine évidente
 Si $P(\alpha) = 0$, alors on peut écrire $P(x) = (x - \alpha)\,Q(x)$, où $Q$ est un polynôme de degré un de moins.
 :::
+
+Pour trouver $Q$, posez la division ou utilisez le schéma de Horner : voir la [division euclidienne de polynômes](/ressources-gratuites/formulaires/division-euclidienne-polynomes/).
 
 | Formule | Forme factorisée |
 |---|---|

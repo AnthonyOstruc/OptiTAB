@@ -86,6 +86,10 @@ const routes = [
     name: 'LessonPaymentThanks',
     component: () => import('@/views/LessonPaymentThanks.vue')
   },
+  // Reçu OptiTAB d'un versement payé (lien du courriel de confirmation).
+  { path: '/paiement/recu/:jeton', name: 'LessonPaymentRecu', component: () => import('@/views/LessonPaymentRecu.vue') },
+  // Cours déclaré par le professeur : récapitulatif et bouton « Payer ».
+  { path: '/paiement/:code', name: 'LessonPaymentCours', component: () => import('@/views/LessonPaymentCours.vue') },
   // Page « Diagnostic gratuit » supprimée le 2026-11-30 (jugée inutile par le
   // propriétaire) : ses anciennes adresses mènent à l'accueil.
   { path: '/diagnostic-maths-gratuit', redirect: '/' },
@@ -122,6 +126,10 @@ const routes = [
   { path: '/professeur/eleve/:childId/bulletin', name: 'ProfesseurEleveBulletin', component: () => import('@/views/espace/EspaceBulletin.vue'), meta: { requiresAuth: true } },
   // Espace professeur (administrateurs et comptes autorisés) : élèves, puis suivi d'un élève.
   { path: '/professeur', name: 'Professeur', component: () => import('@/views/espace/EspaceProfesseur.vue'), meta: { requiresAuth: true } },
+  // Cours particuliers : cours déclarés, carnet d'élèves, déclaration d'un cours.
+  { path: '/professeur/cours', name: 'ProfesseurCours', component: () => import('@/views/espace/ProfCours.vue'), meta: { requiresAuth: true } },
+  { path: '/professeur/cours/nouveau', name: 'ProfesseurCoursNouveau', component: () => import('@/views/espace/ProfCoursDeclarer.vue'), meta: { requiresAuth: true } },
+  { path: '/professeur/cours/:coursId(\\d+)/modifier', name: 'ProfesseurCoursModifier', component: () => import('@/views/espace/ProfCoursDeclarer.vue'), meta: { requiresAuth: true } },
   { path: '/professeur/eleve/:childId', name: 'ProfesseurEleve', component: () => import('@/views/espace/ProfEleve.vue'), meta: { requiresAuth: true } },
   { path: '/professeur/eleve/:childId/chapitres', name: 'ProfesseurEleveChapitres', component: () => import('@/views/espace/EspaceChapitres.vue'), props: { prof: true }, meta: { requiresAuth: true } },
 

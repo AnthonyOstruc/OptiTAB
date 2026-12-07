@@ -451,6 +451,7 @@ const BLOG_PAR_CLASSE = {
 const OUTIL = {
   maternelle: ['maternelle/', 'cours', 'Les maths en maternelle', 'Compter, les formes, se repérer : pour revoir les bases'],
   operations: ['operations/', 'operation', 'Poser les opérations', 'Addition, soustraction, multiplication et division posées'],
+  divisionEuclidienne: ['formulaires/division-euclidienne/', 'calcul', 'Division euclidienne', 'Quotient, reste et exemples concrets avec un calculateur'],
   fiches: ['fiches-a-imprimer/', 'imprimer', 'Fiches à imprimer', 'Des opérations à poser, avec leurs corrigés'],
   heure: ['methodes/lire-l-heure/', 'calcul', 'Lire l’heure', 'Une horloge interactive pour s’entraîner'],
   multiplication: ['tables/table-de-multiplication/', 'table', 'Table de multiplication', 'De 1 à 20, avec des astuces pour la retenir'],
@@ -476,8 +477,8 @@ const OUTILS_PAR_CLASSE = {
   ce1: ['operations', 'multiplication', 'heure', 'fiches'],
   ce2: ['operations', 'multiplication', 'heure', 'fiches'],
   cm1: ['operations', 'multiplication', 'methodes', 'fiches'],
-  cm2: ['operations', 'multiplication', 'conversion', 'methodes'],
-  '6e': ['formulaires', 'methodes', 'conversion', 'operations'],
+  cm2: ['operations', 'divisionEuclidienne', 'conversion', 'methodes'],
+  '6e': ['formulaires', 'divisionEuclidienne', 'conversion', 'operations'],
   '5e': ['autreMatiere', 'formulaires', 'methodes', 'tables'],
   '4e': ['autreMatiere', 'formulaires', 'methodes', 'tables'],
   '3e': ['brevet', 'autreMatiere', 'formulaires', 'methodes'],

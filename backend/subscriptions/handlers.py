@@ -1244,6 +1244,8 @@ def _appliquer_remboursement(charge, payment_intent_id):
     for versement in LessonPayment.objects.filter(stripe_payment_intent_id=payment_intent_id, status='paid'):
         versement.status = 'refunded'
         versement.save(update_fields=['status'])
+        if versement.cours_id:
+            type(versement.cours).objects.filter(pk=versement.cours_id, statut='paye').update(statut='rembourse')
         courriels.versement_cours(versement, rembourse=True)
     if subscription_id:
         _arreter_abonnement(subscription_id, 'paiement remboursé')

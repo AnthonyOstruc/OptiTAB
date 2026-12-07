@@ -4,7 +4,8 @@ Espace professeur.
 Un professeur (administrateur, ou personne autorisée par un administrateur)
 suit le travail des élèves et peut corriger le statut d'un exercice.
 
-GET    /api/users/prof/eleves/?q=                                  -> liste des élèves
+GET    /api/users/prof/eleves/?q=&acces=&niveau=&inscrit=&activite=&tri=&limite=
+                                                                   -> liste des élèves (filtres, tri)
 GET    /api/users/prof/eleves/<id>/chapitres/<notion_id>/          -> exercices du chapitre + statut de l'élève
 PUT    /api/users/prof/eleves/<id>/exercices/<exercice_id>/statut/ -> { status: acquired | not_acquired | null }
 GET    /api/users/prof/exercices/<exercice_id>/                    -> énoncé, corrigé et figures d'un exercice
@@ -15,21 +16,26 @@ POST   /api/users/prof/acces/            -> { email } ouvre l'espace à ce compt
 DELETE /api/users/prof/acces/<user_id>/  -> retire l'accès
 """
 import logging
+from datetime import timedelta
 
 from django.db.models import Count, F, Max, Q
+from django.db.models.functions import Lower
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.views import APIView
 
 from core.services import ResponseService
 from curriculum.models import Exercice, Notion
+from pays.models import Niveau
 from suivis.models import SuiviExercice
 from users.acces_suivi import est_admin, est_professeur
 from users.models import CustomUser, Professeur
 
 logger = logging.getLogger(__name__)
 
-ELEVES_MAX = 60
+ELEVES_MAX = 60       # élèves renvoyés par défaut
+ELEVES_LIMITE = 300   # au plus, avec « Afficher plus »
 
 
 class EstProfesseur(BasePermission):
@@ -59,27 +65,109 @@ def _eleve(child_id):
     )
 
 
+def ids_avec_acces(eleves):
+    """Identifiants des élèves qui ont un accès payant ou offert en cours.
+
+    Même règle que `acces_local_actif` (fiche parent), calculée en quelques
+    requêtes pour toute la liste : pass en cours, abonnement actif (propriété
+    `is_active` : statut ET dates), accès offert par l'administration.
+    """
+    from subscriptions.models import AccessPass, UserSubscription
+    from subscriptions.permissions import user_has_manual_access_for_level
+
+    ids = set(
+        AccessPass.objects.filter(user__in=eleves, ends_at__gt=timezone.now(), is_revoked=False)
+        .values_list('user_id', flat=True)
+    )
+    ids |= {
+        s.user_id
+        for s in UserSubscription.objects.filter(user__in=eleves).exclude(user_id__in=ids)
+        .only('user_id', 'status', 'cancel_at_period_end', 'current_period_start', 'current_period_end')
+        if s.is_active
+    }
+    offerts = eleves.filter(Q(has_complimentary_access=True) | Q(complimentary_access_levels__isnull=False)).distinct()
+    ids |= {u.id for u in offerts.exclude(id__in=ids) if user_has_manual_access_for_level(u)}
+    return ids
+
+
+# Tris proposés : clé reçue -> ordre SQL (l'activité, inconnue pour un élève
+# qui n'a encore rien fait, passe toujours en dernier).
+TRIS = {
+    'activite': (F('derniere').desc(nulls_last=True), '-date_joined'),
+    'inscription': ('-date_joined',),
+    'nom': (Lower('first_name'), Lower('last_name'), 'id'),
+    'exercices': ('-faits', F('derniere').desc(nulls_last=True)),
+}
+
+
+def _entier(valeur, defaut=None):
+    try:
+        return int(valeur)
+    except (TypeError, ValueError):
+        return defaut
+
+
 class ProfElevesView(APIView):
-    """Liste des élèves, les plus récemment actifs d'abord. Recherche par nom ou e-mail."""
+    """Liste des élèves, avec recherche, filtres et tri.
+
+    Paramètres (tous facultatifs) :
+      q        nom, prénom ou e-mail
+      acces    actif | sans          (abonnement, pass ou accès offert en cours)
+      niveau   id de la classe
+      inscrit  7 | 30 | 365          (inscrits depuis moins de N jours)
+      activite 7 | 30 | inactifs | jamais
+      tri      activite (défaut) | inscription | nom | exercices
+      limite   nombre d'élèves renvoyés (60 par défaut, 300 au plus)
+    """
     permission_classes = [IsAuthenticated, EstProfesseur]
 
     def get(self, request):
-        q = (request.query_params.get('q') or '').strip()
-        eleves = CustomUser.objects.filter(is_active=True, is_staff=False, is_superuser=False).exclude(role='parent')
+        p = request.query_params
+        maintenant = timezone.now()
+        tous = CustomUser.objects.filter(is_active=True, is_staff=False, is_superuser=False).exclude(role='parent')
+        eleves = tous
+
+        q = (p.get('q') or '').strip()
         for mot in q.split()[:4]:
             eleves = eleves.filter(
                 Q(first_name__icontains=mot) | Q(last_name__icontains=mot) | Q(email__icontains=mot)
             )
-        total = eleves.count()
-        eleves = (
-            eleves.select_related('niveau_pays')
-            .annotate(
-                faits=Count('suiviexercice', distinct=True),
-                acquis=Count('suiviexercice', filter=Q(suiviexercice__est_correct=True), distinct=True),
-                derniere=Max('suiviexercice__date_modification'),
-            )
-            .order_by(F('derniere').desc(nulls_last=True), '-date_joined')[:ELEVES_MAX]
+
+        niveau = _entier(p.get('niveau'))
+        if niveau:
+            eleves = eleves.filter(niveau_pays_id=niveau)
+
+        inscrit = _entier(p.get('inscrit'))
+        if inscrit in (7, 30, 365):
+            eleves = eleves.filter(date_joined__gte=maintenant - timedelta(days=inscrit))
+
+        eleves = eleves.annotate(
+            faits=Count('suiviexercice', distinct=True),
+            acquis=Count('suiviexercice', filter=Q(suiviexercice__est_correct=True), distinct=True),
+            derniere=Max('suiviexercice__date_modification'),
         )
+        activite = p.get('activite') or ''
+        if activite in ('7', '30'):
+            eleves = eleves.filter(derniere__gte=maintenant - timedelta(days=int(activite)))
+        elif activite == 'inactifs':
+            eleves = eleves.filter(Q(derniere__lt=maintenant - timedelta(days=30)) | Q(derniere__isnull=True))
+        elif activite == 'jamais':
+            eleves = eleves.filter(derniere__isnull=True)
+
+        # L'accès se lit en Python (règle de dates de l'abonnement) : on calcule
+        # l'ensemble des élèves concernés une fois, puis on filtre par identifiant.
+        avec_acces = ids_avec_acces(tous)
+        acces = p.get('acces') or ''
+        if acces == 'actif':
+            eleves = eleves.filter(id__in=avec_acces)
+        elif acces == 'sans':
+            eleves = eleves.exclude(id__in=avec_acces)
+
+        total = eleves.count()
+        limite = min(max(_entier(p.get('limite'), ELEVES_MAX), 1), ELEVES_LIMITE)
+        tri = TRIS.get(p.get('tri') or 'activite', TRIS['activite'])
+        eleves = eleves.select_related('niveau_pays').order_by(*tri)[:limite]
+
         avec_email = est_admin(request.user)
         data = [
             {
@@ -92,10 +180,25 @@ class ProfElevesView(APIView):
                 'acquis': e.acquis,
                 'a_revoir': max(0, e.faits - e.acquis),
                 'derniere_activite': _iso(e.derniere),
+                'inscrit_le': _iso(e.date_joined),
+                'has_access': e.id in avec_acces,
             }
             for e in eleves
         ]
-        return ResponseService.success(message="Élèves récupérés", data={'eleves': data, 'total': total})
+        # Classes présentes parmi les élèves, pour la liste « Classe » du filtre.
+        niveaux = (
+            Niveau.objects.filter(id__in=tous.exclude(niveau_pays=None).values('niveau_pays_id'))
+            .select_related('pays').order_by('pays__nom', 'ordre', 'nom')
+        )
+        plusieurs_pays = len({n.pays_id for n in niveaux}) > 1
+        return ResponseService.success(message="Élèves récupérés", data={
+            'eleves': data,
+            'total': total,
+            'niveaux': [
+                {'id': n.id, 'nom': f'{n.nom} · {n.pays.nom}' if plusieurs_pays else n.nom}
+                for n in niveaux
+            ],
+        })
 
 
 class ProfChapitreView(APIView):

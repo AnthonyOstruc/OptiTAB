@@ -160,7 +160,7 @@
         </div>
       </details>
 
-      <Transition name="cq-q" mode="out-in">
+      <Transition name="cq-q" mode="out-in" @enter="calerQuestion">
         <QuizQuestion
           :key="`${essai}-${serie[position]}`"
           :q="questions[serie[position]]"
@@ -614,13 +614,21 @@ function suivant() {
   if (etat.value !== 'jeu') return
   confirmation.value = false
   if (position.value < serie.value.length - 1) {
-    position.value += 1
-  } else {
-    if (!revision.value) enregistrer()
-    finDepuis = Date.now()
-    etat.value = 'fin'
+    position.value += 1 // le défilement se fait à l'apparition de la question (calerQuestion)
+    return
   }
+  if (!revision.value) enregistrer()
+  finDepuis = Date.now()
+  etat.value = 'fin'
   nextTick(() => amener(racine.value, { seulementSiCache: true }))
+}
+
+// Question suivante : la nouvelle question s'affiche directement en haut, sous les
+// onglets. On défile d'un coup au moment où l'ancienne a fini de s'effacer et où la
+// nouvelle est encore transparente : ni page à moitié vide (la correction lue était
+// plus longue), ni va-et-vient de l'écran, surtout sur téléphone.
+function calerQuestion() {
+  amener(racine.value, { seulementSiCache: true, lisse: false })
 }
 
 // Quitter en cours de route : on demande confirmation dès qu'une réponse est donnée

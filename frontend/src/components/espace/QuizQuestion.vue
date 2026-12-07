@@ -106,7 +106,7 @@
       <p v-if="!valide && saisie.trim() && lecture.erreur" class="qq-apercu qq-apercu--erreur">{{ lecture.erreur }}</p>
       <p v-else-if="saisie.trim()" class="qq-apercu">
         <span>Tu as écrit</span>
-        <span ref="apercu" class="qq-apercu__math" v-html="apercuHtml"></span>
+        <span ref="apercu" :class="['qq-apercu__math', { 'is-pret': apercuPret }]" v-html="apercuHtml"></span>
       </p>
     </div>
 
@@ -521,10 +521,23 @@ async function composer(el) {
   tuneMathOverflow(el)
 }
 
+// Aperçu « Tu as écrit » : montré seulement une fois la formule composée, pour
+// ne jamais afficher le code brut ($13$) pendant la frappe.
+const apercuPret = ref(false)
 let minuterie = null
+let tourApercu = 0
 watch(apercuHtml, () => {
+  apercuPret.value = false
   clearTimeout(minuterie)
-  minuterie = setTimeout(() => nextTick(() => composer(apercu.value)), 120)
+  const tour = ++tourApercu
+  minuterie = setTimeout(() => nextTick(async () => {
+    try {
+      await composer(apercu.value)
+    } finally {
+      // Même si la composition échoue, le texte reste lisible
+      if (tour === tourApercu) apercuPret.value = true
+    }
+  }), 120)
 })
 // Après la réponse : formules de la correction, puis la correction amenée à
 // l'écran et le bouton « Question suivante » prêt (Entrée pour continuer).
@@ -911,6 +924,10 @@ onBeforeUnmount(() => {
   font-size: 17px;
   font-weight: 400;
   color: var(--es-ink);
+}
+
+.qq-apercu__math:not(.is-pret) {
+  visibility: hidden;
 }
 
 .qq-apercu--erreur {

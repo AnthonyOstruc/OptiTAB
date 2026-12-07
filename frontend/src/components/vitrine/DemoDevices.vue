@@ -104,18 +104,18 @@ import { ArrowsPointingOutIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 
 const DEMOS = {
   ordinateur: {
-    webm: '/video/optitab-demo-maths-physique-ordinateur.webm',
-    mp4: '/video/optitab-demo-maths-physique-ordinateur.mp4',
-    poster: '/video/optitab-demo-maths-physique-ordinateur-poster.jpg',
+    webm: '/video/optitab-demo-plateforme-ordinateur.webm',
+    mp4: '/video/optitab-demo-plateforme-ordinateur.mp4',
+    poster: '/video/optitab-demo-plateforme-ordinateur-poster.jpg',
     label: 'démonstration sur ordinateur',
-    caption: 'Sur ordinateur · Maths et physique-chimie en Terminale'
+    caption: 'Sur ordinateur · Cours, exercices corrigés et quiz de Terminale, en maths et en physique-chimie'
   },
   telephone: {
-    webm: '/video/optitab-demo-maths-physique-telephone.webm',
-    mp4: '/video/optitab-demo-maths-physique-telephone.mp4',
-    poster: '/video/optitab-demo-maths-physique-telephone-poster.jpg',
+    webm: '/video/optitab-demo-plateforme-telephone.webm',
+    mp4: '/video/optitab-demo-plateforme-telephone.mp4',
+    poster: '/video/optitab-demo-plateforme-telephone-poster.jpg',
     label: 'démonstration sur téléphone',
-    caption: 'Sur téléphone · Maths et physique-chimie en Terminale'
+    caption: 'Sur téléphone · Cours, exercices corrigés et quiz de Terminale, en maths et en physique-chimie'
   }
 }
 

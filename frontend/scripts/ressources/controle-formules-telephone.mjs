@@ -7,7 +7,10 @@
 // chaque formule que la mise en page a dû rétrécir pour la faire tenir (texte
 // alors trop petit pour être lu). Remède : écrire le calcul sur plusieurs
 // lignes alignées (\begin{aligned} … \end{aligned}) au lieu d'une longue
-// chaîne d'égalités sur une seule ligne. Code de sortie 1 s'il en reste.
+// chaîne d'égalités sur une seule ligne. Contrôle aussi, à 390 et à 360 px,
+// qu'aucun tableau de signes ou de variations ne dépasse de son cadre (remède :
+// le sortir de l'encadré d'étape, nom court en tête de ligne). Code de sortie 1
+// s'il en reste.
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -49,7 +52,22 @@ const res = await page.evaluate(() => {
   }
   return out
 })
+// Tableaux de signes et de variations : le bord droit de chacun reste dans son cadre.
+const tableaux = []
+for (const largeur of [390, 360]) {
+  await page.setViewportSize({ width: largeur, height: 900 })
+  await page.waitForTimeout(600)
+  const t = await page.evaluate(() => [...document.querySelectorAll('.otm-tv')].filter((x) => x.getClientRects().length).map((x) => {
+    let cadre = x.parentElement
+    while (cadre && cadre !== document.body && getComputedStyle(cadre).overflowX === 'visible') cadre = cadre.parentElement
+    const droite = Math.min((cadre || document.body).getBoundingClientRect().right, window.innerWidth)
+    return { depasse: Math.round(x.getBoundingClientRect().right - droite), texte: x.innerText.replace(/\s+/g, ' ').slice(0, 60) }
+  }))
+  for (const x of t) if (x.depasse > 0) tableaux.push({ ...x, largeur })
+}
 await navigateur.close()
 console.log(res.length ? `${res.length} formule(s) rétrécie(s) sur téléphone :` : 'Aucune formule rétrécie sur téléphone.')
 for (const x of res) console.log(` ✗ ${x.taille} ${x.bloc ? '(bloc)' : '(dans le texte)'} ${x.texte}`)
-process.exit(res.length ? 1 : 0)
+console.log(tableaux.length ? `${tableaux.length} tableau(x) qui dépasse(nt) :` : 'Aucun tableau de signes ou de variations ne dépasse.')
+for (const x of tableaux) console.log(` ✗ ${x.depasse} px de trop à ${x.largeur} px : ${x.texte}`)
+process.exit(res.length || tableaux.length ? 1 : 0)

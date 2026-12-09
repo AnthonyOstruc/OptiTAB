@@ -19,9 +19,15 @@ import { convertisseurHtml } from './convertisseur.mjs'
 import { masseVolumiqueHtml } from './masses-volumiques.mjs'
 import { divisionPolynomesHtml } from './division-polynomes.mjs'
 import { suiteRecurrenteHtml } from './suites.mjs'
+import { fonctionAffineHtml } from './fonction-affine.mjs'
+import { etudeExponentielleHtml } from './etude-exponentielle.mjs'
+import { calculRelatifsHtml } from './calcul-relatifs.mjs'
+import { calculFractionsHtml } from './calcul-fractions.mjs'
+import { suiteArithGeoHtml } from './suite-arith-geo.mjs'
 import { developperHtml } from './developper.mjs'
 import { quadrillageHtml } from './quadrillage.mjs'
 import { anglesTriangleHtml } from './angles-triangle.mjs'
+import { produitScalaireHtml } from './produit-scalaire.mjs'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
 const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -50,6 +56,41 @@ export const OUTILS = {
     titre: 'Simulateur de suite récurrente',
     html: suiteRecurrenteHtml
   },
+  // Fonction affine passant par deux points : a, b, vérification, image,
+  // antécédent et droite, en valeurs exactes (voir fonction-affine.mjs et
+  // outils/fonction-affine.js).
+  'fonction-affine': {
+    titre: 'Fonction affine passant par deux points',
+    html: fonctionAffineHtml
+  },
+  // Étude de f(x) = (ax + b)e^(cx) + d : dérivée, variations, extremum exact,
+  // limites, convexité, tangente et courbe (voir etude-exponentielle.mjs et
+  // outils/etude-exponentielle.js).
+  'etude-exponentielle': {
+    titre: 'Étude d’une fonction (ax + b)e^(cx) + d',
+    html: etudeExponentielleHtml
+  },
+  // Calcul pas à pas avec des nombres relatifs : priorités, règle des signes,
+  // soustraction, puissances, résultats exacts (voir calcul-relatifs.mjs et
+  // outils/calcul-relatifs.js).
+  'calcul-relatifs': {
+    titre: 'Calcul pas à pas avec des nombres relatifs',
+    html: calculRelatifsHtml
+  },
+  // Calcul pas à pas avec des fractions : même dénominateur, produit, inverse,
+  // priorités, simplification, résultat irréductible (voir calcul-fractions.mjs
+  // et outils/calcul-fractions.js).
+  'calcul-fractions': {
+    titre: 'Calcul pas à pas avec des fractions',
+    html: calculFractionsHtml
+  },
+  // Suite arithmétique ou géométrique (1re) : terme général, terme de rang n,
+  // somme des termes, raison à partir de deux termes et sens de variation, en
+  // valeurs exactes (voir suite-arith-geo.mjs et outils/suite-arith-geo.js).
+  'suite-arith-geo': {
+    titre: 'Calculateur de suite arithmétique ou géométrique',
+    html: suiteArithGeoHtml
+  },
   // Développer et réduire une expression pas à pas, vérifier une réponse ou une
   // factorisation (voir developper.mjs et outils/developper-reduire.js).
   'developper-reduire': {
@@ -74,6 +115,13 @@ export const OUTILS = {
   'angles-triangle': {
     titre: 'Calculer les angles d’un triangle',
     html: anglesTriangleHtml
+  },
+  // Produit scalaire et angle de deux vecteurs (1re) : coordonnées de deux
+  // vecteurs ou de trois points, valeurs exactes, schéma (voir
+  // produit-scalaire.mjs et outils/produit-scalaire.js).
+  'produit-scalaire': {
+    titre: 'Calculateur de produit scalaire et d’angle',
+    html: produitScalaireHtml
   },
   // Outil à HTML propre (champ « html ») : la grille des 118 éléments, voir tableau-periodique.mjs.
   'tableau-periodique': {

@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "suites_points", "alt": "Premiers termes d’une suite arithmétique, dont les points sont alignés, et d’une suite géométrique de raison supérieure à 1, dont les points s’écartent de plus en plus vite." }
   ],
+  "liees": ["exercices-corriges/suites-premiere", "exercices-corriges/suites-terminale"],
   "chapitresLies": [
     "premiere/suites-numeriques-modeles-discrets",
     "terminale/limites-et-convergence-des-suites"

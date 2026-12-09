@@ -13,8 +13,6 @@ secondes, pièce et dalles à l'échelle. ../verifier.py recompte tout.
 from math import cos, radians, sin
 
 PETIT = r"\otRegular\fontsize{9}{11}\selectfont"
-TXT = r"\otRegular\fontsize{10}{12}\selectfont"
-NAVY, VERT, ORANGE, ROUGE = "otNavy", "otGreenDark", "otOrange!90!black", "otRed"
 
 
 def f2(x):
@@ -82,52 +80,7 @@ def paires_72():
 
 
 # ---------------------------------------------------------------------------
-# Exercice 2 : pourquoi la somme des chiffres (critère de 9)
-# ---------------------------------------------------------------------------
-def somme_chiffres():
-    t = [r"\begin{tikzpicture}"]
-    t.append(r"\node[anchor=west, text=otInk] at (0,1.6) {$7\,218 = 7 \times 1\,000 + 2 \times 100 + 1 \times 10 + 8$};")
-    t.append(rf"\node[anchor=west, text=otMuted, font={PETIT}] at (0,1.0) {{avec $1\,000 = 999 + 1$, $100 = 99 + 1$ et $10 = 9 + 1$ :}};")
-    t.append(r"\node[anchor=west, text=otInk] at (0,0.35) {$7\,218 =$};")
-    t.append(r"\node[anchor=west, draw=otGreenDark, fill=otGreen!12, rounded corners=3pt, text=otGreenDark, inner sep=4pt] (v) at (1.45,0.35) {$7 \times 999 + 2 \times 99 + 1 \times 9$};")
-    t.append(r"\node[anchor=west, text=otInk] (p) at (v.east) {$+$};")
-    t.append(r"\node[anchor=west, draw=otOrange!90!black, fill=otOrange!12, rounded corners=3pt, text=otOrange!80!black, inner sep=4pt] (o) at (p.east) {$7 + 2 + 1 + 8$};")
-    t.append(rf"\node[anchor=north, text=otGreenDark, font={PETIT}, align=center] at ([yshift=-3pt]v.south) {{un multiple de $9$}};")
-    t.append(rf"\node[anchor=north, text=otOrange!80!black, font={PETIT}, align=center] at ([yshift=-3pt]o.south) {{la somme des chiffres :\\$18$, multiple de $9$}};")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 3 : grille de 1 à 60 et crible d'Ératosthène
-# ---------------------------------------------------------------------------
-CRIBLE_MAX = 60
-
-
-def grille(corrige):
-    w, h = 0.62, 0.5
-    t = [r"\begin{tikzpicture}"]
-    for n in range(1, CRIBLE_MAX + 1):
-        i, j = (n - 1) // 10, (n - 1) % 10
-        x, y = j * w, -i * h
-        if corrige and premier(n):
-            t.append(rf"\fill[otGreen!22] ({f2(x)},{f2(y)}) rectangle ({f2(x + w)},{f2(y - h)});")
-        t.append(rf"\draw[otRule, line width=0.5pt] ({f2(x)},{f2(y)}) rectangle ({f2(x + w)},{f2(y - h)});")
-        if corrige and premier(n):
-            t.append(rf"\node[text=otGreenDark, font=\otRegular\bfseries\fontsize{{10}}{{12}}\selectfont] at ({f2(x + w / 2)},{f2(y - h / 2)}) {{{n}}};")
-        elif corrige:
-            t.append(rf"\node[text=otMuted!80, font={TXT}] at ({f2(x + w / 2)},{f2(y - h / 2)}) {{{n}}};")
-        else:
-            t.append(rf"\node[text=otInk, font={TXT}] at ({f2(x + w / 2)},{f2(y - h / 2)}) {{{n}}};")
-    if corrige:
-        nb = sum(1 for n in range(1, CRIBLE_MAX + 1) if premier(n))
-        t.append(rf"\node[anchor=north, text=otGreenDark, font={PETIT}] at ({f2(5 * w)},{f2(-6 * h - 0.12)}) {{en vert : les {nb} nombres premiers inférieurs à {CRIBLE_MAX}}};")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 4 : arbre de 756 ; divisions successives de 1 650
+# Exercice 2 : arbre de 756 ; divisions successives de 1 650
 # ---------------------------------------------------------------------------
 ARBRE_N = 756
 
@@ -199,7 +152,7 @@ def echelle():
 
 
 # ---------------------------------------------------------------------------
-# Exercice 5 : simplifier 756/1650 en barrant les facteurs communs
+# Exercice 3 : simplifier 756/1650 en barrant les facteurs communs
 # ---------------------------------------------------------------------------
 FRAC = (756, 1650)
 
@@ -242,114 +195,7 @@ def facteurs_barres():
 
 
 # ---------------------------------------------------------------------------
-# Exercice 6 : macarons
-# ---------------------------------------------------------------------------
-MACARONS = (156, 120)
-CHOCO, FRAMB = ("otOrange!60!black", "otOrange!35!black"), ("otRed!45", "otRed!75!black")
-
-
-def macaron(x, y, coul, r=0.11):
-    return rf"\filldraw[fill={coul[0]}, draw={coul[1]}, line width=0.3pt] ({f2(x)},{f2(y)}) circle ({r});"
-
-
-def macarons_enonce():
-    t = [r"\begin{tikzpicture}"]
-    for k, (n, coul, nom, x0) in enumerate(((156, CHOCO, "au chocolat", 0.0), (120, FRAMB, "à la framboise", 3.3))):
-        # icône d'un macaron et le nombre : aucun dessin ne prétend en montrer 156
-        t.append(rf"\draw[otMuted, line width=0.8pt, rounded corners=6pt] ({f2(x0)},0) rectangle ({f2(x0 + 2.8)},1.5);")
-        t.append(macaron(x0 + 0.85, 0.75, coul, 0.36))
-        t.append(rf"\node[anchor=west, text=otInk, font=\otRegular\bfseries\fontsize{{14}}{{16}}\selectfont] at ({f2(x0 + 1.35)},0.75) {{$\times\,{n}$}};")
-        t.append(rf"\node[anchor=north, text=otInk, font={PETIT}, align=center] at ({f2(x0 + 1.4)},-0.08) {{${n}$ macarons\\{nom}}};")
-    t.append(rf"\draw[otMuted, line width=1pt, -{{Stealth[length=2.6mm]}}] (6.35,0.75) -- (7.05,0.75);")
-    for i in range(3):
-        y = 1.35 - i * 0.55
-        t.append(rf"\draw[otNavy, line width=0.7pt, rounded corners=2pt] (7.25,{f2(y)}) rectangle (8.05,{f2(y - 0.42)});")
-    t.append(rf"\node[text=otNavy] at (7.65,-0.25) {{$?$}};")
-    t.append(rf"\node[anchor=north, text=otInk, font={PETIT}, align=center] at (7.65,-0.45) {{boîtes\\identiques}};")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-def boites():
-    from math import gcd
-    a, b = MACARONS
-    g = gcd(a, b)
-    ca, cb = a // g, b // g
-    cols = 4
-    s, pad = 0.27, 0.18
-    bw = 5 * s + 2 * pad - s + 0.22
-    bh = 5 * s + 2 * pad - s + 0.22
-    t = [r"\begin{tikzpicture}"]
-    for k in range(g):
-        bx, by = (k % cols) * (bw + 0.3), -(k // cols) * (bh + 0.3)
-        t.append(rf"\draw[otNavy, line width=0.8pt, rounded corners=3pt] ({f2(bx)},{f2(by)}) rectangle ({f2(bx + bw)},{f2(by - bh)});")
-        for i in range(ca + cb):
-            r, c = i // 5, i % 5
-            t.append(macaron(bx + pad + 0.11 + c * s, by - pad - 0.11 - r * s, CHOCO if i < ca else FRAMB, 0.1))
-    L = cols * (bw + 0.3) - 0.3
-    H = (g // cols) * (bh + 0.3) - 0.3
-    t.append(rf"\node[anchor=north, text=otInk, font={PETIT}, align=center] at ({f2(L / 2)},{f2(-H - 0.12)}) {{{g} boîtes, chacune avec\\{ca} macarons au chocolat et {cb} à la framboise}};")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 7 : deux phares
-# ---------------------------------------------------------------------------
-PHARES = (18, 24)
-
-
-def phare(x, coul, texte):
-    t = [rf"\fill[otMuted!25] ({f2(x - 0.32)},0) -- ({f2(x - 0.2)},1.7) -- ({f2(x + 0.2)},1.7) -- ({f2(x + 0.32)},0) -- cycle;"]
-    t.append(rf"\draw[otNavy, line width=0.7pt] ({f2(x - 0.32)},0) -- ({f2(x - 0.2)},1.7) -- ({f2(x + 0.2)},1.7) -- ({f2(x + 0.32)},0);")
-    for yy in (0.45, 1.0):
-        t.append(rf"\fill[{coul}!70] ({f2(x - 0.29)},{f2(yy)}) rectangle ({f2(x + 0.29)},{f2(yy + 0.18)});")
-    t.append(rf"\filldraw[fill=otOrange!25, draw=otNavy, line width=0.6pt] ({f2(x - 0.2)},1.7) rectangle ({f2(x + 0.2)},2.1);")
-    t.append(rf"\draw[otNavy, line width=0.7pt] ({f2(x - 0.26)},2.1) -- ({f2(x)},2.38) -- ({f2(x + 0.26)},2.1);")
-    for a in (-18, 0, 18):
-        t.append(rf"\draw[otOrange, line width=1pt] ({f2(x + 0.3)},{f2(1.9 + 0.3 * sin(radians(a)))}) -- ({f2(x + 0.85)},{f2(1.9 + 0.85 * sin(radians(a)))});")
-        t.append(rf"\draw[otOrange, line width=1pt] ({f2(x - 0.3)},{f2(1.9 + 0.3 * sin(radians(a)))}) -- ({f2(x - 0.85)},{f2(1.9 + 0.85 * sin(radians(a)))});")
-    t.append(rf"\node[anchor=north, text=otInk, font={PETIT}, align=center] at ({f2(x)},-0.1) {{{texte}}};")
-    return t
-
-
-def phares_enonce():
-    a, b = PHARES
-    t = [r"\begin{tikzpicture}"]
-    t.append(r"\fill[otSky] (-1.2,-0.02) rectangle (5.2,0.02);")
-    t += phare(0.0, "otRed", rf"un éclair\\toutes les ${a}$ s")
-    t += phare(4.0, "otGreenDark", rf"un éclair\\toutes les ${b}$ s")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-FRISE_MAX = 150
-
-
-def frise():
-    a, b = PHARES
-    from math import lcm
-    m = lcm(a, b)
-    s = 0.039
-    t = [r"\begin{tikzpicture}"]
-    for k in range(0, FRISE_MAX // m + 1):
-        x = k * m * s
-        t.append(rf"\fill[otGreen!18] ({f2(x - 0.22)},-1.45) rectangle ({f2(x + 0.22)},1.05);")
-    for y, p, coul, nom in ((0.6, a, NAVY, r"1\textsuperscript{er} phare"), (-0.6, b, ORANGE, r"2\textsuperscript{e} phare")):
-        t.append(rf"\draw[otMuted, line width=0.6pt] (0,{f2(y)}) -- ({f2(FRISE_MAX * s)},{f2(y)});")
-        t.append(rf"\node[anchor=east, text={coul}, font={PETIT}] at (-0.35,{f2(y)}) {{{nom}}};")
-        for v in range(0, FRISE_MAX + 1, p):
-            x = v * s
-            t.append(rf"\fill[{coul}] ({f2(x)},{f2(y)}) circle (2.2pt);")
-            t.append(rf"\node[anchor=south, text={coul}, font={PETIT}, inner sep=2pt] at ({f2(x)},{f2(y + 0.08)}) {{{v}}};")
-    t.append(rf"\node[anchor=north, text=otGreenDark, font={PETIT}, align=center] at ({f2(FRISE_MAX * s / 2)},-1.5) {{en vert : les deux phares s’allument ensemble,\\toutes les {m} s}};")
-    t.append(rf"\node[anchor=west, text=otMuted, font={PETIT}] at ({f2(FRISE_MAX * s + 0.1)},0) {{en s}};")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 8 : pièce de 3,36 m sur 2,16 m, dalles carrées
+# Exercice 4 : pièce de 3,36 m sur 2,16 m, dalles carrées
 # ---------------------------------------------------------------------------
 PIECE = (336, 216)      # cm
 ECH = 0.02              # cm de dessin par cm réel
@@ -415,17 +261,10 @@ def carte():
 FIGURES = {
     "album-72-photos-8-rangees-de-9": album(),
     "diviseurs-de-72-par-paires": paires_72(),
-    "critere-de-divisibilite-par-9-somme-des-chiffres": somme_chiffres(),
-    "grille-des-nombres-de-1-a-60": grille(False),
-    "crible-d-eratosthene-nombres-premiers-jusqu-a-60": grille(True),
     "arbre-decomposition-756-a-completer": arbre(False),
     "arbre-decomposition-756-facteurs-premiers": arbre(True),
     "divisions-successives-1650-facteurs-premiers": echelle(),
     "fraction-756-sur-1650-facteurs-communs-entoures": facteurs_barres(),
-    "macarons-156-chocolat-120-framboise-boites": macarons_enonce(),
-    "douze-boites-13-macarons-chocolat-10-framboise": boites(),
-    "deux-phares-eclairs-toutes-les-18-et-24-secondes": phares_enonce(),
-    "frise-multiples-de-18-et-24-rencontre-a-72": frise(),
     "plan-piece-3-36-m-sur-2-16-m-dalle-carree": piece(False),
     "carrelage-14-sur-9-dalles-de-24-cm": piece(True),
     "carte-exercices-arithmetique-3e": carte(),

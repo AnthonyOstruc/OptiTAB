@@ -64,139 +64,69 @@ def val(expr, v):
 
 
 # ---------------------------------------------------------------- Exercice 1
-ok(val("3x - 5", 4) == 7 and val("3(x - 5)", 4) == -3, "Ex1 A et B")
-ecrit("&= 12 - 5 = 7", "Ex1 A")
-ecrit("&= 3 \\times (-1) = -3", "Ex1 B")
-ok(val("2x^2 - 3x + 1", -2) == 15, "Ex1 C")
-ecrit("&= 2 \\times 4 + 6 + 1 \\\\\n&= 15", "Ex1 C")
-meme("2(x + 3) + 2x", "4x + 6", "Ex1 périmètre")
-ecrit("&= 2x + 6 + 2x \\\\\n&= 4x + 6", "Ex1 périmètre")
-ok(val("4x + 6", "2.5") == 16 and 2 * (5.5 + 2.5) == 16, "Ex1 P(2,5)")
-ok(val("4x + 3", 1) != val("4x + 6", 1), "Ex1 erreur")
+meme("5x + 3 - 2x + 7", "3x + 10", "Ex1 D")
+ecrit("$D = 3x + 10$", "Ex1 D")
+meme("4x^2 + 3x - x^2 - 5x", "3x^2 - 2x", "Ex1 E")
+ecrit("$E = 3x^2 - 2x$", "Ex1 E")
+meme("3x * 4x", "12x^2", "Ex1 F")
+meme("2 * x * 5", "10x", "Ex1 G")
+meme("x + x + x", "3x", "Ex1 H")
+meme("x * x * x", "x^3", "Ex1 K")
+ok(val("3x", 2) == 6 and val("x^3", 2) == 8, "Ex1 x = 2")
+ok(val("3x + 2", 2) == 8 and val("5x", 2) == 10, "Ex1 Noé x = 2")
+ok(val("3x + 2", 1) == val("5x", 1) == 5, "Ex1 Noé x = 1 (piège)")
 
 # ---------------------------------------------------------------- Exercice 2
-meme("5x + 3 - 2x + 7", "3x + 10", "Ex2 D")
-ecrit("$D = 3x + 10$", "Ex2 D")
-meme("4x^2 + 3x - x^2 - 5x", "3x^2 - 2x", "Ex2 E")
-ecrit("$E = 3x^2 - 2x$", "Ex2 E")
-meme("3x * 4x", "12x^2", "Ex2 F")
-meme("2 * x * 5", "10x", "Ex2 G")
-meme("x + x + x", "3x", "Ex2 H")
-meme("x * x * x", "x^3", "Ex2 K")
-ok(val("3x", 2) == 6 and val("x^3", 2) == 8, "Ex2 x = 2")
-ok(val("3x + 2", 2) == 8 and val("5x", 2) == 10, "Ex2 Noé x = 2")
-ok(val("3x + 2", 1) == val("5x", 1) == 5, "Ex2 Noé x = 1 (piège)")
-
-# ---------------------------------------------------------------- Exercice 3
-meme("3(x + 4)", "3x + 12", "Ex3 aire")
+meme("3(x + 4)", "3x + 12", "Ex2 aire")
 for dep, res, nom in [("5(2x - 3)", "10x - 15", "A"), ("-4(x - 6)", "-4x + 24", "B"), ("x(x + 7)", "x^2 + 7x", "C"),
                       ("2x(3x - 5)", "6x^2 - 10x", "D"), ("7 - (2x - 5)", "-2x + 12", "E"),
                       ("3(x + 2) - 2(x - 4)", "x + 14", "F")]:
-    meme(dep, res, f"Ex3 {nom}")
-    ecrit(f"&= {res}", f"Ex3 {nom}")
-ok(val("3(x + 2) - 2(x - 4)", 1) == 15 == val("x + 14", 1), "Ex3 contrôle F")
-ecrit("9 + 6 = 15", "Ex3 contrôle")
+    meme(dep, res, f"Ex2 {nom}")
+    ecrit(f"&= {res}", f"Ex2 {nom}")
+ok(val("3(x + 2) - 2(x - 4)", 1) == 15 == val("x + 14", 1), "Ex2 contrôle F")
+ecrit("9 + 6 = 15", "Ex2 contrôle")
 
-# ---------------------------------------------------------------- Exercice 4
-for dep, res, nom in [("6x + 18", "6(x + 3)", "G"), ("15x - 10", "5(3x - 2)", "H"), ("x^2 + 4x", "x(x + 4)", "I"),
-                      ("7x + 7", "7(x + 1)", "J"), ("12x^2 - 8x", "4x(3x - 2)", "K")]:
-    meme(dep, res, f"Ex4 {nom}")
-    ecrit(f"= {res}$.", f"Ex4 {nom}")
-    # le facteur mis devant est le plus grand possible (pgcd des coefficients et puissance de x)
-    ok(sp.factor_terms(lx(dep)) == lx(res) or sp.simplify(sp.factor_terms(lx(dep)) - lx(res)) == 0, f"Ex4 {nom} : facteur commun maximal")
-ok(23 * 46 + 23 * 54 == 23 * 100 == 2300, "Ex4 2 300")
-ok(round(8.6 * 27 - 8.6 * 17, 9) == 86, "Ex4 86")
-ok(43 * 101 == 4343 and 26 * 99 == 2574 and 2600 - 1 == 2599, "Ex4 développer")
-for frag in ("&= 2\\,300", "&= 86", "&= 4\\,343", "&= 2\\,574"):
-    ecrit(frag, "Ex4 résultats")
-
-# ---------------------------------------------------------------- Exercice 5
-meme("(x + 5)(x + 2)", "x^2 + 7x + 10", "Ex5 aire")
-ecrit("&= x^2 + 7x + 10", "Ex5")
+# ---------------------------------------------------------------- Exercice 3
+meme("(x + 5)(x + 2)", "x^2 + 7x + 10", "Ex3 aire")
+ecrit("&= x^2 + 7x + 10", "Ex3")
 for dep, mil, res, nom in [("(x + 3)(x - 4)", "x^2 - 4x + 3x - 12", "x^2 - x - 12", "L"),
                            ("(2x - 1)(3x + 5)", "6x^2 + 10x - 3x - 5", "6x^2 + 7x - 5", "M"),
                            ("(4 - x)(2x + 3)", "8x + 12 - 2x^2 - 3x", "-2x^2 + 5x + 12", "N"),
                            ("(x + 6)^2", "x^2 + 6x + 6x + 36", "x^2 + 12x + 36", "P")]:
-    meme(dep, mil, f"Ex5 {nom} (ligne des produits)")
-    meme(dep, res, f"Ex5 {nom}")
-    ecrit(f"&= {mil}", f"Ex5 {nom}")
-    ecrit(f"&= {res}", f"Ex5 {nom}")
-ok(val("(x + 6)^2", 1) == 49 and val("x^2 + 36", 1) == 37, "Ex5 Inès")
-ok(val("(2x - 1)(3x + 5)", 2) == 33 == val("6x^2 + 7x - 5", 2), "Ex5 contrôle M")
-ecrit("= 3 \\times 11 = 33", "Ex5 contrôle")
-ecrit("= 24 + 14 - 5 = 33", "Ex5 contrôle")
-ok(val("6x^2 + 7x - 5", 0) == -5, "Ex5 x = 0")
+    meme(dep, mil, f"Ex3 {nom} (ligne des produits)")
+    meme(dep, res, f"Ex3 {nom}")
+    ecrit(f"&= {mil}", f"Ex3 {nom}")
+    ecrit(f"&= {res}", f"Ex3 {nom}")
+ok(val("(x + 6)^2", 1) == 49 and val("x^2 + 36", 1) == 37, "Ex3 Inès")
+ok(val("(2x - 1)(3x + 5)", 2) == 33 == val("6x^2 + 7x - 5", 2), "Ex3 contrôle M")
+ecrit("= 3 \\times 11 = 33", "Ex3 contrôle")
+ecrit("= 24 + 14 - 5 = 33", "Ex3 contrôle")
+ok(val("6x^2 + 7x - 5", 0) == -5, "Ex3 x = 0")
 
-# ---------------------------------------------------------------- Exercice 6
-def prog_a(v):
-    etapes = [v]
-    etapes.append(etapes[-1] * 4)
-    etapes.append(etapes[-1] + 6)
-    etapes.append(etapes[-1] / 2)
-    etapes.append(etapes[-1] - v)
-    return etapes
-
-
-ok(prog_a(F(5)) == [5, 20, 26, 13, 8] and 5 + 3 == 8, "Ex6 avec 5")
-ok(prog_a(F(-2)) == [-2, -8, -2, -1, 1] and -2 + 3 == 1, "Ex6 avec −2")
-ecrit("$13 - 5 = 8$", "Ex6")
-ecrit("$-1 - (-2) = 1$", "Ex6")
-ok(sp.simplify((4 * x + 6) / 2 - x - (x + 3)) == 0, "Ex6 preuve")
-ok(prog_a(F(47)) == [47, 188, 194, 97, 50], "Ex6 47")
-ecrit("$97 - 47 = 50$", "Ex6 47")
-ok([prog_a(F(v))[-1] for v in (-2, 0, 5, 12)] == [1, 3, 8, 15], "Ex6 tableur")
-ecrit("$1$, $3$, $8$ et $15$", "Ex6 tableur")
-ok(3 * 5 + 3 == 18 and 4 * 5 + 6 / 2 - 5 == 18, "Ex6 formule sans parenthèses")
-ecrit("`=(4*A2+6)/2-A2`", "Ex6 formule")
-
-# ---------------------------------------------------------------- Exercice 7
-S5 = sum(n + k for k in range(5))
-ok(sp.expand(S5 - 5 * (n + 2)) == 0, "Ex7 cinq consécutifs")
-ecrit("&= 5n + 10 \\\\\n&= 5(n + 2)", "Ex7 somme")
-ok(sum(range(7, 12)) == 45 == 5 * 9 and sum(range(1, 6)) == 15, "Ex7 exemples")
-ok(sp.expand((2 * n + 1) + (2 * p + 1) - 2 * (n + p + 1)) == 0, "Ex7 impairs")
-ok(9 + 7 == 16 == 2 * (4 + 3 + 1), "Ex7 exemple 9 + 7 (n = 4, p = 3 comme le schéma)")
-ok(sp.expand(2 * (x + 5) - 2 * x) == 10, "Ex7 Q3")
-meme("(x + 1)(x + 2)", "x^2 + 3x + 2", "Ex7 Q4")
-ok(val("(x + 1)(x + 2)", 1) == 6 and val("x^2 + 2", 1) == 3, "Ex7 Q4 contre-exemple")
-ok(val("(x + 1)(x + 2)", 0) == val("x^2 + 2", 0) == 2, "Ex7 Q4 piège x = 0")
-ok(F(1, 2) ** 2 == F(1, 4) < F(1, 2), "Ex7 Q5")
-
-# ---------------------------------------------------------------- Exercice 8 (et son schéma)
+# ---------------------------------------------------------------- Exercice 4 (et son schéma)
 spec = importlib.util.spec_from_file_location("figures_4e", ICI / "figures" / "figures.py")
 FIG = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(FIG)
 X8, AV, AH = sp.nsimplify(FIG.X8), sp.nsimplify(FIG.AV), sp.nsimplify(FIG.AH)
-ok(0 < AV and AV + 1 < X8 and 0 < AH and AH + 1 < X8, "Ex8 : allées dans le jardin")
+ok(0 < AV and AV + 1 < X8 and 0 < AH and AH + 1 < X8, "Ex4 : allées dans le jardin")
 union = X8 * 1 + X8 * 1 - 1 * 1
-ok(union == 2 * X8 - 1, "Ex8 aire des allées sur le schéma")
+ok(union == 2 * X8 - 1, "Ex4 aire des allées sur le schéma")
 c = X8 - 1
 morceaux = [AV * AH, (c - AV) * AH, AV * (c - AH), (c - AV) * (c - AH)]
-ok(sum(morceaux) == c ** 2 == X8 ** 2 - union, "Ex8 parties fleuries = carré de côté x − 1")
-meme("x^2 - (2x - 1)", "x^2 - 2x + 1", "Ex8 aire fleurie")
-meme("(x - 1)(x - 1)", "x^2 - 2x + 1", "Ex8 carré")
-ecrit("&= x^2 - x - x + 1", "Ex8 développement")
-ok(val("2x - 1", 9) == 17 and val("x^2 - 2x + 1", 9) == 64 == 8 ** 2 and 17 + 64 == 81, "Ex8 x = 9")
-ok(sp.solve(sp.Eq(2 * x - 1, 25), x) == [13], "Ex8 x = 13")
-ecrit("donc $x = 13$", "Ex8")
+ok(sum(morceaux) == c ** 2 == X8 ** 2 - union, "Ex4 parties fleuries = carré de côté x − 1")
+meme("x^2 - (2x - 1)", "x^2 - 2x + 1", "Ex4 aire fleurie")
+meme("(x - 1)(x - 1)", "x^2 - 2x + 1", "Ex4 carré")
+ecrit("&= x^2 - x - x + 1", "Ex4 développement")
+ok(val("2x - 1", 9) == 17 and val("x^2 - 2x + 1", 9) == 64 == 8 ** 2 and 17 + 64 == 81, "Ex4 x = 9")
+ok(sp.solve(sp.Eq(2 * x - 1, 25), x) == [13], "Ex4 x = 13")
+ecrit("donc $x = 13$", "Ex4")
 
 # ---------------------------------------------------------------- Schémas
 src = (ICI / "figures" / "figures.py").read_text(encoding="utf-8")
-cinq = FIG.cinq_consecutifs()
-ok(cinq.count("\\filldraw") == 2 * (5 * FIG.N7 + 10), f"Ex7 schéma : {cinq.count(chr(92) + 'filldraw')} cases au lieu de {2 * (5 * FIG.N7 + 10)}")
-imp = FIG.deux_impairs()
-ok(imp.count(f"circle ({FIG.R7})") == (2 * 4 + 1) + (2 * 3 + 1) + 2 * (4 + 3 + 1), "Ex7 schéma des points")
 deux = FIG.double_aire(True)
 for txt in ("$x \\times x = x^2$", "$5x$", "$x \\times 2 = 2x$", "$10$"):
-    ok(txt in deux, f"Ex5 schéma : {txt}")
-ok(abs(FIG.L1 / FIG.W1 - (3.6 + 3) / 3.6) < 1e-9, "Ex1 schéma : proportions")
-ok("$3 \\times x = 3x$" in FIG.simple_corrige() and "$3 \\times 4 = 12$" in FIG.simple_corrige(), "Ex3 schéma")
-ok("$6x$" in FIG.factoriser_corrige() and "$18$" in FIG.factoriser_corrige(), "Ex4 schéma")
-prog = FIG.programme_expressions()
-for e in ("$4x + 6$", "$(4x + 6) \\div 2 = 2x + 3$", "$2x + 3 - x = x + 3$"):
-    ok(e in prog, f"Ex6 schéma : {e}")
-tab = FIG.tableur()
-ok(all(f"${v}$" in tab for v in ("-2", "0", "5", "12")), "Ex6 tableur : nombres de la colonne A")
+    ok(txt in deux, f"Ex3 schéma : {txt}")
+ok("$3 \\times x = 3x$" in FIG.simple_corrige() and "$3 \\times 4 = 12$" in FIG.simple_corrige(), "Ex2 schéma")
 
 # ---------------------------------------------------------------- Référencement et forme
 ok(len(INFO["titreSeo"]) <= 65, f"titreSeo trop long ({len(INFO['titreSeo'])})")
@@ -215,8 +145,8 @@ for f in figs:
     ok(f'"{f["nom"]}":' in src, f"figure absente de figures.py : {f['nom']}")
 ok("brevet" not in TEXTE.lower(), "« brevet » interdit en 4e")
 ok("sweelco" not in TEXTE.lower(), "nom interdit")
-ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 8, "8 exercices")
-ok(re.search(r"## Exercice 8 :.*\n\n\*[^*]*· Synthèse ·", CORPS) is not None, "le dernier exercice doit être une « Synthèse »")
+ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 4, "4 exercices")
+ok(re.search(r"## Exercice 4 :.*\n\n\*[^*]*· Synthèse ·", CORPS) is not None, "le dernier exercice doit être une « Synthèse »")
 for bloc in CORPS.split("[CORRECTION]")[1:]:
     corr = bloc.split("[FIN_CORRECTION]")[0]
     for q in re.split(r"^#### ", corr, flags=re.M)[1:]:
@@ -224,6 +154,8 @@ for bloc in CORPS.split("[CORRECTION]")[1:]:
         for boite in ("::: methode", "::: etape", "::: resultat", "::: attention Erreur fréquente"):
             ok(boite in q, f"« {titre} » : il manque {boite}")
 ok(CORPS.count("[ABONNEMENT]") == 1 and CORPS.count("[OUTIL]") == 1, "marqueurs ABONNEMENT / OUTIL")
+ok(CORPS.index("## Exercice 2") < CORPS.index("[ABONNEMENT]") < CORPS.index("## Exercice 3"), "abonnement après l’exercice 2")
+ok(CORPS.index("## Exercice 3") < CORPS.index("[OUTIL]") < CORPS.index("## Exercice 4"), "outil après l’exercice 3")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):
@@ -355,11 +287,11 @@ for (saisie, rep), att, r in zip(cas, attendus, res["out"]):
         ok(r["verdict"] is not None and r["verdict"]["egal"] == (att[0] == "egal"), f"outil : verdict faux pour {saisie} | {rep}")
 
 # exemples de l'outil (4e) : ni expression ni réponse de la page, résultats attendus
-ex4 = res["exemples"]
+exemples = res["exemples"]
 attendu_ex = {"(x + 5)(x − 3)": "x² + 2x − 15", "4(2x − 3) − 3(x − 5)": "5x + 3", "9 − (4x − 7)": "−4x + 16",
               "(2x + 3)²": "4x² + 12x + 9", "18x² − 12x": "18x² − 12x", "(x + 4)²": "x² + 8x + 16"}
-r_ex = outil([[e, r] for _, e, r in ex4])["out"]
-for (lib, e, rep), r in zip(ex4, r_ex):
+r_ex = outil([[e, r] for _, e, r in exemples])["out"]
+for (lib, e, rep), r in zip(exemples, r_ex):
     ok(r.get("final") == attendu_ex.get(e), f"exemple « {lib} » : {e} → {r.get('final')}")
     ok(e not in CORPS, f"exemple « {lib} » déjà dans les exercices : {e}")
 ok(r_ex[4]["verdict"] == {"egal": True, "forme": "factorisee", "indice": ""}, "exemple : factorisation reconnue")

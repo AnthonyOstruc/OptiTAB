@@ -78,13 +78,17 @@ test('vraie page : les exemples de la case de recherche trouvent tous une page',
 
 test('vraie page : recherches courantes', { skip: !page }, () => {
   assert.ok(trouvees('PGCD').includes('arithmetique-3e'))
-  assert.ok(trouvees('ppcm').includes('arithmetique-3e'))
+  assert.ok(trouvees('fraction irréductible').includes('arithmetique-3e'))
   assert.ok(trouvees('nombres premiers').includes('arithmetique-3e'))
   assert.ok(trouvees('identité remarquable').includes('calcul-litteral-3e'))
   assert.ok(trouvees('angles alternes-internes').includes('angles-5e'))
   assert.ok(trouvees('périmètre').includes('perimetres-aires-6e'))
   assert.ok(trouvees('suites géométriques').includes('suites-terminale'))
-  assert.deepEqual(trouvees('première'), [], '« première » ne doit pas trouver les nombres premiers')
+  // « première » est la classe : elle trouve les pages de Première, jamais les nombres premiers.
+  const premiere = trouvees('première')
+  assert.ok(!premiere.includes('arithmetique-3e'), '« première » ne doit pas trouver les nombres premiers')
+  assert.ok(premiere.every((s) => vrai.find((p) => p.slug === s).s === 'premiere'), '« première » ne doit trouver que des pages de Première')
+  if (vrai.some((p) => p.s === 'premiere')) assert.ok(premiere.length > 0, '« première » doit trouver les pages de Première')
   assert.deepEqual(trouvees('exercice corrigé pdf').length, vrai.length, 'des mots vides montrent tout')
   assert.ok(trouvees('factoriser', '3e').every((s) => vrai.find((p) => p.slug === s).s === '3e'))
 })

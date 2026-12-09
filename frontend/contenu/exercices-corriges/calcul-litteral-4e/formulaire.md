@@ -4,9 +4,9 @@
   "titre": "Exercices corrigés de calcul littéral : 4e",
   "titreCourt": "Calcul littéral (4e)",
   "titreSeo": "Exercices corrigés calcul littéral 4e : développer, réduire",
-  "description": "8 exercices corrigés de calcul littéral en 4e : réduire, développer avec la simple et la double distributivité, factoriser, programme de calcul et preuves.",
-  "chapo": "Réduire, développer avec la simple et la double distributivité, factoriser, programmes de calcul et preuves : 8 exercices de 4e corrigés pas à pas, avec des schémas.",
-  "resume": "8 exercices : réduire, développer, factoriser",
+  "description": "4 exercices corrigés de calcul littéral en 4e : réduire, contre-exemple, développer avec la simple et la double distributivité, puis un problème d’aires.",
+  "chapo": "Réduire une expression, trouver un contre-exemple, développer avec la simple et la double distributivité, puis un problème d’aires : 4 exercices de 4e corrigés pas à pas, avec des schémas.",
+  "resume": "4 exercices : réduire, développer, double distributivité",
   "vignette": "carte-exercices-calcul-litteral-4e",
   "theme": "4e · Calcul littéral",
   "section": "4e",
@@ -23,23 +23,14 @@
     "double distributivité 4e exercice corrigé",
     "simple distributivité exercice corrigé",
     "réduire une expression littérale exercice",
-    "factoriser 4e exercice corrigé",
-    "programme de calcul 4e corrigé",
+    "exprimer une aire en fonction de x",
     "calculer une expression pour une valeur de x",
     "démontrer avec le calcul littéral 4e",
     "parenthèses précédées d’un signe moins",
     "contre-exemple calcul littéral",
-    "programme de calcul tableur 4e"
+    "exercice calcul littéral 4e avec correction"
   ],
   "figures": [
-    {
-      "nom": "rectangle-longueur-x-plus-3-largeur-x",
-      "alt": "Rectangle dont la longueur mesure x + 3 et la largeur x, en centimètres"
-    },
-    {
-      "nom": "perimetre-rectangle-en-fonction-de-x",
-      "alt": "Le même rectangle, avec ses deux longueurs x + 3 en vert et ses deux largeurs x en orange : P = 2(x + 3) + 2x = 4x + 6"
-    },
     {
       "nom": "reduire-3x-plus-2-different-de-5x",
       "alt": "Trois barres de longueur x et deux petits carrés d’unité, à côté de cinq barres : 3x + 2 n’est pas égal à 5x"
@@ -53,36 +44,12 @@
       "alt": "Les deux parties du rectangle ont pour aires 3 × x = 3x et 3 × 4 = 12, donc 3(x + 4) = 3x + 12"
     },
     {
-      "nom": "factoriser-6x-plus-18-modele-d-aire",
-      "alt": "Deux rectangles de hauteur 6, d’aires 6x et 18, mis côte à côte : ils forment un rectangle de 6 sur x + 3, donc 6x + 18 = 6(x + 3)"
-    },
-    {
       "nom": "double-distributivite-rectangle-x-plus-5-x-plus-2",
       "alt": "Rectangle de dimensions x + 5 et x + 2, partagé en quatre rectangles par les longueurs x et 5 d’un côté, x et 2 de l’autre"
     },
     {
       "nom": "double-distributivite-quatre-produits-aires",
       "alt": "Les quatre parties du rectangle ont pour aires x², 5x, 2x et 10 : (x + 5)(x + 2) = x² + 5x + 2x + 10"
-    },
-    {
-      "nom": "deux-programmes-de-calcul-4e",
-      "alt": "Deux programmes de calcul : A, choisir un nombre, multiplier par 4, ajouter 6, diviser par 2, soustraire le nombre de départ ; B, choisir un nombre, ajouter 3"
-    },
-    {
-      "nom": "tableur-programme-de-calcul-4e",
-      "alt": "Feuille de tableur : la colonne A contient les nombres choisis −2, 0, 5 et 12, et la cellule B2 est sélectionnée pour y écrire la formule du programme A"
-    },
-    {
-      "nom": "programme-de-calcul-expressions-en-fonction-de-x",
-      "alt": "Le programme A avec, en vert, le résultat de chaque étape en fonction de x : x, 4x, 4x + 6, 2x + 3, puis x + 3"
-    },
-    {
-      "nom": "somme-cinq-entiers-consecutifs-multiple-de-5",
-      "alt": "Cinq colonnes de cases pour n, n + 1, n + 2, n + 3 et n + 4 : en déplaçant trois cases, on obtient cinq colonnes égales de n + 2, donc la somme vaut 5(n + 2)"
-    },
-    {
-      "nom": "somme-de-deux-nombres-impairs-est-paire",
-      "alt": "Deux nombres impairs dessinés en points, chacun en deux rangées plus un point seul ; réunis, les deux points seuls forment une paire : la somme 2(n + p + 1) est paire"
     },
     {
       "nom": "jardin-carre-deux-allees-croisees",
@@ -99,13 +66,15 @@
     {
       "nom": "carte-exercices-calcul-litteral-4e",
       "carte": true,
-      "alt": "Aperçu de la page d’exercices corrigés de calcul littéral en 4e : réduire, simple et double distributivité, programmes et preuves, avec un modèle d’aire"
+      "alt": "Aperçu de la page d’exercices corrigés de calcul littéral en 4e : réduire, simple et double distributivité, problème d’aires, avec un modèle d’aire"
     }
   ],
   "liees": [
     "methodes/priorites-de-calcul",
     "formulaires/factorisation",
-    "exercices-corriges/calcul-litteral-3e"
+    "exercices-corriges/calcul-litteral-3e",
+    "exercices-corriges/nombres-relatifs-4e",
+    "exercices-corriges/equations-4e"
   ],
   "chapitresLies": [
     "4e/calcul-litteral-et-distributivite",
@@ -143,21 +112,17 @@
 <!-- optitab:1 -->
 
 ::: conseil Comment travailler avec ces exercices
-- Les exercices vont du plus simple à un **problème de synthèse** : écrire et calculer, réduire, développer, factoriser, puis programmes de calcul et preuves.
+- Les exercices vont du plus simple à un **problème de synthèse** : réduire, développer avec la simple puis la double distributivité, puis un problème d’aires qui rassemble tout.
 - Cherchez chaque exercice **seul, au brouillon**, puis ouvrez la correction détaillée : elle donne la méthode, chaque étape du calcul, le résultat et l’erreur fréquente à éviter.
-- Après l’exercice 5, un **outil gratuit** développe et réduit une expression ligne par ligne, et vérifie votre réponse.
+- Après l’exercice 3, un **outil gratuit** développe et réduit une expression ligne par ligne, et vérifie votre réponse.
 :::
 
 | Exercice | Thème | Niveau |
 |---|---|---|
-| 1 | Écrire une expression et la calculer | Facile |
-| 2 | Réduire une expression | Facile |
-| 3 | Développer avec la simple distributivité | Facile |
-| 4 | Factoriser et calculer astucieusement | Moyen |
-| 5 | Développer avec la double distributivité | Moyen |
-| 6 | Deux programmes de calcul et un tableur | Moyen |
-| 7 | Démontrer avec le calcul littéral | Difficile |
-| 8 | Le jardin et ses allées | Synthèse |
+| 1 | Réduire une expression | Facile |
+| 2 | Développer avec la simple distributivité | Facile |
+| 3 | Développer avec la double distributivité | Moyen |
+| 4 | Le jardin et ses allées | Synthèse |
 
 ::: rappel Les règles du cours utilisées
 - **Réduire** : on regroupe les termes de même nature, $5x - 2x = 3x$ ; dans un produit, $3x \times 4x = 12x^2$.
@@ -167,131 +132,9 @@
 - **Prouver** : un contre-exemple suffit pour montrer qu’une affirmation est fausse ; pour montrer qu’elle est vraie pour tous les nombres, on utilise le calcul littéral.
 :::
 
-L’ordre des opérations est rappelé dans la méthode des [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/), et le [formulaire de factorisation](/ressources-gratuites/formulaires/factorisation/) rassemble les formes à connaître. En 3e, les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) ajoutent les identités remarquables et l’équation produit nul.
+L’ordre des opérations est rappelé dans la méthode des [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/), et le [formulaire de factorisation](/ressources-gratuites/formulaires/factorisation/) rassemble les formes à connaître. En 3e, les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) ajoutent les identités remarquables et l’équation produit nul. La résolution d’équations et la mise en équation de problèmes sont travaillées dans les [exercices corrigés sur les équations de 4e](/ressources-gratuites/exercices-corriges/equations-4e/).
 
-## Exercice 1 : Écrire une expression et la calculer {Collège}
-
-*Expression littérale, substitution · Facile · 15 minutes*
-
-Dans cet exercice, $x$ désigne un nombre.
-
-1. Écrire avec $x$ : « le triple de $x$, diminué de $5$ », puis « le triple de la différence de $x$ et de $5$ ».
-2. Calculer $A = 3x - 5$ et $B = 3(x - 5)$ pour $x = 4$. Ces deux expressions sont-elles égales ?
-3. Calculer $C = 2x^2 - 3x + 1$ pour $x = -2$.
-4. Le rectangle ci-dessous a pour longueur $x + 3$ et pour largeur $x$, en cm. Exprimer son périmètre $P$ en fonction de $x$, sous forme réduite, puis calculer $P$ pour $x = 2{,}5$.
-
-[IMAGE_1]
-
-[CORRECTION]
-
-#### Question 1 : Traduire les phrases
-
-::: methode
-Pour traduire une phrase, on repère la **dernière** opération effectuée. « Le triple de $x$, diminué de $5$ » : on prend le triple, puis on retire $5$ ; la dernière opération est une soustraction. « Le triple de la différence » : on calcule d’abord la différence $x - 5$, puis on la multiplie par $3$ ; la dernière opération est une multiplication, et la différence se met entre parenthèses.
-:::
-
-::: etape Les deux écritures
-- Première phrase : $3 \times x - 5 = 3x - 5$.
-- Seconde phrase : $3 \times (x - 5) = 3(x - 5)$.
-:::
-
-::: resultat
-Première phrase : $3x - 5$. Seconde phrase : $3(x - 5)$.
-:::
-
-::: attention Erreur fréquente
-Écrire $3x - 5$ pour les deux phrases : sans parenthèses, seul $x$ est multiplié par $3$, pas la différence.
-:::
-
-#### Question 2 : Calculer A et B pour x = 4
-
-::: methode
-On remplace $x$ par $4$ partout, en rétablissant le signe $\times$ : $3x$ devient $3 \times 4$. Puis on respecte les priorités : parenthèses, puis multiplications, puis additions et soustractions.
-:::
-
-::: etape Les deux calculs
-$$
-\begin{aligned}
-A &= 3 \times 4 - 5 \\
-&= 12 - 5 = 7
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
-B &= 3 \times (4 - 5) \\
-&= 3 \times (-1) = -3
-\end{aligned}
-$$
-:::
-
-::: resultat
-Pour $x = 4$, $A = 7$ et $B = -3$ : les deux expressions ne sont pas égales. Une seule valeur qui donne deux résultats différents suffit à le prouver.
-:::
-
-::: attention Erreur fréquente
-Remplacer $3x$ par $34$ : $3x$ signifie $3 \times x$, donc $3 \times 4 = 12$.
-:::
-
-#### Question 3 : Calculer C pour x = −2
-
-::: methode
-On remplace $x$ par $(-2)$, **avec des parenthèses** : le carré porte sur $-2$ tout entier. On calcule d’abord le carré, puis les produits, puis la somme.
-:::
-
-::: etape Le calcul
-$$
-\begin{aligned}
-C &= 2 \times (-2)^2 - 3 \times (-2) + 1 \\
-&= 2 \times 4 + 6 + 1 \\
-&= 15
-\end{aligned}
-$$
-:::
-
-::: resultat
-Pour $x = -2$, $C = 15$.
-:::
-
-::: attention Erreur fréquente
-Écrire $-2^2 = -4$ : sans parenthèses, le carré ne porte que sur $2$. Ici, $(-2)^2 = (-2) \times (-2) = 4$. De même, $-3 \times (-2) = 6$ : le produit de deux nombres négatifs est positif.
-:::
-
-#### Question 4 : Le périmètre du rectangle
-
-::: methode
-Le périmètre est la somme des longueurs des quatre côtés : deux longueurs $x + 3$ et deux largeurs $x$. On écrit cette somme, puis on la réduit.
-:::
-
-[IMAGE_2]
-
-::: etape L’expression du périmètre
-$$
-\begin{aligned}
-P &= 2(x + 3) + 2x \\
-&= 2x + 6 + 2x \\
-&= 4x + 6
-\end{aligned}
-$$
-:::
-
-::: etape Pour x = 2,5
-$P = 4 \times 2{,}5 + 6 = 16$.
-
-Contrôle : la longueur vaut $5{,}5$ cm, la largeur $2{,}5$ cm, et $2 \times (5{,}5 + 2{,}5) = 16$.
-:::
-
-::: resultat
-$P = 4x + 6$ ; pour $x = 2{,}5$, le périmètre vaut $16$ cm.
-:::
-
-::: attention Erreur fréquente
-Écrire $2 \times x + 3 + 2 \times x = 4x + 3$ : sans parenthèses, le $3$ n’est compté qu’une fois, alors que le rectangle a deux longueurs.
-:::
-
-[FIN_CORRECTION]
-
-## Exercice 2 : Réduire une expression {Collège}
+## Exercice 1 : Réduire une expression {Collège}
 
 *Termes semblables, produits · Facile · 15 minutes*
 
@@ -385,7 +228,7 @@ Confondre $3x$, le triple de $x$, et $x^3$, le cube de $x$ : pour $x = 2$, $3x =
 Pour montrer qu’une égalité est fausse, il suffit de trouver **une** valeur de $x$ pour laquelle les deux membres ne sont pas égaux : c’est un contre-exemple.
 :::
 
-[IMAGE_3]
+[IMAGE_1]
 
 ::: etape Un contre-exemple
 Pour $x = 2$ : $3 \times 2 + 2 = 8$, mais $5 \times 2 = 10$, et $8 \neq 10$.
@@ -401,13 +244,13 @@ Tester seulement $x = 1$ : $3 + 2 = 5$ et $5 \times 1 = 5$. L’égalité est vr
 
 [FIN_CORRECTION]
 
-## Exercice 3 : Développer avec la simple distributivité {Collège}
+## Exercice 2 : Développer avec la simple distributivité {Collège}
 
 *Distributivité, signe moins devant une parenthèse · Facile · 20 minutes*
 
 Le grand rectangle ci-dessous a pour largeur $3$ et pour longueur $x + 4$.
 
-[IMAGE_4]
+[IMAGE_2]
 
 1. Écrire l’aire du grand rectangle de deux façons. Quelle égalité obtient-on ?
 2. Développer : $A = 5(2x - 3)$, $B = -4(x - 6)$, $C = x(x + 7)$ et $D = 2x(3x - 5)$.
@@ -421,7 +264,7 @@ Le grand rectangle ci-dessous a pour largeur $3$ et pour longueur $x + 4$.
 L’aire d’un rectangle est le produit de sa longueur par sa largeur. On peut la calculer d’un coup, ou additionner les aires des deux petits rectangles.
 :::
 
-[IMAGE_5]
+[IMAGE_3]
 
 ::: etape Les deux calculs
 D’un coup : $3 \times (x + 4) = 3(x + 4)$.
@@ -517,117 +360,15 @@ $E = -2x + 12$ et $F = x + 14$.
 
 [FIN_CORRECTION]
 
-## Exercice 4 : Factoriser et calculer astucieusement {Collège}
-
-*Facteur commun, calcul mental · Moyen · 20 minutes*
-
-1. Factoriser : $G = 6x + 18$, $H = 15x - 10$, $I = x^2 + 4x$, $J = 7x + 7$ et $K = 12x^2 - 8x$.
-2. Calculer sans calculatrice, en factorisant : $23 \times 46 + 23 \times 54$, puis $8{,}6 \times 27 - 8{,}6 \times 17$.
-3. Calculer sans calculatrice, en développant : $43 \times 101$, puis $26 \times 99$.
-
-[CORRECTION]
-
-#### Question 1 : Factoriser
-
-::: methode
-Factoriser, c’est le contraire de développer : on repère un facteur commun à tous les termes, on l’écrit devant une parenthèse, et on met dans la parenthèse ce qui reste. On vérifie en développant le résultat.
-:::
-
-[IMAGE_6]
-
-::: etape Les cinq factorisations
-- $G = 6 \times x + 6 \times 3 = 6(x + 3)$.
-- $H = 5 \times 3x - 5 \times 2 = 5(3x - 2)$.
-- $I = x \times x + x \times 4 = x(x + 4)$.
-- $J = 7 \times x + 7 \times 1 = 7(x + 1)$.
-- $K = 4x \times 3x - 4x \times 2$, soit $K = 4x(3x - 2)$.
-
-Vérification pour $K$ : $4x(3x - 2) = 12x^2 - 8x$.
-:::
-
-::: resultat
-$G = 6(x + 3)$ ; $H = 5(3x - 2)$ ; $I = x(x + 4)$ ; $J = 7(x + 1)$ ; $K = 4x(3x - 2)$.
-:::
-
-::: attention Erreur fréquente
-Écrire $J = 7x$ : quand on met en facteur le $7$ du terme $7$, il reste $1$, car $7 = 7 \times 1$. Autre piège : $K = 4(3x^2 - 2x)$ est juste mais incomplet, car $3x^2$ et $2x$ ont encore le facteur commun $x$.
-:::
-
-#### Question 2 : Calculer en factorisant
-
-::: methode
-Les deux produits ont un facteur commun : on le met en facteur, $ka + kb = k(a + b)$, pour faire apparaître un calcul simple.
-:::
-
-::: etape Les deux calculs
-$$
-\begin{aligned}
-23 \times 46 + 23 \times 54 &= 23 \times (46 + 54) \\
-&= 23 \times 100 \\
-&= 2\,300
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
-8{,}6 \times 27 - 8{,}6 \times 17 &= 8{,}6 \times (27 - 17) \\
-&= 8{,}6 \times 10 \\
-&= 86
-\end{aligned}
-$$
-:::
-
-::: resultat
-$23 \times 46 + 23 \times 54 = 2\,300$ et $8{,}6 \times 27 - 8{,}6 \times 17 = 86$.
-:::
-
-::: attention Erreur fréquente
-Calculer chaque produit séparément : c’est juste, mais long et source d’erreurs. Repérer le facteur commun transforme le calcul en une multiplication par $100$ ou par $10$.
-:::
-
-#### Question 3 : Calculer en développant
-
-::: methode
-On décompose $101 = 100 + 1$ et $99 = 100 - 1$, puis on développe : $k(a + b) = ka + kb$ et $k(a - b) = ka - kb$.
-:::
-
-::: etape Les deux calculs
-$$
-\begin{aligned}
-43 \times 101 &= 43 \times (100 + 1) \\
-&= 4\,300 + 43 \\
-&= 4\,343
-\end{aligned}
-$$
-
-$$
-\begin{aligned}
-26 \times 99 &= 26 \times (100 - 1) \\
-&= 2\,600 - 26 \\
-&= 2\,574
-\end{aligned}
-$$
-:::
-
-::: resultat
-$43 \times 101 = 4\,343$ et $26 \times 99 = 2\,574$.
-:::
-
-::: attention Erreur fréquente
-Écrire $26 \times 99 = 2\,600 - 1 = 2\,599$ : le $26$ multiplie aussi le $1$, donc on retire $26 \times 1 = 26$.
-:::
-
-[FIN_CORRECTION]
-
 [ABONNEMENT]
 
-## Exercice 5 : Développer avec la double distributivité {Collège}
+## Exercice 3 : Développer avec la double distributivité {Collège}
 
 *Produit de deux parenthèses, carré · Moyen · 25 minutes*
 
 Le grand rectangle ci-dessous a pour dimensions $x + 5$ et $x + 2$.
 
-[IMAGE_7]
+[IMAGE_4]
 
 1. Exprimer l’aire du grand rectangle de deux façons, et en déduire le développement de $(x + 5)(x + 2)$.
 2. Développer et réduire : $L = (x + 3)(x - 4)$, $M = (2x - 1)(3x + 5)$ et $N = (4 - x)(2x + 3)$.
@@ -642,7 +383,7 @@ Le grand rectangle ci-dessous a pour dimensions $x + 5$ et $x + 2$.
 D’un coup, l’aire vaut $(x + 5)(x + 2)$. En quatre morceaux, c’est la somme des aires des quatre petits rectangles : chaque morceau de la largeur multiplie chaque morceau de la hauteur.
 :::
 
-[IMAGE_8]
+[IMAGE_5]
 
 ::: etape Les quatre petits rectangles
 Leurs aires valent $x \times x = x^2$, $x \times 2 = 2x$, $5 \times x = 5x$ et $5 \times 2 = 10$.
@@ -752,252 +493,13 @@ Contrôler avec $x = 0$ : on ne teste alors que le nombre seul, ici $-5$, et pas
 
 [OUTIL]
 
-## Exercice 6 : Deux programmes de calcul et un tableur {Collège}
-
-*Programme de calcul, preuve, tableur · Moyen · 25 minutes*
-
-Voici deux programmes de calcul.
-
-[IMAGE_9]
-
-1. Appliquer les deux programmes au nombre $5$, puis au nombre $-2$.
-2. Que remarque-t-on ? Démontrer que c’est vrai pour tous les nombres.
-3. Quel nombre faut-il choisir au départ pour obtenir $50$ avec le programme A ?
-4. On programme le calcul A dans le tableur ci-dessous. Quelle formule peut-on saisir dans la cellule B2 avant de l’étirer vers le bas ?
-
-[IMAGE_10]
-
-[CORRECTION]
-
-#### Question 1 : Deux essais
-
-::: methode
-On applique les étapes dans l’ordre, en écrivant chaque résultat intermédiaire.
-:::
-
-::: etape Avec le nombre 5
-- Programme A : $5 \times 4 = 20$ ; $20 + 6 = 26$ ; $26 \div 2 = 13$ ; $13 - 5 = 8$.
-- Programme B : $5 + 3 = 8$.
-:::
-
-::: etape Avec le nombre −2
-- Programme A : $-2 \times 4 = -8$ ; $-8 + 6 = -2$ ; $-2 \div 2 = -1$ ; $-1 - (-2) = 1$.
-- Programme B : $-2 + 3 = 1$.
-:::
-
-::: resultat
-Avec $5$, les deux programmes donnent $8$ ; avec $-2$, ils donnent tous les deux $1$.
-:::
-
-::: attention Erreur fréquente
-Calculer $-1 - (-2) = -3$ : soustraire $-2$, c’est ajouter $2$, donc $-1 + 2 = 1$.
-:::
-
-#### Question 2 : Démontrer la remarque
-
-::: methode
-Deux exemples ne prouvent rien. Pour démontrer, on appelle $x$ le nombre choisi et on écrit le résultat de chaque étape en fonction de $x$, en réduisant à chaque fois.
-:::
-
-[IMAGE_11]
-
-::: etape Le programme A en fonction de x
-On obtient successivement $x$, $4x$, $4x + 6$, puis $(4x + 6) \div 2 = 2x + 3$, car on divise **chaque** terme par $2$, et enfin $2x + 3 - x = x + 3$.
-:::
-
-::: resultat
-Les deux programmes donnent toujours le même résultat : le programme A donne $x + 3$, exactement comme le programme B.
-:::
-
-::: attention Erreur fréquente
-Écrire $(4x + 6) \div 2 = 2x + 6$ : il faut diviser les deux termes par $2$, comme on multiplie les deux termes quand on développe.
-:::
-
-#### Question 3 : Obtenir 50
-
-::: methode
-Le programme A revient à ajouter $3$. Pour obtenir $50$, on cherche le nombre $x$ tel que $x + 3 = 50$ : on fait l’opération inverse.
-:::
-
-::: etape Le nombre de départ
-$x = 50 - 3 = 47$.
-
-Vérification avec le programme A : $47 \times 4 = 188$ ; $188 + 6 = 194$ ; $194 \div 2 = 97$ ; $97 - 47 = 50$.
-:::
-
-::: resultat
-Il faut choisir $47$.
-:::
-
-::: attention Erreur fréquente
-Répondre $53$ en ajoutant $3$ à $50$ : pour remonter le programme, on fait l’opération inverse, on soustrait $3$.
-:::
-
-#### Question 4 : La formule du tableur
-
-::: methode
-Dans le tableur, le nombre choisi est dans la cellule A2 : on écrit le programme en remplaçant $x$ par A2, avec `*` pour multiplier, `/` pour diviser, et des parenthèses pour respecter l’ordre des étapes.
-:::
-
-::: etape La formule
-Le programme A s’écrit $(4x + 6) \div 2 - x$, d’où la formule `=(4*A2+6)/2-A2`.
-
-D’après la question 2, la formule plus courte `=A2+3` donne les mêmes résultats.
-:::
-
-::: resultat
-On peut saisir `=(4*A2+6)/2-A2`, ou `=A2+3`. En étirant la formule, on obtient $1$, $3$, $8$ et $15$.
-:::
-
-::: attention Erreur fréquente
-Saisir `=4*A2+6/2-A2` sans parenthèses : le tableur ne divise que $6$ par $2$ et calcule $4x + 3 - x = 3x + 3$. Pour $5$, il afficherait $18$ au lieu de $8$.
-:::
-
-[FIN_CORRECTION]
-
-## Exercice 7 : Démontrer avec le calcul littéral {Collège}
-
-*Preuve, contre-exemple · Difficile · 25 minutes*
-
-Dans cet exercice, $n$ et $p$ désignent des nombres entiers.
-
-1. Montrer que la somme de cinq entiers consécutifs est toujours un multiple de $5$.
-2. Un nombre impair s’écrit $2n + 1$. Montrer que la somme de deux nombres impairs est toujours un nombre pair.
-3. Vrai ou faux ? « Pour tout nombre $x$, $2(x + 5) - 2x = 10$. »
-4. Vrai ou faux ? « Pour tout nombre $x$, $(x + 1)(x + 2) = x^2 + 2$. »
-5. Vrai ou faux ? « Le carré d’un nombre est toujours plus grand que ce nombre. »
-
-[CORRECTION]
-
-#### Question 1 : Cinq entiers consécutifs
-
-::: methode
-On écrit les cinq entiers avec une seule lettre : si le premier est $n$, les suivants sont $n + 1$, $n + 2$, $n + 3$ et $n + 4$. On additionne, on réduit, puis on met $5$ en facteur.
-:::
-
-::: etape La somme
-$$
-\begin{aligned}
-S &= n + (n + 1) + (n + 2) \\
-&\quad + (n + 3) + (n + 4) \\
-&= 5n + 10 \\
-&= 5(n + 2)
-\end{aligned}
-$$
-:::
-
-[IMAGE_12]
-
-::: resultat
-$S = 5(n + 2)$ : c’est $5$ fois un entier, donc un multiple de $5$. La somme vaut même $5$ fois l’entier du milieu, $n + 2$. Exemple : $7 + 8 + 9 + 10 + 11 = 45 = 5 \times 9$.
-:::
-
-::: attention Erreur fréquente
-Vérifier sur quelques exemples, comme $1 + 2 + 3 + 4 + 5 = 15$, puis conclure : des exemples, même nombreux, ne prouvent pas que c’est vrai pour **tous** les entiers.
-:::
-
-#### Question 2 : La somme de deux nombres impairs
-
-::: methode
-Deux nombres impairs **quelconques** s’écrivent $2n + 1$ et $2p + 1$, avec deux lettres différentes, car ils ne sont pas forcément égaux. On montre que leur somme s’écrit $2 \times$ un entier.
-:::
-
-::: etape La somme
-$$
-\begin{aligned}
-(2n + 1) + (2p + 1) &= 2n + 2p + 2 \\
-&= 2(n + p + 1)
-\end{aligned}
-$$
-:::
-
-[IMAGE_13]
-
-::: resultat
-La somme vaut $2(n + p + 1)$, le double d’un entier : elle est paire. Exemple : $9 + 7 = 16 = 2 \times 8$.
-:::
-
-::: attention Erreur fréquente
-Écrire les deux nombres $2n + 1$ et $2n + 1$ : on ne traite alors que la somme d’un nombre impair avec lui-même.
-:::
-
-#### Question 3 : 2(x + 5) − 2x = 10
-
-::: methode
-Pour montrer qu’une égalité est vraie pour **tout** nombre $x$, on transforme une écriture en l’autre par le calcul : des exemples ne suffisent pas.
-:::
-
-::: etape Le calcul
-$$
-\begin{aligned}
-2(x + 5) - 2x &= 2x + 10 - 2x \\
-&= 10
-\end{aligned}
-$$
-:::
-
-::: resultat
-Vrai : quel que soit le nombre $x$, l’expression vaut $10$.
-:::
-
-::: attention Erreur fréquente
-Conclure après avoir testé une ou deux valeurs : la preuve doit valoir pour tous les nombres, et c’est le calcul littéral qui la donne.
-:::
-
-#### Question 4 : (x + 1)(x + 2) = x² + 2
-
-::: methode
-Pour montrer qu’une égalité est fausse, un contre-exemple suffit : une valeur de $x$ pour laquelle les deux membres sont différents.
-:::
-
-::: etape Un contre-exemple, puis le bon développement
-Pour $x = 1$ : $(1 + 1)(1 + 2) = 2 \times 3 = 6$, mais $1^2 + 2 = 3$.
-
-$$
-\begin{aligned}
-(x + 1)(x + 2) &= x^2 + 2x + x + 2 \\
-&= x^2 + 3x + 2
-\end{aligned}
-$$
-:::
-
-::: resultat
-Faux : $(x + 1)(x + 2) = x^2 + 3x + 2$, et non $x^2 + 2$.
-:::
-
-::: attention Erreur fréquente
-Tester seulement $x = 0$ : $1 \times 2 = 2$ et $0^2 + 2 = 2$. L’égalité est vraie pour cette valeur, ce qui ne prouve rien : il faut chercher une autre valeur.
-:::
-
-#### Question 5 : Le carré d’un nombre
-
-::: methode
-Même démarche : on cherche un contre-exemple, en pensant aux nombres compris entre $0$ et $1$.
-:::
-
-::: etape Un contre-exemple
-Pour $x = 0{,}5$ : $0{,}5^2 = 0{,}25$, et $0{,}25 < 0{,}5$.
-
-Pour $x = 1$, le carré est même égal au nombre : $1^2 = 1$.
-:::
-
-::: resultat
-Faux : le carré d’un nombre compris entre $0$ et $1$ est plus petit que ce nombre.
-:::
-
-::: attention Erreur fréquente
-Ne tester que des entiers comme $2$, $3$ ou $10$ : l’affirmation semble vraie, mais les décimaux entre $0$ et $1$ la contredisent.
-:::
-
-[FIN_CORRECTION]
-
-## Exercice 8 : Le jardin et ses allées {Collège}
+## Exercice 4 : Le jardin et ses allées {Collège}
 
 *Aire, expression, développement, problème · Synthèse · 30 minutes*
 
 Un jardin carré a pour côté $x$ mètres, avec $x > 1$. Deux allées de $1$ m de large le traversent : l’une parallèle à un côté, l’autre perpendiculaire. Le reste du jardin est planté de fleurs.
 
-[IMAGE_14]
+[IMAGE_6]
 
 1. Montrer que l’aire des allées, en m², est égale à $2x - 1$.
 2. En déduire l’aire $\mathcal{F}$ de la partie fleurie en fonction de $x$, sous forme réduite.
@@ -1013,7 +515,7 @@ Un jardin carré a pour côté $x$ mètres, avec $x > 1$. Deux allées de $1$ m 
 Chaque allée est un rectangle de $x$ m sur $1$ m. Mais les deux allées se croisent : le carré du croisement appartient aux deux, et il ne faut le compter qu’une fois.
 :::
 
-[IMAGE_15]
+[IMAGE_7]
 
 ::: etape Le calcul
 Les deux allées : $x \times 1 + x \times 1 = 2x$.
@@ -1058,7 +560,7 @@ $\mathcal{F} = x^2 - 2x + 1$, en m².
 Les allées retirent $1$ m dans la largeur et $1$ m dans la hauteur : collées, les parties fleuries forment un carré de côté $x - 1$. Son aire est $(x - 1)(x - 1)$, que l’on développe avec la double distributivité.
 :::
 
-[IMAGE_16]
+[IMAGE_8]
 
 ::: etape Le développement
 $$

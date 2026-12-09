@@ -12,7 +12,8 @@
   "niveaux": ["Primaire", "Collège"],
   "ordre": 2,
   "publie": "2026-11-10",
-  "modifie": "2026-11-10",
+  "modifie": "2026-12-07",
+  "liees": ["exercices-corriges/fonctions-3e"],
   "motsCles": ["produit en croix", "règle de trois", "calculer un produit en croix", "quatrième proportionnelle", "tableau de proportionnalité", "proportionnalité", "coefficient de proportionnalité", "produit en croix exemple"],
   "figures": [
     { "nom": "produit_croix", "alt": "Tableau de proportionnalité : 3 kg coûtent 7,50 € et 5 kg coûtent x € ; les flèches du produit en croix relient 5 et 7,50, puis le résultat est divisé par 3, d’où x = 5 × 7,50 ÷ 3 = 12,50 €." },

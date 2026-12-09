@@ -6,7 +6,7 @@
 1. Recalcule chaque relation numérique écrite dans la page (égalités, « < »,
    « ⩽ », fractions, puissances) en nombres exacts.
 2. Refait chaque réponse par un calcul indépendant : division euclidienne,
-   diviseurs, critères de divisibilité, nombres premiers et crible,
+   diviseurs, critères de divisibilité, nombres premiers,
    décompositions en facteurs premiers, fractions irréductibles, plus grand
    diviseur commun, plus petit multiple commun, heures, paquets et prix.
 3. Contrôle les schémas sur leur source (figures/figures.py) : ce qu'ils
@@ -169,7 +169,7 @@ for seg in segments:
             continue
         nb_relations += 1
         ok(VERIF[op](a, b), f"relation fausse dans « {seg.strip()} » : {a} {op} {b}")
-ok(nb_relations >= 110, f"seulement {nb_relations} relations recalculées")
+ok(nb_relations >= 80, f"seulement {nb_relations} relations recalculées")
 
 # ---------------------------------------------------------------- 2. Chaque réponse, recalculée
 # Exercice 1
@@ -193,169 +193,73 @@ ok(all(f"${a}$" in fp and f"${b}$" in fp for a, b in paires) and fp.count("minim
    "Ex1 schéma : les paires")
 
 # Exercice 2
-NOMBRES2 = [2340, 4125, 7218, 1035]
-DIV2 = [2, 3, 5, 9, 10]
-ok(entiers(exo(2).split("[CORRECTION]")[0]) [:4] == NOMBRES2, "Ex2 : nombres du tableau")
-tab = resultat(2, 1)
-for n in NOMBRES2:
-    ligne = next((l for l in tab.splitlines() if l.startswith(f"| ${tex(n)}$")), "")
-    cellules = [c.strip() for c in ligne.split("|")[2:-1]]
-    ok(cellules == ["oui" if n % d == 0 else "non" for d in DIV2], f"Ex2 Q1 : ligne de {n} : {cellules}")
-    s = sum(map(int, str(n)))
-    ecrit(f"${tex(n)}$ : ${' + '.join(str(n))} = {s}$", question(2, 1), "Ex2 Q1 somme")
-    # le critère dit la même chose que la division
-    ok((s % 3 == 0) == (n % 3 == 0) and (s % 9 == 0) == (n % 9 == 0), f"Ex2 : critère pour {n}")
-ok(7218 == 7 * 999 + 2 * 99 + 1 * 9 + (7 + 2 + 1 + 8) and 18 % 9 == 0, "Ex2 schéma : 7 218 décomposé")
-ok("7 \\times 999 + 2 \\times 99 + 1 \\times 9" in FIG.somme_chiffres() and "7 + 2 + 1 + 8" in FIG.somme_chiffres(), "Ex2 schéma")
-c2 = [c for c in range(10) if int(f"4{c}8") % 9 == 0]
-ok(c2 == [6], f"Ex2 Q2 : chiffres possibles {c2}")
-ecrit("Le chiffre manquant est $6$ : le nombre est $468$", resultat(2, 2), "Ex2 Q2")
-ok(12 + 15 == 27 and 15 > 9, "Ex2 Q2 : erreur fréquente")
-c3 = [int(f"57{c}") for c in range(10) if int(f"57{c}") % 15 == 0]
-ok(c3 == [570], f"Ex2 Q3 : {c3}")
-ecrit("Un seul nombre convient : $570$", resultat(2, 3), "Ex2 Q3")
-ok(12 % 3 == 0 and 12 % 9 and all(n % 3 == 0 for n in range(0, 1000, 9)), "Ex2 Q4")
-ok(7218 % 10 == 8 and 7218 % 9 == 0, "Ex2 : erreur fréquente (7 218)")
-
-# Exercice 3
-ok(len(diviseurs(1)) == 1, "Ex3 Q1")
-for n, att in ((51, "$51 = 3 \\times 17$"), (91, "$91 = 7 \\times 13$"), (143, "$143 = 11 \\times 13$")):
-    ok(not est_premier(n) and att in resultat(3, 2), f"Ex3 Q2 : {n}")
-for n in (89, 97):
-    ok(est_premier(n) and all(n % p for p in (2, 3, 5, 7)) and 11 * 11 > n, f"Ex3 Q2 : {n} premier")
-ecrit("$89$ et $97$ sont premiers", resultat(3, 2), "Ex3 Q2")
-premiers60 = [n for n in range(1, FIG.CRIBLE_MAX + 1) if est_premier(n)]
-ok(entiers(resultat(3, 3).split(":")[1]) == premiers60, "Ex3 Q3 : liste des nombres premiers")
-ecrit(f"Il y a ${len(premiers60)}$ nombres premiers inférieurs à ${FIG.CRIBLE_MAX}$", resultat(3, 3), "Ex3 Q3")
-etape3 = question(3, 3)
-
-
-def ecartes_par(p):
-    """Les nombres que l'on écarte quand on passe à p : multiples de p non encore écartés."""
-    return [n for n in range(2 * p, FIG.CRIBLE_MAX + 1, p) if all(n % q for q in range(2, p))]
-
-
-ligne3 = next(l for l in etape3.splitlines() if l.startswith("- Multiples de $3$"))
-ok(entiers(ligne3)[1:] == ecartes_par(3), f"Ex3 Q3 : multiples de 3 écartés {entiers(ligne3)}")
-ligne5 = next(l for l in etape3.splitlines() if l.startswith("- Multiples de $5$"))
-ok(entiers(ligne5)[1:] == ecartes_par(5), f"Ex3 Q3 : multiples de 5 écartés {entiers(ligne5)}")
-ligne7 = next(l for l in etape3.splitlines() if l.startswith("- Multiple de $7$"))
-ok(entiers(ligne7)[1:] == ecartes_par(7) == [49], f"Ex3 Q3 : multiples de 7 écartés {entiers(ligne7)}")
-ok(11 * 11 > FIG.CRIBLE_MAX, "Ex3 Q3 : on s'arrête après 7")
-g_cor, g_enon = FIG.grille(True), FIG.grille(False)
-ok(g_cor.count("otGreen!22") == len(premiers60) and f"les {len(premiers60)} nombres premiers" in g_cor, "Ex3 schéma : crible")
-ok("otGreen" not in g_enon and g_enon.count("rectangle") == FIG.CRIBLE_MAX, "Ex3 schéma : grille vierge")
-ok(est_premier(2) and 2 % 2 == 0 and all(not est_premier(n) for n in range(4, 200, 2)), "Ex3 Q4")
-
-# Exercice 4
 DEC = {756: "2^2 \\times 3^3 \\times 7", 1650: "2 \\times 3 \\times 5^2 \\times 11", 2205: "3^2 \\times 5 \\times 7^2",
-       156: "2^2 \\times 3 \\times 13", 120: "2^3 \\times 3 \\times 5", 18: "2 \\times 3^2", 24: "2^3 \\times 3",
        336: "2^4 \\times 3 \\times 7", 216: "2^3 \\times 3^3"}
 for n, d in DEC.items():
     ok(dec_tex(n) == d, f"décomposition de {n} : {dec_tex(n)} au lieu de {d}")
     ok(f"{tex(n)} = {d}" in CORPS or f"{tex(n)} &= " in CORPS, f"décomposition de {n} absente de la page")
 chaine = FIG.chaine(FIG.ARBRE_N)
-ok(chaine == [(756, 2, 378), (378, 2, 189), (189, 3, 63), (63, 3, 21), (21, 3, 7)], f"Ex4 : chaîne {chaine}")
-ecrit(", puis ".join(f"${n} = {p} \\times {q}$" for n, p, q in chaine), question(4, 1), "Ex4 Q1 étape")
-ecrit("756 = 2^{2} \\times 3^{3} \\times 7", FIG.arbre(True), "Ex4 schéma corrigé")
-ok(FIG.arbre(False).count("dashed") == 2 * (len(chaine) - 1), "Ex4 schéma énoncé : cases vides")
+ok(chaine == [(756, 2, 378), (378, 2, 189), (189, 3, 63), (63, 3, 21), (21, 3, 7)], f"Ex2 : chaîne {chaine}")
+ecrit(", puis ".join(f"${n} = {p} \\times {q}$" for n, p, q in chaine), question(2, 1), "Ex2 Q1 étape")
+ecrit("756 = 2^{2} \\times 3^{3} \\times 7", FIG.arbre(True), "Ex2 schéma corrigé")
+ok(FIG.arbre(False).count("dashed") == 2 * (len(chaine) - 1), "Ex2 schéma énoncé : cases vides")
 ech = FIG.echelle()
 n, suite = 1650, []
 while n > 1:
     p = min(decomp(n))
     suite.append((n, p))
     n //= p
-ok([p for _, p in suite] == [2, 3, 5, 5, 11], f"Ex4 Q2 : diviseurs successifs {suite}")
+ok([p for _, p in suite] == [2, 3, 5, 5, 11], f"Ex2 Q2 : diviseurs successifs {suite}")
 for n, p in suite:
-    ecrit(f"{tex(n)} \\div {p} = {tex(n // p)}", ech, "Ex4 schéma 1 650")
-ok(825 % 3 == 0 and 8 + 2 + 5 == 15 and 2 * 25 * 11 == 550, "Ex4 Q2 étapes")
+    ecrit(f"{tex(n)} \\div {p} = {tex(n // p)}", ech, "Ex2 schéma 1 650")
+ok(825 % 3 == 0 and 8 + 2 + 5 == 15 and 2 * 25 * 11 == 550, "Ex2 Q2 étapes")
 for n, p in ((2205, 5), (441, 3), (147, 3), (49, 7)):
-    ecrit(f"${tex(n)} = {p} \\times {n // p}$", question(4, 3), f"Ex4 Q3 : {n}")
-ok(441 == 21 ** 2, "Ex4 Q3 : 441 = 21²")
+    ecrit(f"${tex(n)} = {p} \\times {n // p}$", question(2, 3), f"Ex2 Q3 : {n}")
+ok(441 == 21 ** 2, "Ex2 Q3 : 441 = 21²")
 for d, oui in ((12, True), (27, True), (49, False)):
-    ok((756 % d == 0) == oui and all(decomp(756).get(p, 0) >= k for p, k in decomp(d).items()) == oui, f"Ex4 Q4 : {d}")
-ecrit("$756 = 12 \\times 63$", question(4, 4), "Ex4 Q4")
-ecrit("$756 = 27 \\times 28$", question(4, 4), "Ex4 Q4")
+    ok((756 % d == 0) == oui and all(decomp(756).get(p, 0) >= k for p, k in decomp(d).items()) == oui, f"Ex2 Q4 : {d}")
+ecrit("$756 = 12 \\times 63$", question(2, 4), "Ex2 Q4")
+ecrit("$756 = 27 \\times 28$", question(2, 4), "Ex2 Q4")
 
-# Exercice 5
+# Exercice 3
 for a, b in ((756, 1650), (2205, 756), (143, 91)):
     g = gcd(a, b)
-    ok(gcd(a // g, b // g) == 1, f"Ex5 : {a}/{b}")
-    ok(f"\\dfrac{{{tex(a)}}}{{{tex(b)}}} = \\dfrac{{{a // g}}}{{{b // g}}}" in CORPS, f"Ex5 : {a}/{b} = {a // g}/{b // g} absent")
-ok(gcd(756, 1650) == 2 * 3 and gcd(2205, 756) == 3 ** 2 * 7 == 63, "Ex5 : facteurs communs")
-ok(gcd(89, 97) == 1, "Ex5 Q3 : 89/97")
-ok(gcd(378, 825) == 3, "Ex5 Q1 : erreur fréquente (378/825 se simplifie encore par 3)")
-ok(decomp(2205)[3] == 2 < decomp(756)[3], "Ex5 Q2 : erreur fréquente (3² et non 3³)")
+    ok(gcd(a // g, b // g) == 1, f"Ex3 : {a}/{b}")
+    ok(f"\\dfrac{{{tex(a)}}}{{{tex(b)}}} = \\dfrac{{{a // g}}}{{{b // g}}}" in CORPS, f"Ex3 : {a}/{b} = {a // g}/{b // g} absent")
+ok(gcd(756, 1650) == 2 * 3 and gcd(2205, 756) == 3 ** 2 * 7 == 63, "Ex3 : facteurs communs")
+ok(gcd(89, 97) == 1, "Ex3 Q3 : 89/97")
+# 89 et 97 premiers : ni 2, ni 3, ni 5, ni 7 ne les divise, et 11² = 121 dépasse 97 (phrase du corrigé)
+ok(all(x % p for x in (89, 97) for p in (2, 3, 5, 7)) and 11 ** 2 == 121 > 97 and est_premier(89) and est_premier(97), "Ex3 Q3 : 89 et 97 premiers")
+ecrit("(ni $2$, ni $3$, ni $5$, ni $7$ ne les divise, et $11^2 = 121$ dépasse $97$)", question(3, 3), "Ex3 Q3 : justification")
+ok(gcd(378, 825) == 3, "Ex3 Q1 : erreur fréquente (378/825 se simplifie encore par 3)")
+ok(decomp(2205)[3] == 2 < decomp(756)[3], "Ex3 Q2 : erreur fréquente (3² et non 3³)")
 fb = FIG.facteurs_barres()
 ok(fb.count("circle (0.2)") == 2 * sum(min(decomp(756).get(p, 0), decomp(1650).get(p, 0)) for p in decomp(756)),
-   "Ex5 schéma : facteurs entourés")
-ok("\\dfrac{126}{275}" in fb and "= 6" in fb, "Ex5 schéma : résultat")
+   "Ex3 schéma : facteurs entourés")
+ok("\\dfrac{126}{275}" in fb and "= 6" in fb, "Ex3 schéma : résultat")
 
-# Exercice 6
-A6, B6 = FIG.MACARONS
-ok((A6, B6) == (156, 120) and "$156$ macarons au chocolat et $120$ macarons à la framboise" in exo(6), "Ex6 énoncé")
-ok(A6 % 8 and B6 % 8 == 0 and F(A6, 8) == F(39, 2), "Ex6 Q1")
-ok(A6 % 6 == 0 and B6 % 6 == 0 and (A6 // 6, B6 // 6) == (26, 20), "Ex6 Q2")
-ecrit("$6$ boîtes, chacune avec $26$ macarons au chocolat et $20$ macarons à la framboise", resultat(6, 2), "Ex6 Q2")
-g6 = gcd(A6, B6)
-ecrit(f"au plus ${g6}$ boîtes, chacune avec ${A6 // g6}$ macarons au chocolat et ${B6 // g6}$ macarons à la framboise",
-      resultat(6, 4), "Ex6 Q4")
-ok(A6 % 24 and 24 == 2 ** 3 * 3, "Ex6 Q4 : erreur fréquente (24 ne divise pas 156)")
-bx = FIG.boites()
-ok(bx.count("circle (0.1)") == A6 + B6 and bx.count("rounded corners=3pt") == g6, "Ex6 schéma : 12 boîtes, 276 macarons")
-ok(f"{g6} boîtes, chacune avec\\\\{A6 // g6} macarons au chocolat et {B6 // g6} à la framboise" in bx, "Ex6 schéma : légende")
-me = FIG.macarons_enonce()
-ok("\\times\\,156" in me and "\\times\\,120" in me and me.count("circle (0.36)") == 2, "Ex6 schéma énoncé")
-
-# Exercice 7
-a7, b7 = FIG.PHARES
-m7 = lcm(a7, b7)
-ok((a7, b7, m7) == (18, 24, 72), "Ex7 : 18, 24, 72")
-q1 = question(7, 1)
-l18 = next(l for l in q1.splitlines() if l.startswith("- Multiples de $18$"))
-l24 = next(l for l in q1.splitlines() if l.startswith("- Multiples de $24$"))
-ok(entiers(l18)[1:] == list(range(0, 151, 18)), f"Ex7 Q1 : multiples de 18 {entiers(l18)}")
-ok(entiers(l24)[1:] == list(range(0, 151, 24)), f"Ex7 Q1 : multiples de 24 {entiers(l24)}")
-communs7 = sorted(set(range(0, 151, 18)) & set(range(0, 151, 24)))
-ok(entiers(resultat(7, 1)) == communs7 == [0, 72, 144], f"Ex7 Q1 : multiples communs {communs7}")
-ok(diviseurs(18) == [1, 2, 3, 6, 9, 18] and entiers(question(7, 1).split("Erreur fréquente")[1])[1:7] == [1, 2, 3, 6, 9, 18],
-   "Ex7 Q1 : erreur fréquente (diviseurs de 18)")
-h, mn, s = 21, m7 // 60, m7 % 60
-ecrit(f"${h}$ h ${mn:02d}$ min ${s}$ s", resultat(7, 2), "Ex7 Q2")
-ok(m7 == 60 + 12 and 18 * 24 == 432 and 432 % m7 == 0 and 432 > m7, "Ex7 Q2")
-ok(gcd(18, 24) == 6 and 2 ** 3 * 3 ** 2 == m7, "Ex7 Q3")
-duree = 30 * 60
-ok(duree % m7 == 0 and duree // m7 == 25 and len(range(0, duree + 1, m7)) == 26, "Ex7 Q4")
-ecrit("ensemble $26$ fois", resultat(7, 4), "Ex7 Q4")
-fr = FIG.frise()
-ok(fr.count("circle (2.2pt)") == len(range(0, FIG.FRISE_MAX + 1, 18)) + len(range(0, FIG.FRISE_MAX + 1, 24)), "Ex7 schéma : points")
-ok(fr.count("otGreen!18") == len(communs7) and f"toutes les {m7} s" in fr, "Ex7 schéma : coïncidences")
-ok(FIG.FRISE_MAX == 150 and "jusqu’à $150$" in exo(7), "Ex7 : frise jusqu'à 150")
-ph = FIG.phares_enonce()
-ok("toutes les $18$ s" in ph and "toutes les $24$ s" in ph, "Ex7 schéma énoncé")
-
-# Exercice 8
+# Exercice 4
 L8, H8 = FIG.PIECE
-ok((L8, H8) == (336, 216) and "$3{,}36$ m sur $2{,}16$ m" in exo(8), "Ex8 : dimensions")
-ok(L8 % 16 == 0 and H8 % 16 and F(H8, 16) == F(27, 2), "Ex8 Q1")
-ok(L8 % 12 == 0 and H8 % 12 == 0 and (L8 // 12) * (H8 // 12) == 504, "Ex8 Q2")
-ecrit("il faut $504$ dalles", resultat(8, 2), "Ex8 Q2")
-ok(F(L8 * H8, 256) == F(567, 2), "Ex8 Q2 : erreur fréquente (283,5)")
+ok((L8, H8) == (336, 216) and "$3{,}36$ m sur $2{,}16$ m" in exo(4), "Ex4 : dimensions")
+ok(L8 % 16 == 0 and H8 % 16 and F(H8, 16) == F(27, 2), "Ex4 Q1")
+ok(L8 % 12 == 0 and H8 % 12 == 0 and (L8 // 12) * (H8 // 12) == 504, "Ex4 Q2")
+ecrit("il faut $504$ dalles", resultat(4, 2), "Ex4 Q2")
+ok(F(L8 * H8, 256) == F(567, 2), "Ex4 Q2 : erreur fréquente (283,5)")
 g8 = gcd(L8, H8)
 n8 = (L8 // g8) * (H8 // g8)
-ok((g8, L8 // g8, H8 // g8, n8) == (24, 14, 9, 126), "Ex8 Q4")
-ecrit(f"Le côté le plus grand possible est ${g8}$ cm, et il faut ${n8}$ dalles", resultat(8, 4), "Ex8 Q4")
+ok((g8, L8 // g8, H8 // g8, n8) == (24, 14, 9, 126), "Ex4 Q4")
+ecrit(f"Le côté le plus grand possible est ${g8}$ cm, et il faut ${n8}$ dalles", resultat(4, 4), "Ex4 Q4")
 for x in (2 ** 4 * 3 ** 3, 2 ** 4 * 3):
-    ok(L8 % x or H8 % x, f"Ex8 Q4 : erreur fréquente ({x} ne divise pas les deux)")
+    ok(L8 % x or H8 % x, f"Ex4 Q4 : erreur fréquente ({x} ne divise pas les deux)")
 paquets = -(-n8 // 10)
 prix = paquets * F("32.90")
-ok((paquets, prix, paquets * 10 - n8) == (13, F("427.70"), 4), "Ex8 Q5")
-ecrit("Le carrelage coûte $427{,}70$ €, pour $13$ paquets ; il restera $4$ dalles", resultat(8, 5), "Ex8 Q5")
+ok((paquets, prix, paquets * 10 - n8) == (13, F("427.70"), 4), "Ex4 Q5")
+ecrit("Le carrelage coûte $427{,}70$ €, pour $13$ paquets ; il restera $4$ dalles", resultat(4, 5), "Ex4 Q5")
 pc, pe = FIG.piece(True), FIG.piece(False)
-ok(pc.count("otNavy!45") == (L8 // g8 + 1) + (H8 // g8 + 1), "Ex8 schéma : quadrillage")
-ok(f"{L8 // g8} dalles" in pc and f"{H8 // g8} dalles" in pc and f"${g8}$ cm" in pc, "Ex8 schéma : cotes")
-ok("$3{,}36$ m" in pe and "$2{,}16$ m" in pe and "otNavy!45" not in pe, "Ex8 schéma énoncé : sans la réponse")
-ok(abs(L8 * FIG.ECH / (H8 * FIG.ECH) - L8 / H8) < 1e-12, "Ex8 schéma : à l'échelle")
+ok(pc.count("otNavy!45") == (L8 // g8 + 1) + (H8 // g8 + 1), "Ex4 schéma : quadrillage")
+ok(f"{L8 // g8} dalles" in pc and f"{H8 // g8} dalles" in pc and f"${g8}$ cm" in pc, "Ex4 schéma : cotes")
+ok("$3{,}36$ m" in pe and "$2{,}16$ m" in pe and "otNavy!45" not in pe, "Ex4 schéma énoncé : sans la réponse")
+ok(abs(L8 * FIG.ECH / (H8 * FIG.ECH) - L8 / H8) < 1e-12, "Ex4 schéma : à l'échelle")
 
 # FAQ : exemples justes et différents des exercices
 faq = " ".join(r for _, r in INFO["faq"])
@@ -536,13 +440,13 @@ for f in figs:
 pngs = {p.stem for p in (ICI / "figures" / "images").glob("*.png")}
 ok(pngs == {f["nom"] for f in figs}, f"images en trop : {pngs - {f['nom'] for f in figs}}")
 ok("sweelco" not in TEXTE.lower(), "nom interdit")
-ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 8, "8 exercices")
-ok(re.search(r"## Exercice 8 : Type brevet – .*\n\n\*[^*]*· Type brevet ·", CORPS) is not None, "le dernier exercice doit être type brevet")
+ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 4, "4 exercices")
+ok(re.search(r"## Exercice 4 : Type brevet – .*\n\n\*[^*]*· Type brevet ·", CORPS) is not None, "le dernier exercice doit être type brevet")
 ok(CORPS.count("Type brevet") == 3, "« Type brevet » : titre, niveau, tableau")
 niveaux = re.findall(r"^\| (\d) \| [^|]+ \| ([^|]+) \|$", CORPS, re.M)
 for k, niv in niveaux:
     ok(re.search(rf"## Exercice {k} :.*\n\n\*[^*]*· {niv.strip()} ·", CORPS) is not None, f"Ex{k} : niveau du tableau ≠ niveau de l'exercice")
-ok(len(niveaux) == 8, "tableau des exercices")
+ok(len(niveaux) == 4, "tableau des exercices")
 nq = 0
 for bloc in CORPS.split("[CORRECTION]")[1:]:
     corr = bloc.split("[FIN_CORRECTION]")[0]
@@ -559,7 +463,8 @@ for i in range(1, len(exos), 2):
     corrigees = len(re.findall(r"^#### Question ", txt, re.M))
     ok(posees == corrigees, f"Ex{k} : {posees} questions posées, {corrigees} corrigées")
 ok(CORPS.count("[ABONNEMENT]") == 1 and CORPS.count("[OUTIL]") == 1, "marqueurs ABONNEMENT / OUTIL")
-ok(CORPS.index("[OUTIL]") > CORPS.index("## Exercice 6") and CORPS.index("[OUTIL]") < CORPS.index("## Exercice 7"), "outil après l'exercice 6")
+ok(CORPS.index("## Exercice 2") < CORPS.index("[ABONNEMENT]") < CORPS.index("## Exercice 3"), "abonnement après l’exercice 2")
+ok(CORPS.index("## Exercice 3") < CORPS.index("[OUTIL]") < CORPS.index("## Exercice 4"), "outil après l’exercice 3")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):

@@ -12,12 +12,12 @@
   "niveaux": ["Lycée", "Supérieur"],
   "ordre": 16,
   "publie": "2026-11-09",
-  "modifie": "2026-11-09",
+  "modifie": "2026-12-07",
   "motsCles": ["tableau des dérivées", "dérivées usuelles", "formules de dérivation", "dérivée d'un quotient", "dérivée d'un produit", "dérivée de racine de x", "équation de la tangente", "dérivée fonction composée"],
   "figures": [
     { "nom": "tangente", "alt": "Courbe d’une fonction f et sa tangente T au point A d’abscisse a : quand on avance de 1 sur la tangente, on monte de f′(a), le coefficient directeur." }
   ],
-  "liees": ["physique-chimie/formules-de-mecanique"],
+  "liees": ["exercices-corriges/exponentielle-terminale", "physique-chimie/formules-de-mecanique"],
   "chapitresLies": [
     "premiere/derivation-variations-et-courbes-representatives",
     "terminale/derivation-et-convexite"

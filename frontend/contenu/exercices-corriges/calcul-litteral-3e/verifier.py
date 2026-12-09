@@ -68,110 +68,62 @@ def solutions(equation, attendues, quoi):
 
 
 # ---------- Exercice 1 ----------
-A1 = x * (x + 4) - 4
-ok(sp.expand(A1 - (x**2 + 4 * x - 4)) == 0, "ex1 aire")
-ecrit(r"\mathcal{A} = x^2 + 4x - 4", "ex1 aire")
-P1 = (x + 4) + (x - 2) + 2 + 2 + (x + 2) + x
-ok(sp.expand(P1 - (4 * x + 8)) == 0, "ex1 périmètre (six côtés)")
-ok(sp.expand(2 * (x + 4) + 2 * x - P1) == 0, "ex1 même périmètre que le rectangle")
-ecrit("P = 4x + 8", "ex1 périmètre")
-ok(A1.subs(x, 5) == 41 and P1.subs(x, 5) == 28, "ex1 x = 5")
-ok(9 * 5 - 4 == 41, "ex1 contrôle 45 − 4")
-ecrit(r"\mathcal{A} = 41", "ex1 aire 41")
-ecrit("$P = 28$", "ex1 périmètre 28")
-ok(sp.solve(sp.Eq(P1, 50), x) == [sp.Rational(21, 2)], "ex1 P = 50")
-ecrit("x &= 10{,}5", "ex1 x = 10,5")
+developpe("(x + 5)**2", "x^2 + 10x + 25", "ex1 J")
+developpe("(3*x - 2)**2", "9x^2 - 12x + 4", "ex1 K")
+developpe("(2*x + 7)*(2*x - 7)", "4x^2 - 49", "ex1 L")
+developpe("(x - 4)**2", "x^2 - 8x + 16", "ex1 M identité")
+developpe("(x - 4)**2 - (x + 1)*(x - 1)", "-8x + 17", "ex1 M")
+ok(101**2 == 10201 and 99**2 == 9801 and 49 * 51 == 2499, "ex1 calcul mental")
+for t in ("10\\,201", "9\\,801", "2\\,499", "10\\,001"):
+    ecrit(t, "ex1 calcul mental")
 
 # ---------- Exercice 2 ----------
-developpe("4*(3*x - 2)", "12x - 8", "ex2 A")
-developpe("-3*(2*x - 5)", "-6x + 15", "ex2 B")
-developpe("x*(2*x + 7)", "2x^2 + 7x", "ex2 C")
-developpe("7*x - (2*x - 9)", "5x + 9", "ex2 D")
-developpe("2*(x + 4) - 5*(x - 1)", "-3x + 13", "ex2 E")
-E2 = 2 * (x + 4) - 5 * (x - 1)
-ok(E2.subs(x, -2) == 19 and (-3 * x + 13).subs(x, -2) == 19, "ex2 contrôle x = −2")
-ecrit("4 + 15 = 19", "ex2 contrôle")
-ecrit("6 + 13 = 19", "ex2 contrôle")
+factorise("6*x + 15", "3(2x + 5)", "ex2 N")
+factorise("x**2 - 7*x", "x(x - 7)", "ex2 P")
+factorise("10*x**2 + 4*x", "2x(5x + 2)", "ex2 Q")
+factorise("(x + 2)*(3*x - 1) + (x + 2)*(x + 6)", "(x + 2)(4x + 5)", "ex2 R")
+factorise("(2*x - 3)**2 - (2*x - 3)*(x + 1)", "(2x - 3)(x - 4)", "ex2 S")
+factorise("x**2 - 49", "(x - 7)(x + 7)", "ex2 T")
+factorise("9*x**2 - 25", "(3x - 5)(3x + 5)", "ex2 U")
+factorise("(x + 1)**2 - 16", "(x - 3)(x + 5)", "ex2 V")
+developpe("(2*x - 3)**2 - (2*x - 3)*(x + 1)", "2x^2 - 11x + 12", "ex2 vérification S")
+ok(sp.factor(lx("2x^2 - 11x + 12")) == sp.factor((2 * x - 3) * (x - 4)), "ex2 S factorisation complète")
+ok(sp.factor(10 * x**2 + 4 * x) == 2 * x * (5 * x + 2), "ex2 Q plus grand facteur commun")
 
 # ---------- Exercice 3 ----------
-developpe("(x + 3)*(x + 5)", "x^2 + 8x + 15", "ex3 F")
-developpe("(2*x - 1)*(x + 4)", "2x^2 + 7x - 4", "ex3 G")
-developpe("(3 - x)*(2*x + 1)", "-2x^2 + 5x + 3", "ex3 H")
-developpe("(x + 2)*(x - 6)", "x^2 - 4x - 12", "ex3 I premier produit")
-developpe("(x - 3)*(x + 1)", "x^2 - 2x - 3", "ex3 I second produit")
-developpe("(x + 2)*(x - 6) - (x - 3)*(x + 1)", "-2x - 9", "ex3 I")
-ok(sp.expand((x**2 - 4 * x - 12) - x**2 - 2 * x - 3) == -6 * x - 15, "ex3 erreur fréquente −6x − 15")
-ecrit("-6x - 15", "ex3 erreur fréquente")
-
-# ---------- Exercice 4 ----------
-developpe("(x + 5)**2", "x^2 + 10x + 25", "ex4 J")
-developpe("(3*x - 2)**2", "9x^2 - 12x + 4", "ex4 K")
-developpe("(2*x + 7)*(2*x - 7)", "4x^2 - 49", "ex4 L")
-developpe("(x - 4)**2", "x^2 - 8x + 16", "ex4 M identité")
-developpe("(x - 4)**2 - (x + 1)*(x - 1)", "-8x + 17", "ex4 M")
-ok(101**2 == 10201 and 99**2 == 9801 and 49 * 51 == 2499, "ex4 calcul mental")
-for t in ("10\\,201", "9\\,801", "2\\,499", "10\\,001"):
-    ecrit(t, "ex4 calcul mental")
-
-# ---------- Exercice 5 ----------
-factorise("6*x + 15", "3(2x + 5)", "ex5 N")
-factorise("x**2 - 7*x", "x(x - 7)", "ex5 P")
-factorise("10*x**2 + 4*x", "2x(5x + 2)", "ex5 Q")
-factorise("(x + 2)*(3*x - 1) + (x + 2)*(x + 6)", "(x + 2)(4x + 5)", "ex5 R")
-factorise("(2*x - 3)**2 - (2*x - 3)*(x + 1)", "(2x - 3)(x - 4)", "ex5 S")
-factorise("x**2 - 49", "(x - 7)(x + 7)", "ex5 T")
-factorise("9*x**2 - 25", "(3x - 5)(3x + 5)", "ex5 U")
-factorise("(x + 1)**2 - 16", "(x - 3)(x + 5)", "ex5 V")
-developpe("(2*x - 3)**2 - (2*x - 3)*(x + 1)", "2x^2 - 11x + 12", "ex5 vérification S")
-ok(sp.factor(lx("2x^2 - 11x + 12")) == sp.factor((2 * x - 3) * (x - 4)), "ex5 S factorisation complète")
-ok(sp.factor(10 * x**2 + 4 * x) == 2 * x * (5 * x + 2), "ex5 Q plus grand facteur commun")
-
-# ---------- Exercice 6 ----------
-solutions("(x - 3)(2x + 5) = 0", [3, "-5/2"], "ex6 1")
-ecrit("-2{,}5", "ex6 1")
-solutions("x(4x - 1) = 0", [0, "1/4"], "ex6 2")
-ecrit("0{,}25", "ex6 2")
-solutions("x^2 - 36 = 0", [6, -6], "ex6 3")
-solutions("(2x + 1)^2 - 9 = 0", [1, -2], "ex6 4")
-factorise("(2*x + 1)**2 - 9", "(2x - 2)(2x + 4)", "ex6 4 factorisation")
-developpe("(2*x + 1)**2 - 9", "4x^2 + 4x - 8", "ex6 4 erreur fréquente (forme développée)")
-solutions("3x^2 = 5x", [0, "5/3"], "ex6 5")
+solutions("(x - 3)(2x + 5) = 0", [3, "-5/2"], "ex3 1")
+ecrit("-2{,}5", "ex3 1")
+solutions("x(4x - 1) = 0", [0, "1/4"], "ex3 2")
+ecrit("0{,}25", "ex3 2")
+solutions("x^2 - 36 = 0", [6, -6], "ex3 3")
+solutions("(2x + 1)^2 - 9 = 0", [1, -2], "ex3 4")
+factorise("(2*x + 1)**2 - 9", "(2x - 2)(2x + 4)", "ex3 4 factorisation")
+developpe("(2*x + 1)**2 - 9", "4x^2 + 4x - 8", "ex3 4 erreur fréquente (forme développée)")
+solutions("3x^2 = 5x", [0, "5/3"], "ex3 5")
 # courbe : extremum et valeurs aux bords du dessin
 f6 = (x - 3) * (2 * x + 5)
-ok(f6.subs(x, sp.Rational(1, 4)) == sp.Rational(-121, 8) and -16.5 < -121 / 8, "ex6 figure : minimum dans le cadre")
-ok(max(f6.subs(x, -3.5), f6.subs(x, 4)) < 14.5, "ex6 figure : bords dans le cadre")
+ok(f6.subs(x, sp.Rational(1, 4)) == sp.Rational(-121, 8) and -16.5 < -121 / 8, "ex3 figure : minimum dans le cadre")
+ok(max(f6.subs(x, -3.5), f6.subs(x, 4)) < 14.5, "ex3 figure : bords dans le cadre")
 
-# ---------- Exercice 7 ----------
+# ---------- Exercice 4 ----------
 def programme(v):
     return (v + 4) * v + 4
 
 
-ok(programme(3) == 25 and programme(-5) == 9, "ex7 programme 3 et −5")
-ok(sp.expand(programme(x) - (x + 2) ** 2) == 0, "ex7 démonstration")
-ecrit("x(x + 4) + 4 = x^2 + 4x + 4", "ex7 démonstration")
-ok(sp.solve(sp.Eq(programme(x), 0), x) == [-2], "ex7 obtenir 0")
-ok(sorted(sp.solve(sp.Eq(programme(x), 49), x)) == [-9, 5], "ex7 obtenir 49")
-factorise("(x + 2)**2 - 49", "(x - 5)(x + 9)", "ex7 factorisation")
-ok(programme(5) == 49 and programme(-9) == 49, "ex7 vérifications")
-ok(7 * 7 + 4 == 53, "ex7 erreur fréquente 53")
+ok(programme(3) == 25 and programme(-5) == 9, "ex4 programme 3 et −5")
+ok(sp.expand(programme(x) - (x + 2) ** 2) == 0, "ex4 démonstration")
+ecrit("x(x + 4) + 4 = x^2 + 4x + 4", "ex4 démonstration")
+ok(sp.solve(sp.Eq(programme(x), 0), x) == [-2], "ex4 obtenir 0")
+ok(sorted(sp.solve(sp.Eq(programme(x), 49), x)) == [-9, 5], "ex4 obtenir 49")
+factorise("(x + 2)**2 - 49", "(x - 5)(x + 9)", "ex4 factorisation")
+ok(programme(5) == 49 and programme(-9) == 49, "ex4 vérifications")
+ok(7 * 7 + 4 == 53, "ex4 erreur fréquente 53")
 # formules du tableur : =(A2+4)*A2+4 et =(A2+2)^2 ; l'erreur =A2+4*A2+4 donne 5x + 4
 for v in (-5, -2, 0, 3, 7, 11):
-    ok((v + 4) * v + 4 == (v + 2) ** 2, f"ex7 tableur v = {v}")
-ok(sp.expand(x + 4 * x + 4) == 5 * x + 4, "ex7 erreur du tableur")
+    ok((v + 4) * v + 4 == (v + 2) ** 2, f"ex4 tableur v = {v}")
+ok(sp.expand(x + 4 * x + 4) == 5 * x + 4, "ex4 erreur du tableur")
 for t in ("=(A2+4)*A2+4", "=(A2+2)^2", "=A2+4*A2+4"):
-    ecrit(t, "ex7 tableur")
-
-# ---------- Exercice 8 ----------
-ok(sp.expand(n + (n + 1) + (n + 2) - 3 * (n + 1)) == 0, "ex8 trois consécutifs")
-ok(7 + 8 + 9 == 24 == 3 * 8, "ex8 exemple 24")
-ok(8**2 - 7**2 == 15 == 7 + 8 and 13**2 - 12**2 == 25 == 12 + 13, "ex8 exemples carrés")
-ok(sp.expand((n + 1) ** 2 - n**2 - (n + (n + 1))) == 0, "ex8 différence des carrés")
-ok(sp.expand((2 * n - 1) * (2 * n + 1) + 1 - (2 * n) ** 2) == 0, "ex8 impairs consécutifs")
-ok(7 * 9 + 1 == 64 == 8**2, "ex8 exemple 64")
-ok((1 + 3) ** 2 == 16 and 1**2 + 9 == 10, "ex8 contre-exemple")
-ok(sp.solve(sp.Eq((x + 3) ** 2, x**2 + 9), x) == [0], "ex8 égalité seulement pour x = 0")
-# figure : la bande en L de l'exercice 8 compte n + (n + 1) cases (n = 7)
-ok(8 * 8 - 7 * 7 == 15, "ex8 figure L")
+    ecrit(t, "ex4 tableur")
 
 # ---------- FAQ ----------
 for depart, res in [("(2*x - 1)*(x + 4)", "2x² + 7x − 4"), ("(x + 5)**2", "x² + 10x + 25"),
@@ -320,6 +272,61 @@ ok(verdicts[1]["verdict"]["egal"] is False, "outil : erreur (x + 5)² = x² + 25
 ok(verdicts[2]["verdict"] == {"egal": True, "forme": "a-reduire"}, "outil : réponse non réduite repérée")
 ok(verdicts[3]["verdict"] == {"egal": True, "forme": "reduite"}, "outil : réponse juste")
 ok("erreur" in verdicts[4] and "erreur" in verdicts[5], "outil : saisies refusées")
+
+EXAMEN = "Type brevet"
+# ---------------------------------------------------------------- Forme de la page (4 exercices, consigne du 07/12/2026)
+from PIL import Image
+
+INFO = json.loads(TEXTE.split("---")[1])
+CORPS = TEXTE.split("<!-- optitab:1 -->", 1)[1]
+ok(len(INFO["titreSeo"]) <= 65, f"titreSeo trop long ({len(INFO['titreSeo'])})")
+ok(140 <= len(INFO["description"]) <= 160, f"description : {len(INFO['description'])} caractères")
+ok(all(re.search(r"\b4 exercices\b", INFO[c]) for c in ("description", "chapo", "resume")), "nombre d'exercices annoncé")
+ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 4, "4 exercices")
+niveaux = re.findall(r"^\| (\d) \| [^|]+ \| ([^|]+) \|$", CORPS, re.M)
+ok([k for k, _ in niveaux] == list("1234"), "tableau des exercices")
+for k, niv in niveaux:
+    ok(re.search(rf"^## Exercice {k} :.*\n\n\*[^*\n]*· {re.escape(niv.strip())} ·", CORPS, re.M) is not None,
+       f"Ex{k} : niveau du tableau ≠ niveau de l'exercice")
+ok([niv.strip() for _, niv in niveaux].count(EXAMEN) == 1 and niveaux[-1][1].strip() == EXAMEN,
+   f"le dernier exercice, et lui seul, est « {EXAMEN} »")
+figs = INFO["figures"]
+appels = [int(k) for k in re.findall(r"\[IMAGE_(\d+)\]", CORPS)]
+ok(appels == list(range(1, len(figs))), f"appels d'images {appels} pour {len(figs)} figures")
+ok(figs[-1].get("carte") and figs[-1]["nom"] == INFO["vignette"], "la carte doit être la dernière figure")
+src_fig = (ICI / "figures" / "figures.py").read_text(encoding="utf-8")
+ok(re.findall(r'^    "([^"]+)":', src_fig.split("FIGURES = {", 1)[1], re.M) == [f["nom"] for f in figs],
+   "ordre des figures : formulaire.md ≠ figures.py")
+for f in figs:
+    ok(len(f["alt"]) >= 15, f"alt trop court : {f['nom']}")
+    png = ICI / "figures" / "images" / (f["nom"] + ".png")
+    ok(png.exists(), f"image manquante : {png.name}")
+    if png.exists():
+        with Image.open(png) as im:
+            ok(im.width <= 900, f"{png.name} : {im.width} px de large")
+pngs = {q.stem for q in (ICI / "figures" / "images").glob("*.png")}
+ok(pngs == {f["nom"] for f in figs}, f"images en trop : {pngs - {f['nom'] for f in figs}}")
+exos_forme = re.split(r"^## Exercice (\d+) :", CORPS, flags=re.M)
+for i in range(1, len(exos_forme), 2):
+    k, txt = exos_forme[i], exos_forme[i + 1]
+    posees = len(re.findall(r"^\d+\. ", txt.split("[CORRECTION]")[0], re.M))
+    corrigees = len(re.findall(r"^#### Question ", txt, re.M))
+    ok(posees == corrigees, f"Ex{k} : {posees} questions posées, {corrigees} corrigées")
+    for q in re.split(r"^#### ", txt.split("[CORRECTION]")[1].split("[FIN_CORRECTION]")[0], flags=re.M)[1:]:
+        for boite in ("::: methode", "::: etape", "::: resultat", "::: attention Erreur fréquente"):
+            ok(boite in q, f"Ex{k} « {q.splitlines()[0]} » : il manque {boite}")
+ok(CORPS.count("[ABONNEMENT]") == 1 and CORPS.count("[OUTIL]") == 1, "marqueurs ABONNEMENT / OUTIL")
+ok(CORPS.index("## Exercice 2") < CORPS.index("[ABONNEMENT]") < CORPS.index("## Exercice 3"), "abonnement après l’exercice 2")
+ok(CORPS.index("## Exercice 3") < CORPS.index("[OUTIL]") < CORPS.index("## Exercice 4"), "outil après l’exercice 3")
+ok("Après l’exercice 3" in CORPS.split("## Exercice 1 :")[0], "conseil : place de l’outil")
+for chemin in INFO.get("liees", []):
+    ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
+for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):
+    ok(lien.endswith("/"), f"lien sans « / » final : {lien}")
+    ok((FRONT / "contenu" / lien.removeprefix("/ressources-gratuites/").strip("/") / "formulaire.md").exists(), f"lien mort : {lien}")
+sans_code = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", CORPS, flags=re.S))
+ok("'" not in sans_code, "apostrophes typographiques")
+ok("sweelco" not in TEXTE.lower(), "nom interdit")
 
 print(f"{controles} contrôles, {len(erreurs)} erreur(s)")
 for x_ in erreurs[:40]:

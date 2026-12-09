@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "aire_ln", "alt": "Courbe de la fonction logarithme népérien ; le domaine coloré sous la courbe, entre x = 1 et x = e, a une aire égale à 1 unité d’aire." }
   ],
+  "liees": ["exercices-corriges/logarithme-terminale"],
   "chapitresLies": [
     "terminale/primitives",
     "terminale/calcul-integral",

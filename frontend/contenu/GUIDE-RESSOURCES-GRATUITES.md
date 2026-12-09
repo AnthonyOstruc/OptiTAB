@@ -100,7 +100,164 @@ ressources gratuites seront remplacées par des **exercices corrigés par thème
 Google et les IA sans donner le contenu payant. Adresse :
 `/ressources-gratuites/exercices-corriges/<slug>/`, dossier
 `contenu/exercices-corriges/<slug>/` (`formulaire.md`, `figures/figures.py`,
-`verifier.py`). Modèle : `suites-terminale`.
+`verifier.py`). Modèles : `suites-terminale` (outil : simulateur de suite) et
+`exponentielle-terminale` (outil : étude de (ax + b)e^(cx) + d, tableaux de
+variations `::: tableau` dans les corrigés, vérification Node de l'outil sur
+3 000 cas tirés au hasard) ; `nombres-relatifs-4e` (outil : calcul pas à pas
+avec des relatifs, chaque ligne intermédiaire recalculée par `verifier.py`,
+ordre des priorités contrôlé, saisies fautives refusées avec un message clair ;
+dernier exercice « Synthèse » car avant la 3e) ; `suites-premiere` (outil :
+suite arithmétique ou géométrique, à partir du premier terme et de la raison ou
+de deux termes ; `verifier.py` recalcule chaque égalité écrite par l'outil et
+interdit « = » devant une valeur arrondie ; la fonction Python de l'exercice
+type bac est exécutée ; termes de l'outil en cartes `<dl>`, jamais `<table>`) ;
+`fractions-4e` (outil : calcul pas à pas avec des fractions, « / » entre deux
+entiers = barre de fraction et ÷ ou : = division ; `verifier.py` relit les
+expressions A à N dans les énoncés, contrôle que chaque fraction de résultat est
+irréductible et que chaque « ≠ » d'erreur fréquente est vraiment différent ;
+caractères spéciaux d'un outil, comme l'espace fine des milliers, écrits en
+échappement `'\u202f'`, car l'écriture du fichier peut les changer :
+l'outil d'écriture de l'assistant transforme `\uXXXX` en caractère ; après
+écriture, remettre l'échappement avec Python, `chr(92) + 'u202f'`, et le
+contrôler dans `verifier.py`) ; `produit-scalaire-premiere` (outil : produit
+scalaire, normes, cosinus et angle de deux vecteurs, ou de AB et AC à partir
+de trois points, en valeurs exactes avec racines ; `verifier.py` relit chaque
+relation de la page avec sympy, vérifie chaque chaîne « ⟺ » et chaque étape de
+résolution par une solution connue, contrôle la tangente, le projeté et le
+cercle de diamètre [AB] des schémas ; les nombres des axes d'un repère sont
+placés au-dessus de la ligne de quadrillage, sinon « 2 » se lit « −2 ») ;
+`thales-3e` (premier modèle à 4 exercices et sans outil ; `verifier.py`
+remplace chaque longueur nommée, AM, OU, SO′…, par sa valeur dans l'exercice
+ou la question où elle est écrite, ce qui recalcule chaque égalité de rapports
+et chaque produit en croix ; il contrôle aussi chaque « ∥ » et « ⊥ » écrit sur
+les coordonnées des schémas, et que les schémas sont à l'échelle ; un nom de
+longueur qui change de valeur d'une question à l'autre, ici ES, a son propre
+jeu de valeurs) ; `pythagore-4e` (4e, dernier exercice « Synthèse », jamais
+« brevet » ; `verifier.py` reprend celui de Thalès et ajoute : chaque « ≈ »
+doit être l'arrondi exact au nombre de décimales écrit (8,1 pour √65, 36 pour
+36,14), les lignes « &= » d'un bloc aligné continuent la ligne d'avant (plus de
+relations recalculées), un angle droit exactement aux sommets annoncés sur
+chaque schéma ; les seuils de relations sont comptés avant les schémas ;
+tester le vérificateur par mutation, sur une copie qui contient aussi les pages
+liées, sinon il plante sans rien afficher. Le chapitre « carrés et racines
+carrées » n'est pas mis dans `chapitresLies` : son ancienne adresse doit
+continuer de mener à la table des carrés) ; `second-degre-premiere` (1re,
+modèle des pages de fonctions : `verifier.py` lit aussi les expressions en x,
+f(2), h(x)… avec les fonctions de chaque exercice : une égalité entre deux
+expressions de x doit être une identité (forme canonique, factorisation,
+développement), une égalité « = 0 » ou une inéquation en x est une condition
+et n'est pas recalculée ; Δ, α, β, x₁, x₂, a, b, c valent ce qu'ils valent dans
+la question, mais seulement dans les étapes et le résultat (les méthodes et
+les erreurs fréquentes en parlent en général) ; chaque tableau de signes ou de
+variations est refait à partir de sa fonction (signes, zéros, flèches, images,
+pas de limite en 1re) ; les « y = … » écrits sur un schéma sont comparés à la
+courbe tracée. Placement des libellés sur une parabole : le nom d'une racine
+du côté de l'axe où la courbe ne passe pas, aucune graduation sur une racine
+ni sur l'axe de symétrie, les équations en légende sous le repère. Un exemple
+déjà pris par le formulaire du même thème est remplacé, pour ne pas dupliquer
+de contenu) ; `derivation-premiere` (1re, modèle des pages de dérivation :
+`verifier.py` reprend celui du second degré et ajoute la variable h (taux
+d'accroissement), les dérivées sous le nom f′ (écrit `f'(x)`, calculées par
+sympy), la dérivée de tout « (…)′ » écrit dans la page, des fonctions propres
+à chaque question (u et v d'un produit, g la fonction cube…), les identités
+avec racines et quotients (`simplify(together(…))`), la double barre `d` /
+`D+/` des tableaux là où le dénominateur s'annule, et les lignes de suite
+`&\quad {} - 8x^2 …` d'un bloc aligné (le `{}` donne l'espacement d'une
+soustraction). Les cases d'un tableau se découpent comme le site
+(`splitTop` de `src/utils/optitabDoc.js` : `2\,000` reste une seule case).
+Une erreur fréquente qui écrit un calcul faux l'écrit avec « ≠ », sinon le
+vérificateur la signale comme fausse) ; `trigonometrie-3e` (3e, modèle des pages
+de trigonométrie : écrire `\cos(40°)` avec parenthèses et signe degré, les
+angles `\widehat{ABC}` et les touches `\cos^{-1}`, `\sin^{-1}`, `\tan^{-1}` ;
+`verifier.py` reprend celui de Pythagore et lit tout cela en degrés, sympy à
+50 chiffres ; chaque angle et chaque longueur nommés deviennent un jeton
+`nomK` relu avec sa valeur exacte (insérer le texte d'une valeur comme
+`12*cos(2*pi/9)` ferait ignorer la relation, sans erreur) ; chaque arc d'angle
+tracé sur un schéma doit avoir la mesure de l'angle qu'il marque. Schémas : la
+mesure d'un angle se place dans l'angle, loin des côtés, en faisant tourner le
+triangle si l'angle est étroit (bissectrice verticale) ; légendes à droite du
+triangle, avec un pas plus grand pour les lignes à fraction ; un texte ne se
+pose jamais sur le sol hachuré ni sur un mur. Un triplet pythagoricien déjà
+dans le formulaire, ici 5-12-13, est remplacé par un triplet décimal inédit :
+4,8 ; 5,5 ; 7,3) ; `probabilites-3e` (3e, modèle des pages de probabilités :
+chaque probabilité nommée, `P(R)`, `P(\overline{V})`, `P(\text{vert})`,
+`P(RR)`, une fréquence `f_{10}` ou l'inconnue `x`, devient un jeton relu avec
+sa valeur dans la question où il est écrit (`P(RR)` vaut 4/9 avec remise,
+1/3 sans remise) ; chaque réponse est refaite par un dénombrement
+indépendant : couples de deux dés, boules et jetons numérotés, avec et sans
+remise, nombres premiers par sympy ; « $\dfrac{1}{4}$, soit $0{,}25$ » et
+« soit environ $16{,}8\,\%$ » sont contrôlés ; les listes écrites (nombres
+premiers, couples de somme 7, issues R₁R₂…) sont relues et comparées. Les
+données d'un énoncé de fréquences doivent être plausibles pour un dé
+équilibré (écart de moins de 3 écarts types) : 16 six sur 60 lancers était
+déjà rare (3 %), la page dit « rien d'anormal », remplacé par 14. Schémas :
+aucun texte sur un fond foncé (le détecteur le prend pour un trait : fonds à
+22 % au plus sous un texte) ; nombres des légendes en police du site quand
+il n'y a pas de calcul ; arbres aérés, `dy1 = 2,4` et `dy2 = 1,1`) ; `puissances-4e` (4e, modèle des pages de puissances et
+d'écriture scientifique : `sympy_de` traduit `^{…}` en `**(…)`, donc chaque
+puissance écrite est recalculée ; les égalités d'un « vrai ou faux » de
+l'énoncé sont retirées du contrôle des relations et comparées une à une à la
+réponse annoncée ; l'écriture scientifique est refaite par recherche de
+l'exposant en fractions exactes, et les rangs parcourus par la virgule
+(« recule de 5 rangs ») sont relus. Schémas : un ordre de grandeur se montre
+sur un axe gradué en puissances de 10 (1,3 cm par graduation, points à
+log10 près) ; un agrandissement « très agrandi » doit couvrir exactement la
+longueur réelle des objets dessinés (12 globules = 0,0096 cm) ; la Terre et
+la Lune sont à l'échelle des diamètres et de la distance. En 4e, le dernier
+exercice s'intitule sans préfixe, niveau « Synthèse », jamais « brevet ») ;
+`probabilites-conditionnelles-premiere` (1re, modèle des pages où une lettre
+reste dans les calculs : `p` est un symbole sympy, « 0,95p » devient
+« 0.95*(p) », une égalité se teste par `simplify`, une inégalité doit être
+vraie sur tout l'intervalle de l'énoncé, « p = 0,1 » est une affectation et
+n'est pas comparée ; une chaîne d'équivalences ⟺ est contrôlée par
+`solveset` : chaque ligne doit avoir le même ensemble de solutions. Sur
+téléphone, une chaîne ⟺ s'écrit une ligne par équivalence (`& \iff …`).
+Schémas : diagramme en mosaïque aux aires proportionnelles aux effectifs,
+carré unité pour l'indépendance, barres partagées à l'échelle pour une
+probabilité « inverse » ; les résultats écrits au bout des chemins rouges
+d'un arbre sont en rouge, ce qui relie le chemin à son calcul) ;
+`vecteurs-seconde` (2de, modèle des pages de géométrie repérée : chaque
+coordonnée écrite, de point « D(9 ; 2) » ou de vecteur avec son coefficient
+« 2AB(8 ; 2) », est comparée aux points de l'exercice ; chaque égalité de
+vecteurs (Chasles, AC = 3AB) est contrôlée sur ses deux coordonnées, avec un
+point M quelconque à deux inconnues ; « det(AB, AD) », « x_D », « AB » sont
+remplacés par leur valeur. L'erreur fréquente qui décrit un mauvais calcul
+(« AB = CD donne D(10 ; 7) ») est vérifiée dans le contexte de cette erreur.
+Un point très proche d'une droite est montré avec une loupe : un cercle
+autour du point, agrandi dans un disque blanc posé à l'écart du quadrillage) ;
+`logarithme-terminale` (Tle, modèle des pages d'analyse avec domaine :
+chaque équation écrite est résolue sur son domaine, solutions annoncées et
+aucune autre, par changements de signe sur une grille fine ; chaque chaîne ⟺
+est contrôlée maillon par maillon sur un domaine donné dans `DOMAINES` (mêmes
+zéros, ou même ensemble pour une inéquation), les chaînes écrites avec des
+lettres génériques (a, b, k) sont listées à part ; les nombres nommés de
+l'exercice (A à F) sont remplacés par leur valeur, Euler s'écrit `EE` pour ne
+pas gêner un nombre « E » ; « 0{,}011\,5 » est relu sans l'espace fine. Les
+conclusions en toutes lettres (sens de variation, position relative) sont
+relues mot pour mot, sinon une faute qui inverse « au-dessus / au-dessous »
+passe. Schémas : courbes tracées point par point avec des points resserrés
+près des bornes (sans doublons, sinon la flèche de bout de courbe part de
+travers), une zone « non définie » en couleur transparente pour garder les
+axes visibles, l'aire entre deux courbes remplie par un polygone calculé) ;
+`equations-4e` (4e, modèle des pages d'équations : chaque relation avec
+l'inconnue est classée par sympy, identité (développement juste pour tout x),
+égalité toujours fausse, ou équation résolue ; la solution doit être l'une de
+celles de la question (`BONNES`), et les valeurs fausses ne sont admises que
+dans l'erreur fréquente (`FAUSSES`) ; dans un bloc `aligned`, toutes les
+équations ont la même solution (étapes équivalentes). Le vérificateur refuse
+aussi tout caractère de contrôle (une tabulation née d'un « \t » avalé par un
+heredoc transformait « \times » en « imes » sans autre alerte). Schémas :
+balances de Roberval aux plateaux chargés des masses de l'énoncé, masses
+retirées des deux côtés en pointillés, étapes de résolution alignées sur
+« = » avec l'opération écrite entre deux lignes).
+Dans un `verifier.py`, toute boucle qui cherche une écriture décimale
+(`while (x * 10 ** d).denominator != 1`) est bornée : une faute volontaire
+qui donne 10 000/7 la faisait tourner sans fin.
+
+**Fins de ligne : LF.** Les fichiers du dépôt sont en LF (`git ls-files --eol`
+→ `i/lf w/lf`). Python sous Windows écrit en CRLF avec `write_text` : écrire
+avec `write_bytes(t.encode("utf-8"))`, puis contrôler qu'aucun `.md` ou `.py`
+des pages n'a de `\r\n`.
 
 Règles données par le propriétaire (à respecter sans lui redemander) :
 
@@ -108,9 +265,18 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
    forcément la Terminale) : suggestions de Google (« soupe alphabétique » sur
    « exercice corrigé <classe> … », « exercices <classe> maths … ») et pages
    déjà classées. Une page = une classe + un thème (« calcul littéral 3e »).
-2. **6 à 8 exercices** par page : 8 pour un gros thème, 6 pour un petit, du
-   plus simple au type examen (« type brevet » seulement en 3e, « type bac »
-   au lycée). Ni plus (page trop longue), ni moins (page trop mince pour Google).
+2. **4 exercices** par page (consigne du 08/12/2026, qui remplace celle des
+   5 exercices du 07/12 ; toutes les pages, y compris celles déjà faites,
+   ramenées à 4 le 08/12) :
+   3 exercices sur les sous-thèmes les plus cherchés, du plus simple au plus
+   difficile (fusionner deux sous-thèmes proches dans un même exercice si
+   besoin), puis 1 exercice type examen (« type brevet » seulement en 3e,
+   « type bac » au lycée, « synthèse » avant la 3e). Plus, on donne trop
+   gratuitement (l'abonnement en souffre). `[ABONNEMENT]` après l'exercice 2,
+   `[OUTIL]` après le 3 quand la page a un outil.
+   Pour l'instant : **maths seulement**, sur tous les thèmes les plus
+   recherchés ; la physique-chimie et l'onglet « Calculateurs » viendront
+   ensuite (décision du 08/12).
 3. **Chaque exercice** : `## Exercice k : titre {Niveau}`, une ligne en
    italique (notion · niveau de difficulté · durée), l'énoncé, puis la
    correction entre `[CORRECTION]` et `[FIN_CORRECTION]`. Chaque question :
@@ -127,8 +293,13 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
 6. **Pas de bouton « Imprimer »** sur ces pages (demande du 07/12).
 7. **Introduction sous le titre (`chapo`) : 1 à 2 lignes** avec les mots que
    les élèves tapent ; le tableau des exercices dit le reste.
-8. **Un outil interactif** quand le thème s'y prête (exemple : simulateur de
-   suite), son résultat écrit dans la page sans JavaScript, et vérifié.
+8. **Un outil interactif seulement si les élèves le cherchent** (décision du
+   08/12/2026) : on crée un calculateur uniquement quand une recherche
+   « calculatrice / calculateur <thème> » montre une vraie demande, car un
+   outil coûte environ 40 % du temps d'une page et le référencement vient
+   surtout du texte, des images et de la FAQ. Sinon, page sans `[OUTIL]` ni
+   champ `outil` (exemple : `thales-3e`). Quand il y en a un : son résultat
+   est écrit dans la page sans JavaScript, et il est vérifié.
 9. **Schémas** : noms de fichiers en mots séparés par des tirets (adresse de
    l'image = recherche Google Images), texte alternatif précis ; le JSON-LD
    déclare chaque exercice (`hasPart`) et chaque image (`ImageObject`).
@@ -138,6 +309,14 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
     `node scripts/ressources/controle-formules-telephone.mjs <adresse>` doit
     répondre « Aucune formule rétrécie ». Une longue chaîne d'égalités
     s'écrit sur plusieurs lignes (`\begin{aligned}`), jamais sur une seule.
+    **Aucun tableau de signes ou de variations qui dépasse** : à 390 et à
+    360 px, dans une étape, il reste environ 275 px (un tableau à 3 valeurs de
+    x tient, un tableau à 4 valeurs avec −∞ et +∞ dépasse). Un tableau à
+    4 valeurs se place donc juste après l'étape, hors de l'encadré, avec un
+    nom court en tête de ligne (`p(x)` plutôt que `x^2 - 4x + 1`, `x_1` et `x_2`
+    plutôt que `2 - \sqrt{3}`, définis dans l'étape). Le même
+    `controle-formules-telephone.mjs` le contrôle (depuis le 08/12) : il doit
+    aussi répondre « Aucun tableau de signes ou de variations ne dépasse ».
 11. Le propriétaire a donné son accord pour enchaîner les pages sans attendre
     son « go » ; **toujours aucun commit ni push sans son accord**.
 12. **Recherche et filtre par classe** sur la page de liste (demande du
@@ -158,6 +337,21 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
     antislashs dans un « heredoc » bash (ils disparaissent : utiliser l'outil
     d'édition, ou `chr(92)`) ; les valeurs de départ d'un outil ne donnent
     jamais une réponse de la page (contrôlé dans `verifier.py`).
+14. **Retirer un exercice d'une page faite** (les 12 premières pages sont
+    passées de 5 à 4 exercices le 08/12) : renuméroter les exercices, le
+    tableau et les `[IMAGE_n]`, remettre `[ABONNEMENT]` et `[OUTIL]` à leur
+    place, corriger le conseil (« Après l'exercice 3 »), la description, le
+    chapo, les mots-clés et le texte de la carte (puis la recompiler), et tout
+    renvoi « question k » ou « exercice k » du texte. Dans `verifier.py` :
+    retirer les contrôles de l'exercice **avant** de renuméroter, car les
+    données rangées par numéro d'exercice (dictionnaires `{4: …}`, couples
+    `(5, 2)`, positions `list(fig)[8:12]`, `INFO["figures"][18]`) ne se
+    renumérotent pas seules ; un `range(1, 6)` peut aussi servir à autre chose
+    qu'aux exercices (formes de test d'un outil) ; un seuil de contrôle
+    (`nb_relations >= …`) ne se baisse que de ce que l'exercice retiré
+    apportait. Enfin, retirer de `figures/figures.py` les dessins qui ne
+    servent plus (chaque schéma restant doit sortir identique) et
+    renuméroter ses commentaires.
 
 ## 3. Choisir le sujet : la demande réelle
 

@@ -23,8 +23,8 @@
 
   // Exemples proposés : [libellé, u0, a, b, seuil, nombre de termes].
   var EXEMPLES = [
-    ['Adhérents d’un club (exercice 7)', '2000', '0,9', '300', '2900', '30'],
-    ['Hauteur d’une balle (exercice 6)', '5', '0,8', '0', '0,01', '30'],
+    ['Abonnés d’une lettre d’information', '500', '0,95', '120', '2000', '40'],
+    ['Hauteur d’une balle qui rebondit', '5', '0,8', '0', '0,01', '30'],
     ['Arithmétique', '2', '1', '3', '50', '20'],
     ['Placement à 5 %', '1000', '1,05', '0', '2000', '20'],
     ['Termes alternés', '10', '-0,5', '6', '', '15']

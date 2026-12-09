@@ -69,44 +69,7 @@ def heredite_somme_impairs():
 
 
 # ---------------------------------------------------------------------------
-# Exercice 2 : inégalité de Bernoulli
-# ---------------------------------------------------------------------------
-def bernoulli_nuages():
-    geo = pts((n, 1.5 ** n) for n in range(8))
-    aff = pts((n, 1 + 0.5 * n) for n in range(8))
-    return r"""
-\begin{tikzpicture}
-\begin{axis}[otWeb, width=6.6cm, height=4.6cm, xmin=-0.4, xmax=7.6, ymin=0, ymax=18.5,
-  xtick={1,...,7}, ytick={5,10,15}, xlabel={$n$}, ylabel={}]
-  \addplot[only marks, mark=*, mark size=2.2pt, otNavy] coordinates {""" + geo + r"""};
-  \addplot[only marks, mark=*, mark size=2.2pt, otGreenDark] coordinates {""" + aff + r"""};
-  \node[anchor=east, text=otNavy, fill=white, inner sep=1.5pt] at (axis cs:6.75,16.4) {$(1{,}5)^n$};
-  \node[anchor=west, text=otGreenDark] at (axis cs:7.3,4.5) {$1 + 0{,}5n$};
-\end{axis}
-\end{tikzpicture}"""
-
-
-def comparaison_limite_infinie():
-    geo = pts((n, 1.2 ** n) for n in range(15))
-    aff = pts((n, 1 + 0.2 * n) for n in range(15))
-    return r"""
-\begin{tikzpicture}
-\begin{axis}[otWeb, width=7.4cm, height=4.8cm, xmin=-0.5, xmax=14.6, ymin=0, ymax=13.5,
-  xtick={2,4,...,14}, ytick={2,4,...,12}, xlabel={$n$}, ylabel={}]
-  \draw[seuil] (axis cs:0,3) -- (axis cs:14.3,3);
-  \node[anchor=east, text=otOrange!80!black] at (axis cs:-0.15,3) {$A$};
-  \draw[guide] (axis cs:10,0) -- (axis cs:10,6.19);
-  \addplot[only marks, mark=*, mark size=2pt, otNavy] coordinates {""" + geo + r"""};
-  \addplot[only marks, mark=*, mark size=2pt, otGreenDark] coordinates {""" + aff + r"""};
-  \node[anchor=east, text=otNavy, fill=white, inner sep=1.5pt] at (axis cs:13.6,12.3) {$1{,}2^n$};
-  \node[anchor=west, text=otGreenDark, fill=white, inner sep=1.5pt] at (axis cs:14.2,4.1) {$1 + 0{,}2n$};
-  \node[anchor=north west, text=otInk, align=left, fill=white, inner sep=2pt] at (axis cs:0.7,13.2) {pour $n \geqslant 10$ :\\$1 + 0{,}2n \geqslant A$,\\donc $1{,}2^n \geqslant A$};
-\end{axis}
-\end{tikzpicture}"""
-
-
-# ---------------------------------------------------------------------------
-# Exercices 3 et 8 : suites u(n+1) = f(u(n)), toiles d'araignée (escaliers)
+# Exercice 2 : suite u(n+1) = f(u(n)), toile d'araignée (escalier)
 # ---------------------------------------------------------------------------
 def escalier(f, u0, etapes):
     """Chemin vertical puis horizontal : (u0, 0) → (u0, f(u0)) → (u1, u1) → …"""
@@ -150,53 +113,8 @@ def figure_racine(corrige):
     return "\n".join(t)
 
 
-def homographique(x):
-    return x / (1 + x)
-
-
-def figure_homographique(corrige):
-    t = [r"\begin{tikzpicture}",
-         r"\begin{axis}[otWeb, width=6.4cm, height=6.4cm, xmin=0, xmax=1.22, ymin=0, ymax=1.22,",
-         r"  xtick={0.5,1}, ytick={0.5,1}, xlabel={$x$}, ylabel={$y$}, axis equal image,",
-         r"  xticklabels={$\tfrac{1}{2}$,$1$}, yticklabels={$\tfrac{1}{2}$,$1$}]",
-         r"  \addplot[pale, domain=0:1.15] {x};",
-         r"  \addplot[courbe, domain=0:1.15] {x/(1+x)};",
-         r"  \node[anchor=north west, text=otNavy] at (axis cs:0.86,0.43) {$\mathcal{C}_f$};",
-         r"  \node[anchor=south east, text=otNavy!60!otMuted] at (axis cs:1.02,1.04) {$y = x$};"]
-    if corrige:
-        ch = escalier(homographique, 1.0, 4)
-        t.append(r"  \addplot[otGreenDark, line width=1.1pt, -{Stealth[length=2mm]}] coordinates {" + pts(ch) + "};")
-        u = [1.0, 0.5, 1 / 3]
-        for k in (1, 2):
-            t.append(rf"  \draw[guide] (axis cs:{u[k]:.4f},0) -- (axis cs:{u[k]:.4f},{u[k]:.4f});")
-        for k in range(3):
-            t.append(rf"  \node[anchor=north, text=otGreenDark, inner sep=1.5pt] at (axis cs:{u[k]:.4f},-0.2) {{$u_{k}$}};")
-    else:
-        t.append(r"  \pnt[otGreenDark]{1}{0}")
-        t.append(r"  \node[anchor=north, text=otGreenDark, inner sep=1.5pt] at (axis cs:1,-0.2) {$u_0$};")
-    t += [r"\end{axis}", r"\end{tikzpicture}"]
-    return "\n".join(t)
-
-
 # ---------------------------------------------------------------------------
-# Exercice 4 : v(n) = √(n² + n) − n → 1/2
-# ---------------------------------------------------------------------------
-def limite_racine_conjuguee():
-    v = pts((n, sqrt(n * n + n) - n) for n in range(1, 21))
-    return r"""
-\begin{tikzpicture}
-\begin{axis}[otWeb, width=7.4cm, height=4.4cm, xmin=0, xmax=21, ymin=0, ymax=0.62,
-  xtick={5,10,15,20}, ytick={0.1,0.2,0.3,0.4,0.5},
-  xlabel={$n$}, ylabel={}]
-  \draw[otGreenDark, line width=0.9pt, dash pattern=on 4pt off 2.5pt] (axis cs:0,0.5) -- (axis cs:20.8,0.5);
-  \addplot[only marks, mark=*, mark size=2pt, otNavy] coordinates {""" + v + r"""};
-  \node[anchor=south west, text=otNavy] at (axis cs:1.2,0.645) {$v_n = \sqrt{n^2 + n} - n$};
-\end{axis}
-\end{tikzpicture}"""
-
-
-# ---------------------------------------------------------------------------
-# Exercice 5 : gendarmes
+# Exercice 3 : gendarmes
 # ---------------------------------------------------------------------------
 def gendarmes():
     u = pts((n, 2 + cos(n) / n) for n in range(1, 26))
@@ -217,55 +135,7 @@ def gendarmes():
 
 
 # ---------------------------------------------------------------------------
-# Exercice 6 : balle qui rebondit
-# ---------------------------------------------------------------------------
-ECH = 0.58         # cm par mètre (hauteurs)
-LARG = 0.55        # demi-largeur d'un arc = LARG × √(hauteur en cm)
-
-
-def balle_rebonds():
-    hs = [5 * 0.8 ** k for k in range(5)]          # h0 … h4 en mètres
-    t = [r"\begin{tikzpicture}"]
-    x = 0.0
-    # chute depuis h0 : demi-parabole
-    H = hs[0] * ECH
-    w = LARG * sqrt(H)
-    t.append(rf"\draw[otNavy, line width=1.1pt, domain=0:{w:.4f}, samples=40] plot ({{\x}},{{{H:.4f}*(1-(\x/{w:.4f})^2)}});")
-    t.append(rf"\fill[otOrange] (0,{H + 0.13:.4f}) circle (0.13);")
-    t.append(rf"\draw[cote] (-0.45,0) -- (-0.45,{H:.4f});")
-    t.append(rf"\node[anchor=east, coteTexte] at (-0.55,{H / 2:.4f}) {{$h_0 = 5$ m}};")
-    x = w
-    for k in range(1, 5):
-        H = hs[k] * ECH
-        w = LARG * sqrt(H)
-        xm = x + w
-        t.append(rf"\draw[otNavy, line width=1.1pt, domain={x:.4f}:{x + 2 * w:.4f}, samples=50] plot ({{\x}},{{{H:.4f}*(1-((\x-{xm:.4f})/{w:.4f})^2)}});")
-        if k <= 3:
-            t.append(rf"\draw[cote] ({xm:.4f},0) -- ({xm:.4f},{H:.4f});")
-            t.append(rf"\node[anchor=west, coteTexte] at ({xm + 0.06:.4f},{H * 0.42:.4f}) {{$h_{k}$}};")
-        x += 2 * w
-    t.append(rf"\draw[otMuted, line width=0.9pt] (-0.9,0) -- ({x + 0.3:.4f},0);")
-    t.append(rf"\fill[pattern=north east lines, pattern color=otMuted!70] (-0.9,-0.18) rectangle ({x + 0.3:.4f},0);")
-    t.append(r"\end{tikzpicture}")
-    return "\n".join(t)
-
-
-def balle_distance_totale():
-    d = pts((n, 45 - 40 * 0.8 ** n) for n in range(21))
-    return r"""
-\begin{tikzpicture}
-\begin{axis}[otWeb, width=7.4cm, height=4.6cm, xmin=0, xmax=21, ymin=0, ymax=50,
-  xtick={5,10,15,20}, ytick={10,20,30,40}, xlabel={$n$}, ylabel={}]
-  \draw[asymptote] (axis cs:0,45) -- (axis cs:20.8,45);
-  \node[anchor=south east, text=otRed!85!black] at (axis cs:20.6,45.6) {$45$ m};
-  \addplot[only marks, mark=*, mark size=2pt, otNavy] coordinates {""" + d + r"""};
-  \node[anchor=south west, text=otNavy] at (axis cs:1.2,51.5) {$D_n = 45 - 40 \times 0{,}8^n$};
-\end{axis}
-\end{tikzpicture}"""
-
-
-# ---------------------------------------------------------------------------
-# Exercice 7 : club (schéma de la situation, puis suite et seuil)
+# Exercice 4 : club (schéma de la situation, puis suite et seuil)
 # ---------------------------------------------------------------------------
 def club_schema():
     return r"""
@@ -332,17 +202,10 @@ def carte():
 FIGURES = {
     "somme-impairs-carres": somme_impairs_carres(),
     "heredite-somme-impairs": heredite_somme_impairs(),
-    "inegalite-de-bernoulli": bernoulli_nuages(),
-    "theoreme-comparaison-limite-infinie": comparaison_limite_infinie(),
     "suite-recurrente-racine-courbe": figure_racine(False),
     "suite-recurrente-escalier-convergence": figure_racine(True),
-    "limite-racine-quantite-conjuguee": limite_racine_conjuguee(),
     "theoreme-des-gendarmes-suite": gendarmes(),
-    "balle-rebonds-suite-geometrique": balle_rebonds(),
-    "balle-distance-totale-limite": balle_distance_totale(),
     "suite-arithmetico-geometrique-situation": club_schema(),
     "suite-arithmetico-geometrique-seuil": club_seuil(),
-    "suite-homographique-courbe": figure_homographique(False),
-    "suite-homographique-escalier": figure_homographique(True),
     "carte-exercices-suites-terminale": carte(),
 }

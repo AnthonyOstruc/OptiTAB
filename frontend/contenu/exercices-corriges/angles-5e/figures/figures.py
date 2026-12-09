@@ -140,95 +140,7 @@ def ex1(corrige):
 
 
 # ---------------------------------------------------------------------------
-# Exercice 2 : droites (AB) et (CD) sécantes en O ; AOC = 47°
-# ---------------------------------------------------------------------------
-EX2 = {"A": 190.0, "B": 10.0, "C": 143.0, "D": 323.0}
-
-
-def ex2(corrige):
-    O = (0.0, 0.0)
-    ang, lig, lab = [], [], []
-    ang += secteur(O, 143, 190, 0.75, NAVY)
-    lab.append(etiquette(O, 143, 190, 1.2, deg(47), NAVY))
-    if corrige:
-        ang += secteur(O, 323, 10, 0.75, VERT)
-        lab.append(etiquette(O, 323, 10, 1.2, deg(47), VERT))
-        ang += secteur(O, 190, 323, 0.75, ORANGE)
-        lab.append(etiquette(O, 190, 323, 1.12, deg(133), ORANGE))
-        ang += secteur(O, 10, 143, 0.75, ORANGE)
-        lab.append(etiquette(O, 10, 143, 1.12, deg(133), ORANGE))
-    lig.append(droite(O, 10, 2.8, 2.8))
-    lig.append(droite(O, 143, 2.6, 2.6))
-    lab += point(add(O, 190, 2.25), "A", 100, 0.3)
-    lab += point(add(O, 10, 2.25), "B", 100, 0.3)
-    lab += point(add(O, 143, 2.1), "C", 53, 0.3)
-    lab += point(add(O, 323, 2.1), "D", 233, 0.3)
-    lab += point(O, "O", 256.5, 0.4 if corrige else 0.33)
-    return assembler(ang, lig, lab)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 3 : (d1) et (d2) NON parallèles, coupées par la sécante (Δ)
-# ---------------------------------------------------------------------------
-EX3_PHI, EX3_D1, EX3_D2 = 70.0, -9.0, 0.0
-
-
-def ex3_points():
-    F = (0.0, 0.0)
-    E = add(F, EX3_PHI, 2.3)
-    return {
-        "E": E, "F": F,
-        "A": add(E, EX3_D1 + 180, 1.9), "B": add(E, EX3_D1, 1.9),
-        "C": add(F, EX3_D2 + 180, 1.9), "D": add(F, EX3_D2, 1.9),
-        "G": add(E, EX3_PHI, 0.95), "H": add(F, EX3_PHI + 180, 0.95),
-    }
-
-
-def ex3(mode):
-    """mode : 'enonce', 'z' (alternes-internes) ou 'f' (correspondants)."""
-    Q = ex3_points()
-    E, F = Q["E"], Q["F"]
-    ang, lig, lab = [], [], []
-    r = 0.5
-    if mode == "z":
-        ang.append(surligne([Q["A"], E, F, Q["D"]]))
-        ang += secteur(E, EX3_D1 + 180, EX3_PHI + 180, r, VERT)       # AEF
-        ang += secteur(F, EX3_D2, EX3_PHI, r, VERT)                   # EFD
-        ang += secteur(E, EX3_PHI + 180, EX3_D1, r, ORANGE)           # BEF
-        ang += secteur(F, EX3_PHI, EX3_D2 + 180, r, ORANGE)           # EFC
-    if mode == "f":
-        ang.append(surligne([Q["G"], F]))
-        ang.append(surligne([E, Q["B"]]))
-        ang.append(surligne([F, Q["D"]]))
-        ang += secteur(E, EX3_D1, EX3_PHI, r, VERT)                   # GEB
-        ang += secteur(F, EX3_D2, EX3_PHI, r, VERT)                   # EFD
-        ang += secteur(E, EX3_PHI, EX3_D1 + 180, r, ORANGE)           # AEG
-        ang += secteur(F, EX3_PHI, EX3_D2 + 180, r, ORANGE)           # CFE
-    lig.append(droite(E, EX3_D1, 2.7, 2.7))
-    lig.append(droite(F, EX3_D2, 2.7, 2.7))
-    lig.append(trait(add(F, EX3_PHI + 180, 1.5), add(E, EX3_PHI, 1.4)))
-    for n in "AB":
-        lab += point(Q[n], n, EX3_D1 + 90, 0.3)
-    for n in "CD":
-        lab += point(Q[n], n, 270, 0.3)
-    lab += point(Q["G"], "G", EX3_PHI - 90, 0.3)
-    lab += point(Q["H"], "H", EX3_PHI + 90, 0.3)
-    lab += point(E, "E", 300.5 if mode == "f" else 120.5, 0.44 if mode == "f" else 0.36, marque=False)
-    lab += point(F, "F", 305, 0.36, marque=False)
-    lab.append(nom_libre(add(add(E, EX3_D1, 2.45), EX3_D1 + 90, 0.32), "$(d_1)$"))
-    lab.append(nom_libre(add(add(F, EX3_D2, 2.45), 90, 0.32), "$(d_2)$"))
-    lab.append(nom_libre(add(add(E, EX3_PHI, 1.2), EX3_PHI + 90, 0.38), r"$(\Delta)$"))
-    if mode == "z":
-        lab.append(legende(0.4, -1.75, [r"en vert : $\widehat{AEF}$ et $\widehat{EFD}$, la forme en Z",
-                                         r"en orange : $\widehat{BEF}$ et $\widehat{EFC}$"]))
-    if mode == "f":
-        lab.append(legende(0.4, -1.75, [r"en vert : $\widehat{GEB}$ et $\widehat{EFD}$, la forme en F",
-                                         r"en orange : $\widehat{AEG}$ et $\widehat{CFE}$"]))
-    return assembler(ang, lig, lab)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 4 : (d1) // (d2), sécante (Δ) ; GEB = 63°
+# Exercice 2 : (d1) // (d2), sécante (Δ) ; GEB = 63°
 # ---------------------------------------------------------------------------
 EX4_PHI = 63.0
 
@@ -277,77 +189,7 @@ def ex4(corrige):
 
 
 # ---------------------------------------------------------------------------
-# Exercice 5 : trois situations
-#   1 : alternes-internes 64° et 64°        → parallèles
-#   2 : correspondants 81° et 79°           → pas parallèles
-#   3 : 115° en haut à gauche, 65° en bas   → parallèles (180 − 115 = 65)
-# ---------------------------------------------------------------------------
-SITUATIONS = {
-    1: {"haut": 8.0, "bas": 8.0, "phi": 72.0, "noms": ("M", "N"), "droites": ("d_1", "d_2")},
-    2: {"haut": 0.0, "bas": 2.0, "phi": 81.0, "noms": ("P", "Q"), "droites": ("d_3", "d_4")},
-    3: {"haut": -6.0, "bas": -6.0, "phi": 59.0, "noms": ("R", "S"), "droites": ("d_5", "d_6")},
-}
-
-
-def situation_points(k):
-    s = SITUATIONS[k]
-    bas = (0.0, 0.0)
-    haut = add(bas, s["phi"], 2.1)
-    return haut, bas
-
-
-def situation(k, corrige=False):
-    s = SITUATIONS[k]
-    H, B = situation_points(k)
-    th, tb, phi = s["haut"], s["bas"], s["phi"]
-    nh, nb = s["noms"]
-    ang, lig, lab = [], [], []
-    if k == 1:
-        ang += secteur(H, th + 180, phi + 180, 0.55, NAVY)
-        lab.append(etiquette(H, th + 180, phi + 180, 0.95, deg(64), NAVY))
-        ang += secteur(B, tb, phi, 0.55, NAVY)
-        lab.append(etiquette(B, tb, phi, 0.95, deg(64), NAVY))
-        posh, posb = 130, 310
-    elif k == 2:
-        if corrige:
-            ang.append(surligne([add(H, phi, 0.9), B], "otRed!22"))
-            ang.append(surligne([H, add(H, th, 2.2)], "otRed!22"))
-            ang.append(surligne([B, add(B, tb, 2.2)], "otRed!22"))
-        ang += secteur(H, th, phi, 0.55, NAVY)
-        lab.append(etiquette(H, th, phi, 0.95, deg(81), NAVY))
-        ang += secteur(B, tb, phi, 0.55, NAVY)
-        lab.append(etiquette(B, tb, phi, 0.95, deg(79), NAVY))
-        posh, posb = 130.5, 311.5
-    else:
-        if corrige:
-            ang.append(surligne([add(H, th + 180, 2.2), H, B, add(B, tb, 2.2)]))
-            ang += secteur(H, th + 180, phi + 180, 0.5, VERT)
-            lab.append(etiquette(H, th + 180, phi + 180, 0.9, deg(65), VERT))
-        ang += secteur(H, phi, th + 180, 0.45, NAVY)
-        lab.append(etiquette(H, phi, th + 180, 0.82, deg(115), NAVY))
-        ang += secteur(B, tb, phi, 0.5, NAVY)
-        lab.append(etiquette(B, tb, phi, 0.9, deg(65), NAVY))
-        posh, posb = 26.5, 296.5
-    lig.append(droite(H, th, 2.4, 2.6))
-    lig.append(droite(B, tb, 2.4, 2.6))
-    lig.append(trait(add(B, phi + 180, 1.2), add(H, phi, 1.2)))
-    lab += point(H, nh, posh, 0.36, marque=False)
-    lab += point(B, nb, posb, 0.36, marque=False)
-    dh, db = s["droites"]
-    lab.append(nom_libre(add(add(H, th, 2.25), th + 90, 0.32), f"$({dh})$"))
-    lab.append(nom_libre(add(add(B, tb, 2.25), tb + 90, 0.32), f"$({db})$"))
-    lab.append(nom_libre(add(add(H, phi, 1.0), phi + (-90 if k == 3 else 90), 0.4), r"$(\Delta)$"))
-    if corrige and k == 2:
-        lab.append(legende(H[0] * 0.5 + 0.1, -1.5, [r"$81^{\circ} \neq 79^{\circ}$ : les angles correspondants",
-                                                    r"ne sont pas égaux, $(d_3)$ et $(d_4)$ ne sont pas parallèles"]))
-    if corrige and k == 3:
-        lab.append(legende(H[0] * 0.5 + 0.1, -1.45, [r"$180^{\circ} - 115^{\circ} = 65^{\circ}$ : les deux angles",
-                                                     r"alternes-internes mesurent $65^{\circ}$"]))
-    return assembler(ang, lig, lab)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 6 : quatre triangles
+# Exercice 3 : quatre triangles
 # ---------------------------------------------------------------------------
 def tri_abc(base=3.0):
     A, B = (0.0, 0.0), (base, 0.0)
@@ -477,54 +319,7 @@ def angles_95_90():
 
 
 # ---------------------------------------------------------------------------
-# Exercice 7 : toit, triangle ABC isocèle en A, BAC = 104°, (MN) // (BC)
-# ---------------------------------------------------------------------------
-TOIT_BC, TOIT_T = 7.6, 0.33
-
-
-def toit_points():
-    B, C = (0.0, 0.0), (TOIT_BC, 0.0)
-    A = (TOIT_BC / 2, TOIT_BC / 2 * tan(radians(38)))
-    M = (B[0] + TOIT_T * (A[0] - B[0]), B[1] + TOIT_T * (A[1] - B[1]))
-    N = (C[0] + TOIT_T * (A[0] - C[0]), C[1] + TOIT_T * (A[1] - C[1]))
-    return {"A": A, "B": B, "C": C, "M": M, "N": N}
-
-
-def toit(corrige):
-    Q = toit_points()
-    A, B, C, M, N = Q["A"], Q["B"], Q["C"], Q["M"], Q["N"]
-    ang, lig, lab = [], [], []
-    ang.append(r"\fill[otMuted!10] (0.55,-1.45) rectangle (7.05,0);")
-    ang.append(r"\draw[otMuted!60, line width=0.6pt] (0.55,0) -- (0.55,-1.45) -- (7.05,-1.45) -- (7.05,0);")
-    ang.append(rf"\fill[otOrange!10] {P(A)} -- {P(B)} -- {P(C)} -- cycle;")
-    aB, aC = direction(A, B), direction(A, C)
-    ang += secteur(A, aB, aC, 0.5, NAVY)
-    lab.append(etiquette(A, aB, aC, 0.85, deg(104), NAVY))
-    if corrige:
-        ang += secteur(B, 0, 38, 0.5, VERT)
-        lab.append(etiquette(B, 0, 38, 0.85, deg(38), VERT))
-        ang += secteur(C, 142, 180, 0.5, VERT)
-        lab.append(etiquette(C, 142, 180, 0.85, deg(38), VERT))
-        ang += secteur(M, 0, 38, 0.45, VERT)
-        lab.append(etiquette(M, 0, 38, 0.82, deg(38), VERT))
-        ang += secteur(N, 142, 180, 0.45, VERT)
-        lab.append(etiquette(N, 142, 180, 0.82, deg(38), VERT))
-        ang += secteur(M, 218, 360, 0.36, ORANGE)
-        lab.append(etiquette(M, 218, 360, 0.62, deg(142), ORANGE))
-    lig.append(rf"\draw[geoTrait] {P(A)} -- {P(B)} -- {P(C)} -- cycle;")
-    lig.append(trait(M, N, "otNavy, line width=1.6pt"))
-    lig += codage(A, B)
-    lig += codage(A, C)
-    lab.append(nom_libre((A[0], A[1] + 0.3), "$A$"))
-    lab.append(nom_libre(add(B, 200, 0.3), "$B$"))
-    lab.append(nom_libre(add(C, -20, 0.3), "$C$"))
-    lab += point(M, "M", 128, 0.3)
-    lab += point(N, "N", 52, 0.3)
-    return assembler(ang, lig, lab)
-
-
-# ---------------------------------------------------------------------------
-# Exercice 8 : rectangle ABCD, E sur [DC], DAE = 28°, EBC = 34°
+# Exercice 4 : rectangle ABCD, E sur [DC], DAE = 28°, EBC = 34°
 # ---------------------------------------------------------------------------
 RECT_H = 4.0
 
@@ -609,24 +404,12 @@ def carte():
 FIGURES = {
     "demi-droites-ox-oy-oz-ot-angle-35-degres": ex1(False),
     "angles-complementaires-et-supplementaires-calcules": ex1(True),
-    "deux-droites-secantes-angle-47-degres": ex2(False),
-    "angles-opposes-par-le-sommet-quatre-angles": ex2(True),
-    "deux-droites-coupees-par-une-secante-points-nommes": ex3("enonce"),
-    "angles-alternes-internes-forme-en-z": ex3("z"),
-    "angles-correspondants-forme-en-f": ex3("f"),
     "droites-paralleles-secante-angle-63-degres": ex4(False),
     "droites-paralleles-angles-calcules-63-et-117": ex4(True),
-    "situation-1-angles-alternes-internes-64-degres": situation(1),
-    "situation-2-angles-correspondants-81-et-79-degres": situation(2),
-    "situation-3-angles-115-et-65-degres": situation(3),
-    "situation-2-correspondants-differents-pas-paralleles": situation(2, True),
-    "situation-3-angle-65-calcule-alternes-internes": situation(3, True),
     "quatre-triangles-angles-a-calculer": quatre_triangles(False),
     "somme-des-angles-triangle-parallele-angle-plat": angle_plat(),
     "quatre-triangles-angles-calcules": quatre_triangles(True),
     "angles-95-et-90-degres-cotes-qui-ne-se-coupent-pas": angles_95_90(),
-    "toit-triangle-isocele-poutre-parallele": toit(False),
-    "toit-angles-calcules-38-et-142-degres": toit(True),
     "rectangle-abcd-point-e-angles-28-et-34-degres": rectangle("enonce"),
     "rectangle-angles-alternes-internes-62-degres": rectangle("z"),
     "rectangle-triangle-abe-isocele-angles-calcules": rectangle("final"),

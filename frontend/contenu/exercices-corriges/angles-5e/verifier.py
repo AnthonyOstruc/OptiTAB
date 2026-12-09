@@ -149,80 +149,21 @@ ok(cross(vec(O, Q1["x"]), vec(O, Q1["y"])) > 0 and cross(vec(O, Q1["x"]), vec(O,
 ok(90 - 72 == 18 and 180 - 72 == 108 and 180 - 110 == 70, "Ex1 Q5")
 
 # ---------------------------------------------------------------- Exercice 2
-Q2 = {"O": O, **{k: FIG.add(O, a, 2.0) for k, a in FIG.EX2.items()}}
-M2 = {n: mesure(Q2, n) for n in ("AOC", "BOD", "AOD", "BOC")}
-M2["COD"] = 180.0
-ok(aligne(Q2["A"], O, Q2["B"]) and aligne(Q2["C"], O, Q2["D"]), "Ex2 : droites (AB) et (CD) passant par O")
-for k, v in {"AOC": 47, "BOD": 47, "AOD": 133, "BOC": 133}.items():
-    ok(proche(M2[k], v), f"Ex2 : {k} mesure {M2[k]:.4f} au lieu de {v}")
-ok(opposes(Q2, "AOC", "BOD") and opposes(Q2, "AOD", "BOC") and not opposes(Q2, "AOC", "BOC"), "Ex2 : angles opposés")
-
-# ---------------------------------------------------------------- Exercice 3 (positions)
-Q3 = FIG.ex3_points()
-S3 = ("E", "F")
-ok(FIG.EX3_D1 != FIG.EX3_D2, "Ex3 : (d1) et (d2) ne doivent pas être parallèles")
-ok(aligne(Q3["A"], Q3["E"], Q3["B"]) and aligne(Q3["C"], Q3["F"], Q3["D"]) and aligne(Q3["G"], Q3["E"], Q3["F"])
-   and aligne(Q3["E"], Q3["F"], Q3["H"]), "Ex3 : alignements")
-ok(alternes_internes(Q3, "AEF", "EFD", S3), "Ex3 Q1 : AEF et EFD alternes-internes")
-ok(alternes_internes(Q3, "BEF", "EFC", S3), "Ex3 Q2 : BEF et EFC alternes-internes")
-ok(correspondants(Q3, "GEB", "EFD", S3), "Ex3 Q3 : GEB et EFD correspondants")
-ok(correspondants(Q3, "AEG", "CFE", S3), "Ex3 Q3 : AEG et CFE correspondants")
-ok(not correspondants(Q3, "GEB", "DFH", S3) and position(Q3, "GEB", S3)[1] == position(Q3, "DFH", S3)[1],
-   "Ex3 Q3 : DFH du même côté que GEB mais pas correspondant")
-ok(opposes(Q3, "GEB", "AEF") and not correspondants(Q3, "GEB", "AEF", S3), "Ex3 Q4 : GEB et AEF opposés")
-ok(not alternes_internes(Q3, "GEB", "EFC", S3), "Ex3 : GEB est externe")
-ok(abs(mesure(Q3, "GEB") - mesure(Q3, "EFD")) > 5, "Ex3 Q5 : GEB et EFD visiblement différents")
-for a, b in (("AEF", "EFD"), ("BEF", "EFC"), ("GEB", "EFD"), ("AEG", "CFE")):
-    ok(a in FIG.ex3("z") + FIG.ex3("f") and b in FIG.ex3("z") + FIG.ex3("f"), f"Ex3 schémas : légende {a}, {b}")
-
-# ---------------------------------------------------------------- Exercice 4
 Q4 = FIG.ex4_points()
 M4 = {n: mesure(Q4, n) for n in ("GEB", "EFD", "AEF", "BEF", "CFE")}
 for k, v in {"GEB": 63, "EFD": 63, "AEF": 63, "BEF": 117, "CFE": 117}.items():
-    ok(proche(M4[k], v), f"Ex4 : {k} mesure {M4[k]:.4f} au lieu de {v}")
-ok(correspondants(Q4, "GEB", "EFD", S3), "Ex4 Q1 : correspondants")
-ok(opposes(Q4, "AEF", "GEB"), "Ex4 Q2 : opposés par le sommet")
-ok(alternes_internes(Q4, "AEF", "EFD", S3), "Ex4 Q2 : vérification alternes-internes")
-ok(alternes_internes(Q4, "BEF", "CFE", S3), "Ex4 Q4 : alternes-internes")
-ok(not correspondants(Q4, "CFE", "GEB", S3) and not alternes_internes(Q4, "CFE", "GEB", S3), "Ex4 Q4 : erreur fréquente")
-ok(proche(cross(vec(Q4["A"], Q4["B"]), vec(Q4["C"], Q4["D"])), 0), "Ex4 : (d1) // (d2)")
+    ok(proche(M4[k], v), f"Ex2 : {k} mesure {M4[k]:.4f} au lieu de {v}")
+SEC = ("E", "F")    # la sécante (Δ) coupe (d1) en E et (d2) en F
+ok(correspondants(Q4, "GEB", "EFD", SEC), "Ex2 Q1 : correspondants")
+ok(opposes(Q4, "AEF", "GEB"), "Ex2 Q2 : opposés par le sommet")
+ok(alternes_internes(Q4, "AEF", "EFD", SEC), "Ex2 Q2 : vérification alternes-internes")
+ok(alternes_internes(Q4, "BEF", "CFE", SEC), "Ex2 Q4 : alternes-internes")
+ok(not correspondants(Q4, "CFE", "GEB", SEC) and not alternes_internes(Q4, "CFE", "GEB", SEC), "Ex2 Q4 : erreur fréquente")
+ok(proche(cross(vec(Q4["A"], Q4["B"]), vec(Q4["C"], Q4["D"])), 0), "Ex2 : (d1) // (d2)")
 f4 = FIG.ex4(True)
-ok(f4.count("$63^{\\circ}$") == 3 and f4.count("$117^{\\circ}$") == 2, "Ex4 schéma corrigé : étiquettes")
+ok(f4.count("$63^{\\circ}$") == 3 and f4.count("$117^{\\circ}$") == 2, "Ex2 schéma corrigé : étiquettes")
 
-# ---------------------------------------------------------------- Exercice 5
-for k, (haut_attendu, bas_attendu, paralleles) in {1: (64, 64, True), 2: (81, 79, False), 3: (115, 65, True)}.items():
-    s = FIG.SITUATIONS[k]
-    H, B = FIG.situation_points(k)
-    nh, nb = s["noms"]
-    Q = {nh: H, nb: B,
-         "g1": FIG.add(H, s["haut"] + 180, 1), "d1": FIG.add(H, s["haut"], 1),
-         "g2": FIG.add(B, s["bas"] + 180, 1), "d2": FIG.add(B, s["bas"], 1),
-         "h": FIG.add(H, s["phi"], 1), "b": FIG.add(B, s["phi"] + 180, 1)}
-    sec = (nh, nb)
-    if k == 1:      # en M : sous (d1), à gauche ; en N : au-dessus de (d2), à droite
-        a1, a2 = ("g1", nh, nb), ("d2", nb, nh)
-        ok(alternes_internes(Q, a1, a2, sec), "Ex5 S1 : alternes-internes")
-    elif k == 2:    # en P : au-dessus de (d3), à droite ; en Q : au-dessus de (d4), à droite
-        a1, a2 = ("d1", nh, "h"), ("d2", nb, nh)
-        ok(correspondants(Q, a1, a2, sec), "Ex5 S2 : correspondants")
-    else:           # en R : au-dessus de (d5), à gauche ; en S : au-dessus de (d6), à droite
-        a1, a2 = ("g1", nh, "h"), ("d2", nb, nh)
-        a3 = ("g1", nh, nb)
-        ok(proche(mesure(Q, a3), 180 - haut_attendu), "Ex5 S3 : angle calculé en R")
-        ok(alternes_internes(Q, a3, a2, sec), "Ex5 S3 : alternes-internes après calcul")
-        ok(not alternes_internes(Q, a1, a2, sec) and not correspondants(Q, a1, a2, sec), "Ex5 S3 : données non comparables")
-        ok(position(Q, a1, sec)[2] is False and position(Q, a1, sec)[1] != position(Q, a2, sec)[1],
-           "Ex5 S3 : 115° au-dessus de (d5) et de l'autre côté de la sécante")
-    ok(proche(mesure(Q, a1), haut_attendu), f"Ex5 S{k} : angle en {nh} {mesure(Q, a1):.4f} au lieu de {haut_attendu}")
-    ok(proche(mesure(Q, a2), bas_attendu), f"Ex5 S{k} : angle en {nb} {mesure(Q, a2):.4f} au lieu de {bas_attendu}")
-    ok((s["haut"] == s["bas"]) == paralleles, f"Ex5 S{k} : parallélisme")
-# S2 : les droites se coupent à droite, loin de la figure
-s2 = FIG.SITUATIONS[2]
-H2, B2 = FIG.situation_points(2)
-t = (H2[1] - B2[1]) / sin(radians(s2["bas"]))  # sur (d4), distance jusqu'à la hauteur de (d3)
-ok(t > 20 and cos(radians(s2["bas"])) > 0, "Ex5 S2 : intersection à droite, hors figure")
-
-# ---------------------------------------------------------------- Exercice 6
+# ---------------------------------------------------------------- Exercice 3 (somme des angles d'un triangle)
 T6 = {**FIG.tri_abc(), **FIG.tri_def(), **FIG.tri_ghi(), **FIG.tri_pqr()}
 tri = lambda V, a, b, c: angle(V[a], V[b], V[c])
 abc, dfe, ghi, pqr = FIG.tri_abc(), FIG.tri_def(), FIG.tri_ghi(), FIG.tri_pqr()
@@ -232,45 +173,33 @@ M6 = {"A": tri(abc, "A", "B", "C"), "B": tri(abc, "B", "A", "C"), "C": tri(abc, 
       "P": tri(pqr, "P", "Q", "R"), "Q": tri(pqr, "Q", "P", "R"), "R": tri(pqr, "R", "P", "Q"),
       "K": 95.0, "L": 90.0}
 for k, v in {"A": 47, "B": 68, "C": 65, "D": 90, "E": 34, "F": 56, "G": 40, "H": 70, "I": 70, "P": 36, "Q": 72, "R": 72}.items():
-    ok(proche(M6[k], v), f"Ex6 : angle {k} mesure {M6[k]:.4f} au lieu de {v}")
-ok(proche(hypot(*vec(ghi["G"], ghi["H"])), hypot(*vec(ghi["G"], ghi["I"]))), "Ex6 : GH = GI")
-ok(proche(hypot(*vec(pqr["P"], pqr["Q"])), hypot(*vec(pqr["P"], pqr["R"]))), "Ex6 : PQ = PR")
+    ok(proche(M6[k], v), f"Ex3 : angle {k} mesure {M6[k]:.4f} au lieu de {v}")
+ok(proche(hypot(*vec(ghi["G"], ghi["H"])), hypot(*vec(ghi["G"], ghi["I"]))), "Ex3 : GH = GI")
+ok(proche(hypot(*vec(pqr["P"], pqr["Q"])), hypot(*vec(pqr["P"], pqr["R"]))), "Ex3 : PQ = PR")
 big = FIG.tri_abc(3.6)
 ok(all(proche(tri(big, *o), v) for o, v in ((("A", "B", "C"), 47), (("B", "A", "C"), 68), (("C", "A", "B"), 65))),
-   "Ex6 : triangle de la parallèle")
+   "Ex3 : triangle de la parallèle")
 fq, fc = FIG.quatre_triangles(False), FIG.quatre_triangles(True)
-ok(fq.count("$?$") == 6, "Ex6 schéma : 6 angles à calculer")
+ok(fq.count("$?$") == 6, "Ex3 schéma : 6 angles à calculer")
 for v, nb in ((65, 1), (56, 1), (70, 2), (72, 2), (36, 1), (47, 1), (68, 1), (34, 1), (40, 1)):
-    ok(fc.count(f"${v}^{{\\circ}}$") == nb, f"Ex6 schéma corrigé : {v}° × {nb}")
-ok(95 + 90 > 180, "Ex6 Q5")
+    ok(fc.count(f"${v}^{{\\circ}}$") == nb, f"Ex3 schéma corrigé : {v}° × {nb}")
+ok(95 + 90 > 180, "Ex3 Q5")
 
-# ---------------------------------------------------------------- Exercice 7
-Q7 = FIG.toit_points()
-M7 = {n: mesure(Q7, n) for n in ("BAC", "ABC", "ACB", "AMN", "BMN", "ANM", "MAN")}
-for k, v in {"BAC": 104, "ABC": 38, "ACB": 38, "AMN": 38, "BMN": 142, "ANM": 38, "MAN": 104}.items():
-    ok(proche(M7[k], v), f"Ex7 : {k} mesure {M7[k]:.4f} au lieu de {v}")
-ok(aligne(Q7["A"], Q7["M"], Q7["B"]) and aligne(Q7["A"], Q7["N"], Q7["C"]), "Ex7 : M sur [AB], N sur [AC]")
-ok(proche(Q7["M"][1], Q7["N"][1]) and proche(Q7["B"][1], Q7["C"][1]), "Ex7 : (MN) // (BC)")
-ok(correspondants(Q7, "AMN", "ABC", ("M", "B")), "Ex7 Q2 : AMN et ABC correspondants (sécante (AB))")
-ok(correspondants(Q7, "ANM", "ACB", ("N", "C")), "Ex7 Q4 : ANM et ACB correspondants (sécante (AC))")
-ok(proche(hypot(*vec(Q7["A"], Q7["M"])), hypot(*vec(Q7["A"], Q7["N"]))), "Ex7 : AM = AN")
-ok(abs(FIG.TOIT_T - 0.5) > 0.1, "Ex7 : M n'est pas le milieu de [AB]")
-
-# ---------------------------------------------------------------- Exercice 8
+# ---------------------------------------------------------------- Exercice 4 (synthèse)
 Q8 = FIG.rectangle_points()
 M8 = {n: mesure(Q8, n) for n in ("DAE", "EBC", "DEA", "EAB", "DAB", "CEB", "AEB", "ABE", "ABC")}
 M8["BEC"] = M8["CEB"]
 for k, v in {"DAE": 28, "EBC": 34, "DEA": 62, "EAB": 62, "DAB": 90, "CEB": 56, "AEB": 62, "ABE": 56, "ABC": 90}.items():
-    ok(proche(M8[k], v), f"Ex8 : {k} mesure {M8[k]:.4f} au lieu de {v}")
+    ok(proche(M8[k], v), f"Ex4 : {k} mesure {M8[k]:.4f} au lieu de {v}")
 A8, B8, C8, D8, E8 = (Q8[k] for k in "ABCDE")
-ok(aligne(D8, E8, C8) and D8[0] < E8[0] < C8[0], "Ex8 : E sur [DC]")
-ok(proche(angle(D8, A8, C8), 90) and proche(angle(C8, D8, B8), 90), "Ex8 : rectangle")
-ok(alternes_internes(Q8, "DEA", "EAB", ("E", "A")), "Ex8 Q2 : DEA et EAB alternes-internes (sécante (AE))")
-ok(proche(hypot(*vec(B8, A8)), hypot(*vec(B8, E8))), "Ex8 Q6 : BA = BE")
-ok(proche(M8["EAB"] + M8["AEB"] + M8["ABE"], 180), "Ex8 Q5 : somme du triangle ABE")
+ok(aligne(D8, E8, C8) and D8[0] < E8[0] < C8[0], "Ex4 : E sur [DC]")
+ok(proche(angle(D8, A8, C8), 90) and proche(angle(C8, D8, B8), 90), "Ex4 : rectangle")
+ok(alternes_internes(Q8, "DEA", "EAB", ("E", "A")), "Ex4 Q2 : DEA et EAB alternes-internes (sécante (AE))")
+ok(proche(hypot(*vec(B8, A8)), hypot(*vec(B8, E8))), "Ex4 Q6 : BA = BE")
+ok(proche(M8["EAB"] + M8["AEB"] + M8["ABE"], 180), "Ex4 Q5 : somme du triangle ABE")
 
 # ---------------------------------------------------------------- Égalités de la page
-VALEURS = {1: M1, 2: M2, 4: M4, 6: M6, 7: M7, 8: M8}
+VALEURS = {1: M1, 2: M4, 3: M6, 4: M8}
 exos = re.split(r"^## Exercice (\d+) :", CORPS, flags=re.M)
 nb_egalites = 0
 for i in range(1, len(exos), 2):
@@ -312,9 +241,9 @@ ok(nb_egalites >= 60, f"seulement {nb_egalites} égalités contrôlées")
 
 # phrases-réponses : la valeur annoncée est bien la valeur mesurée
 REPONSES = {
-    1: [("yOz", 55), ("yOt", 145)], 2: [("BOD", 47), ("AOD", 133), ("BOC", 133)],
-    4: [("EFD", 63), ("AEF", 63), ("BEF", 117), ("CFE", 117)],
-    7: [("ABC", 38), ("AMN", 38), ("BMN", 142)], 8: [("DEA", 62), ("EAB", 62), ("CEB", 56), ("AEB", 62), ("ABE", 56)],
+    1: [("yOz", 55), ("yOt", 145)],
+    2: [("EFD", 63), ("AEF", 63), ("BEF", 117), ("CFE", 117)],
+    4: [("DEA", 62), ("EAB", 62), ("CEB", 56), ("AEB", 62), ("ABE", 56)],
 }
 for k, lst in REPONSES.items():
     bloc = exos[2 * list(map(int, exos[1::2])).index(k) + 2]
@@ -429,13 +358,13 @@ for mode, v in (("deux", {"a": "", "b": "3"}), ("deux", {"a": "abc", "b": "3"}),
                 ("isocele", {"quoi": "base", "a": ""})):
     r = outil([[mode, v]])["out"][0]
     ok("vide" in r or "erreur" in r, f"outil : saisie {v} acceptée")
-# valeurs de départ de l'outil : ne donnent aucune réponse de l'exercice 6
+# valeurs de départ de l'outil : ne donnent aucune réponse de l'exercice 3
 dep = res["depart"]
 depart = [attendu("deux", dep["deux"]), attendu("isocele", dep["isocele"]), attendu("rectangle", dep["rectangle"])]
 reponses6 = {47, 68, 65, 34, 56, 40, 70, 72, 36}
 for t in depart:
-    ok(t is not None and not ({round(x, 6) for x in t} - {90.0} <= reponses6), f"outil : départ {t} trop proche de l'exercice 6")
-    ok(not ({round(x, 6) for x in t} & {65.0, 56.0, 70.0, 36.0}), f"outil : départ {t} donne une réponse de l'exercice 6")
+    ok(t is not None and not ({round(x, 6) for x in t} - {90.0} <= reponses6), f"outil : départ {t} trop proche de l'exercice 3")
+    ok(not ({round(x, 6) for x in t} & {65.0, 56.0, 70.0, 36.0}), f"outil : départ {t} donne une réponse de l'exercice 3")
 mjs = (FRONT / "scripts" / "ressources" / "outils.mjs").read_text(encoding="utf-8")
 ok("'angles-triangle'" in mjs, "outil déclaré dans outils.mjs")
 
@@ -458,8 +387,8 @@ for f in figs:
     ok(f'"{f["nom"]}":' in src, f"figure absente de figures.py : {f['nom']}")
 ok("brevet" not in TEXTE.lower(), "« brevet » interdit en 5e")
 ok("sweelco" not in TEXTE.lower(), "nom interdit")
-ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 8, "8 exercices")
-ok(re.search(r"## Exercice 8 :.*\n\n\*[^*]*· Synthèse ·", CORPS) is not None, "le dernier exercice doit être une « Synthèse »")
+ok(len(re.findall(r"^## Exercice \d+ :", CORPS, re.M)) == 4, "4 exercices (consigne du 08/12/2026)")
+ok(re.search(r"## Exercice 4 :.*\n\n\*[^*]*· Synthèse ·", CORPS) is not None, "le dernier exercice doit être une « Synthèse »")
 nq = 0
 for bloc in CORPS.split("[CORRECTION]")[1:]:
     corr = bloc.split("[FIN_CORRECTION]")[0]
@@ -476,7 +405,8 @@ for i in range(1, len(exos), 2):
     corrigees = len(re.findall(r"^#### Question ", txt, re.M))
     ok(posees == corrigees, f"Ex{k} : {posees} questions posées, {corrigees} corrigées")
 ok(CORPS.count("[ABONNEMENT]") == 1 and CORPS.count("[OUTIL]") == 1, "marqueurs ABONNEMENT / OUTIL")
-ok(CORPS.index("[OUTIL]") > CORPS.index("## Exercice 6") and CORPS.index("[OUTIL]") < CORPS.index("## Exercice 7"), "outil après l'exercice 6")
+ok(CORPS.index("## Exercice 2") < CORPS.index("[ABONNEMENT]") < CORPS.index("## Exercice 3"), "abonnement après l’exercice 2")
+ok(CORPS.index("## Exercice 3") < CORPS.index("[OUTIL]") < CORPS.index("## Exercice 4"), "outil après l’exercice 3")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):

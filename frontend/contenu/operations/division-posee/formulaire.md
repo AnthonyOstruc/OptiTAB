@@ -12,8 +12,8 @@
   "niveaux": ["Primaire", "Collège"],
   "ordre": 4,
   "publie": "2026-11-16",
-  "modifie": "2026-12-06",
-  "liees": ["fiches/divisions-posees-cm1", "fiches/divisions-posees-6e", "formulaires/division-euclidienne"],
+  "modifie": "2026-12-10",
+  "liees": ["fiches/divisions-posees-cm1", "fiches/divisions-posees-6e", "formulaires/division-euclidienne", "exercices-corriges/nombres-decimaux-6e", "exercices-corriges/nombres-decimaux-cm2", "exercices-corriges/problemes-cm2", "exercices-corriges/problemes-cm1"],
   "motsCles": ["division posée", "comment faire une division", "poser une division", "division euclidienne", "division à deux chiffres", "division avec virgule", "division décimale", "potence", "quotient et reste", "méthode de la division"],
   "figures": [
     { "nom": "division_vocabulaire", "alt": "Division posée de 1 475 par 6 : le dividende 1 475 à gauche de la potence, le diviseur 6 à droite, le quotient 245 sous le diviseur et le reste 5 en bas ; 1 475 = 6 × 245 + 5 avec 5 < 6." },
@@ -106,6 +106,8 @@ On abaisse le $5$ : on obtient $35$. En $35$, il y a $5$ fois $6$ ($6 \times 5 =
 ::: attention Erreur fréquente
 Si un reste est plus grand que le diviseur (ou égal), le chiffre écrit au quotient est trop petit : on l’augmente de $1$. Si on ne peut pas soustraire, il est trop grand : on le diminue de $1$.
 :::
+
+Les [problèmes corrigés de CM1](/ressources-gratuites/exercices-corriges/problemes-cm1/) montrent comment lire le quotient et le reste d’une division par un nombre à un chiffre : garder le quotient, lui ajouter $1$, ou répondre par le reste.
 
 ## III. Le zéro au quotient {Primaire}
 

@@ -53,7 +53,8 @@
     }
   ],
   "liees": [
-    "operations/multiplication-posee"
+    "operations/multiplication-posee",
+    "exercices-corriges/multiplication-ce2"
   ],
   "chapitresLies": [
     "ce2/multiplier-en-colonnes-par-un-chiffre"
@@ -136,4 +137,4 @@ Imprimez en A4, à **100 %** (taille réelle) : les carreaux mesurent alors $5$ 
 - Vérifier avec un ordre de grandeur.
 :::
 
-La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page.
+La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page. Pour s’entraîner sur des problèmes, les [exercices corrigés de multiplication de CE2](/ressources-gratuites/exercices-corriges/multiplication-ce2/) font poser une multiplication avec deux retenues, puis comparer deux distances.

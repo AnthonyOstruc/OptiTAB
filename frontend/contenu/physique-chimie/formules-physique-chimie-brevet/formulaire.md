@@ -24,6 +24,7 @@
     "physique-chimie/formules-de-mecanique",
     "physique-chimie/masse-volumique-des-materiaux",
     "physique-chimie/lois-de-l-electricite",
+    "physique-chimie/loi-d-ohm-exercices-corriges",
     "physique-chimie/quantite-de-matiere-concentration",
     "physique-chimie/ions-courants",
     "tables/tableau-de-conversion",
@@ -268,6 +269,8 @@ Une résistance de 220 Ω est traversée par un courant de 50 mA, soit 0,050 
 ::: attention Les milliampères
 On convertit les milliampères en ampères avant d’utiliser la loi d’Ohm : 50 mA = 0,050 A. La loi d’Ohm ne s’applique qu’à une résistance (un conducteur ohmique) : sa caractéristique, la tension en fonction de l’intensité, est une droite qui passe par l’origine.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur la loi d’Ohm](/ressources-gratuites/physique-chimie/loi-d-ohm-exercices-corriges/) reprennent ces calculs pas à pas, jusqu’à un exercice type brevet.
 
 ## X. La puissance et l’énergie électrique {Collège}
 

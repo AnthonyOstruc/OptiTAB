@@ -123,7 +123,8 @@
     "tables/nombres-premiers",
     "exercices-corriges/fractions-4e",
     "exercices-corriges/arithmetique-3e",
-    "exercices-corriges/probabilites-conditionnelles-premiere"
+    "exercices-corriges/probabilites-conditionnelles-premiere",
+    "exercices-corriges/statistiques-3e"
   ],
   "chapitresLies": [
     "3e/probabilites",
@@ -182,7 +183,7 @@
 - La **fréquence** d’un résultat est son nombre d’apparitions divisé par le nombre d’essais. Sur un grand nombre d’essais, elle se rapproche de la probabilité.
 :::
 
-Le [formulaire de probabilités](/ressources-gratuites/formulaires/probabilites/) résume les formules du collège au lycée, et le [formulaire de statistiques](/ressources-gratuites/formulaires/statistiques/) rappelle le calcul des fréquences. La [liste des nombres premiers](/ressources-gratuites/tables/nombres-premiers/) sert à la question 4 de l’exercice 1, et les fractions se simplifient comme dans les [exercices corrigés sur les fractions](/ressources-gratuites/exercices-corriges/fractions-4e/). Les nombres premiers sont travaillés en détail dans les [exercices corrigés d’arithmétique de 3e](/ressources-gratuites/exercices-corriges/arithmetique-3e/). Les arbres de probabilités se prolongent au lycée avec les [exercices corrigés de probabilités conditionnelles de 1re](/ressources-gratuites/exercices-corriges/probabilites-conditionnelles-premiere/).
+Le [formulaire de probabilités](/ressources-gratuites/formulaires/probabilites/) résume les formules du collège au lycée, et le [formulaire de statistiques](/ressources-gratuites/formulaires/statistiques/) rappelle le calcul des fréquences. La [liste des nombres premiers](/ressources-gratuites/tables/nombres-premiers/) sert à la question 4 de l’exercice 1, et les fractions se simplifient comme dans les [exercices corrigés sur les fractions](/ressources-gratuites/exercices-corriges/fractions-4e/). Les nombres premiers sont travaillés en détail dans les [exercices corrigés d’arithmétique de 3e](/ressources-gratuites/exercices-corriges/arithmetique-3e/). Les arbres de probabilités se prolongent au lycée avec les [exercices corrigés de probabilités conditionnelles de 1re](/ressources-gratuites/exercices-corriges/probabilites-conditionnelles-premiere/). Moyenne, médiane et étendue, l’autre moitié de ce thème au brevet, sont travaillées dans les [exercices corrigés de statistiques de 3e](/ressources-gratuites/exercices-corriges/statistiques-3e/).
 
 ## Exercice 1 : Calculer une probabilité {Collège}
 

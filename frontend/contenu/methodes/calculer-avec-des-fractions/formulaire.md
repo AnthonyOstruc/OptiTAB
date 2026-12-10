@@ -13,13 +13,13 @@
   "ordre": 4,
   "outil": "fraction",
   "publie": "2026-11-16",
-  "modifie": "2026-11-16",
+  "modifie": "2026-12-10",
   "motsCles": ["calcul fraction", "calculer avec des fractions", "simplifier une fraction", "additionner des fractions", "multiplier des fractions", "diviser des fractions", "même dénominateur", "calculatrice fraction"],
   "figures": [
     { "nom": "fraction_egales", "alt": "Deux barres de même longueur : la première partagée en 4 parts dont 3 colorées, la seconde en 12 parts dont 9 colorées ; la partie colorée est la même, donc 3/4 = 9/12." },
     { "nom": "carte_fraction", "alt": "Aperçu : une barre partagée en 4 parts dont 3 sont colorées, la fraction 3/4.", "carte": true }
   ],
-  "liees": ["tables/fractions-decimaux-pourcentages"],
+  "liees": ["tables/fractions-decimaux-pourcentages", "exercices-corriges/fractions-cm1", "exercices-corriges/fractions-cm2", "exercices-corriges/fractions-6e", "exercices-corriges/fractions-4e", "exercices-corriges/fractions-ce2"],
   "chapitresLies": [
     "cm2/comparer-et-calculer-avec-des-fractions",
     "6e/comparer-et-calculer-des-fractions",
@@ -94,3 +94,5 @@ $$\frac{3}{4} \div \frac{5}{6} = \frac{3}{4} \times \frac{6}{5} = \frac{18}{20} 
 Pour prendre les $\dfrac{3}{4}$ de $60$, on partage $60$ en $4$, puis on prend $3$ parts :
 
 $$60 \div 4 = 15 \qquad \text{puis} \qquad 15 \times 3 = 45$$
+
+Pour s’entraîner, les [exercices corrigés sur les fractions de 6e](/ressources-gratuites/exercices-corriges/fractions-6e/) reprennent la simplification, la comparaison, l’addition et la fraction d’une quantité ; ceux de [4e](/ressources-gratuites/exercices-corriges/fractions-4e/) ajoutent la multiplication et la division. À l’école primaire, les exercices corrigés de [CE2](/ressources-gratuites/exercices-corriges/fractions-ce2/), de [CM1](/ressources-gratuites/exercices-corriges/fractions-cm1/) et de [CM2](/ressources-gratuites/exercices-corriges/fractions-cm2/) commencent par la lecture d’une fraction, les fractions égales et la demi-droite graduée.

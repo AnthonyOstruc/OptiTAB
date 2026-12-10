@@ -15,7 +15,7 @@
   ],
   "ordre": 1,
   "publie": "2026-12-07",
-  "modifie": "2026-12-07",
+  "modifie": "2026-12-10",
   "outil": "angles-triangle",
   "motsCles": [
     "exercices corrigés angles 5e",
@@ -85,7 +85,9 @@
   "liees": [
     "tables/symboles-mathematiques",
     "formulaires/pythagore-thales-trigonometrie",
-    "exercices-corriges/perimetres-aires-6e"
+    "exercices-corriges/perimetres-aires-6e",
+    "exercices-corriges/proportionnalite-5e",
+    "exercices-corriges/nombres-relatifs-5e"
   ],
   "chapitresLies": [
     "5e/angles-et-droites-paralleles",

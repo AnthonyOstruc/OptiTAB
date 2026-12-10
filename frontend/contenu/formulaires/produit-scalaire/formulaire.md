@@ -12,12 +12,13 @@
   "niveaux": ["Lycée", "Supérieur"],
   "ordre": 25,
   "publie": "2026-11-09",
-  "modifie": "2026-11-09",
+  "modifie": "2026-12-09",
   "motsCles": ["produit scalaire formule", "produit scalaire coordonnées", "vecteurs orthogonaux", "vecteur normal", "équation cartésienne d'une droite", "équation d'un cercle", "équation d'un plan", "projeté orthogonal"],
   "figures": [
     { "nom": "projete_orthogonal", "alt": "Vecteurs AB et AC formant un angle θ, et H, projeté orthogonal de C sur la droite (AB) : le produit scalaire AB · AC est égal à AB · AH." },
     { "nom": "droite_normale", "alt": "Droite d’équation 2x − y − 1 = 0 passant par le point (1 ; 1), avec un vecteur directeur u(1 ; 2) le long de la droite et un vecteur normal n(−2 ; 1) perpendiculaire." }
   ],
+  "liees": ["exercices-corriges/geometrie-espace-terminale"],
   "chapitresLies": [
     "seconde/manipuler-les-vecteurs-du-plan",
     "seconde/representer-et-caracteriser-les-droites-du-plan",
@@ -111,6 +112,8 @@ Dans un repère orthonormé de l’espace, avec $\vec{u}(x\,;y\,;z)$ et $\vec{v}
 | Plan de vecteur normal $\vec{n}(a\,;b\,;c)$ | $ax + by + cz + d = 0$ |
 | Droite passant par $A$, dirigée par $\vec{u}(\alpha\,;\beta\,;\gamma)$ | $x = x_A + t\alpha$, $y = y_A + t\beta$, $z = z_A + t\gamma$ ($t \in \mathbb{R}$) |
 | Droite orthogonale à un plan | son vecteur directeur est normal au plan |
+
+Pour s’entraîner, les [exercices corrigés de géométrie dans l’espace en Terminale](/ressources-gratuites/exercices-corriges/geometrie-espace-terminale/) appliquent ces formules : représentations paramétriques, vecteur normal, équation d’un plan, projeté orthogonal et distance d’un point à un plan.
 
 ## VII. Distances, produit vectoriel {Supérieur}
 

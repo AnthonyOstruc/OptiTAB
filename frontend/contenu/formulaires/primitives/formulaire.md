@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "aire_integrale", "alt": "Courbe d’une fonction positive f ; l’aire du domaine coloré entre la courbe, l’axe des abscisses et les droites x = a et x = b est l’intégrale de a à b de f(x) dx." }
   ],
+  "liees": ["exercices-corriges/integrales-terminale"],
   "chapitresLies": [
     "terminale/primitives",
     "terminale/calcul-integral",

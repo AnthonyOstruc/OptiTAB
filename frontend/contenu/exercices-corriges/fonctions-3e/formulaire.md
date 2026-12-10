@@ -82,7 +82,8 @@
     "formulaires/fonctions-affines-equation-de-droite",
     "formulaires/produit-en-croix-proportionnalite",
     "exercices-corriges/calcul-litteral-3e",
-    "exercices-corriges/thales-3e"
+    "exercices-corriges/thales-3e",
+    "exercices-corriges/fonctions-seconde"
   ],
   "chapitresLies": [
     "3e/notion-de-fonction",
@@ -141,7 +142,7 @@
 - Une **fonction affine** s’écrit $f(x) = ax + b$ : sa représentation graphique est une droite, de **coefficient directeur** $a$ et d’**ordonnée à l’origine** $b$. Pour deux nombres différents $x_1$ et $x_2$, $a = \dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$.
 :::
 
-Le [formulaire sur les fonctions affines et les équations de droites](/ressources-gratuites/formulaires/fonctions-affines-equation-de-droite/) résume les formules utilisées dans cette page, et la fiche [produit en croix et proportionnalité](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/) revient sur les situations de proportionnalité. Pour les calculs avec des lettres, voir les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/).
+Le [formulaire sur les fonctions affines et les équations de droites](/ressources-gratuites/formulaires/fonctions-affines-equation-de-droite/) résume les formules utilisées dans cette page, et la fiche [produit en croix et proportionnalité](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/) revient sur les situations de proportionnalité. Pour les calculs avec des lettres, voir les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/). Pour la suite au lycée, voir les [exercices corrigés sur les fonctions de seconde](/ressources-gratuites/exercices-corriges/fonctions-seconde/).
 
 ## Exercice 1 : Lire des images et des antécédents sur une courbe {Collège}
 

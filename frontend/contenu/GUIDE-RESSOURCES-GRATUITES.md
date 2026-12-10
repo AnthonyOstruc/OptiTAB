@@ -249,10 +249,649 @@ aussi tout caractère de contrôle (une tabulation née d'un « \t » avalé par
 heredoc transformait « \times » en « imes » sans autre alerte). Schémas :
 balances de Roberval aux plateaux chargés des masses de l'énoncé, masses
 retirées des deux côtés en pointillés, étapes de résolution alignées sur
-« = » avec l'opération écrite entre deux lignes).
+« = » avec l'opération écrite entre deux lignes) ;
+`limites-terminale` (Tle, modèle des pages de limites : chaque limite est
+écrite seule dans une formule « $\lim\limits_{x \to a} … = …$ » (a = ±\infty,
+un nombre, ou « 2^- », « 0^+ ») et recalculée par `sympy.limit` avec une
+variable réelle ; une limite écrite autrement, ou dans un bloc, est refusée, et
+la liste des limites annoncées doit être exactement celle prévue. Une
+substitution posée dans le corrigé (X = √x) est appliquée avant de comparer.
+Sur téléphone, un calcul long s'écrit en `aligned` avec des lignes qui
+commencent par « &- » ou « &= » (le vérificateur relit la chaîne d'un seul
+tenant), et un tableau de variations à 4 valeurs ou avec double barre se met
+hors de l'encadré « étape », sinon il déborde de 10 à 17 px. Schémas :
+graduations écrites à la main (`grad`, fond blanc) au-dessus ou au-dessous de
+l'axe selon le côté libre de la courbe, avec `xticklabels={}` — et non
+`xticklabel={}`, qui laisse les graduations d'origine) ;
+`integrales-terminale` (Tle, modèle des pages d'intégrales : les intégrales
+s'écrivent `\int_{a}^{b} … \,\mathrm{d}x` et les crochets
+`\Big[F(x)\Big]_{a}^{b}`, le vérificateur les calcule (`INTEG`, `CROCHET`) ;
+une intégrale qui dépend de n (suite d'intégrales Iₙ) reste non calculée et
+se contrôle en plusieurs valeurs de n ; les noms u, v, u′, v′ d'une
+intégration par parties sont propres à la question (`NOMMES_Q`) ; une
+équation écrite (« x(3 − x) = 0 ») est déclarée dans `EQUATIONS` et résolue.
+Aires : toujours le signe de f d'abord, l'aire d'une partie sous l'axe est
+l'opposé de l'intégrale, et l'aire totale se recalcule avec la valeur
+absolue. Pas de `\lim` dans cette page : les limites sont dites en mots) ;
+`loi-binomiale-terminale` (Tle, modèle des pages de probabilités avec une
+loi : chaque `P(X = k)`, `P(X \leqslant k)`, `P(X \geqslant k)`, `E(X)`,
+`V(X)`, `\sigma(X)` écrit dans la page OU dans un schéma est remplacé par sa
+valeur exacte, tirée de la loi refaite à partir des seules données de
+l'énoncé (`probas`), avant de contrôler égalités et arrondis ; les événements
+d'un arbre (`P(R \cap G)`, `P_G(R)`…) sont dans un dictionnaire calculé, pas
+recopié ; chaque `\mathcal{B}(n\,;p)` écrit doit être la loi de son exercice ;
+les textes des schémas passent par le même contrôle que la page, et les
+barres des diagrammes sont mesurées dans le code TikZ (hauteur = probabilité ×
+échelle). Un bloc `aligned` peut contenir plusieurs calculs : une ligne qui
+commence par « & » ou « \iff » continue la précédente, sinon elle en commence
+un nouveau. Une chaîne « ⟺ » s'écrit `&A \\ \iff {} &B \\ …` (une équivalence
+par ligne, sinon 83 % sur téléphone) et chaque maillon doit avoir les mêmes
+solutions sur une grille de valeurs de n. Une affirmation fausse volontaire
+d'une « Erreur fréquente » (« P(X ⩾ 2) = 1 − P(X = 2) ») est déclarée dans
+`FAUSSES`. Contexte : jamais celui d'une page voisine — l'association
+sportive d'un lycée était déjà dans probabilites-conditionnelles-premiere,
+l'exercice 4 est donc devenu « graines de tomates » avec les mêmes nombres).
 Dans un `verifier.py`, toute boucle qui cherche une écriture décimale
 (`while (x * 10 ** d).denominator != 1`) est bornée : une faute volontaire
 qui donne 10 000/7 la faisait tourner sans fin.
+`fonctions-seconde` (2nde, modèle des pages de fonctions avec des courbes :
+chaque relation en x est résolue sur le domaine de l'exercice — ℝ, [0 ; 4] ou
+[0 ; 20] — ; vraie partout, c'est une identité ; sinon elle est déclarée dans
+`EQUATIONS` avec son ensemble de solutions exact ; les chaînes « ⟺ » sont
+contrôlées maillon par maillon, « \text{ou} » et « x \in intervalle » compris ;
+les tableaux de signes et de variations `::: tableau` sont refaits : signe au
+milieu de chaque intervalle, zéros, valeurs et sens des flèches). Schémas des
+courbes : classe `Repere` de `figures/figures.py`, qui enregistre chaque trait
+et place chaque étiquette dans une position libre (plusieurs ancres, distances
+et décalages essayés ; sinon erreur avec la raison de chaque essai). Piège du
+détecteur : le gris clair du quadrillage ressemble aux bords lissés des
+lettres, donc une étiquette traversée par une ligne horizontale du quadrillage
+est signalée « visible > 18 px » même sans vrai chevauchement : graduations de
+l'axe des ordonnées posées au-dessus de leur ligne (ancre « south east »,
+distance 0,05 cm) et étiquettes jamais coupées par une ligne du quadrillage.
+Le schéma d'un énoncé ne donne ni la réponse ni ce que la question demande
+d'exprimer (enclos : côté noté ℓ, pas « 40 − 2x »). Un tableau de signes à
+4 valeurs se met hors de l'encadré « étape » (18 px de trop sur téléphone).
+`statistiques-3e` (3e, modèle des pages de statistiques : séries et tableaux
+d'effectifs déclarés une seule fois en tête de `figures/figures.py`, relus par
+`verifier.py` ; chaque nombre de la page est évalué en fractions exactes —
+milliers « 1\,404 », « ^\circ », « \% », « \div », « \dfrac » — et comparé au
+calcul refait : moyenne, médiane, étendue, fréquences, effectifs cumulés,
+angles du diagramme circulaire ; les lignes alignées sont coupées sur
+« \qquad » ; les listes rangées de la page sont refaites à partir des données).
+Schémas : la hauteur de chaque barre est mesurée dans le code et comparée à la
+valeur (tolérance 0,000 6 cm, due aux arrondis), les arcs du diagramme
+circulaire et les cases du tableur sont relus, et chaque légende chiffrée est
+tirée d'un dictionnaire `LEGENDES` recalculé. Piège : ranger les données pour
+que l'erreur fréquente se voie (si la 5e valeur non rangée vaut déjà la
+médiane, l'erreur « oublier de ranger » donne le bon résultat et ne montre
+rien). En 3e, l'exercice d'examen s'appelle « Type brevet ».
+`physique-chimie/loi-d-ohm-exercices-corriges` (modèle des pages d'exercices de
+physique-chimie : dossier `contenu/physique-chimie/<sujet>-exercices-corriges/`,
+rubrique Physique-chimie, champs `theme` et `niveaux`, ni `section` ni
+`chapitresLies` ; [CORRECTION], [FIN_CORRECTION] et [ABONNEMENT] y marchent
+comme en maths ; les anciens chapitres sont redirigés par la table `FICHES_PC`
+de `scripts/ressources/retraits.mjs` : y déplacer les chapitres traités, chacun
+une seule fois). Le `verifier.py` relit chaque relation AVEC SES UNITÉS : mA,
+A, V, Ω, kΩ, W, J, kJ, Wh, s, min, h ramenés au SI, dimensions en (V, A, s)
+comparées ; un côté sans unité est comparé au nombre écrit de l'autre côté ;
+« , soit » vaut « = » et « , soit environ » vaut « ≈ » ; une grandeur nommée
+en tête de chaîne (U, R, I, P, E…) impose sa dimension à chaque côté qui porte
+une unité (« R = … = 220 A » est refusé). Circuits dessinés à la main (pas de
+circuitikz) : pile avec le grand trait fin (+) en haut, DEL dans le sens
+passant, ampèremètre qui coupe le fil, voltmètre branché aux deux bornes ; le
+vérificateur contrôle ces quatre points et mesure les graphiques avec les
+graduations dessinées. Piège du test de mutation : lancer le vérificateur avec
+`python -B`, sinon un `figures.py` modifié puis remis à l'identique dans la même
+seconde (même taille) est relu depuis un `.pyc` périmé.
+`physique-chimie/tableau-d-avancement-exercices-corriges` (1re, modèle des pages
+de chimie : les tableaux d'avancement, trop larges pour un tableau Markdown
+(≤ 3 colonnes sur téléphone), sont DESSINÉS (`tableau_av` de `figures.py`) et
+chaque case est recalculée ; le réactif limitant, seul en orange. Le
+`verifier.py` relit les unités de chimie (mol, g, L, mL, g/mol, mol/L, g/L,
+g/mL, L/mol, %), la notation « 6{,}00 \times 10^{-4} », équilibre chaque
+équation (page et FAQ) atome par atome et charge, recalcule les masses
+molaires, chaque « 0,0250 − 2x = 0 donne x = 0,0125 », chaque valeur nommée
+écrite seule (x_max, m_max, x_f, η, C₀…) dans la page, les schémas et les
+textes des images (hors « Erreur fréquente »), et vérifie que chaque nombre
+du schéma d'un énoncé est celui de l'énoncé. Rigueur des schémas de chimie :
+burette graduée vers le bas, lecture au bas du ménisque ; niveaux des béchers
+proportionnels aux volumes ; eau du réfrigérant entrant par le bas ;
+chauffe-ballon qui épouse le ballon ; diiode dissous grâce aux ions iodure.
+Téléphone : une formule de chimie avec \mathrm{…} est large ; tout calcul
+« grandeur = formule = valeurs = résultat » s'écrit en `aligned` sur deux ou
+trois lignes (`&=`), sinon il est rétréci jusqu'à 64 %. Schémas : largeur
+≤ 9,0 cm à 240 ppi (900 px) ; dans TikZ, « % » s'écrit « \% » (sinon le
+reste de la ligne disparaît et la compilation échoue). Le lien retour ajouté
+dans une page voisine ne cite pas le contexte de la nouvelle page (le contrôle
+« contexte déjà présent » le refuse : « aspirine » est devenu « le rendement
+d'une synthèse »). Piège d'Edit : une espace insécable (« 0,10 mol ») fait
+échouer la recherche du texte ; copier le texte exact.
+`proportionnalite-5e` (5e, modèle des pages de proportionnalité, pourcentages
+et échelles ; en 5e, dernier exercice « Synthèse », titre sans préfixe, le mot
+« brevet » interdit). Le `verifier.py` lit les données DANS LES ÉNONCÉS de la
+page (motifs « $2$ stylos coûtent $3{,}60$ € »…), recalcule chaque réponse
+(quotients, coefficient, droite forfait + prix par heure, quatrièmes
+proportionnelles, reste d'une division, proportions, pourcentages, échelles,
+aires) et refait chaque phrase d'étape, de résultat et d'erreur fréquente.
+Schémas mesurés dans le TikZ : cases des tableaux relues dans l'ordre, points
+des graphiques aux coordonnées et alignés sur la droite tracée (qui coupe
+l'axe au bon endroit), barres et bandes à l'échelle, 28 perles sur le
+bracelet, 35 cases sur 100, jardins aux proportions 3:2, potager = 40 % de
+la hauteur, allée à l'échelle dans le gazon. Les calculs écrits en texte
+simple (FAQ, textes des images : « 1 800 ÷ 4,5 = 400 ») sont recalculés.
+Contextes comparés aussi au chapitre de la plateforme
+(`cours/format_v1/chantier/5e/271_…/exercices.txt`, cours, fiche) : les
+cahiers (exercice de Sami) et l'échelle 1/50 (chambre de Hugo) y étaient
+déjà, d'où stylos et 1/20 dans la FAQ. Piège du contrôle de cohérence :
+« 8 € par heure » (ou « € de l’heure », « €/h ») est lu comme un prix de
+cours particuliers et bloque la construction ; écrire « 8 € pour chaque
+heure » ou « l’heure coûte 8 € », dans la page ET dans les textes des images.
+Test de mutation : 103 fautes sur 103 détectées.
+`pourcentages-seconde` (Seconde, modèle des pages de pourcentages : proportion
+de proportion, taux, coefficient multiplicateur, évolutions successives et
+réciproques, points de pourcentage ; dernier exercice « Type bac »). Le
+`verifier.py` écrit chaque nombre avec `n(x)` : sans nombre de décimales, le
+nombre doit être un décimal exact écrit en entier (0,375 et non 0,38) ; avec
+un nombre de décimales, c'est un arrondi (≈ 0,143), que le contrôle des
+relations recalcule. Les égalités avec une lettre (« $N \times 0{,}36 =
+1\,368$ », « $t = \dfrac{…}{…}$ ») sont comptées à part (« avec une lettre »)
+au lieu d'être refusées comme illisibles ; leurs valeurs sont contrôlées par
+les phrases refaites. Schémas mesurés : 35 cases sur 100, rectangle de la
+proportion de proportion (largeur 35 %, hauteur 40 %, aire 14 %), barres
+depuis zéro à l'échelle et graduations à leur hauteur, base 100 des trois
+hausses de 10 %, barres empilées triés / non triés. Piège : un nombre de
+réponse peut coïncider avec une graduation (3 000 t sur l'axe) ; interdire
+alors « 3 000 t » et non « 3 000 » seul. Dans un schéma d'énoncé, ne pas
+écrire une masse que la question 2 fait calculer (déchets non triés).
+Contextes comparés au chapitre `chantier/2nde/174_…` (vélos et tarifs de
+musée y sont, d'où le marathon, le musée sans tarif de groupe, la chaîne de
+vidéos et les déchets). Test de mutation : 103 fautes sur 103 détectées.
+`equations-de-droites-seconde` (Seconde, modèle des pages de géométrie
+repérée : pente, équations réduite et cartésienne, vecteur directeur et
+déterminant, parallélisme, intersection ; dernier exercice « Type bac »).
+PROGRAMME : les systèmes de deux équations sont sortis du programme de Seconde
+à la rentrée 2026 (BO n° 14 du 2 avril 2026, et chapitre 170 du site) ; la page
+prévue « droites et systèmes » a donc été recentrée : l'exercice 3 calcule des
+points d'intersection à partir des équations réduites, la tirelire est
+résolue comme l'intersection de deux droites, et une question de la FAQ
+explique le changement. Avant toute page, vérifier que chaque notion est
+encore au programme de la classe. Le `verifier.py` lit chaque relation avec
+sympy : entre nombres, elle doit être vraie ; en x et y, elle doit être
+l'équation d'une droite de l'exercice (droites refaites depuis les données) ;
+à une inconnue (x, y, p, c, m, a, b), la valeur doit être celle attendue POUR
+CETTE QUESTION (sinon « x = 2 » passerait dans la question où x = 1) ; une
+famille « y = 3x + p » doit redonner une droite connue. Il contrôle aussi les
+coordonnées des points nommés, chaque point « (a ; b) » écrit (sur une droite
+de l'exercice), les vecteurs et les déterminants. Schémas : chaque trait et
+chaque point sur une droite de l'exercice, repères orthonormés, pièces de
+1 € et 2 € aux diamètres réels (23,25 et 25,75 mm), bougies à l'échelle.
+Pièges : dans le texte des images, « 3x − 2y − 1 = 0 » donne un faux calcul
+« − 1 = 0 » (un membre qui commence par un opérateur suivi d'une espace est
+ignoré) ; un vecteur écrit « (−3 ; 2) » est pris pour un point (écrire
+$\vec{w}(-3\,;2)$) ; ne jamais passer « \vec » par `python -c` ni heredoc
+(« \v » devient une tabulation verticale, repérée par le contrôle des
+caractères). Test de mutation : 75 fautes sur 75 détectées.
+`volumes-3e` (3e, modèle des pages de SOLIDES EN PERSPECTIVE : pavé, cylindre,
+prisme, pyramide, cône, boule, agrandissement-réduction k, k², k³ ; dernier
+exercice « Type brevet »). Contextes : comparer AUSSI aux exercices retirés du
+chapitre (`exercices_retires.txt`) et à son quiz (`quiz/quiz.py`,
+`quiz/exercice.py`) : la « pyramide de verre » retirée du chapitre 247 a fait
+remplacer la pyramide par une salle de concert. Schémas 3D (module
+`figures/figures.py`, à reprendre) : vraie projection orthogonale (azimut −24°,
+élévation 25°), donc toutes les ellipses ont le rapport sin 25° ; une arête est
+cachée (pointillés) quand toutes ses faces sont tournées vers l'arrière ;
+génératrices du cône TANGENTES à l'ellipse (angle calculé et vérifié) ; moitié
+arrière des bases de cylindre et de l'équateur de la boule en pointillés ;
+rayons intérieurs (cône, boule) en pointillés ; même échelle pour les solides
+d'une même figure ; rapport 1,1 mesuré sur les deux cuves ; coupe et barres à
+l'échelle. Le `verifier.py` mesure ces longueurs dans le code TikZ (rayon ET
+hauteur du cône : la boule de même rayon cachait un cône mal dessiné). Dans un
+texte TikZ, « % » s'écrit `\%` (sinon la fin de ligne devient un commentaire).
+Sur téléphone, couper en `aligned` (`&=` en début de 2e ligne) toute formule
+signalée par `controle-formules-telephone.mjs`. Test de mutation : 86 fautes
+sur 86 détectées.
+`geometrie-espace-terminale` (Terminale, modèle des pages de GÉOMÉTRIE DANS
+L'ESPACE REPÉRÉE : vecteurs, représentation paramétrique, point d'un plan,
+droites non coplanaires, produit scalaire, vecteur normal, équation de plan,
+intersection droite-plan, projeté orthogonal, distance, volume d'un tétraèdre ;
+dernier exercice « Type bac », 5 questions). Contextes comparés aux chapitres
+92, 93, 180 et 369 de Terminale (exercices, cours, fiche, quiz) et à la page
+du sujet de bac (son tétraèdre OABC). Le moteur 3D de `figures/figures.py` est
+réutilisable : une VUE par exercice (azimut, élévation) choisie pour que le
+solide se lise (la voile était plate à 22°, la piste vue par la tranche, un
+sommet du tétraèdre tombait dans le triangle des trois autres : chercher la vue
+par programme) ; parties cachées CALCULÉES par lancer de rayon vers
+l'observateur contre les faces opaques, chaque trait découpé en morceaux vus ou
+cachés (dichotomie) ; un vecteur qui part derrière une face est en pointillés
+puis plein (`cache_permis`), jamais caché sans le dire ; étiquettes placées
+dans le plus grand angle libre ; contrôle de COÏNCIDENCE de perspective (deux
+points nommés à 0,3 cm au moins, aucun point à moins de 0,1 cm d'un trait qui
+ne passe pas par lui en 3D : un point P tombait sur l'arête cachée [FG], le
+point d'impact du drone sur l'axe des cotes) ; légendes sous le dessin
+(`legende_bas`). Le `verifier.py` refait les parties cachées par une AUTRE
+méthode (point du dessin dans le polygone projeté d'une face, profondeur
+interpolée), vérifie que chaque morceau caché est bien écrit en pointillés dans
+le TikZ, que chaque trait part de la projection recalculée de ses points, et
+que les points nommés ont les coordonnées de la page ; identités contrôlées en
+polynômes (sympy). Relations recalculées QUESTION PAR QUESTION (table `CTX` du
+`verifier.py`, encadré « Erreur fréquente » à part) : chaque équation (« 2z = 40 »,
+« z = 20 », « x = 4t », « 60 + d = 0 ») est résolue avec les valeurs de sa
+question (droites paramétrées, valeurs possibles des inconnues, plans, inconnues
+qui ne doivent avoir aucune solution comme « 1,5 = k × 0 », faux vecteur normal
+de l'encadré) ; chaque égalité écrite avec des noms (DV, AB, angle BAC,
+OG = 2 DK, n · AB) est recalculée depuis les points ; chaque point et vecteur
+écrit avec ses coordonnées (page, textes des images, légendes des schémas) est
+comparé au calcul, et les calculs des légendes sont refaits. Leçon du test de
+mutation : chercher une phrase refaite « dans la question » ne suffit pas quand
+elle y est écrite deux fois (étape puis résultat) — la faute glissée dans l'une
+passait (6 fautes manquées au premier essai : OG = 3 DK, angle 87,7°, c = 25,
+z = 25, I et H faux) ; il faut contrôler TOUTES les occurrences. Les pages liées
+écrites par un générateur (`bac/…/generer.py`) se modifient dans le générateur,
+puis on le relance. Test de mutation : 115 fautes sur 115 détectées (en 3 copies
+parallèles : `mutation_geo.py <partie> 3`).
+`fractions-6e` (6e, modèle des pages de COLLÈGE et de PRIMAIRE avec des
+fractions DESSINÉES : rectangle et disque partagés, galettes, demi-droite
+graduée, bandes de même longueur, frise à l'échelle ; dernier exercice
+« Synthèse », jamais « Type brevet » avant la 3e). Contextes comparés aux
+chapitres 132 et 284 de 6e (exercices, cours 135 et 280, fiches 203 et 204).
+Programme de 6e respecté : addition de fractions de dénominateurs multiples
+l'un de l'autre seulement, pas de produit de deux fractions. Le `verifier.py`
+apporte QUATRE MÉTHODES À REPRENDRE sur les pages suivantes :
+(1) COUVERTURE : `ecrit()` et `lire()` notent les morceaux de la page qu'ils ont
+contrôlés ; à la fin, toute formule `$…$` qui contient un chiffre doit tomber
+dans un morceau contrôlé (sinon « formule non vérifiée ») — plus aucun nombre
+de la page n'échappe au contrôle ;
+(2) TEXTES ALTERNATIFS refaits EN ENTIER depuis les données et comparés à
+l'égalité (liste `ALTS`), au lieu d'y chercher quelques mots ;
+(3) FAQ lue par des modèles `re.fullmatch` (avec renvois `\1`) puis ses nombres
+recalculés ;
+(4) MESURE DES DESSINS : nombre de parts et de parts coloriées (rectangles et
+secteurs du TikZ), points à la bonne abscisse sur la demi-droite, graduations,
+accolades, bonds, frise à l'échelle, horaires de la frise refaits.
+Test de mutation en deux parties : texte (variable `FR6_TEXTE` = copie modifiée
+de la page ; chaque nombre des formules, des textes alternatifs et de la FAQ
+augmenté de 1 : 973 fautes sur 973 détectées, `mutation_fr6.py 8`, 1 min) et
+DESSINS (variable `FR6_FIGURES` = dossier d'une copie modifiée de
+`figures.py` : point déplacé, part en plus ou en moins, graduation, accolade,
+horaire décalé : 18 fautes sur 18 détectées, `mutation_fig_fr6.py`). Le test a
+trouvé une vraie faute de fond (« 2 h comme 100 min » dans une erreur
+fréquente, incohérent) : toujours relire les erreurs fréquentes en calculant.
+
+`nombres-decimaux-6e` (6e, ordre 3 ; remplace les chapitres 129, 130 et 131 de
+6e : entiers et décimaux, repérer-comparer-arrondir, calculer avec les
+décimaux). Modèle des pages de CALCUL POSÉ et de TABLEAU DE NUMÉRATION. Les
+chiffres sont dessinés un par un (`chiffre()`, police du site) et la virgule est
+DESSINÉE entre deux colonnes (`virgule()`), ce qui permet au `verifier.py` de
+RELIRE chaque nombre : dans un tableau, chaque chiffre est rattaché à la colonne
+de son en-tête (« dixièmes »…) ; dans une opération posée, chaque ligne est
+relue chiffre par chiffre, avec virgule sous virgule pour l'addition et la
+soustraction, chiffres alignés à droite pour la multiplication, et la DIVISION
+POSÉE est simulée chiffre par chiffre puis comparée à chaque ligne dessinée
+(nombre et rang de son dernier chiffre). Les demi-droites sont relues sur leurs
+étiquettes (`axe()` : graduations régulières, une grande graduation étiquetée
+tous les…), puis chaque point est contrôlé à son abscisse ; le point M de
+l'énoncé (donnée que seul le schéma montre) est MESURÉ sur le dessin et comparé
+à la lecture de la correction. Arrondis recalculés à la valeur la plus proche
+(pas avec la règle des chiffres), nombre écrit en lettres recalculé
+(orthographe de 1990). Avant d'écrire, comparer les exemples aux chapitres de
+la plateforme : 47/10, 9/100 et 0,045 y étaient déjà, ils ont été remplacés.
+Mutation : texte 1 288 fautes sur 1 290 (les 2 restantes donnent encore des
+phrases justes : 9,53 s'arrondit aussi à 9,5), dessins 33 sur 33
+(`mutation_nd6.py`, `mutation_fig_nd6.py`, variables `ND6_TEXTE` et
+`ND6_FIGURES`). Le dossier des images reste celui de la page pendant la
+mutation des dessins (sinon chaque faute « passe » pour une image manquante).
+
+`nombres-relatifs-5e` (5e, ordre 3 ; remplace les chapitres 263 et 264 de 5e :
+découvrir les relatifs, additionner et soustraire). Modèle des pages avec un
+REPÈRE DU PLAN et des JETONS. Les données que seul le schéma donne sont relues
+sur le dessin : écarts du mini-golf dans le tableau, points du plan MESURÉS
+(origine = point marqué, unité = pas du quadrillage, chaque point sur un nœud),
+scores des matchs dans le tableau ; les coordonnées écrites à côté d'un point
+sont comparées à sa position mesurée. Jetons : le « + » et le « − » sont des
+TRAITS blancs (jamais du texte sur un disque) et le vérificateur les compte.
+Repère : quadrillage `otMuted!45` en 0,55 pt (plus pâle, la règle de lisibilité
+le renforce et les étiquettes « touchent un trait ») ; une graduation traversée
+par un pointillé de lecture passe au-dessus de l'axe ou à droite, en orange ;
+une graduation sous un chemin ou un segment est retirée ; une étiquette posée
+exactement sur une ligne du quadrillage est prise pour « texte sur un trait »
+(la décaler d'une demi-case). Le vérificateur s'arrête proprement
+(`arret_si`) quand un tableau ou le repère de l'énoncé est illisible, au lieu
+de planter. Avant d'écrire, les contextes ont été comparés au chapitre 263 :
+fontaine, R(4 ; −1) et P(−4 ; −3) y étaient déjà, remplacés par le kiosque,
+A(4 ; −3) et P(−5 ; −3). Liens retour posés dans nombres-relatifs-4e (avec une
+phrase dans le texte), symboles-mathematiques, proportionnalite-5e et
+angles-5e, dont les vérificateurs comparent à leur tour leurs contextes à
+cette page. Mutation : texte 739 fautes sur 739, dessins 46 sur 46
+(`mutation_nr5.py`, `mutation_fig_nr5.py`, variables `NR5_TEXTE` et
+`NR5_FIGURES`).
+
+`calcul-litteral-5e` (5e, ordre 4 ; remplace les chapitres 268 et 269 de 5e :
+lettres, formules et motifs ; développer, réduire et démontrer). Modèle des
+pages de CALCUL LITTÉRAL : le vérificateur contrôle aussi les égalités entre
+EXPRESSIONS (« 6(x + 4) = 6x + 24 ») en remplaçant les lettres par trois jeux
+de fractions ; multiplication sous-entendue rétablie (`5x`, `3(…)`), les
+expressions nommées A à H de l'énoncé remplacées par leur valeur ; « x = 3 »
+est une affectation ; les ÉQUATIONS que la page teste (« 7x + 1 = 4x + 13 »)
+sont listées à part et le vérificateur s'assure qu'elles ne sont PAS des
+identités. En texte simple, un calcul n'est lu que s'il n'a aucune lettre
+autour (sinon « 4 × c » ou « b + 7b » seraient pris pour des nombres). Les
+lettres seules ($x$, $n$…) sont contrôlées partie par partie (une lettre
+changée dans une phrase sans chiffre échappait sinon). Données relues sur les
+dessins : perles COMPTÉES une à une (motifs réguliers), cotes de la fresque
+(plage à l'échelle 4/6), étapes du programme de calcul, dimensions des
+parterres (rectangle et carré à la même échelle pour une même valeur de x,
+codage des côtés égaux, angles droits). Contexte comparé au chapitre 269 :
+« P = 4x + 16 = 4(x + 4) » y était déjà, l'exercice 4 a été refait avec
+x + 7, x + 3 et un carré de côté x + 5 (4x + 20). Liens retour posés dans
+calcul-litteral-4e (avec une phrase), priorites-de-calcul (champ `liees`
+créé), nombres-relatifs-5e et equations-4e (son vérificateur exige aussi le
+lien dans le texte). Mutation : texte 1 090 fautes sur 1 090 (chiffres ET
+lettres x ↔ y, a ↔ b, n ↔ m), dessins 57 sur 57 (`mutation_cl5.py`,
+`mutation_fig_cl5.py`, variables `CL5_TEXTE` et `CL5_FIGURES`).
+
+**École primaire (CM2 → CE1, consigne du 10/12).** Les sections `cm2`, `cm1`,
+`ce2` et `ce1` (« école primaire ») ont été ajoutées à la rubrique des
+exercices dans `scripts/ressources/formulaires.mjs` : une page d'une section
+inconnue fait échouer la construction. Pages du primaire : niveau
+`["Primaire"]`, titres d'exercices finissant par `{Primaire}`, 3 exercices en
+CM2 et CM1, 2 en CE2 et CE1, le dernier de type « Synthèse » (jamais
+« brevet »). Programme 2025 : en CM2, fractions de dénominateur ≤ 60 et
+décimaux jusqu'aux millièmes, sans calculatrice, sans tableau de conversion
+ni produit en croix ; en CM1, dénominateurs ≤ 20 et décimaux jusqu'aux
+centièmes. Un schéma dans chaque énoncé et pour chaque question du corrigé.
+
+`fractions-cm2` (CM2, ordre 1 ; remplace les chapitres de CM2 « Les
+fractions : du tout au nombre », « Comparer et calculer avec des fractions »
+et « Prendre une fraction d'une quantité »). Sentier gradué en sixièmes (pont,
+cabane, cascade : points MESURÉS sur la droite de l'énoncé, 17/6 = 2 + 5/6),
+carnet de lancers en fractions décimales (relu sur le dessin et comparé à la
+liste du texte ; tableau de numération recalculé, virgule entre unités et
+dixièmes, droite en centièmes, écart en deux sauts), marché de Noël (48 pots
+COMPTÉS, bandes de douzièmes, accolades mesurées en parts, moitié = 6/12). La
+carte reprend le pont (5/6) : bande et point contrôlés. Contextes comparés aux
+chapitres de CM2 293 à 296. Liens retour posés dans fractions-6e (avec une
+phrase), calculer-avec-des-fractions et la table fractions-décimaux-
+pourcentages. Mutation : texte 562 fautes sur 562 (chiffres et lettres P, C,
+K), dessins 59 sur 59 (`mutation_fcm2.py`, `mutation_fig_fcm2.py`, variables
+`FCM2_TEXTE` et `FCM2_FIGURES`).
+
+`nombres-decimaux-cm2` (CM2, ordre 2 ; remplace « Les nombres décimaux
+jusqu'aux millièmes » et « Calculer avec les nombres décimaux »). Dictée de
+nombres (A, B, C RELUS EN LETTRES dans l'énoncé : « trois unités et
+soixante-quatre millièmes » → 3,064 ; tableau de numération recalculé, valeur
+des chiffres avec une flèche depuis chaque chiffre, décompositions posées
+virgule sous virgule), course d'escargots (escargots régulièrement espacés et
+alignés pour ne pas donner le classement ; zéros ajoutés en gris, droite en
+millièmes, tableau des arrondis avec l'égalité surlignée), sortie à vélo
+(parcours à l'échelle des distances, addition posée avec retenues RECALCULÉES
+colonne par colonne, sauts jusqu'au défi, division posée refaite chiffre par
+chiffre). B valait d'abord 3,028 puis 3,056 : 2/100 = 0,02 et 0,056 étaient
+déjà dans nombres-decimaux-6e (son vérificateur l'a signalé une fois le lien
+retour posé). Les exemples de la FAQ sont fixés dans le vérificateur (un
+exemple changé en un autre encore juste est signalé). Liens retour posés dans
+nombres-decimaux-6e et fractions-cm2 (avec une phrase), arrondir-un-nombre
+(phrase), addition-posee et division-posee (`liees`). Mutation : texte 731
+fautes sur 731 (chiffres et lettres A, B, C), dessins 68 sur 68
+(`mutation_ndcm2.py`, `mutation_fig_ndcm2.py`, variables `NDCM2_TEXTE` et
+`NDCM2_FIGURES`).
+
+`problemes-cm2` (CM2, ordre 3 ; remplace « Additionner, soustraire et
+multiplier des entiers », « Diviser et interpréter le quotient » et
+« Raisonner en situation de proportionnalité » : une page d'exercices de la
+même classe passe avant division-posee dans les redirections). Stand de
+crêpes (schémas en barres à la MÊME échelle dans les trois corrigés, accolades
+mesurées, écart « de moins » en pointillés), bulbes de tulipes (263 ÷ 12, 8 et
+9 : quotient plus un, quotient, reste ; divisions posées refaites chiffre par
+chiffre, groupes de la barre comptés), sablés du goûter (30 = 12 + 12 + 6 sans
+produit en croix, 1 000 ÷ 15 avec 65 séparations comptées, tableau 12 → 1 →
+66). Le vérificateur refuse « produit en croix » dans la page. Liens retour
+posés dans nombres-decimaux-cm2 et proportionnalite-5e (avec une phrase),
+multiplication-posee, division-posee et division-euclidienne (`liees`).
+Mutation : texte 448 fautes sur 448, dessins 71 sur 71 (`mutation_pcm2.py`,
+`mutation_fig_pcm2.py`, variables `PCM2_TEXTE` et `PCM2_FIGURES`).
+
+`fractions-cm1` (CM1, ordre 1 ; remplace « Découvrir les fractions » et
+« Utiliser les fractions »). Drapeaux en bandes (bandes COMPTÉES une à une, de
+même largeur, peintes d'abord ; pointillés au milieu, moitié « 2 bandes et
+demie » pour 5 bandes ; accolade sous les bandes blanches), sauts de
+grenouilles sur une demi-droite en cinquièmes de 0 à 3 m (graduations
+régulières, points mesurés : 3/5, 8/5, 12/5 ; accolades 8/5 = 1 + 3/5 et
+12/5 = 2 + 2/5, saut de 4/5), potager de 12 parcelles en 3 rangées de 4
+(parcelles comptées : un quart = une colonne, un tiers = une rangée,
+3/12 + 4/12 = 7/12, reste 5/12, rangement). Premier jet refait : 7/5 = 1 + 2/5
+et 9/8 > 1 étaient dans les chapitres de CM1 317-318, et 5/12 + 3/12 = 8/12
+dans fractions-cm2 ; le vérificateur cherche désormais les fractions sous
+toutes leurs écritures (\frac, \dfrac, a/b) dans les pages liées et les
+chapitres. Aucun dénominateur au-delà de 20, aucun nombre décimal. Liens retour
+posés dans fractions-cm2, fractions-6e et calculer-avec-des-fractions (avec une
+phrase). Mutation : texte 570 fautes sur 570 (chiffres et lettres P, R, M),
+dessins 56 sur 56 (`mutation_fcm1.py`, `mutation_fig_fcm1.py`, variables
+`FCM1_TEXTE` et `FCM1_FIGURES`).
+
+`nombres-decimaux-cm1` (CM1, ordre 2 ; remplace « Fractions décimales et
+écriture à virgule », « Comparer, encadrer et arrondir les décimaux » et
+« Calculer avec les décimaux »). Jeu du banquier (jetons COMPTÉS un à un par
+couleur, rangés par couleur, sans chevauchement ; tableaux de numération
+unités / dixièmes / centièmes aux colonnes égales, virgule juste après les
+unités sans barrer les en-têtes ; échange de 34 jetons bleus : 3 paquets de
+10 entourés, une flèche par jeton rouge, les 4 restants descendent tels
+quels), 50 m nage libre (couloirs égaux, 42,7 = 42,70 en gris, podium
+2e-1er-3e aux marches de hauteurs décroissantes, droite de 41 à 43 en
+dixièmes : points mesurés, pointillés à 41,5 et 42,5, accolades « plus près
+de »), aquarium de 12 L (addition posée 2,47 + 4,90 avec la retenue dans la
+colonne des unités, sauts 7,37 → 8 → 12 sur une droite à l'échelle, repères de
+11 L à 12 L et niveau de l'eau mesuré à 11,68 L). Premier jet refait : le seau
+et l'arrosoir étaient dans le chapitre « masses et contenances » de CM1 (323),
+remplacés par un broc et une bassine ; 45,27 (rappel) donnait 2/10, exemple
+de la FAQ de fractions-cm1 ; le vérificateur relit aussi le chapitre 323.
+Décimaux jusqu'aux centièmes seulement, fractions décimales sur 10 ou 100.
+Liens retour posés dans nombres-decimaux-cm2, fractions-cm1, addition-posee,
+soustraction-posee et arrondir-un-nombre (avec une phrase). Mutation : texte
+619 fautes sur 619 (chiffres et prénoms échangés), dessins 80 sur 80
+(`mutation_ndcm1.py`, `mutation_fig_ndcm1.py`, variables `NDCM1_TEXTE` et
+`NDCM1_FIGURES`).
+
+`problemes-cm1` (CM1, ordre 3 ; remplace « Additionner et soustraire »,
+« Multiplier des entiers », « Diviser : partages et restes » et « La
+proportionnalité »). Collecte de bouchons (schémas en barres À LA MÊME ÉCHELLE
+dans les trois corrigés : 3 barres de 845 bout à bout, CM2 = 845 + 1 270,
+pointillés du bout des CM1 à la barre des CM2, ce qui manque au sac de 6 000
+en pointillés rouges), miel de l'apicultrice (166 pots, lots de 6 et cagettes
+de 8 dessinés et COMPTÉS un à un : 27 lots + 4 pots, 20 cagettes pleines + une
+de 6 pots avec 2 places vides, 3 jours de 9 lots), robot de la classe (table
+et robot à la même échelle dans l'énoncé et le corrigé, mesures prises à
+l'AVANT du robot ; tableau 4-8-12 s avec flèches « × 2 » ; droite graduée de 7
+en 7 et 9 sauts ; « vu de plus près » qui montre exactement la portion
+encadrée, 120 à 160 cm). Rigueur : un robot a une longueur, donc la question 3
+parle de « l'avant du robot » ; 150 ÷ 7 ≈ 21,4, l'erreur « 22 » vient du reste
+compté en plus, pas d'un arrondi. Premier jet refait : exemples de la FAQ
+(images, pages, billes) déjà dans les chapitres de CM1 313-315 et dans
+problemes-cm2, remplacés (chaises, ficelle, autocollants). Diviseurs à un
+chiffre, nombres jusqu'à 999 999, pas de produit en croix. Liens retour posés
+dans problemes-cm2, multiplication-posee, division-posee, soustraction-posee et
+nombres-decimaux-cm1 (avec une phrase). Mutation : texte 600 fautes sur 600
+(chiffres, titres, mots-clés échangés), dessins 74 sur 74 (`mutation_pcm1.py`,
+`mutation_fig_pcm1.py`, variables `PCM1_TEXTE` et `PCM1_FIGURES`).
+
+`problemes-ce2` (CE2, ordre 1, 2 EXERCICES seulement — consigne du 10/12 :
+« de ce2 à ce1, 2 exercices » ; abonnement entre l'exercice 1 et l'exercice 2 ;
+remplace « Résoudre un problème en une étape », « Organiser deux étapes
+additives », « Combiner les opérations » et « Distinguer de plus et fois
+plus »). Chapiteau du cirque (énoncé : chapiteau rayé et deux panneaux
+samedi / dimanche ; corrigés à LA MÊME ÉCHELLE : dimanche = 1 186 + 245,
+places vides en pointillés rouges sur la barre des 1 500 places, droite du
+complément graduée à son échelle 1 431 → 1 440 → 1 500 avec les sauts + 9 et
++ 60, week-end bout à bout), coquillages de la plage (énoncé : deux seaux ;
+corrigés : 4 barres de 42, les 3 barres « de plus » en vert, 210 = 42 + 168
+au-dessus de 7 boîtes de 30, même longueur). CE2 : aucun signe de division
+(le partage se fait avec les tables : 7 × 3 = 21, donc 7 × 30 = 210),
+multiplication par décomposition, nombres jusqu'à 10 000. Premier jet refait :
+l'écart 108 (36, 4 fois plus, 6 boîtes) était un résultat de problemes-cm1,
+données passées à 42, 4 fois plus, 7 boîtes. Liens retour posés dans
+problemes-cm1, addition-posee, soustraction-posee et multiplication-posee (avec
+une phrase). Mutation : texte 406 fautes sur 406, dessins 64 sur 64
+(`mutation_pce2.py`, `mutation_fig_pce2.py`, variables `PCE2_TEXTE` et
+`PCE2_FIGURES`).
+
+`multiplication-ce2` (CE2, ordre 2, 2 exercices ; remplace « Multiplier en
+décomposant », « Multiplier par 10, par 100 et par des dizaines », « Multiplier
+en colonnes par un chiffre », « … par deux chiffres » et « Multiplier par 4 et
+par 8 », y compris là où multiplication-posee, la fiche de CE2 ou la table de
+multiplication les réclamaient aussi : la page d'exercices de la classe passe
+en premier). Verger (énoncé : les 7 rangées de 26 pommiers TOUTES dessinées,
+au même pas dans l'énoncé et le corrigé ; 7 × 26 = 7 × 20 + 7 × 6 avec les
+20 colonnes en bleu, les 6 en vert et les pointillés entre la 20e et la 21e ;
+26 × 30 = 78 × 10 dans un tableau c-d-u où chaque chiffre avance d'un rang ;
+26 × 37 posée avec le module `contenu/operations/poser.py`, chaque ligne
+annotée « le premier verger » / « le verger voisin » : 182 + 780 = 962),
+course solidaire en synthèse (385 × 8 posée avec les retenues 4 et 6 ; barres
+à l'échelle 8 tours / 6 tours, les 2 tours de plus en vert = 770 m ; 14 cases
+de 4 €, 14 × 2 × 2 = 56 en doublant deux fois). Premier jet refait : 375 × 4
+était déjà dans le chapitre 344 (tour passé à 385 m) ; prénoms Lina / Malo
+déjà pris ailleurs (Romane / Milo). `figures.py` importe `poser.py` par
+`parents[3] / "operations"` : un harnais qui copie `figures.py` ailleurs doit
+remplacer ce chemin par le chemin absolu. Les coordonnées passent toutes par
+`f2()` (3 décimales), sinon le vérificateur ne les lit pas. La table de
+multiplication est ÉCRITE par `tables/table-de-multiplication/generer.py` :
+un lien retour s'y pose dans `generer.py` (liées + phrase), puis on relance le
+générateur et on compare octet par octet. Liens retour posés dans
+multiplication-posee, la fiche multiplications-posees-ce2, la table de
+multiplication et problemes-ce2 (avec une phrase, sans reprendre le contexte du
+verger : le vérificateur refuse « verger » dans une page liée). Mutation : texte
+383 fautes sur 383, dessins 71 sur 71 (`mutation_mce2.py`,
+`mutation_fig_mce2.py`, variables `MCE2_TEXTE` et `MCE2_FIGURES`).
+
+`fractions-ce2` (CE2, ordre 3, 2 exercices ; remplace « Reconnaître des
+fractions égales », « Comparer des fractions », « Mesurer avec des fractions
+d'unité » et « Additionner et soustraire des fractions » de CE2). Feuille de
+gommettes (énoncé : 2 rangées de 6 gommettes, la colonne de Capucine et la
+rangée d'Elio dessinées sans écrire de fraction ; corrigés : 2/12 « deux
+douzièmes », les 6 colonnes de 2 gommettes pour 2/12 = 1/6, puis les deux
+feuilles côte à côte, 2/12 < 6/12 donc 1/6 < 1/2), citronnade de la kermesse
+en synthèse (fontaine cylindrique graduée en 8 parts égales, robinet et deux
+pieds ; 1/2 = 4/8, 3/8 + 4/8 = 7/8, il reste 1/8, puis 4/8 − 1/8 = 3/8 pour
+revenir à la moitié). Les 3/8 à rajouter valent ce qu'on a servi le matin :
+ce n'est pas une réponse donnée dans l'énoncé (l'après-midi a vidé une moitié,
+donc on retrouve le matin) ; le contrôle « sans réponse » de l'énoncé exclut
+ce cas en le vérifiant (`ok(A == M)`) et la phrase de résultat l'explique.
+CE2 : dénominateurs jusqu'à 12, aucun signe de division. Premier jet refait :
+la tablette de chocolat, 3/12 < 4/12, 1/8 < 1/4 et 6/8 − 1/8 étaient déjà dans
+les chapitres 352 à 355 ; fractions-cm1 interdit dans ses pages liées les
+fractions de sa FAQ et de ses exercices (2/10, 5/10, 8/9, 7/12…). Le
+vérificateur refuse toute comparaison ou opération déjà présente dans les
+chapitres 352 à 355, les pages liées ou fractions-cm2 (les égalités sont
+permises). Liens retour posés dans fractions-cm1, la méthode
+calculer-avec-des-fractions, problemes-ce2 et multiplication-ce2 (avec une
+phrase). Mutation : texte 376 fautes sur 376, dessins 75 sur 75
+(`mutation_fce2.py`, `mutation_fig_fce2.py`, variables `FCE2_TEXTE` et
+`FCE2_FIGURES`).
+
+`problemes-ce1` (CE1, ordre 1, 2 exercices ; remplace « Le tout, les parties
+et le départ », « Comparer deux quantités », « Résoudre en deux étapes » et
+« Grouper et partager » de CE1). Ligne de dominos (énoncé : 12 dominos debout
+sur le sol, points dans les deux moitiés, panneaux Ambre en bleu et Timéo en
+orange ; corrigés À LA MÊME ÉCHELLE : 64 − 18 = 46 avec le morceau en moins en
+pointillés rouges qui finit au bout de la barre d'Ambre, 64 + 46 = 110 bout à
+bout, puis 93 tombés + 17 debout et la droite du complément 93 → 100 → 110),
+barques du lac en synthèse (énoncé : 8 barques entières sur le lac, places
+DANS la coque, ponton qui part du bord, légende « une barque : 4 places » ;
+corrigés : les barques deux par deux, 8 + 8 + 8 + 8 = 32 ; 3 promenades de 32
+= 96 ; 7 barques de 4 enfants et 1 au ponton). CE1 : nombres jusqu'à 1 000,
+multiplications par un nombre d'un chiffre (tables), aucun signe de division.
+Le vérificateur refuse tout calcul « propre » à la page (un nombre ≥ 11 qui
+n'est pas une dizaine entière) déjà présent dans les chapitres 383 à 386 ou
+les pages liées ; les faits des tables (7 × 4) restent permis. Premier jet
+refait : « crayon » (exemple de la FAQ) était dans le chapitre 385.
+
+**Piège des fiches (10/12).** Les fiches sont servies sous
+`/ressources-gratuites/fiches-a-imprimer/<fiche>/`, pas sous `/fiches/` (le
+dossier de contenu) : multiplication-ce2 avait un lien mort, que son
+vérificateur exigeait (il refaisait l'adresse à partir du dossier). Les
+vérificateurs de multiplication-ce2 et problemes-ce1 passent désormais par
+`url_publique()` et refusent `/ressources-gratuites/fiches/`. Les pages des
+fiches sont ÉCRITES par `contenu/fiches/generer_fiches.py` : un lien retour
+s'y pose dans la table `EXERCICES_LIES` (le lien de multiplication-ce2, posé
+à la main, y a été repris). Pour régénérer les pages sans recompiler les PDF :
+importer le module, `ICI` vers un dossier temporaire, tirer les séries avec
+`random.Random(f"{slug}-{k}")`, appeler `ecrire_page`, comparer octet par
+octet (les 6 autres fiches sortent identiques). Contrôle de tout le site :
+lire chaque `href` interne de `dist/` et vérifier que la page existe (1 389
+pages, 0 lien mort après correction). Liens retour posés dans problemes-ce2,
+les fiches d'additions et de soustractions posées de CE1 et la table de
+multiplication (par son `generer.py`). Mutation : texte 388 fautes sur 388,
+dessins 99 sur 99 (`mutation_pce1.py`, `mutation_fig_pce1.py`, variables
+`PCE1_TEXTE` et `PCE1_FIGURES`).
+
+`nombres-jusqu-a-1000-ce1` (CE1, ordre 2, 2 exercices ; remplace « Lire et
+écrire jusqu'à 1 000 », « Décomposer et échanger » et « Comparer et placer
+jusqu'à 1 000 » de CE1). **Piège des adresses** : dans le catalogue, ces
+chapitres s'écrivent `ce1/lire-et-ecrire-jusqu-a-1-000` et
+`ce1/comparer-et-placer-jusqu-a-1-000` (avec « jusqu-a »), alors que leurs
+dossiers du chantier s'écrivent `370_lire-et-ecrire-jusqua-1-000` : prendre
+la clé dans le catalogue (`lireInstantane()` de
+`scripts/ressources/instantane.mjs`), jamais dans le nom du dossier ; sinon la
+génération s'arrête sur « chapitre lié inconnu ». Bûchettes de la classe
+(énoncé : 7 cartons de 100, 4 fagots de 10 bûchettes sous un élastique, 6
+bûchettes seules, au code couleur du CE1 : centaines en orange, dizaines en
+bleu, unités en vert ; corrigés : tableau des centaines, des dizaines et des
+unités avec le matériel dans chaque colonne et « sept-cent-quarante-six » en
+trois couleurs ; le carton ouvert devient 10 fagots, 6 cartons et 14 fagots ;
+746 < 764 avec le cadre vert sur les dizaines). Tombola de la kermesse en
+synthèse (affiche : droite de 800 à 900 graduée de 10 en 10, lettres A, B, C,
+billets 856, 865, 586, 805 ; corrigés : toutes les graduations écrites, zoom
+de 850 à 860 graduée de 1 en 1 avec 4 sauts de « +1 », billets rangés aux
+chiffres colorés). Le vérificateur LIT les numéros A, B et C SUR LE DESSIN
+(graduation visée par la flèche de chaque lettre), puis les compare aux
+réponses ; il compte chaque bûchette de chaque fagot (10 sous chaque
+élastique) ; il refait les nombres en lettres avec sa propre fonction
+(orthographe rectifiée, « cents » seulement en fin de nombre), relit toute
+suite de mots-nombres de la page et de la FAQ, et la compare à celle de
+`figures.py` pour 0 à 1 000. Liens retour : problemes-ce1 (à la main), fiche
+d'additions posées de CE1 (`EXERCICES_LIES` de `generer_fiches.py`, une entrée
+par ligne : le vérificateur cherche la page sur la ligne de la fiche), tableau
+des nombres de 1 à 100 (par son `generer.py`, exécuté dans une copie du
+dossier pour ne pas réécrire les PDF de `public/` ; ce `formulaire.md` est
+suivi en CRLF par git, il le reste). Mutation : texte 405 fautes sur 405, avec
+le dernier mot de chaque nombre en lettres changé ; dessins 80 sur 80 (la
+faute manquée au premier passage, un élastique étiré sur la moitié du fagot,
+a fait ajouter : élastique fin, autour du milieu, et coins des rectangles
+remis dans l'ordre avant tout contrôle) (`mutation_n1000.py`,
+`mutation_fig_n1000.py`, variables `N1000_TEXTE` et `N1000_FIGURES`).
+
+`monnaie-ce1` (CE1, ordre 3, 2 exercices ; remplace « Euros, centimes et prix
+à virgule » de CE1, clé `ce1/euros-centimes-et-prix-a-virgule`). **Pièces et
+billets à leur vraie taille** : diamètres officiels des 8 pièces en euros et
+formats des billets, à la même échelle dans toutes les figures (`MM` de
+`figures.py`) ; 1, 2 et 5 centimes cuivrés, 10, 20 et 50 centimes dorés, 1 €
+argent autour d'un cœur doré, 2 € l'inverse. **Teintes claires** : l'or foncé
+(E5C766) était pris pour un trait sous le texte par le détecteur de
+chevauchements ; or F3DD8E, cuivre F0C3A3, argent D9DDE3, valeur en 6,5 pt
+sans marge. **« € » collé au nombre** : `$5$` + espace insécable + `€` dans le
+texte et la FAQ (aucune autre page ne le faisait ; le rendu est vérifié sur
+téléphone), espaces ordinaires dans les textes des images. **Tous les calculs
+en centimes** (aucun calcul sur des nombres à virgule en CE1). Prix choisis
+par programme (`prix_libres.py` du brouillon) : 110, 125, 265, 385 et 1,15 €
+étaient déjà dans le chapitre 392, son quiz ou les pages liées ; reste
+croissant 1,05 € (le 0 donne l'erreur fréquente « 1 € 50 »), brioche 1,70 €,
+billet de 5 €, monnaie 2,25 € = 2 € + 20 c + 5 c. Tirelire de Maëlle (billet
+de 5 €, 2 × 2 €, 50 c, 2 × 20 c, 5 c ; corrigés : euros et centimes sous deux
+accolades, barre de 9 blocs de 100 et un bloc de 95 à l'échelle, droite de
+990 à 1 000 avec 5 sauts de « +1 » pour le puzzle à 10 €). Boulangerie en
+synthèse (comptoir, étiquettes au-dessus du croissant et de la brioche ;
+barre 105 + 170 à l'échelle ; droite 275 → 300 → 500 à l'échelle ; les 3
+pièces rendues). Le vérificateur lit chaque pièce dessinée (valeur, rayon,
+couleurs, cœur dessiné par-dessus, aucune pièce qui en touche une autre ou un
+billet), recalcule la monnaie de deux façons (plus grosse pièce d'abord, et
+toutes les façons de payer) et ne regarde, pour une accolade, que la rangée
+posée juste dessus. Liens retour : nombres-jusqu-a-1000-ce1 et problemes-ce1
+(à la main ; le mot « billet » a été retiré des contextes propres du
+vérificateur des nombres, ses billets de tombola restant repérés par
+« tombola »), fiche de soustractions posées de CE1 (`EXERCICES_LIES`,
+régénérée dans une copie du dossier). Mutation : texte 520 fautes sur 520
+(avec l'espace insécable avant « € » et la virgule `{,}` abîmées), dessins
+63 sur 63 (`mutation_mon.py`, `mutation_fig_mon.py`, variables `MON_TEXTE` et
+`MON_FIGURES`).
 
 **Fins de ligne : LF.** Les fichiers du dépôt sont en LF (`git ls-files --eol`
 → `i/lf w/lf`). Python sous Windows écrit en CRLF avec `write_text` : écrire
@@ -429,6 +1068,16 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
   sur un trait un **nœud rempli** ou du texte blanc sur fond foncé : dessiner les
   cadres en chemins (`\draw … rectangle`) et mettre le texte dans des nœuds sans fond.
 - Relire **chaque figure en grand** avant de livrer (le propriétaire le fait).
+- Un exposant ne se pose JAMAIS dans un nœud à part placé à la main (le « 4 » de
+  3⁴ et le « n » de 10ⁿ flottaient loin de la base, 10/12/2026) : écrire la
+  puissance d'un seul tenant, `$3^{\color{otOrange}4}$`, LaTeX place l'exposant.
+- Un crochet ou un trait qui désigne une partie d'une formule ne se place jamais
+  à des coordonnées devinées (celui de −2⁶ tombait entre le « − » et le « 2 ») :
+  le MESURER avec des nœuds fantômes de même police posés au même point
+  (`\phantom{-}` et `\phantom{-2}` encadrent le « 2 »), ou utiliser
+  `\underbrace` dans la formule. `\underline` ne prend pas la couleur et ressemble
+  à une barre de fraction. Une suite de facteurs s'écrit en UNE formule
+  (espacement régulier), pas en nœuds alignés à la main.
 - Le texte alternatif décrit l'image précisément, avec les mots que les gens cherchent.
 - Une information importante ne doit jamais se trouver **seulement** dans une image :
   la redire dans le texte, que Google et les IA lisent.

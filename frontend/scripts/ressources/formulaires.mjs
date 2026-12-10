@@ -259,7 +259,11 @@ RUBRIQUES.exercices = {
     ['3e', 'Troisième', 'brevet'],
     ['4e', 'Quatrième', 'collège'],
     ['5e', 'Cinquième', 'collège'],
-    ['6e', 'Sixième', 'collège']
+    ['6e', 'Sixième', 'collège'],
+    ['cm2', 'CM2', 'école primaire'],
+    ['cm1', 'CM1', 'école primaire'],
+    ['ce2', 'CE2', 'école primaire'],
+    ['ce1', 'CE1', 'école primaire']
   ],
   bientot: ''
 }
@@ -926,7 +930,7 @@ export function donneesAccueil(pages) {
       return n ? { titre, meta: pluriel(n, 'thème', 'thèmes'), url: `${m.racine}#section-${cle}` } : null
     }).filter(Boolean)
   }
-  // Exercices corrigés par classe (de la Terminale à la 6e) : une ligne par classe
+  // Exercices corrigés par classe (de la Terminale au CE1) : une ligne par classe
   // qui a des pages, chaque page avec son thème et son nombre d'exercices.
   const ex = RUBRIQUES.exercices
   const exercices = {
@@ -954,18 +958,23 @@ export function jsonldFormulaire(f, titres) {
   // Exercices corrigés : la classe dans le niveau, chaque exercice comme partie
   // de la page (avec son ancre), et des images décrites (légende, auteur) pour
   // la recherche d'images.
-  const exos = f.categorie === 'exercices'
-  const classe = exos ? (rubrique(f).sections.find(([cle]) => cle === f.section) || [])[1] : null
+  // Même traitement pour les pages d'exercices corrigés des autres rubriques
+  // (physique-chimie : typeRessource « Exercices corrigés »).
+  const exos = f.categorie === 'exercices' || (f.typeRessource || []).includes('Exercices corrigés')
+  const classe = f.categorie === 'exercices' ? ((rubrique(f).sections || []).find(([cle]) => cle === f.section) || [])[1] : null
+  const parties = titres.filter((t) => /^Exercice\b/.test(t.texte))
   const extra = exos ? {
     educationalLevel: [classe, ...f.niveaux].filter(Boolean),
     audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
-    hasPart: titres.filter((t) => /^Exercice\b/.test(t.texte)).map((t) => ({
-      '@type': 'LearningResource',
-      name: t.texte,
-      url: `${url}#${t.id}`,
-      learningResourceType: 'Exercice corrigé',
-      isAccessibleForFree: true
-    })),
+    ...(parties.length ? {
+      hasPart: parties.map((t) => ({
+        '@type': 'LearningResource',
+        name: t.texte,
+        url: `${url}#${t.id}`,
+        learningResourceType: 'Exercice corrigé',
+        isAccessibleForFree: true
+      }))
+    } : {}),
     image: f.figures.filter((fig) => !fig.carte).map((fig) => ({
       '@type': 'ImageObject',
       contentUrl: absolu(urlFigure(f, fig.nom)),

@@ -69,7 +69,8 @@
     "formulaires/suites",
     "formulaires/limites",
     "bac/sujet-bac-maths-corrige",
-    "exercices-corriges/suites-premiere"
+    "exercices-corriges/suites-premiere",
+    "exercices-corriges/limites-terminale"
   ],
   "chapitresLies": [
     "terminale/limites-et-convergence-des-suites",

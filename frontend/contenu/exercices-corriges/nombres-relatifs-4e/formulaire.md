@@ -15,7 +15,7 @@
   ],
   "ordre": 2,
   "publie": "2026-12-07",
-  "modifie": "2026-12-07",
+  "modifie": "2026-12-10",
   "outil": "calcul-relatifs",
   "motsCles": [
     "exercices corrigés nombres relatifs 4e",
@@ -95,7 +95,8 @@
     "exercices-corriges/calcul-litteral-4e",
     "exercices-corriges/fractions-4e",
     "tables/symboles-mathematiques",
-    "exercices-corriges/puissances-4e"
+    "exercices-corriges/puissances-4e",
+    "exercices-corriges/nombres-relatifs-5e"
   ],
   "chapitresLies": [
     "4e/calculer-avec-les-nombres-relatifs",
@@ -152,7 +153,7 @@
 - **Priorités** : les calculs entre parenthèses (ou crochets), puis les puissances, puis les multiplications et les divisions de gauche à droite, puis les additions et les soustractions de gauche à droite.
 :::
 
-L’ordre des calculs est détaillé avec des exemples dans la méthode des [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/). Les nombres relatifs servent ensuite en calcul littéral : voir les [exercices corrigés de calcul littéral en 4e](/ressources-gratuites/exercices-corriges/calcul-litteral-4e/). La règle des signes sert aussi à calculer les puissances d’un nombre négatif dans les [exercices corrigés sur les puissances en 4e](/ressources-gratuites/exercices-corriges/puissances-4e/).
+Pour revoir d’abord la droite graduée, l’addition et la soustraction de deux relatifs, voir les [exercices corrigés sur les nombres relatifs en 5e](/ressources-gratuites/exercices-corriges/nombres-relatifs-5e/). L’ordre des calculs est détaillé avec des exemples dans la méthode des [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/). Les nombres relatifs servent ensuite en calcul littéral : voir les [exercices corrigés de calcul littéral en 4e](/ressources-gratuites/exercices-corriges/calcul-litteral-4e/). La règle des signes sert aussi à calculer les puissances d’un nombre négatif dans les [exercices corrigés sur les puissances en 4e](/ressources-gratuites/exercices-corriges/puissances-4e/).
 
 ## Exercice 1 : Multiplier des nombres relatifs {Collège}
 

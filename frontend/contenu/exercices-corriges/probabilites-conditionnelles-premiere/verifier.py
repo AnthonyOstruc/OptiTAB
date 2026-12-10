@@ -500,7 +500,8 @@ for page in INFO["liees"]:
     for x_ in ("0,2 / 0,5", "0,45 × 0,2", "0,35", "0{,}35", "0,12 + 0,21", "0,5 × 0,6", "350/840", "{350}{840}",
                "{108}{360}", "{9}{13}", "{14}{29}", "0{,}014", "0{,}029", "0{,}048", "0{,}019", "{3}{98}", "0{,}4 \\times 0{,}25",
                "0{,}16 + 0{,}16", "0{,}96", "dépistage", "demi-pension", "batterie", "archer"):
-        ok(x_ not in autre, f"exemple déjà présent dans {page} : {x_}")
+        # un nombre n'est repris que s'il n'est pas le début d'un autre (« 0{,}96 » n'est pas « 0{,}969 »)
+        ok(re.search(re.escape(x_) + r"(?!\d)", autre) is None, f"exemple déjà présent dans {page} : {x_}")
 ok(len(INFO["faq"]) == 6, "6 questions de FAQ")
 
 # ---------------------------------------------------------------- 3. Schémas

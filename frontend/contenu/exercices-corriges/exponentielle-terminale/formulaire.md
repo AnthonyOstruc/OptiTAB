@@ -82,7 +82,9 @@
     "formulaires/exponentielle-logarithme",
     "formulaires/derivees",
     "formulaires/limites",
-    "exercices-corriges/logarithme-terminale"
+    "exercices-corriges/logarithme-terminale",
+    "exercices-corriges/limites-terminale",
+    "exercices-corriges/integrales-terminale"
   ],
   "chapitresLies": [
     "terminale/fonction-exponentielle",
@@ -139,7 +141,7 @@
 - **Tangente** au point d’abscisse $a$ : $y = f'(a)(x - a) + f(a)$.
 :::
 
-Toutes les formules sont rassemblées dans le [formulaire exponentielle et logarithme](/ressources-gratuites/formulaires/exponentielle-logarithme/), le [formulaire des dérivées](/ressources-gratuites/formulaires/derivees/) et le [formulaire des limites](/ressources-gratuites/formulaires/limites/). Pour le logarithme, voir les [exercices corrigés sur la fonction logarithme népérien](/ressources-gratuites/exercices-corriges/logarithme-terminale/).
+Toutes les formules sont rassemblées dans le [formulaire exponentielle et logarithme](/ressources-gratuites/formulaires/exponentielle-logarithme/), le [formulaire des dérivées](/ressources-gratuites/formulaires/derivees/) et le [formulaire des limites](/ressources-gratuites/formulaires/limites/). Pour le logarithme, voir les [exercices corrigés sur la fonction logarithme népérien](/ressources-gratuites/exercices-corriges/logarithme-terminale/) ; pour les formes indéterminées et les asymptotes, les [exercices corrigés sur les limites de fonctions](/ressources-gratuites/exercices-corriges/limites-terminale/) ; pour les primitives et les aires, les [exercices corrigés sur les intégrales](/ressources-gratuites/exercices-corriges/integrales-terminale/).
 
 ## Exercice 1 : Équations et inéquations avec l’exponentielle {Lycée}
 

@@ -18,6 +18,7 @@
     { "nom": "quart_disque", "alt": "Quart de disque de rayon 1 sous la courbe y = √(1 − x²) entre 0 et 1 : son aire vaut π/4, ce que confirme le changement de variable x = sin t." },
     { "nom": "riemann", "alt": "Rectangles d’une somme de Riemann sous une courbe croissante : quand le nombre de rectangles augmente, la somme de leurs aires tend vers l’intégrale." }
   ],
+  "liees": ["exercices-corriges/integrales-terminale"],
   "chapitresLies": [
     "terminale/calcul-integral",
     "terminale/primitives"

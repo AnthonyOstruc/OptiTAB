@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "triangle_pascal", "alt": "Triangle de Pascal des lignes 0 à 6 : chaque nombre est la somme des deux nombres situés au-dessus de lui, par exemple 4 + 6 = 10." }
   ],
+  "liees": ["exercices-corriges/loi-binomiale-terminale"],
   "chapitresLies": [
     "terminale/combinatoire-et-denombrement",
     "terminale/schema-de-bernoulli-et-loi-binomiale"

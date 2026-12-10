@@ -138,7 +138,8 @@
     "formulaires/produit-en-croix-proportionnalite",
     "exercices-corriges/fonctions-3e",
     "exercices-corriges/pythagore-4e",
-    "exercices-corriges/trigonometrie-3e"
+    "exercices-corriges/trigonometrie-3e",
+    "exercices-corriges/volumes-3e"
   ],
   "chapitresLies": [
     "3e/theoreme-de-thales-et-triangles-semblables",
@@ -196,7 +197,7 @@
 - **Agrandissement, réduction** : si les longueurs sont multipliées par $k$, les aires sont multipliées par $k^2$ et les volumes par $k^3$. Deux triangles dont les longueurs sont proportionnelles sont **semblables**.
 :::
 
-Le [formulaire Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/) résume les théorèmes du triangle, et la méthode du [produit en croix](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/) sert dans chaque calcul de longueur. Pour le reste du programme de 3e, voir les [exercices corrigés sur les fonctions en 3e](/ressources-gratuites/exercices-corriges/fonctions-3e/).
+Le [formulaire Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/) résume les théorèmes du triangle, et la méthode du [produit en croix](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/) sert dans chaque calcul de longueur. Pour le reste du programme de 3e, voir les [exercices corrigés sur les fonctions en 3e](/ressources-gratuites/exercices-corriges/fonctions-3e/), et les [exercices corrigés sur les volumes en 3e](/ressources-gratuites/exercices-corriges/volumes-3e/) pour l’effet d’une réduction sur un volume.
 
 ## Exercice 1 : Calculer des longueurs avec le théorème de Thalès {Collège}
 

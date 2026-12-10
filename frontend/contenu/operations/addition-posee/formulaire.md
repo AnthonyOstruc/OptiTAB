@@ -13,7 +13,7 @@
   "ordre": 1,
   "publie": "2026-11-16",
   "modifie": "2026-11-16",
-  "liees": ["fiches/additions-posees-ce1", "fiches/additions-posees-ce2"],
+  "liees": ["fiches/additions-posees-ce1", "fiches/additions-posees-ce2", "exercices-corriges/nombres-decimaux-cm2", "exercices-corriges/nombres-decimaux-cm1", "exercices-corriges/problemes-ce2"],
   "motsCles": ["addition posée", "poser une addition", "addition avec retenue", "addition en colonnes", "comment faire une addition", "addition de nombres décimaux", "addition avec virgule", "retenue addition"],
   "figures": [
     { "nom": "addition_colonnes", "alt": "Addition posée de 2 748 et 1 395 : les chiffres sont alignés sous les lettres m, c, d, u ; trois retenues de 1 sont écrites en petit en haut des colonnes des dizaines, des centaines et des milliers ; le résultat est 4 143." },
@@ -66,6 +66,8 @@ Donc $2\,748 + 1\,395 = 4\,143$.
 Quand la somme d’une colonne dépasse $9$, on écrit son chiffre des unités et on **retient** son chiffre des dizaines en haut de la colonne suivante. C’est un échange : $10$ unités font $1$ dizaine, $10$ dizaines font $1$ centaine.
 :::
 
+Dans les [problèmes corrigés de CE2](/ressources-gratuites/exercices-corriges/problemes-ce2/), une addition de deux nombres à quatre chiffres donne le nombre de spectateurs d’un week-end, vérifiée ensuite par un ordre de grandeur.
+
 ## III. Additionner trois nombres ou plus {Primaire}
 
 [IMAGE_2]
@@ -99,6 +101,8 @@ Donc $12{,}5 + 3{,}84 + 0{,}7 = 17{,}04$.
 ::: attention Erreur fréquente
 Aligner les derniers chiffres comme pour des entiers : on ajouterait alors des centièmes à des dixièmes. Ce sont **les virgules** qui doivent être alignées.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur les nombres décimaux de CM1](/ressources-gratuites/exercices-corriges/nombres-decimaux-cm1/) font poser une addition avec une retenue des dixièmes, puis chercher ce qui manque pour arriver à un nombre entier.
 
 ## V. Vérifier le résultat {Primaire}
 

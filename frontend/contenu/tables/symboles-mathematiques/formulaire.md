@@ -16,8 +16,8 @@
   ],
   "ordre": 13,
   "publie": "2026-11-10",
-  "modifie": "2026-11-29",
-  "liees": ["tables/tables-de-verite"],
+  "modifie": "2026-12-10",
+  "liees": ["tables/tables-de-verite", "exercices-corriges/nombres-relatifs-5e"],
   "motsCles": [
     "symboles mathématiques",
     "liste des symboles mathématiques",

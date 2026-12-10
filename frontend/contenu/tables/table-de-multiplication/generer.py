@@ -22,7 +22,7 @@ INFO = {
     "ordre": 1,
     "publie": "2026-11-09",
     "modifie": "2026-11-29",
-    "liees": ["tables/tableau-nombres-1-a-100"],
+    "liees": ["tables/tableau-nombres-1-a-100", "exercices-corriges/multiplication-ce2", "exercices-corriges/problemes-ce1"],
     "motsCles": ["table de multiplication", "tables de multiplication", "table de multiplication à imprimer", "table de Pythagore", "table de 7", "table de 8", "table de 9", "apprendre les tables de multiplication"],
     "figures": [
         {"nom": "table_pythagore", "alt": "Table de Pythagore de 1 à 10 à imprimer : en-têtes bleus, produits dans les cases, carrés 1, 4, 9 … 100 en vert sur la diagonale."},
@@ -70,7 +70,7 @@ L.append("")
 
 L.append("## IV. Astuces pour les retenir {Primaire}\n")
 L.append("[IMAGE_2]\n")
-L.append("Multiplier, c’est compter des rangées : $7$ rangées de $8$ points, c’est $7 \\times 8 = 56$ points.\n")
+L.append("Multiplier, c’est compter des rangées : $7$ rangées de $8$ points, c’est $7 \\times 8 = 56$ points. Les [exercices corrigés de multiplication de CE2](/ressources-gratuites/exercices-corriges/multiplication-ce2/) partent de ces rangées pour multiplier un nombre à deux chiffres en le décomposant, puis pour multiplier par $4$ en doublant deux fois. En CE1, les [problèmes corrigés de CE1](/ressources-gratuites/exercices-corriges/problemes-ce1/) font compter des groupes égaux avec les premières tables.\n")
 L.append("| Table | Astuce |")
 L.append("|---|---|")
 for t, a in [

@@ -15,7 +15,7 @@
   ],
   "ordre": 1,
   "publie": "2026-12-07",
-  "modifie": "2026-12-07",
+  "modifie": "2026-12-10",
   "outil": "developper-reduire-4e",
   "motsCles": [
     "exercices corrigés calcul littéral 4e",
@@ -74,7 +74,8 @@
     "formulaires/factorisation",
     "exercices-corriges/calcul-litteral-3e",
     "exercices-corriges/nombres-relatifs-4e",
-    "exercices-corriges/equations-4e"
+    "exercices-corriges/equations-4e",
+    "exercices-corriges/calcul-litteral-5e"
   ],
   "chapitresLies": [
     "4e/calcul-litteral-et-distributivite",
@@ -132,7 +133,7 @@
 - **Prouver** : un contre-exemple suffit pour montrer qu’une affirmation est fausse ; pour montrer qu’elle est vraie pour tous les nombres, on utilise le calcul littéral.
 :::
 
-L’ordre des opérations est rappelé dans la méthode des [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/), et le [formulaire de factorisation](/ressources-gratuites/formulaires/factorisation/) rassemble les formes à connaître. En 3e, les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) ajoutent les identités remarquables et l’équation produit nul. La résolution d’équations et la mise en équation de problèmes sont travaillées dans les [exercices corrigés sur les équations de 4e](/ressources-gratuites/exercices-corriges/equations-4e/).
+Pour revoir d’abord l’écriture d’une expression, la simple distributivité et les premières réductions, voir les [exercices corrigés de calcul littéral de 5e](/ressources-gratuites/exercices-corriges/calcul-litteral-5e/). L’ordre des opérations est rappelé dans la méthode des [priorités de calcul](/ressources-gratuites/methodes/priorites-de-calcul/), et le [formulaire de factorisation](/ressources-gratuites/formulaires/factorisation/) rassemble les formes à connaître. En 3e, les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) ajoutent les identités remarquables et l’équation produit nul. La résolution d’équations et la mise en équation de problèmes sont travaillées dans les [exercices corrigés sur les équations de 4e](/ressources-gratuites/exercices-corriges/equations-4e/).
 
 ## Exercice 1 : Réduire une expression {Collège}
 

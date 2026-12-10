@@ -88,7 +88,8 @@
   "liees": [
     "formulaires/lois-de-probabilite",
     "formulaires/equations-differentielles",
-    "formulaires/exponentielle-logarithme"
+    "formulaires/exponentielle-logarithme",
+    "exercices-corriges/geometrie-espace-terminale"
   ],
   "chapitresLies": [
     "terminale/schema-de-bernoulli-et-loi-binomiale",

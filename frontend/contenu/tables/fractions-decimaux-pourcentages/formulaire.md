@@ -15,10 +15,13 @@
   ],
   "ordre": 8,
   "publie": "2026-11-09",
-  "modifie": "2026-11-16",
+  "modifie": "2026-12-10",
   "liees": [
     "methodes/calculer-avec-des-fractions",
-    "methodes/calculer-un-pourcentage"
+    "methodes/calculer-un-pourcentage",
+    "exercices-corriges/pourcentages-seconde",
+    "exercices-corriges/fractions-6e",
+    "exercices-corriges/fractions-cm2"
   ],
   "motsCles": [
     "fraction en pourcentage",

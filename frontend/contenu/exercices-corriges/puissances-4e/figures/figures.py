@@ -84,11 +84,9 @@ def num(n):
 # ---------------------------------------------------------------------------
 # Exercice 1 : calculer une puissance
 # ---------------------------------------------------------------------------
-def anatomie(t, x, y, base, exp, coul_b="otNavy", coul_e="otOrange", parenth=False, legende_base="base"):
-    """3^4 écrit en grand, avec « base » et « exposant » fléchés."""
-    b = f"({base})" if parenth else str(base)
-    t.append(rf"\node[anchor=base west, text={coul_b}, font=\fontsize{{26}}{{30}}\selectfont, inner sep=0pt] (b) at ({f2(x)},{f2(y)}) {{${b}$}};")
-    t.append(rf"\node[anchor=base west, text={coul_e}, font=\fontsize{{17}}{{20}}\selectfont, inner sep=0pt] (e) at (b.north east) {{${exp}$}};")
+def anatomie(t, x, y, base, exp, coul_b="otNavy", coul_e="otOrange"):
+    """3^4 écrit en grand, nœud (b) : LaTeX place lui-même l'exposant (en couleur), collé à la base comme dans une formule."""
+    t.append(rf"\node[anchor=base west, text={coul_b}, font=\fontsize{{26}}{{30}}\selectfont, inner sep=0pt] (b) at ({f2(x)},{f2(y)}) {{${base}^{{\color{{{coul_e}}}{exp}}}$}};")
 
 
 def carres(t, x0, y0, n, cote=0.24, coul="otNavy", par_ligne=None):
@@ -142,18 +140,30 @@ def cube_5(t, x0, y0, c=0.34):
 
 def ex1_enonce():
     t = debut()
-    anatomie(t, 0.3, 0.9, 3, 4)
-    t.append(r"\draw[otNavy, line width=0.8pt, -{Stealth[length=1.8mm]}] (0.45,0.75) -- (0.45,0.35);")
-    etiq(t, 0.45, 0.32, "base", ancre="north", coul="otNavy", police=PETIT)
-    t.append(r"\draw[otOrange, line width=0.8pt, -{Stealth[length=1.8mm]}] (1.05,1.75) -- (1.45,2.05);")
-    etiq(t, 1.47, 2.05, "exposant", ancre="west", coul="otOrange!85!black", police=PETIT)
-    # (−2)^6 et −2^6 : sur quoi porte l'exposant
-    t.append(r"\node[anchor=base west, text=otInk, font=\fontsize{22}{26}\selectfont, inner sep=0pt] at (3.6,1.55) {$(-2)^{6}$};")
-    t.append(r"\node[anchor=base west, text=otInk, font=\fontsize{22}{26}\selectfont, inner sep=0pt] at (3.75,0.45) {$-2^{6}$};")
-    t.append(r"\draw[otRed, line width=1.1pt] (3.62,1.38) -- (3.62,1.30) -- (4.62,1.30) -- (4.62,1.38);")
-    t.append(r"\draw[otRed, line width=1.1pt] (4.06,0.28) -- (4.06,0.20) -- (4.36,0.20) -- (4.36,0.28);")
-    etiq(t, 5.35, 1.75, "l’exposant porte", ancre="west", coul="otRed", police=PETIT)
-    etiq(t, 5.35, 1.38, "sur ce qui est souligné", ancre="west", coul="otRed", police=PETIT)
+    anatomie(t, 0.3, 0.8, 3, 4)
+    # flèches accrochées au nœud de 3^4 : « base » sous le 3 (largeur d'un chiffre : 0,46 cm), « exposant » depuis le 4
+    t.append(r"\draw[otNavy, line width=0.8pt, -{Stealth[length=1.8mm]}] ([xshift=0.23cm, yshift=-0.1cm]b.base west) -- ++(0,-0.4);")
+    t.append(rf"\node[anchor=north, text=otNavy, font={PETIT}, inner sep=1.3pt] at ([xshift=0.23cm, yshift=-0.52cm]b.base west) {{base}};")
+    t.append(r"\draw[otOrange, line width=0.8pt, -{Stealth[length=1.8mm]}] ([xshift=0.08cm, yshift=0.04cm]b.north east) -- ++(0.4,0.28);")
+    t.append(rf"\node[anchor=west, text=otOrange!85!black, font={PETIT}, inner sep=1.3pt] at ([xshift=0.5cm, yshift=0.32cm]b.north east) {{exposant}};")
+    # (−2)^6 et −2^6 : un crochet rouge sous ce que l'exposant élève. Ses extrémités sont MESURÉES par des nœuds
+    # fantômes de même police posés au même point : « (−2) » pour la 1re ligne, « − » et « −2 » pour encadrer le 2
+    # de la 2e ligne. Crochets à la même distance sous la ligne de base sur les deux lignes.
+    police = r"\fontsize{22}{26}\selectfont"
+    for y, formule, debut_, fin_ in ((1.6, "(-2)^{6}", None, "(-2)"), (0.3, "-2^{6}", "-", "-2")):
+        pos = f"({f2(3.4)},{f2(y)})"
+        t.append(rf"\node[anchor=base west, text=otInk, font={police}, inner sep=0pt] at {pos} {{${formule}$}};")
+        t.append(rf"\node[anchor=base west, font={police}, inner sep=0pt] (fin{y:.0f}) at {pos} {{$\phantom{{{fin_}}}$}};")
+        if debut_:
+            t.append(rf"\node[anchor=base west, font={police}, inner sep=0pt] (deb{y:.0f}) at {pos} {{$\phantom{{{debut_}}}$}};")
+            a = f"deb{y:.0f}.base east"
+        else:
+            a = f"fin{y:.0f}.base west"
+        b = f"fin{y:.0f}.base east"
+        t.append(rf"\draw[otRed, line width=1.1pt] ([xshift=0.03cm, yshift=-0.2cm]{a}) -- ([xshift=0.03cm, yshift=-0.3cm]{a}) -- "
+                 rf"([xshift=-0.03cm, yshift=-0.3cm]{b}) -- ([xshift=-0.03cm, yshift=-0.2cm]{b});")
+    etiq(t, 5.4, 1.15, "l’exposant porte", ancre="west", coul="otRed", police=PETIT)
+    etiq(t, 5.4, 0.77, "sur ce qui est souligné", ancre="west", coul="otRed", police=PETIT)
     return fin(t)
 
 
@@ -167,16 +177,9 @@ def ex1_corrige(q):
         legende(t, 5.1, 2.45, [("otNavy", r"$3 \times 3 \times 3 \times 3 = 81$"), ("otMuted", "9 blocs de 9 carreaux"),
                                 ("otGreenDark", r"$5 \times 5 \times 5 = 125$"), ("otMuted", "5 couches de 25 cubes")])
     elif q == 2:
-        # six facteurs (−2), regroupés par deux : chaque paire donne +4
-        for k in range(6):
-            x = 0.35 + k * 1.05
-            t.append(rf"\node[anchor=center, text=otInk, font={MATH}, inner sep=1pt] at ({f2(x + 0.35)},2.55) {{$(-2)$}};")
-            if k < 5:
-                etiq(t, x + 0.88, 2.55, r"$\times$", police=MATH)
-        for p_ in range(3):
-            x1, x2 = 0.35 + 2 * p_ * 1.05, 0.35 + (2 * p_ + 1) * 1.05 + 0.7
-            t.append(rf"\draw[otGreenDark, line width=1pt] ({f2(x1)},2.2) -- ({f2(x1)},2.05) -- ({f2(x2)},2.05) -- ({f2(x2)},2.2);")
-            etiq(t, (x1 + x2) / 2, 2.0, r"$+4$", ancre="north", coul="otGreenDark", police=MATH)
+        # six facteurs (−2), regroupés par deux : chaque paire donne +4 ; une seule formule, espacement et accolades posés par LaTeX
+        paire = r"{\color{otGreenDark}\underbrace{\color{otInk}(-2) \times (-2)}_{\textstyle +4}}"
+        t.append(rf"\node[anchor=north west, text=otInk, font={MATH}, inner sep=0pt] at (0.35,2.95) {{${paire} \times {paire} \times {paire}$}};")
         legende(t, 0.35, 1.3, [("otGreenDark", r"$(-2)^{6} = 4 \times 4 \times 4 = 64$ : 6 facteurs négatifs"),
                                ("otRed", r"$-2^{6} = -(2 \times 2 \times 2 \times 2 \times 2 \times 2) = -64$"),
                                ("otOrange!85!black", r"$(-3)^{3} = 9 \times (-3) = -27$ : 3 facteurs négatifs")])
@@ -537,8 +540,7 @@ def carte():
         y = 3.0 - 0.66 * k
         t.append(rf"\fill[otGreen] (0.55,{y + 0.1:.2f}) circle (0.07);")
         t.append(rf"\node[anchor=base west, text=otInk, inner sep=0pt, font=\otRegular\fontsize{{10.5}}{{13}}\selectfont] at (0.8,{y:.2f}) {{{th}}};")
-    t.append(r"\node[anchor=base west, text=otNavy, font=\fontsize{40}{44}\selectfont, inner sep=0pt] at (6.0,2.1) {$10$};")
-    t.append(r"\node[anchor=base west, text=otOrange, font=\fontsize{24}{28}\selectfont, inner sep=0pt] at (7.45,3.15) {$n$};")
+    t.append(r"\node[anchor=base west, text=otNavy, font=\fontsize{40}{44}\selectfont, inner sep=0pt] at (6.0,2.1) {$10^{\color{otOrange}n}$};")
     t.append(r"\end{tikzpicture}")
     return "\n".join(t)
 

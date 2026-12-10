@@ -68,7 +68,8 @@
   "liees": [
     "formulaires/aires-perimetres-volumes",
     "methodes/convertisseur-d-unites",
-    "tables/tableau-de-conversion"
+    "tables/tableau-de-conversion",
+    "exercices-corriges/fractions-6e"
   ],
   "chapitresLies": [
     "6e/perimetres",

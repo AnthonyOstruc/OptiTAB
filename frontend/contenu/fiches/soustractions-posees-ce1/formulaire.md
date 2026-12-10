@@ -53,7 +53,9 @@
     }
   ],
   "liees": [
-    "operations/soustraction-posee"
+    "operations/soustraction-posee",
+    "exercices-corriges/problemes-ce1",
+    "exercices-corriges/monnaie-ce1"
   ],
   "chapitresLies": [
     "ce1/soustraire-en-colonnes"
@@ -135,4 +137,4 @@ Imprimez en A4, à **100 %** (taille réelle) : les carreaux mesurent alors $5$ 
 - Vérifier : résultat + nombre retiré = nombre de départ.
 :::
 
-La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page.
+La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page. Pour s’entraîner sur des problèmes, les [problèmes corrigés de CE1](/ressources-gratuites/exercices-corriges/problemes-ce1/) font calculer « de moins que » et chercher ce qui reste. Pour calculer avec des euros, les [exercices corrigés sur la monnaie de CE1](/ressources-gratuites/exercices-corriges/monnaie-ce1/) font payer et rendre la monnaie en comptant les centimes.

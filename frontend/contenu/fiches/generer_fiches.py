@@ -190,6 +190,14 @@ FICHES = [
 ]
 NB_FICHES = 2       # fiches par page (graines 1, 2…)
 
+# Pages d’exercices corrigés liées à une fiche (liens retour) : slug de la fiche → [(page liée, phrase ajoutée à la fin de la page)].
+# Les écrire ICI et non dans formulaire.md, qu’une nouvelle génération réécrit entièrement.
+EXERCICES_LIES = {
+    "additions-posees-ce1": [("exercices-corriges/problemes-ce1", " Pour s’entraîner sur des problèmes, les [problèmes corrigés de CE1](/ressources-gratuites/exercices-corriges/problemes-ce1/) font réunir deux quantités, avec une addition qui passe la centaine."), ("exercices-corriges/nombres-jusqu-a-1000-ce1", " Pour revoir les nombres jusqu’à 1 000, les [exercices corrigés de numération de CE1](/ressources-gratuites/exercices-corriges/nombres-jusqu-a-1000-ce1/) font écrire, décomposer et comparer ces nombres.")],
+    "soustractions-posees-ce1": [("exercices-corriges/problemes-ce1", " Pour s’entraîner sur des problèmes, les [problèmes corrigés de CE1](/ressources-gratuites/exercices-corriges/problemes-ce1/) font calculer « de moins que » et chercher ce qui reste."), ("exercices-corriges/monnaie-ce1", " Pour calculer avec des euros, les [exercices corrigés sur la monnaie de CE1](/ressources-gratuites/exercices-corriges/monnaie-ce1/) font payer et rendre la monnaie en comptant les centimes.")],
+    "multiplications-posees-ce2": [("exercices-corriges/multiplication-ce2", " Pour s’entraîner sur des problèmes, les [exercices corrigés de multiplication de CE2](/ressources-gratuites/exercices-corriges/multiplication-ce2/) font poser une multiplication avec deux retenues, puis comparer deux distances.")],
+}
+
 
 # --------------------------------------------------------------- calculs et dessins
 def calcul(op, t):
@@ -374,7 +382,7 @@ def ecrire_page(fiche, series):
         "motsCles": [f"{nom_min} {classe}", f"{nom_min} {classe} à imprimer", f"fiche {nom_min} {classe}", f"exercices {nom_min} {classe}", f"{nom_min} {classe} pdf", f"{nom_min} avec corrigé", f"fiche de calcul {classe}"],
         "figures": figs,
         "telechargements": tel,
-        "liees": [f"operations/{op}-posee"],
+        "liees": [f"operations/{op}-posee"] + [page for page, _ in EXERCICES_LIES.get(slug, [])],
         "chapitresLies": fiche["chapitres"],
         "faq": [
             [f"Les fiches de {nom_min} {classe} sont-elles gratuites ?", "Oui. Les fiches et leurs corrigés sont gratuits, sans inscription : il suffit de télécharger le PDF et de l’imprimer."],
@@ -411,7 +419,7 @@ def ecrire_page(fiche, series):
            "soustraction": "::: retenir Les points clés\n- Le plus grand nombre en haut, unités sous unités.\n- Si le chiffre du haut est trop petit, utiliser une retenue (cassage ou compensation).\n- Vérifier : résultat + nombre retiré = nombre de départ.\n:::",
            "multiplication": "::: retenir Les points clés\n- Le nombre le plus long en haut, alignés à droite.\n- Multiplier, puis ajouter la retenue.\n- Pour le chiffre des dizaines, écrire d’abord le zéro de décalage.\n- Vérifier avec un ordre de grandeur.\n:::",
            "division": "::: retenir Les points clés\n- Prendre le premier morceau du dividende qui contient le diviseur et compter les chiffres du quotient.\n- Chaque reste doit être plus petit que le diviseur.\n- Ne pas oublier les zéros au quotient.\n- Vérifier : diviseur × quotient + reste = dividende.\n:::"}[op], "",
-          "La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page."]
+          "La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page." + "".join(ph for _, ph in EXERCICES_LIES.get(slug, []))]
     d = ICI / slug
     d.mkdir(parents=True, exist_ok=True)
     (d / "formulaire.md").write_bytes(("---\n" + json.dumps(info, ensure_ascii=False, indent=2) + "\n---\n" + "\n".join(L) + "\n").encode("utf-8"))

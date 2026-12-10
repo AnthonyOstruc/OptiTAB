@@ -122,7 +122,9 @@
     "formulaires/limites",
     "formulaires/derivees",
     "formulaires/primitive-de-ln",
-    "exercices-corriges/exponentielle-terminale"
+    "exercices-corriges/exponentielle-terminale",
+    "exercices-corriges/limites-terminale",
+    "exercices-corriges/integrales-terminale"
   ],
   "chapitresLies": [
     "terminale/fonction-logarithme-neperien"
@@ -178,7 +180,7 @@
 - **Limites** : $\ln x$ tend vers $-\infty$ en $0$ et vers $+\infty$ en $+\infty$. **Croissances comparées** : $\dfrac{\ln x}{x}$ tend vers $0$ en $+\infty$, et $x\ln x$ tend vers $0$ en $0$.
 :::
 
-Toutes les formules sont rassemblées dans le [formulaire exponentielle et logarithme](/ressources-gratuites/formulaires/exponentielle-logarithme/), le [formulaire des dérivées](/ressources-gratuites/formulaires/derivees/) et le [formulaire des limites](/ressources-gratuites/formulaires/limites/). Pour revoir l’exponentielle, voir les [exercices corrigés sur la fonction exponentielle](/ressources-gratuites/exercices-corriges/exponentielle-terminale/).
+Toutes les formules sont rassemblées dans le [formulaire exponentielle et logarithme](/ressources-gratuites/formulaires/exponentielle-logarithme/), le [formulaire des dérivées](/ressources-gratuites/formulaires/derivees/) et le [formulaire des limites](/ressources-gratuites/formulaires/limites/). Pour revoir l’exponentielle, voir les [exercices corrigés sur la fonction exponentielle](/ressources-gratuites/exercices-corriges/exponentielle-terminale/) ; pour les formes indéterminées et les asymptotes, les [exercices corrigés sur les limites de fonctions](/ressources-gratuites/exercices-corriges/limites-terminale/) ; pour les primitives, les aires et l’intégration par parties, les [exercices corrigés sur les intégrales](/ressources-gratuites/exercices-corriges/integrales-terminale/).
 
 ## Exercice 1 : Propriétés algébriques et équations simples {Lycée}
 

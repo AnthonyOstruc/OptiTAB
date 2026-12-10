@@ -23,6 +23,7 @@
     { "nom": "montage_titrage", "alt": "Montage d’un titrage : une burette graduée contient la solution titrante de concentration CB connue ; en dessous, un bécher contient la solution titrée de volume VA connu, avec un barreau aimanté, posé sur un agitateur magnétique." }
   ],
   "liees": [
+    "physique-chimie/tableau-d-avancement-exercices-corriges",
     "physique-chimie/formules-physique-chimie-brevet",
     "physique-chimie/unites-si-constantes-physiques",
     "physique-chimie/masse-volumique-des-materiaux",
@@ -383,6 +384,8 @@ Voici le tableau d’avancement de la combustion de 0,50 mol de méthane avec 0
 [IMAGE_5]
 
 Pour le méthane, $0{,}50 - x = 0$ donne $x = 0{,}50$ mol ; pour le dioxygène, $0{,}80 - 2x = 0$ donne $x = 0{,}40$ mol. La plus petite valeur l’emporte : $x_{\max} = 0{,}40$ mol, et le dioxygène est le réactif limitant (en orange). Il reste 0,10 mol de méthane en excès.
+
+Pour s’entraîner, les [exercices corrigés sur le tableau d’avancement](/ressources-gratuites/physique-chimie/tableau-d-avancement-exercices-corriges/) vont du réactif limitant jusqu’à un titrage et à un exercice type bac sur le rendement d’une synthèse.
 
 ::: definition Transformation totale ou non totale
 On compare l’avancement final $x_f$, déduit des mesures, à l’avancement maximal. Si $x_f = x_{\max}$, la transformation est **totale** : le réactif limitant a entièrement disparu. Si $x_f < x_{\max}$, elle est **non totale**.

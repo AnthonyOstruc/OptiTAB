@@ -12,8 +12,8 @@
   "niveaux": ["Primaire", "Collège"],
   "ordre": 3,
   "publie": "2026-11-16",
-  "modifie": "2026-11-16",
-  "liees": ["fiches/multiplications-posees-ce2", "fiches/multiplications-posees-cm1"],
+  "modifie": "2026-12-10",
+  "liees": ["fiches/multiplications-posees-ce2", "fiches/multiplications-posees-cm1", "exercices-corriges/nombres-decimaux-6e", "exercices-corriges/problemes-cm2", "exercices-corriges/problemes-cm1", "exercices-corriges/problemes-ce2", "exercices-corriges/multiplication-ce2"],
   "motsCles": ["multiplication posée", "poser une multiplication", "multiplication à deux chiffres", "multiplication à trois chiffres", "multiplication avec retenue", "multiplication de nombres décimaux", "multiplication per jalousie", "multiplication par jalousie"],
   "figures": [
     { "nom": "multiplication_un_chiffre", "alt": "Multiplication posée de 347 par 6 : les retenues 4 et 2 sont écrites en petit au-dessus des chiffres 4 et 3 ; le résultat est 2 082." },
@@ -59,6 +59,8 @@ Donc $347 \times 6 = 2\,082$.
 Ajouter la retenue **avant** de multiplier : $(4 + 4) \times 6 = 48$ au lieu de $4 \times 6 + 4 = 28$. On multiplie d’abord, puis on ajoute la retenue.
 :::
 
+Dans les [problèmes corrigés de CM1](/ressources-gratuites/exercices-corriges/problemes-cm1/), cette multiplication par un nombre à un chiffre sert à traduire « fois plus que » dans un problème à étapes. Dès le CE2, les [problèmes corrigés de CE2](/ressources-gratuites/exercices-corriges/problemes-ce2/) font calculer « fois plus » en décomposant le nombre en dizaines et en unités.
+
 ## II. Multiplier par un nombre à deux chiffres {Primaire}
 
 [IMAGE_2]
@@ -78,6 +80,8 @@ Le $2$ de $26$ vaut $2$ **dizaines**. Multiplier par $20$, c’est multiplier pa
 ::: attention Erreur fréquente
 Oublier le zéro de décalage : on trouverait $2\,082 + 694 = 2\,776$, bien trop petit. L’ordre de grandeur, $350 \times 25 = 8\,750$, montre tout de suite l’erreur.
 :::
+
+Les [exercices corrigés de multiplication de CE2](/ressources-gratuites/exercices-corriges/multiplication-ce2/) font poser une multiplication par un nombre à deux chiffres en expliquant ce que compte chaque ligne du calcul.
 
 ## III. Multiplier par un nombre à trois chiffres {Primaire}
 

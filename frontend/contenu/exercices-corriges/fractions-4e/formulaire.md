@@ -93,7 +93,8 @@
   "liees": [
     "methodes/calculer-avec-des-fractions",
     "formulaires/pgcd-ppcm",
-    "exercices-corriges/nombres-relatifs-4e"
+    "exercices-corriges/nombres-relatifs-4e",
+    "exercices-corriges/fractions-6e"
   ],
   "chapitresLies": [
     "4e/fractions-et-nombres-premiers",

@@ -15,7 +15,7 @@
   "modifie": "2026-12-06",
   "outil": "division-euclidienne",
   "motsCles": ["division euclidienne", "formule division euclidienne", "quotient et reste", "calculateur division euclidienne", "division euclidienne exemple", "division euclidienne nombre négatif", "reste inférieur au diviseur"],
-  "liees": ["operations/division-posee", "formulaires/pgcd-ppcm", "tables/nombres-premiers", "methodes/calculer-une-duree"],
+  "liees": ["operations/division-posee", "formulaires/pgcd-ppcm", "tables/nombres-premiers", "methodes/calculer-une-duree", "exercices-corriges/problemes-cm2"],
   "figures": [
     {"nom": "vocabulaire", "alt": "Division euclidienne de 47 par 6 : dividende 47, diviseur 6, quotient 7 et reste 5, avec 47 = 6 × 7 + 5 et 0 ≤ 5 < 6."},
     {"nom": "boites_biscuits", "alt": "47 biscuits répartis dans 7 boîtes contenant chacune 6 biscuits, avec 5 biscuits restants : 47 = 6 × 7 + 5."},

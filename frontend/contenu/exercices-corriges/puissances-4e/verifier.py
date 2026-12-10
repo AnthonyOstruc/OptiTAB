@@ -426,7 +426,14 @@ def textes_affiches(code):
 # Ex1 : carreaux, cube, facteurs (−2), tableau de numération
 ok(nb(r"\\filldraw\[fill=otNavy!22, draw=otNavy", figs[noms[1]]) == V3_4, f"schéma {noms[1]} : {V3_4} carreaux")
 ok(nb(r"\\draw\[otGreenDark, line width=0.45pt\]", figs[noms[1]]) == 3 * (b2 + 1), f"schéma {noms[1]} : cube quadrillé {b2} × {b2} × {b2}")
-ok(nb(r"\{\$\(-2\)\$\}", figs[noms[2]]) == e3 and nb(r"\{\$\+4\$\}", figs[noms[2]]) == e3 // 2, f"schéma {noms[2]} : 6 facteurs, 3 paires")
+# une seule formule : 6 facteurs (−2), 3 accolades de deux facteurs, chacune marquée +4 = (−2) × (−2)
+paires_ = re.findall(r"\\underbrace\{\\color\{otInk\}([^{}]*)\}_\{\\textstyle \+4\}", figs[noms[2]])
+ok(len(paires_) == e3 // 2 and all(p_.count("(-2)") == 2 for p_ in paires_) and (-2) * (-2) == 4, f"schéma {noms[2]} : 6 facteurs, 3 paires")
+# énoncé : crochet de (−2)^6 mesuré sur « (−2) », celui de −2^6 sur le seul « 2 » (entre « − » et « −2 »)
+ok(re.search(r"\(fin2\) at \(3\.400,1\.600\) \{\$\\phantom\{\(-2\)\}\$\}", figs[noms[0]]) is not None
+   and re.search(r"\(deb0\) at \(3\.400,0\.300\) \{\$\\phantom\{-\}\$\}", figs[noms[0]]) is not None
+   and re.search(r"\(fin0\) at \(3\.400,0\.300\) \{\$\\phantom\{-2\}\$\}", figs[noms[0]]) is not None
+   and "{$(-2)^{6}$}" in figs[noms[0]] and "{$-2^{6}$}" in figs[noms[0]], f"schéma {noms[0]} : crochets sous (−2) et sous 2")
 ok(len(FIG.LIGNE_10P7) == len(FIG.LIGNE_10M5) == 13, "tableau de numération : 13 colonnes")
 val7 = sum(d * P ** (7 - i) for i, d in enumerate(FIG.LIGNE_10P7) if d is not None)
 val5 = sum(d * P ** (7 - i) for i, d in enumerate(FIG.LIGNE_10M5) if d is not None)

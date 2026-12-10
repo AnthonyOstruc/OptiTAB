@@ -17,7 +17,9 @@
   "publie": "2026-11-09",
   "modifie": "2026-11-29",
   "liees": [
-    "tables/tableau-nombres-1-a-100"
+    "tables/tableau-nombres-1-a-100",
+    "exercices-corriges/multiplication-ce2",
+    "exercices-corriges/problemes-ce1"
   ],
   "motsCles": [
     "table de multiplication",
@@ -205,7 +207,7 @@ Le résultat de $7 \times 8$ se lit au croisement de la ligne $7$ et de la colon
 
 [IMAGE_2]
 
-Multiplier, c’est compter des rangées : $7$ rangées de $8$ points, c’est $7 \times 8 = 56$ points.
+Multiplier, c’est compter des rangées : $7$ rangées de $8$ points, c’est $7 \times 8 = 56$ points. Les [exercices corrigés de multiplication de CE2](/ressources-gratuites/exercices-corriges/multiplication-ce2/) partent de ces rangées pour multiplier un nombre à deux chiffres en le décomposant, puis pour multiplier par $4$ en doublant deux fois. En CE1, les [problèmes corrigés de CE1](/ressources-gratuites/exercices-corriges/problemes-ce1/) font compter des groupes égaux avec les premières tables.
 
 | Table | Astuce |
 |---|---|

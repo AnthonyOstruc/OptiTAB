@@ -17,6 +17,10 @@
   "figures": [
     { "nom": "droite_affine", "alt": "Droite d’équation y = 2x + 1 : elle coupe l’axe des ordonnées en 1, l’ordonnée à l’origine ; quand on avance de 1 vers la droite, elle monte de 2, le coefficient directeur." }
   ],
+  "liees": [
+    "exercices-corriges/fonctions-seconde",
+    "exercices-corriges/equations-de-droites-seconde"
+  ],
   "chapitresLies": [
     "3e/notion-de-fonction",
     "3e/fonctions-lineaires-et-affines",
@@ -109,3 +113,5 @@ On résout $2x + 1 = -x + 7$ : $3x = 6$, donc $x = 2$, puis $y = 2 \times 2 + 1 
 ::: conseil Appartenance d’un point
 Un point appartient à la droite si ses coordonnées vérifient l’équation. $C(5\,;11)$ est sur $y = 2x + 1$, car $2 \times 5 + 1 = 11$.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur les équations de droites de seconde](/ressources-gratuites/exercices-corriges/equations-de-droites-seconde/) font calculer pentes, équations réduites et cartésiennes, droites parallèles et points d’intersection, avec un schéma à chaque question.

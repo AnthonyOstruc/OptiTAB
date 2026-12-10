@@ -53,7 +53,9 @@
     }
   ],
   "liees": [
-    "operations/addition-posee"
+    "operations/addition-posee",
+    "exercices-corriges/problemes-ce1",
+    "exercices-corriges/nombres-jusqu-a-1000-ce1"
   ],
   "chapitresLies": [
     "ce1/additionner-en-colonnes",
@@ -137,4 +139,4 @@ Imprimez en A4, à **100 %** (taille réelle) : les carreaux mesurent alors $5$ 
 - Vérifier avec un ordre de grandeur.
 :::
 
-La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page.
+La méthode complète, avec des schémas étape par étape, est dans la page liée en bas de page. Pour s’entraîner sur des problèmes, les [problèmes corrigés de CE1](/ressources-gratuites/exercices-corriges/problemes-ce1/) font réunir deux quantités, avec une addition qui passe la centaine. Pour revoir les nombres jusqu’à 1 000, les [exercices corrigés de numération de CE1](/ressources-gratuites/exercices-corriges/nombres-jusqu-a-1000-ce1/) font écrire, décomposer et comparer ces nombres.

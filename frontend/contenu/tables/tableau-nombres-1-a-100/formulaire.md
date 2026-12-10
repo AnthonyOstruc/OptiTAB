@@ -49,7 +49,8 @@
   ],
   "liees": [
     "tables/table-de-multiplication",
-    "tables/nombres-premiers"
+    "tables/nombres-premiers",
+    "exercices-corriges/nombres-jusqu-a-1000-ce1"
   ],
   "chapitresLies": [
     "cp/les-nombres-entiers-dizaines-et-unites-de-11-a-20",
@@ -181,7 +182,7 @@ Dans le tableau de 1 à 100, la première ligne va de 1 à 10 : elle ne correspo
 
 ## V. Comment accompagner l’enfant ? {Primaire}
 
-Au CP, laisse l’enfant suivre la suite avec le doigt et s’arrêter aux nombres déjà étudiés. Demande-lui par exemple de retrouver 17, puis 18. Au CE1, demande-lui de trouver 10 de plus que 47 : il descend d’une ligne et lit 57.
+Au CP, laisse l’enfant suivre la suite avec le doigt et s’arrêter aux nombres déjà étudiés. Demande-lui par exemple de retrouver 17, puis 18. Au CE1, demande-lui de trouver 10 de plus que 47 : il descend d’une ligne et lit 57. Pour aller jusqu’à 1 000, les [exercices corrigés sur les nombres jusqu’à 1 000 de CE1](/ressources-gratuites/exercices-corriges/nombres-jusqu-a-1000-ce1/) ajoutent les centaines.
 
 Pour vérifier la compréhension, tu peux cacher une case, demander le nombre qui manque, puis faire expliquer la réponse. La rangée, la colonne et les nombres voisins servent d’indices. Lire à voix haute aide aussi à distinguer des nombres proches comme 16 et 60.
 

@@ -13,7 +13,7 @@
   "ordre": 21,
   "publie": "2026-11-09",
   "modifie": "2026-11-29",
-  "liees": ["tables/tables-de-verite"],
+  "liees": ["tables/tables-de-verite", "exercices-corriges/loi-binomiale-terminale"],
   "motsCles": ["formules probabilités", "probabilité conditionnelle formule", "formule des probabilités totales", "loi binomiale formule", "espérance variance", "arbre pondéré", "combinaisons dénombrement", "loi normale"],
   "figures": [
     { "nom": "arbre_pondere", "alt": "Arbre pondéré à deux niveaux : A et non A, puis B et non B ; les probabilités conditionnelles P_A(B), P_A(non B)… sont écrites sur les branches." },

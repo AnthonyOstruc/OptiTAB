@@ -122,7 +122,8 @@
     "formulaires/produit-scalaire",
     "formulaires/pythagore-thales-trigonometrie",
     "formulaires/fonctions-affines-equation-de-droite",
-    "exercices-corriges/produit-scalaire-premiere"
+    "exercices-corriges/produit-scalaire-premiere",
+    "exercices-corriges/equations-de-droites-seconde"
   ],
   "chapitresLies": [
     "seconde/manipuler-les-vecteurs-du-plan"
@@ -179,7 +180,7 @@
 - $\vec{u}\,(x\,;y)$ et $\vec{v}\,(x'\,;y')$ sont **colinéaires** si et seulement si leur déterminant $xy' - x'y$ est nul.
 :::
 
-Toutes ces formules sont rassemblées au début du [formulaire du produit scalaire et de la géométrie repérée](/ressources-gratuites/formulaires/produit-scalaire/), qui donne aussi la suite du programme. La distance entre deux points vient du théorème de Pythagore, rappelé dans le [formulaire Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/), et les vecteurs directeurs des droites sont dans le [formulaire des fonctions affines et des équations de droites](/ressources-gratuites/formulaires/fonctions-affines-equation-de-droite/). Pour la suite en 1re, voir les [exercices corrigés sur le produit scalaire](/ressources-gratuites/exercices-corriges/produit-scalaire-premiere/).
+Toutes ces formules sont rassemblées au début du [formulaire du produit scalaire et de la géométrie repérée](/ressources-gratuites/formulaires/produit-scalaire/), qui donne aussi la suite du programme. La distance entre deux points vient du théorème de Pythagore, rappelé dans le [formulaire Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/), et les vecteurs directeurs des droites sont dans le [formulaire des fonctions affines et des équations de droites](/ressources-gratuites/formulaires/fonctions-affines-equation-de-droite/). Le déterminant sert aussi à écrire l’équation cartésienne d’une droite : voir les [exercices corrigés sur les équations de droites](/ressources-gratuites/exercices-corriges/equations-de-droites-seconde/). Pour la suite en 1re, voir les [exercices corrigés sur le produit scalaire](/ressources-gratuites/exercices-corriges/produit-scalaire-premiere/).
 
 ## Exercice 1 : Coordonnées, translation et relation de Chasles {Lycée}
 

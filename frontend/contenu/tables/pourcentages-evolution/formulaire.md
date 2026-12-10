@@ -17,7 +17,8 @@
   "publie": "2026-11-09",
   "modifie": "2026-11-16",
   "liees": [
-    "methodes/calculer-un-pourcentage"
+    "methodes/calculer-un-pourcentage",
+    "exercices-corriges/pourcentages-seconde"
   ],
   "motsCles": [
     "coefficient multiplicateur",
@@ -156,3 +157,5 @@ $$(1 + t_m)^n = C \quad \text{donc} \quad 1 + t_m = C^{1/n}$$
 ::: exemple
 Une hausse de $21\,\%$ en deux ans correspond à $1{,}21^{1/2} = 1{,}1$, soit $+10\,\%$ par an en moyenne (et non $+10{,}5\,\%$).
 :::
+
+Pour s’entraîner, les [exercices corrigés de pourcentages de seconde](/ressources-gratuites/exercices-corriges/pourcentages-seconde/) font calculer des proportions, des taux d’évolution et des coefficients multiplicateurs, enchaîner des évolutions successives, trouver une évolution réciproque et distinguer points de pourcentage et pourcentage.

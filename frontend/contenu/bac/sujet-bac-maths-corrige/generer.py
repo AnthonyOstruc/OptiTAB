@@ -104,7 +104,8 @@ info = {
         "exercice type bac Bienaymé-Tchebychev", "exercice type bac géométrie dans l’espace",
         "exercice type bac équation différentielle", "exercice type bac logarithme", "barème bac maths"],
     "figures": figures,
-    "liees": ["formulaires/lois-de-probabilite", "formulaires/equations-differentielles", "formulaires/exponentielle-logarithme"],
+    "liees": ["formulaires/lois-de-probabilite", "formulaires/equations-differentielles", "formulaires/exponentielle-logarithme",
+              "exercices-corriges/geometrie-espace-terminale"],
     "chapitresLies": [
         "terminale/schema-de-bernoulli-et-loi-binomiale",
         "terminale/sommes-de-variables-aleatoires",

@@ -119,7 +119,8 @@
     "formulaires/fonctions-affines-equation-de-droite",
     "exercices-corriges/vecteurs-seconde",
     "exercices-corriges/suites-premiere",
-    "exercices-corriges/second-degre-premiere"
+    "exercices-corriges/second-degre-premiere",
+    "exercices-corriges/geometrie-espace-terminale"
   ],
   "chapitresLies": [
     "premiere/calcul-vectoriel-et-produit-scalaire",

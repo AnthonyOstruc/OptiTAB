@@ -15,7 +15,7 @@
   ],
   "ordre": 6,
   "publie": "2026-12-08",
-  "modifie": "2026-12-08",
+  "modifie": "2026-12-10",
   "motsCles": [
     "exercices corrigés équations 4e",
     "équations 4e exercices",
@@ -122,7 +122,8 @@
     "exercices-corriges/calcul-litteral-4e",
     "exercices-corriges/nombres-relatifs-4e",
     "exercices-corriges/calcul-litteral-3e",
-    "exercices-corriges/perimetres-aires-6e"
+    "exercices-corriges/perimetres-aires-6e",
+    "exercices-corriges/calcul-litteral-5e"
   ],
   "chapitresLies": [
     "4e/equations-et-resolution-de-problemes"
@@ -178,7 +179,7 @@
 - Pour développer : $k(a + b) = ka + kb$, et $-(a - b) = -a + b$, car un signe moins devant une parenthèse change tous les signes à l’intérieur.
 :::
 
-Les règles de résolution, les inéquations et les équations produits sont réunies dans le [formulaire des équations et inéquations](/ressources-gratuites/formulaires/equations-inequations/). Le développement des parenthèses de l’exercice 2 est travaillé dans les [exercices corrigés de calcul littéral de 4e](/ressources-gratuites/exercices-corriges/calcul-litteral-4e/), et les calculs avec des nombres négatifs dans les [exercices corrigés sur les nombres relatifs](/ressources-gratuites/exercices-corriges/nombres-relatifs-4e/). Les périmètres de l’exercice 4 sont revus dans les [exercices corrigés de périmètres et d’aires](/ressources-gratuites/exercices-corriges/perimetres-aires-6e/), et les équations produits de 3e dans les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/).
+Les règles de résolution, les inéquations et les équations produits sont réunies dans le [formulaire des équations et inéquations](/ressources-gratuites/formulaires/equations-inequations/). Le développement des parenthèses de l’exercice 2 est travaillé dans les [exercices corrigés de calcul littéral de 4e](/ressources-gratuites/exercices-corriges/calcul-litteral-4e/), et les calculs avec des nombres négatifs dans les [exercices corrigés sur les nombres relatifs](/ressources-gratuites/exercices-corriges/nombres-relatifs-4e/). Les périmètres de l’exercice 4 sont revus dans les [exercices corrigés de périmètres et d’aires](/ressources-gratuites/exercices-corriges/perimetres-aires-6e/), et les équations produits de 3e dans les [exercices corrigés de calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/). Tester si une égalité est vraie pour une valeur donnée, première étape avant de résoudre, est travaillé en 5e dans les [exercices corrigés de calcul littéral de 5e](/ressources-gratuites/exercices-corriges/calcul-litteral-5e/).
 
 ## Exercice 1 : Tester une solution, équations simples {Collège}
 

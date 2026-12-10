@@ -22,6 +22,7 @@
     { "nom": "pyramide_cone", "alt": "Une pyramide à base carrée et un cône de rayon r, chacun avec sa hauteur h tracée en pointillés depuis le sommet." },
     { "nom": "prisme_boule", "alt": "Un prisme droit à base triangulaire de hauteur h, et une boule de centre O et de rayon r." }
   ],
+  "liees": ["exercices-corriges/volumes-3e", "exercices-corriges/geometrie-espace-terminale"],
   "chapitresLies": [
     "6e/perimetres",
     "6e/comparer-et-mesurer-des-aires",
@@ -106,6 +107,8 @@ Dans ce tableau, $\mathcal{B}$ désigne l’aire de la base du solide.
 - Prisme droit et cylindre : volume $=$ aire de la base $\times$ hauteur.
 - Pyramide et cône : volume $=$ (aire de la base $\times$ hauteur) $\div\ 3$, soit le tiers du prisme ou du cylindre de même base et de même hauteur.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur les volumes en 3e](/ressources-gratuites/exercices-corriges/volumes-3e/) appliquent ces formules au pavé droit, au cylindre, au prisme, à la pyramide, au cône et à la boule, avec les conversions en litres. En Terminale, le volume d’un tétraèdre se calcule dans un repère, la hauteur étant donnée par un projeté orthogonal : voir les [exercices corrigés de géométrie dans l’espace](/ressources-gratuites/exercices-corriges/geometrie-espace-terminale/).
 
 ## V. Aires des solides {Collège}
 

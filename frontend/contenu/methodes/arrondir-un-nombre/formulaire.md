@@ -13,12 +13,13 @@
   "ordre": 5,
   "outil": "arrondi",
   "publie": "2026-11-16",
-  "modifie": "2026-11-16",
+  "modifie": "2026-12-10",
   "motsCles": ["arrondir un nombre", "arrondi au dixième", "arrondi au centième", "arrondir à l’unité", "arrondi au millième", "troncature", "valeur approchée", "calculateur d’arrondi"],
   "figures": [
     { "nom": "arrondi_droite", "alt": "Droite graduée de 3,14 à 3,15 avec un point à 3,14159, placé avant le milieu : il est plus proche de 3,14." },
     { "nom": "carte_arrondi", "alt": "Aperçu : 3,14159 placé sur une droite graduée entre 3,14 et 3,15, plus proche de 3,14.", "carte": true }
   ],
+  "liees": ["exercices-corriges/volumes-3e", "exercices-corriges/nombres-decimaux-6e", "exercices-corriges/nombres-decimaux-cm2", "exercices-corriges/nombres-decimaux-cm1"],
   "chapitresLies": [
     "cm1/comparer-encadrer-et-arrondir-les-decimaux",
     "6e/reperer-comparer-et-arrondir"
@@ -91,3 +92,5 @@ Arrondir plusieurs fois de suite. Pour $2{,}346$ au dixième, on regarde directe
 ::: conseil Dans un calcul
 On garde tous les chiffres pendant le calcul et on n’arrondit **qu’à la fin**, au rang demandé par l’énoncé.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur les nombres décimaux de 6e](/ressources-gratuites/exercices-corriges/nombres-decimaux-6e/) font arrondir au dixième, comparer et encadrer des nombres décimaux, avec une correction détaillée. En CM2, les [exercices corrigés sur les nombres décimaux de CM2](/ressources-gratuites/exercices-corriges/nombres-decimaux-cm2/) font arrondir au dixième des distances écrites jusqu’aux millièmes. En CM1, les [exercices corrigés sur les nombres décimaux de CM1](/ressources-gratuites/exercices-corriges/nombres-decimaux-cm1/) font arrondir des temps de natation à la seconde, c’est-à-dire à l’unité.

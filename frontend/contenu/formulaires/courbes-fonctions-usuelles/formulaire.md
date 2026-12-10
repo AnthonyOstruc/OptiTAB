@@ -26,6 +26,9 @@
     { "nom": "hyperboliques", "alt": "Courbes du cosinus hyperbolique, minimum 1 en 0, du sinus hyperbolique, passant par l’origine, et de la tangente hyperbolique, comprise entre les asymptotes y = -1 et y = 1." },
     { "nom": "puissances", "alt": "Courbes des fonctions puissances x^α sur ]0 ; +∞[ pour α = 2, 1, 1/2 et -1 : toutes passent par le point (1 ; 1)." }
   ],
+  "liees": [
+    "exercices-corriges/fonctions-seconde"
+  ],
   "chapitresLies": [
     "seconde/se-constituer-un-repertoire-de-fonctions-de-reference",
     "premiere/fonction-exponentielle",

@@ -12,12 +12,13 @@
   "niveaux": ["Primaire", "Collège"],
   "ordre": 6,
   "publie": "2026-11-16",
-  "modifie": "2026-11-16",
+  "modifie": "2026-12-10",
   "motsCles": ["priorités de calcul", "priorités opératoires", "ordre des opérations", "priorité multiplication addition", "calcul avec parenthèses", "règles de priorité", "priorités calcul exemple"],
   "figures": [
     { "nom": "priorites_etapes", "alt": "Le calcul 7 + 3 × (8 − 2)² effectué en quatre étapes soulignées : parenthèses (6), puissance (36), multiplication (108), addition (115)." },
     { "nom": "carte_priorites", "alt": "Aperçu : le calcul 7 + 3 × (8 − 2)² effectué étape par étape jusqu’à 115.", "carte": true }
   ],
+  "liees": ["exercices-corriges/calcul-litteral-5e", "exercices-corriges/calcul-litteral-4e", "exercices-corriges/nombres-relatifs-4e"],
   "chapitresLies": [
     "ce2/combiner-les-operations",
     "5e/operations-et-priorites",

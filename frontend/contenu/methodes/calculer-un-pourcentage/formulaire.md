@@ -20,7 +20,7 @@
     { "nom": "pourcentage_coefficient", "alt": "80 € multiplié par 1,15 donne 92 € (hausse de 15 %) ; 60 € multiplié par 0,7 donne 42 € (baisse de 30 %)." },
     { "nom": "carte_pourcentage", "alt": "Aperçu : un carré de 100 cases dont 15 sont colorées, et l’inscription 15 %.", "carte": true }
   ],
-  "liees": ["tables/pourcentages-evolution", "tables/fractions-decimaux-pourcentages"],
+  "liees": ["tables/pourcentages-evolution", "tables/fractions-decimaux-pourcentages", "exercices-corriges/proportionnalite-5e", "exercices-corriges/pourcentages-seconde", "exercices-corriges/statistiques-3e"],
   "chapitresLies": [
     "6e/proportions-et-pourcentages",
     "5e/proportionnalite-et-pourcentages",

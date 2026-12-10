@@ -17,6 +17,9 @@
   "figures": [
     { "nom": "courbe_variations", "alt": "Courbe de f(x) = x³ − 3x : elle monte jusqu’au maximum local 2 en x = −1, descend jusqu’au minimum local −2 en x = 1, puis remonte ; les tangentes y sont horizontales." }
   ],
+  "liees": [
+    "exercices-corriges/fonctions-seconde"
+  ],
   "chapitresLies": [
     "seconde/etudier-les-variations-et-les-extremums-d-une-fonction",
     "premiere/derivation-variations-et-courbes-representatives",

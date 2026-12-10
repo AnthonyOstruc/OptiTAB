@@ -13,7 +13,7 @@
   "ordre": 2,
   "publie": "2026-11-16",
   "modifie": "2026-11-16",
-  "liees": ["fiches/soustractions-posees-ce1", "fiches/soustractions-posees-ce2"],
+  "liees": ["fiches/soustractions-posees-ce1", "fiches/soustractions-posees-ce2", "exercices-corriges/nombres-decimaux-cm1", "exercices-corriges/problemes-cm1", "exercices-corriges/problemes-ce2"],
   "motsCles": ["soustraction posée", "poser une soustraction", "soustraction avec retenue", "soustraction en colonnes", "soustraction par cassage", "méthode par compensation", "soustraction avec un zéro", "soustraction décimaux"],
   "figures": [
     { "nom": "soustraction_simple", "alt": "Soustraction posée de 4 869 moins 2 345, chiffres alignés sous m, c, d, u ; chaque chiffre du haut est plus grand que celui du bas ; le résultat est 2 524." },
@@ -98,6 +98,8 @@ Dans les deux cas, $503 - 278 = 225$.
 Retirer le petit chiffre du grand dans chaque colonne, quelle que soit sa place : $8 - 3 = 5$, $7 - 0 = 7$, $5 - 2 = 3$, ce qui donne $375$. C’est faux : on retire toujours le chiffre **du bas** de celui **du haut**.
 :::
 
+Dans les [problèmes corrigés de CM1](/ressources-gratuites/exercices-corriges/problemes-cm1/), on calcule ainsi ce qui manque pour atteindre un nombre rond : une soustraction avec des zéros en haut, vérifiée par une addition. Les [problèmes corrigés de CE2](/ressources-gratuites/exercices-corriges/problemes-ce2/) font chercher de la même façon les places restées vides, en complétant d’abord jusqu’à la dizaine.
+
 ## V. Soustraire des nombres décimaux {Primaire}
 
 [IMAGE_5]
@@ -107,6 +109,8 @@ On aligne **les virgules**, puis on complète le nombre du haut avec des zéros 
 ::: attention Erreur fréquente
 Oublier le zéro et « descendre » le $6$ des centièmes : on obtient $14{,}86$ au lieu de $14{,}74$. Le zéro ajouté ne change pas le nombre ($23{,}50 = 23{,}5$), mais il est indispensable au calcul.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur les nombres décimaux de CM1](/ressources-gratuites/exercices-corriges/nombres-decimaux-cm1/) font calculer l’écart entre deux nombres décimaux, puis le vérifier par une addition.
 
 ## VI. Vérifier une soustraction {Primaire}
 

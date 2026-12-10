@@ -39,7 +39,7 @@ INFO = {
         {"titre": "Tableau de 1 à 100, une page A4", "libelle": "Télécharger 1 à 100", "pdf": f"{PDF_BASE}/tableau-nombres-1-a-100.pdf"},
         {"titre": "Tableau de 0 à 99, une page A4", "libelle": "Télécharger 0 à 99", "pdf": f"{PDF_BASE}/tableau-nombres-0-a-99.pdf"}
     ],
-    "liees": ["tables/table-de-multiplication", "tables/nombres-premiers"],
+    "liees": ["tables/table-de-multiplication", "tables/nombres-premiers", "exercices-corriges/nombres-jusqu-a-1000-ce1"],
     "chapitresLies": ["cp/les-nombres-entiers-dizaines-et-unites-de-11-a-20", "cp/les-nombres-entiers-lire-et-ecrire-jusqu-a-59", "cp/les-nombres-entiers-de-60-a-100", "cp/calcul-mental-ajouter-et-soustraire-1-2-ou-des-dizaines"],
     "faq": [
         ["Comment utiliser le tableau des nombres de 1 à 100 ?", "Repérez le nombre puis lisez les cases voisines. Par exemple, 47 est entre 46 et 48 ; dans la même colonne, 57 se trouve dix cases plus loin dans la suite, juste en dessous."],
@@ -134,7 +134,7 @@ Dans le tableau de 1 à 100, la première ligne va de 1 à 10 : elle ne correspo
 
 ## V. Comment accompagner l’enfant ? {Primaire}
 
-Au CP, laisse l’enfant suivre la suite avec le doigt et s’arrêter aux nombres déjà étudiés. Demande-lui par exemple de retrouver 17, puis 18. Au CE1, demande-lui de trouver 10 de plus que 47 : il descend d’une ligne et lit 57.
+Au CP, laisse l’enfant suivre la suite avec le doigt et s’arrêter aux nombres déjà étudiés. Demande-lui par exemple de retrouver 17, puis 18. Au CE1, demande-lui de trouver 10 de plus que 47 : il descend d’une ligne et lit 57. Pour aller jusqu’à 1 000, les [exercices corrigés sur les nombres jusqu’à 1 000 de CE1](/ressources-gratuites/exercices-corriges/nombres-jusqu-a-1000-ce1/) ajoutent les centaines.
 
 Pour vérifier la compréhension, tu peux cacher une case, demander le nombre qui manque, puis faire expliquer la réponse. La rangée, la colonne et les nombres voisins servent d’indices. Lire à voix haute aide aussi à distinguer des nombres proches comme 16 et 60.
 

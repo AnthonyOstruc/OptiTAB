@@ -31,8 +31,8 @@ export const RACINE_PC = RUBRIQUES.physique.racine
 export const FICHES_PC = {
   'lois-de-l-electricite': [
     '5e/le-circuit-electrique', '5e/circuits-en-serie-et-en-derivation',
-    '4e/l-intensite-du-courant-electrique', '4e/la-tension-electrique', '4e/la-resistance-electrique-et-la-loi-d-ohm',
-    '3e/circuits-electriques-intensite-et-tension', '3e/resistance-et-loi-d-ohm', '3e/puissance-et-energie-electriques',
+    '4e/l-intensite-du-courant-electrique', '4e/la-tension-electrique',
+    '3e/circuits-electriques-intensite-et-tension', '3e/puissance-et-energie-electriques',
     'seconde/signaux-et-capteurs',
     'premiere/energie-et-puissance-electriques',
     'terminale/circuit-rc-et-capteurs-capacitifs'
@@ -57,7 +57,7 @@ export const FICHES_PC = {
   'quantite-de-matiere-concentration': [
     'seconde/solutions-aqueuses', 'seconde/compter-les-entites-la-mole', 'seconde/transformations-chimiques',
     'premiere/composition-d-un-systeme-chimique', 'premiere/absorbance-et-dosage-par-etalonnage',
-    'premiere/avancement-et-bilan-de-matiere', 'premiere/titrages-colorimetriques', 'premiere/syntheses-organiques',
+    'premiere/titrages-colorimetriques', 'premiere/syntheses-organiques',
     'terminale/methodes-physiques-d-analyse', 'terminale/titrages-ph-metriques-et-conductimetriques',
     'terminale/cinetique-chimique', 'terminale/equilibre-chimique-et-sens-d-evolution',
     'terminale/strategies-de-synthese-organique'
@@ -78,6 +78,14 @@ export const FICHES_PC = {
     'terminale/modele-du-gaz-parfait',
     // Données astronomiques et terrestres (partie VII).
     '5e/le-systeme-solaire', '4e/l-univers-et-le-systeme-solaire'
+  ],
+  // Exercices corrigés sur la loi d'Ohm (09/12/2026) : les deux chapitres « loi d'Ohm » du collège.
+  'loi-d-ohm-exercices-corriges': [
+    '4e/la-resistance-electrique-et-la-loi-d-ohm', '3e/resistance-et-loi-d-ohm'
+  ],
+  // Exercices corrigés sur le tableau d'avancement (09/12/2026) : le chapitre « avancement » de Première.
+  'tableau-d-avancement-exercices-corriges': [
+    'premiere/avancement-et-bilan-de-matiere'
   ],
   'electrochimie-corrosion-exercices-corriges': [
     'premiere/reactions-d-oxydoreduction',

@@ -118,7 +118,8 @@
     "formulaires/tableaux-de-signes-et-variations",
     "exercices-corriges/suites-premiere",
     "exercices-corriges/produit-scalaire-premiere",
-    "exercices-corriges/derivation-premiere"
+    "exercices-corriges/derivation-premiere",
+    "exercices-corriges/fonctions-seconde"
   ],
   "chapitresLies": [
     "premiere/equations-fonctions-polynomes-du-second-degre"

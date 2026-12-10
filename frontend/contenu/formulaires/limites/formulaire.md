@@ -17,7 +17,7 @@
   "figures": [
     { "nom": "asymptotes", "alt": "Courbe de f(x) = (2x + 1)/(x − 1) avec une asymptote verticale d’équation x = 1 et une asymptote horizontale d’équation y = 2." }
   ],
-  "liees": ["exercices-corriges/exponentielle-terminale", "exercices-corriges/logarithme-terminale", "exercices-corriges/suites-terminale"],
+  "liees": ["exercices-corriges/limites-terminale", "exercices-corriges/exponentielle-terminale", "exercices-corriges/logarithme-terminale", "exercices-corriges/suites-terminale"],
   "chapitresLies": [
     "terminale/limites-des-fonctions",
     "terminale/limites-et-convergence-des-suites",

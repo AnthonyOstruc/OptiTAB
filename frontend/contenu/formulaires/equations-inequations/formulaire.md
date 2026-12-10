@@ -17,7 +17,7 @@
   "figures": [
     { "nom": "intervalles", "alt": "Deux droites graduées : les solutions de x < 3 forment l’intervalle ]−∞ ; 3[, crochet ouvert en 3 ; celles de −2 ≤ x ≤ 1 forment l’intervalle [−2 ; 1], crochets fermés." }
   ],
-  "liees": ["exercices-corriges/equations-4e", "exercices-corriges/calcul-litteral-3e"],
+  "liees": ["exercices-corriges/equations-4e", "exercices-corriges/calcul-litteral-3e", "exercices-corriges/equations-de-droites-seconde"],
   "chapitresLies": [
     "5e/inconnues-et-equations-simples",
     "4e/equations-et-resolution-de-problemes",

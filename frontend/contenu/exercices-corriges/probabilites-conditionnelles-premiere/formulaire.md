@@ -121,7 +121,8 @@
     "formulaires/probabilites",
     "formulaires/lois-de-probabilite",
     "tables/fractions-decimaux-pourcentages",
-    "exercices-corriges/probabilites-3e"
+    "exercices-corriges/probabilites-3e",
+    "exercices-corriges/loi-binomiale-terminale"
   ],
   "chapitresLies": [
     "premiere/probabilites-conditionnelles-et-independance",
@@ -179,7 +180,7 @@
 - $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ et $P(\overline{A}) = 1 - P(A)$.
 :::
 
-Toutes ces formules sont rassemblées dans le [formulaire de probabilités](/ressources-gratuites/formulaires/probabilites/), et la suite du programme, loi binomiale et espérance, dans le [formulaire des lois de probabilité](/ressources-gratuites/formulaires/lois-de-probabilite/). Les pourcentages des énoncés deviennent des nombres décimaux, comme dans la [table des fractions, décimaux et pourcentages](/ressources-gratuites/tables/fractions-decimaux-pourcentages/). Pour revoir les premiers arbres et les tirages avec ou sans remise, voir les [exercices corrigés de probabilités de 3e](/ressources-gratuites/exercices-corriges/probabilites-3e/).
+Toutes ces formules sont rassemblées dans le [formulaire de probabilités](/ressources-gratuites/formulaires/probabilites/), et la suite du programme, loi binomiale et espérance, dans le [formulaire des lois de probabilité](/ressources-gratuites/formulaires/lois-de-probabilite/) et les [exercices corrigés sur la loi binomiale de Terminale](/ressources-gratuites/exercices-corriges/loi-binomiale-terminale/). Les pourcentages des énoncés deviennent des nombres décimaux, comme dans la [table des fractions, décimaux et pourcentages](/ressources-gratuites/tables/fractions-decimaux-pourcentages/). Pour revoir les premiers arbres et les tirages avec ou sans remise, voir les [exercices corrigés de probabilités de 3e](/ressources-gratuites/exercices-corriges/probabilites-3e/).
 
 ## Exercice 1 : Tableau croisé et probabilité conditionnelle {Lycée}
 

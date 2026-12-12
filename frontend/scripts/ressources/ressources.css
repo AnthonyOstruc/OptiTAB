@@ -420,88 +420,12 @@ body.rg {
 
 /* ---------- Titres de page ---------- */
 
-.rg-hero,
 .rg-chap {
   padding: 32px 0 28px;
   border-bottom: 1px solid var(--rg-line);
   background:
     radial-gradient(800px 260px at 0% 0%, var(--rg-navy-50), transparent 70%),
     linear-gradient(#fff, #fbfcfe);
-}
-
-.rg-hero {
-  padding: 36px 0 44px;
-}
-
-/* Accueil des ressources : en-tête centré, la recherche au milieu. */
-.rg-hero__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.rg-hero__inner .rg-crumbs ol {
-  justify-content: center;
-}
-
-.rg-hero__inner .rg-lead {
-  max-width: 40em;
-}
-
-.rg-hero__inner .rg-search {
-  width: 100%;
-  max-width: 640px;
-  margin-top: 28px;
-  text-align: left;
-}
-
-.rg-garanties {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 24px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--rg-ink-soft);
-  font-size: 15px;
-}
-
-.rg-garanties li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.rg-garanties .rg-ico {
-  width: 18px;
-  height: 18px;
-  color: var(--rg-green-700);
-  stroke-width: 2.4;
-}
-
-.rg-garanties strong {
-  color: var(--rg-navy-900);
-}
-
-@media (max-width: 640px) {
-  .rg-hero {
-    padding: 24px 0 32px;
-  }
-
-  .rg-hero__inner .rg-lead {
-    font-size: 16px;
-  }
-
-  .rg-hero__inner .rg-search {
-    margin-top: 22px;
-  }
-
-  .rg-garanties {
-    gap: 6px 16px;
-    font-size: 14px;
-  }
 }
 
 .rg-kicker {
@@ -527,11 +451,6 @@ body.rg {
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-wrap: balance;
-}
-
-.rg-h1--hero {
-  max-width: 16em; /* 24 caractères : deux lignes */
-  font-size: clamp(30px, 4.6vw, 50px);
 }
 
 .rg-h1__suite {
@@ -1395,150 +1314,610 @@ body.rg {
   }
 }
 
-/* ---------- Accueil des ressources ---------- */
+/* ---------- Accueil des ressources (refait le 11/12/2026) ----------
+   Classes « ra- » propres à cette page (pages.mjs, pageAccueil) : en-tête centré
+   comme la page Tarifs, grandes cartes des rubriques, choix de la classe, détail
+   replié, puis cours particuliers, pages les plus recherchées, offres et FAQ.
+   Bleu = maths, vert = physique-chimie (comme la vitrine). */
 
-.rg-home {
-  padding-top: 44px;
+.ra-hero {
+  padding: 36px 0 48px;
+  border-bottom: 1px solid var(--rg-line);
+  background:
+    radial-gradient(900px 340px at 50% -12%, var(--rg-navy-50), transparent 72%),
+    radial-gradient(520px 260px at 100% 0%, rgba(95, 172, 96, 0.07), transparent 70%),
+    linear-gradient(#fff, #fbfcfe);
 }
 
-.rg-bloc {
-  margin-bottom: 48px;
+.ra-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
-.rg-bloc__titre {
-  margin: 0 0 16px;
+.ra-hero__inner .rg-crumbs ol {
+  justify-content: center;
+}
+
+.ra-h1 {
+  max-width: 19em;
+  margin: 4px 0 0;
   color: var(--rg-navy-900);
-  font-size: 24px;
-  line-height: 1.25;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* Titre de bloc avec un lien à droite (« Chercher une méthode »). */
-.rg-bloc__tete {
+.ra-h1__suite {
+  display: block;
+  color: var(--rg-navy);
+}
+
+.ra-lead {
+  max-width: 40em; /* 60 caractères par ligne */
+  margin: 20px 0 0;
+  color: var(--rg-ink-soft);
+  font-size: 18px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.ra-hero__inner .rg-search {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.ra-atouts {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 20px;
-  margin-bottom: 8px;
+  justify-content: center;
+  gap: 10px 26px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--rg-ink-soft);
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.rg-bloc__tete .rg-bloc__titre {
-  margin: 0;
-}
-
-.rg-bloc__lien {
+.ra-atouts li {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--rg-navy) !important;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
+  gap: 8px;
 }
 
-.rg-bloc__lien:hover {
-  text-decoration: underline;
+.ra-atouts .rg-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--rg-green-700);
+  stroke-width: 2.4;
 }
 
-.rg-bloc__lien .rg-ico {
+.ra-maj {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 14px 0 0;
+  color: var(--rg-muted);
+  font-size: 13.5px;
+}
+
+.ra-maj .rg-ico {
   width: 16px;
   height: 16px;
 }
 
-.rg-bloc__texte {
+/* Bandes de la page et titres de partie. */
+.ra-bande {
+  padding: 56px 0;
+}
+
+.ra-bande--douce {
+  border-block: 1px solid var(--rg-line);
+  background: var(--rg-bg-soft);
+}
+
+.ra-titre {
+  margin: 0 0 8px;
+  color: var(--rg-navy-900);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ra-intro {
   max-width: 46em;
-  margin: 0 0 16px;
+  margin: 0 0 22px;
   color: var(--rg-muted);
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.55;
 }
 
-.rg-choix__cycle a {
-  color: inherit !important;
+/* Toutes les rubriques : grandes cartes (les grandes entrées). */
+.ra-cartes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ra-carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--rg-line);
+  border-radius: var(--rg-radius);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 32, 79, 0.04);
+  color: var(--rg-ink) !important;
   text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
-.rg-choix__cycle a:hover {
-  color: var(--rg-navy) !important;
-  text-decoration: underline;
+.ra-carte:hover {
+  border-color: var(--rg-navy);
+  box-shadow: var(--rg-shadow);
+  transform: translateY(-2px);
 }
 
-/* Choix de la classe : une ligne par cycle, les classes alignées en colonnes. */
-.rg-choix {
+.ra-carte__ico,
+.ra-mini__ico,
+.ra-choix__ico {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--rg-navy-50);
+  color: var(--rg-navy);
+}
+
+.ra-carte__ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.ra-carte__ico .rg-ico {
+  width: 24px;
+  height: 24px;
+}
+
+.ra-carte__corps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ra-carte__titre {
+  margin: 0;
+  padding-right: 28px; /* place de la flèche */
+  color: var(--rg-navy-900);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ra-carte__texte {
+  margin: 6px 0 16px;
+  color: var(--rg-muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.ra-carte__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rg-line);
+  color: var(--rg-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ra-carte__meta strong {
+  color: var(--rg-navy);
+  font-weight: 700;
+}
+
+.ra-carte__fleche {
+  position: absolute;
+  top: 26px;
+  right: 22px;
+  width: 20px;
+  height: 20px;
+  color: var(--rg-line-strong);
+  transition: color 0.15s, transform 0.15s;
+}
+
+.ra-carte:hover .ra-carte__fleche {
+  color: var(--rg-navy);
+  transform: translateX(3px);
+}
+
+/* Physique-chimie : la couleur verte de la vitrine. */
+.ra-pc .ra-carte__ico,
+.ra-pc .ra-mini__ico,
+.ra-choix__ligne--physique-chimie .ra-choix__ico {
+  background: var(--rg-green-50);
+  color: var(--rg-green-700);
+}
+
+.ra-carte.ra-pc:hover,
+.ra-mini.ra-pc:hover {
+  border-color: var(--rg-green-700);
+}
+
+.ra-carte.ra-pc .ra-carte__meta strong,
+.ra-carte.ra-pc:hover .ra-carte__fleche {
+  color: var(--rg-green-700);
+}
+
+/* Aussi en accès libre : petites cartes. */
+.ra-sous-titre {
+  margin: 32px 0 12px;
+  color: var(--rg-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ra-minis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ra-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--rg-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--rg-ink) !important;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ra-mini:hover {
+  border-color: var(--rg-navy);
+  box-shadow: var(--rg-shadow);
+}
+
+.ra-mini__ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.ra-mini__ico .rg-ico {
+  width: 20px;
+  height: 20px;
+}
+
+.ra-mini__corps {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ra-mini__titre {
+  margin: 0;
+  color: var(--rg-navy-900);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ra-mini__meta {
+  color: var(--rg-muted);
+  font-size: 13.5px;
+}
+
+/* Choisir sa classe : une ligne par matière, une puce par classe. */
+.ra-choix {
   border: 1px solid var(--rg-line);
   border-radius: var(--rg-radius);
   background: #fff;
 }
 
-.rg-choix__ligne {
+.ra-choix__ligne {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
+  grid-template-columns: 220px minmax(0, 1fr);
   gap: 20px;
   align-items: center;
-  padding: 18px 22px;
+  padding: 20px 24px;
 }
 
-.rg-choix__ligne + .rg-choix__ligne {
+.ra-choix__ligne + .ra-choix__ligne {
   border-top: 1px solid var(--rg-line);
 }
 
-.rg-choix__cycle {
+.ra-choix__tete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ra-choix__ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.ra-choix__ico .rg-ico {
+  width: 20px;
+  height: 20px;
+}
+
+.ra-choix__ligne--maternelle .ra-choix__ico {
+  background: var(--rg-orange-50);
+  color: var(--rg-orange-700);
+}
+
+.ra-choix__matiere {
   margin: 0;
+  color: var(--rg-navy-900);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ra-choix__sous {
+  display: block;
+  color: var(--rg-muted);
+  font-size: 13.5px;
+}
+
+.ra-puces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.ra-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ra-groupe__nom {
+  margin-right: 2px;
+  color: var(--rg-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ra-groupe__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ra-puce {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--rg-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rg-navy-900) !important;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ra-puce:hover {
+  border-color: var(--rg-navy);
+  background: var(--rg-navy);
+  color: #fff !important;
+}
+
+.ra-choix__ligne--physique-chimie .ra-puce:hover {
+  border-color: var(--rg-green-700);
+  background: var(--rg-green-700);
+}
+
+/* Le détail : une colonne par matière, une classe par volet replié. */
+.ra-section--detail {
+  margin-top: 52px;
+}
+
+.ra-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.ra-detail__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.ra-detail__matiere {
+  margin: 0;
+  color: var(--rg-navy-900);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ra-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rg-navy) !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ra-lien:hover {
+  text-decoration: underline;
+}
+
+.ra-lien .rg-ico {
+  width: 16px;
+  height: 16px;
+}
+
+.ra-pc .ra-lien {
+  color: var(--rg-green-700) !important;
+}
+
+.ra-volets {
+  overflow: hidden;
+  border: 1px solid var(--rg-line);
+  border-radius: var(--rg-radius);
+  background: #fff;
+}
+
+.ra-volet + .ra-volet {
+  border-top: 1px solid var(--rg-line);
+}
+
+.ra-volet__resume {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ra-volet__resume::-webkit-details-marker {
+  display: none;
+}
+
+.ra-volet__resume:hover,
+.ra-volet[open] > .ra-volet__resume {
+  background: var(--rg-bg-soft);
+}
+
+.ra-volet__resume:focus-visible {
+  outline: 3px solid rgba(27, 60, 142, 0.35);
+  outline-offset: -3px;
+}
+
+.ra-volet__classe {
   color: var(--rg-navy-900);
   font-size: 16px;
   font-weight: 700;
 }
 
-.rg-choix__classes {
+.ra-volet__meta {
+  margin-left: auto;
+  color: var(--rg-muted);
+  font-size: 13.5px;
+  text-align: right;
+}
+
+.ra-volet__chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--rg-muted);
+  transition: transform 0.2s;
+}
+
+.ra-volet[open] .ra-volet__chevron {
+  transform: rotate(180deg);
+}
+
+.ra-volet__corps {
+  padding: 8px 18px 18px;
+}
+
+.ra-volet__themes {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0 18px;
+  margin: 0 0 12px;
   padding: 0;
   list-style: none;
 }
 
-.rg-choix__classes a {
+.ra-volet__themes a {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--rg-line);
-  border-radius: 12px;
-  background: var(--rg-bg-soft);
-  color: var(--rg-navy-900) !important;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  color: var(--rg-ink-soft) !important;
+  font-size: 15px;
+  line-height: 1.4;
   text-decoration: none;
-  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
 }
 
-.rg-choix__classes a:hover {
-  border-color: var(--rg-navy);
-  background: #fff;
-  box-shadow: var(--rg-shadow);
+.ra-volet__themes a::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rg-navy-100);
 }
 
-.rg-choix__classes strong {
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.35;
+.ra-pc .ra-volet__themes a::before {
+  background: #cfe6cf;
 }
 
-.rg-choix__classes span {
-  color: var(--rg-muted);
-  font-size: 13px;
+.ra-volet__themes a:hover {
+  color: var(--rg-navy) !important;
+  text-decoration: underline;
 }
 
-/* Accès rapide : les pages les plus demandées. */
-.rg-acces {
+/* Suite de la page : cours particuliers, pages les plus recherchées, offres, FAQ. */
+.ra-suite {
+  padding-top: 48px;
+}
+
+.ra-suite > .rg-encart {
+  margin: 0 0 52px;
+}
+
+.ra-populaires {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.rg-acces a {
+.ra-populaires a {
   display: inline-flex;
   align-items: center;
   min-height: 42px;
@@ -1553,176 +1932,229 @@ body.rg {
   transition: border-color 0.15s, color 0.15s;
 }
 
-.rg-acces a:hover {
+.ra-populaires a:hover {
   border-color: var(--rg-navy);
   color: var(--rg-navy) !important;
 }
 
-/* Rubriques : formulaires, tables, calculateurs, fiches, physique-chimie. */
-.rg-rubs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.ra-faq {
+  max-width: 860px;
+}
+
+.ra-faq .ra-titre {
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+
+.ra-faq .rg-faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  margin: 0;
-  padding: 0;
   list-style: none;
 }
 
-.rg-rub {
-  display: flex;
-  gap: 16px;
-  height: 100%;
-  padding: 20px;
-  border: 1px solid var(--rg-line);
-  border-radius: var(--rg-radius);
-  background: #fff;
-  color: var(--rg-ink) !important;
-  text-decoration: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+.ra-faq .rg-faq__item summary::-webkit-details-marker {
+  display: none;
 }
 
-.rg-rub:hover {
-  border-color: var(--rg-navy);
-  box-shadow: var(--rg-shadow);
-}
-
-.rg-rub__ico {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+.ra-faq .rg-faq__item summary::after {
+  content: '';
   flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--rg-navy-50);
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-right: 2px solid var(--rg-muted);
+  border-bottom: 2px solid var(--rg-muted);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.ra-faq .rg-faq__item[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.ra-faq .rg-faq__item summary:hover {
   color: var(--rg-navy);
 }
 
-.rg-rub__ico .rg-ico {
-  width: 22px;
-  height: 22px;
-}
-
-.rg-rub--physique .rg-rub__ico {
-  background: var(--rg-green-50);
-  color: var(--rg-green-700);
-}
-
-.rg-rub__corps {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.rg-rub__titre {
-  margin: 0;
-  color: var(--rg-navy-900);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.rg-rub__texte {
-  margin: 4px 0 12px;
-  color: var(--rg-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.rg-rub__compte {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  color: var(--rg-navy);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.rg-rub__compte .rg-ico {
-  width: 16px;
-  height: 16px;
-}
-
-.rg-choix__classes a:focus-visible,
-.rg-acces a:focus-visible,
-.rg-rub:focus-visible {
+.ra-carte:focus-visible,
+.ra-mini:focus-visible,
+.ra-puce:focus-visible,
+.ra-populaires a:focus-visible,
+.ra-volet__themes a:focus-visible {
   outline: 3px solid rgba(27, 60, 142, 0.35);
   outline-offset: 2px;
 }
 
 @media (max-width: 1024px) {
-  .rg-rubs {
+  .ra-cartes,
+  .ra-minis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .rg-choix__ligne {
+  .ra-detail {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 16px 18px;
+    gap: 28px;
   }
 
-  .rg-choix__classes {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  .ra-choix__ligne {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 20px;
   }
 }
 
 @media (max-width: 640px) {
-  .rg-home {
-    padding-top: 32px;
+  .ra-hero {
+    padding: 24px 0 36px;
   }
 
-  .rg-bloc {
-    margin-bottom: 40px;
+  .ra-lead {
+    margin-top: 16px;
+    font-size: 16.5px;
   }
 
-  .rg-bloc__titre {
-    font-size: 21px;
+  .ra-hero__inner .rg-search {
+    margin-top: 22px;
   }
 
-  /* Sur téléphone, pas de cadre autour du choix : toute la largeur pour les
-     classes (« Maths Terminale » tient sur une ligne). */
-  .rg-choix {
-    border: 0;
-    border-radius: 0;
-    background: none;
+  .ra-atouts {
+    gap: 6px 18px;
+    margin-top: 20px;
+    font-size: 14px;
   }
 
-  .rg-choix__ligne {
-    padding: 14px 0;
+  .ra-bande {
+    padding: 40px 0;
   }
 
-  .rg-choix__ligne:first-child {
+  .ra-titre,
+  .ra-faq .ra-titre {
+    font-size: 22px;
+  }
+
+  .ra-intro {
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+
+  .ra-cartes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .ra-carte {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 18px 16px;
+  }
+
+  .ra-carte__ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .ra-carte__ico .rg-ico {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ra-carte__titre {
+    font-size: 17px;
+  }
+
+  .ra-carte__texte {
+    display: none;
+  }
+
+  .ra-carte__meta {
+    margin-top: 6px;
     padding-top: 0;
+    border-top: 0;
+    font-size: 14px;
   }
 
-  .rg-choix__classes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .ra-carte__fleche {
+    top: 20px;
+    right: 14px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .ra-sous-titre {
+    margin-top: 28px;
+  }
+
+  .ra-minis {
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 
-  .rg-choix__classes a {
-    padding: 10px 12px;
+  .ra-mini {
+    padding: 12px 14px;
   }
 
-  .rg-acces {
+  .ra-puces {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ra-groupe {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ra-choix__ligne {
+    padding: 16px;
+  }
+
+  .ra-puce {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14.5px;
+  }
+
+  .ra-section--detail {
+    margin-top: 44px;
+  }
+
+  .ra-volet__resume {
+    padding: 12px 16px;
+  }
+
+  .ra-volet__corps {
+    padding: 6px 16px 16px;
+  }
+
+  .ra-suite {
+    padding-top: 40px;
+  }
+
+  .ra-suite > .rg-encart {
+    margin-bottom: 44px;
+  }
+
+  .ra-populaires {
     gap: 8px;
   }
 
-  .rg-acces a {
+  .ra-populaires a {
     min-height: 40px;
     padding: 7px 14px;
     font-size: 14px;
   }
+}
 
-  .rg-rubs {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .rg-rub {
-    padding: 16px;
+@media print {
+  .ra-volet__chevron,
+  .ra-carte__fleche {
+    display: none;
   }
 }
 
@@ -1904,7 +2336,7 @@ body.rg {
     display: none !important;
   }
 
-  .rg-hero,
+  .ra-hero,
   .rg-chap {
     padding: 0 0 12px;
     border: 0;
@@ -2036,4 +2468,12 @@ body.rg {
   .rg-search {
     display: none;
   }
+}
+
+/* Formules dans le texte : un peu d'air au-dessus et au-dessous. Sur téléphone,
+   deux fractions (\dfrac) sur deux lignes qui se suivent se touchaient (le
+   dénominateur de l'une sur le numérateur de l'autre). La marge d'une formule
+   n'agrandit l'interligne que si la formule est plus haute que la ligne. */
+mjx-container[jax="SVG"]:not([display="true"]) > svg {
+  margin-block: 3px;
 }

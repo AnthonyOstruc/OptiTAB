@@ -119,7 +119,8 @@
     "exercices-corriges/suites-premiere",
     "exercices-corriges/produit-scalaire-premiere",
     "exercices-corriges/derivation-premiere",
-    "exercices-corriges/fonctions-seconde"
+    "exercices-corriges/fonctions-seconde",
+    "exercices-corriges/identites-remarquables-seconde"
   ],
   "chapitresLies": [
     "premiere/equations-fonctions-polynomes-du-second-degre"
@@ -174,7 +175,7 @@
 - **Signe** : $ax^2 + bx + c$ est du signe de $a$, sauf entre ses racines (quand $\Delta > 0$), où il est du signe contraire.
 :::
 
-Toutes ces formules sont rassemblées dans le [formulaire du second degré](/ressources-gratuites/formulaires/second-degre/), et la construction des tableaux est détaillée dans la fiche [tableaux de signes et de variations](/ressources-gratuites/formulaires/tableaux-de-signes-et-variations/).
+Toutes ces formules sont rassemblées dans le [formulaire du second degré](/ressources-gratuites/formulaires/second-degre/), et la construction des tableaux est détaillée dans la fiche [tableaux de signes et de variations](/ressources-gratuites/formulaires/tableaux-de-signes-et-variations/). Pour revoir les identités remarquables et la factorisation, voir les [exercices corrigés de seconde](/ressources-gratuites/exercices-corriges/identites-remarquables-seconde/).
 
 ## Exercice 1 : Forme canonique, sommet et variations {Lycée}
 

@@ -101,6 +101,7 @@
   "liees": [
     "formulaires/suites",
     "exercices-corriges/suites-terminale",
+    "exercices-corriges/exponentielle-premiere",
     "exercices-corriges/produit-scalaire-premiere",
     "methodes/calculer-un-pourcentage"
   ],

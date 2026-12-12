@@ -1,6 +1,7 @@
 ---
 {
   "slug": "formules-physique-chimie-brevet",
+  "section": "physique-chimie",
   "titre": "Formules de physique-chimie du brevet",
   "titreCourt": "Formules du brevet",
   "titreSeo": "Formules de physique-chimie 3e : le formulaire du brevet",
@@ -22,9 +23,14 @@
   "liees": [
     "methodes/simulateur-brevet",
     "physique-chimie/formules-de-mecanique",
+    "exercices-corriges-physique-chimie/vitesse-4e",
     "physique-chimie/masse-volumique-des-materiaux",
+    "exercices-corriges-physique-chimie/masse-volumique-4e",
+    "exercices-corriges-physique-chimie/poids-et-masse-3e",
+    "exercices-corriges-physique-chimie/energie-cinetique-3e",
+    "exercices-corriges-physique-chimie/ondes-mecaniques-premiere",
     "physique-chimie/lois-de-l-electricite",
-    "physique-chimie/loi-d-ohm-exercices-corriges",
+    "exercices-corriges-physique-chimie/loi-d-ohm-4e",
     "physique-chimie/quantite-de-matiere-concentration",
     "physique-chimie/ions-courants",
     "tables/tableau-de-conversion",
@@ -103,6 +109,8 @@ Une vitesse a une **direction**, un **sens** et une **valeur**. Selon l’évolu
 | accéléré | augmente |
 | ralenti | diminue |
 
+Les [exercices corrigés sur la vitesse](/ressources-gratuites/exercices-corriges-physique-chimie/vitesse-4e/) entraînent à ces calculs : convertir des km/h en m/s, retrouver une durée, lire une chronophotographie et un graphique distance-temps, jusqu’à un exercice type brevet.
+
 ## IV. La masse volumique {Collège}
 
 ::: formule Masse volumique
@@ -136,6 +144,8 @@ Ces valeurs sont arrondies : la masse volumique varie un peu avec la températur
 - 1 g/cm³ = 1 000 kg/m³ = 1 kg/L.
 - Un objet flotte sur un liquide si sa masse volumique est plus petite que celle du liquide : la glace flotte sur l’eau.
 :::
+
+Les [exercices corrigés sur la masse volumique](/ressources-gratuites/exercices-corriges-physique-chimie/masse-volumique-4e/) entraînent à ces calculs : mesurer un volume à l’éprouvette, identifier un métal, prévoir si un objet flotte ou coule.
 
 ## V. Le poids et la masse {Collège}
 
@@ -195,6 +205,8 @@ soit environ $2{,}0 \times 10^{20}$ N.
 - Si la distance double, la force est divisée par $2^2 = 4$.
 :::
 
+Les [exercices corrigés sur le poids et la masse](/ressources-gratuites/exercices-corriges-physique-chimie/poids-et-masse-3e/) entraînent à ces calculs : passer de la masse au poids, représenter le poids à l’échelle, appliquer la loi de la gravitation, jusqu’à un exercice type brevet.
+
 ## VII. L’énergie cinétique et la conservation de l’énergie {Collège}
 
 ::: formule Énergie cinétique (énergie due au mouvement)
@@ -228,6 +240,8 @@ On convertit la vitesse en m/s avant de calculer, et on n’oublie pas le carré
 ::: retenir Conservation de l’énergie
 L’énergie ne se crée pas et ne disparaît pas : elle se transfère ou se convertit d’une forme en une autre. Lors d’une chute, l’énergie de position diminue et l’énergie cinétique augmente. Une partie est convertie en énergie thermique à cause des frottements.
 :::
+
+Les [exercices corrigés sur l’énergie cinétique](/ressources-gratuites/exercices-corriges-physique-chimie/energie-cinetique-3e/) entraînent à ces calculs : convertir une vitesse en m/s, calculer une énergie cinétique, suivre la conversion de l’énergie de position, calculer une distance d’arrêt, jusqu’à un exercice type brevet.
 
 ## VIII. Les lois des circuits électriques {Collège}
 
@@ -270,7 +284,7 @@ Une résistance de 220 Ω est traversée par un courant de 50 mA, soit 0,050 
 On convertit les milliampères en ampères avant d’utiliser la loi d’Ohm : 50 mA = 0,050 A. La loi d’Ohm ne s’applique qu’à une résistance (un conducteur ohmique) : sa caractéristique, la tension en fonction de l’intensité, est une droite qui passe par l’origine.
 :::
 
-Pour s’entraîner, les [exercices corrigés sur la loi d’Ohm](/ressources-gratuites/physique-chimie/loi-d-ohm-exercices-corriges/) reprennent ces calculs pas à pas, jusqu’à un exercice type brevet.
+Pour s’entraîner, les [exercices corrigés sur la loi d’Ohm](/ressources-gratuites/exercices-corriges-physique-chimie/loi-d-ohm-4e/) reprennent ces calculs pas à pas, jusqu’à un exercice type brevet.
 
 ## X. La puissance et l’énergie électrique {Collège}
 
@@ -338,6 +352,8 @@ La fréquence $f$, en hertz (Hz), est le nombre de vibrations par seconde ; la p
 | Infrason | moins de 20 Hz | séismes, cris des éléphants |
 | Son audible par l’être humain | de 20 Hz à 20 000 Hz | voix, musique |
 | Ultrason | plus de 20 000 Hz | échographie, sonar, chauves-souris |
+
+Au lycée, les [exercices corrigés sur les ondes mécaniques](/ressources-gratuites/exercices-corriges-physique-chimie/ondes-mecaniques-premiere/) prolongent cette partie : célérité et retard d’une onde, période, fréquence et longueur d’onde, jusqu’à un exercice type bac sur les ultrasons.
 
 ## XII. Le pH, les atomes et les ions {Collège}
 

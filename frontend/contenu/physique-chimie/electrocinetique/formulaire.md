@@ -1,6 +1,7 @@
 ---
 {
   "slug": "electrocinetique",
+  "section": "physique",
   "titre": "Électrocinétique : le formulaire de prépa",
   "titreCourt": "Électrocinétique",
   "titreSeo": "Formulaire d’électrocinétique : prépa et école d’ingénieur",

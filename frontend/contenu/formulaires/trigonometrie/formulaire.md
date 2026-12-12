@@ -22,6 +22,10 @@
     { "nom": "courbes_sin_cos", "alt": "Courbes des fonctions sinus et cosinus entre -2π et 2π, comprises entre -1 et 1, de période 2π." },
     { "nom": "triangle_quelconque", "alt": "Triangle quelconque ABC : le côté a est opposé au sommet A, le côté b au sommet B, le côté c au sommet C, avec les angles A, B et C marqués." }
   ],
+  "liees": [
+    "exercices-corriges/trigonometrie-premiere",
+    "exercices-corriges/trigonometrie-3e"
+  ],
   "chapitresLies": [
     "3e/trigonometrie-du-triangle-rectangle",
     "premiere/fonctions-trigonometriques",

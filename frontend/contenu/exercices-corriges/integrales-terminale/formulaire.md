@@ -123,7 +123,8 @@
     "formulaires/primitive-de-ln",
     "exercices-corriges/exponentielle-terminale",
     "exercices-corriges/logarithme-terminale",
-    "exercices-corriges/limites-terminale"
+    "exercices-corriges/limites-terminale",
+    "exercices-corriges/equations-differentielles-terminale"
   ],
   "chapitresLies": [
     "terminale/calcul-integral",
@@ -187,7 +188,7 @@ $$
 $$
 :::
 
-Toutes les formules sont rassemblées dans le [formulaire des primitives et intégrales](/ressources-gratuites/formulaires/primitives/), la page des [méthodes d’intégration](/ressources-gratuites/formulaires/methodes-d-integration/) et celle de la [primitive de ln(x)](/ressources-gratuites/formulaires/primitive-de-ln/). Pour les fonctions rencontrées ici, voir les [exercices corrigés sur la fonction exponentielle](/ressources-gratuites/exercices-corriges/exponentielle-terminale/), sur le [logarithme népérien](/ressources-gratuites/exercices-corriges/logarithme-terminale/) et sur les [limites de fonctions](/ressources-gratuites/exercices-corriges/limites-terminale/).
+Toutes les formules sont rassemblées dans le [formulaire des primitives et intégrales](/ressources-gratuites/formulaires/primitives/), la page des [méthodes d’intégration](/ressources-gratuites/formulaires/methodes-d-integration/) et celle de la [primitive de ln(x)](/ressources-gratuites/formulaires/primitive-de-ln/). Pour les fonctions rencontrées ici, voir les [exercices corrigés sur la fonction exponentielle](/ressources-gratuites/exercices-corriges/exponentielle-terminale/), sur le [logarithme népérien](/ressources-gratuites/exercices-corriges/logarithme-terminale/) et sur les [limites de fonctions](/ressources-gratuites/exercices-corriges/limites-terminale/). Une intégrale qui donne une distance à partir d’une vitesse est calculée dans les [exercices corrigés sur les équations différentielles](/ressources-gratuites/exercices-corriges/equations-differentielles-terminale/).
 
 ## Exercice 1 : Calculer des primitives et des intégrales simples {Lycée}
 

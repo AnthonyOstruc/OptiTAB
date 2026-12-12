@@ -15,8 +15,8 @@
 // Entre deux pages liées, la mieux placée est celle où le chapitre vient le plus tôt
 // dans chapitresLies (les premiers sont les chapitres principaux), puis la plus ciblée.
 //
-// Physique-chimie : la fiche de la rubrique qui traite le sujet du chapitre (table
-// FICHES_PC ci-dessous) ; sinon, en 3e, les formules du brevet (tout le programme de
+// Physique-chimie : la fiche de formules ou la page d'exercices corrigés qui traite le
+// sujet du chapitre (table FICHES_PC ci-dessous) ; sinon, en 3e, les formules du brevet (tout le programme de
 // l'année) ; sinon la rubrique Physique-chimie.
 import { RACINE, urlCours, urlExercices, urlFiche } from './pages.mjs'
 import { RUBRIQUES, urlFormulaire } from './formulaires.mjs'
@@ -24,7 +24,8 @@ import { RUBRIQUES, urlFormulaire } from './formulaires.mjs'
 export const HUB_EXERCICES = RUBRIQUES.exercices.racine
 export const RACINE_PC = RUBRIQUES.physique.racine
 
-// Fiche de physique-chimie (dossier de contenu/physique-chimie/) → anciens chapitres
+// Fiche de physique-chimie (dossier de contenu/physique-chimie/ ou, pour les exercices
+// corrigés, de contenu/exercices-corriges-physique-chimie/) → anciens chapitres
 // « classe/chapitre » qu'elle remplace. Choix fait d'après les parties de chaque fiche
 // (07/12/2026). Un chapitre ne figure qu'une fois ; generer.mjs vérifie que chaque
 // fiche et chaque chapitre existent.
@@ -34,12 +35,11 @@ export const FICHES_PC = {
     '4e/l-intensite-du-courant-electrique', '4e/la-tension-electrique',
     '3e/circuits-electriques-intensite-et-tension', '3e/puissance-et-energie-electriques',
     'seconde/signaux-et-capteurs',
-    'premiere/energie-et-puissance-electriques',
-    'terminale/circuit-rc-et-capteurs-capacitifs'
+    'premiere/energie-et-puissance-electriques'
   ],
   'masse-volumique-des-materiaux': [
     '5e/masse-et-volume',
-    '4e/la-masse-volumique', '4e/l-air-qui-nous-entoure',
+    '4e/l-air-qui-nous-entoure',
     '3e/melanges-solutions-et-masse-volumique',
     'seconde/corps-purs-et-melanges',
     'premiere/description-d-un-fluide-au-repos',
@@ -55,22 +55,25 @@ export const FICHES_PC = {
     '3e/les-ions-et-le-ph', '3e/acides-bases-et-metaux'
   ],
   'quantite-de-matiere-concentration': [
-    'seconde/solutions-aqueuses', 'seconde/compter-les-entites-la-mole', 'seconde/transformations-chimiques',
-    'premiere/composition-d-un-systeme-chimique', 'premiere/absorbance-et-dosage-par-etalonnage',
-    'premiere/titrages-colorimetriques', 'premiere/syntheses-organiques',
-    'terminale/methodes-physiques-d-analyse', 'terminale/titrages-ph-metriques-et-conductimetriques',
-    'terminale/cinetique-chimique', 'terminale/equilibre-chimique-et-sens-d-evolution',
+    'seconde/transformations-chimiques',
+    'premiere/composition-d-un-systeme-chimique',
+    'premiere/syntheses-organiques',
+    'terminale/methodes-physiques-d-analyse',
+    'terminale/equilibre-chimique-et-sens-d-evolution',
     'terminale/strategies-de-synthese-organique'
   ],
   'formules-de-mecanique': [
     'seconde/decrire-un-mouvement', 'seconde/modeliser-une-action-par-une-force', 'seconde/le-principe-d-inertie',
     'premiere/interactions-fondamentales-et-champs', 'premiere/forces-et-variation-de-la-vitesse',
-    'terminale/decrire-un-mouvement', 'terminale/deuxieme-loi-de-newton',
-    'terminale/mouvement-dans-un-champ-uniforme', 'terminale/mouvement-dans-un-champ-de-gravitation'
+    'terminale/decrire-un-mouvement', 'terminale/mouvement-dans-un-champ-de-gravitation'
   ],
-  // Travail, énergie potentielle et énergie mécanique : seule fiche qui les traite (partie III).
+  // Exercices corrigés sur la deuxième loi de Newton (11/12/2026) : « deuxième loi de Newton » et « mouvement dans un champ uniforme » (Terminale).
+  'deuxieme-loi-de-newton-terminale': [
+    'terminale/deuxieme-loi-de-newton', 'terminale/mouvement-dans-un-champ-uniforme'
+  ],
+  // Travail et énergie cinétique : seule fiche qui les traite (partie III). L’énergie mécanique a sa page d’exercices (12/12/2026).
   'formulaire-mecanique-prepa': [
-    'premiere/travail-et-energie-cinetique', 'premiere/energie-potentielle-et-energie-mecanique'
+    'premiere/travail-et-energie-cinetique'
   ],
   'unites-si-constantes-physiques': [
     'seconde/mesure-et-incertitudes', 'premiere/mesures-et-incertitudes', 'terminale/mesures-et-incertitudes',
@@ -79,16 +82,83 @@ export const FICHES_PC = {
     // Données astronomiques et terrestres (partie VII).
     '5e/le-systeme-solaire', '4e/l-univers-et-le-systeme-solaire'
   ],
+  // Exercices corrigés sur la vitesse (11/12/2026) : les chapitres « décrire un mouvement » du collège (5e, 4e, 3e).
+  'vitesse-4e': [
+    '5e/decrire-un-mouvement', '4e/decrire-un-mouvement-et-calculer-une-vitesse', '3e/decrire-un-mouvement'
+  ],
+  // Exercices corrigés sur la dilution (11/12/2026) : « solutions aqueuses » (Seconde : concentration en masse, dissolution, dilution).
+  'dilution-seconde': [
+    'seconde/solutions-aqueuses'
+  ],
+  // Exercices corrigés sur la réfraction (11/12/2026) : « réfraction et dispersion » (Seconde : lois de Snell-Descartes, indice, dispersion).
+  'refraction-snell-descartes-seconde': [
+    'seconde/refraction-et-dispersion'
+  ],
+  // Exercices corrigés sur les titrages (11/12/2026) : « titrages colorimétriques » (Première) et « titrages pH-métriques et conductimétriques » (Terminale).
+  'titrage-terminale': [
+    'premiere/titrages-colorimetriques', 'terminale/titrages-ph-metriques-et-conductimetriques'
+  ],
+  // Exercices corrigés de cinétique chimique (12/12/2026) : « cinétique chimique » et « mécanismes réactionnels » (Terminale).
+  'cinetique-chimique-terminale': [
+    'terminale/cinetique-chimique', 'terminale/mecanismes-reactionnels'
+  ],
+  // Exercices corrigés sur le circuit RC (12/12/2026) : « circuit RC et capteurs capacitifs » (Terminale), retiré de lois-de-l-electricite.
+  'circuit-rc-condensateur-terminale': [
+    'terminale/circuit-rc-et-capteurs-capacitifs'
+  ],
+  // Exercices corrigés sur la loi de Beer-Lambert (12/12/2026) : « absorbance et dosage par étalonnage » (Première), retiré de quantite-de-matiere-concentration.
+  'loi-de-beer-lambert-premiere': [
+    'premiere/absorbance-et-dosage-par-etalonnage'
+  ],
+  // Exercices corrigés de décroissance radioactive (12/12/2026) : « décroissance radioactive » (Terminale).
+  'decroissance-radioactive-terminale': [
+    'terminale/decroissance-radioactive'
+  ],
+  // Exercices corrigés sur le pH et les acides-bases (12/12/2026) : « transformations acide-base » et « force des acides et des bases » (Terminale).
+  'ph-acides-bases-terminale': [
+    'terminale/transformations-acide-base', 'terminale/force-des-acides-et-des-bases'
+  ],
+  // Exercices corrigés sur la lentille convergente (11/12/2026) : « lentilles minces et vision » (Seconde : foyers, image, grandissement, œil).
+  'lentille-convergente-seconde': [
+    'seconde/lentilles-minces-et-vision'
+  ],
+  // Exercices corrigés sur l’énergie cinétique (11/12/2026) : « énergie cinétique et sécurité routière » (3e).
+  'energie-cinetique-3e': [
+    '3e/energie-cinetique-et-securite-routiere'
+  ],
+  // Exercices corrigés sur le poids et la masse (11/12/2026) : « gravitation et poids » (3e) et « actions mécaniques, forces et poids » (4e).
+  'poids-et-masse-3e': [
+    '3e/gravitation-et-poids', '4e/actions-mecaniques-forces-et-poids'
+  ],
+  // Exercices corrigés sur la quantité de matière (11/12/2026) : le chapitre « compter les entités, la mole » de Seconde.
+  'quantite-de-matiere-seconde': [
+    'seconde/compter-les-entites-la-mole'
+  ],
+  // Exercices corrigés sur la masse volumique (11/12/2026) : le chapitre « masse volumique » de 4e.
+  'masse-volumique-4e': [
+    '4e/la-masse-volumique'
+  ],
   // Exercices corrigés sur la loi d'Ohm (09/12/2026) : les deux chapitres « loi d'Ohm » du collège.
-  'loi-d-ohm-exercices-corriges': [
+  'loi-d-ohm-4e': [
     '4e/la-resistance-electrique-et-la-loi-d-ohm', '3e/resistance-et-loi-d-ohm'
   ],
   // Exercices corrigés sur le tableau d'avancement (09/12/2026) : le chapitre « avancement » de Première.
-  'tableau-d-avancement-exercices-corriges': [
+  'tableau-d-avancement-premiere': [
     'premiere/avancement-et-bilan-de-matiere'
   ],
-  'electrochimie-corrosion-exercices-corriges': [
-    'premiere/reactions-d-oxydoreduction',
+  // Exercices corrigés d’oxydoréduction (12/12/2026) : « réactions d’oxydoréduction » (Première), retiré d’electrochimie-corrosion.
+  'oxydoreduction-premiere': [
+    'premiere/reactions-d-oxydoreduction'
+  ],
+  // Exercices corrigés sur les ondes mécaniques (12/12/2026) : « ondes mécaniques » (Première).
+  'ondes-mecaniques-premiere': [
+    'premiere/ondes-mecaniques'
+  ],
+  // Exercices corrigés sur l’énergie mécanique (12/12/2026) : « énergie potentielle et énergie mécanique » (Première), retiré de formulaire-mecanique-prepa.
+  'energie-mecanique-premiere': [
+    'premiere/energie-potentielle-et-energie-mecanique'
+  ],
+  'electrochimie-corrosion': [
     'terminale/piles-et-oxydoreduction', 'terminale/electrolyse-et-stockage-de-l-energie'
   ]
 }
@@ -115,7 +185,7 @@ export function preparerRetraits(pages, { fichesPc = FICHES_PC, ficheDeClasse = 
 
   // Physique-chimie : adresse de la fiche de chaque ancien chapitre.
   const urlFichePc = (slug) => {
-    const f = pages.find((p) => p.categorie === 'physique' && p.slug === slug)
+    const f = pages.find((p) => (p.categorie === 'physique' || p.categorie === 'exercicesPC') && p.slug === slug)
     if (!f) throw new Error(`retraits.mjs : fiche de physique-chimie introuvable (${slug})`)
     return urlFormulaire(f)
   }

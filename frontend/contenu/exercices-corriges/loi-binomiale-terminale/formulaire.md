@@ -121,7 +121,8 @@
     "formulaires/lois-de-probabilite",
     "formulaires/probabilites",
     "formulaires/combinatoire",
-    "exercices-corriges/probabilites-conditionnelles-premiere"
+    "exercices-corriges/probabilites-conditionnelles-premiere",
+    "exercices-corriges/denombrement-terminale"
   ],
   "chapitresLies": [
     "terminale/schema-de-bernoulli-et-loi-binomiale"
@@ -179,7 +180,7 @@
 - **Calculatrice** : sur TI, `binomFdp(n, p, k)` donne $P(X = k)$ et `binomFRép(n, p, k)` donne $P(X \leqslant k)$ ; sur Casio, ce sont `BinomialPD` et `BinomialCD`.
 :::
 
-Toutes les formules sont rassemblées dans le [formulaire des lois de probabilité](/ressources-gratuites/formulaires/lois-de-probabilite/), celui des [probabilités](/ressources-gratuites/formulaires/probabilites/) et celui de la [combinatoire](/ressources-gratuites/formulaires/combinatoire/), qui explique le calcul des coefficients binomiaux. Pour revoir les arbres pondérés et les probabilités conditionnelles, voir les [exercices corrigés de Première sur les probabilités conditionnelles](/ressources-gratuites/exercices-corriges/probabilites-conditionnelles-premiere/).
+Toutes les formules sont rassemblées dans le [formulaire des lois de probabilité](/ressources-gratuites/formulaires/lois-de-probabilite/), celui des [probabilités](/ressources-gratuites/formulaires/probabilites/) et celui de la [combinatoire](/ressources-gratuites/formulaires/combinatoire/), qui explique le calcul des coefficients binomiaux. Pour revoir les arbres pondérés et les probabilités conditionnelles, voir les [exercices corrigés de Première sur les probabilités conditionnelles](/ressources-gratuites/exercices-corriges/probabilites-conditionnelles-premiere/). Pour compter les issues avec les k-uplets, les permutations et les combinaisons, voir les [exercices corrigés de dénombrement](/ressources-gratuites/exercices-corriges/denombrement-terminale/).
 
 ## Exercice 1 : De l’arbre à la loi binomiale {Lycée}
 

@@ -326,10 +326,10 @@ tirée d'un dictionnaire `LEGENDES` recalculé. Piège : ranger les données pou
 que l'erreur fréquente se voie (si la 5e valeur non rangée vaut déjà la
 médiane, l'erreur « oublier de ranger » donne le bon résultat et ne montre
 rien). En 3e, l'exercice d'examen s'appelle « Type brevet ».
-`physique-chimie/loi-d-ohm-exercices-corriges` (modèle des pages d'exercices de
-physique-chimie : dossier `contenu/physique-chimie/<sujet>-exercices-corriges/`,
-rubrique Physique-chimie, champs `theme` et `niveaux`, ni `section` ni
-`chapitresLies` ; [CORRECTION], [FIN_CORRECTION] et [ABONNEMENT] y marchent
+`exercices-corriges-physique-chimie/loi-d-ohm-4e` (modèle des pages d'exercices de
+physique-chimie : dossier `contenu/exercices-corriges-physique-chimie/<sujet>-<classe>/`,
+rubrique « Exercices corrigés de physique-chimie » (voir plus bas), champs
+`section` (la classe), `theme` et `niveaux`, pas de `chapitresLies` ; [CORRECTION], [FIN_CORRECTION] et [ABONNEMENT] y marchent
 comme en maths ; les anciens chapitres sont redirigés par la table `FICHES_PC`
 de `scripts/ressources/retraits.mjs` : y déplacer les chapitres traités, chacun
 une seule fois). Le `verifier.py` relit chaque relation AVEC SES UNITÉS : mA,
@@ -344,7 +344,7 @@ vérificateur contrôle ces quatre points et mesure les graphiques avec les
 graduations dessinées. Piège du test de mutation : lancer le vérificateur avec
 `python -B`, sinon un `figures.py` modifié puis remis à l'identique dans la même
 seconde (même taille) est relu depuis un `.pyc` périmé.
-`physique-chimie/tableau-d-avancement-exercices-corriges` (1re, modèle des pages
+`exercices-corriges-physique-chimie/tableau-d-avancement-premiere` (1re, modèle des pages
 de chimie : les tableaux d'avancement, trop larges pour un tableau Markdown
 (≤ 3 colonnes sur téléphone), sont DESSINÉS (`tableau_av` de `figures.py`) et
 chaque case est recalculée ; le réactif limitant, seul en orange. Le
@@ -893,6 +893,736 @@ régénérée dans une copie du dossier). Mutation : texte 520 fautes sur 520
 63 sur 63 (`mutation_mon.py`, `mutation_fig_mon.py`, variables `MON_TEXTE` et
 `MON_FIGURES`).
 
+`identites-remarquables-seconde` (2nde, ordre 5 ; 1re page de la série du
+10/12 « les thèmes les plus cherchés, SEO et IA au mieux »). Développer,
+factoriser, résoudre en factorisant, puis deux carrés sur un segment (type
+contrôle, aire minimale). Le vérificateur (2 138 contrôles) refait chaque
+développement avec sympy et mesure chaque cote des figures à l'échelle.
+Mutation : dessins 31 sur 31 ; texte, les 361 fautes manquées au premier
+passage sont toutes trouvées après ajout de phrases épinglées refaites à
+partir des données (`mutation_ir.py`, `mutation_fig_ir.py`, variables
+`IR_TEXTE` et `IR_FIGURES`).
+
+`equations-differentielles-terminale` (Terminale, ordre 8 ; remplace le
+chapitre `terminale/equations-differentielles`). y′ = ay et y′ = ay + b, second
+membre affine, croissance d'une truite, chute d'un parachutiste (type bac).
+Familles de courbes tracées avec leur condition initiale, asymptotes et
+solutions constantes ; le vérificateur (3 591 contrôles) dérive chaque solution
+avec sympy et relit chaque phrase de résultat dans un bloc « phrases
+épinglées » construit à partir des données (fonction `epingle`, une seule
+occurrence exigée). Mutation : texte 1 408 sur 1 408, dessins 60 sur 60
+(`mutation_ed.py`, `mutation_fig_ed.py`, variables `ED_TEXTE`, `ED_FIGURES`,
+`ED_ARRET=1` pour s'arrêter à la première faute et aller plus vite).
+
+`denombrement-terminale` (Terminale, ordre 9 ; remplace le chapitre
+`terminale/combinatoire-et-denombrement`, dont l'ancienne adresse est
+redirigée vers elle). Playlist de Jade (13⁴, 13!, 13 × 12 × 11, 3 parmi 13),
+pizzeria (combinaisons avec conditions, 2¹¹ parties), cinéma (Inès et Malik
+côte à côte : bloc, complémentaire, 12!/3!), jeu de tirage type bac (5 parmi
+49 et 1 parmi 10, loi binomiale, plus petit n par le logarithme). Schéma de
+méthode en arbre (l'ordre compte-t-il ? un élément peut-il revenir ?) dans
+l'énoncé de l'exercice 1. Le vérificateur (2 203 contrôles) **recompte chaque
+réponse par énumération** (itertools, dont les 9! placements un par un), relit
+toute relation écrite (factorielles, k parmi n, produits avec « ⋯ »,
+équivalences), et **réécrit à partir des données de la page la liste
+complète des textes de chaque schéma** (dictionnaire `ATTENDU`) : c'est ce
+contrôle qui a trouvé 35 fautes de dessin d'abord manquées. Il vérifie aussi
+que chaque accolade couvre exactement les parts de la barre qu'elle nomme, que
+chaque flèche oui / non de l'arbre va de la bonne question à la bonne formule,
+et que le cadre « le bloc » n'entoure que deux sièges ; ce dernier contrôle a
+trouvé un vrai défaut (cadre posé sur le bord du siège voisin : pas des sièges
+porté de 0,78 à 0,84 cm). Liens retour : formulaire de combinatoire (liées) et
+loi-binomiale-terminale (liées + une phrase). Mutation : texte 970 sur 970,
+dessins 119 sur 119 (`mutation_dn.py`, `mutation_fig_dn.py`, variables
+`DN_TEXTE`, `DN_FIGURES`, `DN_ARRET`). Le premier passage du texte n'en
+voyait que 770 : les 200 manquées étaient surtout dans les **textes des
+images** (alt) et les phrases des méthodes et des énoncés. Remède : chaque alt
+est réécrit en entier à partir des données (liste `ALTS`), chaque phrase de
+méthode et d'énoncé est épinglée, et la FAQ est comparée mot pour mot. Une
+boucle sans borne (plus petit n) a bloqué un passage : toujours borner ces
+boucles (`range(1, 10 ** 5)`), une faute ne doit jamais faire tourner le
+vérificateur sans fin.
+
+`exponentielle-premiere` (1re, ordre 6 ; remplace le chapitre
+`premiere/fonction-exponentielle`). Propriétés, équation e^(4x − 7) = e^(x + 8)
+et inéquation e^(x² − 4x) ≤ e¹², étude de (5 − 2x)eˣ (dérivée d'un produit,
+maximum, tangente, signe), lumière sous l'eau E(x) = 100e^(−0,15x) (dérivée de
+e^(kx), suite géométrique, seuil par boucle), recharge d'une batterie type bac
+f(t) = 100 − 80e^(−0,05t). Les données de l'exercice 1 ont été changées en
+cours de route : e^(3x − 1), e^(x + 2) et le trinôme x² − 2x − 3 étaient déjà
+dans le chapitre 182 ou dans derivation-premiere ; le vérificateur cherche
+désormais les exemples et les contextes de la page dans les pages liées, le
+sujet de bac et les fichiers du chapitre 182 (en ignorant commentaires et
+notices des `figures.py`). Mutation : texte 1 258 sur 1 258, dessins 135 sur
+135 (`mutation_ep.py`, `mutation_fig_ep.py`). Vérificateur (2 617 contrôles) : chaque
+relation recalculée en valeurs exactes, chaque équation ou inéquation avec
+exactement l'ensemble de solutions attendu, tableaux refaits, programmes Python
+exécutés (et la condition fausse de l'erreur fréquente aussi), chaque phrase et
+chaque texte d'image refaits à partir des données, et **le dessin relu dans le
+code TikZ lui-même** (points `\pnt`, pointillés `\guides`, intervalle `\sol`,
+coordonnées des courbes, place de chaque étiquette, rectangles des barres,
+remplissage de la batterie, échelle du lac), pas seulement dans ce que le
+programme des figures dit avoir dessiné. Pièges de cette page : (1) les quatre
+`[FIN_CORRECTION]` manquaient et seul `generer.mjs` l'a vu (« ne vont pas par
+paires ») : le vérificateur contrôle maintenant les paires ; (2) onze formules
+rétrécies sur téléphone : une chaîne longue s'écrit `&(2x + 7) + (3x - 5) \\`
+puis `&= …` ligne par ligne, et le trinôme du tableau à 4 valeurs est nommé
+`p(x)` ; (3) un code en ligne de 39 caractères dans une erreur fréquente
+(`while 100 - 80 * exp(-0.05 * t) >= 90:`) sortait de l'écran à 360 px :
+ne garder en ligne que des bouts courts (« `>= 90` » au lieu de `< 90`).
+**Lancer `generer.mjs`, le contrôle téléphone et les captures AVANT les tests
+de mutation** : chaque retouche de la page oblige à les relancer. Liens
+retour : formulaire exponentielle et logarithme, derivation-premiere,
+suites-premiere (liées) et exponentielle-terminale (liées + une phrase).
+Variables du test de mutation : `EP_TEXTE`, `EP_FIGURES`, `EP_ARRET`.
+**Une faute qui fait planter `figures.py` (« aucune place libre », « hors du
+cadre ») doit sortir en `ERREUR` propre** : entourer `import figures` d'un
+`try/except Exception` qui appelle `ok(False, …)` puis `fin_si_erreur()`,
+sinon le test de mutation la compte comme manquée (7 cas sur 135 ici).
+
+`trigonometrie-premiere` (1re, ordre 7 ; remplace le chapitre
+`premiere/fonctions-trigonometriques`, la dernière page de maths de la série :
+consigne du 11/12, on passe ensuite à la physique-chimie). Radians, longueur
+d'arc et points images, valeurs remarquables et angles associés, équations
+cos x = a et sin x = a sur le cercle, horloge d'une gare type bac.
+Vérificateur : 3 043 contrôles (égalités exactes, ensembles de solutions des
+équations et inéquations, arrondis, 22 figures mesurées). Mutation : texte
+1 448 sur 1 448, dessins 148 sur 148 (`mutation_tp.py`,
+`mutation_fig_tp.py`). Piège de cette page : sur téléphone, deux fractions
+`\dfrac` en ligne sur deux lignes qui se suivent se touchaient (le
+dénominateur de l'une sur le numérateur de l'autre). Remède commun à toutes
+les pages, dans `ressources.css` : `mjx-container[jax="SVG"]:not([display="true"]) > svg { margin-block: 3px; }`,
+qui n'agrandit l'interligne que si la formule dépasse la hauteur de la ligne.
+Liens retour : formulaire de trigonométrie, Pythagore-Thalès-trigonométrie,
+produit scalaire (liées), trigonometrie-3e et produit-scalaire-premiere.
+
+**Texte sur un aplat foncé = texte sur un trait.** Le détecteur de
+chevauchements de `figures_livre.py` traite comme un trait tout fond dont la
+luminance est sous 200 : otNavy!35, otMuted!40 ou otOrange!75 sous un nombre
+font refuser la figure. Prendre des teintes claires (otNavy!15, otMuted!20,
+otGreen!35, otOrange jusqu'à 40) et n'écrire le nombre dans une part de barre
+que si elle est assez large (sinon dans la légende). Largeur des textes des
+schémas : compter environ 0,2 cm par caractère.
+
+**Exercices corrigés de physique-chimie : une rubrique à part** (consigne du
+11/12 : « même principe que les exercices corrigés de maths, ne pas prendre
+les formulaires »). Dossier `contenu/exercices-corriges-physique-chimie/<slug>/`,
+adresse `/ressources-gratuites/exercices-corriges-physique-chimie/<slug>/`,
+`RUBRIQUES.exercicesPC` dans `formulaires.mjs` (drapeau `exercices: true`,
+comme `RUBRIQUES.exercices` : ligne « abonnement » sous chaque correction,
+recherche d'une notion et choix de la classe sur la page de la rubrique,
+bloc par classe sur l'accueil, carte dans « Toutes les ressources »). Slug
+`<sujet>-<classe>` comme en maths (`loi-d-ohm-4e`) ; champ `section` = classe
+(`superieur`, `terminale`, `premiere`, `seconde`, `3e`, `4e`, `5e`) ; `theme`
+= « 4e · Loi d’Ohm » (la partie après « · » est le nom affiché sur
+l'accueil) ; `titreCourt` sans « (exercices) ». La rubrique « Physique-chimie »
+(`contenu/physique-chimie/`) ne garde QUE les formulaires, le tableau
+périodique et les unités, en trois parties (`physique-chimie`, `physique`,
+`chimie`). Une page déplacée garde ses anciennes adresses dans le champ
+`anciennesAdresses` : `generer.mjs` y écrit une page de renvoi (noindex +
+canonical + refresh). Les 3 premières pages ont été déplacées le 11/12 :
+`loi-d-ohm-exercices-corriges` → `loi-d-ohm-4e`,
+`tableau-d-avancement-exercices-corriges` → `tableau-d-avancement-premiere`,
+`electrochimie-corrosion-exercices-corriges` → `electrochimie-corrosion`
+(table `FICHES_PC` de `retraits.mjs` mise à jour : elle cherche dans les deux
+rubriques). **Instantanés de la
+vitrine** : `instantanes.mjs` a besoin du serveur local (sinon les tarifs sont
+dégradés) ; sans lui, ne pas garder son résultat et corriger les JSON de
+`contenu/vitrine/` à la main.
+
+`exercices-corriges-physique-chimie/masse-volumique-4e` (4e, ordre 5 ; 1re page
+NOUVELLE de la rubrique, le 11/12 ; remplace le chapitre `4e/la-masse-volumique`,
+redirigé par l'entrée `'masse-volumique-4e'` de `FICHES_PC`). Sirop d'érable,
+lait et miel (ρ, m, V), cylindre de métal identifié par déplacement d'eau,
+colonne grenadine-eau-huile et quatre objets, marée noire en synthèse (volume,
+aire de la nappe, cuves). Vérificateur (1 946 contrôles) : chaque relation
+relue avec ses unités (g, kg, t, mL, L, cm³, m³, mm, km², g/mL, g/cm³, kg/L,
+kg/m³) ; **les grandeurs nommées prennent leur valeur question par question**
+(`VALEURS` : « V = V_2 − V_1 », « m = 330 g » sont recalculés) ; **chaque
+nombre écrit dans un exercice doit être une donnée, un résultat ou une
+conversion de cet exercice, avec la même unité** (inventaire `NOMBRES`) ;
+groupes de chiffres « 1\,000 » contrôlés ; textes des images (`ALTS`) et des
+schémas (`TEXTES`) réécrits à partir des données ; FAQ mot pour mot. Dessins
+mesurés : niveaux lus au bas du ménisque sur les graduations dessinées et
+traits de lecture à ce niveau, éprouvette et cylindre à la même échelle,
+couches de 100 mL dans un verre de 6 cm, objets à l'échelle du verre (perles,
+bouchon, écrou hexagonal percé) enfoncés selon le rapport des masses
+volumiques, cubes en perspective cavalière (coefficient 0,5), traits de rappel
+partis de l'objet désigné. Valeurs prises dans le tableau des masses
+volumiques du site, relu par le vérificateur (huile 0,92, acier 7 850, plomb
+11 340 ; ce tableau écrit ses nombres avec des espaces fines U+202F).
+Mutation : texte 802 sur 802, dessins 145 sur 145 (`mutation_mv.py`,
+`mutation_fig_mv.py`, variables `MV_TEXTE`, `MV_FIGURES`, `MV_ARRET`) ; le
+premier passage n'en trouvait que 585 et 88 : l'inventaire des nombres, les
+valeurs des grandeurs nommées et les textes des schémas ont fait le reste.
+Une échelle changée partout à la fois redonne un dessin juste : ces
+changements ne sont pas des fautes et ne sont pas comptés. Piège : les
+`generer.py` des pages de physique-chimie n'écrivaient pas le champ `section`
+(la génération refuse alors la page) ; il est ajouté aux six. Liens retour :
+tableau des masses volumiques (liées + une phrase, dans son `generer.py`) et
+formules de physique-chimie du brevet (liées + une phrase).
+
+`exercices-corriges-physique-chimie/quantite-de-matiere-seconde` (Seconde,
+ordre 8, le 11/12 ; remplace le chapitre `seconde/compter-les-entites-la-mole`,
+retiré de l'entrée `'quantite-de-matiere-concentration'` de `FICHES_PC` et
+redirigé par sa propre entrée). Programme de Seconde **sans masse molaire** :
+masse d'une entité (somme des atomes), N = m/m_entité en kg, n = N/N_A, puis
+N = n × N_A et m = N × m_entité ; « masse d'une mole » = N_A × m_entité.
+Acétone et ion Cu²⁺ (électrons négligeables), ballon de 1,60 g d'hélium
+(0,400 mol, une mole = 4,00 g), bracelet en argent 925 (12,0 % des atomes sont
+du cuivre pour 7,5 % de la masse), type bac sur un comprimé de vitamine C
+(500 mg contre 5 verres de jus d'orange). Masses des atomes = masse molaire × u
+à 0,5 % près, mêmes valeurs que le chapitre 503 du site. Vérificateur
+(2 373 contrôles) : **écriture scientifique lue exactement** (« 2,41 × 10²³ »
+devient un nombre et le pas de son dernier chiffre), unités kg, g, mg, mol,
+mol⁻¹, mL, % ; une grandeur nommée face à un calcul sans unité est comparée
+dans l'unité où elle est donnée (« 2 m_e = 2 × 9,11 × 10⁻³¹ ») ; modèle de
+l'acétone mesuré (atomes, liaisons d'un centre à l'autre, valences C 4, O 2,
+H 1, longueurs C–C/C=O/C–H dans les proportions réelles, 120°, symétrie),
+loupes tangentes, solution neutre (3 Cu²⁺, 3 SO₄²⁻), ion plus petit que
+l'atome, barres et axes à l'échelle, calculs en chaîne sur une colonne.
+Mutation : texte 1 550 sur 1 550, dessins 133 sur 133 (`mutation_qm.py`,
+`mutation_fig_qm.py`, variables `QM_TEXTE`, `QM_FIGURES`, `QM_ARRET`).
+Pièges : « , soit » est lu comme « = » (ne jamais l'écrire entre deux valeurs
+différentes, ni « argent 925, soit 92,5 % ») ; jamais « 1 mol = 6,02 × 10²³ »
+mais « 1 mol : 6,02 × 10²³ atomes » ; sur téléphone, une chaîne « a = b = c »
+avec deux puissances de 10 dépasse : la couper en `aligned` (`&m = …` seul
+sur la première ligne). Le détecteur de chevauchement compte comme trait tout
+fond plus sombre que 200 : fonds des barres éclaircis, pas de lettres dans les
+boules des atomes (légende de couleurs à côté). Liens retour : formulaire de
+la quantité de matière (liées + une phrase dans la partie V).
+
+`exercices-corriges-physique-chimie/vitesse-4e` (4e et 3e, ordre 6, le 11/12 ;
+remplace les chapitres « décrire un mouvement » de 5e, 4e et 3e, redirigés par
+l'entrée `'vitesse-4e'` de `retraits.mjs`). Cross de 3 × 900 m en 15 min
+(3 m/s = 10,8 km/h, amie à 9 km/h : 18 min), chronophotographie d'une voiture
+radiocommandée (11 positions toutes les 0,5 s : accéléré M0→M3, uniforme
+M3→M7 à 1,6 m/s, ralenti M7→M10, moyenne 1,12 m/s), graphique distance-temps
+de rollers avec pause (15 km/h, 12 km/h, moyenne 11 km/h ≠ moyenne des
+vitesses), type brevet sur la traversée de la Manche à la nage (33 km en ligne
+droite, 44 km sur la trajectoire en S, 6 h 00 → 19 h 20 = 40/3 h, 3,3 km/h).
+Carte à l'échelle : direction réelle Douvres → cap Gris-Nez (−53°), trajectoire
+en deux arcs de Bézier dont l'écart est cherché par dichotomie pour mesurer
+44 km à 0,5 % près, contrôlée en mer et coupant une fois la ligne droite.
+Vérificateur (2 911 contrôles) : unités m, km, s, min, h, m/s, km/h ; une durée
+« 13 h 20 min » est lue comme 13 h + 20 min ; noms des positions « de M_a à
+M_b » limités à l'ensemble et aux phases ; indices des grandeurs (d₂, t₂, v₁,
+v₂) connus même dans une fraction ; aiguille du chronomètre, grandes
+graduations aux quarts d'heure, sens de la course, deux instants (mobiles côte
+à côte, repère fixe immobile), règle et barres à l'échelle, graphique (lectures,
+triangle, droite moyenne), frise, flèche de la vignette. Mutation : texte 928
+sur 928, dessins 167 sur 167 (`mutation_vt.py`, `mutation_fig_vt.py`,
+variables `VT_TEXTE`, `VT_FIGURES`, `VT_ARRET`). Pièges : un nombre nu dans un
+résultat (« entre $20$ et $30$ min ») est refusé : écrire l'unité deux fois ;
+« , soit » entre « 19 h 20 » et « 13 h 20 min » est faux (heure ≠ durée) ;
+sur le graphique, les annotations passent sous l'axe (cotes) car le
+quadrillage renforcé par la règle de lisibilité gêne les étiquettes ; les deux
+égalités « d₂ = … » et « t₂ = … » sur une seule ligne dépassent sur
+téléphone : deux blocs.
+Liens retour : formules de physique-chimie du brevet (liées + une phrase avant
+la partie IV).
+
+`exercices-corriges-physique-chimie/poids-et-masse-3e` (3e, ordre 7, le 11/12 ;
+remplace les chapitres « gravitation et poids » de 3e et « actions mécaniques,
+forces et poids » de 4e, redirigés par l'entrée `'poids-et-masse-3e'` de
+`retraits.mjs`). Citrouille géante de 612 kg (P = 5 997,6 N ≈ 6 000 N, flèche
+de 3 cm à 1 cm pour 2 000 N, deuxième citrouille 3 920 N → 400 kg), pots de
+confiture (5 mesures alignées, quotients ≈ 9,8 N/kg, pot de 1,10 kg → 10,78 N
+au-delà d'un dynamomètre de 10 N), boules de pétanque de 0,700 kg à 10 cm
+(F ≈ 3,3 × 10⁻⁹ N, poids 6,86 N ≈ 2,1 × 10⁹ fois plus grand, attraction de la
+Terre ≈ 6,87 N ≈ poids, à 20 cm F ÷ 4), type brevet sur la sonde Huygens posée
+sur Titan le 14 janvier 2005 (318 kg, 3 116,4 N et 429,3 N, rapport ≈ 7,3,
+g retrouvé par la loi de la gravitation ≈ 1,35 N/kg, Saturne–Titan
+≈ 3,4 × 10²¹ N). Données réelles relues à 0,5 % près (NASA, ESA). Vérificateur
+(2 980 contrôles) : unités kg, N, m, cm, km, N/kg, N·m²/kg², kg², m² ;
+écriture scientifique lue comme un nombre ; un « ≈ » suivi d'un calcul fait
+sur des valeurs arrondies a pour tolérance la somme des demi-pas relatifs de
+ses nombres ; renvois « document 1 » vérifiés ; la distance toujours au carré ;
+poids depuis G, verticaux, vers le bas, à l'échelle ; croix du graphique, droite
+par l'origine, échelle des puissances de dix ; anneaux de Saturne devant et
+derrière la planète. Mutation : texte 981 sur 981, dessins 114 sur 114
+(`mutation_pm.py`, `mutation_fig_pm.py`, variables `PM_TEXTE`, `PM_FIGURES`,
+`PM_ARRET`). Pièges : « m² » écrit après la formule (hors `$…$`) doit être lu
+comme une unité ; dès qu'une valeur arrondie est réutilisée, écrire « ≈ » et
+non « = » ; l'écriture scientifique dans une fraction dépasse sur téléphone :
+blocs `aligned` avec une ligne `&\quad \times …` ; des prénoms (Sacha, Malo,
+Jade) et des situations déjà prises par les chapitres 522, 524, 526, 540 :
+chercher chaque prénom dans les chapitres de physique-chimie avant de l'écrire ;
+« P = m × 9,8 » mélange un nombre et une grandeur : écrire « il vaut 9,8 N/kg,
+et P = m × g ». Liens retour : formules de physique-chimie du brevet (liées
++ une phrase à la fin de la partie VI).
+
+`exercices-corriges-physique-chimie/energie-cinetique-3e` (3e, ordre 11, le
+11/12 ; remplace le chapitre « énergie cinétique et sécurité routière » de 3e,
+redirigé par l'entrée `'energie-cinetique-3e'` de `retraits.mjs`). Tir au hockey
+sur glace (palet de 160 g à 108 km/h = 30 m/s → 72 J, passe à 15 m/s → 18 J,
+4 fois moins, 50 J → 25 m/s = 90 km/h), noix de 10 g lâchée par une corneille
+à 10 m (Ep 0,98 J → Ec 0,98 J, 14 m/s ; à mi-hauteur 0,49 J + 0,49 J ; vitesse
+double → hauteur 40 m), TER de 150 t à 108 km/h devant un tracteur sur un
+passage à niveau à 500 m (Ec = 67 500 000 J, 100 fois une voiture de
+1 500 kg ; réaction 30 m ; tableau de freinage d_F = (v ÷ 3,6)², 900 m ; arrêt
+930 m > 500 m), type brevet sur le record du monde de ski de vitesse (255,5 km/h
+le 22 mars 2023 à Vars ≈ 71,0 m/s, 100 kg, Ec ≈ 252 000 J, Ep perdue
+392 000 J, ≈ 140 000 J en énergie thermique). Données réelles relues (masse
+d'un palet 156 à 170 g, record homologué). Vérificateur (4 924 contrôles) :
+unités kg, g, t, m, km, s, J, m/s, km/h, N/kg ; racines carrées exactes ou
+approchées (`racines()`, `rac()`) ; ½ et `\sqrt{}` lus par `norm` ; tolérance
+des « ≈ » pondérée par l'exposant ; v toujours au carré ; d_R = v × t_R ;
+palet sur la glace, barres et courbe à l'échelle, hauteurs de la noix à
+l'échelle, barres empilées où Em reste la même, roues sur les rails, 100
+carrés contre 1, train de 60 m à la même échelle que d_R, skieur parallèle à
+la pente. Mutation : texte 936 sur 936, dessins 132 sur 132 (`mutation_ec.py`,
+`mutation_fig_ec.py`, variables `EC_TEXTE`, `EC_FIGURES`, `EC_ARRET`). Pièges :
+« 81 km/h = 81 ÷ 3,6 » est refusé (un nombre avec unité égalé à un nombre nu) :
+écrire la division d'abord ou « c'est-à-dire à » ; la question de FAQ
+« Comment convertir des km/h en m/s ? » existait déjà sur 3 pages : remplacée
+par « Quelle est l'unité de l'énergie cinétique ? » ; les 100 carrés de la
+comparaison train–voiture sont en `otInk!70` (couleur à autoriser dans le
+contrôle) ; étiquettes du schéma du passage à niveau à la taille du texte et
+décalées pour ne pas toucher les cotes. Liens retour : formules de
+physique-chimie du brevet (liées + une phrase dans la partie VII).
+
+`exercices-corriges-physique-chimie/dilution-seconde` (Seconde, ordre 12, le
+11/12 ; remplace le chapitre « solutions aqueuses » de Seconde, redirigé par
+l'entrée `'dilution-seconde'` de `retraits.mjs`, retirée de l'entrée
+`quantite-de-matiere-concentration`). Engrais liquide à 60 g/L dans un
+arrosoir (bouchon de 5 mL dans 1,5 L → 0,20 g/L, facteur 300 ; semis à
+0,080 g/L → 2 mL), bleu de méthylène 60,0 → 2,40 mg/L dans une fiole de
+250,0 mL (F = 25, pipette jaugée de 10,0 mL ; protocole A–F à remettre dans
+l'ordre D B F E A C), fluorescéine diluée au dixième de proche en proche
+(S₁ à S₅, seuil de visibilité 0,020 mg/L, plus petite pipette 1,0 mL), type bac
+sur la fontaine à soda (1 volume de sirop à 630 g/L pour 5 volumes d'eau
+→ 105 g/L, 42 g de sucres dans 400 mL contre 50 g pour l'OMS, cible 70 g/L
+→ 8 volumes d'eau, sirop dilué 9 fois).
+Vérificateur (4 587 contrôles) : unités g/L et mg/L, « % » lu comme « /100 »,
+indices `C_0`, `S_{1}` et ₀–₉ ramenés à `C0`, `S1` ; C₀ × V₀ = C₁ × V₁ toujours
+dans cet ordre, jamais F = C₁/C₀ ; méthodes, titres d'étapes et questions figés
+mot pour mot (sans cela 42 mutations passaient) ; verrerie à l'échelle (volume
+d'une pipette ∝ rx²·ry, d'une fiole ∝ r³, à 8 % près), 300 cases dont une verte,
+axes logarithmiques à pas constant, barres de sucre à 0,12 cm par gramme.
+Mutation : texte 1 074 sur 1 074, dessins 123 sur 123 (`mutation_dl.py`,
+`mutation_fig_dl.py`, variables `DL_TEXTE`, `DL_FIGURES`, `DL_ARRET` ; les
+constantes d'échelle ne sont pas mutées, un changement d'échelle cohérent
+donne une figure juste). Pièges : les 10 cases de la dilution au dixième
+étaient dessinées de 2 c de haut tous les c, elles se chevauchaient et la case
+du haut dépassait la cote de la fiole (vu seulement à la relecture de la
+figure agrandie : dessiner de vrais rectangles de hauteur c) ; le bouchon et
+l'arrosoir ne sont pas à l'échelle : écrire « sans échelle » ; « V₀ = C₁ × V₁ ÷ C₀
+= … L » sur une ligne était réduite à 85 % sur téléphone : passer en
+`aligned`. Liens retour : quantité de matière et concentration (liées + une
+phrase dans la partie III).
+
+`exercices-corriges-physique-chimie/refraction-snell-descartes-seconde`
+(Seconde, ordre 14 car 13 est pris par l'électrochimie, le 11/12 ; remplace le
+chapitre `seconde/refraction-et-dispersion`, redirigé par `retraits.mjs`).
+Sculpture de glace (n = 1,31, faisceau à 35° de la surface → i₁ = 55°, r = 55°,
+i₂ ≈ 38,7°, v ≈ 2,29 × 10⁸ m/s, 22,9 cm en 1 ns contre 30,0), verres de
+lunettes amincis (5 mesures au disque gradué, quotients sin i₁ / sin i₂ de 1,66
+à 1,68, n = 1,67 parmi 1,50 / 1,60 / 1,67 / 1,74 ; à 70° : 38,8° pour le verre
+standard contre 34,0°), lustre en cristal (pampille, 1,555 pour le rouge,
+1,580 pour le violet, 60° → 33,8° et 33,2°, écart 0,6°, lame à faces
+parallèles), type bac sur la table de Ptolémée (vers l'an 150, 8 lignes ; à
+70° la loi donne 45,0° contre 45,5°, à 80° 47,8° contre 50°, soit un indice
+apparent de 1,29 ; écarts qui diminuent exactement de 0,5°).
+Vérificateur (4 710 contrôles) : sin et sin⁻¹ calculés en degrés si l'angle
+porte « ° », en radians sinon ; un angle tiré d'un sinus arrondi garde
+l'incertitude de cet arrondi et doit avoir le même arrondi que l'angle exact ;
+chaque rayon mesuré à son angle de la normale, du bon côté ; arcs de la
+normale au rayon ; texte de chaque arc sur sa bissectrice ou au bout de l'arc,
+de sa couleur ; « I » contre le point d'incidence ; graduations et nombres des
+axes à l'échelle ; noms et valeurs contre leur barre (sans ces contrôles de
+place, 11 fautes de dessin passaient) ; angle d'incidence toujours noté i₁, de
+réfraction i₂ (i_R, i_V en exercice 3), en-têtes des tableaux figés.
+Mutation : texte 1 168 sur 1 168, dessins 72 sur 72 (`mutation_rf.py`,
+`mutation_fig_rf.py`, variables `RF_TEXTE`, `RF_FIGURES`, `RF_ARRET`).
+Pièges : le chapitre 513 du site calcule déjà 45° → 28,1°, 50° → 35,2°, et son
+programme Python 20/40/60/80° → 14,9 / 28,9 / 40,6 / 47,8° ; il raconte aussi
+Ibn Sahl, Snell et Descartes : angles passés à 70°, histoire retirée du
+document (47,8° gardé : une valeur de la loi dans un autre contexte) ; le
+contrôle des classes prenait « vitesse-4e » dans l'adresse d'un lien et
+« Première ligne » de la table ; la courbe de la loi était confondue avec le
+trait de sa légende. Liens retour : unités SI et constantes (liées + une phrase
+dans la partie V, écrite dans `generer.py`, puis page régénérée).
+
+`exercices-corriges-physique-chimie/lentille-convergente-seconde`
+(Seconde, ordre 15, le 11/12 ; remplace le chapitre
+`seconde/lentilles-minces-et-vision`, redirigé par `retraits.mjs`). Lentille
+de Fresnel d'un phare (f′ = 920 mm, dessin 1 cm pour 30 cm, FF′ = 1,84 m,
+lampe en F → faisceau parallèle, Soleil concentré sur la lampe, sixième ordre
+150 mm, quotient 6,1), flamme d'escape game sur quadrillage (un carreau pour
+2,5 cm : f′ = 6, OA = 10, AB = 2 carreaux → A′ à 15 carreaux, B′ 3 sous l'axe,
+37,5 cm et 7,5 cm, γ = −1,5 par les deux quotients), œil qui accommode
+(modèle de l'œil réduit 17 mm, éolienne de 200 m à 10 km → 0,34 mm,
+coccinelle de 8,0 mm à 20 cm → 0,68 mm, f′ = 17 × 200 / 217 ≈ 15,7 mm par
+Thalès en F′), type bac sur la Lune à la grande lunette de Meudon (83 cm,
+f′ = 16,23 m, données de l'Observatoire de Paris ; 3 474 km et 384 400 km comme
+la page des unités SI ; image de 14,7 cm sur une plaque 18 × 24, 0,15 mm sur
+la rétine, 955 fois plus grande, γ ≈ −4,2 × 10⁻⁸, pôle Nord en bas).
+Programme de Seconde : ni relation de conjugaison ni vergence dans la page
+(contrôlé) ; la position de l'image est recalculée par la relation de
+conjugaison dans le vérificateur seulement.
+Vérificateur (3 632 contrôles) : mesures algébriques surlignées (barOA, γ)
+lues comme grandeurs ; chaque rayon particulier vérifié (par O aligné, parallèle
+puis par F′, par F puis parallèle), image au croisement, nœuds du quadrillage,
+foyers à la distance focale à l'échelle, une flèche au milieu de chaque rayon,
+cotes de bout en bout avec leur texte contre le milieu, énoncés sans réponse.
+Mutation : texte 609 sur 609, dessins 76 sur 76 (`mutation_lc.py`,
+`mutation_fig_lc.py`). Pièges : le chapitre 514 fait lire un livre à 25 cm
+(lettres de 3,0 mm, 15,9 mm) : la lettre de la première version a été remplacée
+par la coccinelle ; « lunettes » (de vue) est interdit, d'où « deuxième plus
+grande lunette astronomique du monde » (en 1893) ; « convergence » contenait
+« vergence » et « 35 minutes » l'exemple « 35 cm » de la FAQ (contrôles
+corrigés) ; le phare du chapitre 532 n'est qu'un exemple de signal lumineux.
+Lien retour : réfraction (liées + une phrase après le paragraphe des liens ;
+son vérificateur ôte cette phrase de la recherche du mot « lentille »).
+
+`exercices-corriges-physique-chimie/titrage-terminale` (Terminale, ordre 16,
+le 11/12 ; remplace `premiere/titrages-colorimetriques` et
+`terminale/titrages-ph-metriques-et-conductimetriques`, redirigés par
+`retraits.mjs`). Acidité d'une huile d'olive (10,0 g dans l'éthanol, potasse
+2,00 × 10⁻² mol/L, phénolphtaléine, V_E = 11,00 mL → 2,20 × 10⁻⁴ mol d'acide
+oléique, M = 282 g/mol, 0,620 % ≤ 0,8 % : vierge extra ; seuils européens
+0,8 % et 2,0 %), kombucha (courbe de pH calculée exactement, tangentes
+parallèles, V_E = 15,0 mL, pKa ≈ 4,8 à la demi-équivalence → acide
+éthanoïque parmi citrique, gluconique, éthanoïque ; 4,50 g/L ; prédominance),
+détartrant à l'acide sulfamique (conductimétrie, loi de Kohlrausch avec
+dilution, droites par 0/7 et 9/16 mL, V_E = 8,0 mL, pureté 97 %), type bac sur
+l'acide formique des apiculteurs (60 %, ρ = 1,14, dilution au 1/500, méthode
+de la dérivée, V_E ≈ 14,9 mL, 60,1 %, incertitude u(c₀) ≈ 0,18 mol/L,
+quotient 0,2 < 2). Vérificateur (5 619 contrôles) : pH exact par
+électroneutralité recalculé point par point, tangentes, dérivée et pic,
+Kohlrausch, chaque formule en \mathrm figée, chaque équation équilibrée
+(atomes et charges), masses molaires = formules brutes, documents et
+solutions S₀/S₁ du type bac. Mutation : texte 1 110 sur 1 110, dessins 90 sur
+90 (`mutation_tt.py`, `mutation_fig_tt.py`). Pièges : le chapitre 434 (cours)
+titre déjà l'acidité d'un lait par la soude 5,00 × 10⁻² mol/L : le premier
+exercice sur le lait Dornic a été remplacé par l'huile d'olive ; l'acide
+lactique (chapitres 432 et 440) a cédé la place à l'acide gluconique dans le
+tableau du kombucha ; « 16,0 » de la FAQ tombait sur M(O) = 16,0 g/mol :
+exemple de la FAQ passé à 17,5 mL. Moteur : un membre qui prolonge un calcul
+littéral (« m_A / m × 100 = … ») n'est plus lu comme « 100 = … ». Lien retour :
+tableau d'avancement (liées + une phrase après le paragraphe des liens).
+
+`exercices-corriges-physique-chimie/deuxieme-loi-de-newton-terminale` (Terminale,
+ordre 17, le 12/12 ; remplace `terminale/deuxieme-loi-de-newton` et
+`terminale/mouvement-dans-un-champ-uniforme`, redirigés par `retraits.mjs` et
+retirés du bloc de `formules-de-mecanique`). Catapultage d'un avion de chasse
+sur un porte-avions (2,00 × 10⁴ kg, poussée 1,50 × 10⁵ N, vitesse relevée
+toutes les 0,25 s → a = 32,0 m/s², F_C = 4,90 × 10⁵ N, sortie à 2,17 s et
+69,3 m/s = 249 km/h > 240 km/h), pénalité au rugby (22,0 m/s à 40,0°, poteaux
+à 40,0 m, barre à 3,00 m : ballon à 5,93 m ; sommet 10,2 m à 24,3 m),
+imprimante à jet d'encre (q = −2,40 × 10⁻¹³ C, 3,00 kV sur 4,00 mm →
+7,50 × 10⁵ V/m, F/P ≈ 153, y_S = 0,270 mm, Y = 0,900 mm, q′ = −1,60 × 10⁻¹³ C
+pour 0,600 mm), type bac sur le plongeon de haut vol (27,0 m, pointage vidéo
+v_x = 2,00 m/s et v_z(0) = 1,50 m/s, pente −9,81 m/s², v₀ = 2,50 m/s à 36,9°,
+entrée à 5,01 m > 3,00 m après 2,50 s, 83,3 km/h contre 81 km/h et 2,55 s
+mesurés, 1,1 × 10³ J dissipés, 5,5 %). Vérificateur (7 996 contrôles) : forces
+depuis leur point d'application à l'échelle de la barre, jamais deux couleurs
+de même teinte dans une figure (sauf la vitesse sur sa trajectoire), paraboles
+recalculées, champ de + vers −, force vers le haut pour q < 0, pointage relu sur
+la figure, pointillés de lecture et arcs d'angle à leur place, formules
+littérales figées, documents du type bac. Mutation : texte 1 449 sur 1 449,
+dessins 150 sur 150 (`mutation_nw.py`, `mutation_fig_nw.py` ; les constantes
+d'échelle n'y sont pas, elles agrandissent tout le dessin sans rien fausser).
+Pièges : 13 formules trop larges sur téléphone (notation scientifique de
+l'exercice 3) coupées en lignes alignées ; virgule ou point rejeté seul en
+début de ligne quand formule + unité remplissent la ligne (contrôle ajouté le
+12/12 à `controle-formules-telephone.mjs`, 390 et 360 px ; remède : formule
+plus courte, 0,0120² au lieu de (1,20 × 10⁻²)², ou calcul centré) ; « ≈ »
+remplacé par « = » quand l'égalité est exacte (5,93 ; 1,1 × 10³) ; « train »
+de la page = train d'atterrissage, pas un contexte repris. Moteur : lignes
+« \\ &= », « \\ &\approx » et « \\ &\quad » lues comme suite du calcul ;
+tolérance des sommes = somme des demi-pas absolus. Lien retour : formules de
+mécanique (liées + une phrase dans la partie VI, ôtée par le vérificateur avant
+la recherche des contextes).
+
+`exercices-corriges-physique-chimie/ph-acides-bases-terminale` (Terminale,
+ordre 18, le 12/12 ; remplace `terminale/transformations-acide-base` et
+`terminale/force-des-acides-et-des-bases`, redirigés par `retraits.mjs`).
+Chaulage d'un lac suédois (3,0 × 10⁶ m³, pH 4,70 → 6,20 : 2,0 × 10⁻⁵ et
+6,3 × 10⁻⁷ mol/L, division par 32, [HO⁻] = 1,6 × 10⁻⁸ mol/L, 2,9 t de
+calcaire au minimum), acide propanoïque E280 du pain de mie (c = 1,00 × 10⁻²
+mol/L, pH 3,44 contre 2,00 pour HCl : τ = 3,6 %, K_A = 1,37 × 10⁻⁵, pK_A =
+4,86 contre 4,87 dans les tables, dilution par 10 → τ′ = 11 %, pH + 0,52 contre
++ 1,00), acide urique et pH de l'urine (pK_A = 5,5 à 37 °C, 76 % de AH à pH
+5,0, 9,1 % à pH 6,5, plage 6,5 à 7,0), type bac sur le bain des bretzels (soude
+à 4,0 % : 1,04 mol/L, pH 14,0 ; carbonate 0,50 mol/L à pH 12,0 : τ = 2,0 %,
+base faible ; bicarbonate à pH 8,3 ; HO⁻ multiplié par 5 000 par le chauffage).
+Vérificateur (4 071 contrôles) : pH recalculés depuis les pK_A (3,44 ; 3,96 ;
+12,0 ; (6,35 + 10,33)/2 = 8,3), masse volumique de la soude relue, axes de pH,
+longueurs des barres, courbe de distribution point par point (101 points),
+frontières de prédominance, axe logarithmique, équations équilibrées (y compris
+celle coupée sur deux lignes), couples séparés d'un seul H⁺, contextes comparés
+aux chapitres 432, 434, 438, 440, 458, 500 et 505. Mutation : texte 1 478 sur
+1 478, dessins 82 sur 82 (`mutation_ph.py`, `mutation_fig_ph.py`). Moteur de
+calcul étendu : log décimal (« \log », « log ») calculé en Decimal, puissances
+de 10 à exposant calculé (exactes si entières, 60 chiffres sinon), « n % » lu
+comme n × 10⁻², m³ et t et °C comme unités, \mathrm{pH}, \mathrm{p}K_A, τ et
+_{\max} normalisés ; tolérance 1e-40 relative sur les « = ». Piège MathJax :
+un « [ » en début de ligne dans un bloc aligned est pris pour un argument
+optionnel et disparaît ; l'écrire `{[\mathrm{H_3O^+}]_f}` (le vérificateur le
+teste désormais ; la même faute corrigée dans `electrochimie-corrosion`,
+ligne 303). Lien retour : titrage (liées + une phrase après le paragraphe des
+liens, vérificateur du titrage régénéré : 5 681 contrôles).
+
+`exercices-corriges-physique-chimie/cinetique-chimique-terminale` (Terminale,
+ordre 19, le 12/12 ; remplace `terminale/cinetique-chimique` et
+`terminale/mecanismes-reactionnels`, redirigés par `retraits.mjs`, le premier
+ôté de la liste de `quantite-de-matiere-concentration`). Bâton lumineux (bains
+à 0, 20 et 40 °C, [E]₀ = 60 mmol/L, t½ = 270, 90 et 30 min, tangentes à 130 et
+43 min : v = 0,46 et 1,4 mmol·L⁻¹·min⁻¹, éclairage utile 3 t½ = 270 et 90 min),
+bétanine E162 de la betterave à 80 °C (A = 6,0 × 10⁴ [B] à 535 nm, [B]₀ =
+2,0 × 10⁻⁵ mol/L, tangentes : v₀ = 8,0 × 10⁻⁷ et v₂₀ = 3,6 × 10⁻⁷
+mol·L⁻¹·min⁻¹, k = 0,040 min⁻¹, t½ ≈ 17 min, 80 % gardés en 5,6 min),
+anhydrase carbonique (k = 0,10 s⁻¹ sans enzyme : t½ ≈ 6,9 s, 9,5 % transformés
+pendant la traversée d'un capillaire en 1,0 s ; × 1,0 × 10⁴ avec l'enzyme :
+t′½ ≈ 6,9 × 10⁻⁴ s, 99 % en 4,6 × 10⁻³ s ; mécanisme en trois actes, flèches
+courbes de l'acte 1), type bac sur le sucre inverti des pâtissiers (Wilhelmy
+1850, [S]₀ = 0,800 mol/L, t½ = 40, 14 et 5,0 min à 60, 70 et 80 °C, k ≈ 1,73 ×
+10⁻² min⁻¹ gardée sans arrondi, v₀ ≈ 1,39 × 10⁻² et v₄₀ ≈ 6,93 × 10⁻³
+mol·L⁻¹·min⁻¹, 90 % en 3,32 t½ : 133, 46,5 et 16,6 min, d'où 70 °C ; H⁺
+catalyseur, quatre actes). Vérificateur (5 805 contrôles) : ln et e^(−kt) à 60
+chiffres, unités min, s, ms, h, nm, mmol/L et vitesses composées, tableaux de
+mesures conformes à la loi d'ordre 1, énergies d'activation tirées des t½
+(bâton : 30 à 50 kJ/mol ; inversion du saccharose : 95 à 115), courbes
+recalculées point par point, tangentes (elles coupent l'axe des temps 1/k plus
+loin), pointillés de lecture, axe logarithmique, cycle du catalyseur dans le
+sens des actes, schémas de Lewis (liaisons, doublets non liants, charges) et
+flèches courbes d'un doublet vers le site accepteur, équations et actes
+équilibrés (somme des actes = équation, catalyseur et intermédiaires),
+contextes comparés aux chapitres 433 et 435 à 438. Mutation : texte 1 381 sur
+1 381, dessins 135 sur 135 (`mutation_ck.py`, `mutation_fig_ck.py`) ; les titres
+des questions corrigées sont désormais figés (« acte 1 », « ordre 1 »
+échappaient). Pièges : équation-bilan trop large dans un encadré à 360 px,
+coupée en deux lignes alignées (`&\mathrm{A} \\ &\longrightarrow \mathrm{B}`,
+relue par le vérificateur comme une seule équation) ; listes d'actes sans « ; »
+final (le point-virgule dépassait à 360 px) ; calcul « 40 − 0 = 80 − 40 = 120 −
+80 = 40 min » plus large que l'encadré, raccourci. Lien retour : pH (liées + une
+phrase, vérificateur du pH régénéré).
+
+`exercices-corriges-physique-chimie/decroissance-radioactive-terminale`
+(Terminale, ordre 20, le 12/12 ; remplace `terminale/decroissance-radioactive`,
+redirigé par `retraits.mjs`). Détecteur de fumée à l'américium 241 (α → Np 237,
+A₀ = 37 kBq, t½ = 432 ans : λ ≈ 1,60 × 10⁻³ an⁻¹ = 5,08 × 10⁻¹¹ s⁻¹, 36 kBq
+après 10 ans, − 1,6 % seulement ; 7,3 × 10¹⁴ noyaux, 0,29 µg), potassium 40
+d'une banane (0,42 g de K, 0,0117 %, β⁻ → Ca 40 dans le diagramme (N, Z),
+7,6 × 10¹⁷ noyaux, λ ≈ 1,76 × 10⁻¹⁷ s⁻¹, A ≈ 13 Bq ; corps de 70 kg à 140 g
+de K : 4,4 × 10³ Bq, environ 333 bananes), âge d'Ötzi (rapport ¹⁴C/C de 1,20 ×
+10⁻¹² chez le vivant, 6,32 × 10⁻¹³ mesuré : 0,232 Bq/g, 835 désintégrations
+par heure, 8 par heure pour 10 mg d'où le comptage des noyaux par spectrométrie
+de masse ; N/N₀ ≈ 0,527, lecture 5 300 ans, calcul 5,27 × 10³ ans, mort vers
+3 300 av. J.-C.), type bac sur les sangliers de Bavière (césium 137 de
+Tchernobyl, β⁻ puis γ du baryum 137 excité, λ ≈ 2,30 × 10⁻² an⁻¹, 39,8 %
+restant en 2026, 2 400 Bq/kg pour 600 autorisés : 2 t½ = 60,2 ans, vente vers
+2086 ; 3,29 × 10¹² noyaux, 7,5 × 10⁻¹⁰ g par kilogramme ; paradoxe du
+sanglier : le césium descend vers la truffe du cerf). Vérificateur (4 996
+contrôles) : équations de désintégration (A et Z conservés, Z réels, liste
+figée), λ, activités, nombres de noyaux et âges recalculés, ordres de grandeur
+du texte (« cent fois », « milliardième »…), chambre d'ionisation (plaques et
+signes, pile reliée à la plaque +, ampèremètre en série, sens des ions),
+diagramme (N, Z) (A = N + Z, seul le potassium 40 radioactif, flèche β⁻ en
+diagonale), grille de 333 carrés, courbes point par point, pointillés de
+lecture, niveaux d'énergie Cs > Ba* > Ba (flèche γ ondulée), coupe du sol
+(densité de césium décroissante avec la profondeur), droite de la limite de
+vente, une couleur par exercice ; contextes comparés aux chapitres 435 à 438,
+456 et 507. Moteur de calcul étendu : produit implicite en tête de chaîne
+(« λN », « λt »), an⁻¹, h⁻¹, s⁻¹, mol⁻¹, Bq/kg et µg ; « , soit » est lu
+comme « = » (« 137, soit m ≈ … » faisait « 137 = m » : écrire « d'une masse »).
+Mutation : texte 1 262 sur 1 262, dessins 127 sur 127 (`mutation_rad.py`,
+`mutation_fig_rad.py`, liste dans `mut_fig_rad_liste.py` ; une chaîne brute
+`r"…\n"` ne contient pas de retour à la ligne). Lien retour : cinétique
+chimique (liées + une phrase, vérificateur régénéré : 5 828 contrôles).
+
+`exercices-corriges-physique-chimie/circuit-rc-condensateur-terminale`
+(Terminale, ordre 21, le 12/12 ; remplace `terminale/circuit-rc-et-capteurs-capacitifs`,
+redirigé par `retraits.mjs`, chapitre qui figurait aussi sur la page des lois de
+l'électricité). Sonde capacitive d'une jardinière (charge à I = 5,0 µA jusqu'à
+2,5 V : terre sèche 50 pF en 25 µs, terre arrosée 250 pF en 125 µs, aujourd'hui
+Δt = 80 µs donc 160 pF, seuil d'arrosage 100 pF ; q = 1,25 × 10⁻¹⁰ C ;
+permittivités 5, 16 et 80 ε₀ pour une sonde de 10 pF dans l'air),
+essuie-glace intermittent (E = 12 V, C = 100 µF, R = 39 kΩ réglable de 18 à
+180 kΩ : τ = 3,9 s, 63 % de E = 7,6 V, seuil 8,0 V atteint à τ ln 3 ≈ 4,3 s,
+pause de 2,0 à 19,8 s, 10 s pour R ≈ 91 kΩ), feu arrière de vélo alimenté par
+un condensateur de 1,0 F (U₀ = 5,0 V, τ = 270 s par la tangente, R = 270 Ω,
+i(0) ≈ −18,5 mA, visible tant que u ≥ 2,0 V : 247 s), type bac sur la mémoire
+vive (cellule de 20 fF sous 1,2 V : 2,4 × 10⁻¹⁴ C, 1,5 × 10⁵ électrons ;
+écriture τ = 0,10 ns, 5τ = 0,50 ns ; fuites R_f = 6,0 × 10¹² Ω, τ_f = 0,12 s,
+seuil de lecture 0,60 V atteint à 83 ms, rafraîchie toutes les 64 ms à
+0,70 V ; à 95 °C τ_f = 60 ms, 42 ms, d'où 32 ms). Vérificateur (5 145
+contrôles) : circuits relus fil par fil (générateur, pôle + en haut,
+résistance réglable, armatures, déclencheur en dérivation, transistor ouvert,
+masse), sens du courant et des flèches de tension (convention générateur pour
+E, récepteur pour u et u_R, u + u_R = 0 à la décharge), lignes de champ de la
+piste + vers la piste −, courbes de charge et de décharge point par point,
+tangentes à l'origine jusqu'à (τ, E) et (τ, 0), seuils, intensité négative
+sous l'axe des temps placé en haut, échelles des capacités et des
+permittivités ; contextes comparés aux chapitres 457 et 491. Moteur de calcul
+adapté à l'électricité : dimensions charge, capacité et résistance, unités du
+fF au F et du Ω au MΩ, u(0), i(t) et Δt lus comme des grandeurs, produit
+implicite devant l'exponentielle (« E e^(−t/τ) »). Piège : une expression
+régulière à accolades facultatives (`\varepsilon_\{?0\}?`) avalait
+l'accolade fermante de `\dfrac{…}{\varepsilon_0}` : écrire `(?:\{0\}|0)`.
+Mutation : texte 954 sur 954, dessins 171 sur 171 (`mutation_rc.py`,
+`mutation_fig_rc.py`, liste dans `mut_fig_rc_liste.py`). Liens retour : lois
+de l'électricité et décroissance radioactive (liées + une phrase, vérificateur
+de la décroissance régénéré : 5 038 contrôles).
+
+`exercices-corriges-physique-chimie/loi-de-beer-lambert-premiere`
+(Première, ordre 22, le 12/12 ; remplace `premiere/absorbance-et-dosage-par-etalonnage`,
+retiré de la page `quantite-de-matiere-concentration` dans `retraits.mjs` et
+redirigé). Bonbons bleus à la spiruline (λmax = 620 nm, solution bleu-cyan,
+complémentaire de l'orange ; bonbon vert = curcumine + spiruline, les deux tiers
+de la spiruline d'un bonbon bleu, mesure à 620 nm où la curcumine n'absorbe
+pas), vitamine B2 d'une ampoule buvable (0,14 g/L, A ≈ 4,54 > 2 sans dilution,
+dilution 20 fois à la pipette de 5,00 mL et à la fiole de 100,0 mL :
+A ≈ 0,23 ; 1,39 mg pour 1,4 mg annoncés, écart 0,7 %), nitrites d'un bassin
+aux carpes koï (gamme étalon par dilution 5 fois, k ≈ 0,76 L/mg, 0,35 mg/L
+au-dessus du seuil de 0,30 mg/L, 0,21 mg/L après renouvellement de l'eau),
+type bac sur le chlore d'une piscine (réactif DPD, λmax = 515 nm,
+k = 0,280 L/mg de 0 à 2,50 mg/L ; chlore libre 0,85 mg/L conforme, chlore
+combiné 0,70 mg/L au-dessus des 0,6 mg/L). Vérificateur (4 827 contrôles) :
+spectres point par point et lectures, cercle chromatique (teinte de chaque
+couleur à son angle, paires complémentaires, flèche par le centre), couleur
+de chaque solution = complémentaire de la lumière absorbée (teintes relues
+avec `colorsys`), spectrophotomètre (faisceau de la couleur choisie distinct
+des rayons de la lampe, cuve, ℓ), verrerie de la dilution (épaule < jauge <
+haut de la fiole, jauge de la pipette au-dessus du renflement, pointe dans le
+bécher), droites d'étalonnage avec croix, seuils, barres à l'échelle ;
+contextes comparés aux chapitres 479, 433 et 496. Moteur de calcul : produit
+implicite de plusieurs grandeurs nommées (« ε ℓ c », plus seulement « k c ») ;
+« fois » compte comme une unité (« diluée 5 fois »). Pièges : le tableau des
+étalons de l'exercice 3 était pris pour le tableau des exercices (lire
+seulement ce dernier pour niveaux et thèmes) ; « technicienne » et
+« laboratoire de contrôle » sont des contextes des pages réfraction et
+titrage ; l'exemple du permanganate est celui du chapitre 479 (FAQ refaite).
+Téléphone : erreurs fréquentes et calcul de n de l'exercice 2 sur deux ou
+trois lignes alignées ; sur `quantite-de-matiere-concentration`, deux calculs
+anciens trop larges (masse d'une molécule d'eau, n₀ du dosage au
+permanganate) centrés sur deux lignes. Mutation : texte 885 sur 885, dessins
+116 sur 116 (`mutation_bl.py`, `mutation_fig_bl.py`, liste dans
+`mut_fig_bl_liste.py`). Liens retour : quantité de matière et concentration,
+et dilution (liées + une phrase, vérificateur de la dilution passé à trois
+liens : 4 845 contrôles).
+
+`exercices-corriges-physique-chimie/oxydoreduction-premiere`
+(Première, ordre 23, le 12/12 ; remplace `premiere/reactions-d-oxydoreduction`,
+retiré de la page `electrochimie-corrosion` dans `retraits.mjs` et redirigé).
+Argenterie noircie nettoyée sur une feuille d'aluminium dans l'eau chaude
+(3 Ag₂S + 2 Al → 6 Ag + 2 Al³⁺ + 3 S²⁻, 6 électrons par le contact ; 12,4 mg
+de sulfure : 0,90 mg d'aluminium, 10,8 mg d'argent reformé), eau-forte du
+graveur (cuivre et acide nitrique, NO incolore qui roussit à l'air ; traits de
+4,20 cm² sur 0,150 mm : 0,564 g de cuivre, 0,142 L de NO, hotte), dichlore de
+Scheele (MnO₂ + 4 H⁺ + 2 Cl⁻ ; 2,61 g de MnO₂ et 25,0 mL d'acide à 10,0 mol/L :
+MnO₂ limitant, 0,720 L de dichlore, état final), type bac sur l'iode du sel de
+table (iodate + iodure en excès → 3 I₂, titrage par le thiosulfate à
+5,00 × 10⁻³ mol/L, V_E = 13,6 mL : 28,8 mg/kg, conforme aux 20 à 40 mg/kg de
+l'OMS). Vérificateur (5 745 contrôles, 41 équations chimiques relues) :
+conservation des éléments et de la charge atome par atome, électrons égalisés
+par le PPCM, équations fausses des erreurs fréquentes bien fausses, données
+réelles (masses molaires, ρ du cuivre, dichlore plus dense que l'air) ; dessins
+relus en chimiste : cuillère posée sur la feuille qui tapisse le fond, chemin
+des électrons par le point de contact, bulles qui grossissent en montant et
+restent sous la surface, appareil de Scheele (ampoule dont la tige plonge dans
+le ballon posé sur un valet, tube jusqu'au fond du flacon, gaz plus dense en
+bas, air chassé par le haut), plaque de cuivre posée au fond de la cuve,
+erlenmeyer posé sur l'agitateur avec le barreau dans le liquide, pointe de la
+burette juste au-dessus du col, ordre des couleurs du titrage, jauge de l'OMS ;
+contextes comparés aux chapitres 480, 481, 482, 433 et 439. Pièges : « soit »
+est lu comme une égalité et « soit environ » comme ≈ (reformuler quand les deux
+côtés n'ont pas la même unité) ; `physique-chimie/ions-courants/generer.py`
+était en retard sur sa page (une liée ajoutée à la main par une autre session) :
+le lancer écrasait la page, donc mettre le générateur à jour d'abord ; le
+vérificateur de `tableau-d-avancement-premiere` interdit « thiosulfate » et
+« Zn + 2 » dans les pages qu'il lie, donc pas de lien retour depuis cette page.
+Téléphone : demi-équations suivies de « : » et deux erreurs fréquentes mises en
+bloc centré ; trois blocs encore rétrécis (88 à 89 %) écrits sur plusieurs
+lignes alignées. Mutation : texte 1 152 sur 1 152, dessins 93 sur 93
+(`mutation_ox.py`, `mutation_fig_ox.py`, liste dans `mut_fig_ox_liste.py`).
+Liens retour : ions courants (générateur et page, liées + une phrase sur les
+couleurs) et électrochimie-corrosion (liées + une phrase, 67 contrôles).
+
+`exercices-corriges-physique-chimie/ondes-mecaniques-premiere`
+(Première, ordre 24, le 12/12 ; remplace `premiere/ondes-mecaniques`, redirigé
+dans `retraits.mjs`). Ressort-jouet étendu de la main au pied d'une table
+(onde longitudinale ou transversale selon le geste ; zone serrée filmée en
+x₁ = 1,25 m à 0,45 s et en x₂ = 3,05 m à 1,05 s : v = 3,0 m/s ; ruban à 3,90 m :
+retard 1,30 s), camions vibreurs de prospection géothermique (géophones à
+300 m ; 5 périodes en 0,200 s : 25 Hz, son audible ; retard 0,600 s : 500 m/s ;
+λ = 20 m dans le sol, 13,6 m dans l'air), piscine à vagues (T = 4,0 s,
+λ = 12 m, 3,0 m/s, 15 s jusqu'à la plage à 45 m ; nageurs en opposition à
+6,0 m, en phase à 24 m), type bac sur l'anémomètre à ultrasons (salve à
+40 kHz ; 20,0 cm parcourus en 571,4 et 606,1 µs : c = 340 m/s, vent de
+10 m/s ; une seule durée et c supposée à 346 m/s donnerait 4 m/s).
+Vérificateur (3 560 contrôles) : chaque spire du ressort recalculée (geste
+A sin²(π u / D), retard x / v) et comparée au dessin, zones serrée et étirée
+mesurées sur les écarts entre spires, bosse transversale, ruban immobile,
+déplacé puis revenu, courbes point par point, crêtes, creux et nageurs sur la
+surface, échelle logarithmique des fréquences (bornes 20 Hz et 20 kHz, zones à
+leur place), sens de chaque flèche, cotes ; contextes comparés aux chapitres
+494, 497, 511, 515, 531, 546 et 452 (le capteur de recul à 40 kHz du 494 est un
+autre contexte). Pièges : le centre de la zone serrée vu sur l'image est la
+spire de repos v (t − D/4) poussée de A/2 (5 cm) : les positions annoncées
+(1,20 et 3,00 m) ont été passées à 1,25 et 3,05 m, la célérité ne change pas ;
+une graduation du temps tous les 0,040 s donnait la période de l'énoncé :
+axe gradué tous les 0,050 s ; « 1 Hz = 1 s⁻¹ » de la page des unités est
+écrit avec des espaces insécables (le contrôle des liens doit les reprendre).
+Téléphone : d = x₂ − x₁ et Δt = t₂ − t₁ calculés en blocs centrés, λ_air en
+deux temps (relation dans la phrase, calcul centré). Mutation : texte 630 sur
+630, dessins 95 sur 95 (`mutation_om.py`, `mutation_fig_om.py`, liste dans
+`mut_fig_om_liste.py`). Liens retour : formules de physique-chimie du brevet
+(liées + une phrase à la fin de la partie sur les sons) ; les vérificateurs
+des cinq pages qui la lisent repassés.
+
+`exercices-corriges-physique-chimie/energie-mecanique-premiere`
+(Première, ordre 25, le 12/12 ; remplace `premiere/energie-potentielle-et-energie-mecanique`,
+redirigé dans `retraits.mjs` et retiré de `formulaire-mecanique-prepa`, qui garde
+`premiere/travail-et-energie-cinetique`). Cycliste montant du village V (715 m)
+au col du Tourmalet (2 115 m), 75 kg, 1 h 40 min : E_pp avec deux origines
+(mer, village), ΔE_pp ≈ 1,03 × 10⁶ J dans les deux cas, travail du poids
+résistant, puissance au moins 172 W (même vitesse au départ et à l'arrivée) ;
+balle de jonglage de 120 g lancée à 1,00 m (courbes a, b, c à identifier,
+E_m ≈ 2,7 J constante, E_c(0) = 1,5 J : v₀ = 5,0 m/s, z_max ≈ 2,3 m,
+rattrapée à 0,80 m : 5,4 m/s) ; descente en bouée sur une piste de neige damée
+(pente de 60,0 m pour 12,0 m de dénivelé, radar 9,0 m/s au lieu de 15,3 m/s,
+3,09 × 10³ J dissipés, tapis de 20,0 m : f = 81 N) ; type bac sur le
+trébuchet (contrepoids de 2,00 t descendu de 4,00 m : 7,85 × 10⁴ J ; boulet de
+20,0 kg lâché à 12,0 m à 40,0 m/s et 45° : rendement 23 %, sommet 52,8 m,
+v_I ≈ 42,8 m/s). Vérificateur (3 956 contrôles) : courbes d'énergie recalculées
+point par point à partir de m, z₀, v₀ et g (E_c + E_pp = E_m à chaque
+instant), chaque lettre contre sa courbe, route et axes des altitudes à
+l'échelle (second axe partant du village), piste à l'échelle (la pente mesure
+bien 60,0 m sur le dessin), forces de la bouée depuis leur point
+d'application (poids en G, réaction et frottement au contact, R = P),
+trébuchet (bras de même longueur avant et au lâcher autour de l'axe, centre
+du contrepoids sous le côté court et 4,00 m plus bas, boulet posé au sol au
+bout de la même fronde tendue), trajectoire parabolique dont le sommet est
+l'altitude trouvée par l'énergie, v_I tangente à la trajectoire, toutes les
+vitesses à la même échelle, barres d'énergie empilées jusqu'au niveau de E_m.
+Contextes comparés aux chapitres 490, 492, 493, 508 à 510, 444 à 447, 526,
+527, 542 et 558 (le randonneur qui monte à un col du 493 est un autre
+contexte). Pièges : « 2\,g\,h » était lu comme 2 grammes (le moteur écrit
+maintenant 2 × g) ; une barre d'énergie cinétique hors d'échelle et une flèche
+vitesse qui finissait sur la balle, retirées ; le lien vers la page de
+Terminale ne cite pas son plongeon (son vérificateur refuse ce contexte ailleurs). Téléphone : 8 calculs centrés passés
+sur deux ou trois lignes alignées, 2 sommes écrites en deux temps (« avec
+ΔE_c = 0, donc … »), un point seul en début de ligne à 360 px évité (« m/s
+mais, pour… »). Mutation : texte 894 sur 894, dessins 93 sur 93
+(`mutation_em.py`, `mutation_fig_em.py`, liste dans `mut_fig_em_liste.py`).
+Lien retour : énergie cinétique (3e), liées + une phrase « Au lycée… » à la fin
+du paragraphe des liens (son vérificateur : quatre liens, 0 erreur).
+
+**Formules qui débordent (contrôle ajouté le 12/12).**
+`controle-formules-telephone.mjs` signale aussi, à 390 et 360 px, toute formule
+du texte qui, avec l'unité ou la ponctuation que le générateur lui colle (espace
+insécable, donc pas de passage à la ligne), sort de plus de 4 px du bord
+intérieur de son bloc. Remède : calcul centré sur sa ligne (sur deux lignes
+alignées s'il est encore trop large), ou phrase qui continue par un mot (« …
+en oubliant l'eau » au lieu de « … : »). Corrigé le 12/12 dans
+`electrochimie-corrosion` (5 calculs centrés, 15 à 20 px de trop),
+`ph-acides-bases-terminale` (erreur fréquente de l'exercice 2, 6 px) et
+`deuxieme-loi-de-newton-terminale` (v_z à la ligne de but, 31 px ;
+discriminant, 6 px) ; vérificateurs régénérés.
+
 **Fins de ligne : LF.** Les fichiers du dépôt sont en LF (`git ls-files --eol`
 → `i/lf w/lf`). Python sous Windows écrit en CRLF avec `write_text` : écrire
 avec `write_bytes(t.encode("utf-8"))`, puis contrôler qu'aucun `.md` ou `.py`
@@ -913,9 +1643,10 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
    « type bac » au lycée, « synthèse » avant la 3e). Plus, on donne trop
    gratuitement (l'abonnement en souffre). `[ABONNEMENT]` après l'exercice 2,
    `[OUTIL]` après le 3 quand la page a un outil.
-   Pour l'instant : **maths seulement**, sur tous les thèmes les plus
-   recherchés ; la physique-chimie et l'onglet « Calculateurs » viendront
-   ensuite (décision du 08/12).
+   Depuis le 11/12 : **plus de maths** ; la physique-chimie, une page après
+   l'autre, dans sa rubrique `exercices-corriges-physique-chimie/` (décision
+   du 11/12, qui remplace celle du 08/12). L'onglet « Calculateurs » viendra
+   plus tard.
 3. **Chaque exercice** : `## Exercice k : titre {Niveau}`, une ligne en
    italique (notion · niveau de difficulté · durée), l'énoncé, puis la
    correction entre `[CORRECTION]` et `[FIN_CORRECTION]`. Chaque question :
@@ -1054,6 +1785,22 @@ Règles données par le propriétaire (à respecter sans lui redemander) :
   sont longs, passer à **2 colonnes**, qui s'empilent sur téléphone.
 - Ne jamais mettre tout un texte dans une seule formule `$…$` : elle ne se coupe
   pas et déborde.
+- Le générateur colle à la formule l'unité ou la ponctuation qui la suit
+  (espace insécable) : « formule + m/s » ne se coupe pas non plus. Contrôle :
+  `node scripts/ressources/controle-formules-telephone.mjs <adresse>` (formules
+  rétrécies, tableaux, ponctuation seule en début de ligne et, depuis le 12/12,
+  formules qui sortent de plus de 4 px de leur bloc, à 390 et 360 px). À
+  reprendre : relevé du 12/12 sur les pages de maths d'exercices corrigés,
+  18 pages avec des calculs qui dépassent (jusqu'à 37 px) ou une ponctuation
+  seule en début de ligne : calcul-litteral-4e, calcul-litteral-5e,
+  equations-4e, equations-de-droites-seconde, equations-differentielles-terminale,
+  exponentielle-premiere, fonctions-seconde, fractions-6e,
+  geometrie-espace-terminale, integrales-terminale, nombres-decimaux-6e,
+  nombres-relatifs-5e, perimetres-aires-6e, probabilites-conditionnelles-premiere,
+  produit-scalaire-premiere, suites-premiere, trigonometrie-premiere, volumes-3e
+  (remède : calcul centré, au besoin sur deux lignes alignées ; mettre à jour
+  le vérificateur de la page s'il fige la phrase). Les pages de
+  physique-chimie sont toutes propres.
 - Figures : **900 px de large au plus** (1 100 px est refusé). Pas de longue
   légende dans une figure : des numéros dans la figure, et le texte dans la page.
 - Contrôle : captures à 390, 820 et 1 440 px, **0 débordement**, décalage
@@ -1127,9 +1874,9 @@ Maillage interne (les liens qui font monter une page) :
   méthode, bloc « S’entraîner : exercices corrigés » ; sur une page d'exercices,
   bloc « Revoir les formules et les méthodes » (4 cartes au plus, sans répéter
   « À voir aussi ») ;
-- l'accueil des ressources : bloc « Exercices de maths corrigés » par classe (sous
-  la recherche) et carte « Exercices corrigés de maths » en tête de « Toutes les
-  ressources gratuites » (`RUBRIQUES_ACCUEIL`) ;
+- l'accueil des ressources : grandes cartes « Toutes les rubriques »
+  (`RUBRIQUES_ACCUEIL`), puces « Choisir sa classe » (maths et physique-chimie)
+  et volets « Tous les exercices corrigés, thème par thème » (voir § 13) ;
 - en bas des articles du blog : les exercices corrigés des classes de l'article
   (outils du primaire pour un article de l'école primaire) ;
 - la rubrique ;
@@ -1237,7 +1984,7 @@ sympy et compare le calculateur à sympy sur 2 007 divisions. Il renvoie vers
 complexes, second degré, factorisation et division euclidienne.
 
 **Préparé localement le 07/12/2026, à valider avant publication :** page
-`physique-chimie/electrochimie-corrosion-exercices-corriges` (niveau Supérieur :
+`exercices-corriges-physique-chimie/electrochimie-corrosion` (déplacée le 11/12 ; niveau Supérieur :
 BUT, BTS, prépa, licence). 8 exercices originaux corrigés (Nernst et électrodes
 de référence, pile cuivre-argent, règle du gamma et K°, diagramme E-pH du nickel,
 acier galvanisé et loi de Faraday, diagramme d'Evans et inhibiteur, anodes
@@ -1315,3 +2062,58 @@ corrigées). Le plan des ressources passe de 1 246 à 120 pages, plus 29 pour le
 3. Primaire : **problèmes** classés par type (CP au CE2), la **monnaie**.
 4. Physique-chimie : couples acide-base (pKa) et indicateurs colorés, ondes,
    optique (réfraction, lentilles), thermodynamique, mécanique de prépa.
+
+## 13. Accueil des ressources (refait le 11/12/2026)
+
+Demande du propriétaire : une page d'accueil « pas trop dense », qui fasse
+professionnelle, mieux faite pour Google et les IA, avec l'essentiel en haut.
+Code : `donneesAccueil` (`formulaires.mjs`), `pageAccueil` (`pages.mjs`),
+`faqAccueil`, `jsonldAccueil`, `markdownAccueil`, `llmsTxt` (`seo.mjs`),
+bloc « Accueil des ressources » de `ressources.css` (classes `ra-`).
+
+Ce qui a été fait :
+- **Haut de page** : un seul H1 calculé (« Ressources gratuites de maths et de
+  physique-chimie »), un chapeau court et citable, la recherche, trois atouts
+  (`ATOUTS_ACCUEIL` de `pages.mjs` : gratuit et sans inscription, corrigés pas à
+  pas, programmes officiels) et la date de mise à jour (la plus récente des pages).
+- **Toutes les rubriques** : grandes cartes pour les rubriques principales
+  (exercices de maths, exercices de physique-chimie, formulaires, tables,
+  méthodes et calculateurs, physique-chimie), petites cartes « Aussi en accès
+  libre » pour les autres. Le choix est la 4e valeur (`principale`) de
+  `RUBRIQUES_ACCUEIL`.
+- **Choisir sa classe** : une ligne par matière, classes regroupées par cycle ;
+  chaque puce ouvre la liste filtrée (`?classe=…`), la maternelle ses sections.
+- **Tous les exercices corrigés, thème par thème** : un volet fermé
+  (`<details>`) par classe et par matière. Les liens sont dans le HTML (lus par
+  les robots) sans charger l'écran.
+- Puis encart cours particuliers, « Les plus recherchées » (`ACCES_RAPIDE`),
+  `appelsAction` et la FAQ.
+- **Référencement** : title de 65 caractères au plus, description de 140 à 160
+  caractères (`donneesAccueil` s'arrête sinon), JSON-LD CollectionPage avec la
+  liste des rubriques (ItemList), FAQPage, BreadcrumbList ; version Markdown
+  `/ressources-gratuites/index.md` et `llms.txt` écrits avec les mêmes données.
+
+Règles pour garder la page légère :
+1. **Aucun nombre ni liste écrits à la main** : comptes, classes, étendues
+   (« du CE1 à la Terminale ») et date viennent de `donneesAccueil(pages)` ou de
+   `vitrineContent.js`. Une nouvelle page d'exercices (maths ou physique-chimie)
+   apparaît seule : puce de classe, volet, compte, JSON-LD, index.md, llms.txt.
+2. **Nouvelle rubrique** : l'ajouter à `RUBRIQUES_ACCUEIL` en petite carte
+   (`principale` à `false`), sauf décision du propriétaire ; 6 grandes cartes au plus.
+3. **Pas de liste de thèmes ouverte** : le détail reste dans les volets fermés
+   et sur les pages de rubrique (liens « Tout voir »).
+4. **Un seul H1** ; H2 pour les sections, H3 pour les cartes et les colonnes.
+5. **FAQ** : une question s'ajoute dans `faqAccueil` et nulle part ailleurs ;
+   la page et le JSON-LD la reprennent ensemble (jamais de texte différent).
+6. **Styles** : classes `ra-` propres à l'accueil ; ne pas modifier les classes
+   communes `rg-` pour l'accueil. Sur téléphone (640 px et moins), le texte des
+   cartes est masqué : le titre et le compte doivent suffire.
+7. **Contrôles** après chaque modification : captures à 360, 390 et 1 440 px
+   (aucun débordement), un seul H1, JSON-LD valide, FAQ affichée = FAQ du
+   JSON-LD, liens du contenu finissant par « / ».
+
+Bon à savoir : l'en-tête, le pied de page et les appels communs écrivent
+`/tarifs`, `/cours-particuliers`… sans « / » ; à la construction,
+`scripts/vitrine/prerendu.mjs` (`liensAvecBarre`) ajoute le « / » final dans
+toutes les pages de `dist`. En local (`.ressources-local`), c'est normal de les
+voir sans « / ».

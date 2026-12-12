@@ -82,9 +82,11 @@
     "formulaires/exponentielle-logarithme",
     "formulaires/derivees",
     "formulaires/limites",
+    "exercices-corriges/exponentielle-premiere",
     "exercices-corriges/logarithme-terminale",
     "exercices-corriges/limites-terminale",
-    "exercices-corriges/integrales-terminale"
+    "exercices-corriges/integrales-terminale",
+    "exercices-corriges/equations-differentielles-terminale"
   ],
   "chapitresLies": [
     "terminale/fonction-exponentielle",
@@ -141,7 +143,7 @@
 - **Tangente** au point d’abscisse $a$ : $y = f'(a)(x - a) + f(a)$.
 :::
 
-Toutes les formules sont rassemblées dans le [formulaire exponentielle et logarithme](/ressources-gratuites/formulaires/exponentielle-logarithme/), le [formulaire des dérivées](/ressources-gratuites/formulaires/derivees/) et le [formulaire des limites](/ressources-gratuites/formulaires/limites/). Pour le logarithme, voir les [exercices corrigés sur la fonction logarithme népérien](/ressources-gratuites/exercices-corriges/logarithme-terminale/) ; pour les formes indéterminées et les asymptotes, les [exercices corrigés sur les limites de fonctions](/ressources-gratuites/exercices-corriges/limites-terminale/) ; pour les primitives et les aires, les [exercices corrigés sur les intégrales](/ressources-gratuites/exercices-corriges/integrales-terminale/).
+Pour revoir les bases de Première (propriétés algébriques, équations, dérivée d’un produit, lien avec les suites géométriques), voir les [exercices corrigés sur l’exponentielle en Première](/ressources-gratuites/exercices-corriges/exponentielle-premiere/). Toutes les formules sont rassemblées dans le [formulaire exponentielle et logarithme](/ressources-gratuites/formulaires/exponentielle-logarithme/), le [formulaire des dérivées](/ressources-gratuites/formulaires/derivees/) et le [formulaire des limites](/ressources-gratuites/formulaires/limites/). Pour le logarithme, voir les [exercices corrigés sur la fonction logarithme népérien](/ressources-gratuites/exercices-corriges/logarithme-terminale/) ; pour les formes indéterminées et les asymptotes, les [exercices corrigés sur les limites de fonctions](/ressources-gratuites/exercices-corriges/limites-terminale/) ; pour les primitives et les aires, les [exercices corrigés sur les intégrales](/ressources-gratuites/exercices-corriges/integrales-terminale/). Pour les équations différentielles, dont les solutions s’écrivent avec l’exponentielle, voir les [exercices corrigés sur les équations différentielles](/ressources-gratuites/exercices-corriges/equations-differentielles-terminale/).
 
 ## Exercice 1 : Équations et inéquations avec l’exponentielle {Lycée}
 

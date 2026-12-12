@@ -458,6 +458,7 @@ export const vitrineFooter = {
         { texte: 'Exercices de maths corrigés', lien: '/ressources-gratuites/exercices-corriges/' },
         { texte: 'Formulaires de maths', lien: '/ressources-gratuites/formulaires/' },
         { texte: 'Méthodes de calcul', lien: '/ressources-gratuites/methodes/' },
+        { texte: 'Exercices de physique-chimie corrigés', lien: '/ressources-gratuites/exercices-corriges-physique-chimie/' },
         { texte: 'Formulaires de physique-chimie', lien: '/ressources-gratuites/physique-chimie/' }
       ]
     },

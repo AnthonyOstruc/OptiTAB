@@ -1,6 +1,7 @@
 ---
 {
   "slug": "unites-si-constantes-physiques",
+  "section": "physique-chimie",
   "titre": "Unités du Système international et constantes physiques",
   "titreCourt": "Unités SI et constantes physiques",
   "titreSeo": "Unités SI et constantes physiques : tableau complet et valeurs",
@@ -50,7 +51,8 @@
     "tables/puissances-de-10-prefixes",
     "tables/tableau-de-conversion",
     "physique-chimie/quantite-de-matiere-concentration",
-    "physique-chimie/formules-de-mecanique"
+    "physique-chimie/formules-de-mecanique",
+    "exercices-corriges-physique-chimie/refraction-snell-descartes-seconde"
   ],
   "faq": [
     [
@@ -236,6 +238,8 @@ Depuis le 20 mai 2019, ces constantes ont une valeur **fixée exactement**, sans
 | constante de Boltzmann, $k_{\mathrm{B}}$ : définit le kelvin | $1{,}380\,649 \times 10^{-23}$ J/K. Au lycée : $1{,}38 \times 10^{-23}$ J/K |
 | constante d’Avogadro, $N_{\mathrm{A}}$ : définit la mole | $6{,}022\,140\,76 \times 10^{23}$ mol⁻¹. Au lycée : $6{,}02 \times 10^{23}$ mol⁻¹ |
 | efficacité lumineuse d’un rayonnement de fréquence $540 \times 10^{12}$ Hz, $K_{\mathrm{cd}}$ : définit la candela | $683$ lm/W |
+
+Dans un milieu transparent, la lumière va moins vite que dans le vide : l’indice de réfraction du milieu vaut $n = \dfrac{c}{v}$. Les [exercices corrigés sur la réfraction en Seconde](/ressources-gratuites/exercices-corriges-physique-chimie/refraction-snell-descartes-seconde/) s’en servent pour calculer la vitesse de la lumière dans la glace et dans le cristal, puis appliquent la loi de Snell-Descartes.
 
 ## VI. Les autres constantes fondamentales {Supérieur}
 

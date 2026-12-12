@@ -270,6 +270,7 @@ def remplacer(texte):
 
 INFOS = {
     "slug": "masse-volumique-des-materiaux",
+    "section": "chimie",
     "titre": "Masse volumique des matériaux : le tableau complet",
     "titreCourt": "Masse volumique des matériaux",
     "titreSeo": "Masse volumique des matériaux : tableau (acier, béton, eau, bois)",
@@ -291,7 +292,8 @@ INFOS = {
     "figures": [
         {"nom": "flotte_coule", "alt": "Masses volumiques comparées à celle de l’eau (1 000 kg/m³), en échelle logarithmique : le liège (200), le bois de pin (520), la glace (917) et l’huile (920) flottent sur l’eau ; le béton (2 400), l’aluminium (2 700), l’acier (7 850), le plomb (11 340) et l’or (19 300) coulent."},
     ],
-    "liees": ["physique-chimie/quantite-de-matiere-concentration", "methodes/convertisseur-d-unites",
+    "liees": ["exercices-corriges-physique-chimie/masse-volumique-4e",
+              "physique-chimie/quantite-de-matiere-concentration", "methodes/convertisseur-d-unites",
               "physique-chimie/unites-si-constantes-physiques", "physique-chimie/formules-physique-chimie-brevet"],
     "faq": [
         ["Quelle est la masse volumique de l’eau ?", "Environ 1 000 kg/m³, soit 1 kg par litre ou 1 g/cm³. Elle vaut exactement 999,97 kg/m³ à 4 °C, où elle est la plus grande, et environ 998 kg/m³ à 20 °C. Un mètre cube d’eau pèse donc une tonne."],
@@ -329,6 +331,8 @@ $$d = \dfrac{\rho}{\rho_{\text{eau}}}$$
 :::
 
 La densité n’a pas d’unité. Un corps de densité inférieure à 1 flotte sur l’eau, un corps de densité supérieure à 1 coule.
+
+Pour s’entraîner, les [exercices corrigés sur la masse volumique en 4e](/ressources-gratuites/exercices-corriges-physique-chimie/masse-volumique-4e/) appliquent $\rho = \dfrac{m}{V}$ pas à pas : calculer une masse ou un volume, identifier un métal, prévoir si un objet flotte ou coule.
 
 [IMAGE_1]
 

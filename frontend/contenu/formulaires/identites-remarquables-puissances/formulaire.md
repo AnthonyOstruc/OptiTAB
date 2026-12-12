@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "carre_identite", "alt": "Carré de côté a + b découpé en un carré a², deux rectangles ab et un carré b² : son aire vaut a² + 2ab + b²." }
   ],
+  "liees": ["exercices-corriges/calcul-litteral-3e", "exercices-corriges/identites-remarquables-seconde"],
   "chapitresLies": [
     "4e/calcul-litteral-et-distributivite",
     "4e/puissances-et-notation-scientifique",
@@ -66,6 +67,8 @@ $(a + b)^2 \neq a^2 + b^2$ : il ne faut pas oublier le double produit $2ab$. Par
 - $x^2 - 9 = x^2 - 3^2 = (x + 3)(x - 3)$
 - $x^2 + 6x + 9 = (x + 3)^2$
 :::
+
+Pour s’entraîner, les [exercices corrigés sur les identités remarquables en seconde](/ressources-gratuites/exercices-corriges/identites-remarquables-seconde/) font développer, factoriser et résoudre des équations, avec un schéma à chaque question ; ceux de [calcul littéral de 3e](/ressources-gratuites/exercices-corriges/calcul-litteral-3e/) commencent plus doucement.
 
 ## III. Identités du troisième degré {Lycée}
 

@@ -1,6 +1,7 @@
 ---
 {
   "slug": "formulaire-mecanique-prepa",
+  "section": "physique",
   "titre": "Formulaire de mécanique : prépa, licence et master",
   "titreCourt": "Mécanique (prépa et licence)",
   "titreSeo": "Formulaire de mécanique : prépa, licence, Lagrange et Hamilton",

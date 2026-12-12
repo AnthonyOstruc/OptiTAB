@@ -17,7 +17,7 @@
   "figures": [
     { "nom": "exp_ln", "alt": "Courbes de la fonction exponentielle et de la fonction logarithme népérien, symétriques par rapport à la droite d’équation y = x, passant par (0 ; 1), (1 ; e), (1 ; 0) et (e ; 1)." }
   ],
-  "liees": ["exercices-corriges/exponentielle-terminale", "exercices-corriges/logarithme-terminale", "bac/sujet-bac-maths-corrige"],
+  "liees": ["exercices-corriges/exponentielle-premiere", "exercices-corriges/exponentielle-terminale", "exercices-corriges/logarithme-terminale", "bac/sujet-bac-maths-corrige", "exercices-corriges/equations-differentielles-terminale"],
   "chapitresLies": [
     "premiere/fonction-exponentielle",
     "terminale/fonction-exponentielle",
@@ -92,6 +92,8 @@ Les deux courbes sont symétriques par rapport à la droite d’équation $y = x
 - $\mathrm{e}^{2x} = 3 \iff 2x = \ln 3 \iff x = \dfrac{\ln 3}{2}$
 - Pour $x > 0$ : $\ln x > 2 \iff x > \mathrm{e}^2$
 :::
+
+Ces équations et inéquations servent aussi à trouver un seuil dans les [exercices corrigés de terminale sur les équations différentielles](/ressources-gratuites/exercices-corriges/equations-differentielles-terminale/).
 
 ## IV. Dérivées {Lycée}
 

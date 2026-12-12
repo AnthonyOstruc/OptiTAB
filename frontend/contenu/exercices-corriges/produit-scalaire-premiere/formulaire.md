@@ -120,7 +120,8 @@
     "exercices-corriges/vecteurs-seconde",
     "exercices-corriges/suites-premiere",
     "exercices-corriges/second-degre-premiere",
-    "exercices-corriges/geometrie-espace-terminale"
+    "exercices-corriges/geometrie-espace-terminale",
+    "exercices-corriges/trigonometrie-premiere"
   ],
   "chapitresLies": [
     "premiere/calcul-vectoriel-et-produit-scalaire",

@@ -117,6 +117,7 @@
     "formulaires/derivees",
     "formulaires/tableaux-de-signes-et-variations",
     "exercices-corriges/second-degre-premiere",
+    "exercices-corriges/exponentielle-premiere",
     "exercices-corriges/exponentielle-terminale"
   ],
   "chapitresLies": [

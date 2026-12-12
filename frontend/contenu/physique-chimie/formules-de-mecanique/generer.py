@@ -164,6 +164,7 @@ def remplacer(texte):
 
 INFOS = {
     "slug": "formules-de-mecanique",
+    "section": "physique",
     "titre": "Formules de mécanique : mouvement, forces et lois de Newton",
     "titreCourt": "Formules de mécanique",
     "titreSeo": "Formules de mécanique : vitesse, forces, lois de Newton, Kepler",
@@ -189,7 +190,8 @@ INFOS = {
         {"nom": "tir_parabolique", "alt": "Tir d’un projectile depuis l’origine O avec une vitesse initiale v0 inclinée d’un angle α au-dessus de l’axe horizontal x, l’axe z étant vertical vers le haut. La trajectoire est une parabole. Au sommet S, à la hauteur h, la vitesse est horizontale et le poids P est vertical vers le bas. La portée D est la distance horizontale entre le départ et le retour au sol."},
         {"nom": "satellite", "alt": "Satellite sur une orbite circulaire autour de la Terre, de rayon r égal au rayon de la Terre RT plus l’altitude h. La force de gravitation F exercée par la Terre est dirigée vers le centre O de la Terre ; la vitesse v du satellite est tangente à l’orbite."},
     ],
-    "liees": ["physique-chimie/formulaire-mecanique-prepa", "physique-chimie/formules-physique-chimie-brevet",
+    "liees": ["exercices-corriges-physique-chimie/deuxieme-loi-de-newton-terminale",
+              "physique-chimie/formulaire-mecanique-prepa", "physique-chimie/formules-physique-chimie-brevet",
               "formulaires/derivees", "formulaires/pythagore-thales-trigonometrie", "tables/puissances-de-10-prefixes",
               "physique-chimie/unites-si-constantes-physiques"],
     "faq": [
@@ -533,6 +535,8 @@ Avec $U = 200$ V et $d = 2,0$ cm : $E = \dfrac{200}{0,020} = {E_COND}$ V/m. Un �
 ::: attention Le signe de la charge
 Pour un électron, $q = -e$ est négative : la force est **opposée** au champ $\vec{E}$, et l’électron est attiré par l’armature positive.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur la deuxième loi de Newton](/ressources-gratuites/exercices-corriges-physique-chimie/deuxieme-loi-de-newton-terminale/) appliquent ces relations à un avion catapulté, à une pénalité au rugby, à une imprimante à jet d’encre et à un plongeon de haut vol.
 
 ## VII. Les satellites et les planètes {Lycée}
 

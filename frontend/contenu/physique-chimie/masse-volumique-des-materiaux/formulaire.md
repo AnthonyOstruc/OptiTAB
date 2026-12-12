@@ -1,6 +1,7 @@
 ---
 {
   "slug": "masse-volumique-des-materiaux",
+  "section": "chimie",
   "titre": "Masse volumique des matériaux : le tableau complet",
   "titreCourt": "Masse volumique des matériaux",
   "titreSeo": "Masse volumique des matériaux : tableau (acier, béton, eau, bois)",
@@ -47,6 +48,7 @@
     }
   ],
   "liees": [
+    "exercices-corriges-physique-chimie/masse-volumique-4e",
     "physique-chimie/quantite-de-matiere-concentration",
     "methodes/convertisseur-d-unites",
     "physique-chimie/unites-si-constantes-physiques",
@@ -106,6 +108,8 @@ $$d = \dfrac{\rho}{\rho_{\text{eau}}}$$
 :::
 
 La densité n’a pas d’unité. Un corps de densité inférieure à 1 flotte sur l’eau, un corps de densité supérieure à 1 coule.
+
+Pour s’entraîner, les [exercices corrigés sur la masse volumique en 4e](/ressources-gratuites/exercices-corriges-physique-chimie/masse-volumique-4e/) appliquent $\rho = \dfrac{m}{V}$ pas à pas : calculer une masse ou un volume, identifier un métal, prévoir si un objet flotte ou coule.
 
 [IMAGE_1]
 

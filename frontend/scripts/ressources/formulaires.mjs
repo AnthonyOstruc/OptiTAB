@@ -29,13 +29,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { slugifier } from './catalogue.mjs'
 import { RACINE, SITE, absolu, appelsAction, e, encartProf, filAriane, ligneAide } from './pages.mjs'
-// Texte sur l'aperçu gratuit : source unique (vitrineContent.js).
-import { vitrineSectionMatieres } from '../../src/config/vitrineContent.js'
+// Texte sur l'aperçu gratuit et matières du site : source unique (vitrineContent.js).
+import { enListe, vitrineMatieres, vitrineSectionMatieres } from '../../src/config/vitrineContent.js'
 import { contenuEnHtml, contenuEnMarkdown, latexEnTexte, texteBrut } from './rendu.mjs'
 import { ORGANISATION, ariane } from './seo.mjs'
 import { OUTILS, outilHtml, outilScript } from './outils.mjs'
 import { MAX_TITRE } from './titres.mjs'
-import { CLASSES, CLASSES_RETIREES } from './classes.mjs'
+import { CLASSES, CLASSES_RETIREES, CYCLES } from './classes.mjs'
 import { rendreAvecLiens } from './liens-formulaires.mjs'
 
 // ---------- Rubriques ----------
@@ -177,14 +177,16 @@ export const RUBRIQUES = {
     appel: 'primaire'
   }
 }
-// Physique-chimie : les formules à connaître, expliquées une à une (première
-// page : les formules du brevet). « accueil: 'section' » : tant que la rubrique
-// n'a qu'une page, sa page de liste la montre en grande carte (vedette).
+// Physique-chimie : les formules à connaître, expliquées une à une, le tableau
+// périodique et les unités du SI, en trois parties (champ « section » de chaque
+// page). Les exercices corrigés de physique-chimie ont leur propre rubrique
+// (RUBRIQUES.exercicesPC, demande du propriétaire du 11/12/2026 : ne pas les
+// mêler aux formulaires, comme en maths).
 RUBRIQUES.physique = {
   dossier: 'physique-chimie',
   racine: `${RACINE}physique-chimie/`,
   court: 'Physique-chimie',
-  titre: 'Physique-chimie',
+  titre: 'Formules de physique-chimie',
   titreH1: 'Physique-chimie : formules et fiches gratuites',
   kicker: 'Physique-chimie',
   // Cours gratuits de physique-chimie retirés le 07/12/2026 : la rubrique garde les fiches de formules.
@@ -200,7 +202,12 @@ RUBRIQUES.physique = {
   lieu: 'physique',
   libelleTexte: 'Formulaire de physique-chimie gratuit',
   appel: 'physique',
-  accueil: 'section'
+  accueil: 'section',
+  sections: [
+    ['physique-chimie', 'Formules de physique et de chimie', 'brevet et unités'],
+    ['physique', 'Formules de physique', 'électricité et mécanique'],
+    ['chimie', 'Formules de chimie', 'matière et réactions']
+  ]
 }
 // Bac de maths : sujets complets au format de l'épreuve (session 2027), avec
 // corrigé détaillé et barème. Texte produit par contenu/bac/<slug>/generer.py à
@@ -250,6 +257,10 @@ RUBRIQUES.exercices = {
   lieu: 'exercices',
   libelleTexte: 'Exercices de maths corrigés gratuits',
   voir: 'Voir les exercices',
+  // Page d'exercices : ligne « abonnement » sous chaque correction, recherche d'une
+  // méthode et choix de la classe sur la page de la rubrique.
+  exercices: true,
+  recherche: { exemple: 'Une méthode : factoriser, PGCD, angles…', prof: 'Un prof de maths' },
   // La classe est dans le titre et le fil d'Ariane : pas de légende « Niveau de chaque partie ».
   legende: false,
   sections: [
@@ -267,8 +278,48 @@ RUBRIQUES.exercices = {
   ],
   bientot: ''
 }
+// Exercices corrigés de physique-chimie (demande du propriétaire du 11/12/2026) :
+// même principe que les exercices de maths, dans leur propre rubrique, classés par
+// classe ; les formulaires de physique-chimie restent dans RUBRIQUES.physique.
+// Une page déplacée garde ses anciennes adresses (champ « anciennesAdresses »),
+// qui renvoient vers la nouvelle (generer.mjs).
+RUBRIQUES.exercicesPC = {
+  dossier: 'exercices-corriges-physique-chimie',
+  racine: `${RACINE}exercices-corriges-physique-chimie/`,
+  court: 'Exercices de physique-chimie',
+  titre: 'Exercices corrigés de physique-chimie',
+  kicker: 'Exercices corrigés',
+  lead: 'Des exercices de physique et de chimie corrigés pas à pas, classés par classe : la méthode, le calcul avec les unités, l’erreur fréquente à éviter et des schémas. Gratuits et sans inscription.',
+  accroche: 'Des exercices de physique et de chimie, avec une correction détaillée et des schémas.',
+  titreSeo: 'Exercices corrigés de physique-chimie gratuits, par classe',
+  description: 'Exercices de physique-chimie corrigés gratuits, classés par classe, du collège à la prépa : méthode, calcul avec les unités, erreur fréquente et schémas.',
+  typeRessource: ['Exercices corrigés', 'Exercice'],
+  autres: 'Les autres exercices de physique-chimie',
+  imprimer: '',
+  lies: 'Revoir le cours',
+  article: 'Les exercices',
+  lieu: 'exercices_pc',
+  libelleTexte: 'Exercices de physique-chimie corrigés gratuits',
+  voir: 'Voir les exercices',
+  appel: 'physique',
+  exercices: true,
+  recherche: { exemple: 'Une notion : loi d’Ohm, titrage…', prof: 'Un prof de physique-chimie' },
+  legende: false,
+  sections: [
+    ['superieur', 'Études supérieures', 'BUT, BTS, prépa'],
+    ['terminale', 'Terminale', 'spécialité physique-chimie'],
+    ['premiere', 'Première', 'spécialité physique-chimie'],
+    ['seconde', 'Seconde', 'lycée'],
+    ['3e', 'Troisième', 'brevet'],
+    ['4e', 'Quatrième', 'collège'],
+    ['5e', 'Cinquième', 'collège']
+  ],
+  bientot: ''
+}
 
 const rubrique = (f) => RUBRIQUES[f.categorie || 'formulaire']
+// Page d'exercices corrigés, de maths ou de physique-chimie.
+export const estExercice = (f) => rubrique(f).exercices === true
 
 export const RACINE_FORMULAIRES = RUBRIQUES.formulaire.racine
 export const urlFormulaire = (f) => `${rubrique(f).racine}${f.slug}/`
@@ -466,7 +517,7 @@ export function rendreFormulaire(f) {
   let rang = 0
   html = html
     .replace(debut, '<details class="rg-correction fm-correction"><summary><span>Voir la correction détaillée</span></summary><div class="rg-correction__body">')
-    .replace(fin, () => `</div></details>${f.categorie === 'exercices' ? ligneAbonnement(f, rang++) : ''}`)
+    .replace(fin, () => `</div></details>${estExercice(f) ? ligneAbonnement(f, rang++) : ''}`)
   if (/\[ABONNEMENT\]/.test(html)) html = html.replace(/<p\b[^>]*>\s*\[ABONNEMENT\]\s*<\/p>/g, encartAbonnement(f))
   return { html, titres }
 }
@@ -553,11 +604,11 @@ function pagesLiees(f, formulaires) {
 // vers lesquels ce bloc renvoyait sont retirés depuis le 07/12/2026.
 export function pagesParChapitre(f, pages, max = 4) {
   if (!f.chapitres.length) return []
-  const exercices = f.categorie === 'exercices'
+  const exercices = estExercice(f)
   const cles = new Set(f.chapitres.map((ch) => `${ch.classe.slug}/${ch.slug}`))
   const dejaLiees = new Set(f.liees || [])
   return pages
-    .filter((x) => x !== f && (x.categorie === 'exercices') !== exercices && !dejaLiees.has(`${RUBRIQUES[x.categorie].dossier}/${x.slug}`))
+    .filter((x) => x !== f && estExercice(x) !== exercices && !dejaLiees.has(`${RUBRIQUES[x.categorie].dossier}/${x.slug}`))
     .map((x) => ({ x, n: x.chapitres.filter((ch) => cles.has(`${ch.classe.slug}/${ch.slug}`)).length }))
     .filter(({ n }) => n > 0)
     .sort((a, b) => b.n - a.n || (a.x.ordre ?? 99) - (b.x.ordre ?? 99) || a.x.titre.localeCompare(b.x.titre, 'fr'))
@@ -568,11 +619,11 @@ export function pagesParChapitre(f, pages, max = 4) {
 function chapitresLies(f, pages) {
   const liste = pagesParChapitre(f, pages)
   if (!liste.length) return ''
-  const titre = f.categorie === 'exercices' ? 'Revoir les formules et les méthodes' : 'S’entraîner : exercices corrigés'
+  const titre = estExercice(f) ? 'Revoir les formules et les méthodes' : 'S’entraîner : exercices corrigés'
   return `<section class="rg-next fm-lies" aria-labelledby="fm-lies-titre">
       <h2 class="rg-next__title" id="fm-lies-titre">${icone('check')} ${titre}</h2>
       <div class="rg-next__grid">
-        ${liste.map((x) => `<a class="rg-next__card" href="${urlFormulaire(x)}">${icone(x.categorie === 'exercices' ? 'crayon' : 'tableau')}<span><strong>${e(typo(x.titre))}</strong><small>${e(RUBRIQUES[x.categorie].titre)}${x.resume ? ` · ${e(x.resume)}` : ''}</small></span></a>`).join('\n        ')}
+        ${liste.map((x) => `<a class="rg-next__card" href="${urlFormulaire(x)}">${icone(estExercice(x) ? 'crayon' : 'tableau')}<span><strong>${e(typo(x.titre))}</strong><small>${e(RUBRIQUES[x.categorie].titre)}${x.resume ? ` · ${e(x.resume)}` : ''}</small></span></a>`).join('\n        ')}
       </div>
     </section>`
 }
@@ -606,7 +657,7 @@ function carte(f, niveauTitre = 3, filtre = false) {
 // trouvé : un prof peut l'expliquer en cours particulier (consigne du 07/12/2026).
 const SCRIPT_FILTRE = fs.readFileSync(new URL('./filtre-exercices.js', import.meta.url), 'utf8')
 // Mots de la classe ajoutés à l'index (le script ramène « 3ème », « troisième »… à « 3e »).
-const MOTS_CLASSE = { terminale: 'terminale', premiere: '1re', seconde: '2de', '3e': '3e brevet', '4e': '4e', '5e': '5e', '6e': '6e' }
+const MOTS_CLASSE = { superieur: 'supérieur prépa BUT BTS licence', terminale: 'terminale', premiere: '1re', seconde: '2de', '3e': '3e brevet', '4e': '4e', '5e': '5e', '6e': '6e' }
 // Abréviations courantes, ajoutées quand la page contient la notion en toutes lettres.
 const SYNONYMES = [['plus grand diviseur commun', 'pgcd'], ['plus petit multiple commun', 'ppcm']]
 const sansAccents = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -619,7 +670,9 @@ function avecSynonymes(t) {
 export function indexExercices(liste, titresParPage) {
   return liste.map((f) => {
     const ids = (titresParPage.get(`${f.categorie}/${f.slug}`) || []).filter((t) => /^Exercice\b/.test(t.texte))
-    const blocs = f.contenu.split(/^## (?=Exercice \d+ :)/m).slice(1)
+    // Un bloc par exercice (titre « Exercice n : », précédé ou non d'un numéro de partie
+    // en chiffres romains), arrêté à la partie suivante (« À retenir »…).
+    const blocs = f.contenu.split(/^## (?:[IVXLC]+\. )?(?=Exercice \d+ :)/m).slice(1).map((b) => b.split(/^## /m)[0])
     if (!blocs.length || ids.length !== blocs.length) throw new Error(`exercices ${f.slug} : ${blocs.length} exercice(s) dans le texte, ${ids.length} titre(s) avec ancre`)
     const classe = MOTS_CLASSE[f.section] || f.section
     const exos = blocs.map((b, i) => {
@@ -642,7 +695,7 @@ function blocFiltreExercices(liste, r, titresParPage) {
     <label class="rg-search__box ex-filtre__champ">
       <span class="rg-visually-hidden">Chercher une méthode ou une notion dans les exercices corrigés</span>
       <svg class="rg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-      <input type="search" placeholder="Une méthode : factoriser, PGCD, angles…" autocomplete="off" enterkeyhint="search" maxlength="80">
+      <input type="search" placeholder="${e(r.recherche.exemple)}" autocomplete="off" enterkeyhint="search" maxlength="80">
     </label>
     <div class="ex-filtre__classes" role="group" aria-label="Choisir la classe">
       <button type="button" class="ex-puce" data-classe="" data-nom="toutes les classes" aria-pressed="true">Toutes les classes</button>
@@ -654,9 +707,9 @@ function blocFiltreExercices(liste, r, titresParPage) {
     <span class="ex-vide__ico">${icone('prof')}</span>
     <div class="ex-vide__corps">
       <p class="ex-vide__titre">Pas encore d’exercice corrigé sur <span data-ex-terme></span></p>
-      <p class="ex-vide__texte">Un prof de maths peut te l’expliquer en cours particulier, en ligne : la méthode pas à pas, avec des exemples de ta classe.</p>
+      <p class="ex-vide__texte">${e(r.recherche.prof)} peut te l’expliquer en cours particulier, en ligne : la méthode pas à pas, avec des exemples de ta classe.</p>
       <div class="ex-vide__actions">
-        <a class="rg-btn rg-btn--green rg-btn--sm" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="ressources_exercices_recherche">Réserver un cours particulier ${icone('fleche')}</a>
+        <a class="rg-btn rg-btn--green rg-btn--sm" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="ressources_${r.lieu}_recherche">Réserver un cours particulier ${icone('fleche')}</a>
         <button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-ex-tout="tout">Voir tous les exercices</button>
       </div>
     </div>
@@ -797,7 +850,7 @@ export function pageFormulaire(f, rendu, formulaires) {
   const nbFigures = f.figures.filter((fig) => !fig.carte).length
   const infos = [
     f.activites ? pluriel(f.activites, 'activité', 'activités')
-      : f.categorie === 'exercices' ? pluriel(rendu.titres.filter((t) => /^Exercice\b/.test(t.texte)).length, 'exercice corrigé', 'exercices corrigés')
+      : estExercice(f) ? pluriel(rendu.titres.filter((t) => /^Exercice\b/.test(t.texte)).length, 'exercice corrigé', 'exercices corrigés')
         : pluriel(rendu.titres.length, 'partie', 'parties'),
     nbFigures ? pluriel(nbFigures, figure, figures) : '',
     `Mis à jour le ${dateLongue(f.modifie)}`
@@ -815,7 +868,7 @@ export function pageFormulaire(f, rendu, formulaires) {
 <div class="rg-wrap rg-reading rg-reading--toc">
   ${sommaire(f, rendu.titres)}
   <article class="rg-doc rg-doc--fiche fm-doc fm-doc--${f.categorie}">
-    <div class="rg-doc__tools">${r.appel === 'physique' ? ligneAide(AIDE_PHYSIQUE, 'ressources_physique_haut') : f.categorie === 'exercices' ? ligneAide('Bloqué sur un exercice\u00a0?', 'ressources_exercices_haut') : ''}${r.imprimer ? `<button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-imprimer>${icone('imprimer')} ${r.imprimer}</button>` : ''}</div>
+    <div class="rg-doc__tools">${r.appel === 'physique' ? ligneAide(AIDE_PHYSIQUE, 'ressources_physique_haut') : estExercice(f) ? ligneAide('Bloqué sur un exercice\u00a0?', 'ressources_exercices_haut') : ''}${r.imprimer ? `<button type="button" class="rg-btn rg-btn--ghost rg-btn--sm" data-imprimer>${icone('imprimer')} ${r.imprimer}</button>` : ''}</div>
     <div class="sci-doc rg-sci fm-sci">${avecEncartProf(f, rendu.html)}</div>${f.outil ? `\n    ${outilScript(f.outil)}` : ''}
     ${pagesLiees(f, formulaires)}
     ${chapitresLies(f, formulaires)}
@@ -834,7 +887,7 @@ export function pageFormulaire(f, rendu, formulaires) {
 // filtre des exercices corrigés.
 export function pageFormulaires(liste, categorie = 'formulaire', avant = '', titresParPage = new Map()) {
   const r = RUBRIQUES[categorie]
-  const filtre = categorie === 'exercices' && liste.length > 1
+  const filtre = r.exercices === true && liste.length > 1
   // Rubrique découpée en sections (maternelle : grande, moyenne, petite
   // section) : un titre par section qui a des pages, puis une ligne « bientôt ».
   const perdues = r.sections ? liste.filter((f) => !r.sections.some(([cle]) => cle === f.section)) : []
@@ -869,10 +922,12 @@ export function pageFormulaires(liste, categorie = 'formulaire', avant = '', tit
 }
 
 // ---------- Accueil des ressources gratuites ----------
-// Données des blocs de l'accueil, mis en page par pageAccueil (pages.mjs) :
-// la ligne « Maternelle » du choix de la classe, l'accès rapide et les rubriques.
+// Données de l'accueil, mises en page par pageAccueil (pages.mjs) et reprises telles
+// quelles par ses données structurées, sa version texte et llms.txt (seo.mjs). Titre,
+// description, matières, classes, étendues, chiffres et date sont CALCULÉS à partir
+// des pages : une nouvelle page (ou une nouvelle classe) apparaît toute seule.
 
-// Accès rapide : les pages qui répondent aux recherches les plus fréquentes
+// Pages les plus consultées : celles qui répondent aux recherches les plus fréquentes
 // (pourcentage, moyenne, tables, conversions, formules du collège et du lycée).
 const ACCES_RAPIDE = [
   ['table', 'table-de-multiplication'],
@@ -890,20 +945,68 @@ const ACCES_RAPIDE = [
   ['physique', 'formules-physique-chimie-brevet']
 ]
 
-// Rubriques de l'accueil, dans l'ordre : icône (pages.mjs) et ce qu'elles contiennent.
-// Nombre d'exercices d'une page d'exercices corrigés (un [CORRECTION] par exercice).
+// Nombre d'exercices d'une page d'exercices corrigés : un [CORRECTION] par exercice ;
+// à défaut (page d'électrochimie), un titre « Exercice n » par exercice.
 export const nombreExercices = (f) => (f.contenu.match(/^\[CORRECTION\]\s*$/gm) || []).length
+  || (f.contenu.match(/^## (?:[IVXLC]+\. )?Exercice \d+\b/gm) || []).length
+const compteExercices = (n, liste) => pluriel(liste.reduce((k, f) => k + nombreExercices(f), 0), 'exercice corrigé', 'exercices corrigés')
+// Rubriques de l'accueil, dans l'ordre : [catégorie, icône (pages.mjs), compte, grande entrée].
+// Les grandes entrées (exercices corrigés, formulaires, tables, méthodes) sont en grandes
+// cartes en tête de page ; les autres rubriques suivent en petites cartes.
 const RUBRIQUES_ACCUEIL = [
-  ['exercices', 'exercices', (n, liste) => pluriel(liste.reduce((k, f) => k + nombreExercices(f), 0), 'exercice corrigé', 'exercices corrigés')],
-  ['formulaire', 'formule', (n) => pluriel(n, 'formulaire', 'formulaires')],
-  ['table', 'table', (n) => pluriel(n, 'table', 'tables')],
-  ['methode', 'calcul', (n) => `${pluriel(n, 'méthode', 'méthodes')} et calculateurs`],
-  ['operation', 'operation', (n) => pluriel(n, 'opération expliquée', 'opérations expliquées')],
-  ['fiche', 'imprimer', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.telechargements || []).length, 0), 'fiche PDF', 'fiches PDF')],
-  ['physique', 'physique', (n) => pluriel(n, 'fiche', 'fiches')],
-  ['bac', 'prof', (n) => pluriel(n, 'sujet corrigé', 'sujets corrigés')],
-  ['maternelle', 'cours', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.activites || 0), 0), 'activité illustrée', 'activités illustrées')]
+  ['exercices', 'exercices', compteExercices, true],
+  ['exercicesPC', 'exercices', compteExercices, true],
+  ['formulaire', 'formule', (n) => pluriel(n, 'formulaire', 'formulaires'), true],
+  ['table', 'table', (n) => pluriel(n, 'table', 'tables'), true],
+  ['methode', 'calcul', (n) => `${pluriel(n, 'méthode', 'méthodes')} et calculateurs`, true],
+  ['physique', 'physique', (n) => pluriel(n, 'fiche', 'fiches'), true],
+  ['operation', 'operation', (n) => pluriel(n, 'opération expliquée', 'opérations expliquées'), false],
+  ['fiche', 'imprimer', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.telechargements || []).length, 0), 'fiche PDF', 'fiches PDF'), false],
+  ['bac', 'prof', (n) => pluriel(n, 'sujet corrigé', 'sujets corrigés'), false],
+  ['maternelle', 'cours', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.activites || 0), 0), 'activité illustrée', 'activités illustrées'), false]
 ]
+
+// Étendue en toutes lettres : « du CE1 à la Terminale », « du collège au supérieur » ;
+// une liste quand il manque une classe au milieu (« en 4e, en Seconde et dans le supérieur »).
+// Chaque niveau : { nom, masculin, en }, pris dans la liste ordonnée « tous ».
+const du = (x) => (x.masculin ? `du ${x.nom}` : `de la ${x.nom}`)
+const au = (x) => (x.masculin ? `au ${x.nom}` : `à la ${x.nom}`)
+function etendue(presents, tous) {
+  if (!presents.length) return ''
+  if (presents.length === 1) return presents[0].en
+  const premier = presents[0]
+  const dernier = presents[presents.length - 1]
+  return tous.indexOf(dernier) - tous.indexOf(premier) + 1 === presents.length
+    ? `${du(premier)} ${au(dernier)}`
+    : enListe(presents.map((x) => x.en))
+}
+// Les niveaux (NIVEAUX) : « de la maternelle », « du collège », « dans le supérieur ».
+const NIVEAUX_TEXTE = NIVEAUX.map((n) => {
+  const nom = n.toLowerCase()
+  if (n === 'Maternelle') return { cle: n, nom, masculin: false, en: 'en maternelle' }
+  return { cle: n, nom, masculin: true, en: n === 'Supérieur' ? 'dans le supérieur' : `au ${nom}` }
+})
+const niveauTexte = (n) => NIVEAUX_TEXTE.find((x) => x.cle === n)
+// Classe d'une rubrique d'exercices (champ « section ») : une classe de l'école (CLASSES,
+// dans leur ordre, avec son cycle : Primaire, Collège, Lycée), sinon les études
+// supérieures, après la Terminale (nom court « Supérieur », comme la pastille de niveau).
+function classeTexte(cle) {
+  const c = CLASSES.find((x) => x.slug === cle)
+  if (c) {
+    const cycle = CYCLES.find((x) => x.cle === c.cycle)
+    return { cle, libelle: c.court, cycle: cycle?.court || '', nom: c.court, masculin: c.cycle === 'primaire', en: `en ${c.court}`, rang: CLASSES.indexOf(c) }
+  }
+  const sup = niveauTexte('Supérieur')
+  return { ...sup, cle, libelle: sup.cle, cycle: sup.cle, rang: CLASSES.length }
+}
+// Matière d'une rubrique : la physique-chimie (appel « physique ») ou les maths.
+const matiereDe = (r) => (r.appel === 'physique' ? 'physique-chimie' : 'maths')
+// Date en toutes lettres, « 1er » pour le premier du mois.
+const dateEnLettres = (iso) => dateLongue(iso).replace(/^1 /, '1er ')
+
+// Limites de Google pour la description (contrôlées à chaque construction).
+const DESCRIPTION_MIN = 140
+const DESCRIPTION_MAX = 160
 
 export function donneesAccueil(pages) {
   const page = (categorie, slug) => {
@@ -915,12 +1018,6 @@ export function donneesAccueil(pages) {
     const f = page(categorie, slug)
     return { titre: typo(f.titreCourt || f.titre), url: urlFormulaire(f) }
   })
-  const rubriques = RUBRIQUES_ACCUEIL.map(([categorie, ico, compte]) => {
-    const r = RUBRIQUES[categorie]
-    const liste = pages.filter((f) => f.categorie === categorie)
-    if (!liste.length) return null
-    return { cle: categorie, titre: typo(r.titre), texte: typo(r.accroche), compte: compte(liste.length, liste), n: liste.length, url: r.racine, icone: ico }
-  }).filter(Boolean)
   const m = RUBRIQUES.maternelle
   const maternelle = {
     titre: typo(m.titre),
@@ -930,23 +1027,75 @@ export function donneesAccueil(pages) {
       return n ? { titre, meta: pluriel(n, 'thème', 'thèmes'), url: `${m.racine}#section-${cle}` } : null
     }).filter(Boolean)
   }
-  // Exercices corrigés par classe (de la Terminale au CE1) : une ligne par classe
-  // qui a des pages, chaque page avec son thème et son nombre d'exercices.
-  const ex = RUBRIQUES.exercices
-  const exercices = {
-    titre: typo(ex.titre),
-    texte: typo(ex.accroche),
-    url: ex.racine,
-    classes: ex.sections.map(([cle, titre]) => {
-      const liste = pages.filter((f) => f.categorie === 'exercices' && f.section === cle)
-      return liste.length ? {
-        cle, titre,
+  // Exercices corrigés par classe (dans l'ordre des rubriques : maths de la Terminale au
+  // CE1, physique-chimie des études supérieures à la 5e) : une entrée par classe qui a des
+  // pages, chaque page avec son thème et son nombre d'exercices. « rang » range les classes
+  // dans l'ordre de l'école (du CE1 au supérieur), « libelle » est leur nom court.
+  const parClasse = (categorie) => {
+    const ex = RUBRIQUES[categorie]
+    const toutes = ex.sections.map(([cle]) => classeTexte(cle)).sort((a, b) => a.rang - b.rang)
+    const classes = ex.sections.map(([cle, titre]) => {
+      const liste = pages.filter((f) => f.categorie === categorie && f.section === cle)
+      if (!liste.length) return null
+      const c = toutes.find((x) => x.cle === cle)
+      const themes = liste.map((f) => ({ titre: typo((f.theme || '').split(' · ').pop() || f.titreCourt), meta: pluriel(nombreExercices(f), 'exercice', 'exercices'), n: nombreExercices(f), url: urlFormulaire(f) }))
+      return {
+        cle, titre, libelle: c.libelle, cycle: c.cycle, en: c.en, rang: c.rang,
         url: `${ex.racine}?classe=${encodeURIComponent(cle)}`,
-        pages: liste.map((f) => ({ titre: typo((f.theme || '').split(' · ').pop() || f.titreCourt), meta: pluriel(nombreExercices(f), 'exercice', 'exercices'), n: nombreExercices(f), url: urlFormulaire(f) }))
-      } : null
+        n: themes.reduce((k, p) => k + p.n, 0),
+        pages: themes
+      }
     }).filter(Boolean)
+    const presentes = toutes.filter((x) => classes.some((c) => c.cle === x.cle))
+    return {
+      titre: typo(ex.titre),
+      texte: typo(ex.accroche),
+      url: ex.racine,
+      n: classes.reduce((k, c) => k + c.n, 0),
+      etendue: etendue(presentes, toutes),
+      classes
+    }
   }
-  return { acces, rubriques, maternelle, exercices }
+  const exercices = parClasse('exercices')
+  const exercicesPC = parClasse('exercicesPC')
+  const parCategorie = { exercices, exercicesPC }
+  // Niveaux couverts par une liste de pages (pastilles de niveau ; maternelle à part).
+  const niveauxDe = (liste) => NIVEAUX_TEXTE.filter((x) => (x.cle === 'Maternelle'
+    ? liste.some((f) => f.categorie === 'maternelle')
+    : liste.some((f) => f.niveaux.includes(x.cle))))
+  const rubriques = RUBRIQUES_ACCUEIL.map(([categorie, ico, compte, principale]) => {
+    const r = RUBRIQUES[categorie]
+    const liste = pages.filter((f) => f.categorie === categorie)
+    if (!liste.length) return null
+    return {
+      cle: categorie, titre: typo(r.titre), texte: typo(r.accroche), compte: compte(liste.length, liste), n: liste.length,
+      url: r.racine, icone: ico, principale, matiere: matiereDe(r),
+      etendue: parCategorie[categorie]?.etendue ?? etendue(niveauxDe(liste), NIVEAUX_TEXTE)
+    }
+  }).filter(Boolean)
+  // Matières qui ont des pages (source unique : vitrineMatieres), dans l'ordre de la vitrine.
+  const matieres = vitrineMatieres.filter((x) => rubriques.some((r) => r.matiere === x.cle))
+  const etendueTout = etendue(niveauxDe(pages), NIVEAUX_TEXTE)
+  const titreSuite = enListe(matieres.map((x) => `de ${x.nomCourt}`))
+  const description = `Exercices corrigés pas à pas, formulaires, tables et calculateurs en ${enListe(matieres.map((x) => x.nomCourt))}, ${etendueTout}. Gratuit, sans inscription.`
+  if (description.length < DESCRIPTION_MIN || description.length > DESCRIPTION_MAX) {
+    throw new Error(`accueil des ressources : description de ${description.length} caractères (${DESCRIPTION_MIN} à ${DESCRIPTION_MAX} attendus) : « ${description} »`)
+  }
+  // Date de l'accueil : celle de la page la plus récente qu'il présente.
+  const modifie = pages.map((f) => f.modifie).filter(Boolean).map(String).sort().pop()
+  return {
+    titre: `Ressources gratuites ${titreSuite}`,
+    titreDebut: 'Ressources gratuites',
+    titreSuite,
+    description,
+    // Phrase d'introduction (page, version texte, llms.txt) : courte, factuelle, citable.
+    chapo: `OptiTAB met en accès libre des exercices corrigés pas à pas, des formulaires, des tables, des méthodes avec calculateurs et des fiches à imprimer, ${enListe(matieres.map((x) => `en ${x.nomCourt}`))}, ${etendueTout}.`,
+    matieres: matieres.map((x) => ({ cle: x.cle, nom: x.nom, nomCourt: x.nomCourt })),
+    etendue: etendueTout,
+    modifie,
+    modifieTexte: modifie ? dateEnLettres(modifie) : '',
+    acces, rubriques, maternelle, exercices, exercicesPC
+  }
 }
 
 // ---------- Référencement ----------
@@ -960,8 +1109,8 @@ export function jsonldFormulaire(f, titres) {
   // la recherche d'images.
   // Même traitement pour les pages d'exercices corrigés des autres rubriques
   // (physique-chimie : typeRessource « Exercices corrigés »).
-  const exos = f.categorie === 'exercices' || (f.typeRessource || []).includes('Exercices corrigés')
-  const classe = f.categorie === 'exercices' ? ((rubrique(f).sections || []).find(([cle]) => cle === f.section) || [])[1] : null
+  const exos = estExercice(f) || (f.typeRessource || []).includes('Exercices corrigés')
+  const classe = estExercice(f) ? ((rubrique(f).sections || []).find(([cle]) => cle === f.section) || [])[1] : null
   const parties = titres.filter((t) => /^Exercice\b/.test(t.texte))
   const extra = exos ? {
     educationalLevel: [classe, ...f.niveaux].filter(Boolean),
@@ -1079,7 +1228,7 @@ export function markdownFormulaire(f, pages = []) {
 ${rubrique(f).libelleTexte || `${rubrique(f).kicker} gratuit`} OptiTAB${f.niveaux.length ? ` (niveaux : ${f.niveaux.join(', ')})` : ''}. Mis à jour le ${dateLongue(f.modifie)}. Source : ${absolu(urlFormulaire(f))}
 
 ${corps}
-${proches.length ? `\n## ${f.categorie === 'exercices' ? 'Formules et méthodes à revoir' : 'Exercices corrigés pour s’entraîner'}\n\n${proches.map((x) => `- [${x.titre}](${absolu(urlFormulaire(x))})`).join('\n')}\n` : ''}${f.faq.length ? `\n## Questions fréquentes\n\n${f.faq.map(([q, r]) => `### ${q}\n\n${r}`).join('\n\n')}\n` : ''}`
+${proches.length ? `\n## ${estExercice(f) ? 'Formules et méthodes à revoir' : 'Exercices corrigés pour s’entraîner'}\n\n${proches.map((x) => `- [${x.titre}](${absolu(urlFormulaire(x))})`).join('\n')}\n` : ''}${f.faq.length ? `\n## Questions fréquentes\n\n${f.faq.map(([q, r]) => `### ${q}\n\n${r}`).join('\n\n')}\n` : ''}`
 }
 
 export function llmsFormulaires(pages) {

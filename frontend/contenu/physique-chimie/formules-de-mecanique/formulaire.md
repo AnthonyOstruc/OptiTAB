@@ -1,6 +1,7 @@
 ---
 {
   "slug": "formules-de-mecanique",
+  "section": "physique",
   "titre": "Formules de mécanique : mouvement, forces et lois de Newton",
   "titreCourt": "Formules de mécanique",
   "titreSeo": "Formules de mécanique : vitesse, forces, lois de Newton, Kepler",
@@ -63,6 +64,7 @@
     }
   ],
   "liees": [
+    "exercices-corriges-physique-chimie/deuxieme-loi-de-newton-terminale",
     "physique-chimie/formulaire-mecanique-prepa",
     "physique-chimie/formules-physique-chimie-brevet",
     "formulaires/derivees",
@@ -429,6 +431,8 @@ Avec $U = 200$ V et $d = 2{,}0$ cm : $E = \dfrac{200}{0{,}020} = 1{,}0 \times 
 ::: attention Le signe de la charge
 Pour un électron, $q = -e$ est négative : la force est **opposée** au champ $\vec{E}$, et l’électron est attiré par l’armature positive.
 :::
+
+Pour s’entraîner, les [exercices corrigés sur la deuxième loi de Newton](/ressources-gratuites/exercices-corriges-physique-chimie/deuxieme-loi-de-newton-terminale/) appliquent ces relations à un avion catapulté, à une pénalité au rugby, à une imprimante à jet d’encre et à un plongeon de haut vol.
 
 ## VII. Les satellites et les planètes {Lycée}
 

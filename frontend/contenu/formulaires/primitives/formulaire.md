@@ -17,7 +17,7 @@
   "figures": [
     { "nom": "aire_integrale", "alt": "Courbe d’une fonction positive f ; l’aire du domaine coloré entre la courbe, l’axe des abscisses et les droites x = a et x = b est l’intégrale de a à b de f(x) dx." }
   ],
-  "liees": ["exercices-corriges/integrales-terminale"],
+  "liees": ["exercices-corriges/integrales-terminale", "exercices-corriges/equations-differentielles-terminale"],
   "chapitresLies": [
     "terminale/primitives",
     "terminale/calcul-integral",
@@ -137,6 +137,8 @@ $C$ désigne une constante réelle.
 | $y' = ay + f$ | $y = y_p + C\,\mathrm{e}^{ax}$, où $y_p$ est une solution particulière |
 
 La condition initiale $y(x_0) = y_0$ fixe la valeur de $C$.
+
+Une équation différentielle et une intégrale réunies dans un même problème (vitesse puis distance parcourue) sont traitées dans les [exercices corrigés de terminale sur les équations différentielles](/ressources-gratuites/exercices-corriges/equations-differentielles-terminale/).
 
 ## VII. Primitives du supérieur {Supérieur}
 

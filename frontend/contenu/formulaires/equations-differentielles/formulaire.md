@@ -18,7 +18,7 @@
     { "nom": "famille_solutions", "alt": "Courbes des solutions de l’équation y′ = −y + 2 : toutes se rapprochent de la droite y = 2, solution constante ; la solution telle que y(0) = 4,2 est mise en évidence." },
     { "nom": "oscillations_amorties", "alt": "Solution d’une équation différentielle du second ordre dont l’équation caractéristique a des racines complexes : une oscillation amortie, comprise entre les courbes ± e^(−0,3t)." }
   ],
-  "liees": ["physique-chimie/formulaire-mecanique-prepa", "physique-chimie/electrocinetique", "bac/sujet-bac-maths-corrige"],
+  "liees": ["physique-chimie/formulaire-mecanique-prepa", "physique-chimie/electrocinetique", "bac/sujet-bac-maths-corrige", "exercices-corriges/equations-differentielles-terminale"],
   "chapitresLies": [
     "terminale/equations-differentielles",
     "terminale/primitives",
@@ -65,6 +65,8 @@ Si $a < 0$, toutes les solutions tendent vers la solution constante $-\dfrac{b}{
 La solution constante est $y = \dfrac{6}{2} = 3$, donc $y(x) = C\,\mathrm{e}^{2x} + 3$. Avec $y(0) = C + 3 = 5$, on trouve $C = 2$ :
 $$y(x) = 2\,\mathrm{e}^{2x} + 3$$
 :::
+
+Pour s’entraîner à résoudre $y' = ay + b$ avec une condition initiale, puis sur des modélisations de type bac, voir les [exercices corrigés de terminale sur les équations différentielles](/ressources-gratuites/exercices-corriges/equations-differentielles-terminale/).
 
 ## IV. Équation avec second membre $y' = ay + f$ {Lycée}
 

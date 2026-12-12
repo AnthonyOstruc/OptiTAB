@@ -254,6 +254,7 @@ def remplacer(texte):
 
 INFOS = {
     "slug": "unites-si-constantes-physiques",
+    "section": "physique-chimie",
     "titre": "Unités du Système international et constantes physiques",
     "titreCourt": "Unités SI et constantes physiques",
     "titreSeo": "Unités SI et constantes physiques : tableau complet et valeurs",
@@ -275,7 +276,8 @@ INFOS = {
         {"nom": "unites_de_base", "alt": "Les 7 unités de base du Système international et la constante qui définit chacune depuis 2019 : la seconde (s) par la fréquence du césium Δν(Cs), le mètre (m) par la vitesse de la lumière c, le kilogramme (kg) par la constante de Planck h, l’ampère (A) par la charge élémentaire e, le kelvin (K) par la constante de Boltzmann kB, la mole (mol) par la constante d’Avogadro NA et la candela (cd) par l’efficacité lumineuse Kcd."},
     ],
     "liees": ["methodes/convertisseur-d-unites", "physique-chimie/masse-volumique-des-materiaux", "tables/puissances-de-10-prefixes", "tables/tableau-de-conversion",
-              "physique-chimie/quantite-de-matiere-concentration", "physique-chimie/formules-de-mecanique"],
+              "physique-chimie/quantite-de-matiere-concentration", "physique-chimie/formules-de-mecanique",
+              "exercices-corriges-physique-chimie/refraction-snell-descartes-seconde"],
     "faq": [
         ["Quelles sont les 7 unités de base du Système international ?", "Le mètre (m) pour les longueurs, le kilogramme (kg) pour les masses, la seconde (s) pour le temps, l’ampère (A) pour l’intensité du courant, le kelvin (K) pour la température, la mole (mol) pour la quantité de matière et la candela (cd) pour l’intensité lumineuse. Toutes les autres unités s’en déduisent : par exemple 1 N = 1 kg·m·s⁻²."],
         ["Quelle est la valeur de la constante de Planck ?", "Depuis le 20 mai 2019, elle vaut exactement h = 6,626 070 15 × 10⁻³⁴ J·s : cette valeur fixée sert à définir le kilogramme. Dans les exercices du lycée, on utilise h = 6,63 × 10⁻³⁴ J·s."],
@@ -411,6 +413,8 @@ m signifie mètre ou milli, M signifie méga. Ainsi ms est une milliseconde, mai
 Depuis le 20 mai 2019, ces constantes ont une valeur **fixée exactement**, sans aucune incertitude. Ce sont elles qui définissent les unités : le mètre, par exemple, est la distance parcourue par la lumière dans le vide en 1/299 792 458 seconde.
 
 {TABLE_DEFINITION}
+
+Dans un milieu transparent, la lumière va moins vite que dans le vide : l’indice de réfraction du milieu vaut $n = \dfrac{c}{v}$. Les [exercices corrigés sur la réfraction en Seconde](/ressources-gratuites/exercices-corriges-physique-chimie/refraction-snell-descartes-seconde/) s’en servent pour calculer la vitesse de la lumière dans la glace et dans le cristal, puis appliquent la loi de Snell-Descartes.
 
 ## VI. Les autres constantes fondamentales {Supérieur}
 

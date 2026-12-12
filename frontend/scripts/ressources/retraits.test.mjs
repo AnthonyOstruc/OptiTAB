@@ -78,7 +78,7 @@ test('physique-chimie : la fiche du chapitre, sinon celle de la classe, sinon la
   assert.equal(R.pageChapitre(lune5), RACINE_PC)
   assert.equal(R.pageClasse(PC3), `${RACINE_PC}formules-physique-chimie-brevet/`)
   assert.equal(R.pageClasse(PCT), RACINE_PC)
-  assert.equal(R.nom(RACINE_PC), 'Physique-chimie')
+  assert.equal(R.nom(RACINE_PC), 'Formules de physique-chimie')
   assert.equal(R.nom(`${RACINE_PC}formules-physique-chimie-brevet/`), 'Formules du brevet')
 })
 

@@ -1,6 +1,7 @@
 ---
 {
   "slug": "ions-courants",
+  "section": "chimie",
   "titre": "Les ions : liste, formules, charges et tests",
   "titreCourt": "Les ions courants",
   "titreSeo": "Liste des ions courants : formules, charges et tests",
@@ -49,7 +50,8 @@
     "physique-chimie/tableau-periodique",
     "physique-chimie/quantite-de-matiere-concentration",
     "physique-chimie/formules-physique-chimie-brevet",
-    "physique-chimie/electrochimie-corrosion-exercices-corriges"
+    "exercices-corriges-physique-chimie/electrochimie-corrosion",
+    "exercices-corriges-physique-chimie/oxydoreduction-premiere"
   ],
   "faq": [
     [
@@ -255,3 +257,5 @@ La plupart des ions sont incolores en solution ($\mathrm{Na^+}$, $\mathrm{K^+}$,
 | ion nickel II | $\mathrm{Ni^{2+}}$ | vert |
 
 Le diiode $\mathrm{I_2}$, qui n’est pas un ion, colore l’eau en jaune orangé à brun selon sa concentration.
+
+Les [exercices corrigés d’oxydoréduction](/ressources-gratuites/exercices-corriges-physique-chimie/oxydoreduction-premiere/) se servent de ces couleurs : le bleu des ions cuivre II, qui apparaît quand un acide attaque le cuivre, et la teinte du diiode, qui disparaît à l’équivalence d’un titrage.

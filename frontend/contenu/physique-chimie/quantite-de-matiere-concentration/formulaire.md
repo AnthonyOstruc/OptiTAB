@@ -1,6 +1,7 @@
 ---
 {
   "slug": "quantite-de-matiere-concentration",
+  "section": "chimie",
   "titre": "Quantité de matière, concentration et dilution : toutes les formules",
   "titreCourt": "Quantité de matière et concentration",
   "titreSeo": "Quantité de matière, concentration, dilution : formules",
@@ -23,7 +24,10 @@
     { "nom": "montage_titrage", "alt": "Montage d’un titrage : une burette graduée contient la solution titrante de concentration CB connue ; en dessous, un bécher contient la solution titrée de volume VA connu, avec un barreau aimanté, posé sur un agitateur magnétique." }
   ],
   "liees": [
-    "physique-chimie/tableau-d-avancement-exercices-corriges",
+    "exercices-corriges-physique-chimie/tableau-d-avancement-premiere",
+    "exercices-corriges-physique-chimie/loi-de-beer-lambert-premiere",
+    "exercices-corriges-physique-chimie/quantite-de-matiere-seconde",
+    "exercices-corriges-physique-chimie/dilution-seconde",
     "physique-chimie/formules-physique-chimie-brevet",
     "physique-chimie/unites-si-constantes-physiques",
     "physique-chimie/masse-volumique-des-materiaux",
@@ -147,6 +151,8 @@ On veut 100,0 mL de solution à 2,0 g/L à partir d’une solution mère à 10
 $V_1$ est le volume **final** de la solution fille, pas le volume d’eau ajouté. Dans l’exemple, on n’ajoute pas 100 mL d’eau : on complète la fiole de 100,0 mL jusqu’au trait de jauge, ce qui revient à ajouter environ 80 mL d’eau.
 :::
 
+Pour s’entraîner, les [exercices corrigés sur la dilution en Seconde](/ressources-gratuites/exercices-corriges-physique-chimie/dilution-seconde/) calculent un facteur de dilution et un volume à prélever, choisissent la verrerie et remettent un protocole dans l’ordre, jusqu’à un exercice type bac.
+
 ::: conseil La verrerie de précision
 Pour prélever $V_0$ : une **pipette jaugée**. Pour le volume final : une **fiole jaugée**. L’éprouvette graduée et le bécher sont beaucoup moins précis.
 :::
@@ -195,12 +201,21 @@ $$n = \dfrac{N}{N_{\mathrm{A}}}$$
 | $N_{\mathrm{A}}$ | constante d’Avogadro | $\mathrm{mol^{-1}}$ |
 
 ::: exemple
-Une molécule d’eau a une masse $m_{\mathrm{ent}} = 2 \times 1{,}67 \times 10^{-27} + 2{,}66 \times 10^{-26} = 2{,}99 \times 10^{-26}$ kg (deux atomes d’hydrogène et un atome d’oxygène). Un litre d’eau a une masse de 1,00 kg : il contient $N = \dfrac{1{,}00}{2{,}99 \times 10^{-26}} = 3{,}34 \times 10^{25}$ molécules, soit $n = \dfrac{3{,}34 \times 10^{25}}{6{,}02 \times 10^{23}} = 55{,}5$ mol.
+Une molécule d’eau contient deux atomes d’hydrogène et un atome d’oxygène. Sa masse vaut :
+
+$$\begin{aligned}
+m_{\mathrm{ent}} &= 2 \times 1{,}67 \times 10^{-27} + 2{,}66 \times 10^{-26} \\
+&= 2{,}99 \times 10^{-26}\ \text{kg}
+\end{aligned}$$
+
+Un litre d’eau a une masse de 1,00 kg : il contient $N = \dfrac{1{,}00}{2{,}99 \times 10^{-26}} = 3{,}34 \times 10^{25}$ molécules, soit $n = \dfrac{3{,}34 \times 10^{25}}{6{,}02 \times 10^{23}} = 55{,}5$ mol.
 :::
 
 Tout passe par la quantité de matière. Le schéma ci-dessous résume les quatre façons de la calculer : la relation avec le nombre d’entités est vue en Seconde, les trois autres en Première (parties VII à IX).
 
 [IMAGE_2]
+
+Pour s’entraîner, les [exercices corrigés sur la quantité de matière en Seconde](/ressources-gratuites/exercices-corriges-physique-chimie/quantite-de-matiere-seconde/) calculent la masse d’une molécule et d’un ion, un nombre d’entités et une quantité de matière, jusqu’à un exercice type bac.
 
 ## VI. La réaction chimique et le réactif limitant {Lycée}
 
@@ -362,6 +377,8 @@ Avec la gamme étalon ci-dessus, la droite a pour équation $A = 1{,}2 \times C$
 La loi de Beer-Lambert ne vaut que pour des solutions assez **diluées** : au-delà, les points de la gamme ne sont plus alignés et il faut diluer la solution. On mesure à une longueur d’onde fixée, en général celle du maximum d’absorption.
 :::
 
+Pour s’entraîner, les [exercices corrigés sur la loi de Beer-Lambert](/ressources-gratuites/exercices-corriges-physique-chimie/loi-de-beer-lambert-premiere/) relient le spectre d’une solution à sa couleur, puis vont de la dilution d’une solution trop absorbante jusqu’à un dosage par étalonnage type bac.
+
 ## XI. L’avancement et le tableau d’avancement {Lycée}
 
 *Programme de Première.*
@@ -385,7 +402,7 @@ Voici le tableau d’avancement de la combustion de 0,50 mol de méthane avec 0
 
 Pour le méthane, $0{,}50 - x = 0$ donne $x = 0{,}50$ mol ; pour le dioxygène, $0{,}80 - 2x = 0$ donne $x = 0{,}40$ mol. La plus petite valeur l’emporte : $x_{\max} = 0{,}40$ mol, et le dioxygène est le réactif limitant (en orange). Il reste 0,10 mol de méthane en excès.
 
-Pour s’entraîner, les [exercices corrigés sur le tableau d’avancement](/ressources-gratuites/physique-chimie/tableau-d-avancement-exercices-corriges/) vont du réactif limitant jusqu’à un titrage et à un exercice type bac sur le rendement d’une synthèse.
+Pour s’entraîner, les [exercices corrigés sur le tableau d’avancement](/ressources-gratuites/exercices-corriges-physique-chimie/tableau-d-avancement-premiere/) vont du réactif limitant jusqu’à un titrage et à un exercice type bac sur le rendement d’une synthèse.
 
 ::: definition Transformation totale ou non totale
 On compare l’avancement final $x_f$, déduit des mesures, à l’avancement maximal. Si $x_f = x_{\max}$, la transformation est **totale** : le réactif limitant a entièrement disparu. Si $x_f < x_{\max}$, elle est **non totale**.
@@ -426,7 +443,14 @@ $$\begin{aligned}
 &\longrightarrow \mathrm{Mn^{2+} + 5\,Fe^{3+} + 4\,H_2O}
 \end{aligned}$$
 
-La teinte violette persiste à partir de $V_{\mathrm{E}} = 12{,}5$ mL. Avec $a = 5$ (ions fer II) et $b = 1$ (permanganate) : $n_0 = 5 \times 2{,}00 \times 10^{-2} \times 12{,}5 \times 10^{-3} = 1{,}25 \times 10^{-3}$ mol, donc $C = \dfrac{1{,}25 \times 10^{-3}}{10{,}0 \times 10^{-3}} = 0{,}125$ mol/L.
+La teinte violette persiste à partir de $V_{\mathrm{E}} = 12{,}5$ mL. Avec $a = 5$ (ions fer II) et $b = 1$ (permanganate) :
+
+$$\begin{aligned}
+n_0 &= 5 \times 2{,}00 \times 10^{-2} \times 12{,}5 \times 10^{-3} \\
+&= 1{,}25 \times 10^{-3}\ \text{mol}
+\end{aligned}$$
+
+La concentration vaut donc $C = \dfrac{1{,}25 \times 10^{-3}}{10{,}0 \times 10^{-3}} = 0{,}125$ mol/L.
 :::
 
 ::: remarque Oxydant, réducteur et demi-équations

@@ -122,7 +122,8 @@
     "tables/table-trigonometrique",
     "formulaires/trigonometrie",
     "exercices-corriges/thales-3e",
-    "exercices-corriges/pythagore-4e"
+    "exercices-corriges/pythagore-4e",
+    "exercices-corriges/trigonometrie-premiere"
   ],
   "chapitresLies": [
     "3e/trigonometrie-du-triangle-rectangle",
@@ -179,7 +180,7 @@
 - Pour un angle aigu, le cosinus et le sinus sont compris entre $0$ et $1$. La calculatrice doit être réglée **en degrés**.
 :::
 
-Le [formulaire Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/) résume les trois rapports, et la [table trigonométrique de 0° à 90°](/ressources-gratuites/tables/table-trigonometrique/) donne les cosinus, sinus et tangentes sans calculatrice. Les autres théorèmes du triangle sont travaillés dans les [exercices corrigés sur le théorème de Thalès](/ressources-gratuites/exercices-corriges/thales-3e/) et sur le [théorème de Pythagore](/ressources-gratuites/exercices-corriges/pythagore-4e/). Au lycée, la trigonométrie continue avec le cercle trigonométrique : voir le [formulaire de trigonométrie](/ressources-gratuites/formulaires/trigonometrie/).
+Le [formulaire Pythagore, Thalès et trigonométrie](/ressources-gratuites/formulaires/pythagore-thales-trigonometrie/) résume les trois rapports, et la [table trigonométrique de 0° à 90°](/ressources-gratuites/tables/table-trigonometrique/) donne les cosinus, sinus et tangentes sans calculatrice. Les autres théorèmes du triangle sont travaillés dans les [exercices corrigés sur le théorème de Thalès](/ressources-gratuites/exercices-corriges/thales-3e/) et sur le [théorème de Pythagore](/ressources-gratuites/exercices-corriges/pythagore-4e/). Au lycée, la trigonométrie continue avec le cercle trigonométrique : voir le [formulaire de trigonométrie](/ressources-gratuites/formulaires/trigonometrie/) et les [exercices corrigés de trigonométrie de Première](/ressources-gratuites/exercices-corriges/trigonometrie-premiere/).
 
 ## Exercice 1 : Calculer une longueur avec le cosinus, le sinus ou la tangente {Collège}
 

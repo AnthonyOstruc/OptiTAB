@@ -22,7 +22,7 @@ import {
   RUBRIQUES, donneesAccueil, figuresAPublier, jsonldFormulaire, jsonldFormulaires,
   lireFormulaires, llmsFormulaires, markdownFormulaire, pageFormulaire, pageFormulaires, rendreFormulaire, urlFormulaire
 } from './formulaires.mjs'
-import { FAQ, correspondances, jsonldAccueil, llmsTxt, planDuSite } from './seo.mjs'
+import { correspondances, faqAccueil, jsonldAccueil, llmsTxt, markdownAccueil, planDuSite } from './seo.mjs'
 import { HUB_EXERCICES, adressesChapitre, preparerRetraits } from './retraits.mjs'
 
 const ICI = path.dirname(fileURLToPath(import.meta.url))
@@ -131,17 +131,20 @@ async function main() {
     return
   }
 
-  // Accueil des ressources
+  // Accueil des ressources : titre, description, introduction, chiffres, classes et date
+  // calculés à partir des pages (donneesAccueil) ; même contenu dans sa version texte.
   const accueil = donneesAccueil(formulaires)
-  const descriptionAccueil = 'Exercices de maths corrigés pas à pas, formulaires, tables et méthodes avec calculateurs, formules de physique-chimie expliquées. Gratuit, sans inscription.'
+  const faqAccueilPage = faqAccueil(accueil)
   finaliser(RACINE, {
-    titre: 'Ressources gratuites de maths et de physique-chimie',
-    description: descriptionAccueil,
-    contenu: pageAccueil(FAQ, accueil),
+    titre: accueil.titre,
+    description: accueil.description,
+    contenu: pageAccueil(faqAccueilPage, accueil),
     catalogue, ctx,
-    jsonld: jsonldAccueil(accueil, descriptionAccueil)
+    markdown: `${RACINE}index.md`,
+    jsonld: jsonldAccueil(accueil, faqAccueilPage)
   })
-  plan.unshift({ chemin: RACINE })
+  ecrire(`${RACINE}index.md`, markdownAccueil(accueil, faqAccueilPage))
+  plan.unshift({ chemin: RACINE, modifie: accueil.modifie })
 
   // Index de la recherche de l'accueil : [titre, rubrique, adresse, mots en plus].
   const index = formulaires.map((f) => [f.titre, RUBRIQUES[f.categorie || 'formulaire']?.court || 'Formulaire', urlFormulaire(f), [f.resume, f.theme, ...f.motsCles].filter(Boolean).join(' ')])
@@ -150,6 +153,16 @@ async function main() {
   // Anciennes pages d'accueil des ressources : la liste des exercices corrigés ou l'accueil.
   ecrirePage(`${RACINE}exercices/`, pageRedirection(HUB_EXERCICES, 'Exercices corrigés de maths'))
   for (const ancien of ['cours/', 'syntheses/', 'maths/']) ecrirePage(`${RACINE}${ancien}`, pageRedirection(RACINE))
+  // Pages déplacées (champ « anciennesAdresses ») : chaque ancienne adresse renvoie
+  // vers la nouvelle (exercices de physique-chimie, rubrique à part depuis le 11/12/2026).
+  const adressesActuelles = new Set(formulaires.map(urlFormulaire))
+  for (const f of formulaires) {
+    for (const ancienne of f.anciennesAdresses || []) {
+      if (!/^\/ressources-gratuites\/.+\/$/.test(ancienne) || adressesActuelles.has(ancienne)) throw new Error(`${f.categorie} ${f.slug} : ancienne adresse invalide ou encore utilisée (${ancienne})`)
+      ecrirePage(ancienne, pageRedirection(urlFormulaire(f), f.titreCourt))
+      ecrire(`${ancienne}index.md`, `# ${f.titre}\n\nCette page a changé d’adresse : [${f.titre}](${absolu(urlFormulaire(f))})\n`)
+    }
+  }
   // Cours gratuits retirés le 07/12/2026, en maths puis en physique-chimie (et le CP,
   // retiré le 01/12/2026) : chaque ancienne page (classe, cours, fiche, exercices) renvoie
   // vers la page gratuite la plus proche (règles dans retraits.mjs) ; sa version texte (index.md) l'indique.
@@ -222,13 +235,12 @@ async function main() {
   genererFormulaires(formulaires, catalogue, ctx, plan)
   journal(`formulaires et tables : ${formulaires.length}`)
 
-  // Date de l'accueil des ressources : celle de la page la plus récente qu'il présente
-  // (pas la date de construction, sinon Google ne se fie plus aux dates du plan).
-  const accueilPlan = plan.find((x) => x.chemin === RACINE)
-  if (accueilPlan) accueilPlan.modifie = plan.map((x) => x.modifie).filter(Boolean).map(String).sort().pop()
+  // Date de l'accueil des ressources (plan du site, page, données structurées) : celle de
+  // la page la plus récente qu'il présente (accueil.modifie), pas la date de construction,
+  // sinon Google ne se fie plus aux dates du plan.
   ecrire('sitemap-ressources.xml', planDuSite(plan))
   ecrire('sitemap-blog.xml', planDuSite(planBlog))
-  ecrire('llms.txt', llmsTxt() + llmsFormulaires(formulaires) + llmsBlog(articles))
+  ecrire('llms.txt', llmsTxt(accueil) + llmsFormulaires(formulaires) + llmsBlog(articles))
   retirerAnciennesAdresses()
 
   journal(`${plan.length} pages de ressources et ${planBlog.length} pages du blog dans les plans du site, ${totalFormules} formules composées, en ${Math.round((Date.now() - debut) / 1000)} s → ${SORTIE}`)

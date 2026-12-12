@@ -17,7 +17,7 @@
   "figures": [
     { "nom": "intervalles", "alt": "Deux droites graduées : les solutions de x < 3 forment l’intervalle ]−∞ ; 3[, crochet ouvert en 3 ; celles de −2 ≤ x ≤ 1 forment l’intervalle [−2 ; 1], crochets fermés." }
   ],
-  "liees": ["exercices-corriges/equations-4e", "exercices-corriges/calcul-litteral-3e", "exercices-corriges/equations-de-droites-seconde"],
+  "liees": ["exercices-corriges/equations-4e", "exercices-corriges/calcul-litteral-3e", "exercices-corriges/equations-de-droites-seconde", "exercices-corriges/identites-remarquables-seconde"],
   "chapitresLies": [
     "5e/inconnues-et-equations-simples",
     "4e/equations-et-resolution-de-problemes",
@@ -84,6 +84,8 @@ $$\frac{A}{B} = 0 \iff A = 0 \text{ et } B \neq 0$$
 ::: exemple Résoudre $\dfrac{x - 2}{x + 1} = 0$
 On a $x - 2 = 0$ et $x \neq -1$ : la seule solution est $x = 2$.
 :::
+
+Pour s’entraîner sur des équations qu’il faut d’abord factoriser, voir les [exercices corrigés de seconde sur les identités remarquables](/ressources-gratuites/exercices-corriges/identites-remarquables-seconde/).
 
 ## IV. Équations $x^2 = a$ {Collège}
 

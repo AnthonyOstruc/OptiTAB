@@ -1,6 +1,7 @@
 ---
 {
   "slug": "lois-de-l-electricite",
+  "section": "physique",
   "titre": "Électricité : toutes les lois et formules",
   "titreCourt": "Lois de l’électricité",
   "titreSeo": "Lois de l’électricité : formules, schémas et exemples",
@@ -24,7 +25,8 @@
     { "nom": "charge_condensateur", "alt": "Tension aux bornes d’un condensateur en fonction du temps : à la charge, elle monte vers E et atteint 63 % de E au bout de τ ; à la décharge, elle descend de E vers 0. La tangente à l’origine de la charge coupe la valeur E à t = τ." }
   ],
   "liees": [
-    "physique-chimie/loi-d-ohm-exercices-corriges",
+    "exercices-corriges-physique-chimie/loi-d-ohm-4e",
+    "exercices-corriges-physique-chimie/circuit-rc-condensateur-terminale",
     "physique-chimie/formules-physique-chimie-brevet",
     "physique-chimie/electrocinetique",
     "tables/puissances-de-10-prefixes"
@@ -118,7 +120,7 @@ Une résistance de 47 Ω est soumise à une tension de 4,7 V. L’intensité d
 On convertit les mA en A et les kΩ en Ω avant de calculer. La loi d’Ohm ne s’applique qu’à un conducteur ohmique (une résistance), pas à une lampe ni à une diode.
 :::
 
-Pour s’entraîner, les [exercices corrigés sur la loi d’Ohm](/ressources-gratuites/physique-chimie/loi-d-ohm-exercices-corriges/) vont du calcul de $U$, $R$ ou $I$ jusqu’à un exercice type brevet, avec la résistance de protection d’une DEL.
+Pour s’entraîner, les [exercices corrigés sur la loi d’Ohm](/ressources-gratuites/exercices-corriges-physique-chimie/loi-d-ohm-4e/) vont du calcul de $U$, $R$ ou $I$ jusqu’à un exercice type brevet, avec la résistance de protection d’une DEL.
 
 ::: remarque Associer des résistances
 Ces formules découlent des lois des circuits : en série, les résistances s’ajoutent, $R = R_1 + R_2$ ; en dérivation, $1/R = 1/R_1 + 1/R_2$, soit $R = \dfrac{R_1 \times R_2}{R_1 + R_2}$. Avec 100 Ω et 220 Ω : 320 Ω en série, environ 69 Ω en dérivation.
@@ -345,6 +347,8 @@ Avec $R = 10$ kΩ $= 1{,}0 \times 10^{4}$ Ω et $C = 100$ µF $= 1{,}0 \times
 :::
 
 Les **capteurs capacitifs** (écrans tactiles, accéléromètres des téléphones, détecteurs de niveau) mesurent une variation de capacité.
+
+Pour s’entraîner, les [exercices corrigés sur le circuit RC et le condensateur](/ressources-gratuites/exercices-corriges-physique-chimie/circuit-rc-condensateur-terminale/) vont de la relation $q = C\,u$ jusqu’à un exercice type bac sur la mémoire vive d’un ordinateur.
 
 ## XIII. Les conversions utiles {Collège}
 

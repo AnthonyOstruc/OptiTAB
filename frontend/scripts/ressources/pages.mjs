@@ -34,7 +34,9 @@ const ICONES = {
   table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M9 4v16M15 4v16"/>',
   calcul: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7v3h-7z"/><path d="M8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/>',
   operation: '<path d="M7 3.5v7M3.5 7h7M14 7h6.5M4.5 15.5l5 5M9.5 15.5l-5 5M14 18h6.5"/><path d="M17.25 15.25h.01M17.25 20.75h.01"/>',
-  physique: '<path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/>'
+  physique: '<path d="M9 3h6M10 3v6.5L4.6 18.4A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.4-2.6L14 9.5V3"/><path d="M7.5 15h9"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  calendrier: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
 }
 const icone = (nom, cls = 'rg-ico') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONES[nom]}</svg>`
 
@@ -72,7 +74,7 @@ function pied(catalogue) {
   const exos = catalogue.exercicesCorriges
   const colonnes = (exos?.classes.length
     ? `<div class="rg-footer__col"><p class="rg-footer__title">Exercices corrigés</p><ul>${exos.classes.map((c) => `<li><a href="${c.url}">Maths ${e(/^\d/.test(c.cle) ? c.cle : c.titre)}</a></li>`).join('')}<li><a href="${exos.url}">Tous les exercices</a></li></ul></div>`
-    : '') + `<div class="rg-footer__col"><p class="rg-footer__title">Physique-chimie</p><ul>${FICHES_PC_PIED.map(([slug, texte]) => `<li><a href="${RACINE}physique-chimie/${slug}/">${texte}</a></li>`).join('')}<li><a href="${RACINE}physique-chimie/">Toutes les fiches</a></li></ul></div>`
+    : '') + `<div class="rg-footer__col"><p class="rg-footer__title">Physique-chimie</p><ul><li><a href="${RACINE}exercices-corriges-physique-chimie/">Exercices corrigés</a></li>${FICHES_PC_PIED.map(([slug, texte]) => `<li><a href="${RACINE}physique-chimie/${slug}/">${texte}</a></li>`).join('')}<li><a href="${RACINE}physique-chimie/">Toutes les fiches</a></li></ul></div>`
   return `<footer class="rg-footer">
   <div class="rg-wrap rg-footer__grid">
     <div class="rg-footer__brand">
@@ -272,58 +274,148 @@ export function appelsAction(lieu) {
 </section>`
 }
 
-// Accueil des ressources : une seule question par bloc, dans l'ordre où le
-// visiteur se la pose. Chercher une notion (en-tête), les exercices corrigés de
-// sa classe, les pages les plus demandées, puis toutes les rubriques. Les cours
-// gratuits (maths, physique-chimie) sont retirés depuis le 07/12/2026.
-// blocs = donneesAccueil() de formulaires.mjs : { acces, rubriques, maternelle, exercices }.
+// ---------- Accueil des ressources ----------
+// Refait le 11/12/2026 (consigne du propriétaire : « pas trop dense, meilleure pour le
+// SEO et les IA, les choses importantes visibles, une page professionnelle »).
+//   1. En-tête : titre, phrase d'introduction, recherche, atouts, date de mise à jour.
+//   2. Toutes les rubriques : grandes cartes (exercices, formulaires, tables, méthodes),
+//      puis petites cartes (opérations, fiches, bac, maternelle).
+//   3. Choisir sa classe : une ligne par matière, une puce par classe.
+//   4. Le détail : les thèmes de chaque classe, repliés (details/summary).
+//   5. Cours particuliers, pages les plus recherchées, offres, questions fréquentes.
+// Tous les liens sont dans le HTML (aucun ne dépend de JavaScript). Tout le contenu vient
+// de donneesAccueil (formulaires.mjs) : une nouvelle page apparaît toute seule. Classes
+// « ra- » propres à cette page (ressources.css).
+// Atouts de l'en-tête (repris par la version texte, seo.mjs).
+export const ATOUTS_ACCUEIL = ['Gratuit et sans inscription', 'Corrigés détaillés pas à pas', 'Conformes aux programmes officiels']
+
+const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`
+const majuscule = (t) => t.charAt(0).toUpperCase() + t.slice(1)
+// Mot composé jamais coupé au trait d'union (« physique-chimie »).
+const insecable = (t) => e(t).replace(/(\S+-\S+)/g, '<span class="rg-insecable">$1</span>')
+
 export function pageAccueil(faq, blocs) {
-  const ligne = (id, titre, liens) => `<div class="rg-choix__ligne">
-      <h3 class="rg-choix__cycle" id="choix-${id}">${titre}</h3>
-      <ul class="rg-choix__classes" aria-labelledby="choix-${id}">${liens.map((l) => `<li><a href="${l.url}"><strong>${e(l.titre)}</strong><span>${e(l.meta)}</span></a></li>`).join('')}</ul>
-    </div>`
-  const { exercices } = blocs
-  const nbExercices = exercices.classes.reduce((n, c) => n + c.pages.reduce((k, p) => k + p.n, 0), 0)
-  const nbOutils = blocs.rubriques.filter((r) => ['formulaire', 'table', 'methode'].includes(r.cle)).reduce((n, r) => n + r.n, 0)
-  const lignesExercices = exercices.classes.map((c) => ligne(`ex-${c.cle}`, `<a href="${c.url}">${e(c.titre)}</a>`, c.pages)).join('\n    ')
-  return `<header class="rg-hero">
-  <div class="rg-wrap rg-hero__inner">
+  const { exercices, exercicesPC: pc, maternelle } = blocs
+  const principales = blocs.rubriques.filter((r) => r.principale)
+  const autres = blocs.rubriques.filter((r) => !r.principale)
+  const nomMatiere = (cle) => majuscule(blocs.matieres.find((m) => m.cle === cle)?.nomCourt || '')
+  const croissant = (classes) => [...classes].sort((a, b) => a.rang - b.rang)
+  const teinte = (matiere) => (matiere === 'physique-chimie' ? ' ra-pc' : '')
+
+  // Grandes cartes : titre, ce qu'elles contiennent, nombre et classes.
+  const carte = (r) => `<li><a class="ra-carte${teinte(r.matiere)}" href="${r.url}">
+        <span class="ra-carte__ico">${icone(r.icone)}</span>
+        <span class="ra-carte__corps">
+          <h3 class="ra-carte__titre">${insecable(r.titre)}</h3>
+          <span class="ra-carte__texte">${e(r.texte)}</span>
+          <span class="ra-carte__meta"><strong>${e(r.compte)}</strong>${r.etendue ? `<span>${e(majuscule(r.etendue))}</span>` : ''}</span>
+        </span>
+        ${icone('fleche', 'rg-ico ra-carte__fleche')}
+      </a></li>`
+  const petite = (r) => `<li><a class="ra-mini${teinte(r.matiere)}" href="${r.url}">
+        <span class="ra-mini__ico">${icone(r.icone)}</span>
+        <span class="ra-mini__corps"><h3 class="ra-mini__titre">${e(r.titre)}</h3><span class="ra-mini__meta">${e(r.compte)}</span></span>
+      </a></li>`
+
+  // Choisir sa classe : une ligne par matière (exercices corrigés) et la maternelle ;
+  // les classes sont groupées par cycle (Primaire, Collège, Lycée, Supérieur).
+  const classes = (bloc) => croissant(bloc.classes).map((c) => ({ texte: c.libelle, groupe: c.cycle, url: c.url }))
+  const lignes = [
+    exercices.classes.length && { id: 'maths', titre: nomMatiere('maths'), sous: 'Exercices corrigés', ico: 'formule', cache: exercices.titre, liens: classes(exercices) },
+    pc.classes.length && { id: 'physique-chimie', titre: nomMatiere('physique-chimie'), sous: 'Exercices corrigés', ico: 'physique', cache: pc.titre, liens: classes(pc) },
+    maternelle.sections.length && { id: 'maternelle', titre: 'Maternelle', sous: 'Activités illustrées', ico: 'cours', cache: maternelle.titre, liens: maternelle.sections.map((s) => ({ texte: s.titre, groupe: '', url: s.url })) }
+  ].filter(Boolean)
+  const groupes = (liens) => liens.reduce((g, x) => {
+    if (g.length && g[g.length - 1].nom === x.groupe) g[g.length - 1].liens.push(x)
+    else g.push({ nom: x.groupe, liens: [x] })
+    return g
+  }, [])
+  const ligne = (l) => `<div class="ra-choix__ligne ra-choix__ligne--${l.id}">
+        <div class="ra-choix__tete">
+          <span class="ra-choix__ico">${icone(l.ico)}</span>
+          <span><h3 class="ra-choix__matiere" id="ra-classe-${l.id}">${insecable(l.titre)}</h3><span class="ra-choix__sous">${e(l.sous)}</span></span>
+        </div>
+        <div class="ra-puces" role="group" aria-labelledby="ra-classe-${l.id}">
+          ${groupes(l.liens).map((g) => `<div class="ra-groupe">${
+            // Pas de nom de groupe quand il redit la classe (« Supérieur »).
+            g.nom && !(g.liens.length === 1 && g.liens[0].texte === g.nom) ? `<span class="ra-groupe__nom">${e(g.nom)}</span>` : ''
+          }<ul class="ra-groupe__liste">${g.liens.map((x) => `<li><a class="ra-puce" href="${x.url}"><span class="rg-visually-hidden">${e(l.cache)}, </span>${e(x.texte)}</a></li>`).join('')}</ul></div>`).join('\n          ')}
+        </div>
+      </div>`
+
+  // Le détail : une colonne par matière, une classe par volet replié.
+  const volets = (bloc, matiere) => {
+    if (!bloc.classes.length) return ''
+    const nom = nomMatiere(matiere)
+    return `<div class="ra-detail__col${teinte(matiere)}">
+        <div class="ra-detail__tete">
+          <h3 class="ra-detail__matiere">${insecable(nom)}</h3>
+          <a class="ra-lien" href="${bloc.url}">Tout voir<span class="rg-visually-hidden"> : ${e(bloc.titre.toLowerCase())}</span> ${icone('fleche')}</a>
+        </div>
+        <div class="ra-volets">
+        ${croissant(bloc.classes).map((c) => `<details class="ra-volet" id="${matiere}-${c.cle}">
+          <summary class="ra-volet__resume"><span class="ra-volet__classe">${e(c.libelle)}</span><span class="ra-volet__meta">${pluriel(c.pages.length, 'thème', 'thèmes')} · ${pluriel(c.n, 'exercice', 'exercices')}</span>${icone('chevron', 'rg-ico ra-volet__chevron')}</summary>
+          <div class="ra-volet__corps">
+            <ul class="ra-volet__themes">${c.pages.map((p) => `<li><a href="${p.url}">${e(p.titre)}</a></li>`).join('')}</ul>
+            <a class="ra-lien" href="${c.url}">Les exercices de ${e(nom.toLowerCase())} ${e(c.en)} ${icone('fleche')}</a>
+          </div>
+        </details>`).join('\n        ')}
+        </div>
+      </div>`
+  }
+
+  return `<header class="ra-hero">
+  <div class="rg-wrap ra-hero__inner">
     ${filAriane([['Accueil', '/'], ['Ressources gratuites', RACINE]])}
-    <h1 class="rg-h1 rg-h1--hero">Ressources gratuites de maths et de physique-chimie</h1>
-    <p class="rg-lead">Des exercices de maths corrigés pas à pas, des formulaires, des tables, des méthodes avec calculateurs et des fiches à imprimer. En physique-chimie : les formules expliquées, le tableau périodique et les unités du SI.</p>
+    <h1 class="ra-h1">${e(blocs.titreDebut)} <span class="ra-h1__suite">${insecable(blocs.titreSuite)}</span></h1>
+    <p class="ra-lead">${insecable(blocs.chapo)}</p>
     ${RECHERCHE}
-    <ul class="rg-garanties">
-      ${nbExercices ? `<li>${icone('check')}<span><strong>${nbExercices}</strong> exercices de maths corrigés</span></li>` : ''}
-      ${nbOutils ? `<li>${icone('check')}<span><strong>${nbOutils}</strong> formulaires, tables et méthodes</span></li>` : ''}
-      <li>${icone('check')}<span>Sans inscription</span></li>
+    <ul class="ra-atouts">
+      ${ATOUTS_ACCUEIL.map((a) => `<li>${icone('check')}<span>${e(a)}</span></li>`).join('\n      ')}
     </ul>
+    ${blocs.modifie ? `<p class="ra-maj">${icone('calendrier')}<span>Mis à jour le <time datetime="${blocs.modifie}">${e(blocs.modifieTexte)}</time></span></p>` : ''}
   </div>
 </header>
-<div class="rg-wrap rg-home">
-  ${exercices.classes.length ? `<section class="rg-bloc" aria-labelledby="exercices-titre">
-    <div class="rg-bloc__tete">
-      <h2 class="rg-bloc__titre" id="exercices-titre">Exercices de maths corrigés</h2>
-      <a class="rg-bloc__lien" href="${exercices.url}">Chercher une méthode ${icone('fleche')}</a>
-    </div>
-    <p class="rg-bloc__texte">${e(exercices.texte)} La méthode, les étapes du calcul et l’erreur fréquente à éviter, à chaque question.</p>
-    <div class="rg-choix rg-choix--exercices">
-    ${lignesExercices}
-    </div>
-  </section>` : ''}
-  <section class="rg-bloc" aria-labelledby="acces-titre">
-    <h2 class="rg-bloc__titre" id="acces-titre">Accès rapide</h2>
-    <ul class="rg-acces">${blocs.acces.map((a) => `<li><a href="${a.url}">${e(a.titre)}</a></li>`).join('')}</ul>
-  </section>
-  <section class="rg-bloc" aria-labelledby="outils-titre">
-    <h2 class="rg-bloc__titre" id="outils-titre">Toutes les ressources gratuites</h2>
-    <ul class="rg-rubs">${blocs.rubriques.map((r) => `<li><a class="rg-rub rg-rub--${r.cle}" href="${r.url}">
-      <span class="rg-rub__ico">${icone(r.icone)}</span>
-      <span class="rg-rub__corps"><h3 class="rg-rub__titre">${e(r.titre)}</h3><span class="rg-rub__texte">${e(r.texte)}</span><span class="rg-rub__compte">${e(r.compte)} ${icone('fleche')}</span></span>
-    </a></li>`).join('')}</ul>
+<section class="ra-bande" aria-labelledby="ra-rubriques">
+  <div class="rg-wrap">
+    <h2 class="ra-titre" id="ra-rubriques">Toutes les rubriques</h2>
+    <ul class="ra-cartes">
+      ${principales.map(carte).join('\n      ')}
+    </ul>
+    ${autres.length ? `<p class="ra-sous-titre">Aussi en accès libre</p>
+    <ul class="ra-minis">
+      ${autres.map(petite).join('\n      ')}
+    </ul>` : ''}
+  </div>
+</section>
+${lignes.length ? `<div class="ra-bande ra-bande--douce">
+  <div class="rg-wrap">
+    <section aria-labelledby="ra-classes">
+      <h2 class="ra-titre" id="ra-classes">Choisir sa classe</h2>
+      <p class="ra-intro">Les exercices corrigés de ta classe, en un clic.</p>
+      <div class="ra-choix">
+      ${lignes.map(ligne).join('\n      ')}
+      </div>
+    </section>
+    ${exercices.classes.length || pc.classes.length ? `<section class="ra-section--detail" aria-labelledby="ra-detail">
+      <h2 class="ra-titre" id="ra-detail">Tous les exercices corrigés, thème par thème</h2>
+      <p class="ra-intro">Ouvre une classe pour voir ses thèmes.</p>
+      <div class="ra-detail">
+      ${volets(exercices, 'maths')}
+      ${volets(pc, 'physique-chimie')}
+      </div>
+    </section>` : ''}
+  </div>
+</div>` : ''}
+<div class="rg-wrap ra-suite">
+  ${encartProf({ titre: 'Bloqué sur un exercice\u00a0?', texte: `Un prof te l’explique pas à pas, en cours particulier en ligne : ${coursMatieresEnTexte}, ${coursPortee}.`, lieu: 'ressources_accueil_milieu' })}
+  <section class="ra-section" aria-labelledby="ra-populaires">
+    <h2 class="ra-titre" id="ra-populaires">Les plus recherchées</h2>
+    <ul class="ra-populaires">${blocs.acces.map((a) => `<li><a href="${a.url}">${e(a.titre)}</a></li>`).join('')}</ul>
   </section>
   ${appelsAction('ressources_accueil')}
-  <section class="rg-faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Questions fréquentes</h2>
+  <section class="rg-faq ra-faq" aria-labelledby="faq-title">
+    <h2 class="ra-titre" id="faq-title">Questions fréquentes</h2>
     ${faq.map(([q, r]) => `<details class="rg-faq__item"><summary>${e(insecables(q))}</summary><p>${insecables(r)}</p></details>`).join('\n    ')}
   </section>
 </div>`

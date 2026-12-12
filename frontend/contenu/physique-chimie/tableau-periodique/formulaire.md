@@ -1,6 +1,7 @@
 ---
 {
   "slug": "tableau-periodique",
+  "section": "chimie",
   "titre": "Tableau périodique des éléments",
   "titreCourt": "Tableau périodique",
   "titreSeo": "Tableau périodique des éléments : interactif et à imprimer",

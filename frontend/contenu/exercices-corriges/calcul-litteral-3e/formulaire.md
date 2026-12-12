@@ -65,7 +65,8 @@
   "liees": [
     "formulaires/identites-remarquables-puissances",
     "formulaires/factorisation",
-    "formulaires/equations-inequations"
+    "formulaires/equations-inequations",
+    "exercices-corriges/identites-remarquables-seconde"
   ],
   "chapitresLies": [
     "3e/calcul-litteral",
@@ -123,7 +124,7 @@
 - **Produit nul** : $A \times B = 0$ si et seulement si $A = 0$ ou $B = 0$.
 :::
 
-Toutes ces règles sont rassemblées dans le [formulaire des identités remarquables](/ressources-gratuites/formulaires/identites-remarquables-puissances/) et dans le [formulaire de factorisation](/ressources-gratuites/formulaires/factorisation/). Pour s’entraîner d’abord à la simple et à la double distributivité, voir les [exercices corrigés de calcul littéral de 4e](/ressources-gratuites/exercices-corriges/calcul-litteral-4e/).
+Toutes ces règles sont rassemblées dans le [formulaire des identités remarquables](/ressources-gratuites/formulaires/identites-remarquables-puissances/) et dans le [formulaire de factorisation](/ressources-gratuites/formulaires/factorisation/). Pour s’entraîner d’abord à la simple et à la double distributivité, voir les [exercices corrigés de calcul littéral de 4e](/ressources-gratuites/exercices-corriges/calcul-litteral-4e/). La suite, en seconde : les [exercices corrigés sur les identités remarquables](/ressources-gratuites/exercices-corriges/identites-remarquables-seconde/).
 
 ## Exercice 1 : Les identités remarquables {Collège}
 

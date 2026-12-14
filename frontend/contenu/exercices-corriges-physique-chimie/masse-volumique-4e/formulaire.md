@@ -118,7 +118,9 @@
     "physique-chimie/masse-volumique-des-materiaux",
     "physique-chimie/formules-physique-chimie-brevet",
     "physique-chimie/unites-si-constantes-physiques",
-    "methodes/convertisseur-d-unites"
+    "methodes/convertisseur-d-unites",
+    "exercices-corriges-physique-chimie/changements-d-etat-5e",
+    "exercices-corriges-physique-chimie/masse-et-volume-5e"
   ],
   "faq": [
     [
@@ -172,7 +174,7 @@
 - **Flotter ou couler** : un objet flotte sur un liquide si sa masse volumique est plus petite que celle du liquide, il coule si elle est plus grande. Des liquides qui ne se mélangent pas se superposent, du plus dense, au fond, au moins dense, en haut.
 :::
 
-Le [tableau des masses volumiques](/ressources-gratuites/physique-chimie/masse-volumique-des-materiaux/) donne les valeurs d’une centaine de matériaux, et les [formules de physique-chimie du brevet](/ressources-gratuites/physique-chimie/formules-physique-chimie-brevet/) rassemblent toutes celles du collège.
+Le [tableau des masses volumiques](/ressources-gratuites/physique-chimie/masse-volumique-des-materiaux/) donne les valeurs d’une centaine de matériaux, et les [formules de physique-chimie du brevet](/ressources-gratuites/physique-chimie/formules-physique-chimie-brevet/) rassemblent toutes celles du collège. Pour revoir les bases de 5e, les [exercices corrigés sur les changements d’état](/ressources-gratuites/exercices-corriges-physique-chimie/changements-d-etat-5e/) montrent que la masse se conserve quand le volume change, par exemple quand l’eau gèle. Les [exercices corrigés sur la masse et le volume](/ressources-gratuites/exercices-corriges-physique-chimie/masse-et-volume-5e/) reprennent la lecture d’une éprouvette et la mesure d’un volume par déplacement d’eau.
 
 ## Exercice 1 : Calculer une masse volumique, une masse ou un volume {Collège}
 

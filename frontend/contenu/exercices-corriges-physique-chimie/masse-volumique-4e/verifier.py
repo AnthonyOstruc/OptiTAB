@@ -1221,6 +1221,12 @@ for chemin in ("physique-chimie/masse-volumique-des-materiaux", "physique-chimie
 gen = (FRONT / "contenu" / "physique-chimie" / "masse-volumique-des-materiaux" / "generer.py").read_text(encoding="utf-8")
 ok(f"exercices-corriges-physique-chimie/{SLUG}" in gen and f"/ressources-gratuites/exercices-corriges-physique-chimie/{SLUG}/" in gen and '"section": "chimie"' in gen,
    "le générateur du tableau des masses volumiques garde le lien retour et la partie")
+ok("Pour revoir les bases de 5e, les [exercices corrigés sur les changements d’état](/ressources-gratuites/exercices-corriges-physique-chimie/"
+   "changements-d-etat-5e/) montrent que la masse se conserve quand le volume change, par exemple quand l’eau gèle." in CORPS
+   and "exercices-corriges-physique-chimie/changements-d-etat-5e" in INFO["liees"], "lien vers les exercices de 5e sur les changements d’état")
+ok("quand l’eau gèle. Les [exercices corrigés sur la masse et le volume](/ressources-gratuites/exercices-corriges-physique-chimie/masse-et-volume-5e/) "
+   "reprennent la lecture d’une éprouvette et la mesure d’un volume par déplacement d’eau." in CORPS
+   and "exercices-corriges-physique-chimie/masse-et-volume-5e" in INFO["liees"], "lien vers les exercices de 5e sur la masse et le volume")
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):
     ok(lien.endswith("/"), f"lien sans « / » final : {lien}")
     ok((FRONT / "contenu" / lien.removeprefix("/ressources-gratuites/").strip("/") / "formulaire.md").exists(), f"lien mort : {lien}")

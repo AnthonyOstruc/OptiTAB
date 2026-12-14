@@ -585,6 +585,14 @@ ok(CORPS.index("## Exercice 2") < CORPS.index("[ABONNEMENT]") < CORPS.index("## 
 ok(CORPS.count("[CORRECTION]") == CORPS.count("[FIN_CORRECTION]") == 4, "4 corrections repliées")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
+ok(INFO["liees"] == ["physique-chimie/lois-de-l-electricite", "physique-chimie/formules-physique-chimie-brevet", "physique-chimie/unites-si-constantes-physiques",
+                     "formulaires/produit-en-croix-proportionnalite", "exercices-corriges-physique-chimie/puissance-et-energie-electrique-3e",
+                     "exercices-corriges-physique-chimie/circuit-electrique-5e"], "pages liées")
+ok("En 3e, les [exercices corrigés sur la puissance et l’énergie électrique](/ressources-gratuites/exercices-corriges-physique-chimie/"
+   "puissance-et-energie-electrique-3e/) prolongent ces lois avec $P = U \\times I$ et $E = P \\times t$." in CORPS, "lien vers la page de la puissance et de l’énergie")
+ok("Pour revoir les bases de 5e, les [exercices corrigés sur le circuit électrique](/ressources-gratuites/exercices-corriges-physique-chimie/"
+   "circuit-electrique-5e/) reprennent le schéma normalisé, le sens du courant et les montages en série et en dérivation." in CORPS,
+   "lien vers la page du circuit électrique (5e)")
 for chemin in ("physique-chimie/lois-de-l-electricite", "physique-chimie/formules-physique-chimie-brevet"):
     autre = (FRONT / "contenu" / chemin / "formulaire.md").read_text(encoding="utf-8")
     retour = json.loads(autre.split("\n---\n")[0].removeprefix("---\n"))

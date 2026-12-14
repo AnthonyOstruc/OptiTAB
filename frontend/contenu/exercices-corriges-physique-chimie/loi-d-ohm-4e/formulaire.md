@@ -127,7 +127,9 @@
     "physique-chimie/lois-de-l-electricite",
     "physique-chimie/formules-physique-chimie-brevet",
     "physique-chimie/unites-si-constantes-physiques",
-    "formulaires/produit-en-croix-proportionnalite"
+    "formulaires/produit-en-croix-proportionnalite",
+    "exercices-corriges-physique-chimie/puissance-et-energie-electrique-3e",
+    "exercices-corriges-physique-chimie/circuit-electrique-5e"
   ],
   "faq": [
     [
@@ -182,7 +184,7 @@
 - **Puissance et énergie** : $P = U \times I$ en watts, et $E = P \times t$, en joules si $t$ est en secondes, en wattheures si $t$ est en heures.
 :::
 
-Le [formulaire des lois de l’électricité](/ressources-gratuites/physique-chimie/lois-de-l-electricite/) reprend toutes ces lois jusqu’au lycée, et les [formules de physique-chimie du brevet](/ressources-gratuites/physique-chimie/formules-physique-chimie-brevet/) rassemblent celles de toute l’année de 3e.
+Le [formulaire des lois de l’électricité](/ressources-gratuites/physique-chimie/lois-de-l-electricite/) reprend toutes ces lois jusqu’au lycée, et les [formules de physique-chimie du brevet](/ressources-gratuites/physique-chimie/formules-physique-chimie-brevet/) rassemblent celles de toute l’année de 3e. En 3e, les [exercices corrigés sur la puissance et l’énergie électrique](/ressources-gratuites/exercices-corriges-physique-chimie/puissance-et-energie-electrique-3e/) prolongent ces lois avec $P = U \times I$ et $E = P \times t$. Pour revoir les bases de 5e, les [exercices corrigés sur le circuit électrique](/ressources-gratuites/exercices-corriges-physique-chimie/circuit-electrique-5e/) reprennent le schéma normalisé, le sens du courant et les montages en série et en dérivation.
 
 ## Exercice 1 : Calculer une tension, une résistance ou une intensité {Collège}
 

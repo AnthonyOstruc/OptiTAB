@@ -1643,6 +1643,147 @@ remplacé par « soit ». Mutation : texte 1 124 sur 1 124, dessins 93 sur 93
 Lien retour : poids et masse (3e), liées + une phrase « Au lycée… » à la fin
 du paragraphe des liens (son vérificateur : quatre liens, 0 erreur).
 
+`exercices-corriges-physique-chimie/puissance-et-energie-electrique-3e`
+(3e, ordre 27, le 14/12 ; remplace `3e/puissance-et-energie-electriques`,
+redirigé dans `retraits.mjs` et retiré de `lois-de-l-electricite`). Première
+page à **3 exercices** (consigne du 14/12 : 2 de thème + 1 type brevet ; les
+pages déjà faites gardent 4). Appareil à raclette (230 V, 1 200 W, 2 h 30 min :
+5,2 A, 3 kWh = 1,08 × 10⁷ J, 0,60 €) ; multiprise d'une buvette (gaufrier
+1 400 W + café 1 100 W : 10,9 A, P_max = 3 680 W, chauffe-plat de trop :
+16,1 A > 16 A) ; type brevet voiture électrique (52 kWh, prise 10 A et borne
+32 A, 20 → 80 %, heures creuses de 22 h à 6 h : 31,2 kWh, 13,6 h et 4,2 h,
+4,99 €, 195 km). Vérificateur (3 300 contrôles) assemblé à partir de parties
+communes au collège (`scratchpad/college/` : moteur, lecture, outils des
+schémas) par `remplir_verif_college.py page=… dossier=…`. Schémas : frise de la
+soirée à 2 cm par heure, appareils en dérivation (chaque branche reliée aux
+deux fils, nœuds), barres de 1 cm pour 400 W, cadran 0-20 A (aiguille à
+16,1 A dans la zone rouge à partir de 16 A), jauge 7 cm pour 100 %, frise de
+la nuit à 0,5 cm par heure ; une couleur par grandeur contrôlée dans chaque
+encadré et chaque texte (tension bleu, intensité orange, puissance violet,
+énergie vert, coût brun). Contextes comparés aux chapitres 526, 528 à 530,
+542 à 545 et 558 à 560 (leurs voitures de 50 kWh et multiprises de 18,9 A
+évitées). FAQ : exemples changés pour ne pas reprendre 0,20 €, 3 680 W, 2,5 et
+15. Téléphone : P_max passé sur deux lignes alignées. Mutation : texte 25 sur
+25, dessins 22 sur 22. Lien retour : loi d'Ohm (4e), liées + une phrase « En
+3e… » à la fin du paragraphe des liens (son vérificateur : 0 erreur).
+
+`exercices-corriges-physique-chimie/atomes-et-ions-3e` (3e, ordre 28, le
+14/12, 3 exercices ; remplace `3e/les-constituants-de-l-atome`, retiré de
+`tableau-periodique`, et `3e/les-ions-et-le-ph`, retiré de `ions-courants`,
+dans `retraits.mjs`). Titane d'une prothèse de hanche (Z = 22, 48 nucléons :
+26 neutrons, q = 3,52 × 10⁻¹⁸ C, noyau 8,02 × 10⁻²⁶ kg contre 2,00 × 10⁻²⁹ kg,
+environ 4 000 fois ; rayon 34 000 fois celui du noyau, bille de 1 cm → 340 m) ;
+sel de déneigement CaCl₂ (Ca²⁺ et Cl⁻ à 18 électrons, 3,2 × 10⁻¹⁹ C et
+−1,6 × 10⁻¹⁹ C, +2 − 1 − 1 = 0, 3,6 × 10²³ ions chlorure) ; type brevet
+bouillie bordelaise (tests à la soude : sac B = sulfate de cuivre, Cu²⁺ à
+27 électrons, Fe²⁺ → Fe³⁺ perd 1 électron, pH 4 acide puis 7 avec la chaux).
+Constantes contrôlées par rapport aux valeurs mesurées (e, masses du nucléon et
+de l'électron), rayons du titane et des ions vraisemblables. Schémas : 48
+nucléons et 22 électrons comptés un à un sans chevauchement (modèle dit « pas à
+l'échelle »), barres des charges à 0,5 cm pour 10⁻¹⁸ C, des masses à 1 cm pour
+10⁻²⁶ kg, terrains de football à 1 cm pour 50 m, ions Ca²⁺ et Cl⁻ dans le
+rapport de leurs rayons (100 et 181 pm) et qui se touchent, électrons qui
+partent ou arrivent dessinés et comptés, précipités de la bonne couleur sous le
+bon tube, échelle de pH à 0,55 cm par unité ; rouge = protons et charges +,
+bleu = électrons et charges −, vert = masses, bleu marine = longueurs.
+Contextes comparés aux chapitres 518 à 521, 537 et 554. Mutation : texte 18 sur
+18, dessins 40 sur 40. Lien retour : quantité de matière (Seconde), liées + une
+phrase « Au collège… » à la fin du paragraphe des liens (son vérificateur :
+trois liens, 0 erreur).
+
+`exercices-corriges-physique-chimie/circuit-electrique-5e` (5e, ordre 29, le
+14/12, 3 exercices dont une **Synthèse** en dernier, jamais de brevet avant la
+3e ; remplace `5e/le-circuit-electrique` et
+`5e/circuits-en-serie-et-en-derivation`, retirés de `lois-de-l-electricite`
+dans `retraits.mjs`). Lampe frontale (pile plate de 4,5 V, interrupteur,
+résistance de protection, DEL : générateur et récepteurs, schéma normalisé,
+sens du courant, pile retournée = sens bloquant) ; deux lampes d'une maquette
+de train (montage A en série : 1 boucle, éclat faible, L2 s'éteint quand L1 est
+dévissée ; montage B en dérivation : 2 boucles, éclat normal, 2 nœuds et
+3 branches) ; synthèse sur la cabane du potager (K1 dans la branche principale,
+K2 dans celle du moteur, sens du courant dans les trois branches, fil de cuivre
+nu = court-circuit de la pile). Page sans calcul : les erreurs fréquentes sont
+des idées fausses corrigées, le contrôle « calcul dans l'erreur fréquente » est
+remplacé par « idée fausse puis correction ». Le vérificateur (11 170 contrôles)
+**résout chaque circuit dessiné par les lois de Kirchhoff** en fractions
+exactes (fils sans résistance, lampes de même résistance, DEL idéale), sans le
+modèle de `figures.py` : une lampe qui reçoit l'intensité d'une lampe seule
+brille normalement, moins = faiblement ; il **relit chaque schéma dans le code
+TikZ** (symbole reconnu à son dessin, fils de raccord, pile : trait long et fin
+du côté +, pointe de la DEL du côté de l'arrivée), compare le circuit lu à celui
+de `figures.py`, puis l'éclat dessiné (fond et rayons des lampes, halo de la
+DEL, flèche du moteur), les flèches du courant (sur un fil, dans le sens
+calculé), les points des nœuds (là où se rejoignent trois fils), les boucles et
+branches surlignées (elles suivent les fils, une couleur chacune) et le chemin
+du court-circuit (fils seuls de la borne + à la borne −). Montage réel : lamelle
+courte = borne +, patte longue de la DEL du côté +, traits de rappel qui
+touchent leur objet. Contextes comparés aux chapitres 543, 544, 559 et 560
+(leurs lampes de poche, guirlandes, ventilateurs et jouets évités) ; « semis »
+remplacé par « plantations » (déjà dans la page de la dilution). Mutation :
+texte 28 sur 28, dessins 32 sur 32 (deux autres mutations sans effet sur le
+dessin). Lien retour : loi d'Ohm (4e), liées + une phrase « Pour revoir les
+bases de 5e… » à la fin du paragraphe des liens (son vérificateur : 0 erreur).
+
+`exercices-corriges-physique-chimie/changements-d-etat-5e` (5e, ordre 30, le
+14/12, 3 exercices, **Synthèse** en dernier ; remplace
+`5e/les-etats-physiques-de-la-matiere` et `5e/les-changements-d-etat` dans
+`retraits.mjs`). Patinoire (quatre phénomènes A à D placés sur un plan :
+solidification, fusion, liquéfaction, évaporation ; chaleur reçue ou cédée ;
+400 L d'eau donnent 400 kg et 436 L de glace) ; cristaux de bismuth (courbe de
+refroidissement, palier vers 270 °C de 4 à 26 min, états à trois instants, corps
+pur, masse conservée) ; synthèse sur un distillateur solaire (vaporisation puis
+liquéfaction sous la vitre, 12,0 − 3,5 = 8,5 kg, le sel reste : 420 g, environ
+49 g par kg ; document 2 : eau du bidon avec palier à 0 °C, eau de mer sans
+palier). Le bismuth remplace l'étain (déjà dans le quiz de 3e), le mélange
+réfrigérant remplace le congélateur (chapitre 550). Le vérificateur (2 909
+contrôles) relit les **six noms dans le cours de 5e du site** (« condensation »
+= gaz → solide), recalcule la chaleur reçue ou cédée par l'ordre des états,
+**relit les courbes dans le code TikZ** (graduations comprises) et vérifie la
+**durée des paliers par la physique** (chaleur de solidification ÷ capacité
+thermique × vitesse de refroidissement juste avant le palier, à 8 % près, pour
+le bismuth et pour l'eau), le début du gel de l'eau de mer par la formule de
+l'UNESCO, l'ébullition à 3 000 m (FAQ) par la pression de l'air et la formule de
+Clapeyron ; il relit aussi le triangle des changements (chaque flèche relie les
+bons états et porte le bon nom, rouge si le corps reçoit de la chaleur), les
+barres à l'échelle écrite, le distillateur (vitre qui descend vers la
+gouttière, gouttes dessous, tuyau qui descend au bidon), les mêmes grains de
+sel matin et soir. Piège des étiquettes sur un quadrillage renforcé : le
+détecteur voit le texte gris « sur un trait » ; `etiq(..., fond=True)` pose une
+pastille blanche à la taille du texte (nœud invisible nommé puis
+`\fill[white]`), mais elle peut cacher une courbe sans que le détecteur le
+voie : regarder chaque planche. Un point posé sur une courbe doit en être un
+sommet (le début du gel était entre deux points de la courbe : 0,3 mm d'écart).
+Mutation : texte 38 sur 38, dessins 40 sur 40. Lien retour : masse volumique
+(4e), liées + une phrase « Pour revoir les bases de 5e… » (son vérificateur :
+0 erreur).
+
+`exercices-corriges-physique-chimie/masse-et-volume-5e` (5e, ordre 31, le
+14/12, 3 exercices, **Synthèse** en dernier ; remplace `5e/masse-et-volume`
+dans `retraits.mjs`, retiré du bloc de `masse-volumique-des-materiaux`). Pâte à
+pain (touche TARE : 500 g de farine, 950 g sans la tare ; verre mesureur lu à
+325 mL, 25 mL par trait ; conversions 0,5 kg, 0,325 L, 32,5 cL ; pâte de
+840 g, 4 pâtons de 210 g en boule ou en baguette) ; cadenas et pavé de bois
+(5 × 4 × 3 = 60 cm³ ; éprouvette de 2 mL par trait, 56 puis 68 mL, cadenas de
+12 cm³ ; pavé plus gros, cadenas plus lourd, 6 g de bois pour 12 cm³) ;
+synthèse sur le jus de pomme (225 − 120 = 105 g pour 100 mL, quotient 1,05 pour
+toutes les mesures, droite par l'origine, plus lourd que l'eau, 0,4 m³ = 400 L
+→ 420 kg). Le vérificateur (3 422 contrôles) **relit les lectures dans le code
+TikZ** : écrans des balances, nombres et traits du verre et de l'éprouvette
+(écart entre deux traits, bas du ménisque sur un trait, eau jusqu'au ménisque,
+fond à 0 mL, éprouvette entière et partie agrandie d'accord), points du
+graphique relus sur ses axes, chiffres et virgule des tableaux de conversion ;
+il compare le pavé (0,5 g/cm³) et le cadenas (7,83) au **tableau des masses
+volumiques du site** (pin sylvestre, acier ; espaces fines insécables dans les
+nombres), vérifie que boule et baguette (bouts en demi-cercles : volume d'une
+capsule) ont le même volume à 1 % près, que le cadenas repose au fond et reste
+entièrement sous l'eau. Piège du moteur de relations : « 3 traits au-dessus de
+$50$, soit $50 + 3 \times 2 = 56$ » est lu « 50 = 50 + 6 » ; écrire « … de
+$50$ : $V_1 = …$ ». Mutation : texte 40 sur 40, dessins 42 sur 42 (une anse de
+cadenas démesurée passait : contrôle ajouté). Liens : masse volumique (4e) et
+changements d'état (5e) ont la page dans leurs liées, la 4e une phrase « Les
+exercices corrigés sur la masse et le volume… » (leurs vérificateurs : 0
+erreur).
+
 **Formules qui débordent (contrôle ajouté le 12/12).**
 `controle-formules-telephone.mjs` signale aussi, à 390 et 360 px, toute formule
 du texte qui, avec l'unité ou la ponctuation que le générateur lui colle (espace

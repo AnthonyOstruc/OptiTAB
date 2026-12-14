@@ -1209,7 +1209,7 @@ ok(CORPS.count("[CORRECTION]") == CORPS.count("[FIN_CORRECTION]") == 4
    and all(l_ in ("[CORRECTION]", "[FIN_CORRECTION]") for l_ in re.findall(r"^.*\[(?:FIN_)?CORRECTION\].*$", CORPS, re.M)), "4 corrections repliées, marqueurs seuls sur leur ligne")
 ok("«" not in CORPS and "»" not in CORPS, "pas de guillemets dans les exercices")
 ok(INFO["liees"] == ["physique-chimie/quantite-de-matiere-concentration", "physique-chimie/tableau-periodique", "physique-chimie/unites-si-constantes-physiques",
-                     "tables/puissances-de-10-prefixes"], "pages liées")
+                     "tables/puissances-de-10-prefixes", "exercices-corriges-physique-chimie/atomes-et-ions-3e"], "pages liées")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
 autre = formulaire_qm
@@ -1220,7 +1220,11 @@ ok(f"/ressources-gratuites/exercices-corriges-physique-chimie/{SLUG}/" in partie
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):
     ok(lien.endswith("/"), f"lien sans « / » final : {lien}")
     ok((FRONT / "contenu" / lien.removeprefix("/ressources-gratuites/").strip("/") / "formulaire.md").exists(), f"lien mort : {lien}")
-ok(len(re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS)) == 2, "deux liens dans le texte")
+ok(len(re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS)) == 3, "trois liens dans le texte")
+# lien vers la page des atomes et des ions (3e), ajouté le 14/12/2026 à la fin de l'introduction
+ok(CORPS.count("Au collège, les [exercices corrigés sur les atomes et les ions](/ressources-gratuites/exercices-corriges-physique-chimie/atomes-et-ions-3e/) "
+               "revoient la composition d’un atome, la formation d’un ion et la masse du noyau.") == 1
+   and CORPS.index("/atomes-et-ions-3e/") < CORPS.index("## Exercice 1"), "lien vers les atomes et les ions (3e) dans l’introduction")
 # redirection de l'ancien chapitre « compter les entités, la mole » de Seconde (retraits.mjs)
 retraits = (FRONT / "scripts" / "ressources" / "retraits.mjs").read_text(encoding="utf-8")
 bloc_r = re.search(rf"'{SLUG}': \[(.*?)\]", retraits, re.S)

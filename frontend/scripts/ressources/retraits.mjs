@@ -31,14 +31,12 @@ export const RACINE_PC = RUBRIQUES.physique.racine
 // fiche et chaque chapitre existent.
 export const FICHES_PC = {
   'lois-de-l-electricite': [
-    '5e/le-circuit-electrique', '5e/circuits-en-serie-et-en-derivation',
     '4e/l-intensite-du-courant-electrique', '4e/la-tension-electrique',
-    '3e/circuits-electriques-intensite-et-tension', '3e/puissance-et-energie-electriques',
+    '3e/circuits-electriques-intensite-et-tension',
     'seconde/signaux-et-capteurs',
     'premiere/energie-et-puissance-electriques'
   ],
   'masse-volumique-des-materiaux': [
-    '5e/masse-et-volume',
     '4e/l-air-qui-nous-entoure',
     '3e/melanges-solutions-et-masse-volumique',
     'seconde/corps-purs-et-melanges',
@@ -47,12 +45,12 @@ export const FICHES_PC = {
   ],
   'tableau-periodique': [
     '4e/atomes-molecules-et-equations-de-reaction',
-    '3e/atomes-molecules-et-transformations-chimiques', '3e/les-constituants-de-l-atome',
+    '3e/atomes-molecules-et-transformations-chimiques',
     'seconde/le-modele-de-l-atome', 'seconde/vers-des-entites-plus-stables',
     'premiere/schemas-de-lewis-geometrie-et-polarite'
   ],
   'ions-courants': [
-    '3e/les-ions-et-le-ph', '3e/acides-bases-et-metaux'
+    '3e/acides-bases-et-metaux'
   ],
   'quantite-de-matiere-concentration': [
     'seconde/transformations-chimiques',
@@ -157,6 +155,29 @@ export const FICHES_PC = {
   // Exercices corrigés sur les satellites et les lois de Kepler (12/12/2026) : « mouvement dans un champ de gravitation » (Terminale), retiré de formules-de-mecanique.
   'satellites-lois-de-kepler-terminale': [
     'terminale/mouvement-dans-un-champ-de-gravitation'
+  ],
+  // Exercices corrigés sur la puissance et l’énergie électrique (14/12/2026) : « puissance et énergie électriques » (3e), retiré de lois-de-l-electricite.
+  'puissance-et-energie-electrique-3e': [
+    '3e/puissance-et-energie-electriques'
+  ],
+  // Exercices corrigés sur les atomes et les ions (14/12/2026) : « les constituants de l’atome » (3e), retiré de tableau-periodique,
+  // et « les ions et le pH » (3e), retiré de ions-courants.
+  'atomes-et-ions-3e': [
+    '3e/les-constituants-de-l-atome', '3e/les-ions-et-le-ph'
+  ],
+  // Exercices corrigés sur le circuit électrique (14/12/2026) : « le circuit électrique » et « circuits en série et en dérivation » (5e),
+  // retirés de lois-de-l-electricite.
+  'circuit-electrique-5e': [
+    '5e/le-circuit-electrique', '5e/circuits-en-serie-et-en-derivation'
+  ],
+  // Exercices corrigés sur les changements d’état (14/12/2026) : « les états physiques de la matière » et « les changements d’état » (5e),
+  // qui menaient jusque-là à la rubrique Physique-chimie.
+  'changements-d-etat-5e': [
+    '5e/les-etats-physiques-de-la-matiere', '5e/les-changements-d-etat'
+  ],
+  // Exercices corrigés sur la masse et le volume (14/12/2026) : « masse et volume » (5e), retiré de masse-volumique-des-materiaux.
+  'masse-et-volume-5e': [
+    '5e/masse-et-volume'
   ],
   // Exercices corrigés sur l’énergie mécanique (12/12/2026) : « énergie potentielle et énergie mécanique » (Première), retiré de formulaire-mecanique-prepa.
   'energie-mecanique-premiere': [

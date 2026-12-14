@@ -122,7 +122,8 @@
     "physique-chimie/quantite-de-matiere-concentration",
     "physique-chimie/tableau-periodique",
     "physique-chimie/unites-si-constantes-physiques",
-    "tables/puissances-de-10-prefixes"
+    "tables/puissances-de-10-prefixes",
+    "exercices-corriges-physique-chimie/atomes-et-ions-3e"
   ],
   "faq": [
     [
@@ -176,7 +177,7 @@
 - **Conversions et puissances de 10** : $1$ g $= 10^{-3}$ kg et $1$ mg $= 10^{-6}$ kg ; pour diviser deux puissances de $10$, on soustrait les exposants, par exemple $\dfrac{10^{5}}{10^{2}} = 10^{3}$.
 :::
 
-Le [formulaire de la quantité de matière et de la concentration](/ressources-gratuites/physique-chimie/quantite-de-matiere-concentration/) reprend ces formules et celles de Première, et le [tableau des puissances de 10](/ressources-gratuites/tables/puissances-de-10-prefixes/) rappelle les règles de calcul de l’écriture scientifique.
+Le [formulaire de la quantité de matière et de la concentration](/ressources-gratuites/physique-chimie/quantite-de-matiere-concentration/) reprend ces formules et celles de Première, et le [tableau des puissances de 10](/ressources-gratuites/tables/puissances-de-10-prefixes/) rappelle les règles de calcul de l’écriture scientifique. Au collège, les [exercices corrigés sur les atomes et les ions](/ressources-gratuites/exercices-corriges-physique-chimie/atomes-et-ions-3e/) revoient la composition d’un atome, la formation d’un ion et la masse du noyau.
 
 ## Exercice 1 : La masse d’une molécule et d’un ion {Lycée}
 

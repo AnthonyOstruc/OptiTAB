@@ -1611,6 +1611,38 @@ mais, pour… »). Mutation : texte 894 sur 894, dessins 93 sur 93
 Lien retour : énergie cinétique (3e), liées + une phrase « Au lycée… » à la fin
 du paragraphe des liens (son vérificateur : quatre liens, 0 erreur).
 
+`exercices-corriges-physique-chimie/satellites-lois-de-kepler-terminale`
+(Terminale, ordre 26, du 12 au 14/12 ; remplace `terminale/mouvement-dans-un-champ-de-gravitation`,
+redirigé dans `retraits.mjs` et retiré de `formules-de-mecanique`). Données
+réelles : Sentinel-2 (Copernicus, 786 km, 1 140 kg : F ≈ 8,86 × 10³ N,
+a ≈ 7,78 m/s², v ≈ 7,46 × 10³ m/s, T ≈ 100 min, 14,3 tours par jour) ;
+les cinq gros satellites d'Uranus (tableau r, T ; T²/r³ ≈ 6,80 × 10⁻¹⁵ s²/m³
+pour Miranda, 6,81 pour Obéron, graphique T² = f(r³), M_U ≈ 8,70 × 10²⁵ kg,
+Puck prévu à 18,3 h comme la mesure, 0,7618 jour) ; orbite Molniya (600 et
+39 700 km d'altitude, a = 26 520 km, T ≈ 11,9 h, positions heure par heure,
+v_A ≈ 1,51 km/s, v_P = 9,96 km/s cohérente avec l'énergie) ; type bac Dawn
+autour de Cérès (2015, h₁ = 1 470 km, T₁ = 19,0 h, M_C ≈ 9,24 × 10²⁰ kg,
+ρ ≈ 2,12 × 10³ kg/m³ entre glace et roches, orbite 2 à 385 km : 5,56 h,
+268 m/s). Vérificateur (3 850 contrôles) : moteur étendu aux unités
+N·m²/kg², s²/m³, kg/m³, m/s², km/s, m³ et jour, π exact, ρ ; « a » vaut une
+accélération dans les exercices 1 et 4 et un demi-grand axe dans le 3
+(`sens_de_a`). Schémas : Terre, Uranus, Cérès et orbites à l'échelle, sens
+de parcours trigonométrique, F, a et v depuis le satellite (F et a vers le
+centre, v tangente), 14 tours bout à bout sur 24 h, points du graphique et
+pente, ellipse de demi-axes a et √(r_P r_A) avec la Terre au foyer, positions
+heure par heure recalculées par l'équation de Kepler, aires de 0 à 1 h et de
+6 à 7 h égales à π a b / T à 1 % près, v_P et v_A dans le rapport r_A / r_P.
+Contextes comparés aux chapitres 444 à 447, 455, 488, 508, 509, 522 et 525
+(Saturne et Titan sont pris par le quiz 447 et la page poids et masse ;
+Voyager, Mars, Jupiter et la Lune écartés). Téléphone : 16 calculs trop
+larges passés en calculs centrés, sur deux ou trois lignes alignées ; les
+erreurs fréquentes annoncent le calcul par une phrase (« … conduit à une
+vitesse absurde : »). FAQ : un « ≈ » entre 6,30 × 10³ s et 105 min, égaux,
+remplacé par « soit ». Mutation : texte 1 124 sur 1 124, dessins 93 sur 93
+(`mutation_kp.py`, `mutation_fig_kp.py`, liste dans `mut_fig_kp_liste.py`).
+Lien retour : poids et masse (3e), liées + une phrase « Au lycée… » à la fin
+du paragraphe des liens (son vérificateur : quatre liens, 0 erreur).
+
 **Formules qui débordent (contrôle ajouté le 12/12).**
 `controle-formules-telephone.mjs` signale aussi, à 390 et 360 px, toute formule
 du texte qui, avec l'unité ou la ponctuation que le générateur lui colle (espace

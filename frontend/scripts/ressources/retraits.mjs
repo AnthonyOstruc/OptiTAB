@@ -65,7 +65,7 @@ export const FICHES_PC = {
   'formules-de-mecanique': [
     'seconde/decrire-un-mouvement', 'seconde/modeliser-une-action-par-une-force', 'seconde/le-principe-d-inertie',
     'premiere/interactions-fondamentales-et-champs', 'premiere/forces-et-variation-de-la-vitesse',
-    'terminale/decrire-un-mouvement', 'terminale/mouvement-dans-un-champ-de-gravitation'
+    'terminale/decrire-un-mouvement'
   ],
   // Exercices corrigés sur la deuxième loi de Newton (11/12/2026) : « deuxième loi de Newton » et « mouvement dans un champ uniforme » (Terminale).
   'deuxieme-loi-de-newton-terminale': [
@@ -153,6 +153,10 @@ export const FICHES_PC = {
   // Exercices corrigés sur les ondes mécaniques (12/12/2026) : « ondes mécaniques » (Première).
   'ondes-mecaniques-premiere': [
     'premiere/ondes-mecaniques'
+  ],
+  // Exercices corrigés sur les satellites et les lois de Kepler (12/12/2026) : « mouvement dans un champ de gravitation » (Terminale), retiré de formules-de-mecanique.
+  'satellites-lois-de-kepler-terminale': [
+    'terminale/mouvement-dans-un-champ-de-gravitation'
   ],
   // Exercices corrigés sur l’énergie mécanique (12/12/2026) : « énergie potentielle et énergie mécanique » (Première), retiré de formulaire-mecanique-prepa.
   'energie-mecanique-premiere': [

@@ -1296,7 +1296,7 @@ ok(CORPS.count("[CORRECTION]") == CORPS.count("[FIN_CORRECTION]") == 4
    and all(l_ in ("[CORRECTION]", "[FIN_CORRECTION]") for l_ in re.findall(r"^.*\[(?:FIN_)?CORRECTION\].*$", CORPS, re.M)), "4 corrections repliées, marqueurs seuls sur leur ligne")
 ok("«" not in CORPS and "»" not in CORPS, "pas de guillemets dans les exercices")
 ok(INFO["liees"] == ["physique-chimie/formules-physique-chimie-brevet", "tables/puissances-de-10-prefixes", "formulaires/produit-en-croix-proportionnalite",
-                     "physique-chimie/unites-si-constantes-physiques"], "pages liées")
+                     "physique-chimie/unites-si-constantes-physiques", "exercices-corriges-physique-chimie/satellites-lois-de-kepler-terminale"], "pages liées")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
 brevet = (FRONT / "contenu" / "physique-chimie" / "formules-physique-chimie-brevet" / "formulaire.md").read_text(encoding="utf-8")
@@ -1307,7 +1307,9 @@ ok(f"/ressources-gratuites/exercices-corriges-physique-chimie/{SLUG}/" in partie
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):
     ok(lien.endswith("/"), f"lien sans « / » final : {lien}")
     ok((FRONT / "contenu" / lien.removeprefix("/ressources-gratuites/").strip("/") / "formulaire.md").exists(), f"lien mort : {lien}")
-ok(len(re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS)) == 3, "trois liens dans le texte")
+ok(len(re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS)) == 4, "quatre liens dans le texte")
+ok("Au lycée, les [exercices corrigés sur les satellites et les lois de Kepler](/ressources-gratuites/exercices-corriges-physique-chimie/"
+   "satellites-lois-de-kepler-terminale/) appliquent la gravitation universelle au mouvement des satellites." in CORPS, "lien vers la page des lois de Kepler")
 # redirection des anciens chapitres « gravitation et poids » (3e) et « actions mécaniques, forces et poids » (4e) (retraits.mjs)
 retraits = (FRONT / "scripts" / "ressources" / "retraits.mjs").read_text(encoding="utf-8")
 bloc_r = re.search(rf"'{SLUG}': \[(.*?)\]", retraits, re.S)

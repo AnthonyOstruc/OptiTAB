@@ -125,7 +125,8 @@
     "physique-chimie/formules-physique-chimie-brevet",
     "tables/puissances-de-10-prefixes",
     "formulaires/produit-en-croix-proportionnalite",
-    "physique-chimie/unites-si-constantes-physiques"
+    "physique-chimie/unites-si-constantes-physiques",
+    "exercices-corriges-physique-chimie/satellites-lois-de-kepler-terminale"
   ],
   "faq": [
     [
@@ -180,7 +181,7 @@
 - **Poids et gravitation** : à la surface d’un astre, le poids d’un objet est pratiquement la force d’attraction gravitationnelle que l’astre exerce sur lui.
 :::
 
-Les [formules de physique-chimie du brevet](/ressources-gratuites/physique-chimie/formules-physique-chimie-brevet/) rassemblent celles de toute l’année de 3e, la table des [puissances de 10 et préfixes](/ressources-gratuites/tables/puissances-de-10-prefixes/) aide à calculer en écriture scientifique, et la fiche [produit en croix et proportionnalité](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/) rappelle comment reconnaître une situation de proportionnalité.
+Les [formules de physique-chimie du brevet](/ressources-gratuites/physique-chimie/formules-physique-chimie-brevet/) rassemblent celles de toute l’année de 3e, la table des [puissances de 10 et préfixes](/ressources-gratuites/tables/puissances-de-10-prefixes/) aide à calculer en écriture scientifique, et la fiche [produit en croix et proportionnalité](/ressources-gratuites/formulaires/produit-en-croix-proportionnalite/) rappelle comment reconnaître une situation de proportionnalité. Au lycée, les [exercices corrigés sur les satellites et les lois de Kepler](/ressources-gratuites/exercices-corriges-physique-chimie/satellites-lois-de-kepler-terminale/) appliquent la gravitation universelle au mouvement des satellites.
 
 ## Exercice 1 : La citrouille géante {Collège}
 

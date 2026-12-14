@@ -210,7 +210,8 @@ export function preparerRetraits(pages, { fichesPc = FICHES_PC, ficheDeClasse = 
 
   // Physique-chimie : adresse de la fiche de chaque ancien chapitre.
   const urlFichePc = (slug) => {
-    const f = pages.find((p) => (p.categorie === 'physique' || p.categorie === 'exercicesPC') && p.slug === slug)
+    // (Exercices du supérieur : rubriques à part depuis le 14/12/2026, ex. electrochimie-corrosion.)
+    const f = pages.find((p) => ['physique', 'exercicesPC', 'superieurPhysique', 'superieurChimie'].includes(p.categorie) && p.slug === slug)
     if (!f) throw new Error(`retraits.mjs : fiche de physique-chimie introuvable (${slug})`)
     return urlFormulaire(f)
   }

@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "produit_matrices", "alt": "Produit de deux matrices : la première ligne de A, multipliée terme à terme par la deuxième colonne de B, donne le coefficient c₁₂ de la matrice produit AB." }
   ],
+  "liees": ["exercices-corriges-maths-superieur/diagonalisation-valeurs-propres"],
   "chapitresLies": [
     "terminale/graphes-et-matrices"
   ],

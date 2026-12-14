@@ -1647,13 +1647,13 @@ for champ in ("titre", "titreSeo", "titreCourt", "description", "chapo", "resume
 LIENS = ("Les [exercices corrigés sur le tableau d’avancement](/ressources-gratuites/exercices-corriges-physique-chimie/tableau-d-avancement-premiere/) "
          "détaillent la recherche du réactif limitant, les [exercices corrigés sur les titrages](/ressources-gratuites/exercices-corriges-physique-chimie/"
          "titrage-terminale/) présentent les autres manières de repérer une équivalence, et les [exercices corrigés d’électrochimie et de corrosion]"
-         "(/ressources-gratuites/exercices-corriges-physique-chimie/electrochimie-corrosion/) prolongent l’oxydoréduction vers les piles, les potentiels "
+         "(/ressources-gratuites/exercices-corriges-chimie-superieur/electrochimie-corrosion/) prolongent l’oxydoréduction vers les piles, les potentiels "
          "d’électrode et la corrosion des métaux, après le bac.")
 ok(LIENS in CORPS, "paragraphe des liens : texte des liens")
 ok(not re.findall(r"\b(Seconde|2de|Première|1re|Terminale|\de)\b", CORPS.replace(LIENS, "")), "classes citées dans la page")
 # ce que les liens annoncent : le réactif limitant, d'autres repérages de l'équivalence, les piles, les potentiels et la corrosion
 PAGE_ = lambda s_: (FRONT / "contenu" / "exercices-corriges-physique-chimie" / s_ / "formulaire.md").read_text(encoding="utf-8")     # noqa: E731
-TA_, TI_, EC_ = PAGE_("tableau-d-avancement-premiere"), PAGE_("titrage-terminale"), PAGE_("electrochimie-corrosion")
+TA_, TI_, EC_ = PAGE_("tableau-d-avancement-premiere"), PAGE_("titrage-terminale"), (FRONT / "contenu" / "exercices-corriges-chimie-superieur" / "electrochimie-corrosion" / "formulaire.md").read_text(encoding="utf-8")
 ok("réactif limitant" in TA_ and "indicateur coloré" in TI_ and "conductimétrique" in TI_ and "pH-métrique" in TI_
    and "pile" in EC_ and "Nernst" in EC_ and "potentiel" in EC_ and "corrosion" in EC_, "liens : contenu des pages liées")
 # couleurs et états des espèces, comme dans les observations : Cu²⁺ bleu, NO incolore, NO₂ roux, Cl₂ jaune-vert, MnO₂ noir, I₂ jaune-brun,
@@ -2515,7 +2515,7 @@ for bloc_ in re.findall(r"\\begin\{aligned\}(.*?)\\end\{aligned\}", CORPS, re.S)
     for ligne_ in re.split(r"\\\\", bloc_):
         ok(not ligne_.lstrip().startswith("["), f"bloc aligned : ligne qui commence par « [ », effacée par MathJax ({ligne_.strip()[:40]})")
 ok(INFO["liees"] == ["exercices-corriges-physique-chimie/tableau-d-avancement-premiere", "exercices-corriges-physique-chimie/titrage-terminale",
-                     "exercices-corriges-physique-chimie/electrochimie-corrosion", "physique-chimie/ions-courants"], "pages liées")
+                     "exercices-corriges-chimie-superieur/electrochimie-corrosion", "physique-chimie/ions-courants"], "pages liées")
 for chemin in INFO["liees"]:
     ok((FRONT / "contenu" / chemin / "formulaire.md").exists(), f"page liée introuvable : {chemin}")
 # liens retour : la page des ions (couleurs des ions en solution) et les exercices d'électrochimie (fin de la partie I)
@@ -2523,7 +2523,7 @@ LIEN_IONS = (f"Les [exercices corrigés d’oxydoréduction](/ressources-gratuit
              "bleu des ions cuivre II, qui apparaît quand un acide attaque le cuivre, et la teinte du diiode, qui disparaît à l’équivalence d’un titrage.")
 LIEN_EC = ("Pour revoir d’abord les bases de Première, demi-équations en milieu acide, équation d’une réaction d’oxydoréduction et réactif limitant, les "
            f"[exercices corrigés d’oxydoréduction](/ressources-gratuites/exercices-corriges-physique-chimie/{SLUG}/) reprennent chaque méthode pas à pas.")
-RETOURS = {"physique-chimie/ions-courants": LIEN_IONS, "exercices-corriges-physique-chimie/electrochimie-corrosion": LIEN_EC}
+RETOURS = {"physique-chimie/ions-courants": LIEN_IONS, "exercices-corriges-chimie-superieur/electrochimie-corrosion": LIEN_EC}
 for chemin, phrase in RETOURS.items():
     t_ = (FRONT / "contenu" / chemin / "formulaire.md").read_text(encoding="utf-8")
     retour = json.loads(t_.split("\n---\n")[0].removeprefix("---\n"))
@@ -2534,7 +2534,7 @@ GEN_ = (FRONT / "contenu" / "physique-chimie" / "ions-courants" / "generer.py").
 partie_vi = IONS_.split("## VI. Les couleurs des ions en solution {Lycée}", 1)[-1]
 ok(partie_vi.rstrip().endswith(LIEN_IONS) and "| ion cuivre II | $\\mathrm{Cu^{2+}}$ | bleu |" in partie_vi and LIEN_IONS in GEN_
    and f'"exercices-corriges-physique-chimie/{SLUG}"' in GEN_, "lien retour : à la fin de la partie VI des ions (et dans son générateur)")
-EC_T = (FRONT / "contenu" / "exercices-corriges-physique-chimie" / "electrochimie-corrosion" / "formulaire.md").read_text(encoding="utf-8")
+EC_T = (FRONT / "contenu" / "exercices-corriges-chimie-superieur" / "electrochimie-corrosion" / "formulaire.md").read_text(encoding="utf-8")
 ok(EC_T.split("## II. Exercice 1", 1)[0].rstrip().endswith(LIEN_EC), "lien retour : à la fin de la partie I de l’électrochimie")
 for lien in re.findall(r"\]\((/ressources-gratuites/[^)]*)\)", CORPS):
     ok(lien.endswith("/"), f"lien sans « / » final : {lien}")

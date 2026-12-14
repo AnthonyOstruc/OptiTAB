@@ -124,7 +124,7 @@
   "liees": [
     "exercices-corriges-physique-chimie/tableau-d-avancement-premiere",
     "exercices-corriges-physique-chimie/titrage-terminale",
-    "exercices-corriges-physique-chimie/electrochimie-corrosion",
+    "exercices-corriges-chimie-superieur/electrochimie-corrosion",
     "physique-chimie/ions-courants"
   ],
   "faq": [
@@ -180,7 +180,7 @@
 - **Titrage** : à l’équivalence, les réactifs ont été introduits dans les proportions de l’équation de la réaction support du titrage.
 :::
 
-Les [exercices corrigés sur le tableau d’avancement](/ressources-gratuites/exercices-corriges-physique-chimie/tableau-d-avancement-premiere/) détaillent la recherche du réactif limitant, les [exercices corrigés sur les titrages](/ressources-gratuites/exercices-corriges-physique-chimie/titrage-terminale/) présentent les autres manières de repérer une équivalence, et les [exercices corrigés d’électrochimie et de corrosion](/ressources-gratuites/exercices-corriges-physique-chimie/electrochimie-corrosion/) prolongent l’oxydoréduction vers les piles, les potentiels d’électrode et la corrosion des métaux, après le bac.
+Les [exercices corrigés sur le tableau d’avancement](/ressources-gratuites/exercices-corriges-physique-chimie/tableau-d-avancement-premiere/) détaillent la recherche du réactif limitant, les [exercices corrigés sur les titrages](/ressources-gratuites/exercices-corriges-physique-chimie/titrage-terminale/) présentent les autres manières de repérer une équivalence, et les [exercices corrigés d’électrochimie et de corrosion](/ressources-gratuites/exercices-corriges-chimie-superieur/electrochimie-corrosion/) prolongent l’oxydoréduction vers les piles, les potentiels d’électrode et la corrosion des métaux, après le bac.
 
 ## Exercice 1 : L’argenterie noircie {Lycée}
 

@@ -64,6 +64,20 @@ test('faute de frappe, classe, plusieurs mots', () => {
   assert.ok(b.trouvee && !b.classe)
 })
 
+test('exercices du supérieur : une page a plusieurs niveaux (MPSI, PCSI, L1…)', () => {
+  const sup = F.preparer([
+    { slug: 't', s: ['MPSI', 'PCSI', 'L1'], c: 'thermodynamique MPSI PCSI L1', k: 'Thermodynamique premier principe', x: [['exercice-1', 'Exercice 1 : Gaz parfait', 'Travail et chaleur']] },
+    { slug: 'o', s: ['MP', 'L2'], c: 'analyse MP L2', k: 'Topologie boules ouverts fermés', x: [['exercice-1', 'Exercice 1 : Normes', 'Boules unités']] }
+  ])
+  const dans = (classe) => [...F.chercher(sup, '', classe)].filter((r) => r.classe).map((r) => r.slug)
+  assert.deepEqual(dans('PCSI'), ['t'])
+  assert.deepEqual(dans('L2'), ['o'])
+  assert.deepEqual(dans(''), ['t', 'o'])
+  assert.deepEqual(dans('BTS'), [])
+  const [t] = [...F.chercher(sup, 'gaz parfait', 'L1')]
+  assert.ok(t.trouvee && t.classe)
+})
+
 // La vraie page de liste : l'index produit à la construction.
 const pages = ['.ressources-local', 'dist'].map((d) => new URL(`../../${d}/ressources-gratuites/exercices-corriges/index.html`, import.meta.url))
 const page = pages.find((u) => fs.existsSync(u))

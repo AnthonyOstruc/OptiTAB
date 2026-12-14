@@ -52,7 +52,8 @@
     "physique-chimie/quantite-de-matiere-concentration",
     "methodes/convertisseur-d-unites",
     "physique-chimie/unites-si-constantes-physiques",
-    "physique-chimie/formules-physique-chimie-brevet"
+    "physique-chimie/formules-physique-chimie-brevet",
+    "exercices-corriges-physique-superieur/mecanique-des-fluides-statique-et-bernoulli"
   ],
   "faq": [
     [

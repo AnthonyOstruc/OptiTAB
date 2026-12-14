@@ -81,7 +81,9 @@
       var dedans = m.every(function (w) { return trouve(w, p.page) })
       var exos = m.length && dedans ? p.x.filter(function (x) { return m.every(function (w) { return trouve(w, x.m) }) }) : []
       if (exos.length === p.x.length) exos = []
-      return { slug: p.slug, classe: !classe || p.s === classe, trouvee: dedans, exos: exos }
+      // p.s : la classe de la page, ou la liste de ses niveaux (exercices du supérieur).
+      var dansClasse = !classe || (Array.isArray(p.s) ? p.s.indexOf(classe) >= 0 : p.s === classe)
+      return { slug: p.slug, classe: dansClasse, trouvee: dedans, exos: exos }
     })
   }
 
@@ -147,11 +149,12 @@
       // l'écran, l'annonce aux lecteurs d'écran.
       etat.classList.toggle('rg-visually-hidden', !vues)
       if (!vues) {
-        etat.textContent = 'Pas encore d’exercice corrigé sur « ' + q + ' »' + dans + '. Un prof de maths peut te l’expliquer en cours particulier.'
+        etat.textContent = 'Pas encore d’exercice corrigé sur « ' + q + ' »' + dans + '. ' + (z.getAttribute('data-prof') || 'Un prof') + ' peut te l’expliquer en cours particulier.'
         vide.hidden = false
         vide.querySelector('[data-ex-terme]').textContent = '« ' + q + ' »' + dans
         var tout = vide.querySelector('[data-ex-tout]')
-        tout.textContent = ailleurs ? 'Voir dans toutes les classes (' + pluriel(ailleurs, 'page', 'pages') + ')' : 'Voir tous les exercices'
+        // « toutes les classes », ou « toutes les matières » (études supérieures) : nom de la première puce.
+        tout.textContent = ailleurs ? 'Voir dans ' + (nomsClasses[''] || 'toutes les classes') + ' (' + pluriel(ailleurs, 'page', 'pages') + ')' : 'Voir tous les exercices'
         tout.setAttribute('data-ex-tout', ailleurs ? 'classes' : 'tout')
       } else {
         vide.hidden = true

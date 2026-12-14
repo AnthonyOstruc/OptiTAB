@@ -39,6 +39,9 @@ et reprises par les IA. Avant d'en créer ou d'en modifier une, lire
 descriptions, données structurées, images, indexation), rédaction, téléphone,
 contrôles obligatoires, mise en ligne sans embarquer le travail des autres
 sessions, pièges connus et liste de ce qui reste à faire.
+Exercices corrigés du supérieur (prépa, BUT, BTS, licence) : jamais avec ceux
+des classes de l'école, mais dans `contenu/exercices-corriges-<maths|physique|chimie>-superieur/`
+(une rubrique par matière, consigne du 14/12/2026 ; guide, § 2 bis).
 
 ## Chiffres, prix et offres : une seule source (consigne du 30/11/2026)
 Le propriétaire ne veut AUCUNE contradiction entre les pages (Google et les IA

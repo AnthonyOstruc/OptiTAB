@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "sinus_equivalent", "alt": "Courbes de y = sin x et de y = x : elles se confondent au voisinage de 0, ce qui traduit l’équivalent sin x ~ x en 0, puis s’écartent loin de 0." }
   ],
+  "liees": ["exercices-corriges-maths-superieur/developpements-limites-calculs-et-limites"],
   "chapitresLies": [
     "terminale/limites-des-fonctions"
   ],

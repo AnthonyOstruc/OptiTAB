@@ -65,7 +65,9 @@
     "physique-chimie/formules-de-mecanique",
     "physique-chimie/electrocinetique",
     "formulaires/equations-differentielles",
-    "formulaires/developpements-limites"
+    "formulaires/developpements-limites",
+    "exercices-corriges-physique-superieur/thermodynamique-premier-et-second-principe",
+    "exercices-corriges-physique-superieur/mecanique-des-fluides-statique-et-bernoulli"
   ],
   "faq": [
     [

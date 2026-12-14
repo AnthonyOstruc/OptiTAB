@@ -34,6 +34,9 @@ const matieresEtEtendues = vitrineMatieres.map((m) => `en ${m.nomCourt} ${m.eten
 const CONTENU_RUBRIQUE = {
   exercices: 'des exercices corrigés',
   exercicesPC: 'des exercices corrigés',
+  superieurMaths: 'des exercices corrigés',
+  superieurPhysique: 'des exercices corrigés de physique',
+  superieurChimie: 'des exercices corrigés de chimie',
   formulaire: 'des formulaires',
   table: 'des tables',
   methode: 'des méthodes avec calculateurs',

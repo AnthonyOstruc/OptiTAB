@@ -2,9 +2,51 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve, extname, join } from 'path'
 import { existsSync, statSync, createReadStream } from 'fs'
+import { spawn } from 'child_process'
 
-// Ressources gratuites en développement : sert les pages statiques générées par
-// « npm run ressources:local » (dossier .ressources-local), comme l'hébergeur
+// Fichiers dont dépendent les pages gratuites : les pages elles-mêmes (contenu/), le
+// générateur (scripts/ressources/), les chiffres et textes du site (src/config/) et les
+// styles des contenus. Les dossiers de travail des figures ne comptent pas.
+const SOURCES_RESSOURCES = /\/(contenu\/.+\.(md|json|png|svg|pdf)|scripts\/ressources\/[^/]+\.(mjs|js|css)|src\/config\/[^/]+\.js|src\/styles\/(scientific-content|optitab-doc)\.css)$/
+const TRAVAIL_FIGURES = /\/(build|__pycache__|planches?)\//
+
+// Pages gratuites toujours à jour pendant « npm run dev » (demande du propriétaire du
+// 14/12/2026 : aucun chiffre à refaire à la main). La génération complète (environ une
+// minute) tourne en arrière-plan au démarrage, puis 3 s après la dernière modification
+// d'une source ; l'ancienne version reste servie pendant ce temps. Une modification faite
+// pendant une génération en relance une à la fin.
+function regenererRessources(server) {
+  const journal = server.config.logger
+  let enCours = null
+  let encore = false
+  let minuteur = null
+  const lancer = () => {
+    if (enCours) { encore = true; return }
+    const debut = Date.now()
+    let erreurs = ''
+    enCours = spawn(process.execPath, ['scripts/ressources/generer.mjs', '--sortie', '.ressources-local'], { cwd: __dirname, stdio: ['ignore', 'ignore', 'pipe'] })
+    enCours.stderr.on('data', (d) => { erreurs += d })
+    enCours.on('close', (code) => {
+      enCours = null
+      const duree = Math.round((Date.now() - debut) / 1000)
+      if (code === 0) journal.info(`[ressources] pages gratuites à jour (${duree} s)`, { timestamp: true })
+      else journal.warn(`[ressources] pages gratuites non refaites : ${erreurs.trim().split('\n').slice(-3).join(' ')}`, { timestamp: true })
+      if (encore) { encore = false; lancer() }
+    })
+  }
+  const planifier = (fichier) => {
+    const chemin = fichier.replace(/\\/g, '/')
+    if (!SOURCES_RESSOURCES.test(chemin) || TRAVAIL_FIGURES.test(chemin)) return
+    clearTimeout(minuteur)
+    minuteur = setTimeout(lancer, 3000)
+  }
+  for (const evenement of ['add', 'change', 'unlink']) server.watcher.on(evenement, planifier)
+  server.httpServer?.once('close', () => { clearTimeout(minuteur); enCours?.kill() })
+  lancer()
+}
+
+// Ressources gratuites en développement : sert les pages statiques générées dans
+// .ressources-local (refaites seules, voir regenererRessources), comme l'hébergeur
 // le fait en ligne avec le dossier dist.
 function ressourcesLocales() {
   const dossier = resolve(__dirname, '.ressources-local')
@@ -12,6 +54,7 @@ function ressourcesLocales() {
   return {
     name: 'ressources-locales',
     configureServer(server) {
+      regenererRessources(server)
       server.middlewares.use((req, res, next) => {
         const chemin = decodeURIComponent((req.url || '').split('?')[0])
         if (!/^\/(ressources-gratuites\/|blog\/|llms\.txt$|sitemap-(ressources|blog)\.xml$)/.test(chemin)) return next()

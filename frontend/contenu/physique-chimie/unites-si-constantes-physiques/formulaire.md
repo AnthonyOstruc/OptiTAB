@@ -52,7 +52,9 @@
     "tables/tableau-de-conversion",
     "physique-chimie/quantite-de-matiere-concentration",
     "physique-chimie/formules-de-mecanique",
-    "exercices-corriges-physique-chimie/refraction-snell-descartes-seconde"
+    "exercices-corriges-physique-chimie/refraction-snell-descartes-seconde",
+    "exercices-corriges-physique-superieur/thermodynamique-premier-et-second-principe",
+    "exercices-corriges-physique-superieur/mecanique-des-fluides-statique-et-bernoulli"
   ],
   "faq": [
     [

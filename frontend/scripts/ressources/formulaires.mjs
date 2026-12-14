@@ -305,8 +305,8 @@ RUBRIQUES.exercicesPC = {
   exercices: true,
   recherche: { exemple: 'Une notion : loi d’Ohm, titrage…', prof: 'Un prof de physique-chimie' },
   legende: false,
+  // Les classes de l'école seulement : le supérieur a ses rubriques (rubriqueSuperieur).
   sections: [
-    ['superieur', 'Études supérieures', 'BUT, BTS, prépa'],
     ['terminale', 'Terminale', 'spécialité physique-chimie'],
     ['premiere', 'Première', 'spécialité physique-chimie'],
     ['seconde', 'Seconde', 'lycée'],
@@ -316,6 +316,91 @@ RUBRIQUES.exercicesPC = {
   ],
   bientot: ''
 }
+// Exercices corrigés du supérieur (demandes du propriétaire du 14/12/2026 : « les études
+// supérieures dans des pages à part », « juste pour les exercices corrigés », « exercices
+// corrigés de maths supérieur, un autre pour physique et un pour chimie ») : une rubrique par
+// matière, à part des classes de l'école, pour la prépa, le BUT, le BTS et la licence. Le
+// champ « section » d'une page est son thème (liste « sections » de la matière, à compléter
+// avec la première page d'un nouveau thème). Une rubrique sans page n'a ni page ni carte sur
+// l'accueil : elle apparaît d'elle-même avec sa première page. Les formulaires du supérieur
+// restent dans leurs rubriques.
+// coursSeulement : la plateforme n'a pas cette matière au niveau du supérieur (consigne du
+// propriétaire du 14/12/2026 pour la physique et la chimie : « pour cours particuliers
+// seulement ») ; ses pages ne proposent donc que les cours particuliers, jamais l'abonnement
+// (ligne sous chaque correction, encadré du milieu, appel de fin de page).
+function rubriqueSuperieur({ matiere, nom, appel, recherche, sections, coursSeulement = false }) {
+  return {
+    dossier: `exercices-corriges-${matiere}-superieur`,
+    racine: `${RACINE}exercices-corriges-${matiere}-superieur/`,
+    court: `${nom} du supérieur`,
+    titre: `Exercices corrigés de ${matiere} du supérieur`,
+    kicker: `${nom} du supérieur`,
+    lead: `Des exercices de ${matiere} corrigés pas à pas pour la prépa, le BUT, le BTS et la licence, classés par thème : la méthode, les calculs détaillés, l’erreur fréquente à éviter et des schémas. Gratuits et sans inscription.`,
+    accroche: `Des exercices de ${matiere} par thème, avec une correction détaillée et des schémas.`,
+    titreSeo: `Exercices corrigés de ${matiere} du supérieur : prépa, BUT, BTS`,
+    description: `Exercices de ${matiere} corrigés gratuits pour la prépa, le BUT, le BTS et la licence, classés par thème : méthode, étapes du calcul, erreur fréquente et schémas.`,
+    typeRessource: ['Exercices corrigés', 'Exercice'],
+    autres: `Les autres exercices de ${matiere} du supérieur`,
+    imprimer: '',
+    lies: 'Revoir le cours',
+    article: 'Les exercices',
+    lieu: `superieur_${matiere}`,
+    libelleTexte: `Exercices de ${matiere} du supérieur corrigés gratuits`,
+    voir: 'Voir les exercices',
+    ...(appel ? { appel } : {}),
+    exercices: true,
+    recherche,
+    // Puces de niveau (champ « cursus » des pages : MPSI, PCSI, L1…), les thèmes faisant les
+    // sections de la page ; public affiché sur la carte de l'accueil ; examens cités par
+    // l'appel au prof ; mots ajoutés à l'index de recherche ; pas de classe dans les
+    // données structurées (les niveaux précis y sont).
+    filtre: { tout: 'Tous les niveaux', groupe: 'Choisir le niveau' },
+    public: 'prépa, BUT, BTS, licence',
+    examens: 'les partiels ou les concours',
+    motsIndex: `${matiere} supérieur prépa BUT BTS licence`,
+    sectionsThemes: true,
+    legende: false,
+    sections,
+    coursSeulement,
+    bientot: ''
+  }
+}
+RUBRIQUES.superieurMaths = rubriqueSuperieur({
+  matiere: 'maths',
+  nom: 'Maths',
+  recherche: { exemple: 'Une notion : développements limités, matrices…', prof: 'Un prof de maths' },
+  sections: [
+    ['analyse', 'Analyse', 'prépa, licence'],
+    ['algebre', 'Algèbre', 'prépa, licence'],
+    ['probabilites', 'Probabilités et statistiques', 'prépa, BUT, licence']
+  ]
+})
+RUBRIQUES.superieurPhysique = rubriqueSuperieur({
+  matiere: 'physique',
+  nom: 'Physique',
+  appel: 'physique',
+  coursSeulement: true,
+  recherche: { exemple: 'Une notion : circuit RLC, thermodynamique…', prof: 'Un prof de physique-chimie' },
+  sections: [
+    ['mecanique', 'Mécanique', 'prépa, BUT, licence'],
+    ['electricite', 'Électricité', 'prépa, BUT, BTS'],
+    ['thermodynamique', 'Thermodynamique', 'prépa, BUT, licence'],
+    ['optique-ondes', 'Optique et ondes', 'prépa, licence']
+  ]
+})
+RUBRIQUES.superieurChimie = rubriqueSuperieur({
+  matiere: 'chimie',
+  nom: 'Chimie',
+  appel: 'physique',
+  coursSeulement: true,
+  recherche: { exemple: 'Une notion : Nernst, pile, corrosion…', prof: 'Un prof de physique-chimie' },
+  sections: [
+    ['electrochimie', 'Électrochimie', 'BUT, BTS, prépa'],
+    ['solutions', 'Chimie des solutions', 'prépa, BUT, BTS'],
+    ['thermochimie', 'Thermochimie et cinétique', 'prépa, BUT, licence'],
+    ['organique', 'Chimie organique', 'prépa, BUT, licence']
+  ]
+})
 
 const rubrique = (f) => RUBRIQUES[f.categorie || 'formulaire']
 // Page d'exercices corrigés, de maths ou de physique-chimie.
@@ -327,6 +412,13 @@ const urlFigure = (f, nom) => `${urlFormulaire(f)}${nom}.png`
 
 // Niveaux (pastille à la fin d'un titre de partie, ordre d'affichage).
 export const NIVEAUX = ['Maternelle', 'Primaire', 'Collège', 'Lycée', 'Supérieur']
+// Niveaux précis des exercices du supérieur (champ « cursus » d'une page, obligatoire dans
+// ces rubriques) : pastilles en tête de la page et sur sa carte, puces du filtre de la
+// rubrique (comme les classes de l'école : demande du propriétaire du 14/12/2026, « le tag
+// du niveau »), données structurées et index de recherche. Ordre d'affichage : prépa
+// 1re année, prépa 2e année, licence, BUT, BTS.
+export const CURSUS_SUPERIEUR = ['MPSI', 'PCSI', 'PTSI', 'MP2I', 'BCPST', 'MP', 'MPI', 'PC', 'PSI', 'PT', 'L1', 'L2', 'L3', 'BUT', 'BTS']
+const pastillesCursus = (liste) => liste.map((c) => `<span class="fm-niveau fm-niveau--superieur">${e(c)}</span>`).join('')
 const cleNiveau = (n) => slugifier(n, 20)
 
 const ICONES = {
@@ -364,6 +456,15 @@ function lireFormulaire(dossier, catalogue, categorie) {
   const m = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   if (!m) throw new Error(`${categorie} ${nom} : bloc d'informations (--- … ---) introuvable`)
   const info = JSON.parse(m[1])
+  // Exercices du supérieur : niveaux précis obligatoires, pris dans CURSUS_SUPERIEUR, dans son ordre.
+  if (RUBRIQUES[categorie]?.sectionsThemes || info.cursus) {
+    const c = info.cursus
+    if (!RUBRIQUES[categorie]?.sectionsThemes) throw new Error(`${categorie} ${nom} : champ « cursus » réservé aux exercices du supérieur`)
+    if (!Array.isArray(c) || !c.length || c.some((x) => !CURSUS_SUPERIEUR.includes(x)) || new Set(c).size !== c.length
+      || c.some((x, i) => i && CURSUS_SUPERIEUR.indexOf(x) < CURSUS_SUPERIEUR.indexOf(c[i - 1]))) {
+      throw new Error(`${categorie} ${nom} : « cursus » doit lister, dans cet ordre, des niveaux parmi ${CURSUS_SUPERIEUR.join(', ')}`)
+    }
+  }
   for (const champ of ['slug', 'titre', 'description', 'publie']) {
     if (!info[champ]) throw new Error(`${categorie} ${nom} : champ « ${champ} » manquant`)
   }
@@ -413,6 +514,7 @@ function lireFormulaire(dossier, catalogue, categorie) {
     titreCourt: info.titreCourt || info.titre,
     modifie: info.modifie || info.publie,
     niveaux: info.niveaux || [],
+    cursus: info.cursus || [],
     motsCles: info.motsCles || [],
     chapo: info.chapo ? typo(info.chapo) : '',
     resume: info.resume ? typo(info.resume) : '',
@@ -518,7 +620,7 @@ export function rendreFormulaire(f) {
   html = html
     .replace(debut, '<details class="rg-correction fm-correction"><summary><span>Voir la correction détaillée</span></summary><div class="rg-correction__body">')
     .replace(fin, () => `</div></details>${estExercice(f) ? ligneAbonnement(f, rang++) : ''}`)
-  if (/\[ABONNEMENT\]/.test(html)) html = html.replace(/<p\b[^>]*>\s*\[ABONNEMENT\]\s*<\/p>/g, encartAbonnement(f))
+  if (/\[ABONNEMENT\]/.test(html)) html = html.replace(/<p\b[^>]*>\s*\[ABONNEMENT\]\s*<\/p>/g, rubrique(f).coursSeulement ? encartCours(f) : encartAbonnement(f))
   return { html, titres }
 }
 
@@ -532,8 +634,19 @@ const PHRASES_ABONNEMENT = [
   `<strong>Prépare ton prochain contrôle</strong> avec tous les exercices du chapitre corrigés pas à pas et le suivi de tes progrès sur ${MARQUE}.`,
   `<strong>Envie d’aller plus loin ?</strong> Sur ${MARQUE}, chaque chapitre a son cours complet, ses exercices corrigés et ses quiz notés.`
 ]
+// Rubrique sans abonnement (coursSeulement) : la même ligne, vers les cours particuliers.
+const PHRASES_COURS = [
+  (prof) => `<strong>Tu as réussi ?</strong> Pour t’entraîner sur tes propres exercices de TD, ${prof} t’accompagne en cours particulier, en ligne.`,
+  () => '<strong>Pas tout compris ?</strong> En cours particulier en ligne, un prof reprend la méthode avec toi, pas à pas, à ton rythme.',
+  (prof) => `<strong>Un partiel ou un concours approche ?</strong> ${prof[0].toUpperCase()}${prof.slice(1)} t’aide à le préparer, en cours particulier en ligne.`,
+  () => '<strong>Une étape te bloque ?</strong> Un prof te la réexplique avec d’autres exemples, en cours particulier en ligne.'
+]
+const profDe = (f) => rubrique(f).recherche.prof.replace(/^Un /, 'un ')
 function ligneAbonnement(f, k) {
   const lieu = `ressources_${rubrique(f).lieu}_exercice_${k + 1}`
+  if (rubrique(f).coursSeulement) {
+    return `<aside class="fm-abo" aria-label="Cours particuliers"><p>${PHRASES_COURS[k % PHRASES_COURS.length](profDe(f))}</p><a class="rg-btn rg-btn--green rg-btn--sm" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="${lieu}">Réserver un cours ${icone('fleche')}</a></aside>`
+  }
   return `<aside class="fm-abo" aria-label="S’entraîner plus"><p>${PHRASES_ABONNEMENT[k % PHRASES_ABONNEMENT.length]}</p><a class="rg-btn rg-btn--primary rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Voir l’abonnement ${icone('fleche')}</a></aside>`
 }
 
@@ -546,6 +659,15 @@ function encartAbonnement(f) {
   <div class="rg-encart__texte"><p class="rg-encart__titre">Tu veux t’entraîner plus ?</p><p>Sur la plateforme <span class="marque">OptiTAB</span> : le cours complet de chaque chapitre, tous les exercices corrigés pas à pas, des quiz notés et le suivi de tes progrès.</p></div>
   <a class="rg-btn rg-btn--primary rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Découvrir l’abonnement ${icone('fleche')}</a>
 </aside>`
+}
+
+// Encadré du milieu d'une page d'une rubrique sans abonnement (coursSeulement).
+function encartCours(f) {
+  return encartProf({
+    titre: 'Un exercice te bloque\u00a0?',
+    texte: `${rubrique(f).recherche.prof} le reprend avec toi, pas à pas, en cours particulier en ligne, et t’aide sur tes exercices de TD et pour préparer ${rubrique(f).examens}.`,
+    lieu: `ressources_${rubrique(f).lieu}_milieu`
+  })
 }
 
 // ---------- Morceaux de page ----------
@@ -646,7 +768,7 @@ function carte(f, niveauTitre = 3, filtre = false) {
       ${fig ? `<span class="fm-card__visuel"><img src="${urlFigure(f, fig.nom)}" alt="${e(`${f.titre} : ${fig.alt}`)}" width="${fig.largeur}" height="${fig.hauteur}" loading="lazy" decoding="async"></span>` : ''}
       <span class="fm-card__corps">
         <h${niveauTitre} class="fm-card__titre">${e(typo(f.titre))}</h${niveauTitre}>
-        ${f.resume ? `<span class="fm-card__resume">${e(f.resume)}</span>` : ''}${filtre ? '\n        <span class="ex-trouve" hidden></span>' : ''}
+        ${f.resume ? `<span class="fm-card__resume">${e(f.resume)}</span>` : ''}${f.cursus?.length ? `\n        <span class="fm-card__niveaux">${pastillesCursus(f.cursus)}</span>` : ''}${filtre ? '\n        <span class="ex-trouve" hidden></span>' : ''}
       </span>
     </a>`
 }
@@ -674,7 +796,8 @@ export function indexExercices(liste, titresParPage) {
     // en chiffres romains), arrêté à la partie suivante (« À retenir »…).
     const blocs = f.contenu.split(/^## (?:[IVXLC]+\. )?(?=Exercice \d+ :)/m).slice(1).map((b) => b.split(/^## /m)[0])
     if (!blocs.length || ids.length !== blocs.length) throw new Error(`exercices ${f.slug} : ${blocs.length} exercice(s) dans le texte, ${ids.length} titre(s) avec ancre`)
-    const classe = MOTS_CLASSE[f.section] || f.section
+    // Mots de la classe (ou du thème et des niveaux précis), et ceux de la rubrique (exercices du supérieur).
+    const classe = [MOTS_CLASSE[f.section] || f.section, ...(f.cursus || []), rubrique(f).motsIndex].filter(Boolean).join(' ')
     const exos = blocs.map((b, i) => {
       const etiquette = (b.match(/^\*([^*\n]+)\*$/m) || [])[1] || ''
       const questions = [...b.matchAll(/^#### (.+)$/gm)].map((m) => latexEnTexte(m[1].replace(/^Question \d+\s*:\s*/, '')))
@@ -683,22 +806,27 @@ export function indexExercices(liste, titresParPage) {
     })
     // Mots de la page seule : le script y ajoute ceux de ses exercices (rien d'écrit deux fois).
     const k = avecSynonymes([f.titre, f.titreCourt, f.resume, f.theme, f.chapo, ...f.motsCles, ...f.faq.map(([q]) => q), classe].join(' '))
-    return { slug: f.slug, s: f.section, c: classe, k, x: exos }
+    // Classe de la page ; exercices du supérieur : la liste de ses niveaux (une page sert à plusieurs).
+    return { slug: f.slug, s: rubrique(f).sectionsThemes ? f.cursus : f.section, c: classe, k, x: exos }
   })
 }
 
 function blocFiltreExercices(liste, r, titresParPage) {
-  const classes = r.sections.filter(([cle]) => liste.some((f) => f.section === cle))
+  // Puces de classe ; exercices du supérieur : puces de niveau (ceux qui ont des pages).
+  const classes = r.sectionsThemes
+    ? CURSUS_SUPERIEUR.filter((c) => liste.some((f) => f.cursus.includes(c))).map((c) => [c, c])
+    : r.sections.filter(([cle]) => liste.some((f) => f.section === cle))
   const court = (cle, titre) => (/^\d/.test(cle) ? cle : titre)
   const index = JSON.stringify(indexExercices(liste, titresParPage)).replace(/</g, '\\u003c')
-  return `<div class="ex-filtre" data-ex-filtre hidden>
+  const filtre = r.filtre || { tout: 'Toutes les classes', groupe: 'Choisir la classe' }
+  return `<div class="ex-filtre" data-ex-filtre data-prof="${e(r.recherche.prof)}" hidden>
     <label class="rg-search__box ex-filtre__champ">
       <span class="rg-visually-hidden">Chercher une méthode ou une notion dans les exercices corrigés</span>
       <svg class="rg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       <input type="search" placeholder="${e(r.recherche.exemple)}" autocomplete="off" enterkeyhint="search" maxlength="80">
     </label>
-    <div class="ex-filtre__classes" role="group" aria-label="Choisir la classe">
-      <button type="button" class="ex-puce" data-classe="" data-nom="toutes les classes" aria-pressed="true">Toutes les classes</button>
+    <div class="ex-filtre__classes" role="group" aria-label="${e(filtre.groupe)}">
+      <button type="button" class="ex-puce" data-classe="" data-nom="${e(filtre.tout.toLowerCase())}" aria-pressed="true">${e(filtre.tout)}</button>
       ${classes.map(([cle, titre]) => `<button type="button" class="ex-puce" data-classe="${e(cle)}" data-nom="${e(court(cle, titre))}" aria-pressed="false">${e(court(cle, titre))}</button>`).join('\n      ')}
     </div>
     <p class="ex-filtre__etat" data-ex-etat role="status"></p>
@@ -763,7 +891,7 @@ function apresOutil(f) {
     : `<strong>Un exercice te bloque ?</strong> Un prof de ${physique ? 'physique-chimie' : 'maths'} te l’explique en cours particulier, en ligne.`
   const boutons = [
     primaire ? '' : `<a class="rg-btn rg-btn--green rg-btn--sm" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="${lieu}">Réserver un cours ${icone('fleche')}</a>`,
-    `<a class="rg-btn rg-btn--ghost rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Découvrir l’abonnement</a>`,
+    r.coursSeulement ? '' : `<a class="rg-btn rg-btn--ghost rg-btn--sm" href="/tarifs" data-cta-name="pricing" data-cta-location="${lieu}">Découvrir l’abonnement</a>`,
     `<a class="rg-suite__contact" href="/contact" data-cta-name="contact" data-cta-location="${lieu}">Nous contacter</a>`
   ].filter(Boolean).join('\n    ')
   return `\n<aside class="rg-suite" aria-label="Aller plus loin">
@@ -782,6 +910,16 @@ function ligneContact(lieu, vous = false) {
 // Appel de fin de page : l'offre du site (abonnement et cours particuliers), ou
 // (maternelle) les maths de l'école primaire sur la plateforme. La physique-chimie est incluse dans l'abonnement.
 function appelFinal(r, lieu) {
+  if (r.coursSeulement) {
+    return `<section class="rg-ctas rg-ctas--seul" aria-label="Aller plus loin">
+  <div class="rg-cta rg-cta--prof">
+    <p class="rg-cta__kicker">${icone('prof')} Cours particuliers</p>
+    <h2 class="rg-cta__title">${e(r.recherche.prof)}, en ligne</h2>
+    <p>Des séances individuelles à distance pour comprendre le cours, refaire tes exercices de TD et préparer ${r.examens}, avec un professeur expérimenté.</p>
+    <a class="rg-btn rg-btn--green" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="${lieu}">Réserver un cours particulier ${icone('fleche')}</a>
+  </div>
+</section>${ligneContact(lieu)}`
+  }
   if (r.appel === 'physique') {
     return `<section class="rg-ctas" aria-label="Aller plus loin">
   <div class="rg-cta rg-cta--plateforme">
@@ -793,7 +931,7 @@ function appelFinal(r, lieu) {
   <div class="rg-cta rg-cta--prof">
     <p class="rg-cta__kicker">Cours particuliers</p>
     <h2 class="rg-cta__title">Un prof de physique-chimie, en ligne</h2>
-    <p>Des séances individuelles à distance pour comprendre le cours, refaire les exercices et préparer le brevet ou le bac, avec un professeur expérimenté.</p>
+    <p>Des séances individuelles à distance pour comprendre le cours, refaire les exercices et préparer ${r.examens || 'le brevet ou le bac'}, avec un professeur expérimenté.</p>
     <a class="rg-btn rg-btn--green" href="/cours-particuliers" data-cta-name="tutoring" data-cta-location="${lieu}">Réserver un cours particulier ${icone('fleche')}</a>
   </div>
 </section>${ligneContact(lieu)}`
@@ -828,7 +966,7 @@ const ENCARTS_PHYSIQUE = [
 ]
 
 function avecEncartProf(f, html) {
-  if (rubrique(f).appel !== 'physique') return html
+  if (rubrique(f).appel !== 'physique' || rubrique(f).coursSeulement) return html
   const parties = [...html.matchAll(/<h2\b/g)].map((m) => m.index)
   if (parties.length < 4) return html
   // Début de partie le plus proche du tiers, des deux tiers ou du milieu de la page
@@ -863,6 +1001,7 @@ export function pageFormulaire(f, rendu, formulaires) {
     ${f.chapo ? `<p class="rg-lead">${e(f.chapo)}</p>` : ''}
     <ul class="rg-infos">${infos.map((i) => `<li>${e(i)}</li>`).join('')}</ul>
     ${f.niveaux.length && r.legende !== false ? `<p class="fm-legende"><span class="fm-legende__titre">Niveau de chaque partie :</span>${pastilles(f.niveaux)}</p>` : ''}
+    ${f.cursus?.length ? `<p class="fm-legende fm-cursus"><span class="fm-legende__titre">Niveau :</span>${pastillesCursus(f.cursus)}</p>` : ''}
   </div>
 </header>
 <div class="rg-wrap rg-reading rg-reading--toc">
@@ -912,7 +1051,7 @@ export function pageFormulaires(liste, categorie = 'formulaire', avant = '', tit
     <p class="rg-lead">${r.lead}</p>
   </div>
 </header>
-<div class="rg-wrap fm-hub fm-hub--${categorie}">
+<div class="rg-wrap fm-hub fm-hub--${categorie}${r.exercices && categorie !== 'exercices' ? ' fm-hub--exercices' : ''}">
   ${avant}
   ${filtre ? blocFiltreExercices(liste, r, titresParPage) : ''}
   ${grille}
@@ -951,8 +1090,9 @@ export const nombreExercices = (f) => (f.contenu.match(/^\[CORRECTION\]\s*$/gm) 
   || (f.contenu.match(/^## (?:[IVXLC]+\. )?Exercice \d+\b/gm) || []).length
 const compteExercices = (n, liste) => pluriel(liste.reduce((k, f) => k + nombreExercices(f), 0), 'exercice corrigé', 'exercices corrigés')
 // Rubriques de l'accueil, dans l'ordre : [catégorie, icône (pages.mjs), compte, grande entrée].
-// Les grandes entrées (exercices corrigés, formulaires, tables, méthodes) sont en grandes
-// cartes en tête de page ; les autres rubriques suivent en petites cartes.
+// Les grandes entrées (exercices corrigés, formulaires, tables, méthodes, puis exercices du
+// supérieur) sont en grandes cartes en tête de page ; les autres rubriques suivent en petites
+// cartes. Une rubrique sans page n'a pas de carte.
 const RUBRIQUES_ACCUEIL = [
   ['exercices', 'exercices', compteExercices, true],
   ['exercicesPC', 'exercices', compteExercices, true],
@@ -960,6 +1100,9 @@ const RUBRIQUES_ACCUEIL = [
   ['table', 'table', (n) => pluriel(n, 'table', 'tables'), true],
   ['methode', 'calcul', (n) => `${pluriel(n, 'méthode', 'méthodes')} et calculateurs`, true],
   ['physique', 'physique', (n) => pluriel(n, 'fiche', 'fiches'), true],
+  ['superieurMaths', 'prof', compteExercices, true],
+  ['superieurPhysique', 'prof', compteExercices, true],
+  ['superieurChimie', 'prof', compteExercices, true],
   ['operation', 'operation', (n) => pluriel(n, 'opération expliquée', 'opérations expliquées'), false],
   ['fiche', 'imprimer', (n, liste) => pluriel(liste.reduce((k, f) => k + (f.telechargements || []).length, 0), 'fiche PDF', 'fiches PDF'), false],
   ['bac', 'prof', (n) => pluriel(n, 'sujet corrigé', 'sujets corrigés'), false],
@@ -1028,9 +1171,10 @@ export function donneesAccueil(pages) {
     }).filter(Boolean)
   }
   // Exercices corrigés par classe (dans l'ordre des rubriques : maths de la Terminale au
-  // CE1, physique-chimie des études supérieures à la 5e) : une entrée par classe qui a des
-  // pages, chaque page avec son thème et son nombre d'exercices. « rang » range les classes
-  // dans l'ordre de l'école (du CE1 au supérieur), « libelle » est leur nom court.
+  // CE1, physique-chimie de la Terminale à la 5e) : une entrée par classe qui a des pages,
+  // chaque page avec son thème et son nombre d'exercices. « rang » range les classes dans
+  // l'ordre de l'école, « libelle » est leur nom court. (Les exercices du supérieur ont leurs
+  // rubriques, par matière : rubriqueSuperieur.)
   const parClasse = (categorie) => {
     const ex = RUBRIQUES[categorie]
     const toutes = ex.sections.map(([cle]) => classeTexte(cle)).sort((a, b) => a.rang - b.rang)
@@ -1069,7 +1213,7 @@ export function donneesAccueil(pages) {
     if (!liste.length) return null
     return {
       cle: categorie, titre: typo(r.titre), texte: typo(r.accroche), compte: compte(liste.length, liste), n: liste.length,
-      url: r.racine, icone: ico, principale, matiere: matiereDe(r),
+      url: r.racine, icone: ico, principale, matiere: matiereDe(r), public: r.public || '',
       etendue: parCategorie[categorie]?.etendue ?? etendue(niveauxDe(liste), NIVEAUX_TEXTE)
     }
   }).filter(Boolean)
@@ -1110,10 +1254,11 @@ export function jsonldFormulaire(f, titres) {
   // Même traitement pour les pages d'exercices corrigés des autres rubriques
   // (physique-chimie : typeRessource « Exercices corrigés »).
   const exos = estExercice(f) || (f.typeRessource || []).includes('Exercices corrigés')
-  const classe = estExercice(f) ? ((rubrique(f).sections || []).find(([cle]) => cle === f.section) || [])[1] : null
+  // (Exercices du supérieur : la section est un thème, le niveau reste « Supérieur ».)
+  const classe = estExercice(f) && !rubrique(f).sectionsThemes ? ((rubrique(f).sections || []).find(([cle]) => cle === f.section) || [])[1] : null
   const parties = titres.filter((t) => /^Exercice\b/.test(t.texte))
   const extra = exos ? {
-    educationalLevel: [classe, ...f.niveaux].filter(Boolean),
+    educationalLevel: [classe, ...(f.cursus || []), ...f.niveaux].filter(Boolean),
     audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
     ...(parties.length ? {
       hasPart: parties.map((t) => ({
@@ -1225,7 +1370,7 @@ export function markdownFormulaire(f, pages = []) {
 
 > ${f.description}
 
-${rubrique(f).libelleTexte || `${rubrique(f).kicker} gratuit`} OptiTAB${f.niveaux.length ? ` (niveaux : ${f.niveaux.join(', ')})` : ''}. Mis à jour le ${dateLongue(f.modifie)}. Source : ${absolu(urlFormulaire(f))}
+${rubrique(f).libelleTexte || `${rubrique(f).kicker} gratuit`} OptiTAB${f.niveaux.length ? ` (niveaux : ${[...f.niveaux, ...(f.cursus || [])].join(', ')})` : ''}. Mis à jour le ${dateLongue(f.modifie)}. Source : ${absolu(urlFormulaire(f))}
 
 ${corps}
 ${proches.length ? `\n## ${estExercice(f) ? 'Formules et méthodes à revoir' : 'Exercices corrigés pour s’entraîner'}\n\n${proches.map((x) => `- [${x.titre}](${absolu(urlFormulaire(x))})`).join('\n')}\n` : ''}${f.faq.length ? `\n## Questions fréquentes\n\n${f.faq.map(([q, r]) => `### ${q}\n\n${r}`).join('\n\n')}\n` : ''}`

@@ -29,7 +29,8 @@
     "exercices-corriges-physique-chimie/circuit-rc-condensateur-terminale",
     "physique-chimie/formules-physique-chimie-brevet",
     "physique-chimie/electrocinetique",
-    "tables/puissances-de-10-prefixes"
+    "tables/puissances-de-10-prefixes",
+    "exercices-corriges-physique-superieur/circuits-rc-rl-rlc-regime-transitoire"
   ],
   "faq": [
     ["Quelle est la loi des nœuds ?", "En un nœud d’un circuit, la somme des intensités des courants qui arrivent est égale à la somme des intensités des courants qui en partent. Par exemple, si 0,40 A arrive dans un nœud et que 0,15 A part dans une branche, l’autre branche emporte 0,25 A."],

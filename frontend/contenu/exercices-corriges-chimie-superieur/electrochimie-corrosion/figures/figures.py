@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Figures originales de la page « Électrochimie et corrosion : exercices corrigés ».
 
-    python frontend/cours/format_v1/outils/figures_livre.py frontend/contenu/exercices-corriges-physique-chimie/electrochimie-corrosion --planche --jobs 1
+    python frontend/cours/format_v1/outils/figures_livre.py frontend/contenu/exercices-corriges-chimie-superieur/electrochimie-corrosion --planche --jobs 1
 
 Les valeurs affichées (potentiels, pH, points de corrosion) sont recalculées
 par ../verifier.py. Couleurs : électrons en bleu, courant en orange,

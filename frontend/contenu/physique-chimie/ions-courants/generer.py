@@ -206,7 +206,7 @@ INFOS = {
         "physique-chimie/tableau-periodique",
         "physique-chimie/quantite-de-matiere-concentration",
         "physique-chimie/formules-physique-chimie-brevet",
-        "exercices-corriges-physique-chimie/electrochimie-corrosion",
+        "exercices-corriges-chimie-superieur/electrochimie-corrosion",
         "exercices-corriges-physique-chimie/oxydoreduction-premiere"
     ],
     "faq": [

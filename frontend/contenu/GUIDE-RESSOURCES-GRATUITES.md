@@ -94,6 +94,47 @@ que trois pages moyennes. Ne rien inventer ; tout vérifier.
 
 ## 2 bis. Exercices corrigés par thème (rubrique créée le 07/12/2026)
 
+**Exercices du supérieur (prépa, BUT, BTS, licence) : à part** (consigne du
+propriétaire du 14/12/2026). Jamais dans `exercices-corriges/` ni dans
+`exercices-corriges-physique-chimie/` (réservés aux classes de l'école, CE1 →
+Terminale et 5e → Terminale), mais dans la rubrique de leur matière :
+`contenu/exercices-corriges-maths-superieur/<slug>/`,
+`contenu/exercices-corriges-physique-superieur/<slug>/` ou
+`contenu/exercices-corriges-chimie-superieur/<slug>/` (même contenu de dossier
+que ci-dessous). Dans le bloc d'informations : `"section"` = le thème, pris
+dans la liste `sections` de la matière (`rubriqueSuperieur()` de
+`scripts/ressources/formulaires.mjs` : maths `analyse`, `algebre`,
+`probabilites` ; physique `mecanique`, `electricite`, `thermodynamique`,
+`optique-ondes` ; chimie `electrochimie`, `solutions`, `thermochimie`,
+`organique` ; un nouveau thème s'ajoute à cette liste, sinon la construction
+s'arrête), `"niveaux": ["Supérieur"]`, `"theme"` = le nom de la page seul. Rien
+d'autre à faire : la page de la rubrique, la carte de l'accueil (« Exercices
+corrigés de maths du supérieur »…), le nombre d'exercices, la FAQ, `index.md`,
+`llms.txt` et le plan du site se font tout seuls à la construction ; une
+rubrique sans page n'a ni page ni carte. Modèle :
+`exercices-corriges-chimie-superieur/electrochimie-corrosion`. Détails : § 13.
+
+Compléments du 14/12/2026 pour le supérieur :
+- **Niveaux précis** : champ `"cursus"` obligatoire, de 2 à 6 valeurs prises
+  dans `CURSUS_SUPERIEUR` de `formulaires.mjs` et dans son ordre (MPSI, PCSI,
+  PTSI, MP2I, BCPST, MP, MPI, PC, PSI, PT, L1, L2, L3, BUT, BTS) : ce sont les
+  pastilles de niveau de la page, comme CE1, CE2… pour l'école.
+- **Pas d'abonnement en physique et en chimie** (consigne du propriétaire :
+  « pour cours particuliers seulement », la plateforme n'a pas ces matières au
+  supérieur) : `coursSeulement: true` dans `rubriqueSuperieur()` remplace,
+  sur ces pages et sur la page de leur rubrique, la ligne sous chaque
+  correction, l'encadré `[ABONNEMENT]` et l'appel de fin de page par les cours
+  particuliers. Les maths du supérieur gardent l'abonnement (la MPSI est sur
+  la plateforme). Le bouton « S'abonner » de l'en-tête commun ne change pas.
+- **Vérification** : chaque page a son `verifier.py`, qui recalcule toutes ses
+  formules chiffrées (registre), ses courbes et ses schémas, et appelle le
+  module commun `scripts/ressources/verif_exercices_superieur.py` (forme,
+  référencement, FAQ unique sur tout le site, liens retour). Modèles :
+  `exercices-corriges-physique-superieur/circuits-rc-rl-rlc-regime-transitoire`
+  et `…/mecanique-des-fluides-statique-et-bernoulli`. Après chaque page, des
+  essais de mutation (fausser un nombre, une flèche, une courbe) doivent tous
+  faire échouer le vérificateur.
+
 Décision du propriétaire : à terme, les pages « cours par classe » des
 ressources gratuites seront remplacées par des **exercices corrigés par thème**,
 écrits exprès pour ces pages (jamais copiés de la plateforme), pour attirer
@@ -1013,7 +1054,7 @@ comme `RUBRIQUES.exercices` : ligne « abonnement » sous chaque correction,
 recherche d'une notion et choix de la classe sur la page de la rubrique,
 bloc par classe sur l'accueil, carte dans « Toutes les ressources »). Slug
 `<sujet>-<classe>` comme en maths (`loi-d-ohm-4e`) ; champ `section` = classe
-(`superieur`, `terminale`, `premiere`, `seconde`, `3e`, `4e`, `5e`) ; `theme`
+(`terminale`, `premiere`, `seconde`, `3e`, `4e`, `5e` ; le supérieur a ses propres rubriques, voir § 13) ; `theme`
 = « 4e · Loi d’Ohm » (la partie après « · » est le nom affiché sur
 l'accueil) ; `titreCourt` sans « (exercices) ». La rubrique « Physique-chimie »
 (`contenu/physique-chimie/`) ne garde QUE les formulaires, le tableau
@@ -2157,7 +2198,7 @@ sympy et compare le calculateur à sympy sur 2 007 divisions. Il renvoie vers
 complexes, second degré, factorisation et division euclidienne.
 
 **Préparé localement le 07/12/2026, à valider avant publication :** page
-`exercices-corriges-physique-chimie/electrochimie-corrosion` (déplacée le 11/12 ; niveau Supérieur :
+`exercices-corriges-chimie-superieur/electrochimie-corrosion` (déplacée le 11/12 dans les exercices de physique-chimie, puis le 14/12 dans les exercices de chimie du supérieur ; niveau Supérieur :
 BUT, BTS, prépa, licence). 8 exercices originaux corrigés (Nernst et électrodes
 de référence, pile cuivre-argent, règle du gamma et K°, diagramme E-pH du nickel,
 acier galvanisé et loi de Faraday, diagramme d'Evans et inhibiteur, anodes
@@ -2254,6 +2295,33 @@ Ce qui a été fait :
   méthodes et calculateurs, physique-chimie), petites cartes « Aussi en accès
   libre » pour les autres. Le choix est la 4e valeur (`principale`) de
   `RUBRIQUES_ACCUEIL`.
+- **Exercices du supérieur à part** (demandes du propriétaire du 14/12/2026 :
+  « les études supérieures dans des pages à part », « juste pour les exercices
+  corrigés, pas pour les formulaires », « exercices corrigés de maths supérieur,
+  un autre pour physique et un pour chimie ») : **une rubrique par matière**,
+  faite par `rubriqueSuperieur()` dans `formulaires.mjs` :
+  `RUBRIQUES.superieurMaths`, `superieurPhysique`, `superieurChimie`, adresses
+  `/ressources-gratuites/exercices-corriges-<maths|physique|chimie>-superieur/<slug>/`,
+  dossiers `contenu/exercices-corriges-<matière>-superieur/<slug>/`. Le champ
+  `section` d'une page est son **thème** (liste `sections` de la matière :
+  analyse, algèbre… ; ajouter le thème à la liste avec la première page qui en
+  a besoin, sinon la construction s'arrête) ; `theme` = le nom de la page seul
+  (« Électrochimie et corrosion ») ; `niveaux` = `["Supérieur"]`. Filtre
+  « Tous les thèmes » ; pas de classe dans les données structurées
+  (`sectionsThemes`) ; appel au prof de physique-chimie pour la physique et la
+  chimie, « préparer les partiels ou les concours » (`examens`). Sur l'accueil,
+  chaque rubrique est une **grande carte comme les autres**, après « Formules
+  de physique-chimie », avec le nombre d'exercices et le public (« Prépa, BUT,
+  BTS, licence », champ `public`) ; aussi dans la FAQ « Pour quelles classes ? »
+  (`CONTENU_RUBRIQUE` de `seo.mjs`), `index.md` et `llms.txt`. **Une rubrique
+  sans page n'a ni page ni carte** : maths et physique du supérieur
+  apparaîtront d'elles-mêmes avec leur première page. Les rubriques d'exercices
+  de maths et de physique-chimie n'ont que les classes de l'école (CE1 →
+  Terminale, 5e → Terminale). Les formulaires du supérieur (développements
+  limités, électrocinétique…) restent dans leurs rubriques. Première page :
+  `exercices-corriges-chimie-superieur/electrochimie-corrosion` (thème
+  `electrochimie`), déplacée le 14/12 ; ses deux anciennes adresses renvoient
+  vers la nouvelle (`anciennesAdresses`).
 - **Choisir sa classe** : une ligne par matière, classes regroupées par cycle ;
   chaque puce ouvre la liste filtrée (`?classe=…`), la maternelle ses sections.
 - **Tous les exercices corrigés, thème par thème** : un volet fermé
@@ -2284,6 +2352,16 @@ Règles pour garder la page légère :
 7. **Contrôles** après chaque modification : captures à 360, 390 et 1 440 px
    (aucun débordement), un seul H1, JSON-LD valide, FAQ affichée = FAQ du
    JSON-LD, liens du contenu finissant par « / ».
+
+**Aperçu local toujours à jour (14/12/2026)** : pendant `npm run dev`, le
+serveur refait `.ressources-local` tout seul (`regenererRessources` de
+`vite.config.js`) au démarrage puis 3 s après chaque modification d'une page
+(`contenu/`), du générateur (`scripts/ressources/`), de `src/config/` ou des
+styles des contenus. Environ une minute ; l'ancienne version reste servie
+pendant ce temps ; la console affiche « [ressources] pages gratuites à jour »
+(ou l'erreur qui a arrêté la génération). Plus besoin de lancer
+`npm run ressources:local` à la main. En ligne, les comptes sont recalculés à
+chaque `npm run build`.
 
 Bon à savoir : l'en-tête, le pied de page et les appels communs écrivent
 `/tarifs`, `/cours-particuliers`… sans « / » ; à la construction,

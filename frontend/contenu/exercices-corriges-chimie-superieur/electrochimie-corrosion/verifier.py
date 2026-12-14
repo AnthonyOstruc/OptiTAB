@@ -2,7 +2,7 @@
 """Recalcule tous les nombres de la page « Électrochimie et corrosion :
 exercices corrigés » et vérifie qu'ils sont écrits tels quels dans formulaire.md.
 
-    python frontend/contenu/exercices-corriges-physique-chimie/electrochimie-corrosion/verifier.py
+    python frontend/contenu/exercices-corriges-chimie-superieur/electrochimie-corrosion/verifier.py
 
 Conventions de la page : 25 °C, (RT/F) ln 10 = 0,059 V, F = 96 485 C/mol,
 1 an = 365,25 jours. Chaque contrôle compare la valeur calculée à la valeur
@@ -196,15 +196,18 @@ ok("1 µA/cm² de fer (µm/an)", M_Fe * 1e-6 / (2 * F * rho_Fe) * AN * 1e4, 12, 
 ok("RT ln10 / F", 8.314 * 298.15 * math.log(10) / F, 0.059, tol=0.0005, texte="0{,}059")
 ok("Tafel b (alpha 0,5, n 1)", 8.314 * 298.15 * math.log(10) / (0.5 * F), 0.118, tol=0.002, texte="0{,}12")
 
-# ------------------------------------------------------------- rubrique et adresse (11/12/2026)
+# ------------------------------------------------------------- rubrique et adresse (11/12/2026, puis 14/12/2026 :
+# rubrique « exercices corrigés de chimie du supérieur », section = thème ; les deux anciennes adresses renvoient ici)
 import json  # noqa: E402
 INFO = json.loads(TEXTE.split("\n---\n")[0].removeprefix("---\n"))
 for nom_, vrai_ in (
-    ("rubrique", ICI.parent.name == "exercices-corriges-physique-chimie"),
+    ("rubrique", ICI.parent.name == "exercices-corriges-chimie-superieur"),
     ("adresse", INFO["slug"] == ICI.name == "electrochimie-corrosion"),
-    ("classe", INFO.get("section") == "superieur" and INFO["niveaux"] == ["Supérieur"]),
-    ("thème et titre court", INFO["theme"] == "Supérieur · Électrochimie et corrosion" and INFO["titreCourt"] == "Électrochimie et corrosion"),
-    ("ancienne adresse à rediriger", INFO.get("anciennesAdresses") == ["/ressources-gratuites/physique-chimie/electrochimie-corrosion-exercices-corriges/"]),
+    ("thème et niveau", INFO.get("section") == "electrochimie" and INFO["niveaux"] == ["Supérieur"]),
+    ("thème et titre court", INFO["theme"] == "Électrochimie et corrosion" and INFO["titreCourt"] == "Électrochimie et corrosion"),
+    ("anciennes adresses à rediriger", INFO.get("anciennesAdresses") == [
+        "/ressources-gratuites/physique-chimie/electrochimie-corrosion-exercices-corriges/",
+        "/ressources-gratuites/exercices-corriges-physique-chimie/electrochimie-corrosion/"]),
 ):
     n += 1
     if not vrai_:

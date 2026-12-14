@@ -17,6 +17,7 @@
   "figures": [
     { "nom": "dl_exp", "alt": "Courbe de l’exponentielle et ses approximations près de 0 : la droite y = 1 + x (ordre 1) et la parabole y = 1 + x + x²/2 (ordre 2), de plus en plus proches de la courbe au voisinage de 0." }
   ],
+  "liees": ["exercices-corriges-maths-superieur/developpements-limites-calculs-et-limites"],
   "chapitresLies": [
     "terminale/limites-des-fonctions"
   ],

@@ -302,13 +302,14 @@ export function pageAccueil(faq, blocs) {
   const croissant = (classes) => [...classes].sort((a, b) => a.rang - b.rang)
   const teinte = (matiere) => (matiere === 'physique-chimie' ? ' ra-pc' : '')
 
-  // Grandes cartes : titre, ce qu'elles contiennent, nombre et classes.
+  // Grandes cartes : titre, ce qu'elles contiennent, nombre et classes (ou public : « prépa,
+  // BUT, BTS, licence » pour les exercices du supérieur).
   const carte = (r) => `<li><a class="ra-carte${teinte(r.matiere)}" href="${r.url}">
         <span class="ra-carte__ico">${icone(r.icone)}</span>
         <span class="ra-carte__corps">
           <h3 class="ra-carte__titre">${insecable(r.titre)}</h3>
           <span class="ra-carte__texte">${e(r.texte)}</span>
-          <span class="ra-carte__meta"><strong>${e(r.compte)}</strong>${r.etendue ? `<span>${e(majuscule(r.etendue))}</span>` : ''}</span>
+          <span class="ra-carte__meta"><strong>${e(r.compte)}</strong>${r.public || r.etendue ? `<span>${e(majuscule(r.public || r.etendue))}</span>` : ''}</span>
         </span>
         ${icone('fleche', 'rg-ico ra-carte__fleche')}
       </a></li>`

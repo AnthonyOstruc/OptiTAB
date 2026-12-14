@@ -18,7 +18,7 @@
     { "nom": "projete_orthogonal", "alt": "Vecteurs AB et AC formant un angle θ, et H, projeté orthogonal de C sur la droite (AB) : le produit scalaire AB · AC est égal à AB · AH." },
     { "nom": "droite_normale", "alt": "Droite d’équation 2x − y − 1 = 0 passant par le point (1 ; 1), avec un vecteur directeur u(1 ; 2) le long de la droite et un vecteur normal n(−2 ; 1) perpendiculaire." }
   ],
-  "liees": ["exercices-corriges/geometrie-espace-terminale"],
+  "liees": ["exercices-corriges/geometrie-espace-terminale", "exercices-corriges-maths-superieur/topologie-boules-ouverts-fermes"],
   "chapitresLies": [
     "seconde/manipuler-les-vecteurs-du-plan",
     "seconde/representer-et-caracteriser-les-droites-du-plan",

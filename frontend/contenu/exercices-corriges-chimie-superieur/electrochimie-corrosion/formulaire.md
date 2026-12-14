@@ -1,8 +1,8 @@
 ---
 {
   "slug": "electrochimie-corrosion",
-  "section": "superieur",
-  "anciennesAdresses": ["/ressources-gratuites/physique-chimie/electrochimie-corrosion-exercices-corriges/"],
+  "section": "electrochimie",
+  "anciennesAdresses": ["/ressources-gratuites/physique-chimie/electrochimie-corrosion-exercices-corriges/", "/ressources-gratuites/exercices-corriges-physique-chimie/electrochimie-corrosion/"],
   "titre": "Électrochimie et corrosion : exercices corrigés",
   "titreCourt": "Électrochimie et corrosion",
   "titreSeo": "Électrochimie et corrosion : exercices corrigés, Nernst, E-pH",
@@ -10,8 +10,9 @@
   "chapo": "Huit exercices originaux d’électrochimie et de corrosion, corrigés pas à pas, pour le BUT, le BTS, la prépa ou la licence : potentiels de Nernst, pile cuivre-argent, prévision des réactions, diagramme potentiel-pH du nickel, vitesse de corrosion d’un acier galvanisé, diagramme d’Evans, anodes sacrificielles et corrosion galvanique. Chaque question donne la méthode, le calcul, le résultat et l’erreur fréquente.",
   "resume": "Nernst, piles, E-pH, Faraday, Tafel, protection cathodique",
   "vignette": "diagramme_e_ph_nickel",
-  "theme": "Supérieur · Électrochimie et corrosion",
+  "theme": "Électrochimie et corrosion",
   "niveaux": ["Supérieur"],
+  "cursus": ["PCSI", "PC", "PSI", "L2", "BUT", "BTS"],
   "ordre": 13,
   "publie": "2026-12-07",
   "modifie": "2026-12-07",
